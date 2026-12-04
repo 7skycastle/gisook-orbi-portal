@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2028 대입 개편 9등급 ↔ 5등급 내신 정밀 대응선 대시보드 v2 (4등급 확대판)</title>
+  <title>9등급제 ↔ 5등급제 내신 참고 대응표 | K-Study</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -11,10 +11,10 @@
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   
-  <!-- Google Fonts: Noto Sans KR & Gowun Batang -->
+  <!-- Google Fonts: Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   
   <style>
     body {
@@ -43,26 +43,26 @@
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
   </style>
+  <link rel="stylesheet" href="docs/html-portal/k-study.css">
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body class="kstudy-page kstudy-legacy min-h-screen flex flex-col antialiased">
 
   <!-- 상단 네비게이션 헤더 -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 k-grade-header h-16 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
-          <i data-lucide="zoom-in" class="w-5 h-5"></i>
-        </div>
+        <span class="k-logo" aria-hidden="true">K</span>
         <div>
-          <div class="flex items-center space-x-2">
-            <h1 class="text-lg font-bold text-slate-900 tracking-tight font-serif-kr">2028 대입 내신 환산기</h1>
-            <span class="px-2 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700 rounded-full border border-emerald-200">v2.0 4등급 집중확대</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h1 class="text-lg font-bold text-slate-900 tracking-tight font-serif-kr">9등급제 ↔ 5등급제 내신 참고 대응표</h1>
+            <span class="px-2 py-0.5 text-xs font-semibold bg-[#EEF4FF] text-[#254dbf] rounded-full border border-[#E6ECF7]">모형 참고값</span>
           </div>
-          <p class="text-xs text-slate-500">1.0 ~ 4.0등급 상위권 0.1단위 정밀 확대 & 5등급제 환산</p>
+          <p class="text-xs text-slate-500">9등급제 1.0~4.0 구간 · 0.1등급 단위</p>
         </div>
       </div>
       
-      <div class="flex items-center space-x-2">
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <a class="k-button" href="https://7skycastle.github.io/gisook-orbi-portal/">통합 포털</a>
         <a href="내신_9등급_5등급_상위권확대_1to4등급_v1.png" download class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-smooth shadow-sm">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>4등급 확대 차트 받기</span>
@@ -73,6 +73,7 @@
 
   <!-- 메인 컨텐츠 영역 -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <p class="rounded-xl border border-[#E6ECF7] bg-[#EEF4FF] p-3 text-sm text-slate-700">이 자료는 두 상대평가 구간을 모형으로 대응시킨 참고표입니다. 지원할 때는 모집요강의 학생부 산출 방식을 확인하세요.</p>
 
     <!-- 신규 추가: 4등급 집중 확대 차트 메인 섹션 -->
     <section class="bg-white p-6 sm:p-8 rounded-3xl border border-blue-200 shadow-md space-y-5 ring-4 ring-blue-50">
@@ -80,12 +81,12 @@
         <div>
           <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 text-xs font-bold text-blue-700 bg-blue-100/80 rounded-md mb-2">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>사용자 요청 반영 신규 생성</span>
+            <span>구간별 대응</span>
           </div>
           <h2 class="text-xl font-bold text-slate-900 font-serif-kr flex items-center space-x-2">
-            <span>【상위권 집중 확대】 9등급 1.0 ~ 4.0 ↔ 5등급제 정밀 대응 차트</span>
+            <span>9등급제 1.0~4.0 구간 대응 차트</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">상위 0%부터 31.5%(4등급) 구간을 시원하게 확대하여, 0.1 단위 모든 수치(1.0~4.0)와 5등급 환산치가 또렷하게 표시됩니다.</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">9등급제 1.0~4.0의 31개 기준점을 5등급제 모형과 대조합니다. 차트와 표의 값은 모형으로 계산한 참고값입니다.</p>
         </div>
         <div class="flex items-center space-x-2">
           <a href="내신_9등급_5등급_상위권확대_1to4등급_v1.png" download class="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 transition-smooth">
@@ -218,7 +219,7 @@
   <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>2028 대입 개편 9등급 ↔ 5등급 내신 정밀 환산 시스템 v2 | K-Study / Anti 표준 규격</p>
-      <p class="text-slate-400">교육부 공식 기준 (상위 10-24-32-24-10%) 및 정규분포 스태나인 스케일 적용</p>
+      <p class="text-slate-400">정규분포 모형 참고값 · <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=97551&lev=0">교육부 내신 5등급제 개편안</a></p>
     </div>
   </footer>
 
@@ -298,11 +299,11 @@
         `;
         tbody.appendChild(tr);
       });
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
+      window.lucide?.createIcons();
       renderZoomTable();
     });
   </script>
