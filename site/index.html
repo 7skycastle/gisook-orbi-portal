@@ -35,18 +35,6 @@
       color: #0F172A;
     }
 
-    .portal-overview { display: grid; gap: 1rem; align-items: start; }
-    .portal-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-    .portal-kpi { display: grid; gap: .12rem; min-height: 61px; padding: .35rem .72rem; border: 1px solid #dbe4ef; border-radius: .85rem; background: white; line-height: 1.15; }
-    .portal-kpi span { font-size: .78rem; color: #475569; }
-    .portal-kpi strong { font-size: 1.2rem; color: #0f172a; line-height: 1.18; }
-    .portal-kpi small { color: #475569; font-size: .7rem; }
-    .portal-chart { padding: .62rem .9rem; min-width: 0; }
-    .portal-bar { display: grid; grid-template-columns: minmax(7.7rem, 9rem) 1fr 1.8rem; align-items: center; gap: .5rem; width: 100%; padding: .12rem .26rem; text-align: left; border-radius: .35rem; color: #334155; font-size: .76rem; line-height: 1.15; }
-    .portal-bar:hover, .portal-bar[aria-pressed=true] { background: #eff6ff; color: #1d4ed8; }
-    .portal-bar-track { display: block; height: .45rem; border-radius: 1rem; background: #e2e8f0; }
-    .portal-bar-track span { display: block; height: 100%; border-radius: inherit; }
-    .portal-bar strong { text-align: right; }
     .portal-checkbox { width: 1rem; height: 1rem; flex: none; accent-color: #2563eb; cursor: pointer; }
     .portal-icon { display: inline-grid; place-items: center; min-width: 1.9rem; min-height: 1.9rem; border-radius: .45rem; }
     .portal-icon:hover { background: #f1f5f9; }
@@ -57,9 +45,7 @@
     .portal-danger { color: #9f1239; }
     .portal-action:disabled { opacity: .45; cursor: default; }
     .portal-empty { padding: 2.25rem .6rem; text-align: center; color: #475569; }
-    :is(.portal-icon, .portal-bar, .portal-action, .portal-checkbox):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-    @media (min-width: 768px) { .portal-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1190px) { .portal-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    :is(.portal-icon, .portal-action, .portal-checkbox):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
     .serif-title { font-family: 'Gowun Batang', serif; }
     .num-font { font-family: 'Noto Sans KR', sans-serif; font-variant-numeric: tabular-nums; }
     .card-portal {
@@ -92,6 +78,9 @@
       transform: translateX(-50%) translateY(0);
     }
   </style>
+  <link rel="stylesheet" href="./docs/html-portal/portal-chat.css">
+  <script type="application/json" id="portal-chat-settings">{"portal":"https://7skycastle.github.io/gisook-orbi-portal/","index":"./portal-chat-index.json","relay":"https://tkd-ai-relay.6skycastle.workers.dev"}</script>
+  <script src="./docs/html-portal/portal-chat.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -127,17 +116,23 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <section class="portal-overview" aria-label="포털 통계">
-      <div class="portal-kpis">
-        <div class="portal-kpi"><span>수록 자료</span><strong id="stat-total" class="num-font">–</strong><small id="stat-scope"></small></div>
-        <div class="portal-kpi"><span id="stat-status-label">게시 상태</span><strong id="stat-status">–</strong><small id="stat-status-note"></small></div>
-        <div class="portal-kpi"><span id="stat-cats-label">카테고리</span><strong id="stat-cats" class="num-font">–</strong><small id="stat-cats-note"></small></div>
-        <div class="portal-kpi"><span>수록 용량</span><strong id="stat-size" class="num-font">–</strong><small id="stat-size-note"></small></div>
+    <section class="ask" id="portal-ask" aria-labelledby="portal-ask-title">
+      <div class="ask-head">
+        <h2 class="ask-title" id="portal-ask-title"><span>AI</span> 자료 질문하기</h2>
+        <button class="ask-reset" type="button">새 대화</button>
       </div>
-      <div class="portal-chart bg-white rounded-2xl border border-slate-200">
-        <h2 class="text-sm font-bold text-slate-900 mb-1">카테고리별 HTML 분포</h2>
-        <div id="portal-bars"></div>
+      <div class="ask-thread" role="log" aria-live="polite" aria-label="대화 내용" hidden></div>
+      <form class="ask-form">
+        <input aria-label="포털 자료 질문" autocomplete="off" required maxlength="300" placeholder="입시·내신·학원 자료에서 궁금한 것을 물어보세요">
+        <button class="ask-send" type="submit" aria-label="질문 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+      </form>
+      <p class="ask-status" role="status"></p>
+      <div class="ask-chips" aria-label="예시 질문">
+        <button class="ask-chip" type="button">2028 통합과학·통합사회는 몇 문항인가요?</button>
+        <button class="ask-chip" type="button">N수생은 정시에서 학생부를 어떻게 반영하나요?</button>
+        <button class="ask-chip" type="button">기숙학원 월 비용 자료가 있나요?</button>
       </div>
+      <p class="ask-note">공개 자료에서 근거를 찾아 답합니다. 질문과 관련 발췌는 Gemini로 전송되므로 이름·연락처 등 개인정보는 입력하지 마세요.</p>
     </section>
 
     <!-- 검색 · 카테고리 칩 · 정렬 · 뷰 전환 바 -->
@@ -289,7 +284,6 @@
   const updateIcons = () => window.lucide?.createIcons();
   const files = new Map(PORTAL_DATA.map(item => [item.rel, item]));
   const catalogCount = PORTAL_DATA.filter(item => item.original_id).length;
-  const colors = ["#2563eb", "#059669", "#d97706", "#7c3aed", "#0284c7", "#db2777", "#64748b"];
   const categories = [...new Set(PORTAL_DATA.map(item => item.cat))];
   const relative = path => path.split("/").map(encodeURIComponent).join("/");
   const url = item => item.url || "./" + relative(item.rel);
@@ -340,29 +334,8 @@
     return counts;
   }
 
-  function renderOverview() {
+  function renderCategoryChips() {
     const counts = categoryCounts();
-    const max = Math.max(1, ...counts.values());
-    el("portal-bars").innerHTML = categories.map((cat, index) => {
-      const count = counts.get(cat);
-      return `<button type="button" class="portal-bar" data-category="${escape(cat)}"
-          aria-label="${escape(cat)} ${count}종 보기" aria-pressed="${cat === currentCat && !showingHidden}">
-        <span class="portal-bar-label">${escape(cat)}</span>
-        <span class="portal-bar-track"><span style="width:${count / max * 100}%;background:${colors[index % colors.length]}"></span></span>
-        <strong class="num-font">${count}</strong>
-      </button>`;
-    }).join("");
-    const size = PORTAL_DATA.filter(item => !hidden.has(item.rel)).reduce((sum, item) => sum + item.size_bytes, 0);
-    el("stat-total").textContent = `${files.size - hidden.size}종`;
-    el("stat-size").textContent = `${(size / 1024 / 1024).toFixed(1)} MB`;
-    el("stat-scope").textContent = PUBLISHED ? `기존 ${ORIGINAL_CATALOG_SIZE}종 중 ${catalogCount}종` : "523개 중 선별";
-    el("stat-status-label").textContent = PUBLISHED ? "게시 상태" : "브라우저 검증";
-    el("stat-status").textContent = PUBLISHED ? "공개 중" : "96/96";
-    el("stat-status-note").textContent = PUBLISHED ? `자동 추가 ${files.size - catalogCount}종` : "기존 검사 결과";
-    el("stat-cats-label").textContent = PUBLISHED ? "카테고리" : "오류 보완";
-    el("stat-cats").textContent = PUBLISHED ? `${[...counts.values()].filter(Boolean).length}개` : "V4 신규";
-    el("stat-cats-note").textContent = PUBLISHED ? "자료가 있는 분야" : "의학계열 15개대";
-    el("stat-size-note").textContent = PUBLISHED ? "목록에 표시된 HTML" : "기존 수록 목록";
     el("portal-mode").textContent = PUBLISHED ? "공개 자료 · GitHub main 푸시 후 자동 갱신" : "로컬 자료 · 기존 검수 목록";
     el("results-hint").textContent = PUBLISHED ? "자료를 새 탭에서 엽니다." : "자료를 같은 폴더에서 엽니다.";
     el("category-chips").innerHTML = ["전체", ...categories].map(cat => {
@@ -467,7 +440,7 @@
     }
     lastRemoved = restore ? [] : change;
     saveKeys(ACTIVE, hidden);
-    renderOverview();
+    renderCategoryChips();
     updateBookmarkUI();
     applyFilters();
     showToast(`${change.length}종을 ${restore ? "복원했습니다." : "목록에서 삭제했습니다."}`, !restore);
@@ -477,7 +450,7 @@
     currentCat = cat;
     showingHidden = false;
     checked.clear();
-    renderOverview();
+    renderCategoryChips();
     applyFilters();
   }
 
@@ -561,7 +534,7 @@
   const toggleBookmarkModal = () => toggleModal("bookmark-modal");
 
   document.addEventListener("DOMContentLoaded", () => {
-    renderOverview();
+    renderCategoryChips();
     updateBookmarkUI();
     setView("card");
     el("audit-content").textContent = PUBLISHED
@@ -587,7 +560,7 @@
       currentCat = "전체";
       checked.clear();
       applyFilters();
-      renderOverview();
+      renderCategoryChips();
     }
   });
 
