@@ -116,24 +116,30 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <section class="ask" id="portal-ask" aria-labelledby="portal-ask-title">
-      <div class="ask-head">
-        <h2 class="ask-title" id="portal-ask-title"><span>AI</span> 자료 질문하기</h2>
-        <button class="ask-reset" type="button">새 대화</button>
-      </div>
-      <div class="ask-thread" role="log" aria-live="polite" aria-label="대화 내용" hidden></div>
-      <form class="ask-form">
-        <input aria-label="포털 자료 질문" autocomplete="off" required maxlength="300" placeholder="입시·내신·학원 자료에서 궁금한 것을 물어보세요">
-        <button class="ask-send" type="submit" aria-label="질문 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-      </form>
-      <p class="ask-status" role="status"></p>
-      <div class="ask-chips" aria-label="예시 질문">
-        <button class="ask-chip" type="button">2028 통합과학·통합사회는 몇 문항인가요?</button>
-        <button class="ask-chip" type="button">N수생은 정시에서 학생부를 어떻게 반영하나요?</button>
-        <button class="ask-chip" type="button">기숙학원 월 비용 자료가 있나요?</button>
-      </div>
-      <p class="ask-note">공개 자료에서 근거를 찾아 답합니다. 질문과 관련 발췌는 Gemini로 전송되므로 이름·연락처 등 개인정보는 입력하지 마세요.</p>
-    </section>
+    <div class="ask-layout">
+      <section class="ask" id="portal-ask" aria-labelledby="portal-ask-title">
+        <div class="ask-head">
+          <h2 class="ask-title" id="portal-ask-title"><span>AI</span> 자료 질문하기</h2>
+          <button class="ask-reset" type="button">새 대화</button>
+        </div>
+        <div class="ask-thread" role="log" aria-live="polite" aria-label="대화 내용" hidden></div>
+        <form class="ask-form">
+          <input aria-label="포털 자료 질문" autocomplete="off" required maxlength="300" placeholder="입시·내신·학원 자료에서 궁금한 것을 물어보세요">
+          <button class="ask-send" type="submit" aria-label="질문 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        </form>
+        <p class="ask-status" role="status"></p>
+      </section>
+      <aside class="ask-history" aria-labelledby="portal-ask-history-title">
+        <div class="ask-history-head">
+          <h2 id="portal-ask-history-title">대화 기록</h2>
+          <span class="ask-history-storage">이 브라우저에 저장</span>
+        </div>
+        <div class="ask-history-content">
+          <p class="ask-history-empty">아직 저장된 대화가 없습니다.</p>
+          <ul class="ask-history-list" aria-label="저장된 대화 목록"></ul>
+        </div>
+      </aside>
+    </div>
 
     <!-- 검색 · 카테고리 칩 · 정렬 · 뷰 전환 바 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">

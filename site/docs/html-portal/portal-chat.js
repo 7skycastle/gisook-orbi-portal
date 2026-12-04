@@ -8,14 +8,93 @@
   const messages = panel.querySelector(".ask-thread");
   const assistantStatus = panel.querySelector(".ask-status");
   const reset = panel.querySelector(".ask-reset");
-  const suggestions = panel.querySelectorAll(".ask-chip");
+  const archive = document.querySelector(".ask-history");
+  const historyList = archive.querySelector(".ask-history-list");
+  const historyEmpty = archive.querySelector(".ask-history-empty");
+  const storageStatus = archive.querySelector(".ask-history-storage");
+  const prefix = "gisook-portal-chat-v1:";
+  const activeKey = prefix + "active";
+  const dateFormat = new Intl.DateTimeFormat("ko-KR", {
+    month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
+  });
 
   const settings = JSON.parse(document.getElementById("portal-chat-settings").textContent);
   const portalUrl = new URL(settings.portal);
   const live = location.origin === portalUrl.origin;
-  let history = [];
+  const conversations = new Map();
+  let activeId = null;
   let request = null;
   let indexPromise;
+  let storage = true;
+
+  function useMemoryOnly() {
+    storage = false;
+    storageStatus.textContent = "현재 탭에서만 보관";
+  }
+
+  function storedConversation(value) {
+    const item = JSON.parse(value || "null");
+    return item && typeof item.id === "string" && typeof item.title === "string"
+      && Number.isFinite(item.updated) && Array.isArray(item.turns) ? item : null;
+  }
+
+  function loadConversations() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key?.startsWith(prefix) || key === activeKey) continue;
+        try {
+          const item = storedConversation(localStorage.getItem(key));
+          if (item) conversations.set(item.id, item);
+        } catch {
+          // A malformed record should not hide the other conversations.
+        }
+      }
+      const previous = localStorage.getItem(activeKey);
+      if (conversations.has(previous)) activeId = previous;
+    } catch {
+      useMemoryOnly();
+    }
+  }
+
+  function saveActive() {
+    if (!storage) return;
+    try {
+      if (activeId) localStorage.setItem(activeKey, activeId);
+      else localStorage.removeItem(activeKey);
+    } catch {
+      useMemoryOnly();
+    }
+  }
+
+  function saveTurn(conversation, turn) {
+    if (storage) {
+      try {
+        const key = prefix + conversation.id;
+        const latest = storedConversation(localStorage.getItem(key));
+        if (latest) {
+          const turns = new Map(conversation.turns.map(item => [item.id, item]));
+          for (const item of latest.turns) turns.set(item.id, item);
+          conversation.turns = [...turns.values()];
+        }
+        updateTurn(conversation, turn);
+        localStorage.setItem(key, JSON.stringify(conversation));
+        return;
+      } catch {
+        useMemoryOnly();
+      }
+    }
+    updateTurn(conversation, turn);
+  }
+
+  function updateTurn(conversation, turn) {
+    const existing = conversation.turns.findIndex(item => item.id === turn.id);
+    if (existing >= 0) conversation.turns[existing] = turn;
+    else conversation.turns.push(turn);
+    conversation.turns.sort((a, b) => a.time - b.time);
+    conversation.updated = Date.now();
+    conversations.set(conversation.id, conversation);
+  }
 
   const stop = new Set(["어떻게", "무엇", "있는", "얼마", "얼마나", "몇개", "알려줘", "해주세요", "설명해", "설명", "대한", "때문", "대해서", "에서", "무슨", "자료", "얼마인가요"]);
   const related = [
@@ -117,49 +196,100 @@
     bubble.className = "ask-msg " + role;
     bubble.textContent = content;
     row.append(bubble);
-    messages.hidden = false;
     messages.append(row);
-    messages.scrollTop = messages.scrollHeight;
     return bubble;
   }
 
-  function addSources(bubble, passages, answer) {
+  function selectSources(passages, answer) {
     const hits = [...(answer || "").matchAll(/\[(\d{1,2})\]/g)].map(match => Number(match[1]) - 1);
     const indexed = passages.map((part, i) => ({ ...part, i }));
     const cited = hits.map(i => indexed[i]).filter(Boolean);
     const shown = [...new Set(cited.length ? cited : indexed.slice(0, 4))].slice(0, 6);
+    return shown.flatMap(part => {
+      const address = new URL(part.doc.url, portalUrl);
+      if (address.protocol !== "https:") return [];
+      if (/^[a-zA-Z0-9_.:-]+$/.test(part.anchor)) address.hash = part.anchor;
+      return [{
+        title: "[" + (part.i + 1) + "] " + part.doc.title + (part.heading ? " · " + part.heading : ""),
+        url: address.href,
+        excerpt: part.text.slice(0, 420),
+      }];
+    });
+  }
+
+  function addSources(bubble, saved, fallback) {
+    if (!Array.isArray(saved) || !saved.length) return;
     const details = document.createElement("details");
     details.className = "ask-src";
-    details.open = !answer;
+    details.open = fallback;
     const title = document.createElement("summary");
-    title.textContent = "근거 자료 보기 (" + shown.length + "건)";
+    title.textContent = "근거 자료 보기 (" + saved.length + "건)";
     details.append(title);
-    for (const part of shown) {
-      const url = new URL(part.doc.url, portalUrl);
-      if (url.protocol !== "https:") continue;
-      if (/^[a-zA-Z0-9_.:-]+$/.test(part.anchor)) url.hash = part.anchor;
+    for (const source of saved) {
+      let address;
+      try { address = new URL(source.url); } catch { continue; }
+      if (address.protocol !== "https:") continue;
       const item = document.createElement("div");
       const link = document.createElement("a");
-      link.href = url.href;
+      link.href = address.href;
       link.target = "_blank";
       link.rel = "noopener";
-      link.textContent = "[" + (part.i + 1) + "] " + part.doc.title + (part.heading ? " · " + part.heading : "");
+      link.textContent = source.title;
       const excerpt = document.createElement("p");
-      excerpt.textContent = part.text.slice(0, 420);
+      excerpt.textContent = source.excerpt;
       item.append(link, excerpt);
       details.append(item);
     }
     bubble.append(details);
   }
 
-  function setBusy(busy) {
-    submit.disabled = busy;
-    for (const suggestion of suggestions) suggestion.disabled = busy;
-    assistantStatus.textContent = busy ? "공개 자료에서 근거를 찾고 있습니다." : "";
+  function renderThread() {
+    const turns = conversations.get(activeId)?.turns || [];
+    messages.replaceChildren();
+    messages.hidden = turns.length === 0;
+    for (const turn of turns) {
+      addMessage("user", turn.question);
+      if (turn.reply) {
+        const bubble = addMessage("bot", turn.reply.replace(/\*\*/g, ""));
+        addSources(bubble, turn.sources, !turn.generated);
+      }
+    }
+    messages.scrollTop = messages.scrollHeight;
   }
 
-  async function askRelay(question, context, signal) {
-    const payload = JSON.stringify({ q: question, ctx: context, hist: history.slice(-3) });
+  function renderHistory() {
+    const entries = [...conversations.values()].sort((a, b) => b.updated - a.updated);
+    historyEmpty.hidden = entries.length > 0;
+    historyList.replaceChildren();
+    for (const item of entries) {
+      const li = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.conversation = item.id;
+      button.setAttribute("aria-current", String(item.id === activeId));
+      const title = document.createElement("span");
+      title.className = "ask-history-title";
+      title.textContent = item.title;
+      title.title = item.title;
+      const time = document.createElement("time");
+      const date = new Date(item.updated);
+      time.dateTime = date.toISOString();
+      time.textContent = dateFormat.format(date);
+      button.append(title, time);
+      li.append(button);
+      historyList.append(li);
+    }
+  }
+
+  function renderStatus() {
+    submit.disabled = Boolean(request);
+    assistantStatus.textContent = !request ? "" : request.id === activeId
+      ? "공개 자료에서 근거를 찾고 있습니다."
+      : "다른 대화의 답변을 준비하고 있습니다.";
+  }
+
+  async function askRelay(question, context, history, signal) {
+    const payload = JSON.stringify({ q: question, ctx: context, hist: history });
     for (let attempt = 0; attempt < 2; attempt++) {
       const response = await fetch(settings.relay, {
         method: "POST",
@@ -181,49 +311,54 @@
   async function ask(question) {
     question = question.trim().slice(0, 300);
     if (!question || request) return;
-    const current = new AbortController();
-    request = current;
-    setBusy(true);
-    addMessage("user", question);
+    const now = Date.now();
+    const conversation = conversations.get(activeId) || {
+      id: crypto.randomUUID(), title: question, updated: now, turns: [],
+    };
+    const history = conversation.turns.filter(turn => turn.generated).slice(-3)
+      .map(turn => ({ q: turn.question, a: turn.reply }));
+    const turn = { id: crypto.randomUUID(), time: now, question, reply: "", generated: false, sources: [] };
+    const controller = new AbortController();
+    activeId = conversation.id;
+    request = { id: conversation.id };
+    saveTurn(conversation, turn);
+    saveActive();
+    renderThread();
+    renderHistory();
+    renderStatus();
     input.value = "";
+
     let passages = [];
     try {
       const docs = await currentIndex();
-      if (request !== current) return;
       passages = findPassages(docs, question, history.at(-1)?.q);
       if (!passages.length) {
-        addMessage("bot", "공개 자료에서 관련 근거를 찾지 못했습니다. 대학명, 입시 학년도나 전형명을 함께 적어 주세요.");
+        turn.reply = "공개 자료에서 관련 근거를 찾지 못했습니다. 대학명, 입시 학년도나 전형명을 함께 적어 주세요.";
         return;
       }
       if (!live) {
-        addSources(addMessage("bot", "공개 자료에서 찾은 근거입니다. AI 답변은 공개 포털에서 이용할 수 있습니다."), passages);
+        turn.reply = "공개 자료에서 찾은 근거입니다. AI 답변은 공개 포털에서 이용할 수 있습니다.";
         return;
       }
       const context = passages.map((part, i) => "[" + (i + 1) + "] " + part.doc.title + "\n" + part.heading + "\n" + part.text).join("\n\n").slice(0, 11800);
-      const timer = setTimeout(() => current.abort(), 42000);
+      const timer = setTimeout(() => controller.abort(), 42000);
       try {
-        const answer = await askRelay(question, context, current.signal);
-        if (request !== current) return;
-        history = [...history, { q: question, a: answer }].slice(-3);
-        const bubble = addMessage("bot", answer.replace(/\*\*/g, ""));
-        addSources(bubble, passages, answer);
-        messages.scrollTop = messages.scrollHeight;
+        turn.reply = await askRelay(question, context, history, controller.signal);
+        turn.generated = true;
       } finally {
         clearTimeout(timer);
       }
     } catch {
-      if (request !== current) return;
-      if (passages.length) {
-        addSources(addMessage("bot", "AI 답변을 받지 못했습니다. 관련 공개 자료에서 찾은 근거를 아래에서 확인할 수 있습니다."), passages);
-      } else {
-        addMessage("bot", "검색 자료를 불러오지 못했습니다. 잠시 뒤 다시 질문해 주세요.");
-      }
+      turn.reply = passages.length
+        ? "AI 답변을 받지 못했습니다. 관련 공개 자료에서 찾은 근거를 아래에서 확인할 수 있습니다."
+        : "검색 자료를 불러오지 못했습니다. 잠시 뒤 다시 질문해 주세요.";
     } finally {
-      if (request === current) {
-        request = null;
-        setBusy(false);
-        input.focus({ preventScroll: true });
-      }
+      turn.sources = selectSources(passages, turn.generated ? turn.reply : "");
+      saveTurn(conversation, turn);
+      request = null;
+      if (activeId === conversation.id) renderThread();
+      renderHistory();
+      renderStatus();
     }
   }
 
@@ -231,15 +366,29 @@
     event.preventDefault();
     ask(input.value);
   });
-  for (const suggestion of suggestions) suggestion.addEventListener("click", () => ask(suggestion.textContent));
-  reset.addEventListener("click", () => {
-    request?.abort();
-    request = null;
-    history = [];
-    messages.replaceChildren();
-    messages.hidden = true;
+  historyList.addEventListener("click", event => {
+    const button = event.target.closest("[data-conversation]");
+    if (!button) return;
+    activeId = button.dataset.conversation;
     input.value = "";
-    setBusy(false);
+    saveActive();
+    renderThread();
+    for (const option of historyList.querySelectorAll("button")) {
+      option.setAttribute("aria-current", String(option === button));
+    }
+    renderStatus();
+  });
+  reset.addEventListener("click", () => {
+    activeId = null;
+    input.value = "";
+    saveActive();
+    renderThread();
+    renderHistory();
+    renderStatus();
     input.focus();
   });
+
+  loadConversations();
+  renderHistory();
+  renderThread();
 })();
