@@ -1,0 +1,216 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>기숙·개편 시장 니즈</title><meta name="description" content="기숙학원 여론과 2028 수능 개편 여론의 니즈를 차례로 보고 겹쳐 본 보고서"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap"><style>
+:root{color-scheme:light;
+ --bg:#f7f7f4;--surface:#fcfcfb;--ink:#131312;--ink2:#4d4c48;--ink3:#86847e;--line:#e3e2dc;--track:#ecebe6;
+ --gisuk:#2a78d6;--gisuk-soft:#e3eefb;--reform:#eb6834;--reform-soft:#fde9e0;--both:#4a3aa7;--both-soft:#ebe8f8;
+ --warn:#b4471f;--quote:#f1f0eb;
+ --sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;--serif:"Noto Serif KR","Batang",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+ --bg:#0f0f0e;--surface:#1a1a19;--ink:#f4f3ee;--ink2:#c3c2b7;--ink3:#8f8d86;--line:#2e2e2b;--track:#2a2a27;
+ --gisuk:#3987e5;--gisuk-soft:#16263a;--reform:#d95926;--reform-soft:#35200f;--both:#9085e9;--both-soft:#221f3b;--warn:#f08a5d;--quote:#232320}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --bg:#0f0f0e;--surface:#1a1a19;--ink:#f4f3ee;--ink2:#c3c2b7;--ink3:#8f8d86;--line:#2e2e2b;--track:#2a2a27;
+ --gisuk:#3987e5;--gisuk-soft:#16263a;--reform:#d95926;--reform-soft:#35200f;--both:#9085e9;--both-soft:#221f3b;--warn:#f08a5d;--quote:#232320}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:40px 80px}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0 0 .9em}
+small,.sub{color:var(--ink3);font-size:13.5px}
+.lead{font-size:18px;color:var(--ink)}
+strong{font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px}
+.t-g{background:var(--gisuk-soft);color:var(--gisuk)}.t-r{background:var(--reform-soft);color:var(--reform)}.t-x{background:var(--both-soft);color:var(--both)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid2,.grid3{grid-template-columns:1fr}.stat b{font-size:28px}}
+.stat b{display:block;font-size:34px;font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.stat span{display:block;font-size:14px;color:var(--ink2);margin-top:6px}
+.stat.g b{color:var(--gisuk)}.stat.r b{color:var(--reform)}.stat.x b{color:var(--both)}
+/* 가로 막대 */
+.hb{display:grid;grid-template-columns:minmax(92px,auto) 1fr auto;gap:6px 12px;align-items:center;font-size:14.5px}
+.hb .l{color:var(--ink2);white-space:nowrap}
+.hb .l.hi{color:var(--ink);font-weight:700}
+.hb .t{height:12px;background:var(--track);border-radius:4px;position:relative;min-width:40px}
+.hb .t i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.hb .v{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;text-align:right;white-space:nowrap}
+.hb .v small{font-weight:400}
+.c-g{background:var(--gisuk)}.c-r{background:var(--reform)}.c-x{background:var(--both)}.c-n{background:var(--ink3)}
+/* 충족률 표 */
+.ipa{overflow-x:auto}
+.ipa-row{display:grid;grid-template-columns:110px minmax(120px,1fr) minmax(150px,1.2fr);gap:14px;align-items:center;padding-block:6px;border-bottom:1px solid var(--line);font-size:14.5px;min-width:520px}
+.ipa-row.h{font-size:12.5px;color:var(--ink3);font-weight:700;border-bottom-color:var(--ink3)}
+.ipa-row .bar,.ipa-row .gauge{display:flex;align-items:center;gap:8px}
+.ipa-row .bar i{display:block;height:12px;border-radius:4px;background:var(--gisuk);min-width:3px}
+.ipa-row .trk{position:relative;flex:1;height:12px;background:var(--track);border-radius:4px}
+.ipa-row .trk i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--gisuk)}
+.ipa-row .trk i.low{background:var(--warn)}
+.ipa-row .trk em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+.ipa-row b{font-variant-numeric:tabular-nums;min-width:46px;font-weight:500}
+.ipa-row b.low{color:var(--warn);font-weight:700}
+@media (max-width:620px){.ipa-row{grid-template-columns:92px 1fr;min-width:0;row-gap:2px}.ipa-row .gauge{grid-column:2}.ipa-row.h span:nth-child(3){grid-column:2}}
+/* 월별 막대 */
+.mon{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:150px;padding-top:18px}
+.mon div{position:relative;border-radius:4px 4px 0 0;min-height:2px}
+.mon div span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.monx{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:12px;color:var(--ink3);text-align:center;border-top:1px solid var(--ink3);padding-top:4px}
+/* 꺾은선 */
+svg.line{width:100%;height:auto;display:block;overflow:visible}
+svg.line text{font-family:var(--sans);font-size:12px;fill:var(--ink2)}
+svg.line .grid{stroke:var(--line);stroke-width:1}
+svg.line .s-g{stroke:var(--gisuk);fill:none;stroke-width:2.5}.svg-dot-g{fill:var(--gisuk)}
+svg.line .s-r{stroke:var(--reform);fill:none;stroke-width:2.5}.svg-dot-r{fill:var(--reform)}
+svg.line .s-x{stroke:var(--both);fill:none;stroke-width:2.5}.svg-dot-x{fill:var(--both)}
+svg.line .s-n{stroke:var(--ink3);fill:none;stroke-width:2;stroke-dasharray:4 4}.svg-dot-n{fill:var(--ink3)}
+svg.line circle{stroke:var(--surface);stroke-width:2}
+/* 인용 */
+.q{background:var(--quote);border-radius:12px;padding:14px 16px;font-size:15px;margin:0}
+.q p{margin:0;color:var(--ink)}
+.q footer{margin-top:6px;font-size:12px;color:var(--ink3)}
+.qs{display:grid;gap:10px}
+.card .q,.pane .q,.meet .q{margin-top:12px}.qs .q{margin-top:0}.card .qs,.pane .qs{margin-top:12px}
+/* 표 */
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:12.5px;color:var(--ink3);font-weight:700}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tscroll{overflow-x:auto}
+details{margin-top:12px}
+details summary{cursor:pointer;color:var(--ink2);font-size:14px}
+.note{font-size:13px;color:var(--ink3);margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+footer.doc{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+
+.v-a .wrap{max-width:820px}
+.v-a h1{font-family:var(--serif);font-weight:900;font-size:clamp(28px,4.6vw,40px);letter-spacing:-.01em}
+.v-a h2{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.6vw,30px);margin:0 0 6px}
+.v-a h3{font-size:19px;margin:34px 0 10px}
+.v-a .kicker{font-size:13px;letter-spacing:.08em;color:var(--ink3);font-weight:700;margin-bottom:14px}
+.v-a .part{margin-top:64px;padding-top:28px;border-top:3px solid var(--ink)}
+.v-a .part .no{font-family:var(--serif);font-weight:900;font-size:56px;line-height:1;margin-bottom:8px}
+.v-a .part.g .no{color:var(--gisuk)}.v-a .part.r .no{color:var(--reform)}.v-a .part.x .no{color:var(--both)}
+.v-a .chart{margin:14px 0 8px}
+.v-a .meet{border-left:4px solid var(--both);padding:4px 0 4px 16px;margin:18px 0}
+.v-a .meet h4{margin:0 0 6px;font-size:17px}
+.v-a .toc{display:grid;gap:6px;margin:26px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.v-a .toc a{color:var(--ink);text-decoration:none}.v-a .toc a:hover{text-decoration:underline}
+</style></head><body><div class="v-a"><main class="wrap">
+<p class="kicker">기숙학원·2028 수능 개편 여론 분석 · 기준일 2026-09-26</p>
+<h1>수험생은 기숙학원에 ‘관리와 자습’을, 바뀐 수능에는 ‘확실한 정보와 공부 재료’를 원합니다</h1>
+<p class="lead" style="margin-top:18px">두 여론은 원하는 것의 층위가 다릅니다. 기숙학원 여론 8,014건은 <strong>어디서 어떻게 버틸지</strong>를 묻고, 개편 여론 872건은 <strong>무엇을 공부하고 어떻게 평가받을지</strong>를 묻습니다. 개편 여론에서 학원·기숙 같은 공부 환경을 찾는 글은 2.4%뿐이라 두 수요는 아직 거의 겹치지 않습니다. 둘이 만나는 곳은 학부모, 방학 기숙(윈터·썸머), 그리고 ‘무엇을 언제 할지 짜 주는 관리’ 세 곳입니다.</p>
+<div class="grid4" style="margin-top:26px">
+<div class="stat g"><b>8,014</b><span>기숙학원 여론(광고 제외)</span></div>
+<div class="stat r"><b>872</b><span>2028 개편 여론(홍보 제외)</span></div>
+<div class="stat x"><b>2.4%</b><span>개편 여론 중 공부 환경을 찾는 글</span></div>
+<div class="stat g"><b>36.6%</b><span>2027학년도 기숙 여론 중 학부모 글</span></div>
+</div>
+<nav class="toc"><a href="#p1">1. 기숙학원에 대한 시장의 니즈</a><a href="#p2">2. 바뀐 수능에 대한 시장의 니즈</a><a href="#p3">3. 두 니즈를 겹쳐 보면</a><a href="#m">자료와 한계</a></nav>
+
+<section class="part g" id="p1"><div class="no">1</div><h2>기숙학원에 대한 시장의 니즈</h2>
+<p class="sub">기숙학원 여론 8,014건 · 2021~2026</p>
+
+<h3>고를 때는 관리가 1순위이고, 자습시간·수업·비용이 뒤따릅니다</h3>
+<p>글쓴이가 “이런 곳을 원한다”고 직접 밝힌 기준은 관리·담임 402건, 자습시간 248건, 수업·강사 244건, 비용 219건 순입니다. 관리에는 생활 관리와 공부 관리가 섞여 있고, 자습시간은 “수업을 듣더라도 내 공부 시간을 지켜 달라”는 요구입니다.</p>
+<div class="chart"><div class="ipa"><div class="ipa-row h"><span>측면</span><span>선택 기준으로 꼽은 글</span><span>충족률(학원 평가 중 긍정) · 세로선 평균 59.1%</span></div><div class="ipa-row" title="관리·담임: 선택 기준 402건, 충족률 65.0%"><span>관리·담임</span><span class="bar"><i style="width:100.0%"></i><b>402</b></span><span class="gauge"><span class="trk"><i class="" style="width:83.3%"></i><em style="left:63.7%"></em></span><b class="">65.0%</b></span></div><div class="ipa-row" title="자습시간: 선택 기준 248건, 충족률 63.9%"><span>자습시간</span><span class="bar"><i style="width:61.7%"></i><b>248</b></span><span class="gauge"><span class="trk"><i class="" style="width:79.7%"></i><em style="left:63.7%"></em></span><b class="">63.9%</b></span></div><div class="ipa-row" title="수업·강사: 선택 기준 244건, 충족률 62.5%"><span>수업·강사</span><span class="bar"><i style="width:60.7%"></i><b>244</b></span><span class="gauge"><span class="trk"><i class="" style="width:75.0%"></i><em style="left:63.7%"></em></span><b class="">62.5%</b></span></div><div class="ipa-row" title="비용: 선택 기준 219건, 충족률 49.2%"><span>비용</span><span class="bar"><i style="width:54.5%"></i><b>219</b></span><span class="gauge"><span class="trk"><i class="low" style="width:30.7%"></i><em style="left:63.7%"></em></span><b class="low">49.2%</b></span></div><div class="ipa-row" title="시설: 선택 기준 94건, 충족률 61.9%"><span>시설</span><span class="bar"><i style="width:23.4%"></i><b>94</b></span><span class="gauge"><span class="trk"><i class="" style="width:73.0%"></i><em style="left:63.7%"></em></span><b class="">61.9%</b></span></div><div class="ipa-row" title="1인실·룸메: 선택 기준 94건, 충족률 64.6%"><span>1인실·룸메</span><span class="bar"><i style="width:23.4%"></i><b>94</b></span><span class="gauge"><span class="trk"><i class="" style="width:82.0%"></i><em style="left:63.7%"></em></span><b class="">64.6%</b></span></div><div class="ipa-row" title="위치·환경: 선택 기준 94건, 충족률 49.2%"><span>위치·환경</span><span class="bar"><i style="width:23.4%"></i><b>94</b></span><span class="gauge"><span class="trk"><i class="low" style="width:30.7%"></i><em style="left:63.7%"></em></span><b class="low">49.2%</b></span></div><div class="ipa-row" title="면학 분위기: 선택 기준 83건, 충족률 63.3%"><span>면학 분위기</span><span class="bar"><i style="width:20.6%"></i><b>83</b></span><span class="gauge"><span class="trk"><i class="" style="width:77.7%"></i><em style="left:63.7%"></em></span><b class="">63.3%</b></span></div><div class="ipa-row" title="장학·할인: 선택 기준 68건, 충족률 65.2%"><span>장학·할인</span><span class="bar"><i style="width:16.9%"></i><b>68</b></span><span class="gauge"><span class="trk"><i class="" style="width:84.0%"></i><em style="left:63.7%"></em></span><b class="">65.2%</b></span></div><div class="ipa-row" title="규칙·벌점: 선택 기준 64건, 충족률 52.0%"><span>규칙·벌점</span><span class="bar"><i style="width:15.9%"></i><b>64</b></span><span class="gauge"><span class="trk"><i class="low" style="width:40.0%"></i><em style="left:63.7%"></em></span><b class="low">52.0%</b></span></div><div class="ipa-row" title="휴대폰 통제: 선택 기준 50건, 충족률 55.9%"><span>휴대폰 통제</span><span class="bar"><i style="width:12.4%"></i><b>50</b></span><span class="gauge"><span class="trk"><i class="low" style="width:53.0%"></i><em style="left:63.7%"></em></span><b class="low">55.9%</b></span></div><div class="ipa-row" title="콘텐츠·모의고사: 선택 기준 48건, 충족률 57.1%"><span>콘텐츠·모의고사</span><span class="bar"><i style="width:11.9%"></i><b>48</b></span><span class="gauge"><span class="trk"><i class="low" style="width:57.0%"></i><em style="left:63.7%"></em></span><b class="low">57.1%</b></span></div></div><p class="note">충족률 게이지 눈금은 40~70%입니다. 주황색은 평균보다 낮은 측면입니다.</p></div>
+<div class="qs grid2"><figure class="q"><p>“막상 찾아보니까 관리 방식도 다 다르고 식단이나 생활관리도 차이 크다던데”</p><footer>수만휘 · 학부모 · 2026-05</footer></figure><figure class="q"><p>“자습 시간을 확보하면서 수업도 듣고싶어요”</p><footer>수만휘 · 작성자 · 2025-02</footer></figure></div>
+
+<h3>가장 덜 채워진 기준은 비용과 위치입니다</h3>
+<p>주요 기준의 충족률(학원 평가 중 긍정 비율) 평균은 59.1%입니다. 위치·환경 49.2%, 비용 49.2%, 규칙·벌점 52.0%, 휴대폰 통제 55.9%, 콘텐츠·모의고사 57.1%가 평균보다 낮습니다. 비용 불만은 금액 자체보다 등록한 뒤 붙는 추가 비용에 모입니다.</p>
+<div class="qs grid2"><figure class="q"><p>“등록비 외에 교재랑 인강 이런 걸로 계속 추가 결제 했었음”</p><footer>오르비 · 반수생 · 2025-05</footer></figure><figure class="q"><p>“컨텐츠비 이게 선택이 아니고 강매”</p><footer>수만휘 · 재수생 · 2026-01</footer></figure></div>
+
+<h3>가장 큰 불만은 멘탈이고, 광고 불신도 같은 수준입니다</h3>
+<p>멘탈을 다룬 글 604건 중 481건(79.6%)이 불만이고, 광고 불신을 다룬 글 156건 중 131건(84.0%)이 불만입니다. 비용 불만(253건)은 수로는 2위지만 비용을 다룬 글의 28.1%입니다. 퇴소를 다룬 글 165건에서 함께 나온 불만은 퇴소·환불 58건, 멘탈 47건, 안전사고 22건이었습니다.</p>
+<div class="chart"><div class="hb"><span class="l hi">멘탈</span><span class="t" title="멘탈 481건 · 다룬 글의 79.6%"><i class="c-g" style="width:100.0%"></i></span><span class="v">481건 <small>다룬 글의 79.6%</small></span><span class="l">비용</span><span class="t" title="비용 253건 · 다룬 글의 28.1%"><i class="c-n" style="width:52.6%"></i></span><span class="v">253건 <small>다룬 글의 28.1%</small></span><span class="l">관리·담임</span><span class="t" title="관리·담임 174건 · 다룬 글의 17.1%"><i class="c-n" style="width:36.2%"></i></span><span class="v">174건 <small>다룬 글의 17.1%</small></span><span class="l">수업·강사</span><span class="t" title="수업·강사 167건 · 다룬 글의 11.5%"><i class="c-n" style="width:34.7%"></i></span><span class="v">167건 <small>다룬 글의 11.5%</small></span><span class="l">시설</span><span class="t" title="시설 152건 · 다룬 글의 18.7%"><i class="c-n" style="width:31.6%"></i></span><span class="v">152건 <small>다룬 글의 18.7%</small></span><span class="l hi">광고 불신</span><span class="t" title="광고 불신 131건 · 다룬 글의 84.0%"><i class="c-g" style="width:27.2%"></i></span><span class="v">131건 <small>다룬 글의 84.0%</small></span><span class="l">자습시간</span><span class="t" title="자습시간 111건 · 다룬 글의 9.3%"><i class="c-n" style="width:23.1%"></i></span><span class="v">111건 <small>다룬 글의 9.3%</small></span></div><p class="note">막대는 불만을 제기한 글 수, 괄호는 그 주제를 다룬 글 가운데 불만의 비율입니다. 멘탈·광고 불신은 다룬 글 대부분이 불만입니다.</p></div>
+<div class="qs grid2"><figure class="q"><p>“입소후 어떻게 견디고 있는지 소통도 안되고 담임 문자만 1통 받았어요”</p><footer>수만휘 · 학부모 · 2026-01</footer></figure><figure class="q"><p>“죄다 알바글만 있어서 고민이깊어요”</p><footer>수만휘 · 작성자 · 2026-08</footer></figure></div>
+
+<h3>결정은 12~2월에 몰리고, 윈터는 10월·반수는 6월에 찾습니다</h3>
+<p>기숙학원 여론의 54.7%가 12~2월에 올라옵니다. 프로그램별로는 재종 기숙이 1월, 윈터스쿨이 10월, 반수반이 6월에 가장 많이 거론됩니다.</p>
+<div class="chart"><div class="mon"><div class="c-n" style="height:15.6%" title="9월 262건"><span>262</span></div><div class="c-n" style="height:18.1%" title="10월 305건"><span>305</span></div><div class="c-n" style="height:35.0%" title="11월 589건"><span>589</span></div><div class="c-g" style="height:100.0%" title="12월 1,682건"><span>1,682</span></div><div class="c-g" style="height:82.0%" title="1월 1,380건"><span>1,380</span></div><div class="c-g" style="height:78.7%" title="2월 1,323건"><span>1,323</span></div><div class="c-n" style="height:24.1%" title="3월 405건"><span>405</span></div><div class="c-n" style="height:22.9%" title="4월 385건"><span>385</span></div><div class="c-n" style="height:26.0%" title="5월 437건"><span>437</span></div><div class="c-n" style="height:34.4%" title="6월 579건"><span>579</span></div><div class="c-n" style="height:22.5%" title="7월 378건"><span>378</span></div><div class="c-n" style="height:17.2%" title="8월 289건"><span>289</span></div></div><div class="monx"><span>9월</span><span>10월</span><span>11월</span><span>12월</span><span>1월</span><span>2월</span><span>3월</span><span>4월</span><span>5월</span><span>6월</span><span>7월</span><span>8월</span></div><p class="note">기숙학원 여론을 게시 월로 모은 것입니다(전 기간). 진하게 표시한 12~2월이 전체의 54.7%입니다.</p></div>
+
+<h3>결정권이 학부모 쪽으로 옮겨 가고 있습니다</h3>
+<p>같은 기간으로 맞춰 보면 학부모가 쓴 글의 비중은 2023학년도 6.6%에서 2027학년도 36.6%로 늘었습니다. 학부모 글이 많은 채널이 늘어난 영향을 빼려고 수만휘 안에서만 보아도 9.0%에서 31.8%로 늘었습니다. 윈터스쿨 글 734건에서는 학부모 글이 44.4%입니다.</p>
+<div class="chart"><svg class="line" viewBox="0 0 640 220" role="img"><line class="grid" x1="36" x2="510" y1="192.0" y2="192.0"/><text x="30" y="196.0" text-anchor="end">0</text><line class="grid" x1="36" x2="510" y1="147.5" y2="147.5"/><text x="30" y="151.5" text-anchor="end">10</text><line class="grid" x1="36" x2="510" y1="103.0" y2="103.0"/><text x="30" y="107.0" text-anchor="end">20</text><line class="grid" x1="36" x2="510" y1="58.5" y2="58.5"/><text x="30" y="62.5" text-anchor="end">30</text><line class="grid" x1="36" x2="510" y1="14.0" y2="14.0"/><text x="30" y="18.0" text-anchor="end">40</text><text x="36.0" y="212" text-anchor="middle">2023</text><text x="154.5" y="212" text-anchor="middle">2024</text><text x="273.0" y="212" text-anchor="middle">2025</text><text x="391.5" y="212" text-anchor="middle">2026</text><text x="510.0" y="212" text-anchor="middle">2027</text><polyline class="s-g" points="36.0,162.6 154.5,148.8 273.0,109.7 391.5,82.1 510.0,29.1"/><circle class="svg-dot-g" cx="36.0" cy="162.6" r="4.5"><title>전체 채널 2023: 6.6%</title></circle><circle class="svg-dot-g" cx="154.5" cy="148.8" r="4.5"><title>전체 채널 2024: 9.7%</title></circle><circle class="svg-dot-g" cx="273.0" cy="109.7" r="4.5"><title>전체 채널 2025: 18.5%</title></circle><circle class="svg-dot-g" cx="391.5" cy="82.1" r="4.5"><title>전체 채널 2026: 24.7%</title></circle><circle class="svg-dot-g" cx="510.0" cy="29.1" r="4.5"><title>전체 채널 2027: 36.6%</title></circle><polyline class="s-n" points="36.0,152.0 154.5,129.3 273.0,96.8 391.5,73.2 510.0,50.5"/><circle class="svg-dot-n" cx="36.0" cy="152.0" r="4.5"><title>수만휘만 2023: 9%</title></circle><circle class="svg-dot-n" cx="154.5" cy="129.3" r="4.5"><title>수만휘만 2024: 14.1%</title></circle><circle class="svg-dot-n" cx="273.0" cy="96.8" r="4.5"><title>수만휘만 2025: 21.4%</title></circle><circle class="svg-dot-n" cx="391.5" cy="73.2" r="4.5"><title>수만휘만 2026: 26.7%</title></circle><circle class="svg-dot-n" cx="510.0" cy="50.5" r="4.5"><title>수만휘만 2027: 31.8%</title></circle><text x="520" y="27.1" style="font-weight:700;fill:var(--ink)">36.6%</text><text x="520" y="42.1">전체 채널</text><text x="520" y="57.1" style="font-weight:700;fill:var(--ink)">31.8%</text><text x="520" y="72.1">수만휘만</text></svg><p class="note">학년도마다 12월 1일~9월 23일 글만 비교했습니다(2027학년도가 9월 23일까지만 수집됐기 때문). 가로축은 학년도입니다.</p></div>
+
+<h3>최상위권은 관리·자습 위에 콘텐츠와 장학을 얹습니다</h3>
+<p>최상위·의대관 맥락의 글 1,768건에서 선택 기준은 관리·담임 96건, 자습시간 71건, 수업·강사 65건, 장학·할인 45건 순입니다. 학원끼리 비교한 글 245건을 한 건씩 읽어 보면 비교 기준 1위는 콘텐츠·모의고사(49건)이고 시설(46건), 강사진(42건)이 뒤따릅니다. 고를 때는 콘텐츠를 비교하고, 정할 때는 관리와 자습을 확인합니다. 이 비교 글에 등장하는 학원은 해마다 좁아져 2027학년도에는 강남대성 91.4%, 시대인재 71.8%, 러셀 44.5%에 집중됩니다.</p>
+<details><summary>최상위 비교 글 속 학원별 등장률 표</summary><div class="tscroll"><table class="tbl"><thead><tr><th>학원</th><th>2023학년도</th><th>2024학년도</th><th>2025학년도</th><th>2026학년도</th><th>2027학년도</th></tr></thead><tbody><tr><td class="">강남대성</td><td class="n">83.6%</td><td class="n">83.1%</td><td class="n">70.5%</td><td class="n">88.6%</td><td class="n">91.4%</td></tr><tr><td class="">시대인재</td><td class="n">11.0%</td><td class="n">12.0%</td><td class="n">10.5%</td><td class="n">62.7%</td><td class="n">71.8%</td></tr><tr><td class="">러셀</td><td class="n">21.9%</td><td class="n">41.0%</td><td class="n">62.1%</td><td class="n">50.0%</td><td class="n">44.5%</td></tr><tr><td class="">강하기숙의대관</td><td class="n">60.3%</td><td class="n">49.4%</td><td class="n">53.7%</td><td class="n">28.9%</td><td class="n">22.7%</td></tr><tr><td class="">메가스터디</td><td class="n">52.1%</td><td class="n">51.8%</td><td class="n">44.2%</td><td class="n">11.4%</td><td class="n">9.1%</td></tr><tr><td class=""><small>비교 글 수</small></td><td class="n"><small>73</small></td><td class="n"><small>83</small></td><td class="n"><small>95</small></td><td class="n"><small>166</small></td><td class="n"><small>220</small></td></tr></tbody></table></div><p class="note">최상위·의대관 맥락에서 주요 5개 학원 중 2곳 이상을 함께 거론한 여론 글 638건 가운데 각 학원이 등장한 비율입니다.</p></details>
+</section>
+
+<section class="part r" id="p2"><div class="no">2</div><h2>바뀐 수능에 대한 시장의 니즈</h2>
+<p class="sub">2028 개편 여론 872건(니즈는 개인 글 765건 기준) · 2025-09~2026-09</p>
+
+<h3>가장 많이 이야기하는 것은 통합사회·통합과학입니다</h3>
+<p>개편 여론의 40.1%가 통합사회·통합과학을 다룹니다. 대학별 전형(26.8%), 교재·인강(26.5%), 정시 학생부 반영(19.2%), 학습 계획(16.3%), 내신 5등급제(13.5%)가 뒤따릅니다.</p>
+<div class="chart"><div class="hb"><span class="l">통합사회·통합과학</span><span class="t" title="통합사회·통합과학 40.1%"><i class="c-r" style="width:100.0%"></i></span><span class="v">40.1% <small>350건</small></span><span class="l">대학별 전형</span><span class="t" title="대학별 전형 26.8%"><i class="c-r" style="width:66.8%"></i></span><span class="v">26.8% <small>234건</small></span><span class="l">교재·인강</span><span class="t" title="교재·인강 26.5%"><i class="c-r" style="width:66.1%"></i></span><span class="v">26.5% <small>231건</small></span><span class="l">정시 학생부 반영</span><span class="t" title="정시 학생부 반영 19.2%"><i class="c-r" style="width:47.9%"></i></span><span class="v">19.2% <small>167건</small></span><span class="l">학습 계획</span><span class="t" title="학습 계획 16.3%"><i class="c-r" style="width:40.6%"></i></span><span class="v">16.3% <small>142건</small></span><span class="l">모의고사·등급컷</span><span class="t" title="모의고사·등급컷 14.1%"><i class="c-r" style="width:35.2%"></i></span><span class="v">14.1% <small>123건</small></span><span class="l">내신 5등급제</span><span class="t" title="내신 5등급제 13.5%"><i class="c-r" style="width:33.7%"></i></span><span class="v">13.5% <small>118건</small></span><span class="l">국어·수학 공통화</span><span class="t" title="국어·수학 공통화 11.1%"><i class="c-r" style="width:27.7%"></i></span><span class="v">11.1% <small>97건</small></span><span class="l">마지막 구수능·재수 부담</span><span class="t" title="마지막 구수능·재수 부담 10.8%"><i class="c-r" style="width:26.9%"></i></span><span class="v">10.8% <small>94건</small></span><span class="l">과목 선택·진로</span><span class="t" title="과목 선택·진로 8.0%"><i class="c-r" style="width:20.0%"></i></span><span class="v">8.0% <small>70건</small></span></div><p class="note">개편 여론 872건 가운데 각 주제를 다룬 글의 비율입니다. 한 글이 여러 주제를 다룰 수 있습니다.</p></div>
+
+<h3>원하는 것은 정확한 정보와 공부 재료입니다</h3>
+<p>개인 글에서 가장 많이 드러난 요구는 정확한 제도 정보(29.2%)와 공부 재료(24.8%)입니다. 그다음이 “내 성적으로 어디까지 가능한가”(14.9%)와 “무엇을 언제 할지”(15.3%)입니다. 확정된 내용과 논의 중인 내용이 섞여 돌면서 무엇이 맞는지 묻는 글이 반복됩니다.</p>
+<div class="chart"><div class="hb"><span class="l">정확한 제도 정보</span><span class="t" title="정확한 제도 정보 29.2%"><i class="c-r" style="width:100.0%"></i></span><span class="v">29.2% <small>223건</small></span><span class="l">공부 재료(교재·인강·문제)</span><span class="t" title="공부 재료(교재·인강·문제) 24.8%"><i class="c-r" style="width:84.9%"></i></span><span class="v">24.8% <small>190건</small></span><span class="l">무엇을 언제 할지</span><span class="t" title="무엇을 언제 할지 15.3%"><i class="c-r" style="width:52.4%"></i></span><span class="v">15.3% <small>117건</small></span><span class="l">내 성적으로 어디까지</span><span class="t" title="내 성적으로 어디까지 14.9%"><i class="c-r" style="width:51.0%"></i></span><span class="v">14.9% <small>114건</small></span><span class="l">의견·불만 표현</span><span class="t" title="의견·불만 표현 11.4%"><i class="c-r" style="width:39.0%"></i></span><span class="v">11.4% <small>87건</small></span><span class="l">불안 해소</span><span class="t" title="불안 해소 5.6%"><i class="c-r" style="width:19.2%"></i></span><span class="v">5.6% <small>43건</small></span><span class="l">내신 전략</span><span class="t" title="내신 전략 3.9%"><i class="c-r" style="width:13.4%"></i></span><span class="v">3.9% <small>30건</small></span><span class="l">재수 여부 판단</span><span class="t" title="재수 여부 판단 3.4%"><i class="c-r" style="width:11.6%"></i></span><span class="v">3.4% <small>26건</small></span></div><p class="note">뉴스·강사 글을 뺀 개인 글 765건 가운데 각 요구가 드러난 글의 비율입니다. 뚜렷한 요구가 없는 글(정보 공유 등)은 17.4%입니다.</p></div>
+<div class="qs grid2"><figure class="q"><p>“확정된 거랑 아직 안 정해진 게 섞여서 돌아다니고 있습니다”</p><footer>수만휘 · 작성자 미상 · 2026-08</footer></figure><figure class="q"><p>“통사를 어케 공부해야될지 막막해서 질문 남겨요”</p><footer>수만휘 · 고2 학생 · 2026-09</footer></figure></div>
+
+<h3>세대마다 원하는 것이 다릅니다</h3>
+<p>첫 개편 수능을 치를 현 고2는 제도 정보(40.4%)와 “어디까지 가능한가”(20.3%)를 묻습니다. 한 해 뒤인 현 고1·중3은 절반 이상(52.5%)이 공부 재료를 찾습니다. 재수나 마지막 구수능을 이야기하는 글은 불안이 62.8%로 가장 높고, 21.5%가 재수를 할지 말지 고민합니다. 학부모는 공부 재료(36.4%)와 공부 순서(31.8%)를 가장 많이 묻습니다.</p>
+<div class="chart"><div class="grid2"><div class="card"><h4 style="margin:0 0 4px;font-size:16px">첫 개편 수능 세대(현 고2)</h4><p class="sub" style="margin:0 0 10px">개인 글 394건 · 불안 44.7%</p><div class="hb"><span class="l">제도 정보</span><span class="t" title="제도 정보 40.4%"><i class="c-r" style="width:67.3%"></i></span><span class="v">40.4%</span><span class="l">무엇을 언제</span><span class="t" title="무엇을 언제 20.3%"><i class="c-r" style="width:33.8%"></i></span><span class="v">20.3%</span><span class="l">어디까지 가능</span><span class="t" title="어디까지 가능 20.3%"><i class="c-r" style="width:33.8%"></i></span><span class="v">20.3%</span><span class="l">공부 재료</span><span class="t" title="공부 재료 18.5%"><i class="c-r" style="width:30.8%"></i></span><span class="v">18.5%</span></div></div><div class="card"><h4 style="margin:0 0 4px;font-size:16px">그다음 세대(현 고1·중3)</h4><p class="sub" style="margin:0 0 10px">개인 글 120건 · 불안 37.5%</p><div class="hb"><span class="l">공부 재료</span><span class="t" title="공부 재료 52.5%"><i class="c-r" style="width:87.5%"></i></span><span class="v">52.5%</span><span class="l">무엇을 언제</span><span class="t" title="무엇을 언제 18.3%"><i class="c-r" style="width:30.5%"></i></span><span class="v">18.3%</span><span class="l">불안 해소</span><span class="t" title="불안 해소 12.5%"><i class="c-r" style="width:20.8%"></i></span><span class="v">12.5%</span><span class="l">어디까지 가능</span><span class="t" title="어디까지 가능 10.8%"><i class="c-r" style="width:18.0%"></i></span><span class="v">10.8%</span></div></div><div class="card"><h4 style="margin:0 0 4px;font-size:16px">재수·마지막 구수능 관련</h4><p class="sub" style="margin:0 0 10px">개인 글 121건 · 불안 62.8%</p><div class="hb"><span class="l">제도 정보</span><span class="t" title="제도 정보 39.7%"><i class="c-r" style="width:66.2%"></i></span><span class="v">39.7%</span><span class="l">어디까지 가능</span><span class="t" title="어디까지 가능 24.8%"><i class="c-r" style="width:41.3%"></i></span><span class="v">24.8%</span><span class="l">재수 여부</span><span class="t" title="재수 여부 21.5%"><i class="c-r" style="width:35.8%"></i></span><span class="v">21.5%</span><span class="l">무엇을 언제</span><span class="t" title="무엇을 언제 19.8%"><i class="c-r" style="width:33.0%"></i></span><span class="v">19.8%</span></div></div><div class="card"><h4 style="margin:0 0 4px;font-size:16px">학부모</h4><p class="sub" style="margin:0 0 10px">개인 글 44건 · 불안 56.8%</p><div class="hb"><span class="l">공부 재료</span><span class="t" title="공부 재료 36.4%"><i class="c-r" style="width:60.7%"></i></span><span class="v">36.4%</span><span class="l">무엇을 언제</span><span class="t" title="무엇을 언제 31.8%"><i class="c-r" style="width:53.0%"></i></span><span class="v">31.8%</span><span class="l">제도 정보</span><span class="t" title="제도 정보 22.7%"><i class="c-r" style="width:37.8%"></i></span><span class="v">22.7%</span><span class="l">불안 해소</span><span class="t" title="불안 해소 15.9%"><i class="c-r" style="width:26.5%"></i></span><span class="v">15.9%</span></div></div></div></div>
+
+<h3>교재 고르기는 담담하지만, 평가 방식과 공부 순서는 불안합니다</h3>
+<p>교재·인강을 다룬 글에서 불안이 드러난 비율은 19.1%, 통합사회·통합과학은 25.0%입니다. 반면 정보 혼란(70.6%), 마지막 구수능·재수 부담(66.1%), 정시 학생부 반영(61.8%), 학습 계획(58.6%)에서는 절반 이상이 불안을 드러냅니다. 현역 전형·N수 제한은 불안 49.1%에 더해 32.1%가 제도를 비판합니다.</p>
+<div class="chart"><div class="hb"><span class="l hi">정보 혼란</span><span class="t" title="정보 혼란 70.6%"><i class="c-r" style="width:70.6%"></i></span><span class="v">70.6% <small>51건</small></span><span class="l hi">마지막 구수능·재수 부담</span><span class="t" title="마지막 구수능·재수 부담 66.1%"><i class="c-r" style="width:66.1%"></i></span><span class="v">66.1% <small>62건</small></span><span class="l hi">정시 학생부 반영</span><span class="t" title="정시 학생부 반영 61.8%"><i class="c-r" style="width:61.8%"></i></span><span class="v">61.8% <small>152건</small></span><span class="l hi">학습 계획</span><span class="t" title="학습 계획 58.6%"><i class="c-r" style="width:58.6%"></i></span><span class="v">58.6% <small>133건</small></span><span class="l">현역 전형·N수 제한</span><span class="t" title="현역 전형·N수 제한 49.1%"><i class="c-n" style="width:49.1%"></i></span><span class="v">49.1% <small>53건</small></span><span class="l">내신 5등급제</span><span class="t" title="내신 5등급제 45.7%"><i class="c-n" style="width:45.7%"></i></span><span class="v">45.7% <small>92건</small></span><span class="l">수능 최저</span><span class="t" title="수능 최저 44.4%"><i class="c-n" style="width:44.4%"></i></span><span class="v">44.4% <small>45건</small></span><span class="l">대학별 전형</span><span class="t" title="대학별 전형 39.8%"><i class="c-n" style="width:39.8%"></i></span><span class="v">39.8% <small>206건</small></span><span class="l">국어·수학 공통화</span><span class="t" title="국어·수학 공통화 30.8%"><i class="c-n" style="width:30.8%"></i></span><span class="v">30.8% <small>91건</small></span><span class="l">통합사회·통합과학</span><span class="t" title="통합사회·통합과학 25.0%"><i class="c-n" style="width:25.0%"></i></span><span class="v">25.0% <small>336건</small></span><span class="l">교재·인강</span><span class="t" title="교재·인강 19.1%"><i class="c-n" style="width:19.1%"></i></span><span class="v">19.1% <small>230건</small></span></div><p class="note">각 주제를 다룬 개인 글 가운데 불안·혼란이 드러난 글의 비율입니다. 개인 글 전체 평균은 36.1%입니다.</p></div>
+<div class="qs grid2"><figure class="q"><p>“대학이 갑자기 출결을 반영하도록 전형을 변경하는 경우가 있을까요?”</p><footer>수만휘 · 고2 학생 · 2026-09</footer></figure><figure class="q"><p>“수능 + 내신 + 과목 선택 + 세특·학생부를 함께 관리해야 하는 입시가 되는 것 같아요”</p><footer>수만휘 · 학부모 · 2026-08</footer></figure></div>
+
+<h3>공부 환경을 찾는 글은 아직 적습니다</h3>
+<p>학원·기숙 같은 공부 환경을 원한다는 글은 개인 글의 2.4%(18건)이고, 개편 여론에서 기숙학원을 언급한 글은 5건, 재종·관리형·독학재수를 언급한 글은 10건입니다. 환경을 묻는 글도 “통합과학에 학원이 꼭 필요한가”, “재종과 독재 중 어디로 가나”처럼 과목이나 재수 방식의 문제로 나옵니다.</p>
+<div class="qs grid2"><figure class="q"><p>“통합과학 내신대비에는 학원이 꼭 필요한지 궁금합니다”</p><footer>수만휘 · 고1 학생 · 2026-03</footer></figure><figure class="q"><p>“소규모 재종으로 가는게 좋을까요 아님 독재를 가는게 좋을까요?”</p><footer>수만휘 · 고2 학생 · 2026-03</footer></figure></div>
+</section>
+
+<section class="part x" id="p3"><div class="no">3</div><h2>두 니즈를 겹쳐 보면</h2>
+<p class="sub">두 자료의 건수는 비교하지 않고, 각 자료 안의 비율만 나란히 놓았습니다</p>
+
+<h3>원하는 것의 층위가 다릅니다: 기숙은 ‘어디서’, 개편은 ‘무엇을’</h3>
+<div class="tscroll"><table class="tbl"><thead><tr><th>축</th><th>기숙학원 여론</th><th>개편 여론</th><th>겹쳐 보면</th></tr></thead><tbody><tr><td class="">무엇을 원하나</td><td class="">관리·자습·수업·비용 — 공부 <strong>환경</strong></td><td class="">제도 정보·공부 재료·순서 — 공부 <strong>내용</strong></td><td class="">기숙 선택 기준 상위가 모두 환경인데, 개편 여론에서 환경 요구는 2.4%</td></tr><tr><td class="">무엇이 불안한가</td><td class="">다니면서 겪는 멘탈(불만률 79.6%)</td><td class="">고르기 전의 평가 방식(정시 학생부 불안 61.8%)</td><td class="">기숙 불안은 입소 뒤에, 개편 불안은 결정 전에 생깁니다</td></tr><tr><td class="">누가 말하나</td><td class="">학부모 6.6% → 36.6%</td><td class="">학부모 44건, 공부 환경 요구 13.6%(네 집단 중 최고)</td><td class="">학부모가 두 니즈를 잇는 사람입니다</td></tr><tr><td class="">공부 재료</td><td class="">콘텐츠·모의고사: 선택 기준 48건, 충족률 57.1% / 최상위 비교 기준 1위</td><td class="">공부 재료 24.8%, 현 고1·중3은 52.5%</td><td class="">개편으로 콘텐츠의 무게가 커지는데, 기숙 시장에서는 충족률이 평균 아래입니다</td></tr></tbody></table></div>
+
+<h3>두 니즈가 만나는 곳은 세 군데입니다</h3>
+<div class="meet"><h4>① 학부모 — 결정권자가 개편 불안을 함께 안고 옵니다</h4>
+<p>기숙 여론에서 학부모 글은 6.6%에서 36.6%로 늘었고, 학부모 글이 가장 많이 다루는 주제는 관리·담임(20.1%)입니다. 개편 여론의 학부모는 공부 재료(36.4%)와 공부 순서(31.8%)를 묻고, 공부 환경을 찾는 비율(13.6%)이 이 네 집단 가운데 가장 높습니다(44건 중 6건).</p>
+<figure class="q"><p>“1년6개월 장기계획을 짜야할것 같은데ㅜㅜ”</p><footer>수만휘 · 학부모 · 2026-07</footer></figure></div>
+<div class="meet"><h4>② 방학 기숙 — 개편 세대가 기숙 여론에 나타나는 거의 유일한 통로입니다</h4>
+<p>윈터스쿨 글 734건 중 26.7%가 고1·고2·중3의 글이고, 학부모 글이 44.4%입니다. 이 세대는 “5등급제 내신은 좋은데 모의고사가 약하다”며 방학 기숙을 찾습니다. 사례가 적어 비율로 말할 단계는 아닙니다.</p>
+<div class="qs grid2"><figure class="q"><p>“내신은 1~2등급 나오지만(5등급제) 모의고사는 4~5등급 나와요”</p><footer>수만휘 · 고1·2 · 2026-05</footer></figure><figure class="q"><p>“5등급제 기준 내신은 1.5정도되고 모고는 영어 3제외 다른과목 1~2정도 왔다갔다합니다”</p><footer>수만휘 · 고1·2 · 2026-05</footer></figure></div></div>
+<div class="meet"><h4>③ 관리의 의미 — 생활 통제에서 ‘공부 순서를 짜 주는 일’까지</h4>
+<p>기숙 여론의 1순위 요구는 관리이고, 개편 여론에서는 “무엇을 언제 할지”가 15.3%(학부모 31.8%, 현 고2 20.3%)이며 학습 계획을 다룬 글의 58.6%가 불안합니다. 두 결과를 겹치면, 개편 이후의 관리는 생활을 통제하는 일뿐 아니라 바뀐 과목의 공부 순서를 짜 주는 일까지 요구받을 가능성이 있습니다. 이 문장은 두 비율을 겹친 해석이고, 한 글 안에서 둘을 함께 요구한 사례를 센 것은 아닙니다.</p></div>
+
+<h3>아직 보이지 않는 것도 있습니다</h3>
+<p><strong>마지막 구수능 때문에 기숙 재수 수요가 늘었다는 신호는 없습니다.</strong> 같은 기간으로 맞추고 학년을 밝힌 글만 보면 재수생 글의 비율은 해마다 61.0~73.1% 사이에서 움직일 뿐 2027학년도(70.7%)에 튀지 않았습니다. 개편 여론에서 재수를 이야기하는 글은 아직 ‘할까 말까’를 묻는 단계이고, 불안이 62.8%로 높습니다.</p>
+<details><summary>학년도별 재수생 글 비율</summary><div class="tscroll"><table class="tbl"><thead><tr><th>학년도(12/1~9/23)</th><th>학년을 밝힌 글</th><th>그중 재수생 글</th></tr></thead><tbody><tr><td class="">2023학년도</td><td class="n">685</td><td class="n">71.1%</td></tr><tr><td class="">2024학년도</td><td class="n">527</td><td class="n">73.1%</td></tr><tr><td class="">2025학년도</td><td class="n">584</td><td class="n">68.0%</td></tr><tr><td class="">2026학년도</td><td class="n">708</td><td class="n">61.0%</td></tr><tr><td class="">2027학년도</td><td class="n">1,179</td><td class="n">70.7%</td></tr></tbody></table></div></details>
+<figure class="q"><p>“내년 수능에 n수생들이 많이 들어올까요? 그리고 28수능은 n수생들이 더 유리할까요??”</p><footer>수만휘 · 고2 학생 · 2026-06</footer></figure>
+<p style="margin-top:14px"><strong>기숙 여론 안에서 개편을 직접 이야기한 글도 10여 건뿐입니다.</strong> 개편 불안이 아직 “어떤 기숙학원이 개편에 맞나”라는 질문으로 옮겨 오지 않았습니다.</p>
+
+<h3>정리하면</h3>
+<p class="lead">기숙학원 시장은 여전히 관리·자습·비용이라는 환경의 질로 움직이고, 개편 여론은 정보와 공부 재료라는 내용의 불확실성으로 움직입니다. 둘은 학부모, 방학 기숙, 공부 순서를 짜 주는 관리에서 만나기 시작했지만, 개편 불안이 기숙 선택의 기준으로 번졌다는 증거는 아직 없습니다.</p>
+</section>
+
+<section class="part" id="m">
+<h3>이 분석은 어떤 자료로 만들었나</h3>
+<div class="grid2" style="margin-top:12px">
+<div class="card"><span class="tag t-g">기숙학원 여론</span>
+<p style="margin-top:10px">오르비·수만휘·로물콘·다음·구글·유튜브·네이버(지식iN·블로그·뉴스) 8개 채널에서 '기숙'이 들어간 글 14,894건(게시일 2026-09-23까지)을 모았습니다. AI가 문서마다 문장을 읽고 판정 기준서에 따라 관련도·광고·작성자·선택 기준·불만을 기록했고, 기숙학원과 관련된 9,636건 중 광고를 뺀 <strong>8,014건</strong>을 여론으로 썼습니다. 무작위 120건 독립 재판정에서 광고 여부는 94.2% 일치했습니다(κ=0.87).</p></div>
+<div class="card"><span class="tag t-r">2028 수능 개편 여론</span>
+<p style="margin-top:10px">수만휘·오르비·지식iN·다음·구글·유튜브 6개 채널에서 2025-09~2026-09에 올라온 개편 관련 글 1,243건(댓글 5,047개)을 모았습니다. 이번에 기준서를 새로 만들어 문서마다 판정했고, 개편과 관련된 1,043건 중 홍보 171건을 뺀 <strong>872건</strong>을 여론으로, 여기서 뉴스·강사 글을 뺀 <strong>765건</strong>을 니즈 계산에 썼습니다. 무작위 120건을 결과를 보지 못한 별도 판정자가 다시 판정했고, 관련도 95.8%(κ=0.85), 홍보 여부 97.5%(κ=0.92)가 일치했고, 니즈가 하나 이상 겹친 글이 95.9%였습니다.</p></div>
+</div>
+<h3 style="margin-top:28px">읽을 때 주의할 점</h3>
+<ul>
+<li><strong>문서 수는 사람 수나 시장 규모가 아닙니다.</strong> 한 사람이 여러 글을 쓸 수 있고 채널마다 수집량이 다릅니다.</li>
+<li><strong>두 자료는 기간·채널·수집 방식이 달라 건수를 서로 비교하지 않았습니다.</strong> 각 자료 안에서의 비율만 나란히 놓았습니다.</li>
+<li>학년도 비교는 모두 12월 1일~9월 23일 같은 기간으로 맞췄습니다. 2027학년도 자료가 9월 23일까지만 있기 때문입니다.</li>
+<li>2028 여론의 월별 증가는 최근 글이 더 많이 수집된 영향일 수 있어 관심 증가로 해석하지 않았습니다.</li>
+<li>학부모 개편 글은 44건으로 적습니다. 방향을 보는 데만 쓰십시오.</li>
+<li>개편 자료 중 다음 75건은 제목만, 지식iN 96건은 질문 제목 위주로 수집돼 판정 근거가 얕습니다. 니즈 비율은 본문이 있는 수만휘·오르비 글이 대부분을 차지합니다. 월별 수치에서는 날짜 칸이 수집일인 구글 글을 뺐습니다.</li>
+<li>오르비 공개 검색을 따로 표본 조사한 어사이드 보고서도 같은 관심사(새 교육과정 공부 자료·과목 선택, 정시 학생부 반영, N수생 지원 자격, 확정안과 장기 논의의 혼재)를 기록해 판정 결과와 방향이 같았습니다.</li>
+
+</ul></section>
+<footer class="doc">자료: 기숙학원 여론 14,894건(8개 채널, 2026-09-23까지) · 2028 수능 개편 여론 1,243건(6개 채널, 2025-09~2026-09) · 판정: 클로드 문서별 판정(기숙 기준서 v2, 개편 기준서 v1) · 작성: Claude</footer>
+</main></div></body></html>
