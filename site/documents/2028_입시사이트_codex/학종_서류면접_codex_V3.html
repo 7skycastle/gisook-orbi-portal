@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2028 수시 학종의 학생부 평가역량, 2027·2028학년도 변화와 대학·캠퍼스 44곳의 선발 기준을 한 페이지에서 확인합니다.">
+  <title>2028 수시 학생부종합전형 흐름 | 2028 대입</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    @font-face {
+      font-family: "Noto Sans KR Numbers";
+      src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-kr@5.2.10/files/noto-sans-kr-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+      unicode-range: U+0030-0039;
+    }
+    :root {
+      color-scheme: light;
+      font: 16px/1.55 "Noto Sans KR Numbers", Pretendard, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      --page: #f8fafc;
+      --paper: #fff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #174b99;
+      --line: #dbe3ee;
+      --light-blue: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+    a { color: var(--blue); text-underline-offset: .16em; }
+    a:hover { color: #102d65; }
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100% - 2rem, 1260px); margin-inline: auto; }
+    .site-head { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; min-height: 60px; flex-wrap: wrap; padding-block: .4rem; }
+    .site-head a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 700; }
+    .site-head .brand { font-size: 1.125rem; text-decoration: none; color: var(--ink); font-weight: 850; }
+    main { padding-block: 1.4rem 2.5rem; }
+    h1, h2, h3, p, dl, ul, ol { margin-block: 0; }
+    .intro { padding: clamp(1.05rem, 3.8vw, 2.3rem); border: 1px solid #d4e3fb; border-radius: .8rem; background: linear-gradient(112deg, #eaf2ff, #f6f9ff 75%); }
+    .intro .label { color: var(--blue); font-weight: 750; font-size: .9rem; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.85rem); line-height: 1.17; letter-spacing: -.045em; margin-block: .3rem .65rem; }
+    h2 { font-size: clamp(1.22rem, 2.2vw, 1.55rem); letter-spacing: -.025em; line-height: 1.35; }
+    h3 { font-size: 1rem; line-height: 1.4; }
+    .intro p:not(.label) { color: #354e73; max-width: 54ch; }
+    .jump-nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: .55rem .15rem; }
+    .jump-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 720; }
+    .panel { margin-top: 1.1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); scroll-margin: 1rem; }
+    .panel > header { display: block; padding: .8rem 1rem; border-bottom: 1px solid var(--line); border-radius: .75rem .75rem 0 0; background: #f0f5fc; }
+    .panel-body { padding: 1rem; }
+    .subtext { color: var(--muted); font-size: .91rem; }
+    .tips, .record-grid, .examples { display: grid; gap: .65rem; margin-top: .7rem; }
+    .tips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .record-grid, .examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .note-card { padding: .8rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--page); }
+    .note-card p { margin-top: .25rem; color: var(--muted); font-size: .9rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .8rem; }
+    .legend div { display: flex; flex-wrap: wrap; gap: 0 .4rem; align-items: baseline; }
+    .legend dt { font-size: .85rem; font-weight: 750; color: var(--blue); }
+    .legend dd { margin: 0; color: var(--muted); font-size: .84rem; }
+    .filter { display: grid; grid-template-columns: minmax(13rem, 1.5fr) repeat(2, minmax(9rem, 1fr)) auto; gap: .65rem; align-items: end; margin-top: .85rem; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--page); }
+    .filter label { display: grid; gap: .2rem; min-width: 0; color: #334155; font-size: .83rem; font-weight: 720; }
+    .filter input, .filter select, .filter button { min-width: 0; width: 100%; min-height: 44px; padding: .35rem .55rem; border: 1px solid #96aac6; border-radius: .4rem; background: var(--paper); color: var(--ink); font: inherit; }
+    .filter button { padding-inline: .8rem; color: var(--blue); cursor: pointer; font-weight: 730; }
+    .filter button:hover { background: #e1edff; }
+    #result-count { margin-top: .55rem; color: var(--blue); font-weight: 700; font-size: .88rem; }
+    .empty { margin-top: .65rem; padding: 1rem; background: var(--page); border: 1px solid var(--line); border-radius: .45rem; }
+    .region { margin-top: .9rem; }
+    .region h3 { margin-bottom: .35rem; color: #173763; }
+    .region h3 span { margin-left: .32rem; font-size: .86rem; color: var(--muted); }
+    .table-wrap { border: 1px solid var(--line); border-radius: .45rem; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
+    thead { background: #f2f6fc; color: #223a5b; }
+    th, td { padding: .6rem .65rem; text-align: left; vertical-align: top; }
+    tbody tr { border-top: 1px solid var(--line); }
+    tbody th { color: #173763; }
+    tr:nth-child(even) { background: #f8fafd; }
+    .school-table col:first-child { width: 12%; }
+    .school-table col:nth-child(2) { width: 26%; }
+    .school-table col:nth-child(3) { width: 33%; }
+    .school-table col:nth-child(4) { width: 29%; }
+    .school-table td p + p { margin-top: .45rem; }
+    .school-table td a { font-size: .82rem; }
+    .pill { display: inline-block; padding: .05rem .35rem; border-radius: .25rem; margin-top: .3rem; background: var(--light-blue); color: var(--blue); font-size: .7rem; font-weight: 700; white-space: normal; }
+    .breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .7rem 0 .35rem; }
+    .breakdown div { border: 1px solid var(--line); border-radius: .5rem; padding: .55rem .65rem; }
+    .breakdown dt { color: #334155; font-size: .84rem; font-weight: 650; }
+    .breakdown dd { margin: 0; color: var(--blue); font-size: 1.25rem; font-weight: 800; }
+    .extra { margin-top: .85rem; border: 1px solid var(--line); border-radius: .5rem; }
+    .extra summary { cursor: pointer; padding: .62rem .75rem; color: var(--blue); font-weight: 750; }
+    .extra > div { padding: 0 .75rem .75rem; }
+    .extra ul { padding-inline-start: 1.2rem; font-size: .9rem; }
+    .extra li + li { margin-top: .35rem; }
+    .course-table th:first-child { width: 23%; }
+    .course-table th:nth-child(2) { width: 27%; }
+    .checklist { padding-inline-start: 1.35rem; }
+    .checklist li + li { margin-top: .35rem; }
+    .source-list { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .5rem; font-size: .9rem; }
+    footer { padding: .8rem 0; border-top: 1px solid var(--line); background: var(--paper); color: var(--muted); font-size: .82rem; }
+    @media (max-width: 740px) {
+      .wrap { width: calc(100% - 1.25rem); }
+      .panel-body { padding: .72rem; }
+      .filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter label:first-child { grid-column: 1 / -1; }
+      .filter button { grid-column: 1 / -1; }
+      .tips, .examples, .record-grid, .breakdown { grid-template-columns: 1fr; }
+      .comparison-table table, .comparison-table tbody { display: block; }
+      .comparison-table colgroup { display: none; }
+      .comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .comparison-table tbody tr { display: block; padding: .2rem 0 .45rem; }
+      .comparison-table tbody tr:first-child { border-top: 0; }
+      .comparison-table tbody th, .comparison-table td { display: block; padding: .37rem .65rem; }
+      .comparison-table tbody th { width: auto; padding-top: .48rem; font-size: 1rem; }
+      .comparison-table td::before { content: attr(data-label); display: block; font-size: .77rem; font-weight: 760; color: #334e72; margin-bottom: .14rem; }
+      .pill { margin: 0 0 0 .3rem; vertical-align: middle; }
+    }
+    .analysis-panel > header { background: #eaf2ff; }
+    .analysis-lead { max-width: 76ch; font-size: .95rem; }
+    .analysis-subhead { margin-top: 1.15rem; color: #173763; }
+    .analysis-table-wrap { margin-top: .75rem; }
+    .competency-table thead th:first-child, .year-table thead th:first-child { width: 22%; }
+    .year-table td[data-label="2028학년도"] { background: #eff6ff; }
+    .year-source { display: block; width: fit-content; margin-top: .22rem; font-weight: 500; font-size: .78rem; }
+    .analysis-note { margin-top: .7rem; font-size: .85rem; color: var(--muted); }
+    .analysis-findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .55rem; }
+    .overview-filter { grid-template-columns: minmax(12rem, 1.5fr) minmax(8rem, 1fr) auto; }
+    .result-label { margin-top: .55rem; color: var(--blue); font-weight: 700; font-size: .88rem; }
+    .overview-table thead th:first-child { width: 22%; }
+    .detail-reference { margin-top: 1.1rem; scroll-margin: 1rem; }
+    .detail-reference > summary { padding: .8rem 1rem; background: var(--paper); color: var(--blue); border: 1px solid var(--line); border-radius: .65rem; cursor: pointer; font-size: 1rem; font-weight: 750; }
+    .detail-reference > summary:hover { background: var(--light-blue); }
+    @media (max-width: 740px) {
+      .analysis-findings { grid-template-columns: 1fr; }
+      .overview-filter { grid-template-columns: minmax(0, 1fr) auto; }
+      .overview-filter button { grid-column: auto; }
+      .year-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .15rem .4rem; padding: .3rem .35rem .48rem; }
+      .year-table tbody th { grid-column: 1 / -1; font-size: .93rem; }
+      .year-table td { border-radius: .3rem; font-size: .83rem; }
+      .year-table tbody th, .year-table td { padding-inline: .36rem; }
+      .year-table tbody td[data-label="2027학년도"] { border: 1px solid var(--line); }
+      .year-table tbody td[data-label="2028학년도"] { border: 1px solid #d4e3fb; }
+      .overview-table td::before { content: none; }
+    }
+    @media print {
+      .site-head, .jump-nav, .filter, #result-count, footer { display: none; }
+      .wrap { width: 100%; }
+      .panel { border-color: #aaa; }
+      tbody tr { break-inside: avoid; }
+    }
+  </style>
+<style>.site-head a[aria-current='page']{background:#eff6ff;padding:.25rem .6rem;border-radius:6px;border:1px solid #93c5fd;}</style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./index_codex_V18.html" data-home-link>← 메인 화면(1~26)</a>
+      <a href="./index_codex_V18.html#section-unis" data-home-link>2. 수시 변화</a>
+      <a href="./상위권_codex_V2.html">19. 상위권</a>
+      <a href="./교과비교_codex_V2.html">20. 교과 비교</a>
+      <a href="./학종_서류면접_codex_V3.html" aria-current="page">21. 종합전형</a>
+      <a href="./2028_수시정시_진로융합선택_반영대학_비교_codex_V4.html">22. 진로·융합</a>
+      <a href="./index_codex_V18.html#section-susi-master" data-home-link>23. 수시 총괄</a>
+      <a href="./index_codex_V18.html#section-jeongsi-regional" data-home-link>24. 정시·지역인재</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>2028 수시 학생부종합전형의 흐름</h1>
+      <p>대학이 학생부에서 보는 기록, 2027학년도와 달라진 선발 방식, 대학·캠퍼스 44곳의 평가 기준을 한 페이지에서 비교하세요.</p>
+    </div>
+    <nav class="jump-nav" aria-label="학종 안내 목차">
+      <a href="#analysis">학생부 평가역량</a>
+      <a href="#year-comparison">2027·2028 비교</a>
+      <a href="#university-overview">대학 44곳 요약</a>
+      <a href="#universities">전형별 상세표</a>
+      <a href="#sources">자료 출처</a>
+    </nav>
+
+    <section class="panel analysis-panel" id="analysis" aria-labelledby="analysis-title">
+      <header><h2 id="analysis-title">AI 분석 · 학생부에서 보는 세 가지 역량</h2></header>
+      <div class="panel-body">
+        <p class="analysis-lead">학종은 학생부를 중심으로 성적, 과목을 선택하고 공부한 과정, 학교생활에서 맡은 역할을 함께 살핍니다. 어떤 기록에 더 무게를 두는지는 대학과 모집단위에 따라 다릅니다.</p>
+        <div class="table-wrap comparison-table analysis-table-wrap">
+          <table class="competency-table" aria-labelledby="analysis-title">
+            <thead><tr><th scope="col">평가역량</th><th scope="col">구체적으로 보는 내용</th><th scope="col">학생부에서 확인할 부분</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">학업역량</th>
+                <td data-label="구체적으로 보는 내용">교과 성취 수준과 변화, 수업 태도, 질문을 발전시켜 탐구하고 문제를 해결한 과정</td>
+                <td data-label="학생부에서 확인할 부분">교과 성적·성취도, 세부능력 및 특기사항(세특), 수업 참여와 교과 탐구 기록</td>
+              </tr>
+              <tr>
+                <th scope="row">진로역량</th>
+                <td data-label="구체적으로 보는 내용">지원 계열과 관련된 과목을 선택·이수한 노력과 성취, 관심 분야를 탐색한 경험</td>
+                <td data-label="학생부에서 확인할 부분">선택 과목과 이수 순서, 관련 과목의 성적과 세특, 진로활동·교과 탐구 기록</td>
+              </tr>
+              <tr>
+                <th scope="row">공동체역량</th>
+                <td data-label="구체적으로 보는 내용">협업과 소통, 나눔과 배려, 맡은 역할과 책임, 성실성과 규칙 준수</td>
+                <td data-label="학생부에서 확인할 부분">출결, 자율·동아리 등 창의적 체험활동, 공동 과제에서 맡은 역할, 행동특성 및 종합의견</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="analysis-note">학생부 항목은 세 역량을 읽어 볼 때 참고할 예시입니다. 대학별 실제 활용 항목과 반영 범위는 모집요강을 따릅니다.</p>
+
+        <h3 class="analysis-subhead">44곳을 비교하며 확인한 점</h3>
+        <div class="analysis-findings">
+          <article class="note-card">
+            <h3>과목 선택과 이수 과정도 평가합니다</h3>
+            <p>건국대·경희대는 관련 교과를 이수하려 한 노력과 성취도를 봅니다. 한양대 ERICA는 과목의 선택과 이수 순서, 수업·창의적 체험활동에서 이어 간 탐구까지 살핍니다.</p>
+          </article>
+          <article class="note-card">
+            <h3>자유전공은 탐색 과정에 주목합니다</h3>
+            <p>건국대·한성대는 일부 자유전공 모집단위에서 성장역량을, 경희대는 자기주도역량을 평가합니다. 숭실대 서류형과 부산대 일부 학종은 탐구역량에 큰 비중을 둡니다.</p>
+          </article>
+          <article class="note-card">
+            <h3>면접에서는 확인하는 내용이 달라집니다</h3>
+            <p>학생부 기반 면접은 기록에 나온 선택과 활동을 묻고, 제시문 기반 면접은 제시된 자료를 읽고 설명하는 과정 등을 봅니다. 가톨릭대 일부 추천 유형은 서류에서 학업, 면접에서 진로 비중이 가장 큽니다.</p>
+          </article>
+        </div>
+        <p class="analysis-note">비교한 대학·캠퍼스 44곳 중 13곳은 적어도 한 전형에서 학업·진로·공동체 명칭을 썼고, 6곳은 역량별 비율을 제시했습니다. 24곳은 서류 평가역량의 전체 명칭을 시행계획에 싣지 않았습니다.</p>
+        <p class="analysis-note">서류만으로 선발하는 전형에도 수능 최저가 붙을 수 있습니다. 서강대 일반Ⅱ와 충북대 학종Ⅱ가 그 예입니다.</p>
+      </div>
+    </section>
+
+    <section class="panel analysis-panel" id="year-comparison" aria-labelledby="year-comparison-title">
+      <header><h2 id="year-comparison-title">2027학년도 vs 2028학년도 · 학종의 변화</h2></header>
+      <div class="panel-body">
+        <p class="analysis-lead">전국 수시 학종 인원은 늘었습니다. 대학별로는 서류형을 없앤 곳과 새로 만든 곳이 모두 있어, 면접과 수능 최저의 변화는 지원 대학별로 확인해야 합니다.</p>
+        <div class="table-wrap comparison-table analysis-table-wrap">
+          <table class="year-table" aria-labelledby="year-comparison-title">
+            <thead><tr><th scope="col">비교 항목</th><th scope="col">2027학년도</th><th scope="col">2028학년도</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">전국 수시 학종 인원<a class="year-source" href="https://www.kcue.or.kr/_upload/news/2026/04/30/application_ea0382f8ef4d92cda46a7e015aec3fef.pdf#page=6" target="_blank" rel="noopener noreferrer">대교협 모집계획</a></th><td data-label="2027학년도">81,931명. 전체 대입 모집인원의 23.7%.</td><td data-label="2028학년도">84,704명으로 2,773명 증가. 전체 대입 모집인원의 24.3%.</td></tr>
+              <tr><th scope="row">고교 내신·과목 선택<a class="year-source" href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=97551&amp;lev=0&amp;m=020402&amp;opType=N&amp;s=moe" target="_blank" rel="noopener noreferrer">교육부 개편 확정안</a></th><td data-label="2027학년도">2015 개정 교육과정. 내신 석차등급은 9등급 체계.</td><td data-label="2028학년도">2022 개정 교육과정 첫 적용. 석차등급을 산출하는 과목은 5등급 체계. 과목 선택과 이수 내역은 새 교육과정에 따라 읽습니다.</td></tr>
+              <tr><th scope="row">수능 최저에 쓰는 영역<a class="year-source" href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=97551&amp;lev=0&amp;m=020402&amp;opType=N&amp;s=moe" target="_blank" rel="noopener noreferrer">교육부 개편 확정안</a></th><td data-label="2027학년도">국어·수학 선택과목과 사회·과학탐구 선택과목이 있는 수능.</td><td data-label="2028학년도">국어·수학 선택과목을 없애고 일반 탐구 응시자는 통합사회·통합과학을 모두 봅니다. 최저에 어떤 영역을 쓰는지는 전형별로 다릅니다.</td></tr>
+              <tr><th scope="row">서울대<a class="year-source" href="https://admission.snu.ac.kr/undergraduate/notice?bbsidx=168854&amp;md=v" target="_blank" rel="noopener noreferrer">서울대 시행계획</a></th><td data-label="2027학년도">지역균형에 수능 최저를 적용. 일반전형은 모집단위별 면접·구술고사를 실시.</td><td data-label="2028학년도">지역균형 수능 최저 폐지. 일반전형에 역량평가 면접 도입. 모집단위별 면접 방식은 따로 확인해야 합니다.</td></tr>
+              <tr><th scope="row">연세대 서울<a class="year-source" href="https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf#page=5" target="_blank" rel="noopener noreferrer">연세대 시행계획</a></th><td data-label="2027학년도">활동우수형 2단계의 면접은 40%. 국제형과 국제인재를 별도로 운영.</td><td data-label="2028학년도">종합인재형과 탐구인재형 등으로 개편. 2단계 면접은 종합인재형 30%, 탐구인재형 40%.</td></tr>
+              <tr><th scope="row">한양대 서울<a class="year-source" href="https://go.hanyang.ac.kr/web/notice/notice_view.do?bn=20977" target="_blank" rel="noopener noreferrer">한양대 시행계획</a></th><td data-label="2027학년도">서류형·추천형·면접형을 운영.</td><td data-label="2028학년도">서류형 폐지, 추천형을 학업형으로 개편. 학업형은 학생부종합평가 100%에 수능 최저를 적용하고, 별도 면접형은 모집단위를 확대합니다.</td></tr>
+              <tr><th scope="row">서울시립대<a class="year-source" href="https://admission.uos.ac.kr/admissionNew/noticeBoard/view.do?list_id=OB1&amp;menuid=2002004001000000000&amp;seq=1300&amp;sort=1" target="_blank" rel="noopener noreferrer">서울시립대 시행계획</a></th><td data-label="2027학년도">학생부종합Ⅰ 면접형과 학생부종합Ⅱ 서류형을 운영.</td><td data-label="2028학년도">학생부종합Ⅱ 서류형 폐지. 주요 학종은 2단계에서 서류 50%와 면접 50%를 반영합니다.</td></tr>
+              <tr><th scope="row">인천대<a class="year-source" href="https://admission.inu.ac.kr/detail.do?board_seq=15193&amp;categoryid=47&amp;menuurl=qbbQ7Q9VDvDLfHUEghb13w%3D%3D&amp;pageNo=1&amp;userpwd=" target="_blank" rel="noopener noreferrer">인천대 시행계획</a></th><td data-label="2027학년도">자기추천은 2단계에서 1단계 성적 70%와 면접 30%를 반영.</td><td data-label="2028학년도">자기추천 면접형의 면접 비중이 40%로 상승. 자유전공학부에는 서류 100%인 자기추천 서류형을 신설합니다.</td></tr>
+              <tr><th scope="row">숭실대<a class="year-source" href="https://iphak.ssu.ac.kr/upload/2028_plan.pdf" target="_blank" rel="noopener noreferrer">숭실대 시행계획 비교표</a></th><td data-label="2027학년도">SSU미래인재를 서류형과 면접형으로 나눠 운영. SW우수자를 별도로 선발.</td><td data-label="2028학년도">서류형·면접형의 선발 방식은 유지. SW우수자는 AI우수자로 이름을 변경합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="analysis-note">전국 인원은 대교협 시행계획 집계(정원 내·외 합계)입니다. 대학별 행은 학종 변화가 확인된 사례입니다. 2028학년도 세부 조건은 추후 최종 모집요강에서 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="panel analysis-panel" id="university-overview" aria-labelledby="university-overview-title">
+      <header><h2 id="university-overview-title">대학·캠퍼스 44곳은 무엇을 보고 뽑나</h2></header>
+      <div class="panel-body">
+        <p class="analysis-lead">대학이 밝힌 평가역량을 우선 담았습니다. 세부 역량을 공개하지 않은 곳은 확인 가능한 서류와 면접 방식으로 정리했습니다.</p>
+        <form class="filter overview-filter" id="overview-filter" role="search" aria-label="대학별 선발 요약 검색" hidden>
+          <label>대학명 검색 <input id="overview-query" type="search" autocomplete="off" placeholder="예시  한양대 ERICA"></label>
+          <label>지역
+            <select id="overview-region">
+              <option value="">전체 지역</option>
+              <option value="seoul">서울</option>
+              <option value="metro">경기·인천</option>
+              <option value="national">지방 거점국립대</option>
+            </select>
+          </label>
+          <button type="reset">초기화</button>
+        </form>
+        <p id="overview-count" class="result-label" aria-live="polite" hidden></p>
+        <p id="overview-empty" class="empty" hidden>검색 조건에 맞는 대학이 없습니다. 대학명이나 지역을 바꿔 보세요.</p>
+        <section class="region" data-overview-region="seoul" aria-labelledby="overview-seoul-title">
+          <h3 id="overview-seoul-title">서울 <span class="overview-region-count">29곳</span></h3>
+          <div class="table-wrap comparison-table analysis-table-wrap">
+            <table class="overview-table" aria-labelledby="overview-seoul-title">
+              <thead><tr><th scope="col">대학</th><th scope="col">선발에서 보는 것</th></tr></thead>
+              <tbody>
+                <tr data-school-name="건국대" data-school-aliases="건국대학교"><th scope="row">건국대</th><td data-label="선발에서 보는 것">학업·진로·공동체를 살핍니다. 자유전공은 자기주도성, 문제해결력, 경험의 폭을 성장역량으로 봅니다.</td></tr>
+                <tr data-school-name="경희대" data-school-aliases="경희대학교"><th scope="row">경희대</th><td data-label="선발에서 보는 것">학업과 공동체 기록에 더해 관련 과목 이수와 진로 탐색을 봅니다. 자유전공은 과목 선택과 탐색의 자기주도성을 살핍니다.</td></tr>
+                <tr data-school-name="고려대" data-school-aliases="고려대학교"><th scope="row">고려대</th><td data-label="선발에서 보는 것">서류만 보는 유형과 면접을 더하는 유형이 있습니다. 학생부 기반과 제시문 기반 면접을 구분해 운영합니다.</td></tr>
+                <tr data-school-name="광운대" data-school-aliases="광운대학교"><th scope="row">광운대</th><td data-label="선발에서 보는 것">서류만으로 선발하거나, 학생부 등 제출서류의 내용을 개별 면접에서 확인합니다.</td></tr>
+                <tr data-school-name="국민대" data-school-aliases="국민대학교"><th scope="row">국민대</th><td data-label="선발에서 보는 것">서류로 1단계를 선발하고 학생부 기반 면접으로 확인합니다. 전체 서류 평가항목은 시행계획에 나오지 않습니다.</td></tr>
+                <tr data-school-name="덕성여대" data-school-aliases="덕성여자대학교"><th scope="row">덕성여대</th><td data-label="선발에서 보는 것">서류만으로 선발하는 유형과 서류 심사 후 면접을 보는 유형을 운영합니다.</td></tr>
+                <tr data-school-name="동국대" data-school-aliases="동국대학교"><th scope="row">동국대</th><td data-label="선발에서 보는 것">학업과 전공 탐색을 학교생활충실도로 묶어 봅니다. 인성·사회성도 평가하며, 서류 기반 면접에서 전공적합성과 발전가능성 등을 살핍니다.</td></tr>
+                <tr data-school-name="동덕여대" data-school-aliases="동덕여자대학교"><th scope="row">동덕여대</th><td data-label="선발에서 보는 것">서류 선발과 면접 선발을 운영합니다. 개별 면접에서 전공 적성·소양과 인성 등을 확인합니다.</td></tr>
+                <tr data-school-name="명지대" data-school-aliases="명지대학교"><th scope="row">명지대</th><td data-label="선발에서 보는 것">서류는 학업·진로·공동체를 평가합니다. 학생부 기반 면접에서는 진로·공동체와 발전가능성을 살핍니다.</td></tr>
+                <tr data-school-name="삼육대" data-school-aliases="삼육대학교"><th scope="row">삼육대</th><td data-label="선발에서 보는 것">서류는 학업·진로·공동체를 살핍니다. 주요 유형은 면접을 더하며 신학 일부는 성경 필기평가도 봅니다.</td></tr>
+                <tr data-school-name="상명대" data-school-aliases="상명대학교"><th scope="row">상명대</th><td data-label="선발에서 보는 것">학업·진로·공동체 기록을 평가합니다. 인문·자연 등은 서류로 선발하고 일부 예체능은 학생부 기반 면접을 더합니다.</td></tr>
+                <tr data-school-name="서강대" data-school-aliases="서강대학교"><th scope="row">서강대</th><td data-label="선발에서 보는 것">서류로 선발합니다. 별도 과목 안내는 학업·공동체와 함께 진로를 탐색하고 필요한 과목에 도전한 과정을 성장가능성으로 설명합니다.</td></tr>
+                <tr data-school-name="서경대" data-school-aliases="서경대학교"><th scope="row">서경대</th><td data-label="선발에서 보는 것">2028학년도 시행계획에 학생부종합전형이 없습니다.</td></tr>
+                <tr data-school-name="서울과기대" data-school-aliases="서울과학기술대학교"><th scope="row">서울과기대</th><td data-label="선발에서 보는 것">서류와 서류 확인 면접에서 학업·진로·공동체를 함께 평가합니다.</td></tr>
+                <tr data-school-name="서울대" data-school-aliases="서울대학교"><th scope="row">서울대</th><td data-label="선발에서 보는 것">지역균형은 학생부를 바탕으로 면접합니다. 일반전형은 주로 제시문으로 사고력과 문제해결 과정을 살피며 모집단위별 방식이 다릅니다.</td></tr>
+                <tr data-school-name="서울시립대" data-school-aliases="서울시립대학교"><th scope="row">서울시립대</th><td data-label="선발에서 보는 것">서류는 학업·잠재·사회역량을 봅니다. 면접에서는 사고력, 문제해결, 의사소통 등을 확인합니다.</td></tr>
+                <tr data-school-name="서울여대" data-school-aliases="서울여자대학교"><th scope="row">서울여대</th><td data-label="선발에서 보는 것">서류만 보는 유형과 학생부에 적힌 내용을 제시문 없이 면접에서 확인하는 유형이 있습니다.</td></tr>
+                <tr data-school-name="성균관대" data-school-aliases="성균관대학교"><th scope="row">성균관대</th><td data-label="선발에서 보는 것">학생부만으로 뽑는 유형도 있고, 면접에서 인·적성이나 수학·과학 제시문 풀이를 확인하는 유형도 있습니다.</td></tr>
+                <tr data-school-name="성신여대" data-school-aliases="성신여자대학교"><th scope="row">성신여대</th><td data-label="선발에서 보는 것">학생부의 교과·비교과를 종합평가합니다. 일부 유형은 서류 심사 뒤 면접을 진행합니다.</td></tr>
+                <tr data-school-name="세종대" data-school-aliases="세종대학교"><th scope="row">세종대</th><td data-label="선발에서 보는 것">서류 선발과 학생부 기반 블라인드 면접을 운영합니다. 세부 평가항목은 수시 모집요강에서 안내할 예정입니다.</td></tr>
+                <tr data-school-name="숙명여대" data-school-aliases="숙명여자대학교"><th scope="row">숙명여대</th><td data-label="선발에서 보는 것">서류만으로 선발하는 유형과 서류로 1단계를 선발한 뒤 면접을 더하는 유형이 있습니다.</td></tr>
+                <tr data-school-name="숭실대" data-school-aliases="숭실대학교"><th scope="row">숭실대</th><td data-label="선발에서 보는 것">면접형 평가요소표에서는 진로역량, 서류형에서는 탐구역량의 비중이 가장 큽니다. 두 유형 모두 공동체역량을 평가합니다.</td></tr>
+                <tr data-school-name="연세대" data-school-aliases="연세대학교"><th scope="row">연세대</th><td data-label="선발에서 보는 것">서류로 1단계를 선발하고 주요 학종에서 제시문 기반 면접을 봅니다. 유형에 따라 면접 비중이 다릅니다.</td></tr>
+                <tr data-school-name="이화여대" data-school-aliases="이화여자대학교"><th scope="row">이화여대</th><td data-label="선발에서 보는 것">학업·진로·발전가능성을 봅니다. 면접형에서는 의사소통도 살피고 예체능은 관련 교내 활동을 평가합니다.</td></tr>
+                <tr data-school-name="중앙대" data-school-aliases="중앙대학교"><th scope="row">중앙대</th><td data-label="선발에서 보는 것">탐구와 계열 적합성을 중시하는 유형, 학업과 학교활동 속 균형 있는 성장을 살피는 유형이 있습니다. 해당 면접은 서류 기반입니다.</td></tr>
+                <tr data-school-name="한국외대" data-school-aliases="한국외국어대학교"><th scope="row">한국외대</th><td data-label="선발에서 보는 것">서류만으로 선발하는 유형과 제출서류 기반 개별 인·적성면접을 더하는 유형이 있습니다.</td></tr>
+                <tr data-school-name="한성대" data-school-aliases="한성대학교"><th scope="row">한성대</th><td data-label="선발에서 보는 것">학업과 공동체를 함께 봅니다. 일반 모집단위는 진로, 자율전공은 성장역량 비중이 가장 크며 서류로 선발합니다.</td></tr>
+                <tr data-school-name="한양대 서울" data-school-aliases="한양대학교 서울캠퍼스 한양대서울"><th scope="row">한양대 서울</th><td data-label="선발에서 보는 것">교육과정 이수의 충실도, 종합성취도와 핵심역량을 평가합니다. 면접형은 모집단위에 따라 학생부 또는 제시문을 씁니다.</td></tr>
+                <tr data-school-name="홍익대" data-school-aliases="홍익대학교"><th scope="row">홍익대</th><td data-label="선발에서 보는 것">주요 유형은 서류로 선발합니다. 서울 캠퍼스자율전공 면접형은 진로·소통역량과 서류에 적힌 내용을 확인합니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="region" data-overview-region="metro" aria-labelledby="overview-metro-title">
+          <h3 id="overview-metro-title">경기·인천 <span class="overview-region-count">9곳</span></h3>
+          <div class="table-wrap comparison-table analysis-table-wrap">
+            <table class="overview-table" aria-labelledby="overview-metro-title">
+              <thead><tr><th scope="col">대학</th><th scope="col">선발에서 보는 것</th></tr></thead>
+              <tbody>
+                <tr data-school-name="가천대" data-school-aliases="가천대학교"><th scope="row">가천대</th><td data-label="선발에서 보는 것">주요 유형은 서류로 1단계를 거친 뒤 면접을 더합니다. 면접 방식과 세부 평가요소는 시행계획에 나오지 않습니다.</td></tr>
+                <tr data-school-name="가톨릭대" data-school-aliases="가톨릭대학교"><th scope="row">가톨릭대</th><td data-label="선발에서 보는 것">학업·진로·공동체를 봅니다. 일부 추천 유형은 서류에서 학업 비중이 가장 크고 면접에서는 진로 비중이 가장 큽니다.</td></tr>
+                <tr data-school-name="경기대" data-school-aliases="경기대학교"><th scope="row">경기대</th><td data-label="선발에서 보는 것">주요 유형은 제출자료를 바탕으로 면접을 봅니다. 디자인비즈학부는 아이디어 스케치를 작성한 뒤 면접합니다.</td></tr>
+                <tr data-school-name="단국대" data-school-aliases="단국대학교"><th scope="row">단국대</th><td data-label="선발에서 보는 것">학업·진로·공동체를 평가하고 일부 광역모집은 자기주도성을 살핍니다. 학생부 기반 면접에서는 진로·발전가능성과 공동체를 봅니다.</td></tr>
+                <tr data-school-name="아주대" data-school-aliases="아주대학교"><th scope="row">아주대</th><td data-label="선발에서 보는 것">서류만 보는 유형과 서류 뒤 면접을 더하는 유형이 있습니다. 면접 방식과 세부 평가항목은 시행계획에 나오지 않습니다.</td></tr>
+                <tr data-school-name="인천대" data-school-aliases="인천대학교"><th scope="row">인천대</th><td data-label="선발에서 보는 것">서류에 적힌 내용을 개별 면접에서 확인하는 유형과 자유전공학부의 서류형을 운영합니다.</td></tr>
+                <tr data-school-name="인하대" data-school-aliases="인하대학교"><th scope="row">인하대</th><td data-label="선발에서 보는 것">서류로만 선발하는 유형과 서류 심사 뒤 면접을 더하는 유형을 운영합니다. 면접의 세부 기준은 시행계획에 나오지 않습니다.</td></tr>
+                <tr data-school-name="한국항공대" data-school-aliases="한국항공대학교"><th scope="row">한국항공대</th><td data-label="선발에서 보는 것">학생부의 과목 이수 현황과 내용을 살핍니다. 주요 유형은 서류 심사 뒤 블라인드 면접을 봅니다.</td></tr>
+                <tr data-school-name="한양대 ERICA" data-school-aliases="한양대학교 에리카캠퍼스 한양대에리카 한양대 ERICA"><th scope="row">한양대 ERICA</th><td data-label="선발에서 보는 것">성적과 수업 태도, 관련 과목의 선택·이수 순서, 협업 경험을 봅니다. 면접에서는 통합적 사고와 의사소통을 확인합니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="region" data-overview-region="national" aria-labelledby="overview-national-title">
+          <h3 id="overview-national-title">지방 거점국립대 <span class="overview-region-count">6곳</span></h3>
+          <div class="table-wrap comparison-table analysis-table-wrap">
+            <table class="overview-table" aria-labelledby="overview-national-title">
+              <thead><tr><th scope="col">대학</th><th scope="col">선발에서 보는 것</th></tr></thead>
+              <tbody>
+                <tr data-school-name="경북대" data-school-aliases="경북대학교 국립경북대"><th scope="row">경북대</th><td data-label="선발에서 보는 것">서류만으로 선발하는 유형과 개별 면접을 더하는 유형을 운영합니다. 일부 전형은 서류나 면접 점수가 일정 기준 미만이면 불합격입니다.</td></tr>
+                <tr data-school-name="부산대" data-school-aliases="부산대학교"><th scope="row">부산대</th><td data-label="선발에서 보는 것">학업·탐구·사회역량을 평가합니다. 면접형의 서류에서는 탐구역량 비중이 가장 큽니다.</td></tr>
+                <tr data-school-name="전남대" data-school-aliases="전남대학교"><th scope="row">전남대</th><td data-label="선발에서 보는 것">진로·학업·공동체를 평가합니다. 면접을 보는 유형은 학생부를 바탕으로 같은 역량을 살핍니다.</td></tr>
+                <tr data-school-name="전북대" data-school-aliases="전북대학교 전북대 전북국립대"><th scope="row">전북대</th><td data-label="선발에서 보는 것">서류에서는 학업과 진로를 가장 크게 봅니다. 면접은 진로와 발전가능성에 가장 높은 비중을 둡니다.</td></tr>
+                <tr data-school-name="충남대" data-school-aliases="충남대학교"><th scope="row">충남대</th><td data-label="선발에서 보는 것">서류 선발과 구술면접 선발이 있습니다. 구술면접에서는 학생부를 참고합니다.</td></tr>
+                <tr data-school-name="충북대" data-school-aliases="충북대학교 국립충북대"><th scope="row">충북대</th><td data-label="선발에서 보는 것">두 학종 유형 모두 서류로 선발합니다. 수능 최저는 두 유형 중 한 곳에 적용합니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <details class="detail-reference" id="reference-detail">
+      <summary>전형별 상세표와 반영 비율 보기</summary>
+    <section class="panel" id="reading" aria-labelledby="reading-title">
+      <header><h2 id="reading-title">평가표 읽는 법</h2></header>
+      <div class="panel-body">
+        <div class="tips">
+          <div class="note-card"><h3>전형명과 모집단위를 먼저 찾으세요</h3><p>건국대 KU자기추천은 학과·학부 모집에서 진로역량을, KU자유전공학부에서 성장역량을 평가합니다.</p></div>
+          <div class="note-card"><h3>비율이 어느 점수에 적용되는지 보세요</h3><p>경희대 네오르네상스 면접형의 최종 점수에서 면접은 30%입니다. 그 면접 점수는 인성과 전공적합성을 각각 50% 반영해 매깁니다.</p></div>
+          <div class="note-card"><h3>역량 아래의 세부 항목까지 읽으세요</h3><p>한양대 ERICA는 진로역량에서 전공 관련 과목의 선택과 이수 순서, 과목 성취도, 수업에서 이어 간 탐구를 살핍니다.</p></div>
+          <div class="note-card"><h3>면접 반영률과 질문 방식을 함께 보세요</h3><p>경기대 KGU학생부종합과 아주대 ACE 면접형은 2단계 면접이 30%입니다. 경기대는 제출자료로 질문하고, 아주대는 시행계획에 유형을 따로 적지 않았습니다.</p></div>
+        </div>
+        <dl class="legend">
+          <div><dt>미기재</dt><dd>시행계획에서 해당 항목을 확인하기 어렵습니다. 배점이 미기재인 경우 비중은 알 수 없습니다.</dd></div>
+          <div><dt>추후 안내</dt><dd>대학이 모집요강 등에서 상세 기준을 공개할 예정입니다.</dd></div>
+          <div><dt>면접 없음</dt><dd>해당 전형은 면접 없이 선발합니다.</dd></div>
+          <div><dt>학종 없음</dt><dd>해당 대학의 시행계획에 학생부종합전형이 없습니다.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="panel" id="universities" aria-labelledby="universities-title">
+      <header><h2 id="universities-title">대학·캠퍼스 44곳 비교</h2></header>
+      <div class="panel-body">
+        <p class="subtext">원문에 나온 대학과 전형을 모았습니다. 역량별 비율을 제시한 곳은 동국대·숭실대·한성대·가톨릭대·부산대·전북대입니다. 적용 전형과 단계는 대학별로 확인하세요.</p>
+        <form class="filter" id="school-filter" role="search" aria-label="대학·전형 검색" hidden>
+          <label>대학·전형·면접 검색 <input id="school-query" type="search" autocomplete="off" placeholder="예시  가톨릭대 학교장추천"></label>
+          <label>지역
+            <select id="region-filter">
+              <option value="">전체 지역</option>
+              <option value="seoul">서울</option>
+              <option value="metro">경기·인천</option>
+              <option value="national">지방 거점국립대</option>
+            </select>
+          </label>
+          <label>평가역량 공개 범위
+            <select id="disclosure-filter">
+              <option value="">전체</option>
+              <option value="weighted">역량별 비율 공개</option>
+              <option value="standard">세 역량 명칭 유지</option>
+              <option value="varies">전형·모집단위별 명칭 변경</option>
+              <option value="other">다른 명칭 사용</option>
+              <option value="missing">전체 명칭 미기재</option>
+              <option value="pending">추후 안내</option>
+              <option value="none">학종 없음</option>
+            </select>
+          </label>
+          <button type="reset">초기화</button>
+        </form>
+        <p id="result-count" aria-live="polite" hidden></p>
+        <p id="empty-result" class="empty" hidden>검색 조건에 맞는 대학이 없습니다. 검색어 또는 필터를 바꿔 보세요.</p>
+        <section class="region" data-region="seoul" aria-labelledby="seoul-title">
+          <h3 id="seoul-title">서울 <span class="region-count">29곳</span></h3>
+          <div class="table-wrap comparison-table">
+            <table class="school-table" aria-labelledby="seoul-title">
+              <colgroup><col><col><col><col></colgroup>
+              <thead>
+                <tr><th scope="col">대학</th><th scope="col">서류 평가역량</th><th scope="col">선발·면접 반영</th><th scope="col">면접 세부 항목·예외</th></tr>
+              </thead>
+              <tbody>
+              <tr data-flags="varies" data-alias="건국대학교"><th scope="row">건국대</th><td data-label="서류 평가역량">KU자기추천 학과·학부는 학업·진로·공동체역량을, KU자유전공학부는 학업·성장·공동체역량을 봅니다.</td><td data-label="선발·면접 반영">KU자기추천 2단계 서류 기반 면접 30%. 기회균형은 서류 70%와 교과 정량 30%를 합산합니다.</td><td data-label="면접 세부 항목·예외"><p>일반 모집의 학업역량은 성취도·태도·탐구력을 봅니다. 자유전공의 성장역량에서는 자기주도성, 창의적 문제해결력, 경험의 다양성을 살핍니다.</p></td></tr>
+              <tr data-flags="varies" data-alias="경희대학교"><th scope="row">경희대</th><td data-label="서류 평가역량">일반학과는 학업·진로·공동체역량, 자율·자유전공학부는 학업·자기주도·공동체역량을 평가합니다.</td><td data-label="선발·면접 반영">네오르네상스 면접형 2단계는 1단계 70%와 면접 30%. 서류형과 정원 내 기회균형Ⅰ·Ⅱ는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>면접 점수는 인성과 전공적합성을 각각 50% 반영합니다. 자기주도역량은 과목 선택·이수 노력과 성취도, 진로 탐색 경험을 봅니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="고려대학교"><th scope="row">고려대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">계열적합은 서류 100%. 학업우수·고른기회·다문화·재직자는 2단계 면접 20%.</td><td data-label="면접 세부 항목·예외"><p>학업우수는 학생부 기반이며 의학과는 적성·인성면접이 추가됩니다. 고른기회·다문화·재직자는 제시문 면접입니다.</p><p><a href="https://oku.korea.ac.kr/oku/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=1791&amp;BOARD_SEQ=5&amp;CONTENTS_NO=2&amp;MENU_ID=750&amp;SITE_NO=2" target="_blank" rel="noopener noreferrer">고려대 서울 시행계획</a></p></td></tr>
+              <tr data-flags="missing" data-alias="광운대학교"><th scope="row">광운대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">광운참빛인재Ⅰ·소프트웨어우수인재는 2단계 면접 40%. 광운참빛인재Ⅱ·정원 내 재직자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>제출서류에 맞춰 지원자별로 질문합니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="국민대학교"><th scope="row">국민대</th><td data-label="서류 평가역량">학교폭력 조치사항 설명에 공동체역량 30점이 나옵니다. 기준 총점과 전체 배점은 미기재.</td><td data-label="선발·면접 반영">국민프런티어·국제인재·알고리즘우수자·기회균형Ⅰ·성인학습자는 1단계 3배수, 2단계 학생부 기반 면접 40%.</td><td data-label="면접 세부 항목·예외"><span aria-hidden="true">—</span><span class="sr-only">추가 안내 없음</span></td></tr>
+              <tr data-flags="missing" data-alias="덕성여자대학교"><th scope="row">덕성여대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">덕성인재Ⅰ·기회균형Ⅰ 농어촌학생·기회균형Ⅱ 사회통합은 서류 100%. 덕성인재Ⅱ는 1단계 3~4배수, 2단계 면접 40%.</td><td data-label="면접 세부 항목·예외"><p>면접 유형과 세부 항목은 미기재.</p></td></tr>
+              <tr data-flags="other weighted" data-alias="동국대학교"><th scope="row">동국대<br><span class="pill">비율 공개</span></th><td data-label="서류 평가역량">Do Dream·불교추천인재 서류는 학교생활충실도 약 80%, 인성 및 사회성 약 20%. 학업역량과 전공적합성은 학교생활충실도에 포함됩니다.</td><td data-label="선발·면접 반영">두 전형 모두 2단계 1단계 성적 60%와 서류 기반 면접 40%.</td><td data-label="면접 세부 항목·예외"><p>Do Dream 면접 배점은 전공적합성 30%, 전형취지 적합성 20%, 인성 및 사회성 20%, 발전가능성 30% 내외입니다. 불교추천인재 면접의 세부 배점은 미기재.</p><p><a href="https://ipsi.dongguk.edu/admission/html/counsel/noticeView.asp?BOARD_IDX=37098&amp;s_cate=BBS0401" target="_blank" rel="noopener noreferrer">동국대 입학처 시행계획</a></p></td></tr>
+              <tr data-flags="missing" data-alias="동덕여자대학교"><th scope="row">동덕여대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">동덕창의리더는 1단계 3배수, 2단계 1단계 성적 40%와 면접 60%. 기회균형·정원 내 고졸재직자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>개별 질의응답에서 전공 적성·소양과 인성 등을 봅니다. 서류 활용 여부는 미기재.</p></td></tr>
+              <tr data-flags="standard" data-alias="명지대학교"><th scope="row">명지대</th><td data-label="서류 평가역량">학업·진로·공동체역량. 서류 배점 미기재.</td><td data-label="선발·면접 반영">명지인재면접·크리스천리더는 2단계 서류 60%와 학생부 기반 면접 40%. 명지인재서류·사회적배려대상자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>면접 항목은 공동체역량, 진로역량, 발전가능성입니다.</p></td></tr>
+              <tr data-flags="standard" data-alias="삼육대학교"><th scope="row">삼육대</th><td data-label="서류 평가역량">학업·진로·공동체역량. 서류 배점 미기재.</td><td data-label="선발·면접 반영">세움인재·S/W인재·기회균형Ⅰ·재림교회목회자추천 일반학과는 2단계 면접 40%.</td><td data-label="면접 세부 항목·예외"><p>신학특별전형은 1단계 성적 48%, 성경 필기 20%, 면접 32%를 합산합니다.</p></td></tr>
+              <tr data-flags="standard" data-alias="상명대학교"><th scope="row">상명대</th><td data-label="서류 평가역량">학업·진로·공동체역량. 서류 배점 미기재.</td><td data-label="선발·면접 반영">상명인재의 인문·자연·애니메이션전공, 기회균형, 정원 내 특성화고졸재직자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>상명인재 스포츠건강관리·조형예술전공은 2단계 학생부 기반 면접 40%.</p></td></tr>
+              <tr data-flags="other" data-alias="서강대학교"><th scope="row">서강대</th><td data-label="서류 평가역량">별도 과목 안내에서 학업역량·성장가능성·공동체역량을 제시합니다. 시행계획에는 역량 명칭과 비율이 미기재입니다.</td><td data-label="선발·면접 반영">일반Ⅰ·일반Ⅱ·기회균형·서강가치 모두 서류 100%. 일반Ⅱ에 수능 최저를 적용합니다.</td><td data-label="면접 세부 항목·예외"><p>성장가능성은 진로 목표를 정하고 필요한 과목에 도전한 과정을 봅니다. 탐색 중 목표가 바뀌거나 지원 전공과 달라도 불이익을 주지 않는다고 안내합니다.</p></td></tr>
+              <tr data-flags="none" data-alias="서경대학교"><th scope="row">서경대<br><span class="pill">학종 없음</span></th><td data-label="서류 평가역량">2028학년도 시행계획에 학생부종합전형이 없습니다.</td><td data-label="선발·면접 반영">미래인재·사회기여자는 학생부교과 100%.</td><td data-label="면접 세부 항목·예외"><span aria-hidden="true">—</span><span class="sr-only">추가 안내 없음</span></td></tr>
+              <tr data-flags="standard" data-alias="서울과학기술대학교"><th scope="row">서울과기대</th><td data-label="서류 평가역량">학업·진로·공동체역량. 서류 배점 미기재.</td><td data-label="선발·면접 반영">서울텍인재·서울텍미래·정원 내 기회균형은 2단계 면접 30%.</td><td data-label="면접 세부 항목·예외"><p>서류 확인 면접에서도 같은 세 역량을 봅니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="서울대학교"><th scope="row">서울대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">지역균형은 2단계 면접 30%. 일반전형은 미술·사범·음악대학을 빼면 2단계 면접 50%.</td><td data-label="면접 세부 항목·예외"><p>지역균형은 학생부 기반이며 의과대학은 제시문도 사용합니다. 일반전형은 공동 출제 제시문을 쓰되 간호·수의·의과·치의학은 별도 방식입니다. 일반 사범대는 2단계 1단계 50%, 면접 30%, 교직적성·인성면접 20%. 일반 디자인과와 사회통합 디자인과는 2단계 면접 100%. 일반 국악과는 서류 50%, 실기 40%, 면접 10%. 사회통합 성악과는 1단계 성적 30%와 실기 70%를 합산합니다.</p><p><a href="https://admission.snu.ac.kr/undergraduate/notice?bbsidx=168854&amp;md=v" target="_blank" rel="noopener noreferrer">서울대 시행계획</a></p></td></tr>
+              <tr data-flags="other" data-alias="서울시립대학교"><th scope="row">서울시립대</th><td data-label="서류 평가역량">학업역량·잠재역량·사회역량을 평가합니다. 서류 배점 미기재.</td><td data-label="선발·면접 반영">학생부종합·기회균형Ⅰ·사회공헌통합은 2단계 서류 50%와 면접 50%.</td><td data-label="면접 세부 항목·예외"><p>면접에서는 사고력, 문제해결, 의사소통과 공적윤리의식 등을 살핍니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="서울여자대학교"><th scope="row">서울여대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">바롬인재서류·기회균형 사회통합지원은 서류 100%. 바롬인재면접·AI융합인재·기독교지도자는 2단계 면접 50%.</td><td data-label="면접 세부 항목·예외"><p>제시문 없이 학생부로 면접을 봅니다. 1단계에서 기독교지도자는 3배수, 나머지 두 면접 전형은 5배수를 선발합니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="성균관대학교"><th scope="row">성균관대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">융합인재·탐구인재·기회균형은 학생부 100%. 성균인재·성균인재-지역인재·과학인재는 2단계 면접 30%.</td><td data-label="면접 세부 항목·예외"><p>성균인재는 인·적성, 과학인재는 수학·과학 제시문으로 교과형 면접을 봅니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="성신여자대학교"><th scope="row">성신여대</th><td data-label="서류 평가역량">학생부 교과·비교과를 종합평가합니다. 개별 역량 명칭과 배점은 미기재.</td><td data-label="선발·면접 반영">자기주도인재는 1단계 3배수, 2단계 면접 40%. 기회균형Ⅰ은 학생부 100%.</td><td data-label="면접 세부 항목·예외"><p>자기주도인재의 면접 유형과 평가항목은 미기재.</p></td></tr>
+              <tr data-flags="pending" data-alias="세종대학교"><th scope="row">세종대<br><span class="pill">추후 안내</span></th><td data-label="서류 평가역량">세부 항목과 비율은 수시 모집요강에서 공개할 예정입니다.</td><td data-label="선발·면접 반영">세종인재 면접형은 2단계 면접 40%. 세종인재 서류형·기회균형·사회기여 및 배려자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>면접형은 약 9분 동안 학생부 기반 블라인드 면접을 진행합니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="숙명여자대학교"><th scope="row">숙명여대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">숙명인재 면접형·소프트웨어인재는 1단계 4배수, 2단계 면접 30%. 기회균형은 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>면접 유형과 세부 평가항목 미기재.</p></td></tr>
+              <tr data-flags="varies weighted" data-alias="숭실대학교"><th scope="row">숭실대<br><span class="pill">비율 공개</span></th><td data-label="서류 평가역량">SSU미래인재 면접형 평가요소표는 학업 20%, 진로 50%, 공동체 30%이며 적용 단계를 별도로 적지 않았습니다. 서류형의 서류 배점은 학업 10%, 탐구 60%, 공동체 30%입니다.</td><td data-label="선발·면접 반영">SSU미래인재 면접형 2단계는 1단계 성적 50%와 서류 기반 면접 50%. 서류형은 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>기회균형·AI우수자도 2단계 면접 50%입니다. 두 전형의 역량별 배점은 미기재.</p><p><a href="https://iphak.ssu.ac.kr/upload/2028_plan.pdf#page=12" target="_blank" rel="noopener noreferrer">숭실대 입학처 시행계획</a></p></td></tr>
+              <tr data-flags="missing" data-alias="연세대학교"><th scope="row">연세대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">종합인재형은 2단계 면접 30%, 탐구인재형·기회균형은 40%. 세 전형 모두 제시문 면접입니다.</td><td data-label="면접 세부 항목·예외"><p>언더우드국제대학·국제 트랙은 모집단위에 따라 영어 제시문과 영어 구술 여부를 확인하세요.</p><p><a href="https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf" target="_blank" rel="noopener noreferrer">연세대 서울 시행계획</a></p></td></tr>
+              <tr data-flags="other" data-alias="이화여자대학교"><th scope="row">이화여대</th><td data-label="서류 평가역량">미래인재 등은 학업역량·진로역량·발전가능성 등을 평가합니다. 서류 배점 미기재.</td><td data-label="선발·면접 반영">미래인재 서류형·고른기회·사회기여자는 서류 100%. 미래인재 면접형은 2단계 면접 30%, 예체능서류전형은 20%.</td><td data-label="면접 세부 항목·예외"><p>미래인재 면접형은 의사소통능력 등도 살핍니다. 예체능서류는 디자인학부의 교내 조형예술 활동과 체육과학부의 교내 스포츠 활동의 우수성도 평가합니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="중앙대학교"><th scope="row">중앙대</th><td data-label="서류 평가역량">전형 공통 역량 명칭과 배점은 미기재입니다. Core는 탐구능력·계열 적합성·학교생활 충실성, All은 학업과 교내 활동을 통한 균형적 성장을 살핍니다.</td><td data-label="선발·면접 반영">탐구하는 학종(Core)·모두의 학종(All)은 2단계 면접 40%. 최저 있는 학종(Up)은 의학부만 면접 40%. Up의 다른 모집단위와 어울림·정원 내 기회균형은 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>서류 기반 심층면접에서 Core는 학업 준비도와 계열 탐구역량, All은 학업 준비도와 학교생활 충실도·인성·의사소통능력 등을 봅니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="한국외국어대학교"><th scope="row">한국외대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">면접형은 1단계 3배수, 2단계 면접 50%. SW인재·서류형·기회균형은 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>제출서류를 활용한 개별 블라인드 인·적성면접입니다.</p></td></tr>
+              <tr data-flags="varies weighted" data-alias="한성대학교"><th scope="row">한성대<br><span class="pill">비율 공개</span></th><td data-label="서류 평가역량">한성인재·기회균형의 일반 모집은 학업 30%, 진로 40%, 공동체 30%. 한성인재 상상력인재학부 자율전공은 학업 30%, 성장 40%, 공동체 30%.</td><td data-label="선발·면접 반영">서류 100%.</td><td data-label="면접 세부 항목·예외"><p>학업은 성취도 10점과 태도·탐구력 합계 20점입니다. 일반 진로는 관련 교과 이수·성취와 진로 탐색 경험에 각각 20점. 공동체는 소통·리더십·나눔과 성실성·규칙 준수에 각각 15점을 배정합니다.</p><p><a href="https://use.go.kr/jinhak/user/bbs/BD_selectBbs.do?q_bbsDocNo=20260507094750151&amp;q_bbsSn=1095" target="_blank" rel="noopener noreferrer">한성대 시행계획 · 교육청 자료실</a></p></td></tr>
+              <tr data-flags="missing" data-alias="한양대학교 서울캠퍼스 한양대서울"><th scope="row">한양대 서울</th><td data-label="서류 평가역량">교육과정 이수의 충실도, 종합성취도, 핵심역량 등을 안내합니다. 개별 역량 명칭과 배점은 미기재.</td><td data-label="선발·면접 반영">학업형·고른기회·사회통합·체육인재는 학생부종합평가 100%. 면접형은 2단계 면접 30%.</td><td data-label="면접 세부 항목·예외"><p>해당 공대 모집단위·한양인터칼리지학부(자연)는 제시문 기반, 의예과·해당 인문사회 모집단위는 학생부 기반입니다.</p><p><a href="https://go.hanyang.ac.kr/web/notice/notice_view.do?bn=20977" target="_blank" rel="noopener noreferrer">한양대 서울 시행계획</a></p></td></tr>
+              <tr data-flags="missing" data-alias="홍익대학교"><th scope="row">홍익대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">학교생활우수자 서류형·고른기회Ⅰ·Ⅱ는 서류 100%. 서울캠퍼스 학교생활우수자 면접형은 2단계 서류 50%와 면접 50%.</td><td data-label="면접 세부 항목·예외"><p>서울 면접형은 캠퍼스자율전공 인문·예능과 자연·예능을 선발합니다. 면접에서 진로역량, 소통역량, 제출서류의 진실성 등을 확인합니다.</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="region" data-region="metro" aria-labelledby="metro-title">
+          <h3 id="metro-title">경기·인천 <span class="region-count">9곳</span></h3>
+          <div class="table-wrap comparison-table">
+            <table class="school-table" aria-labelledby="metro-title">
+              <colgroup><col><col><col><col></colgroup>
+              <thead>
+                <tr><th scope="col">대학</th><th scope="col">서류 평가역량</th><th scope="col">선발·면접 반영</th><th scope="col">면접 세부 항목·예외</th></tr>
+              </thead>
+              <tbody>
+              <tr data-flags="missing" data-alias="가천대학교"><th scope="row">가천대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">가천바람개비·가천의약학·기회균형·농어촌(종합)·교육기회균형은 1단계 4배수, 조기취업형계약학과는 3배수입니다. 이들 전형의 2단계는 1단계 성적과 면접을 각각 50% 반영합니다. 특성화고졸재직자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>면접 유형과 평가항목은 미기재. 농어촌(종합)·교육기회균형·조기취업형계약학과·특성화고졸재직자의 정원 내외 구분도 시행계획에 명시하지 않았습니다.</p></td></tr>
+              <tr data-flags="standard weighted" data-alias="가톨릭대학교"><th scope="row">가톨릭대<br><span class="pill">비율 공개</span></th><td data-label="서류 평가역량">잠재능력우수자 서류·면접, 기회균형Ⅰ, 정원 내 특성화고졸재직자는 학업 30%, 진로 50%, 공동체 20%. 가톨릭지도자추천·학교장추천은 학업 40%, 진로 35%, 공동체 25%.</td><td data-label="선발·면접 반영">잠재능력우수자 면접과 두 추천전형은 2단계 1단계 성적 70%와 면접 30%. 1단계는 기본 4배수이며 학교장추천 간호학과는 3배수입니다. 앞서 언급한 서류형·기회균형Ⅰ·정원 내 재직자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>세 면접 전형 모두 면접 배점은 학업 30%, 진로 50%, 공동체 20%. 서류 기반 개별 블라인드 면접은 약 10분이고 의예과는 인·적성을 포함해 약 20분입니다. 가톨릭지도자추천 신학과는 교리문답을 합격 여부 판단에 활용합니다.</p><p><a href="https://www.adiga.kr/ucp/uvt/uni/univDetail.do?menuId=PCUVTINF2000&amp;searchSyr=2028&amp;unvCd=0000048" target="_blank" rel="noopener noreferrer">가톨릭대 2028 공시 문서</a></p></td></tr>
+              <tr data-flags="missing" data-alias="경기대학교"><th scope="row">경기대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">KGU학생부종합·SW우수자는 1단계 3배수, 2단계 1단계 성적 70%와 면접 30%. 기회균형선발·사회배려대상자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>여러 면접위원이 지원자의 제출자료를 보고 질문합니다. 디자인비즈학부는 아이디어 스케치 후 면접을 봅니다.</p></td></tr>
+              <tr data-flags="varies" data-alias="단국대학교"><th scope="row">단국대</th><td data-label="서류 평가역량">일반 모집은 학업·진로·공동체역량 등을 봅니다. DKU인재 서류형과 기회균형선발의 일부 광역모집은 자기주도·공동체역량 등을 평가합니다.</td><td data-label="선발·면접 반영">DKU인재 서류형·기회균형선발·사회적배려대상자는 학생부 100%. DKU인재 면접형·SW인재는 1단계 3배수, 지역의료인재(진료권·광역권)는 5배수이며 2단계는 모두 1단계 성적 60%와 면접 40%.</td><td data-label="면접 세부 항목·예외"><p>학생부 기반 면접은 진로역량·발전가능성·공동체역량 등을 봅니다. 해병대군사학과는 1단계 3배수, 2단계 1단계 성적 60%·면접 30%·체력평가 10%. 진로·공동체역량과 국가관·안보관 등도 면접에서 평가합니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="아주대학교"><th scope="row">아주대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">ACE 면접형·지역의사선발은 1단계 4배수, 2단계 1단계 성적 70%와 면접 30%. ACE 서류형·고른기회1·고른기회2는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>면접 유형과 세부 평가항목 미기재.</p><p><a href="https://www.iajou.ac.kr/notice/view.php?bn=78459&amp;m_type=ALL" target="_blank" rel="noopener noreferrer">아주대 입학처 시행계획</a></p></td></tr>
+              <tr data-flags="missing" data-alias="인천대학교"><th scope="row">인천대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">자기추천 면접형은 2단계 서류 60%와 면접 40%. 자기추천 서류형·기회균형은 서류 100%이며 신설 서류형은 자유전공학부만 선발합니다.</td><td data-label="면접 세부 항목·예외"><p>면접위원 2명이 약 10분간 서류를 바탕으로 개별 면접을 합니다. 1단계는 보통 3배수, 사범대학은 4배수(체육교육과 제외), 스포츠의학부·체육교육과는 5배수.</p></td></tr>
+              <tr data-flags="missing" data-alias="인하대학교"><th scope="row">인하대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">인하미래인재 면접형·지역의사선발은 1단계 3.5배수, 2단계 1단계 성적 70%와 면접 30%. 인하미래인재 서류형·고른기회·평생학습자·재직자는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>면접 유형과 항목, 평생학습자·재직자의 정원 내외 구분은 미기재.</p></td></tr>
+              <tr data-flags="missing" data-alias="한국항공대학교"><th scope="row">한국항공대</th><td data-label="서류 평가역량">서류는 과목 이수 현황과 내용을 두루 봅니다. 개별 역량 명칭과 배점은 미기재.</td><td data-label="선발·면접 반영">미래인재·고른기회는 1단계 3배수, 2단계 1단계 성적 70%와 일반면접 30%.</td><td data-label="면접 세부 항목·예외"><p>블라인드 면접으로 진행하며 세부 평가항목은 미기재.</p></td></tr>
+              <tr data-flags="standard" data-alias="한양대학교 에리카캠퍼스 한양대에리카 한양대 ERICA"><th scope="row">한양대 ERICA</th><td data-label="서류 평가역량">학업·진로·공동체역량의 세부 항목을 공개했습니다. 역량별 배점 미기재.</td><td data-label="선발·면접 반영">서류형·고른기회·체육인재·정원 내 특성화고졸재직자는 학생부종합평가 100%. 서류형은 디자인계열을 제외하고 수능 최저를 적용합니다.</td><td data-label="면접 세부 항목·예외"><p>면접형은 1단계 3배수, 2단계 1단계 성적 70%와 학생부 기반 면접 30%. 통합적 사고와 의사소통을 평가하며 수능 최저를 적용하지 않습니다.</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="region" data-region="national" aria-labelledby="national-title">
+          <h3 id="national-title">지방 거점국립대 <span class="region-count">6곳</span></h3>
+          <div class="table-wrap comparison-table">
+            <table class="school-table" aria-labelledby="national-title">
+              <colgroup><col><col><col><col></colgroup>
+              <thead>
+                <tr><th scope="col">대학</th><th scope="col">서류 평가역량</th><th scope="col">선발·면접 반영</th><th scope="col">면접 세부 항목·예외</th></tr>
+              </thead>
+              <tbody>
+              <tr data-flags="missing" data-alias="경북대학교 국립경북대"><th scope="row">경북대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">일반학생·사회배려자는 서류 100%(500점)이며 만점의 40% 미만은 불합격입니다. 지역인재·지역의사선발(의예과)·지역인재 학교장추천(치의예과)·AI특별·고졸재직자·영농창업인재는 2단계 서류 70%와 개별 면접 30%.</td><td data-label="면접 세부 항목·예외"><p>면접 점수가 면접 만점의 60% 미만이면 불합격입니다. 수의예과 지역인재의 1단계 배수는 시행계획 안에서 표기가 달라 최종 요강을 확인해야 합니다.</p></td></tr>
+              <tr data-flags="other weighted" data-alias="부산대학교"><th scope="row">부산대<br><span class="pill">비율 공개</span></th><td data-label="서류 평가역량">서류·사회배려자전형은 학업 40%, 탐구 40%, 사회 20%. 면접·면접지역·지역의사선발전형은 학업 30%, 탐구 50%, 사회 20%.</td><td data-label="선발·면접 반영">서류·사회배려자전형은 서류 100%이고 서류전형에만 수능 최저를 적용합니다. 세 면접 전형은 2단계 서류 70%와 면접 30%를 반영합니다. 일반 면접전형은 학생부 기반이며 나머지 두 전형의 유형과 항목은 미기재.</td><td data-label="면접 세부 항목·예외"><p>면접전형은 기본 3배수, 경영대학·생명자원과학대학·치의예과 4배수이며 치의예과만 수능 최저 적용. 면접지역전형은 기본 3배수, 약학부·의예과·치의예과·한의학전문대학원 4배수입니다. 이들 4배수 모집단위와 간호학과에 수능 최저를 적용합니다. 지역의사선발 의예과는 4배수이며 수능 최저 적용.</p><p><a href="https://enter.bnue.ac.kr/board/detail/helper01/44432" target="_blank" rel="noopener noreferrer">부산대 통합 반영 시행계획 공지</a></p></td></tr>
+              <tr data-flags="standard" data-alias="전남대학교"><th scope="row">전남대</th><td data-label="서류 평가역량">진로·학업·공동체역량. 서류 배점 미기재.</td><td data-label="선발·면접 반영">고교생활우수자Ⅱ는 서류 100%이며 수능 최저가 없습니다. 고교생활우수자Ⅰ·지역의사-권역·후계농업경영인은 2단계 서류 70%와 면접 30%.</td><td data-label="면접 세부 항목·예외"><p>면접에서도 학생부를 바탕으로 진로·학업·공동체역량을 확인합니다. 1단계는 기본 3배수이며 수의·약학·의과대학·치의학전문대학원은 6배수입니다.</p></td></tr>
+              <tr data-flags="standard weighted" data-alias="전북대학교 전북대 전북국립대"><th scope="row">전북대<br><span class="pill">비율 공개</span></th><td data-label="서류 평가역량">서류에서 학업 40%, 진로 40%, 공동체 20%를 반영합니다.</td><td data-label="선발·면접 반영">큰사람·지역인재 1·2유형·SW인재·사회통합은 1단계 3배수. 2단계는 1단계 성적 400점, 면접 100점, 기본점수 500점으로 총 1,000점입니다. 국가보훈대상자·정원 내 만학도는 서류 100%.</td><td data-label="면접 세부 항목·예외"><p>면접 100점 중 진로역량 및 발전가능성 70점(계열 이해, 학업 계획, 융합적 사고·문제해결 등), 공동체 역량 및 소통능력 30점(협업, 소통·논리, 면접 자세 등)입니다.</p><p><a href="https://use.go.kr/jinhak/user/bbs/BD_selectBbs.do?q_bbsDocNo=20260508104238757&amp;q_bbsSn=1095" target="_blank" rel="noopener noreferrer">전북대 시행계획 · 교육청 자료실</a></p></td></tr>
+              <tr data-flags="missing" data-alias="충남대학교"><th scope="row">충남대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">학종Ⅰ 서류와 학종Ⅱ 지역의사선발은 서류 300점. 학종Ⅰ 면접과 학종Ⅱ 소프트웨어인재·영농창업인재·지역인재(의예과)·기회균형선발Ⅱ는 2단계 서류 200점과 면접 100점. 국가안보융합인재는 서류 200점, 면접 100점, 체력평가 50점.</td><td data-label="면접 세부 항목·예외"><p>학생부를 참고해 구술면접을 진행합니다. 학종Ⅱ 지역인재 의예과는 1단계 3배수를 뽑습니다. 같은 의예과의 지역의사선발은 면접 없이 뽑습니다.</p></td></tr>
+              <tr data-flags="missing" data-alias="충북대학교 국립충북대"><th scope="row">충북대</th><td data-label="서류 평가역량">서류 역량의 전체 명칭과 배점 미기재.</td><td data-label="선발·면접 반영">학종Ⅰ·Ⅱ 모두 서류 100%. 서류 80점은 기본점수 40점과 실질반영점수 40점으로 구성됩니다.</td><td data-label="면접 세부 항목·예외"><p>학종Ⅱ에만 수능 최저를 적용합니다.</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel" id="records" aria-labelledby="records-title">
+      <header><h2 id="records-title">학생부에서 어떤 기록을 볼까?</h2></header>
+      <div class="panel-body">
+        <p class="subtext">팀 실험을 했다면 질문을 세우고 검증한 과정은 학업역량, 관심 분야 과목을 골라 탐구를 이어 간 경험은 진로역량, 팀원과 역할을 나누고 의견을 조율한 일은 공동체역량과 연결해 살펴볼 수 있습니다.</p>
+        <div class="record-grid">
+          <div class="note-card"><h3>학업역량</h3><p>성취도와 함께 수업 태도, 질문을 발전시킨 과정, 탐구활동 참여를 봅니다. 한양대 ERICA는 수강자 수·원점수·과목평균·석차등급·성취도 등을 함께 읽습니다. 전북대는 성취가 발전한 과정, 수업 참여, 스스로 탐구한 경험도 평가합니다.</p></div>
+          <div class="note-card"><h3>진로역량</h3><p>건국대 일반 모집, 경희대 일반학과, 전북대는 전공·계열 관련 과목을 이수하려 한 노력과 성취도, 진로 탐색 경험을 살핍니다. 한양대 ERICA는 교과와 창의적 체험활동에서 드러난 관심, 탐구력과 문제해결력도 봅니다.</p></div>
+          <div class="note-card"><h3>공동체역량</h3><p>건국대·경희대·전북대는 협업과 소통, 나눔과 배려, 성실성과 규칙 준수, 리더십을 살핍니다. 한양대 ERICA는 출결과 단체 활동에서 맡은 역할, 공동 과제에 기여한 과정까지 봅니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="competencies" aria-labelledby="competencies-title">
+      <header><h2 id="competencies-title">대학마다 다르게 쓰는 역량 명칭</h2></header>
+      <div class="panel-body">
+        <p class="subtext">학종 서류평가를 기준으로 분류했습니다. 13곳이 학업·진로·공동체역량 명칭을 사용하며, 그중 5곳은 일부 전형이나 모집단위에 다른 명칭을 씁니다.</p>
+        <dl class="breakdown">
+          <div><dt>학업·진로·공동체 명칭</dt><dd>8곳</dd></div>
+          <div><dt>일부 전형·모집단위는 명칭이 다름</dt><dd>5곳</dd></div>
+          <div><dt>다른 명칭이나 조합 사용</dt><dd>5곳</dd></div>
+          <div><dt>시행계획에 전체 명칭 미기재</dt><dd>24곳</dd></div>
+          <div><dt>세부 항목 추후 안내</dt><dd>1곳</dd></div>
+          <div><dt>학종 없음</dt><dd>1곳</dd></div>
+        </dl>
+        <details class="extra">
+          <summary>명칭별 대학 목록과 전형 차이</summary>
+          <div>
+            <ul>
+              <li><strong>학업·진로·공동체 명칭</strong> · 명지대, 삼육대, 상명대, 서울과기대, 가톨릭대, 한양대 ERICA, 전남대, 전북대</li>
+              <li><strong>일부 전형·모집단위는 명칭이 다름</strong> · 건국대, 경희대, 숭실대, 한성대, 단국대</li>
+              <li><strong>다른 명칭이나 조합 사용</strong> · 동국대, 서강대, 서울시립대, 이화여대, 부산대</li>
+              <li><strong>시행계획에 전체 명칭 미기재</strong> · 고려대, 광운대, 국민대, 덕성여대, 동덕여대, 서울대, 서울여대, 성균관대, 성신여대, 숙명여대, 연세대, 중앙대, 한국외대, 한양대 서울, 홍익대, 가천대, 경기대, 아주대, 인천대, 인하대, 한국항공대, 경북대, 충남대, 충북대</li>
+              <li><strong>세부 항목 추후 안내</strong> · 세종대</li>
+              <li><strong>학종 없음</strong> · 서경대</li>
+            </ul>
+          </div>
+        </details>
+        <div class="examples">
+          <div class="note-card"><h3>자유전공의 성장·자기주도역량</h3><p>건국대·한성대는 성장역량, 경희대는 자기주도역량을 봅니다. 단국대는 일부 광역모집에서 자기주도역량과 공동체역량 등을 평가합니다.</p></div>
+          <div class="note-card"><h3>서류형과 면접형의 차이</h3><p>숭실대 SSU미래인재 서류형은 탐구역량 60%를 반영합니다. 면접형 평가요소표에는 진로역량 50%가 나오고, 2단계 면접의 반영률도 별도로 50%입니다.</p></div>
+          <div class="note-card"><h3>같은 40%가 가리키는 역량</h3><p>부산대 서류전형은 탐구역량에, 전북대는 진로역량에 서류 점수의 40%를 배정합니다. 부산대 면접전형에서는 서류의 탐구역량 비중이 50%입니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="course-assessment" aria-labelledby="course-title">
+      <header><h2 id="course-title">학생부교과전형에서도 서류를 보는 경우</h2></header>
+      <div class="panel-body">
+        <p class="subtext">교과전형에서 정성평가의 비중을 확인한 뒤, 교과 이수 내역·성적·세특·출결 중 무엇을 살피는지 보세요.</p>
+        <div class="table-wrap comparison-table region">
+          <table class="course-table" aria-labelledby="course-title">
+            <thead><tr><th scope="col">대학·전형</th><th scope="col">전형 반영 방식</th><th scope="col">살피는 기록</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">건국대 KU지역균형</th><td data-label="전형 반영 방식">교과 정성 30%</td><td data-label="살피는 기록">교과 이수 내역과 세특 등 교과학습발달상황에서 성취도·태도·탐구력을 봅니다. 진로역량은 전공·계열 관련 과목의 이수 노력과 성취도를 중심으로 평가합니다.</td></tr>
+              <tr><th scope="row">경희대 지역균형</th><td data-label="전형 반영 방식">교과종합평가 30%</td><td data-label="살피는 기록">교과성적과 세특을 활용합니다. 학업역량은 성취도·태도·탐구력, 진로역량은 관련 과목 이수 노력과 성취도를 봅니다.</td></tr>
+              <tr><th scope="row">고려대 학교추천</th><td data-label="전형 반영 방식">교과 80% + 서류 20%</td><td data-label="살피는 기록">서류 평가의 세부 역량 명칭과 비율 미기재.</td></tr>
+              <tr><th scope="row">동국대 학교장추천인재·기회균형통합</th><td data-label="전형 반영 방식">교과 70% + 서류종합평가 30%</td><td data-label="살피는 기록">서류 안에서 학교생활충실도 약 80%, 인성 및 사회성 약 20%. 기회균형통합의 평가 대상 영역은 시행계획 안에서 설명이 달라 최종 요강 확인이 필요합니다.</td></tr>
+              <tr><th scope="row">서울시립대 지역균형선발</th><td data-label="전형 반영 방식">교과 정량 60% + 서류 40%</td><td data-label="살피는 기록">교과영역과 출결에서 학업역량과 성실성을 살핍니다.</td></tr>
+              <tr><th scope="row">성균관대 추천인재</th><td data-label="전형 반영 방식">공통과목 정량 35% + 선택과목 정량 35% + 정성평가 30%</td><td data-label="살피는 기록">학업수월성은 전체 과목의 이수 내역·성적·세특과 원점수·과목평균·성취도별 분포 등을 함께 봅니다. 학업충실성은 교과학습발달상황과 출결을 살핍니다.</td></tr>
+              <tr><th scope="row">숙명여대 지역균형선발</th><td data-label="전형 반영 방식">교과 70% + 교과 위주 서류 30%</td><td data-label="살피는 기록">융합선택과목을 서류에서 정성평가합니다.</td></tr>
+              <tr><th scope="row">연세대 추천형</th><td data-label="전형 반영 방식">1단계 교과 100%, 2단계 1단계 성적 80% + 서류 20%</td><td data-label="살피는 기록">서류는 등급과 성취도를 제외한 교과학습발달상황과 출결 등을 봅니다.</td></tr>
+              <tr><th scope="row">이화여대 고교추천</th><td data-label="전형 반영 방식">교과 정량 80% + 출결 5% + 서류 15%</td><td data-label="살피는 기록">교과 기록을 중심으로 학업역량과 진로역량 등을 평가합니다.</td></tr>
+              <tr><th scope="row">한국외대 학교장추천</th><td data-label="전형 반영 방식">교과 70% + 서류 30%</td><td data-label="살피는 기록">교과학습발달상황에서 과목 이수 내역과 관련 학업역량을 봅니다.</td></tr>
+              <tr><th scope="row">한양대 서울 추천형</th><td data-label="전형 반영 방식">교과 60% + 학생부종합평가 40%</td><td data-label="살피는 기록">고교 교육과정 이수의 충실도, 종합성취도, 핵심역량 등을 평가합니다.</td></tr>
+              <tr><th scope="row">부산대 교과우수·교과지역·지역저소득층학생</th><td data-label="전형 반영 방식">학생부교과 80% + 학업역량평가 20%</td><td data-label="살피는 기록">교육과정 이수, 지원 모집단위에 맞는 과목 선택, 출결 등을 살핍니다. 세특은 의예과·치의예과 등 일부 모집단위에서 활용합니다.</td></tr>
+              <tr><th scope="row">충남대 일반·지역인재 의예과·수의예과·약학과</th><td data-label="전형 반영 방식">실질반영비율 교과성적 80% + 학생부 정성평가 20%</td><td data-label="살피는 기록">정성평가 안에서 교과이수 충실도 80%(세특을 제외한 과목 선택·이수 내역·성적), 학교생활 충실도 20%(출결 및 출결 특기사항)를 반영합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    </details>
+
+    <section class="panel" id="sources" aria-labelledby="sources-title">
+      <header><h2 id="sources-title">지원 전 확인할 것</h2></header>
+      <div class="panel-body">
+        <ol class="checklist">
+          <li>대학 이름으로 검색한 뒤 지원할 전형과 모집단위를 확인하세요. 같은 전형에서도 모집단위별로 평가역량이나 면접 방식이 달라질 수 있습니다.</li>
+          <li>세부 평가항목을 내 학생부와 대조해 보세요. 관심 분야에서 어떤 과목을 골랐는지, 수업에서 어떤 질문을 탐구했는지 짚어 보세요.</li>
+          <li>학생부 기반 면접이라면 과목을 고른 이유와 탐구 과정을 말로 설명해 보세요. 제시문 면접이라면 해당 대학과 모집단위의 안내를 확인하세요.</li>
+          <li>원서 접수 전 대학 입학처의 최신 시행계획, 학종 가이드북과 최종 수시 모집요강을 확인하세요.</li>
+        </ol>
+        <details class="extra" open>
+          <summary>자료 출처</summary>
+          <div>
+            <p class="subtext">2026년 11월 10일 네이버 블로그 ‘이것저것 하는 공돌이’의 44곳 비교를 항목별로 요약했습니다. AI 분석과 대학별 요약에는 원문에서 확인한 평가 내용과 선발 방식을 담았습니다. 연도 비교표의 전국 수치는 대교협, 제도는 교육부, 대학 사례는 대학별 공표 자료를 기준으로 정리했습니다.</p>
+            <div class="source-list">
+              <a href="https://blog.naver.com/2jhg_log/224471031759" target="_blank" rel="noopener noreferrer">네이버 블로그 원문</a>
+              <a href="https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&amp;prtlBbsId=25989" target="_blank" rel="noopener noreferrer">어디가 대학별 시행계획</a>
+              <a href="https://www.kcue.or.kr/news/sub02/sub01.php?at=view&amp;idx=2765091" target="_blank" rel="noopener noreferrer">대교협 시행계획 주요사항</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">2028 대입 · 수시 안내 · <a href="./index.html">메인 화면으로</a></div></footer>
+  <script>
+    const form = document.querySelector("#school-filter");
+    const query = document.querySelector("#school-query");
+    const regionFilter = document.querySelector("#region-filter");
+    const disclosure = document.querySelector("#disclosure-filter");
+    const count = document.querySelector("#result-count");
+    const empty = document.querySelector("#empty-result");
+
+    function normalize(value) {
+      return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    }
+
+    const regions = Array.from(document.querySelectorAll("[data-region]"), (section) => ({
+      section,
+      count: section.querySelector(".region-count"),
+      rows: Array.from(section.querySelectorAll("tbody tr"), (row) => ({
+        row,
+        flags: row.dataset.flags.split(" "),
+        text: normalize(row.textContent + " " + row.dataset.alias)
+      }))
+    }));
+
+    function updateResults() {
+      const words = query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+      let total = 0;
+      for (const region of regions) {
+        const matchesRegion = !regionFilter.value || region.section.dataset.region === regionFilter.value;
+        let visible = 0;
+        for (const { row, text, flags } of region.rows) {
+          const matchesDisclosure = !disclosure.value || flags.includes(disclosure.value);
+          const matches = matchesRegion && matchesDisclosure && words.every((word) => text.includes(word));
+          row.hidden = !matches;
+          visible += Number(matches);
+        }
+        region.section.hidden = !visible;
+        region.count.textContent = visible + "곳";
+        total += visible;
+      }
+      count.textContent = "검색 결과 " + total + "곳";
+      empty.hidden = total > 0;
+    }
+
+    const overview = document.querySelector("#overview-filter");
+    const overviewQuery = document.querySelector("#overview-query");
+    const overviewRegion = document.querySelector("#overview-region");
+    const overviewCount = document.querySelector("#overview-count");
+    const overviewEmpty = document.querySelector("#overview-empty");
+    const overviewGroups = Array.from(document.querySelectorAll("[data-overview-region]"), (section) => ({
+      section,
+      count: section.querySelector(".overview-region-count"),
+      rows: Array.from(section.querySelectorAll("[data-school-name]"), (row) => ({
+        row,
+        name: normalize(row.dataset.schoolName + " " + row.dataset.schoolAliases)
+      }))
+    }));
+
+    function updateOverview() {
+      const words = overviewQuery.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+      let total = 0;
+      for (const group of overviewGroups) {
+        const matchesRegion = !overviewRegion.value || group.section.dataset.overviewRegion === overviewRegion.value;
+        let visible = 0;
+        for (const { row, name } of group.rows) {
+          const matches = matchesRegion && words.every((word) => name.includes(word));
+          row.hidden = !matches;
+          visible += Number(matches);
+        }
+        group.section.hidden = !visible;
+        group.count.textContent = visible + "곳";
+        total += visible;
+      }
+      overviewCount.textContent = "검색 결과 " + total + "곳";
+      overviewEmpty.hidden = total > 0;
+    }
+
+    function openLinkedDetails() {
+      const id = location.hash.slice(1);
+      const details = document.getElementById("reference-detail");
+      const target = document.getElementById(id);
+      if (target && target !== details && details.contains(target) && !details.open) {
+        details.open = true;
+        target.scrollIntoView();
+      }
+    }
+
+    overview.addEventListener("input", updateOverview);
+    overview.addEventListener("submit", (event) => event.preventDefault());
+    overview.addEventListener("reset", () => requestAnimationFrame(updateOverview));
+    overview.hidden = false;
+    overviewCount.hidden = false;
+    updateOverview();
+
+    window.addEventListener("hashchange", openLinkedDetails);
+    openLinkedDetails();
+
+    form.addEventListener("input", updateResults);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("reset", () => requestAnimationFrame(updateResults));
+    form.hidden = false;
+    count.hidden = false;
+    updateResults();
+  </script>
+<script>
+if (location.protocol !== "file:") {
+  for (const a of document.querySelectorAll("[data-home-link]")) {
+    a.href = a.hash ? "./" + a.hash : "./";
+  }
+}
+</script>
+</body>
+</html>

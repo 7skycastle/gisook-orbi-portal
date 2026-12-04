@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9등급(1.0~4.0) ↔ 5등급제 내신 정밀 대응표 대시보드 v3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .font-serif-kr { font-family: 'Gowun Batang', serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-teal-600 flex items-center justify-center text-white shadow">
+          <i data-lucide="ruler" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-lg font-bold font-serif-kr text-slate-900">9등급(1.0~4.0) ↔ 5등급 내신 대응표</h1>
+            <span class="px-2 py-0.5 text-xs font-bold bg-teal-100 text-teal-800 rounded-full border border-teal-200">v3.0 부산교육청 기준</span>
+          </div>
+          <p class="text-xs text-slate-500">부산 98개교 15,978명 표본 · 0.1 간격 31개 눈금 1:1 수직 점선 대응</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <a href="내신_9등급_5등급_대응표_1to4_v2.png" download class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>고화질 대응표 PNG 저장</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- KPI 그리드 -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500">9등급 1.50 (1·2등급 경계)</div>
+        <div class="mt-2 text-2xl font-extrabold text-teal-700">5등급 1.15</div>
+        <div class="text-xs text-slate-500 mt-1">참고 범위: 1.13 ~ 1.16</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500">9등급 2.00 (2등급 중심)</div>
+        <div class="mt-2 text-2xl font-extrabold text-blue-700">5등급 1.34</div>
+        <div class="text-xs text-slate-500 mt-1">참고 범위: 1.32 ~ 1.36</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500">9등급 3.00 (3등급 중심)</div>
+        <div class="mt-2 text-2xl font-extrabold text-indigo-700">5등급 1.87</div>
+        <div class="text-xs text-slate-500 mt-1">참고 범위: 1.84 ~ 1.89</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500">9등급 4.00 (4등급 중심)</div>
+        <div class="mt-2 text-2xl font-extrabold text-amber-700">5등급 2.42</div>
+        <div class="text-xs text-slate-500 mt-1">참고 범위: 2.40 ~ 2.44</div>
+      </div>
+    </section>
+
+    <!-- 1:1 수직 점선 대응표 이미지 -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold font-serif-kr text-slate-900">9등급제(1.0~4.0) ↔ 5등급제 가로 선 1:1 정밀 대응표</h2>
+          <p class="text-xs text-slate-500 mt-0.5">상단 0.1 간격 눈금 아래로 수직 점선을 따라가면 5등급 대표값과 부산교육청 참고 범위를 즉시 확인할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto bg-slate-50 p-3 rounded-2xl border border-slate-200">
+        <a href="내신_9등급_5등급_대응표_1to4_v2.png" target="_blank">
+          <img src="내신_9등급_5등급_대응표_1to4_v2.png" alt="9등급 1.0~4.0 5등급 대응표" class="min-w-[960px] w-full h-auto rounded-lg cursor-zoom-in">
+        </a>
+      </div>
+    </section>
+
+    <!-- Chart.js 환산 곡선 -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold font-serif-kr text-slate-900">9등급(1.0~4.0) → 5등급 환산 범위 곡선</h2>
+      <div class="h-72">
+        <canvas id="conversionChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 검색/필터/뷰 전환 대응표 -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg font-bold font-serif-kr text-slate-900">1.0 ~ 4.0 전체 31개 눈금 상세 대응표</h2>
+          <p class="text-xs text-slate-500 mt-0.5">원하는 등급을 검색하거나 북마크(보관함)에 저장하고 클릭해 복사할 수 있습니다.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="searchBox" type="text" placeholder="등급 검색 (예: 2.3)" class="px-3 py-1.5 text-xs bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-40">
+          <div class="flex bg-slate-100 p-1 rounded-lg text-xs">
+            <button onclick="setFilter('all', this)" class="f-btn px-2.5 py-1 rounded bg-white font-bold shadow-xs">전체</button>
+            <button onclick="setFilter('1등급권', this)" class="f-btn px-2.5 py-1 rounded text-slate-600">1등급권</button>
+            <button onclick="setFilter('2등급권', this)" class="f-btn px-2.5 py-1 rounded text-slate-600">2등급권</button>
+            <button onclick="setFilter('3등급권', this)" class="f-btn px-2.5 py-1 rounded text-slate-600">3등급권</button>
+            <button onclick="setFilter('4등급권', this)" class="f-btn px-2.5 py-1 rounded text-slate-600">4등급권</button>
+            <button onclick="setFilter('saved', this)" class="f-btn px-2.5 py-1 rounded text-slate-600">보관함</button>
+          </div>
+          <button onclick="toggleView()" id="viewBtn" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200">카드형 보기</button>
+        </div>
+      </div>
+
+      <div id="tableWrap" class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+            <tr>
+              <th class="py-2.5 px-4">9등급제 내신</th>
+              <th class="py-2.5 px-4">9등급 구간</th>
+              <th class="py-2.5 px-4 text-teal-700 font-bold">5등급제 대표값</th>
+              <th class="py-2.5 px-4 text-blue-700 font-bold">부산교육청 참고 범위</th>
+              <th class="py-2.5 px-4">5등급 구간</th>
+              <th class="py-2.5 px-4 text-center">보관 / 복사</th>
+            </tr>
+          </thead>
+          <tbody id="tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div id="cardWrap" class="hidden grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-4 py-2 rounded-xl shadow-lg text-xs opacity-0 pointer-events-none transition-opacity">복사되었습니다!</div>
+
+  <script>
+    const DATA = [{"g9": 1.0, "lo5": 1.0, "hi5": 1.0, "mid5": 1.0, "rangeText": "1.00", "g9Band": "1등급권", "g5Band": "1등급권", "isMajor": true}, {"g9": 1.1, "lo5": 1.0, "hi5": 1.01, "mid5": 1.01, "rangeText": "1.00~1.01", "g9Band": "1등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 1.2, "lo5": 1.01, "hi5": 1.05, "mid5": 1.03, "rangeText": "1.01~1.05", "g9Band": "1등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 1.3, "lo5": 1.06, "hi5": 1.08, "mid5": 1.07, "rangeText": "1.06~1.08", "g9Band": "1등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 1.4, "lo5": 1.09, "hi5": 1.12, "mid5": 1.11, "rangeText": "1.09~1.12", "g9Band": "1등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 1.5, "lo5": 1.13, "hi5": 1.16, "mid5": 1.15, "rangeText": "1.13~1.16", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": true}, {"g9": 1.6, "lo5": 1.16, "hi5": 1.2, "mid5": 1.18, "rangeText": "1.16~1.20", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 1.7, "lo5": 1.21, "hi5": 1.24, "mid5": 1.23, "rangeText": "1.21~1.24", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 1.8, "lo5": 1.25, "hi5": 1.27, "mid5": 1.26, "rangeText": "1.25~1.27", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 1.9, "lo5": 1.28, "hi5": 1.31, "mid5": 1.3, "rangeText": "1.28~1.31", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 2.0, "lo5": 1.32, "hi5": 1.36, "mid5": 1.34, "rangeText": "1.32~1.36", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": true}, {"g9": 2.1, "lo5": 1.37, "hi5": 1.41, "mid5": 1.39, "rangeText": "1.37~1.41", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 2.2, "lo5": 1.42, "hi5": 1.46, "mid5": 1.44, "rangeText": "1.42~1.46", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 2.3, "lo5": 1.47, "hi5": 1.51, "mid5": 1.49, "rangeText": "1.47~1.51", "g9Band": "2등급권", "g5Band": "1등급권", "isMajor": false}, {"g9": 2.4, "lo5": 1.52, "hi5": 1.58, "mid5": 1.55, "rangeText": "1.52~1.58", "g9Band": "2등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 2.5, "lo5": 1.58, "hi5": 1.64, "mid5": 1.61, "rangeText": "1.58~1.64", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": true}, {"g9": 2.6, "lo5": 1.64, "hi5": 1.69, "mid5": 1.67, "rangeText": "1.64~1.69", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 2.7, "lo5": 1.7, "hi5": 1.75, "mid5": 1.73, "rangeText": "1.70~1.75", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 2.8, "lo5": 1.75, "hi5": 1.79, "mid5": 1.77, "rangeText": "1.75~1.79", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 2.9, "lo5": 1.8, "hi5": 1.84, "mid5": 1.82, "rangeText": "1.80~1.84", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 3.0, "lo5": 1.84, "hi5": 1.89, "mid5": 1.87, "rangeText": "1.84~1.89", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": true}, {"g9": 3.1, "lo5": 1.9, "hi5": 1.95, "mid5": 1.93, "rangeText": "1.90~1.95", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 3.2, "lo5": 1.96, "hi5": 2.0, "mid5": 1.98, "rangeText": "1.96~2.00", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 3.3, "lo5": 2.01, "hi5": 2.07, "mid5": 2.04, "rangeText": "2.01~2.07", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 3.4, "lo5": 2.08, "hi5": 2.12, "mid5": 2.1, "rangeText": "2.08~2.12", "g9Band": "3등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 3.5, "lo5": 2.13, "hi5": 2.17, "mid5": 2.15, "rangeText": "2.13~2.17", "g9Band": "4등급권", "g5Band": "2등급권", "isMajor": true}, {"g9": 3.6, "lo5": 2.18, "hi5": 2.24, "mid5": 2.21, "rangeText": "2.18~2.24", "g9Band": "4등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 3.7, "lo5": 2.24, "hi5": 2.29, "mid5": 2.27, "rangeText": "2.24~2.29", "g9Band": "4등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 3.8, "lo5": 2.3, "hi5": 2.35, "mid5": 2.33, "rangeText": "2.30~2.35", "g9Band": "4등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 3.9, "lo5": 2.35, "hi5": 2.39, "mid5": 2.37, "rangeText": "2.35~2.39", "g9Band": "4등급권", "g5Band": "2등급권", "isMajor": false}, {"g9": 4.0, "lo5": 2.4, "hi5": 2.44, "mid5": 2.42, "rangeText": "2.40~2.44", "g9Band": "4등급권", "g5Band": "2등급권", "isMajor": true}];
+    let filterMode = 'all';
+    let searchText = '';
+    let isCardView = false;
+    const savedSet = new Set();
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 1800);
+    }
+
+    function copyRow(text) {
+      navigator.clipboard.writeText(text).then(() => showToast(text + ' 복사 완료!'));
+    }
+
+    function toggleSave(g9) {
+      if (savedSet.has(g9)) savedSet.delete(g9);
+      else savedSet.add(g9);
+      render();
+    }
+
+    function setFilter(mode, btn) {
+      filterMode = mode;
+      document.querySelectorAll('.f-btn').forEach(b => b.className = 'f-btn px-2.5 py-1 rounded text-slate-600');
+      btn.className = 'f-btn px-2.5 py-1 rounded bg-white font-bold shadow-xs';
+      render();
+    }
+
+    function toggleView() {
+      isCardView = !isCardView;
+      document.getElementById('tableWrap').classList.toggle('hidden', isCardView);
+      document.getElementById('cardWrap').classList.toggle('hidden', !isCardView);
+      document.getElementById('viewBtn').textContent = isCardView ? '리스트 보기' : '카드형 보기';
+      render();
+    }
+
+    document.getElementById('searchBox').addEventListener('input', e => {
+      searchText = e.target.value.trim();
+      render();
+    });
+
+    function render() {
+      const rows = DATA.filter(r => {
+        if (filterMode === 'saved' && !savedSet.has(r.g9)) return false;
+        if (['1등급권','2등급권','3등급권','4등급권'].includes(filterMode) && r.g9Band !== filterMode) return false;
+        if (searchText && !r.g9.toFixed(1).includes(searchText) && !r.rangeText.includes(searchText) && !r.mid5.toFixed(2).includes(searchText)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = '';
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.className = r.isMajor ? 'bg-blue-50/30 font-semibold' : 'hover:bg-slate-50';
+        const starred = savedSet.has(r.g9);
+        tr.innerHTML = `
+          <td class="py-2 px-4 font-bold text-slate-900">${r.g9.toFixed(1)}</td>
+          <td class="py-2 px-4 text-slate-600">${r.g9Band}</td>
+          <td class="py-2 px-4 font-extrabold text-teal-700">${r.mid5.toFixed(2)}</td>
+          <td class="py-2 px-4 font-bold text-blue-700">${r.rangeText}</td>
+          <td class="py-2 px-4 text-slate-600">${r.g5Band}</td>
+          <td class="py-2 px-4 text-center space-x-2">
+            <button onclick="toggleSave(${r.g9})" class="${starred ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}" title="보관">★</button>
+            <button onclick="copyRow('9등급 ${r.g9.toFixed(1)} → 5등급 ${r.rangeText} (대표 ${r.mid5.toFixed(2)})')" class="text-slate-400 hover:text-blue-600" title="복사">복사</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const cardWrap = document.getElementById('cardWrap');
+      cardWrap.innerHTML = '';
+      rows.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-blue-300 cursor-pointer';
+        div.onclick = () => copyRow(`9등급 ${r.g9.toFixed(1)} → 5등급 ${r.rangeText}`);
+        div.innerHTML = `
+          <div class="flex justify-between items-center text-[11px] text-slate-500">
+            <span>9등급</span><span>${r.g9Band}</span>
+          </div>
+          <div class="text-lg font-extrabold text-slate-900">${r.g9.toFixed(1)}</div>
+          <div class="mt-1 pt-1 border-t border-slate-200 flex justify-between items-baseline">
+            <span class="text-xs font-bold text-teal-700">${r.mid5.toFixed(2)}</span>
+            <span class="text-[11px] text-blue-600">${r.rangeText}</span>
+          </div>
+        `;
+        cardWrap.appendChild(div);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      render();
+      new Chart(document.getElementById('conversionChart'), {
+        type: 'line',
+        data: {
+          labels: DATA.map(r => r.g9.toFixed(1)),
+          datasets: [
+            { label: '5등급 하한', data: DATA.map(r => r.lo5), borderColor: '#93C5FD', borderDash: [4,4], pointRadius: 0, fill: false },
+            { label: '5등급 대표 환산값', data: DATA.map(r => r.mid5), borderColor: '#0F766E', backgroundColor: 'rgba(15,118,110,0.12)', borderWidth: 2.5, pointRadius: 3, fill: '-1' },
+            { label: '5등급 상한', data: DATA.map(r => r.hi5), borderColor: '#93C5FD', borderDash: [4,4], pointRadius: 0, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { title: { display: true, text: '9등급제 평균 내신' } },
+            y: { title: { display: true, text: '5등급제 환산 내신' }, min: 1.0, max: 2.5 }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

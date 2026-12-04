@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2028 수시 진로선택·융합선택 대학별 반영 마스터 인텔리전스 | K-Study</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            },
+            surface: {
+              dark: '#0f172a',
+              card: '#1e293b',
+              border: '#334155'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      word-break: keep-all;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 3px;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen custom-scroll antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- 상단 네비게이션 헤더 -->
+  <header class="sticky top-0 z-50 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md px-4 lg:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <i data-lucide="compass" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">현 고2 대상</span>
+            <span class="text-xs text-slate-400">2022 개정 교육과정 첫 수능</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">2028 수시 진로선택 · 융합선택 대학별 반영 마스터</h1>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2 text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700">
+          <i data-lucide="database" class="w-3.5 h-3.5 text-indigo-400"></i>
+          수집 대학: <strong>20개 핵심 대학군</strong>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/60 text-emerald-400 border border-emerald-800/60">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          실시간 분석 엔진 가동
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-8">
+
+    <!-- 브리핑 섹션: 2028 개편 4대 핵심 구조 -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-indigo-500 shadow-xl">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-indigo-400">내신 5등급제 상대평가</span>
+          <i data-lucide="layers" class="w-4 h-4 text-indigo-400"></i>
+        </div>
+        <div class="text-xl font-bold text-white mb-1">진로선택 5등급 병기</div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          일반선택뿐만 아니라 진로선택까지 5등급 상대평가와 성취도(A~E)가 함께 적힙니다. 상위권 대학은 성취도 A 획득이 기본 전제입니다.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-500 shadow-xl">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-amber-400">융합선택 9개 과목 절대평가</span>
+          <i data-lucide="shuffle" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <div class="text-xl font-bold text-white mb-1">석차등급 미산출(성취도만)</div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          사회·과학 9개 융합과목은 등급이 안 나옵니다. 경희대·홍익대처럼 정량에서 빼거나, 서강대처럼 A=1등급으로 인정하는 등 대학별 차이가 큽니다.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-500 shadow-xl">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-rose-400">교과전형 정성평가 침투</span>
+          <i data-lucide="file-check-2" class="w-4 h-4 text-rose-400"></i>
+        </div>
+        <div class="text-xl font-bold text-white mb-1">서류 20~40% 결합</div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          한양대(40%), 고려대(20%), 성균관대(20%), 건국대(30%), 동국대(30%) 등 교과전형도 과목 선택과 세특을 정성 검증합니다.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500 shadow-xl">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-emerald-400">의학계열 과목 위계</span>
+          <i data-lucide="stethoscope" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+        <div class="text-xl font-bold text-white mb-1">미적분Ⅱ·세포물질대사 필수</div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          의대·약대는 수학(미적분Ⅱ, 기하)과 과학(세포와 물질대사, 생물의 유전, 화학반응)의 이수 여부가 서류 합격의 1순위 조건입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 인터랙티브 컨트롤 패널: 필터링 및 탭 전환 -->
+    <section class="glass-card rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- 탭 버튼 그룹 -->
+        <div class="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full md:w-auto">
+          <button id="tab-all" onclick="setCategoryFilter('all')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow-md">
+            전체 보기 (20개)
+          </button>
+          <button id="tab-top15" onclick="setCategoryFilter('top15')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+            상위 15개 대학 (15개)
+          </button>
+          <button id="tab-med" onclick="setCategoryFilter('med')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+            의학계열 중심 (13개)
+          </button>
+        </div>
+
+        <!-- 융합선택 반영방식 퀵 필터 -->
+        <div class="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0 text-xs">
+          <span class="text-slate-400 whitespace-nowrap"><i data-lucide="filter" class="w-3.5 h-3.5 inline mr-1"></i>융합선택 방식:</span>
+          <button onclick="setConvergenceFilter('all')" class="conv-btn px-2.5 py-1 rounded-md bg-slate-800 text-indigo-300 border border-indigo-500/30 font-medium">전체</button>
+          <button onclick="setConvergenceFilter('exclude')" class="conv-btn px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">정량제외(경희·홍익 등)</button>
+          <button onclick="setConvergenceFilter('convert')" class="conv-btn px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">A=1등급인정(서강·연세 등)</button>
+          <button onclick="setConvergenceFilter('top_n')" class="conv-btn px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">상위선별(아주대 등)</button>
+          <button onclick="setConvergenceFilter('qualitative')" class="conv-btn px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">정성평가대체(숙명·서울대 등)</button>
+        </div>
+      </div>
+
+      <!-- 검색창 -->
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input 
+          type="text" 
+          id="search-input" 
+          oninput="handleSearch()"
+          placeholder="대학명(서울대, 연세대, 가톨릭대 등), 전형명, 권장과목(미적분Ⅱ, 세포와 물질대사 등) 검색..." 
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+        />
+      </div>
+    </section>
+
+    <!-- 과목 선택 및 대학 유불리 진단 시뮬레이터 -->
+    <section class="glass-card rounded-2xl p-6 border border-indigo-500/30 bg-gradient-to-br from-slate-900 via-indigo-950/20 to-slate-900 shadow-2xl">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h2 class="text-base font-bold text-white">현 고2 과목 선택 유불리 퀵 시뮬레이터</h2>
+          <p class="text-xs text-slate-400">자신이 이수한 과목과 성취도를 선택하면 상위권 대학별 교과 산출과 서류 유불리를 즉시 진단합니다.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <!-- 수학 과목 -->
+        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2.5">
+          <span class="font-semibold text-indigo-400 flex items-center gap-1.5">
+            <i data-lucide="binary" class="w-3.5 h-3.5"></i> 수학 진로선택 이수 여부
+          </span>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-calc2" checked class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>미적분Ⅱ (성취도 A)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-geom" checked class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>기하 (성취도 A)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-aimath" class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>인공지능 수학 (성취도 A)</span>
+          </label>
+        </div>
+
+        <!-- 과학 과목 -->
+        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2.5">
+          <span class="font-semibold text-rose-400 flex items-center gap-1.5">
+            <i data-lucide="dna" class="w-3.5 h-3.5"></i> 과학 진로선택 (구 과탐Ⅱ 대체)
+          </span>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-cell" checked class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>세포와 물질대사 (생명 심화)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-gene" checked class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>생물의 유전 (생명 심화)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-chem" checked class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>화학 반응의 세계 (화학 심화)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-phys" class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>역학과 에너지 (물리 심화)</span>
+          </label>
+        </div>
+
+        <!-- 융합선택 과목 -->
+        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2.5">
+          <span class="font-semibold text-amber-400 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 융합선택 과목 (절대평가)
+          </span>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-sciexp" checked class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>융합과학 탐구 (성취도 A)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-climate" class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>기후변화와 환경생태</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-socissue" checked class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span>사회문제 탐구 (성취도 A)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div class="text-slate-300">
+          <span class="font-semibold text-emerald-400">진단 결과:</span>
+          <span id="simulator-summary">의예과 및 최상위 자연계열 필수 핵심 권장과목 조건을 100% 충족합니다.</span>
+        </div>
+        <button onclick="runSimulationDiagnosis()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-semibold text-white shadow-lg shadow-indigo-600/30 transition-all">
+          대학별 적합성 새로고침
+        </button>
+      </div>
+    </section>
+
+    <!-- 대학별 전수 카드 리스트 컨테이너 -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="school" class="w-5 h-5 text-indigo-400"></i>
+          대학별 상세 반영 기준 및 권장과목 현황
+        </h2>
+        <span id="total-count-badge" class="text-xs text-slate-400 bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
+          표시 중: 20개 대학
+        </span>
+      </div>
+
+      <div id="university-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 자바스크립트로 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 분석 총괄 리포트: 2028 수시 성공 가이드 -->
+    <section class="glass-card rounded-2xl p-6 lg:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white">현 고2를 위한 2028 수시 실전 가이드라인</h2>
+          <p class="text-xs text-slate-400">교과 정량 셈법과 학생부 서류 정성평가의 상반된 대학 정책을 꿰뚫는 필승 해법</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-300 leading-relaxed">
+        <div class="space-y-3 bg-slate-900/60 p-5 rounded-xl border border-slate-800">
+          <h3 class="font-bold text-indigo-300 text-sm flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-indigo-400"></i>
+            1. 교과전형 지원 시 '융합선택 셈법' 확인
+          </h3>
+          <p>
+            내신 교과전형을 노린다면 지원 대학이 융합선택과목을 교과 점수 공식에 넣는지, 빼는지 먼저 따져야 합니다. <strong>서강대</strong>처럼 성취도 A를 1등급으로 인정해 주는 대학은 융합선택 성적이 효자 노릇을 하지만, <strong>경희대나 홍익대</strong>는 성취도만 산출되는 융합과목을 정량 점수 계산에서 아예 뺍니다. <strong>아주대</strong>는 상위 5과목만 추려 반영하므로 자신이 받은 성취도에 맞춰 대학을 골라야 합니다.
+          </p>
+        </div>
+
+        <div class="space-y-3 bg-slate-900/60 p-5 rounded-xl border border-slate-800">
+          <h3 class="font-bold text-rose-300 text-sm flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-rose-400"></i>
+            2. 학생부종합전형은 '위계에 따른 과목 설계'
+          </h3>
+          <p>
+            교과전형에서 융합선택을 빼더라도 학종에서는 이야기가 정반대입니다. 일반선택으로 기초를 다진 뒤 진로선택과 융합선택으로 심화 학습을 이어간 궤적이 합격의 결정타입니다. 특히 서울대, 연세대, 가톨릭대 등 의약계열은 <strong>수학(미적분Ⅱ, 기하)</strong>과 <strong>과학(세포와 물질대사, 생물의 유전, 화학 반응의 세계)</strong> 이수 여부를 가장 엄격하게 따집니다.
+          </p>
+        </div>
+
+        <div class="space-y-3 bg-slate-900/60 p-5 rounded-xl border border-slate-800">
+          <h3 class="font-bold text-amber-300 text-sm flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+            3. 교과전형 서류 20~40% 결합 추세 대비
+          </h3>
+          <p>
+            내신 5등급제로 1등급 수험생이 기존 4%에서 10%로 늘어나며 교과전형의 동점자가 속출합니다. 이에 따라 <strong>한양대(40%), 고려대(20%), 성균관대(20%), 건국대(30%), 동국대(30%)</strong>처럼 교과전형 안에 서류 정성평가를 대폭 섞는 대학이 대세가 됐습니다. 단순 내신 숫자만 믿고 진로·융합 세특을 소홀히 하면 교과전형에서도 불합격할 위험이 큽니다.
+          </p>
+        </div>
+
+        <div class="space-y-3 bg-slate-900/60 p-5 rounded-xl border border-slate-800">
+          <h3 class="font-bold text-emerald-300 text-sm flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+            4. 학교에 과목이 안 열렸을 때 대처법
+          </h3>
+          <p>
+            고등학교 사정상 원하는 진로선택이나 융합선택이 개설되지 않았다면 감점 대상이 아닙니다. 대학들은 고교 교육과정 편제표를 함께 보며 <strong>'개설되었는데 피했는지'</strong>와 <strong>'미개설이라 못 들었는지'</strong>를 철저히 구분합니다. 미개설 과목은 교육청 공동교육과정이나 온라인 학교를 통해 이수하면 학종 서류평가에서 자기주도성 최고 가점을 받습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-8 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto space-y-2">
+      <p>K-Study 대입전략연구소 · 2028학년도 대입 수시 진로선택 & 융합선택 정밀 크롤링 인텔리전스</p>
+      <p class="text-slate-600">출처: 각 대학 2028 대입전형시행계획 예고안, 대학교육협의회 어디가, 교육부 2022 개정 교육과정 고시 및 대학 입학처 공식 발표자료</p>
+    </div>
+  </footer>
+
+  <!-- 인라인 데이터 및 로직 스크립트 -->
+  <script>
+    const UNIVERSITY_DATA = [{"id": "snu", "univ_name": "서울대학교", "category": "상위 15개대 / 의학계열", "campus": "관악/연건", "curriculum_scope": {"gyogwa_type": "지역균형 (학생부종합 성격 결합)", "jonghap_type": "일반전형 (학생부종합 100% 서류+면접)", "regular_type": "정시 일반/지균 (교과평가 20~40% 반영)"}, "career_elective": {"method": "서류 정성평가 100% 반영 (교과평가 체계)", "details": "석차등급 5등급과 성취도(A~E), 원점수, 과목평균, 수강자수, 성취도별 분포비율, 세부능력및특기사항(세특)을 전면 종합평가", "scoring": "정량 석차등급 산출식 없음. A/B/C 3단계 정성 교과평가(A: 우수, B: 보통, C: 미흡)로 2인 독립 평가", "grade_reflection": "상대평가 5등급 병기 표기되나 단순 등급 수치보다 과목 선택의 위계와 학업 성취 수준을 중점 평가"}, "convergence_elective": {"method": "서류 및 교과평가 정성 반영 (절대평가 성취도 활용)", "details": "사회·과학 9개 융합선택 과목(성취도만 산출)의 절대평가 성적(A~E)과 세특 탐구 내용을 전공 연계성과 연계하여 정성평가", "inclusion_status": "전체 반영 (정성평가)", "advantage_point": "심화 융합과목(과학사, 융합과학 탐구, 기후변화와 환경생태 등) 이수 시 학업 열정과 주도성에서 최고 등급(A) 부여의 결정적 근거로 활용"}, "recommended_courses": {"humanities": {"key": "제2외국어/한문 1과목 이상 이수 권장", "recommended": "사회문제 탐구, 금융과 경제생활, 윤리문제 탐구"}, "natural_engineering": {"key": "수학: 미적분Ⅱ, 기하 필수 권장 / 과학: 물리·화학·생명 진로선택 중 3과목 이상", "recommended": "역학과 에너지, 물질과 에너지, 화학 반응의 세계, 전자기와 양자"}, "medicine": {"key": "수학: 미적분Ⅱ, 기하 / 과학: 세포와 물질대사, 생물의 유전 필수 포함 과학 진로선택 3과목 이상", "recommended": "물질과 에너지, 화학 반응의 세계, 융합과학 탐구"}}, "evaluation_core": "과목 위계(일반선택 기초 다진 후 진로·융합 심화 이수) 준수 여부, 소인수·심화과목 회피 여부, 세특 내 지적 호기심과 자기주도적 탐구 역량", "strategic_point": "내신 5등급제 전환으로 1등급 변별력이 줄어듦에 따라 정시 교과평가와 수시 서류평가에서 융합선택·진로선택 과목의 세특 질과 도전성이 합불의 핵심 변수로 작동함."}, {"id": "yonsei", "univ_name": "연세대학교", "category": "상위 15개대 / 의학계열", "campus": "신촌", "curriculum_scope": {"gyogwa_type": "추천형 (교과 정량 + 단계별 면접/서류)", "jonghap_type": "활동우수형 (서류 100% -> 면접)", "regular_type": "수능위주 (수능 100%, 학생부 정성검토 검토안 운영)"}, "career_elective": {"method": "교과전형 성취도 환산 정량 반영 + 학종 정성평가", "details": "학생부교과(추천형)에서 공통/일반선택 5등급 상대평가와 함께 진로선택과목 성취도(A~E)를 등급 환산점수로 전환하여 반영", "scoring": "성취도 A=1등급, B=2등급, C=3등급 등 자체 환산 점수표 적용 (A등급 획득 필수)", "grade_reflection": "5등급제 석차등급과 성취도 중 상위 유리한 점수를 인정하거나 A등급에 만점 부여"}, "convergence_elective": {"method": "교과 성취도 환산 반영 및 학종 전공적합성 평가", "details": "융합선택과목(사회·과학 절대평가 성취도 A~E)의 성취도 환산점수를 반영 교과 산출식에 포함", "inclusion_status": "반영 (성취도 환산 등급화)", "advantage_point": "성취도 A 만점 인정, 학종에서는 전공연계 융합 과목 이수 이력을 학업역량 최고 가점으로 인정"}, "recommended_courses": {"humanities": {"key": "인문·상경계열 지정 권장과목 없음 (진로 맞춤 자율 이수)", "recommended": "경제, 금융과 경제생활, 사회문제 탐구"}, "natural_engineering": {"key": "수학: 미적분Ⅱ, 기하 전 모집단위 권장 / 과학: 일반선택 기초 후 진로선택 3과목 이상", "recommended": "역학과 에너지, 물질과 에너지, 전자기와 양자"}, "medicine": {"key": "수학: 미적분Ⅱ, 기하 / 과학: 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구, 물질과 에너지"}}, "evaluation_core": "학교 내 개설 여부 철저 검증(개설되었음에도 쉬운 과목으로 도피한 경우 감점), 미개설 시 공동교육과정 이수 적극 반영", "strategic_point": "추천형 교과에서 성취도 A를 놓치지 않는 정량 관리와 활동우수형 학종에서 과목 위계에 맞춘 심화 융합과목 선택이 필수적임."}, {"id": "korea", "univ_name": "고려대학교", "category": "상위 15개대 / 의학계열", "campus": "안암", "curriculum_scope": {"gyogwa_type": "학교추천 (교과 80% + 서류 정성평가 20%)", "jonghap_type": "학업우수전형 / 계열적합전형 (서류 100%)", "regular_type": "교과우수전형 (수능 80% + 학생부교과 20%)"}, "career_elective": {"method": "교과 80% 정량 환산 + 서류 20% 정성평가 융합 반영", "details": "진로선택과목의 성취도(A~E) 및 5등급 상대평가 결과를 변환석차등급으로 환산하여 교과 80%에 반영하고, 서류 20%에서 이수 충실도 평가", "scoring": "성취도 A=1등급 산출 및 성취도별 비율 반영 공식 적용, B/C 감점 구조", "grade_reflection": "학교추천 전형의 서류 20%가 실질 당락을 가르며, 여기서 진로선택과목 성취도와 세특이 핵심 기준이 됨"}, "convergence_elective": {"method": "교과전형 성취도 반영 및 서류평가 종합 정성 반영", "details": "사회·과학 9개 융합선택(절대평가)의 경우 성취도 A를 변환점수로 인정하며 서류 20% 및 학종 서류 100%에서 전공관련성 종합평가", "inclusion_status": "반영 (정량 환산 + 정성 서류평가)", "advantage_point": "융합선택 과목에서 도전적 주제 탐구와 세특 기록이 서류평가 20% 역전의 열쇠"}, "recommended_courses": {"humanities": {"key": "지정 권장과목 없음 (광범위한 사회·인문 교과 이수)", "recommended": "역사로 탐구하는 현대 세계, 사회문제 탐구"}, "natural_engineering": {"key": "공과대/자연대: 미적분Ⅱ, 기하 권장 / 과학 진로선택 2과목 이상 이수", "recommended": "역학과 에너지, 물질과 에너지, 화학 반응의 세계"}, "medicine": {"key": "의과대학: 미적분Ⅱ, 기하 / 세포와 물질대사, 생물의 유전, 화학 반응의 세계 권장", "recommended": "융합과학 탐구, 의생명과학 관련 융합선택"}}, "evaluation_core": "교과 80%의 높은 동점자 속에서 서류 20%의 변별력이 극대화됨. 진로·융합선택의 학업역량(기초교과 이수)과 자기개발역량 평가", "strategic_point": "학교추천 지원 시 단순 교과 1등급 유지뿐 아니라 서류 20%를 대비해 의예·공학 핵심 권장과목을 반드시 이수해야 합격선 도달 가능."}, {"id": "sogang", "univ_name": "서강대학교", "category": "상위 15개대", "campus": "신수동", "curriculum_scope": {"gyogwa_type": "지역균형 (교과 90% + 출결 10%)", "jonghap_type": "일반/드림/글로벌 (서류 100%)", "regular_type": "수능 100%"}, "career_elective": {"method": "상위 12과목 반영 (체육·예술 제외)", "details": "각 과목별 석차등급과 성취도 변환 등급(A=1, B=2, C=3, D=4, E=5) 중 상위 등급을 해당 과목 등급으로 채택", "scoring": "진로선택과목 성취도 A 획득 시 1등급으로 완벽 인정 (석차 3등급이어도 성취도 A이면 1등급 처리)", "grade_reflection": "학생에게 가장 유리한 등급을 취사선택하므로 성취도 A가 다수일 경우 내신 환산점수 만점자 속출 구조"}, "convergence_elective": {"method": "성취도 변환 등급(A=1등급) 전면 인정 및 교과 산출 포함", "details": "석차등급이 나오지 않는 사회·과학 융합선택 과목도 성취도 변환 등급(A=1등급)으로 상위 12과목 산출에 적극 반영", "inclusion_status": "전면 반영 (상위 12과목 이내 포함 가능)", "advantage_point": "절대평가 융합선택에서 A를 받으면 교과전형 상위 12과목을 1등급으로 채우는 데 매우 유리함"}, "recommended_courses": {"humanities": {"key": "계열 간 교차지원 전면 개방 기조에 맞추어 전공 무관 자율 선택 존중", "recommended": "금융과 경제생활, 윤리문제 탐구"}, "natural_engineering": {"key": "인공지능·소프트웨어·반도체: 미적분Ⅱ, 기하, 물리학/화학 진로선택 권장", "recommended": "인공지능 수학, 정보, 전자기와 양자"}, "medicine": {"key": "해당 없음 (의대 미보유)", "recommended": "생명과학, 화학 진로선택"}}, "evaluation_core": "교과전형은 상위 12과목 성취도 A 활용이 핵심이며, 학종에서는 서강대 특유의 융합 학문(다전공 제도)에 걸맞은 다학제적 융합과목 이수 적극 평가", "strategic_point": "융합선택과 진로선택에서 A를 확보하면 교과전형 환산점수 손실을 완벽히 방어할 수 있음."}, {"id": "skku", "univ_name": "성균관대학교", "category": "상위 15개대 / 의학계열", "campus": "인문(명륜)/자연(율전)", "curriculum_scope": {"gyogwa_type": "학교장추천 (교과 정량 80% + 정성평가 20%)", "jonghap_type": "융합형 / 탐구형 (서류 100% -> 면접)", "regular_type": "수능위주 (수능 100% 또는 교과정성 반영)"}, "career_elective": {"method": "정량 환산 + 정성 20% 결합", "details": "진로선택과목 성취도(A~E) 환산 점수 부여 및 정성평가 20%에서 학업 충실도 평가", "scoring": "성취도 A=1등급 상당 만점 부여, 성취도 비율에 따른 가산점 보정", "grade_reflection": "정량 80%뿐만 아니라 정성 20%에서 진로선택 과목의 난이도와 세특 내용이 결정적 역할"}, "convergence_elective": {"method": "교과 정성평가 20% 및 학종 서류평가 핵심 반영", "details": "사회·과학 융합선택 절대평가 성적(A)과 이수 과목의 학업적 깊이를 종합적으로 정성평가", "inclusion_status": "반영 (정량 환산 산출 + 정성 서류평가)", "advantage_point": "획일적 권장과목 강제보다 학생 스스로 관심 분야의 융합과목을 선택하여 이룬 성취를 높이 평가"}, "recommended_courses": {"humanities": {"key": "지정 과목 없음 (포괄적 융합인재 역량 평가)", "recommended": "사회문제 탐구, 금융과 경제생활"}, "natural_engineering": {"key": "자연·정보·공학: 미적분Ⅱ, 기하, 물리학/화학 진로선택 2과목 이상", "recommended": "역학과 에너지, 물질과 에너지"}, "medicine": {"key": "의예과: 미적분Ⅱ, 기하, 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구, 기후변화와 환경생태"}}, "evaluation_core": "탐구형은 전공 심화역량(심화 진로선택), 융합형은 다방면의 교과적 융합역량(융합선택과목) 중심 평가", "strategic_point": "학교장추천의 정성평가 20%는 단순 교과 성적 우수자 간의 서열을 뒤바꿀 수 있는 강력한 전형 요소임."}, {"id": "hanyang", "univ_name": "한양대학교", "category": "상위 15개대 / 의학계열", "campus": "서울", "curriculum_scope": {"gyogwa_type": "추천형 (교과 정량 60% + 서류 정성평가 40%)", "jonghap_type": "서류형 / 면접형 / 추천형", "regular_type": "수능 90% + 학생부 정성평가 10%"}, "career_elective": {"method": "교과 정량 60% 환산 + 서류 40% 대규모 정성평가", "details": "정량 산출 시 5등급 상대평가와 진로선택 성취도를 반영하고, 학생부 종합 정성평가 40%에서 이수 과목과 세특을 심층 검증", "scoring": "성취도 A 만점 인정 기준 및 교과정성 40%에서 횡단 평가", "grade_reflection": "상위권 대학 중 교과전형에서 정성평가 비중(40%)이 가장 높아 사실상 학종에 준함"}, "convergence_elective": {"method": "서류 40% 정성평가 및 정시 학생부 10%의 핵심 지표", "details": "융합선택과목(사회·과학 절대평가)의 정량 산출 한계를 서류 40% 정성평가로 완벽 보완하여 학생의 학업 주도성 평가", "inclusion_status": "정성 40% 및 정시 10% 전면 반영", "advantage_point": "자연계열 공학/의예 지원 시 진로·융합선택 과목의 도전적 이수와 교과 세특 우수자가 압도적 유리"}, "recommended_courses": {"humanities": {"key": "지정 과목 없음", "recommended": "사회문제 탐구, 경제 관련 융합선택"}, "natural_engineering": {"key": "공과대/자연대: 미적분Ⅱ, 기하, 물리학/화학 진로선택 필수 권장", "recommended": "역학과 에너지, 전자기와 양자, 물질과 에너지"}, "medicine": {"key": "의예과: 미적분Ⅱ, 기하, 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구, 의공학 관련 융합선택"}}, "evaluation_core": "정시(수능 90%+학생부 10%)에서도 학생부 정성평가를 실시하므로 수능 올인 수험생도 진로·융합선택 과목 관리가 필수적임", "strategic_point": "추천형 지원 시 정성평가 40% 배점이 크므로, 이수 과목의 난이도와 세특 탐구 완성도가 당락을 결정함."}, {"id": "cau", "univ_name": "중앙대학교", "category": "상위 15개대 / 의학계열", "campus": "서울/다빈치", "curriculum_scope": {"gyogwa_type": "지역균형 (교과 정량 90% + 출결 10%)", "jonghap_type": "CAU융합형인재 / CAU탐구형인재 (서류 100% -> 면접)", "regular_type": "수능 100%"}, "career_elective": {"method": "교과 정량 90% 산출 시 전 과목 반영", "details": "공통·일반선택 및 진로선택 과목의 석차등급과 성취도(A~E)를 전형 산출 공식에 따라 정량 반영", "scoring": "성취도 A=1등급, B=2등급 등 변환 점수 부여 (A등급 유지 필수)", "grade_reflection": "정량 중심 교과전형이므로 진로선택 A등급 취득이 기본 전제"}, "convergence_elective": {"method": "교과전형 성취도 환산 산출 및 학종 학문단위별 가이드라인 평가", "details": "융합선택과목(절대평가)의 성취도 환산점수를 반영하고, CAU탐구형/융합형 학종에서 전공 관련 이수 가이드라인과 매칭 평가", "inclusion_status": "반영 (정량 산출 및 학종 정성평가)", "advantage_point": "학문단위별 권장과목 이수 시 탐구형인재 서류평가에서 전공적합성 최고 등급 획득"}, "recommended_courses": {"humanities": {"key": "지정 과목 없음 (인문·사회 자율 선택)", "recommended": "사회문제 탐구, 금융과 경제생활"}, "natural_engineering": {"key": "자연/공학: 미적분Ⅱ, 기하, 물리학/화학 진로선택(역학과 에너지, 물질과 에너지 등)", "recommended": "전자기와 양자, 화학 반응의 세계"}, "medicine": {"key": "의학부: 미적분Ⅱ, 기하, 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구, 생명과학 심화 융합선택"}}, "evaluation_core": "학문단위별 명확한 권장과목 가이드를 제시하므로 학종 지원 시 해당 과목을 반드시 이수해야 불이익 없음", "strategic_point": "지역균형은 정량 90%로 성취도 A와 1등급 확보가 중요하고, 탐구형 학종은 중앙대가 명시한 전공연계 권장과목 이수가 핵심임."}, {"id": "khu", "univ_name": "경희대학교", "category": "상위 15개대 / 의학계열", "campus": "서울/국제", "curriculum_scope": {"gyogwa_type": "지역균형 (교과 정량 70% + 교과종합평가 정성 30%)", "jonghap_type": "네오르네상스 (서류 100% -> 면접)", "regular_type": "수능 100%"}, "career_elective": {"method": "상대평가 등급과 성취도(A~E) 중 상위 성적 반영", "details": "공통/일반선택 및 진로선택과목 중 상대평가 석차등급과 절대평가 성취도 치환 점수 중 더 높은 점수를 학생에게 유리하게 자동 반영", "scoring": "성취도 A=1등급으로 치환 (예: 석차등급 3등급이어도 성취도 A이면 1등급으로 반영)", "grade_reflection": "학생 부담을 완화해주는 상위 성적 반영 제도 운영, 단 교과종합평가 30%에서 실질 이수 내역 정성평가"}, "convergence_elective": {"method": "교과 정량 산출에서 융합선택 '미반영(제외)' + 서류 30% 정성평가", "details": "석차등급이 없고 성취도만 산출되는 사회·과학 융합선택 과목은 교과 정량 점수 계산에서 전면 제외함. 대신 교과종합평가 정성 30% 및 네오르네상스 학종에서 서류로 정성평가", "inclusion_status": "교과 정량 산출 제외 / 정성평가 전면 반영", "advantage_point": "교과 정량 점수 계산 부담 없이 진로 맞춤형 융합과목을 수강하여 교과정성 30%와 학종 세특에서 역전 가능"}, "recommended_courses": {"humanities": {"key": "지정 과목 없음", "recommended": "사회문제 탐구, 윤리문제 탐구"}, "natural_engineering": {"key": "이공계열: 미적분Ⅱ, 기하, 물리학·화학 진로선택 권장", "recommended": "역학과 에너지, 물질과 에너지, 화학 반응의 세계"}, "medicine": {"key": "의예/치의예/한의예/약학: 미적분Ⅱ, 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구, 기후변화와 환경생태"}}, "evaluation_core": "교과전형에서 융합선택이 정량 제외되더라도 교과종합평가 30%가 존재하므로 과목 이수 충실성을 방기하면 감점 대상이 됨", "strategic_point": "융합선택 성적이 정량 등급 산출에 안 들어가므로 성적 스트레스 없이 전공 맞춤 융합과목을 과감히 이수해 교과정성 30% 만점을 노려야 함."}, {"id": "hufs", "univ_name": "한국외국어대학교", "category": "상위 15개대", "campus": "서울/글로벌", "curriculum_scope": {"gyogwa_type": "학교장추천 (교과 100%)", "jonghap_type": "면접형 / 서류형 (서류 100%)", "regular_type": "수능 100%"}, "career_elective": {"method": "교과 정량 반영 (성취도 환산 점수 적용)", "details": "국어, 수학, 영어, 사회, 과학 교과 내 진로선택과목 성취도를 등급 환산점수로 변환하여 반영", "scoring": "성취도 A=1등급, B=2등급 환산 체계 유지", "grade_reflection": "인문계열 중심 대학 특성상 제2외국어 및 어문 계열 진로선택과목 이수자 우대"}, "convergence_elective": {"method": "교과전형 성취도 반영 및 학종 서류 정성평가", "details": "사회 교과 중심의 융합선택 과목 성취도를 교과 산출식에 포함하거나 학종 서류평가에서 글로벌 역량과 연계하여 평가", "inclusion_status": "반영 (성취도 점수화)", "advantage_point": "국제·지역학·어문 관련 융합선택(역사로 탐구하는 현대 세계 등) 이수 시 서류 가산"}, "recommended_courses": {"humanities": {"key": "어문/사회: 제2외국어 관련 진로선택, 역사로 탐구하는 현대 세계", "recommended": "사회문제 탐구, 국제정치 관련 과목"}, "natural_engineering": {"key": "AI융합/자연: 미적분Ⅱ, 확률과통계, 인공지능 수학", "recommended": "정보, 데이터 과학"}, "medicine": {"key": "해당 없음", "recommended": "해당 없음"}}, "evaluation_core": "인문·어문·사회과학 분야의 외국어 및 다문화 이해 관련 진로·융합선택 과목의 이수 역량", "strategic_point": "교과 100% 학교장추천의 경우 성취도 A 획득이 필수이며, AI융합학부 등 자연계열은 수학 진로선택 이수가 필수적임."}, {"id": "uos", "univ_name": "서울시립대학교", "category": "상위 15개대", "campus": "전농동", "curriculum_scope": {"gyogwa_type": "지역균형선발 (교과 100% 또는 교과+서류 결합 검토)", "jonghap_type": "학생부종합전형 면접형/서류형", "regular_type": "수능 100%"}, "career_elective": {"method": "전 교과 진로선택 성취도 환산 반영", "details": "전 학년 5등급 상대평가 등급과 진로선택 성취도 A~E를 점수화하여 반영", "scoring": "성취도 A=1등급, B=2등급, C=3등급 자체 환산표 적용", "grade_reflection": "모집단위별 반영 교과목 전체에 걸쳐 고른 성취도 요구"}, "convergence_elective": {"method": "교과전형 상위 과목 성취도 반영 및 학종 정성평가", "details": "도시과학, 공학, 세무, 경영 등 시립대 특성화 모집단위의 인재상에 맞춘 융합선택 정성평가", "inclusion_status": "반영 (성취도 점수화 및 서류평가)", "advantage_point": "도시사회학, 기후변화와 환경생태 등 시립대 특화 융합과목 이수 시 큰 가점"}, "recommended_courses": {"humanities": {"key": "도시인문/경영: 금융과 경제생활, 사회문제 탐구", "recommended": "윤리문제 탐구"}, "natural_engineering": {"key": "도시공학/전자전기: 미적분Ⅱ, 기하, 물리학 진로선택 필수", "recommended": "역학과 에너지, 기후변화와 환경생태"}, "medicine": {"key": "해당 없음", "recommended": "해당 없음"}}, "evaluation_core": "공립대학 특성상 전공적합성과 함께 도시사회적 기여도 및 융합선택 이수 내역 평가", "strategic_point": "도시과학대학 및 공과대학 지원자는 수학·물리 진로선택 이수 및 기후/도시 관련 융합선택 세특이 강력한 무기가 됨."}, {"id": "ewha", "univ_name": "이화여자대학교", "category": "상위 15개대 / 의학계열", "campus": "신촌", "curriculum_scope": {"gyogwa_type": "고교추천 (교과 80% + 면접 20%)", "jonghap_type": "미래인재 (서류 100%)", "regular_type": "수능 100%"}, "career_elective": {"method": "교과 80% 정량 환산 반영 + 면접 20%", "details": "공통 및 일반선택 5등급 상대평가와 진로선택 성취도를 환산점수화하여 교과 80% 산출", "scoring": "성취도 A=1등급 부여 및 성취비율 감안", "grade_reflection": "면접 20%에서 교과 세특 및 진로선택 과목에 대한 학업적 질문 집중 출제"}, "convergence_elective": {"method": "교과 산출 반영 및 미래인재 학종 전형 서류 100% 정성평가", "details": "융합선택과목(절대평가)의 성취도를 점수화하고 미래인재전형에서 자기주도적 과목 설계 역량 검증", "inclusion_status": "반영 (정량 산출 + 학종 정성평가)", "advantage_point": "여성 공학 및 융합바이오 분야의 진로·융합선택 이수자 서류 최고 평가"}, "recommended_courses": {"humanities": {"key": "지정 과목 없음 (인문·어문·사회 자율)", "recommended": "사회문제 탐구, 역사로 탐구하는 현대 세계"}, "natural_engineering": {"key": "자연·공학: 미적분Ⅱ, 기하, 과학 진로선택 2과목 이상 권장", "recommended": "물질과 에너지, 역학과 에너지"}, "medicine": {"key": "의예과/약학과: 미적분Ⅱ, 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구"}}, "evaluation_core": "고교추천 면접 20%에서 진로·융합선택 과목 세특 기반의 학업 역량 구술 질문 방어가 관건", "strategic_point": "의예과 및 약학과는 미래인재 학종에서 생명·화학 진로선택의 심도 있는 탐구 실적이 합격의 결정타임."}, {"id": "konkuk", "univ_name": "건국대학교", "category": "상위 15개대 / 의학계열(수의예/의전)", "campus": "서울", "curriculum_scope": {"gyogwa_type": "KU지역균형 (교과 정량 70% + 서류 정성평가 30%)", "jonghap_type": "KU자기추천 (서류 100% -> 면접)", "regular_type": "수능 100%"}, "career_elective": {"method": "교과 70% 정량 산출 + 서류 30% 정성평가 (KU:PICK 가이드라인 운영)", "details": "진로선택 성취도 환산 점수 반영 및 KU지역균형 서류 30%에서 기초학력(일반선택) 다진 후 심화 진로선택 이수 여부 평가", "scoring": "성취도 A=1등급 환산", "grade_reflection": "교과 70%의 격차가 좁아 서류 30%가 실질 당락 좌우"}, "convergence_elective": {"method": "서류 30% 및 KU자기추천 학종의 핵심 정성평가 요소", "details": "융합선택과목(절대평가)의 경우 KU:PICK 가이드라인에 따라 전공 관련 진로·융합선택을 학생의 진로에 맞게 능동적으로 이수했는지 집중 정성평가", "inclusion_status": "서류 정성평가(교과 30% 및 학종) 핵심 반영", "advantage_point": "융합선택 과목에서 전공 관련 심화 탐구 보고서 및 세특 우수자에게 서류 최고점 부여"}, "recommended_courses": {"humanities": {"key": "KU:PICK 가이드라인 참고 (사회·경영 관련 과목)", "recommended": "금융과 경제생활, 사회문제 탐구"}, "natural_engineering": {"key": "공과대/자연대: 미적분Ⅱ, 기하, 물리학·화학 진로선택 권장", "recommended": "역학과 에너지, 물질과 에너지"}, "medicine": {"key": "수의예과: 세포와 물질대사, 생물의 유전, 화학 반응의 세계 필수 권장", "recommended": "융합과학 탐구, 기후변화와 환경생태"}}, "evaluation_core": "기초 일반선택을 건너뛰고 심화 융합선택만 듣는 '위계 파괴형' 선택에 대해 엄격히 감점, 체계적 위계 이수 강조", "strategic_point": "KU지역균형은 서류 30%가 있으므로 내신 1등급대라 하더라도 진로선택·융합선택의 전공 연계성이 부족하면 불합격 위험 큼."}, {"id": "dongguk", "univ_name": "동국대학교", "category": "상위 15개대 / 의학계열(의예/한의예)", "campus": "서울/일산", "curriculum_scope": {"gyogwa_type": "학교장추천인재 (교과 정량 70% + 서류 정성평가 30%)", "jonghap_type": "Do Dream (서류 100% -> 면접)", "regular_type": "수능 100%"}, "career_elective": {"method": "상위 10과목 교과 정량 70% + 서류 정성 30% (Zone 체계 운영)", "details": "성취도와 내신등급을 결합한 Zone 매트릭스 평가 모델 도입. 일반선택뿐 아니라 진로선택 과목을 모집단위별 1과목 이상 이수하도록 권장", "scoring": "성취도 A 환산 점수 적용 및 상위 10과목 추출 산출", "grade_reflection": "상위 10과목만 반영하므로 교과 70% 동점자 다수 발생, 서류 30%에서 결정"}, "convergence_elective": {"method": "서류 30% 및 Do Dream 학종 전형 정성평가", "details": "2028 '모집단위별 전공 관련 교과 영역' 가이드를 통해 국·수·영·사·과 교과에서 융합선택 과목의 연계 이수 지침을 상세 제시", "inclusion_status": "서류 정성평가 핵심 반영", "advantage_point": "융합선택 과목을 위계에 맞게 1과목 이상 충실히 이수할 경우 진로역량 가산점 부여"}, "recommended_courses": {"humanities": {"key": "전공 관련 국어·사회 교과 일반 및 진로선택 이수 권장", "recommended": "사회문제 탐구, 역사로 탐구하는 현대 세계"}, "natural_engineering": {"key": "자연계열: 수학(미적분Ⅱ 등) 및 과학 진로선택 1과목 이상 필수 권장", "recommended": "물질과 에너지, 역학과 에너지"}, "medicine": {"key": "의예과/한의예과: 미적분Ⅱ, 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구, 윤리문제 탐구"}}, "evaluation_core": "동국대가 발표한 '모집단위별 전공 관련 교과 가이드'의 위계(Ⅰ, Ⅱ 구분) 준수 여부", "strategic_point": "교과 정량 70%가 상위 10과목 추출이라 변별력이 매우 낮아 서류 30%에서 전공 연계 융합·진로선택 세특이 합격을 가름."}, {"id": "hongik", "univ_name": "홍익대학교", "category": "상위 15개대", "campus": "서울/세종", "curriculum_scope": {"gyogwa_type": "학교장추천자 (교과 100%)", "jonghap_type": "학교생활우수자 (서류 100%)", "regular_type": "수능 100%"}, "career_elective": {"method": "교과 100% 정량 산출 (성취도 환산 적용)", "details": "진로선택과목의 성취도(A~E)를 등급 환산표에 따라 점수화하여 반영", "scoring": "성취도 A=1등급, B=2등급 산출", "grade_reflection": "수능최저학력기준이 매우 높아 교과 성적과 수능최저 충족이 절대적"}, "convergence_elective": {"method": "교과전형 정량 산출 '제외(미반영)' + 학종 서류 정성평가", "details": "성취도만 나오는 사회·과학 융합선택 과목은 학교장추천 교과 점수 산출에서 제외함. 학교생활우수자 학종에서만 서류로 검토", "inclusion_status": "교과 정량 산출 제외 / 학종 서류 반영", "advantage_point": "교과전형 지원 시 융합선택 과목 성적 미산출로 인한 내신 감점 우려 없음"}, "recommended_courses": {"humanities": {"key": "지정 과목 없음", "recommended": "사회문제 탐구"}, "natural_engineering": {"key": "공과대/건축: 미적분Ⅱ, 기하, 물리학 진로선택 권장", "recommended": "역학과 에너지, 물질과 에너지"}, "medicine": {"key": "해당 없음", "recommended": "해당 없음"}}, "evaluation_core": "교과전형은 융합선택 제외 및 진로선택 A등급 확보, 학종은 미술/건축/공학 특성화에 맞춘 과목 선택", "strategic_point": "교과전형에서 융합선택이 빠지므로 상대평가 공통·일반선택 및 진로선택 1등급 확보와 높은 수능최저 충족이 필수임."}, {"id": "sookmyung", "univ_name": "숙명여자대학교", "category": "상위 15개대", "campus": "서울", "curriculum_scope": {"gyogwa_type": "지역균형선발 (교과 100% 또는 교과+서류 전환)", "jonghap_type": "숙명인재 (서류 100% -> 면접)", "regular_type": "수능 100%"}, "career_elective": {"method": "진로선택과목 성취도 환산 점수 반영", "details": "공통 및 일반선택 과목과 함께 진로선택 성취도 A~E를 점수화하여 교과 성적 산출", "scoring": "성취도 A 만점 부여", "grade_reflection": "등급 환산 시 A등급 유지가 합격의 전제조건"}, "convergence_elective": {"method": "교과 점수 계산 제외 ➔ 정성평가 요소로 전환", "details": "융합선택과목(절대평가)은 교과 점수 단순 계산에서 배제하고, 서류 정성평가 및 학종 종합평가 요소로 전환하여 활용", "inclusion_status": "교과 점수 계산 제외 / 정성 서류평가 전환", "advantage_point": "융합선택 성적에 대한 내신 계산 불이익 없이 주도적 과목 탐구 세특 생성 가능"}, "recommended_courses": {"humanities": {"key": "지정 과목 없음", "recommended": "사회문제 탐구, 윤리문제 탐구"}, "natural_engineering": {"key": "자연·공학: 미적분Ⅱ, 기하, 과학 진로선택 권장", "recommended": "물질과 에너지, 화학 반응의 세계"}, "medicine": {"key": "약학부: 미적분Ⅱ, 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구"}}, "evaluation_core": "융합선택을 점수 계산에서 빼고 서류 정성평가로 돌리는 정책이므로 세특의 질적 평가가 매우 중요", "strategic_point": "약학부 수시 지원자는 화학·생명 진로선택 A등급 필수와 함께 융합과학 탐구 등 융합선택 세특을 적극 챙겨야 함."}, {"id": "catholic_med", "univ_name": "가톨릭대학교 (의예과)", "category": "의학계열 (빅5)", "campus": "성의(반포)", "curriculum_scope": {"gyogwa_type": "지역균형 (의예과 교과 정량 + 인적성 면접)", "jonghap_type": "가톨릭지도자추천 / 학교장추천 (서류 100% -> MMI 면접)", "regular_type": "수능 100% + 인적성면접"}, "career_elective": {"method": "교과 정량 성취도 반영 + 학종 '진로역량 50%' 초대형 반영", "details": "2028학년도부터 학생부종합전형 평가요소 중 '진로역량' 배점을 50%로 대폭 확대함. 진로선택과목 성취도와 세특이 합불의 절대적 비중 차지", "scoring": "교과전형 성취도 A 만점 / 학종 진로역량 50% 배점", "grade_reflection": "세포와 물질대사, 생물의 유전, 화학 반응의 세계 성취도 A 및 세특 의학적 통찰 필수"}, "convergence_elective": {"method": "진로역량 50% 평가의 핵심 지표", "details": "사회·과학 융합선택(절대평가) 과목인 융합과학 탐구, 과학사, 생명과학 관련 융합과목의 성취도와 탐구 실적을 학종 진로역량(50%)에서 정밀 정성평가", "inclusion_status": "진로역량(50%) 서류 전면 반영", "advantage_point": "융합선택에서 드러난 자기주도적 의학·생명과학 융합 탐구 역량이 MMI 면접 제시문과 연계되어 최고 평가 획득"}, "recommended_courses": {"humanities": {"key": "해당 없음 (의예과 기준)", "recommended": "윤리문제 탐구"}, "natural_engineering": {"key": "해당 없음", "recommended": "해당 없음"}, "medicine": {"key": "수학: 미적분Ⅱ, 기하 / 과학: 세포와 물질대사, 생물의 유전, 화학 반응의 세계 필수", "recommended": "물질과 에너지, 융합과학 탐구, 과학의 역사와 문화"}}, "evaluation_core": "학종 진로역량 50% 배점 개편에 따라 전공 연계 진로·융합선택 과목의 이수 내역과 세특이 당락을 좌우하는 1순위 지표임", "strategic_point": "가톨릭대 의예과는 진로역량 50% 반영으로 인해 생명과학·화학 진로선택은 물론 융합과학 탐구 등 융합선택 세특을 최고 수준으로 완성해야 함."}, {"id": "ulsan_med", "univ_name": "울산대학교 (의예과)", "category": "의학계열 (빅5)", "campus": "울산/아산병원", "curriculum_scope": {"gyogwa_type": "지역인재 (교과 정량 + 면접)", "jonghap_type": "학생부종합전형 (서류 100% -> 심층 MMI 면접)", "regular_type": "수능 100% (정시 교과평가 검토)"}, "career_elective": {"method": "교과 성취도 반영 및 학종 전공적합성 심층 검증", "details": "수학 및 기초과학(물·화·생) 전반의 진로선택과목 성취도를 정량 반영하고 학종에서 심층 평가", "scoring": "성취도 A=1등급 환산", "grade_reflection": "아산병원 기반 임상·의과학 연구 역량을 위해 높은 수준의 과학 성취도 요구"}, "convergence_elective": {"method": "학종 서류평가 및 MMI 면접 질문 연계", "details": "융합선택과목 성취도 A와 탐구 내용을 종합 검토하여 MMI 면접에서 탐구 과정의 진실성 검증", "inclusion_status": "학종 서류 및 면접 전면 반영", "advantage_point": "의학 융합 탐구 역량을 보여준 학생에게 학업 및 잠재역량 만점 부여"}, "recommended_courses": {"humanities": {"key": "해당 없음", "recommended": "해당 없음"}, "natural_engineering": {"key": "해당 없음", "recommended": "해당 없음"}, "medicine": {"key": "수학: 미적분Ⅱ, 기하 / 과학: 세포와 물질대사, 생물의 유전, 화학 반응의 세계, 물질과 에너지", "recommended": "융합과학 탐구, 전자기와 양자"}}, "evaluation_core": "생명과학뿐 아니라 물리·화학적 기초를 갖춘 융합형 의과학자 양성을 목표로 하므로 과학 전 분야의 충실한 이수 요구", "strategic_point": "울산대 의대는 지역인재와 학종 모두 높은 수능최저와 함께 MMI 면접에서 진로·융합선택 세특 기반 질의가 이루어지므로 세특의 깊이가 관건임."}, {"id": "ajou_med", "univ_name": "아주대학교 (의학과)", "category": "의학계열", "campus": "수원", "curriculum_scope": {"gyogwa_type": "고교추천 (교과 100%)", "jonghap_type": "아주ACE전형 (서류 100% -> 심층 면접)", "regular_type": "수능 100%"}, "career_elective": {"method": "교과 정량 환산 반영 + 아주ACE 학종 정성평가", "details": "2022 개정 교육과정 기준 진로선택과목 성취도를 교과 점수로 환산 반영", "scoring": "성취도 A=1등급 환산", "grade_reflection": "의학과 교과 100% 컷이 매우 촘촘하므로 성취도 A 미취득 시 감점 치명적"}, "convergence_elective": {"method": "사회/과학 융합선택 '상위 5개 과목' 한하여 교과 반영", "details": "석차등급이 없는 사회/과학 융합선택 과목에 대해 학생이 이수한 과목 중 '상위 5개 과목'을 선별하여 성취도 환산 점수로 교과에 반영함", "inclusion_status": "상위 5개 과목 선별 반영 (독특한 셈법)", "advantage_point": "융합선택을 많이 이수했더라도 성취도가 높은 상위 5과목만 반영되므로 성취도 관리 용이"}, "recommended_courses": {"humanities": {"key": "해당 없음", "recommended": "해당 없음"}, "natural_engineering": {"key": "해당 없음", "recommended": "해당 없음"}, "medicine": {"key": "수학: 미적분Ⅱ, 기하 (3개대 공동연구 권장) / 과학: 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "상위 5개 융합선택 과목(융합과학 탐구 등) A 성취 필수"}}, "evaluation_core": "아주대·숭실대·인하대 3개 대학 공동 연구 기준에 따라 일반선택 기초 후 진로선택으로 이어지는 이수 경로를 철저히 검증", "strategic_point": "융합선택 상위 5개 과목 반영 규칙을 활용해 자신 있는 융합과목 5개에서 반드시 성취도 A를 확보해야 교과전형 승산이 있음."}, {"id": "gachon_med", "univ_name": "가천대학교 (의예과)", "category": "의학계열", "campus": "성남/인천(길병원)", "curriculum_scope": {"gyogwa_type": "학생부우수자 / 지역균형 (교과 100% 또는 교과+면접)", "jonghap_type": "가천의약학전형 (서류 100% -> 면접)", "regular_type": "수능 100%"}, "career_elective": {"method": "국·수·영·과 전 과목 평균 반영 (진로선택 성취도 포함)", "details": "의예과·약학과는 우수 학기 선별이 아닌 국·수·영·과 전 교과 전 과목 평균을 엄격히 반영", "scoring": "성취도 A=1등급 환산", "grade_reflection": "일반학과는 우수과목을 선별하나 의약학계열은 전 과목 반영으로 진로선택 A등급 필수"}, "convergence_elective": {"method": "교과 성취도 반영 및 가천의약학 학종 서류·면접 검증", "details": "융합선택과목의 성취도를 반영 교과에 포함하고 학종 가천의약학 전형에서 의학 탐구 역량 평가", "inclusion_status": "반영 (정량 산출 + 학종 정성평가)", "advantage_point": "길병원 연계 임상 인프라에 맞춘 생명·의료 융합선택 세특 우수자 우대"}, "recommended_courses": {"humanities": {"key": "해당 없음", "recommended": "해당 없음"}, "natural_engineering": {"key": "해당 없음", "recommended": "해당 없음"}, "medicine": {"key": "수학: 미적분Ⅱ, 기하 / 과학: 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "융합과학 탐구, 보건·의료 관련 융합과목"}}, "evaluation_core": "의약학 전형은 다른 모집단위와 달리 과목 배제 없이 전 과목을 보므로 이수 누락이 없어야 함", "strategic_point": "가천의약학 종합전형은 1단계 서류 100% 후 면접이므로 진로·융합선택 과목 세특 기반의 철저한 면접 대비가 필수임."}, {"id": "regional_flagship_med", "univ_name": "거점국립대 의대 (경북대·부산대·전남대 등)", "category": "의학계열 (지거국)", "campus": "대구/부산/광주", "curriculum_scope": {"gyogwa_type": "지역인재 교과 (교과 80~100% + 수능최저)", "jonghap_type": "지역인재 학종 / 일반 학종", "regular_type": "수능 100%"}, "career_elective": {"method": "교과 정량 전 과목 반영 (성취도 A=1등급 환산)", "details": "지역인재 교과전형 비중이 60~80%에 달하며, 진로선택과목의 성취도를 5등급제 환산 점수에 포함하여 정량 산출", "scoring": "성취도 A=1등급 만점, B 감점폭 큼", "grade_reflection": "지역인재 교과전형 합격선이 내신 극상위권(1.0~1.1선)에 형성되므로 진로선택 A등급 필수"}, "convergence_elective": {"method": "대학별 상이: 전과목 성취도 반영(부산대) vs 상위 과목 반영(경북대) vs 정성평가 결합", "details": "사회·과학 융합선택(절대평가)의 경우 부산대는 성취도 환산 점수로 교과에 반영하고, 경북대 등은 학생부 교과 정성평가를 결합하여 반영", "inclusion_status": "반영 (정량 환산 또는 서류 결합)", "advantage_point": "높은 수능최저학력기준(3합 4~4합 5) 충족과 함께 융합선택 성취도 A 확보 시 합격 유력"}, "recommended_courses": {"humanities": {"key": "해당 없음", "recommended": "해당 없음"}, "natural_engineering": {"key": "해당 없음", "recommended": "해당 없음"}, "medicine": {"key": "수학: 미적분Ⅱ, 기하 / 과학: 세포와 물질대사, 생물의 유전, 화학 반응의 세계", "recommended": "물질과 에너지, 융합과학 탐구"}}, "evaluation_core": "지역인재 교과전형의 극심한 내신 경쟁 속에서 진로·융합선택 B 등급 감점 방어가 핵심", "strategic_point": "지거국 의대는 지역인재 쿼터가 대폭 확대되므로, 해당 지역 학생은 진로·융합선택 전과목 A 확보 후 수능최저(과탐/수학 1등급) 충족에 집중해야 함."}];
+
+    let currentCategory = 'all';
+    let currentConvergence = 'all';
+    let searchQuery = '';
+
+    function renderCards() {
+      const grid = document.getElementById('university-cards-grid');
+      grid.innerHTML = '';
+
+      const filtered = UNIVERSITY_DATA.filter(item => {
+        // 카테고리 필터
+        if (currentCategory === 'top15' && !item.category.includes('상위 15개대')) return false;
+        if (currentCategory === 'med' && !item.category.includes('의학계열')) return false;
+
+        // 융합선택 반영방식 필터
+        if (currentConvergence === 'exclude' && !item.convergence_elective.inclusion_status.includes('제외')) return false;
+        if (currentConvergence === 'convert' && !item.convergence_elective.inclusion_status.includes('등급화') && !item.convergence_elective.details.includes('A=1')) return false;
+        if (currentConvergence === 'top_n' && !item.convergence_elective.inclusion_status.includes('상위')) return false;
+        if (currentConvergence === 'qualitative' && !item.convergence_elective.inclusion_status.includes('정성')) return false;
+
+        // 검색어 필터
+        if (searchQuery.trim() !== '') {
+          const q = searchQuery.toLowerCase();
+          const matchName = item.univ_name.toLowerCase().includes(q);
+          const matchGyogwa = item.career_elective.method.toLowerCase().includes(q);
+          const matchConv = item.convergence_elective.details.toLowerCase().includes(q);
+          const matchRec = JSON.stringify(item.recommended_courses).toLowerCase().includes(q);
+          if (!matchName && !matchGyogwa && !matchConv && !matchRec) return false;
+        }
+
+        return true;
+      });
+
+      document.getElementById('total-count-badge').innerText = `표시 중: ${filtered.length}개 대학`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center text-slate-500 bg-slate-900/40 rounded-2xl border border-slate-800">
+            <i data-lucide="search-x" class="w-8 h-8 mx-auto mb-2 text-slate-600"></i>
+            <p>검색 조건에 맞는 대학 정보가 없습니다.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      filtered.forEach(univ => {
+        const isMed = univ.category.includes('의학계열');
+        const badgeColor = isMed ? 'bg-rose-500/10 text-rose-400 border-rose-500/20' : 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
+        
+        let convBadgeColor = 'bg-slate-800 text-slate-300 border-slate-700';
+        if (univ.convergence_elective.inclusion_status.includes('제외')) {
+          convBadgeColor = 'bg-amber-950/60 text-amber-400 border-amber-800/60';
+        } else if (univ.convergence_elective.inclusion_status.includes('상위')) {
+          convBadgeColor = 'bg-cyan-950/60 text-cyan-400 border-cyan-800/60';
+        } else if (univ.convergence_elective.inclusion_status.includes('정성')) {
+          convBadgeColor = 'bg-purple-950/60 text-purple-400 border-purple-800/60';
+        } else {
+          convBadgeColor = 'bg-emerald-950/60 text-emerald-400 border-emerald-800/60';
+        }
+
+        const cardHtml = `
+          <div class="glass-card rounded-2xl p-6 border border-slate-800 hover:border-slate-700 transition-all space-y-4">
+            <!-- 카드 헤더 -->
+            <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3.5">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs px-2.5 py-0.5 rounded-full border ${badgeColor} font-semibold">${univ.category}</span>
+                  <span class="text-xs text-slate-400">${univ.campus}</span>
+                </div>
+                <h3 class="text-lg font-bold text-white tracking-tight">${univ.univ_name}</h3>
+              </div>
+              <span class="text-[11px] px-2.5 py-1 rounded-lg border font-medium ${convBadgeColor}">
+                ${univ.convergence_elective.inclusion_status}
+              </span>
+            </div>
+
+            <!-- 전형 유형 -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800/80">
+                <span class="text-slate-400 block mb-0.5 font-medium">학생부교과</span>
+                <span class="text-slate-200 font-semibold">${univ.curriculum_scope.gyogwa_type}</span>
+              </div>
+              <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800/80">
+                <span class="text-slate-400 block mb-0.5 font-medium">학생부종합</span>
+                <span class="text-slate-200 font-semibold">${univ.curriculum_scope.jonghap_type}</span>
+              </div>
+            </div>
+
+            <!-- 진로선택 반영 -->
+            <div class="space-y-1 text-xs">
+              <div class="flex items-center gap-1.5 font-semibold text-indigo-300">
+                <i data-lucide="check-square" class="w-3.5 h-3.5 text-indigo-400"></i>
+                진로선택 반영: <span class="text-slate-200 font-normal">${univ.career_elective.method}</span>
+              </div>
+              <p class="text-slate-400 pl-5 text-[11.5px] leading-relaxed">${univ.career_elective.details}</p>
+            </div>
+
+            <!-- 융합선택 반영 -->
+            <div class="space-y-1 text-xs">
+              <div class="flex items-center gap-1.5 font-semibold text-amber-300">
+                <i data-lucide="layers-3" class="w-3.5 h-3.5 text-amber-400"></i>
+                융합선택 반영: <span class="text-slate-200 font-normal">${univ.convergence_elective.method}</span>
+              </div>
+              <p class="text-slate-400 pl-5 text-[11.5px] leading-relaxed">${univ.convergence_elective.details}</p>
+            </div>
+
+            <!-- 핵심 권장 과목 -->
+            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800 space-y-2 text-xs">
+              <div class="font-semibold text-slate-300 flex items-center justify-between">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="bookmark-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  핵심 권장 및 추천 과목
+                </span>
+              </div>
+              <div class="space-y-1.5 text-[11.5px]">
+                ${
+                  univ.recommended_courses.medicine && univ.recommended_courses.medicine.key !== '해당 없음' ? `
+                    <div class="flex items-start gap-2">
+                      <span class="text-rose-400 font-semibold min-w-[50px]">[의학/약학]</span>
+                      <span class="text-slate-300">${univ.recommended_courses.medicine.key}</span>
+                    </div>
+                  ` : ''
+                }
+                <div class="flex items-start gap-2">
+                  <span class="text-cyan-400 font-semibold min-w-[50px]">[자연/공학]</span>
+                  <span class="text-slate-300">${univ.recommended_courses.natural_engineering.key}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-indigo-400 font-semibold min-w-[50px]">[인문/사회]</span>
+                  <span class="text-slate-300">${univ.recommended_courses.humanities.key}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 전략 핵심 코멘트 -->
+            <div class="bg-indigo-950/20 rounded-xl p-3 border border-indigo-500/20 text-xs">
+              <span class="font-semibold text-indigo-300 block mb-1">합격 전략 코멘트</span>
+              <p class="text-slate-300 leading-relaxed text-[11.5px]">${univ.strategic_point}</p>
+            </div>
+          </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', cardHtml);
+      });
+
+      lucide.createIcons();
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('#tab-all, #tab-top15, #tab-med').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+        btn.classList.add('text-slate-400');
+      });
+      const targetBtn = document.getElementById('tab-' + cat);
+      if (targetBtn) {
+        targetBtn.classList.remove('text-slate-400');
+        targetBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+      }
+      renderCards();
+    }
+
+    function setConvergenceFilter(type) {
+      currentConvergence = type;
+      document.querySelectorAll('.conv-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-800', 'text-indigo-300', 'border-indigo-500/30');
+        btn.classList.add('bg-slate-900', 'text-slate-400', 'border-slate-800');
+      });
+      event.target.classList.remove('bg-slate-900', 'text-slate-400', 'border-slate-800');
+      event.target.classList.add('bg-slate-800', 'text-indigo-300', 'border-indigo-500/30');
+      renderCards();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('search-input').value;
+      renderCards();
+    }
+
+    function runSimulationDiagnosis() {
+      const cCalc2 = document.getElementById('chk-calc2').checked;
+      const cGeom = document.getElementById('chk-geom').checked;
+      const cCell = document.getElementById('chk-cell').checked;
+      const cGene = document.getElementById('chk-gene').checked;
+      const cChem = document.getElementById('chk-chem').checked;
+      const cPhys = document.getElementById('chk-phys').checked;
+      const cSciExp = document.getElementById('chk-sciexp').checked;
+
+      const summary = document.getElementById('simulator-summary');
+
+      if (cCalc2 && cCell && cGene && cChem) {
+        summary.innerHTML = '<span class="text-emerald-400 font-bold">서울대·연세대·가톨릭대 등 의예과 핵심 권장과목을 완벽히 충족합니다.</span> 융합선택(융합과학탐구 등) 세특 정성평가에서 최고 등급을 노릴 수 있습니다.';
+      } else if (cCalc2 && (cPhys || cChem)) {
+        summary.innerHTML = '<span class="text-cyan-400 font-bold">상위 15개 대학 자연·공학계열 핵심 권장과목을 충족합니다.</span> 의예과 지원 시에는 세포와 물질대사/생물의 유전 추가 이수가 필수입니다.';
+      } else {
+        summary.innerHTML = '<span class="text-amber-400 font-bold">자연계열 핵심 권장과목(미적분Ⅱ, 기하, 심화과학) 이수가 부족합니다.</span> 주요 상위권 대학 학종 서류평가에서 감점 위험이 있습니다.';
+      }
+    }
+
+    // 초기 렌더링
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2028 대입 개편 9등급 ↔ 5등급 내신 정밀 대응선 대시보드 v2 (4등급 확대판)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Google Fonts: Noto Sans KR & Gowun Batang -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+    .font-serif-kr {
+      font-family: 'Gowun Batang', serif;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .transition-smooth {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- 상단 네비게이션 헤더 -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+          <i data-lucide="zoom-in" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-lg font-bold text-slate-900 tracking-tight font-serif-kr">2028 대입 내신 환산기</h1>
+            <span class="px-2 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700 rounded-full border border-emerald-200">v2.0 4등급 집중확대</span>
+          </div>
+          <p class="text-xs text-slate-500">1.0 ~ 4.0등급 상위권 0.1단위 정밀 확대 & 5등급제 환산</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-2">
+        <a href="내신_9등급_5등급_상위권확대_1to4등급_v1.png" download class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-smooth shadow-sm">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>4등급 확대 차트 받기</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨텐츠 영역 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- 신규 추가: 4등급 집중 확대 차트 메인 섹션 -->
+    <section class="bg-white p-6 sm:p-8 rounded-3xl border border-blue-200 shadow-md space-y-5 ring-4 ring-blue-50">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 text-xs font-bold text-blue-700 bg-blue-100/80 rounded-md mb-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-600"></i>
+            <span>사용자 요청 반영 신규 생성</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 font-serif-kr flex items-center space-x-2">
+            <span>【상위권 집중 확대】 9등급 1.0 ~ 4.0 ↔ 5등급제 정밀 대응 차트</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">상위 0%부터 31.5%(4등급) 구간을 시원하게 확대하여, 0.1 단위 모든 수치(1.0~4.0)와 5등급 환산치가 또렷하게 표시됩니다.</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <a href="내신_9등급_5등급_상위권확대_1to4등급_v1.png" download class="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 transition-smooth">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>300 DPI 원본 다운로드</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 확대 이미지 뷰어 -->
+      <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-inner p-2 sm:p-4">
+        <img src="내신_9등급_5등급_상위권확대_1to4등급_v1.png" alt="4등급까지 정밀 확대 차트" class="w-full h-auto rounded-xl shadow-sm cursor-zoom-in hover:opacity-95 transition-opacity" onclick="window.open(this.src)">
+        <p class="text-[11px] text-slate-400 text-center mt-2 flex items-center justify-center space-x-1">
+          <i data-lucide="info" class="w-3.5 h-3.5"></i>
+          <span>이미지를 클릭하면 새 창에서 300 DPI 초고해상도 원본 크기로 확대됩니다.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 1.0 ~ 4.0 등급 집중 비교 카드 그리드 -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold text-slate-500 uppercase">1.0 등급 (극최상위)</span>
+        <div class="mt-2 flex items-baseline space-x-2">
+          <span class="text-2xl font-black text-blue-600">1.00</span>
+          <span class="text-xs text-slate-500">5등급제 환산 (상위 0.0%)</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1.5">의약학계열 및 최상위권 모집단위 안정권</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold text-slate-500 uppercase">1.5 등급 (구 1등급 컷)</span>
+        <div class="mt-2 flex items-baseline space-x-2">
+          <span class="text-2xl font-black text-blue-600">1.20</span>
+          <span class="text-xs text-slate-500">5등급제 환산 (상위 4.0%)</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1.5">5등급제에서는 1.20등급으로 최상위 1등급 풀에 포함</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold text-slate-500 uppercase">2.5 등급 (구 2등급 컷)</span>
+        <div class="mt-2 flex items-baseline space-x-2">
+          <span class="text-2xl font-black text-indigo-600">1.54</span>
+          <span class="text-xs text-slate-500">5등급제 환산 (상위 11.0%)</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1.5">신 5등급제 1등급 컷(10%)을 갓 지나 2등급 초입 진입</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold text-slate-500 uppercase">3.5 등급 (구 3등급 컷)</span>
+        <div class="mt-2 flex items-baseline space-x-2">
+          <span class="text-2xl font-black text-emerald-600">2.04</span>
+          <span class="text-xs text-slate-500">5등급제 환산 (상위 23.0%)</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1.5">주요 인서울 마지노선, 5등급제에선 2.04등급으로 표기</p>
+      </div>
+    </section>
+
+    <!-- 탭 뷰어: 전체 차트 2종 (v1 호환) -->
+    <section class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 font-serif-kr flex items-center space-x-2">
+            <i data-lucide="layers" class="w-5 h-5 text-indigo-600"></i>
+            <span>전체 구간(1.0 ~ 9.0) 원본 차트 아카이브</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-1">앞서 제작된 전체 범위(1.0~9.0) 정밀 차트와 등간격 노모그램도 자유롭게 전환하여 확인하실 수 있습니다.</p>
+        </div>
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl">
+          <button id="btnTab1" onclick="switchFullTab(1)" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-sm transition-smooth">
+            전체 백분위 차트 (1~9등급)
+          </button>
+          <button id="btnTab2" onclick="switchFullTab(2)" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-smooth">
+            등간격 노모그램 (1~9등급)
+          </button>
+        </div>
+      </div>
+
+      <div id="fullTab1" class="rounded-xl overflow-hidden border border-slate-200 p-2 bg-slate-50">
+        <img src="내신_9등급_5등급_대응차트_정밀_v1.png" alt="전체 백분위 대응 차트" class="w-full h-auto rounded-lg cursor-zoom-in" onclick="window.open(this.src)">
+      </div>
+
+      <div id="fullTab2" class="rounded-xl overflow-hidden border border-slate-200 p-2 bg-slate-50 hidden">
+        <img src="내신_9등급_5등급_등간격_노모그램_v1.png" alt="등간격 노모그램 차트" class="w-full h-auto rounded-lg cursor-zoom-in" onclick="window.open(this.src)">
+      </div>
+    </section>
+
+    <!-- 1.0 ~ 4.0 정밀 0.1 단위 데이터 테이블 -->
+    <section class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 font-serif-kr flex items-center space-x-2">
+            <i data-lucide="table" class="w-5 h-5 text-blue-600"></i>
+            <span>1.0 ~ 4.0 등급 구간 0.1 단위 31개 정밀 대응 수치표</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-1">확대 차트에 표시된 모든 0.1 단위 수치 및 백분위 상세 내역입니다.</p>
+        </div>
+        <button onclick="copyTablePartCSV()" class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-smooth border border-slate-200">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>1.0~4.0 수치 CSV 복사</span>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto max-h-[420px] border border-slate-200 rounded-2xl shadow-inner">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-slate-600 font-semibold uppercase">
+            <tr>
+              <th class="py-3 px-4">9등급제 내신 (0.1단위)</th>
+              <th class="py-3 px-4">9등급 구간</th>
+              <th class="py-3 px-4 text-emerald-600">누적 상위 백분위</th>
+              <th class="py-3 px-4 text-blue-700 font-bold">5등급제 환산 내신</th>
+              <th class="py-3 px-4 text-indigo-700 font-bold">5등급 구간</th>
+              <th class="py-3 px-4 text-center">복사</th>
+            </tr>
+          </thead>
+          <tbody id="zoomTableBody" class="divide-y divide-slate-100 bg-white">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs flex items-center space-x-2 opacity-0 pointer-events-none transition-smooth transform translate-y-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">복사되었습니다!</span>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>2028 대입 개편 9등급 ↔ 5등급 내신 정밀 환산 시스템 v2 | K-Study / Anti 표준 규격</p>
+      <p class="text-slate-400">교육부 공식 기준 (상위 10-24-32-24-10%) 및 정규분포 스태나인 스케일 적용</p>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = [{"g9": 1.0, "percentile": 0.0, "g5": 1.0, "grade9_name": "1등급", "grade5_name": "1등급", "is_major": true}, {"g9": 1.1, "percentile": 0.8, "g5": 1.04, "grade9_name": "1등급", "grade5_name": "1등급", "is_major": false}, {"g9": 1.2, "percentile": 1.6, "g5": 1.08, "grade9_name": "1등급", "grade5_name": "1등급", "is_major": false}, {"g9": 1.3, "percentile": 2.4, "g5": 1.12, "grade9_name": "1등급", "grade5_name": "1등급", "is_major": false}, {"g9": 1.4, "percentile": 3.2, "g5": 1.16, "grade9_name": "1등급", "grade5_name": "1등급", "is_major": false}, {"g9": 1.5, "percentile": 4.0, "g5": 1.2, "grade9_name": "1등급", "grade5_name": "1등급", "is_major": true}, {"g9": 1.6, "percentile": 4.7, "g5": 1.24, "grade9_name": "2등급", "grade5_name": "1등급", "is_major": false}, {"g9": 1.7, "percentile": 5.4, "g5": 1.27, "grade9_name": "2등급", "grade5_name": "1등급", "is_major": false}, {"g9": 1.8, "percentile": 6.1, "g5": 1.31, "grade9_name": "2등급", "grade5_name": "1등급", "is_major": false}, {"g9": 1.9, "percentile": 6.8, "g5": 1.34, "grade9_name": "2등급", "grade5_name": "1등급", "is_major": false}, {"g9": 2.0, "percentile": 7.5, "g5": 1.38, "grade9_name": "2등급", "grade5_name": "1등급", "is_major": true}, {"g9": 2.1, "percentile": 8.2, "g5": 1.41, "grade9_name": "2등급", "grade5_name": "1등급", "is_major": false}, {"g9": 2.2, "percentile": 8.9, "g5": 1.45, "grade9_name": "2등급", "grade5_name": "1등급", "is_major": false}, {"g9": 2.3, "percentile": 9.6, "g5": 1.48, "grade9_name": "2등급", "grade5_name": "1등급", "is_major": false}, {"g9": 2.4, "percentile": 10.3, "g5": 1.51, "grade9_name": "2등급", "grade5_name": "2등급", "is_major": false}, {"g9": 2.5, "percentile": 11.0, "g5": 1.54, "grade9_name": "2등급", "grade5_name": "2등급", "is_major": true}, {"g9": 2.6, "percentile": 12.2, "g5": 1.59, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": false}, {"g9": 2.7, "percentile": 13.4, "g5": 1.64, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": false}, {"g9": 2.8, "percentile": 14.6, "g5": 1.69, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": false}, {"g9": 2.9, "percentile": 15.8, "g5": 1.74, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": false}, {"g9": 3.0, "percentile": 17.0, "g5": 1.79, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": true}, {"g9": 3.1, "percentile": 18.2, "g5": 1.84, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": false}, {"g9": 3.2, "percentile": 19.4, "g5": 1.89, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": false}, {"g9": 3.3, "percentile": 20.6, "g5": 1.94, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": false}, {"g9": 3.4, "percentile": 21.8, "g5": 1.99, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": false}, {"g9": 3.5, "percentile": 23.0, "g5": 2.04, "grade9_name": "3등급", "grade5_name": "2등급", "is_major": true}, {"g9": 3.6, "percentile": 24.7, "g5": 2.11, "grade9_name": "4등급", "grade5_name": "2등급", "is_major": false}, {"g9": 3.7, "percentile": 26.4, "g5": 2.18, "grade9_name": "4등급", "grade5_name": "2등급", "is_major": false}, {"g9": 3.8, "percentile": 28.1, "g5": 2.25, "grade9_name": "4등급", "grade5_name": "2등급", "is_major": false}, {"g9": 3.9, "percentile": 29.8, "g5": 2.32, "grade9_name": "4등급", "grade5_name": "2등급", "is_major": false}, {"g9": 4.0, "percentile": 31.5, "g5": 2.4, "grade9_name": "4등급", "grade5_name": "2등급", "is_major": true}, {"g9": 4.1, "percentile": 33.2, "g5": 2.47, "grade9_name": "4등급", "grade5_name": "2등급", "is_major": false}, {"g9": 4.2, "percentile": 34.9, "g5": 2.53, "grade9_name": "4등급", "grade5_name": "3등급", "is_major": false}, {"g9": 4.3, "percentile": 36.6, "g5": 2.58, "grade9_name": "4등급", "grade5_name": "3등급", "is_major": false}, {"g9": 4.4, "percentile": 38.3, "g5": 2.63, "grade9_name": "4등급", "grade5_name": "3등급", "is_major": false}, {"g9": 4.5, "percentile": 40.0, "g5": 2.69, "grade9_name": "4등급", "grade5_name": "3등급", "is_major": true}, {"g9": 4.6, "percentile": 42.0, "g5": 2.75, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": false}, {"g9": 4.7, "percentile": 44.0, "g5": 2.81, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": false}, {"g9": 4.8, "percentile": 46.0, "g5": 2.88, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": false}, {"g9": 4.9, "percentile": 48.0, "g5": 2.94, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": false}, {"g9": 5.0, "percentile": 50.0, "g5": 3.0, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": true}, {"g9": 5.1, "percentile": 52.0, "g5": 3.06, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": false}, {"g9": 5.2, "percentile": 54.0, "g5": 3.12, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": false}, {"g9": 5.3, "percentile": 56.0, "g5": 3.19, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": false}, {"g9": 5.4, "percentile": 58.0, "g5": 3.25, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": false}, {"g9": 5.5, "percentile": 60.0, "g5": 3.31, "grade9_name": "5등급", "grade5_name": "3등급", "is_major": true}, {"g9": 5.6, "percentile": 61.7, "g5": 3.37, "grade9_name": "6등급", "grade5_name": "3등급", "is_major": false}, {"g9": 5.7, "percentile": 63.4, "g5": 3.42, "grade9_name": "6등급", "grade5_name": "3등급", "is_major": false}, {"g9": 5.8, "percentile": 65.1, "g5": 3.47, "grade9_name": "6등급", "grade5_name": "3등급", "is_major": false}, {"g9": 5.9, "percentile": 66.8, "g5": 3.53, "grade9_name": "6등급", "grade5_name": "4등급", "is_major": false}, {"g9": 6.0, "percentile": 68.5, "g5": 3.6, "grade9_name": "6등급", "grade5_name": "4등급", "is_major": true}, {"g9": 6.1, "percentile": 70.2, "g5": 3.67, "grade9_name": "6등급", "grade5_name": "4등급", "is_major": false}, {"g9": 6.2, "percentile": 71.9, "g5": 3.75, "grade9_name": "6등급", "grade5_name": "4등급", "is_major": false}, {"g9": 6.3, "percentile": 73.6, "g5": 3.82, "grade9_name": "6등급", "grade5_name": "4등급", "is_major": false}, {"g9": 6.4, "percentile": 75.3, "g5": 3.89, "grade9_name": "6등급", "grade5_name": "4등급", "is_major": false}, {"g9": 6.5, "percentile": 77.0, "g5": 3.96, "grade9_name": "6등급", "grade5_name": "4등급", "is_major": true}, {"g9": 6.6, "percentile": 78.2, "g5": 4.01, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": false}, {"g9": 6.7, "percentile": 79.4, "g5": 4.06, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": false}, {"g9": 6.8, "percentile": 80.6, "g5": 4.11, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": false}, {"g9": 6.9, "percentile": 81.8, "g5": 4.16, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": false}, {"g9": 7.0, "percentile": 83.0, "g5": 4.21, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": true}, {"g9": 7.1, "percentile": 84.2, "g5": 4.26, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": false}, {"g9": 7.2, "percentile": 85.4, "g5": 4.31, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": false}, {"g9": 7.3, "percentile": 86.6, "g5": 4.36, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": false}, {"g9": 7.4, "percentile": 87.8, "g5": 4.41, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": false}, {"g9": 7.5, "percentile": 89.0, "g5": 4.46, "grade9_name": "7등급", "grade5_name": "4등급", "is_major": true}, {"g9": 7.6, "percentile": 89.7, "g5": 4.49, "grade9_name": "8등급", "grade5_name": "4등급", "is_major": false}, {"g9": 7.7, "percentile": 90.4, "g5": 4.52, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": false}, {"g9": 7.8, "percentile": 91.1, "g5": 4.55, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": false}, {"g9": 7.9, "percentile": 91.8, "g5": 4.59, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": false}, {"g9": 8.0, "percentile": 92.5, "g5": 4.62, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": true}, {"g9": 8.1, "percentile": 93.2, "g5": 4.66, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": false}, {"g9": 8.2, "percentile": 93.9, "g5": 4.69, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": false}, {"g9": 8.3, "percentile": 94.6, "g5": 4.73, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": false}, {"g9": 8.4, "percentile": 95.3, "g5": 4.76, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": false}, {"g9": 8.5, "percentile": 96.0, "g5": 4.8, "grade9_name": "8등급", "grade5_name": "5등급", "is_major": true}, {"g9": 8.6, "percentile": 96.8, "g5": 4.84, "grade9_name": "9등급", "grade5_name": "5등급", "is_major": false}, {"g9": 8.7, "percentile": 97.6, "g5": 4.88, "grade9_name": "9등급", "grade5_name": "5등급", "is_major": false}, {"g9": 8.8, "percentile": 98.4, "g5": 4.92, "grade9_name": "9등급", "grade5_name": "5등급", "is_major": false}, {"g9": 8.9, "percentile": 99.2, "g5": 4.96, "grade9_name": "9등급", "grade5_name": "5등급", "is_major": false}, {"g9": 9.0, "percentile": 100.0, "g5": 5.0, "grade9_name": "9등급", "grade5_name": "5등급", "is_major": true}];
+    const ZOOM_DATA = DATA.filter(d => d.g9 <= 4.05);
+
+    function switchFullTab(tab) {
+      const t1 = document.getElementById('fullTab1');
+      const t2 = document.getElementById('fullTab2');
+      const b1 = document.getElementById('btnTab1');
+      const b2 = document.getElementById('btnTab2');
+
+      if (tab === 1) {
+        t1.classList.remove('hidden');
+        t2.classList.add('hidden');
+        b1.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-sm transition-smooth';
+        b2.className = 'px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-smooth';
+      } else {
+        t1.classList.add('hidden');
+        t2.classList.remove('hidden');
+        b2.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-sm transition-smooth';
+        b1.className = 'px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-smooth';
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.innerText = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2000);
+    }
+
+    function copyVal(val) {
+      navigator.clipboard.writeText(val).then(() => {
+        showToast(val + ' 복사 완료!');
+      });
+    }
+
+    function copyTablePartCSV() {
+      let csv = '9등급제,9등급구간,누적백분위,5등급제환산,5등급구간\n';
+      ZOOM_DATA.forEach(row => {
+        csv += `${row.g9},${row.grade9_name},${row.percentile}%,${row.g5},${row.grade5_name}\n`;
+      });
+      navigator.clipboard.writeText(csv).then(() => {
+        showToast('1.0~4.0 31개 데이터 CSV 복사 완료!');
+      });
+    }
+
+    function renderZoomTable() {
+      const tbody = document.getElementById('zoomTableBody');
+      tbody.innerHTML = '';
+      ZOOM_DATA.forEach(row => {
+        const tr = document.createElement('tr');
+        const isInt = Math.abs(row.g9 % 1.0) < 0.05;
+        const isHalf = Math.abs(row.g9 % 0.5) < 0.05;
+        tr.className = `hover:bg-blue-50/60 transition-colors ${isInt ? 'bg-blue-50/40 font-bold' : (isHalf ? 'bg-slate-50/60 font-medium' : '')}`;
+        tr.innerHTML = `
+          <td class="py-2 px-4 text-slate-800">
+            ${row.g9.toFixed(1)}
+            ${isInt ? '<span class="ml-1 text-[10px] text-blue-700 bg-blue-100 px-1 py-0.5 rounded">정수</span>' : (isHalf ? '<span class="ml-1 text-[10px] text-slate-600 bg-slate-200 px-1 py-0.5 rounded">0.5</span>' : '')}
+          </td>
+          <td class="py-2 px-4 text-slate-600">${row.grade9_name}</td>
+          <td class="py-2 px-4 text-emerald-600 font-semibold">${row.percentile.toFixed(1)}%</td>
+          <td class="py-2 px-4 font-extrabold text-blue-600 text-sm">${row.g5.toFixed(2)}</td>
+          <td class="py-2 px-4 text-indigo-600 font-medium">${row.grade5_name}</td>
+          <td class="py-2 px-4 text-center">
+            <button onclick="copyVal('${row.g9}등급 -> ${row.g5}등급')" class="text-slate-400 hover:text-blue-600">
+              <i data-lucide="copy" class="w-3.5 h-3.5 inline"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderZoomTable();
+    });
+  </script>
+</body>
+</html>

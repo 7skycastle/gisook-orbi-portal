@@ -1,0 +1,184 @@
+@font-face{font-family:ResourceNumerals;src:url(data:font/woff2;base64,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) format("woff2");font-weight:100 900;unicode-range:U+0030-0039;font-display:swap}
+body[data-resource-site]{font-family:ResourceNumerals,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif}
+[data-resource-site] .release-v2-header nav.dashboard-nav{grid-template-columns:repeat(10,minmax(6.8rem,1fr))}
+[data-resource-site] .dashboard-nav a[data-resource="susi-master"]{--section-tint:#eff6ff;--section-edge:#93c5fd;--section-accent:#2563eb;--section-ink:#1e3a8a}
+[data-resource-site] .dashboard-nav a[data-resource="jeongsi-regional"]{--section-tint:#ecfdf5;--section-edge:#6ee7b7;--section-accent:#059669;--section-ink:#064e3b}
+[data-resource-site] .dashboard-nav a[data-resource="nsu-diagnosis"]{--section-tint:#f5f3ff;--section-edge:#c4b5fd;--section-accent:#7c3aed;--section-ink:#3b0764}
+[data-resource-site] .dashboard-nav a[data-resource="nsu-strategy"]{--section-tint:#fff1f2;--section-edge:#fda4af;--section-accent:#e11d48;--section-ink:#881337}
+[data-resource-site] .dashboard-nav a[data-resource="top-tier"]{--section-tint:#e0e7ff;--section-edge:#a5b4fc;--section-accent:#4338ca;--section-ink:#1e1b4b}
+[data-resource-site] .dashboard-nav a[data-resource="gyogwa-compare"]{--section-tint:#ccfbf1;--section-edge:#5eead4;--section-accent:#0f766e;--section-ink:#042f2e}
+[data-resource-site] .dashboard-nav a[data-resource="hakjong"]{--section-tint:#e0f2fe;--section-edge:#7dd3fc;--section-accent:#0369a1;--section-ink:#082f49}
+[data-resource-site] .dashboard-nav a[data-resource="career-fusion"]{--section-tint:#ede9fe;--section-edge:#c4b5fd;--section-accent:#6d28d9;--section-ink:#2e1065}
+[data-resource-site] .release-v2-header nav.dashboard-nav:has([data-resource="hakjong"]){grid-template-columns:repeat(11,minmax(0,1fr))}
+@media screen and (max-width:1067px){
+ [data-resource-site] .release-v2-header nav.dashboard-nav:has([data-resource="hakjong"]){grid-template-columns:repeat(11,6.15rem)}
+}
+.resource-page .site-head .shell{position:relative}
+.resource-primary{
+ display:grid;grid-template-columns:repeat(10,minmax(6.8rem,1fr));grid-template-rows:repeat(2,auto);
+ gap:5px;margin:.5rem 0 0;overflow-x:auto;padding:2px 2px 4px;
+ scrollbar-width:thin;scrollbar-color:#9bb2cc #edf3f9
+}
+.resource-primary a{
+ display:flex;align-items:center;gap:5px;min-height:39px;padding:.34rem .42rem;white-space:nowrap;
+ background:var(--tint);color:var(--head);border:1px solid var(--edge);border-radius:5px;
+ font-size:.77rem;line-height:1.2;font-weight:800;text-decoration:none
+}
+.resource-primary a:is(:hover,[aria-current]){border-color:var(--tone);box-shadow:inset 0 -2px var(--tone)}
+.resource-page .resource-secondary{border-top:1px solid #d6e2f0;padding-top:.45rem;margin-top:.33rem}
+.resource-page .resource-secondary a{min-height:39px}
+.resource-page .resource-secondary a[aria-current]{box-shadow:inset 0 -2px var(--tone)}
+.resource-page .search-results{z-index:6}
+.ai-sheet{background:white}
+.ai-sheet .title{
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.55rem;
+ padding:16px 18px;background:#e0f2fe;border-bottom:1px solid #7dd3fc
+}
+.ai-sheet .title p{margin-bottom:.2rem;color:#1d5474;font-size:.84rem;font-weight:740}
+.ai-sheet .title h2{font-size:clamp(1.4rem,4vw,2rem);color:#082f49}
+.ai-sheet .lead{padding:9px 18px;background:#f5f8fb;border-bottom:1px solid #d6e2f0}
+.ai-sheet .content{display:grid;gap:11px;padding:13px 16px}
+.ai-sheet .section{min-width:0;padding:10px 12px;border:1px solid #d6e2f0;border-radius:8px}
+.ai-sheet .section h2{font-size:1.13rem}
+.ai-sheet .section>p{margin-top:.4rem}
+.ai-sheet .rec-stats,.ai-sheet .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:.55rem 0 .35rem}
+.ai-sheet .rec-stats div,.ai-sheet .steps li{min-width:0;padding:.42rem .58rem;background:#f6f9fd;border:1px solid #d6e2f0;border-top:3px solid var(--card-edge,#7dd3fc);border-radius:6px}
+.ai-sheet .rec-stats div:nth-child(2){--card-edge:#fda4af}
+.ai-sheet .rec-stats div:nth-child(3){--card-edge:#5eead4}
+.ai-sheet .rec-stats span,.ai-sheet .rec-stats strong,.ai-sheet .steps strong{display:block}
+.ai-sheet .rec-stats span{color:#24547c;font-size:.8rem;font-weight:730}
+.ai-sheet .rec-stats strong{font-size:1.25rem;color:#133760;line-height:1.4}
+.ai-sheet .rec-stats small,.ai-sheet .source,.ai-sheet .note{color:#506175;font-size:.81rem}
+.ai-sheet .rec-stats b{color:#155b49}
+.ai-sheet .rec-stats .minus{color:#983248}
+.ai-sheet .table-area{overflow-x:auto;margin:.52rem 0}
+.ai-sheet th,.ai-sheet td{padding:.38rem .5rem}
+.ai-sheet td.higher{background:#e4f5ed;color:#164f39;font-weight:800}
+.ai-sheet .steps{padding:0;list-style:none}
+.ai-sheet .steps li{font-size:.88rem;margin:0}
+.ai-sheet .source{padding:0;text-align:left;border:0}
+@media screen and (max-width:700px){
+ [data-resource-site] .release-v2-header nav.dashboard-nav,.resource-primary{grid-template-columns:repeat(10,6.15rem)}
+ .resource-primary a,.resource-page .resource-secondary a{min-height:35px}
+ .ai-sheet .title,.ai-sheet .lead{padding-inline:12px}
+ .ai-sheet .content{padding-inline:10px}
+ .ai-sheet .section{padding:10px}
+ .ai-sheet .steps{grid-template-columns:1fr;gap:.35rem}
+ .ai-sheet .rec-stats{gap:4px}
+ .ai-sheet .rec-stats div{padding:.26rem .32rem}
+ .ai-sheet .rec-stats strong{font-size:1rem}
+ .ai-sheet .rec-stats small{display:block;font-size:.72rem}
+ .ai-sheet th,.ai-sheet td{padding:.35rem .29rem;font-size:.76rem}
+}
+@page admissions-ai-sheet { size: A4; margin: 11mm; }
+@media print{
+ .print-ai-only{page:admissions-ai-sheet}
+ .print-ai-only main > :not(#ai-analysis){display:none!important}
+ .print-ai-only #ai-analysis{margin:0}
+ .print-ai-only .ai-sheet .section{break-inside:avoid}
+ .print-ai-only .ai-sheet{font-size:10pt;line-height:1.43}
+ .print-ai-only .ai-sheet .title{padding:10px 12px}
+ .print-ai-only .ai-sheet .content{padding:9px 10px;gap:8px}
+ .print-ai-only .ai-sheet .section{padding:7px 8px}
+ .print-ai-only .ai-sheet .table-area{overflow:visible}
+}
+
+/*
+Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font
+Name 'Source'. Source is a trademark of Adobe in the United States
+and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/

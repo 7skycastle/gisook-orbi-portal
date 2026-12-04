@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-STUDY | 수능 실전 멘탈 & 용기 1~2줄 명문 나침반</title>
+  
+  <!-- 폰트: Noto Sans KR & Gowun Batang -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- K-Study 공식 테마 설정 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3267FF',           // 메인 로열 블루
+            'primary-soft': '#EEF4FF',     // 연한 블루 배경
+            'primary-dark': '#204AD4',
+            accent: '#7C3AED',            // 포인트 퍼플
+            'accent-soft': '#F7F2FF',
+            'app-bg': '#F5F8FF',
+            'app-bg-bottom': '#F6F2FF',
+            surface: '#FFFFFF',
+            'surface-soft': '#F8FAFF',
+            line: '#E6ECF7',
+            'text-main': '#101828',
+            'text-body': '#334155',
+            'text-sub': '#5C6B82',
+            success: '#047857',
+            'success-vivid': '#12B981',
+            warning: '#B45309',
+            'warning-vivid': '#F59E0B',
+            danger: '#D4265A',
+            'danger-vivid': '#FF5A7A',
+            info: '#0369A1',
+            'info-vivid': '#38BDF8',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            quote: ['"Gowun Batang"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -4px rgba(50, 103, 255, 0.06), 0 2px 6px -1px rgba(16, 24, 40, 0.04)',
+            'card-hover': '0 20px 35px -4px rgba(50, 103, 255, 0.12), 0 4px 12px -2px rgba(16, 24, 40, 0.06)',
+            nav: '0 12px 28px rgba(50, 103, 255, 0.12)',
+            pop: '0 25px 50px -12px rgba(16, 24, 40, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 35%, #F6F2FF 100%);
+      background-attachment: fixed;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #101828;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glass {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-transition {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-transition:hover {
+      transform: translateY(-2px);
+    }
+    /* 플랫폼 뱃지 */
+    .badge-suhui { background: #E8F5E9; color: #2E7D32; border: 1px solid rgba(46, 125, 50, 0.25); }
+    .badge-orbi { background: #FFEBEE; color: #C62828; border: 1px solid rgba(198, 40, 40, 0.25); }
+    .badge-pomanhan { background: #E3F2FD; color: #1565C0; border: 1px solid rgba(21, 101, 192, 0.25); }
+    .badge-romul { background: #F3E5F5; color: #6A1B9A; border: 1px solid rgba(106, 27, 154, 0.25); }
+    .badge-dc { background: #E0F2FE; color: #0284C7; border: 1px solid rgba(2, 132, 199, 0.25); }
+    .badge-yt { background: #FFF1F2; color: #E11D48; border: 1px solid rgba(225, 29, 72, 0.25); }
+    .badge-blog { background: #F0FDF4; color: #16A34A; border: 1px solid rgba(22, 163, 74, 0.25); }
+
+    .custom-chk {
+      accent-color: #3267FF;
+      cursor: pointer;
+    }
+    .item-selected {
+      background-color: #F8FAFF !important;
+      border-color: #3267FF !important;
+      box-shadow: 0 4px 15px -2px rgba(50, 103, 255, 0.12) !important;
+    }
+
+    #toast {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="pb-32">
+
+  <!-- ==================== 토스트 알림 ==================== -->
+  <div id="toast" class="fixed bottom-24 right-6 z-50 transform translate-y-16 opacity-0 pointer-events-none flex items-center gap-2.5 bg-text-main text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-pop">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-success-vivid shrink-0"></i>
+    <span id="toast-msg">알림 메시지</span>
+  </div>
+
+  <!-- ==================== 상단 네비게이션 헤더 ==================== -->
+  <header class="sticky top-0 z-40 glass border-b border-line shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-white shadow-md">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xl font-black tracking-tight text-primary">K-STUDY</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold bg-primary-soft text-primary rounded-full border border-primary/20">실전 멘탈 나침반</span>
+          </div>
+          <p class="text-[11px] text-text-sub font-medium">수험생이 고사장에 들고 들어가는 실질적 용기·멘탈 문구 440선</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <button onclick="pickRandomQuote()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-primary/20 bg-primary-soft hover:bg-primary/10 text-xs font-bold text-primary transition-all">
+          <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+          <span>한 줄 뽑기</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 컨테이너 ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+
+    <!-- 1. K-Study 히어로 배너 -->
+    <section class="relative bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-card overflow-hidden mb-6">
+      <div class="absolute -right-20 -top-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary-soft border border-primary/20 mb-3">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span class="text-xs font-bold text-primary">커뮤니티 · 블로그 · 유튜브 쇼츠 / 릴스 전수 크롤링</span>
+        </div>
+        
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-text-main tracking-tight leading-tight">
+          "지금 떨리는 건, 네가 그만큼 <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">진심이었다는 증거다</span>"
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-text-sub max-w-2xl leading-relaxed">
+          수험생이 시험 전날과 당일 아침 읽었을 때 불안을 잠재우고 진짜 도움이 되는 1~2줄의 문장들만 남겼습니다. 마음에 드는 문구를 체크하여 <strong>텍스트 파일(.txt)이나 엑셀(.csv)로 한 번에 다운로드</strong>받아 활용하세요.
+        </p>
+
+        <!-- 히어로 하이라이트 문구 박스 -->
+        <div class="mt-5 p-5 rounded-2xl bg-gradient-to-r from-primary-soft/70 via-surface to-accent-soft/70 border border-primary/20 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <span id="hero-badge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-primary text-white">오르비</span>
+              <span id="hero-likes" class="text-xs font-bold text-danger flex items-center gap-1">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-danger"></i> 공감 182
+              </span>
+            </div>
+            <p id="hero-quote-text" class="text-base sm:text-lg font-bold font-quote text-text-main leading-relaxed">
+              "지금 떨리는 건, 네가 그만큼 진심이었다는 증거다. 그 떨림조차 네가 노력해 온 시간의 무게니 당당하게 마주해라."
+            </p>
+          </div>
+          <button onclick="copyHeroQuote()" class="shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-white text-xs sm:text-sm font-bold hover:bg-primary-dark transition shadow-sm w-full sm:w-auto justify-center">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>문구 복사</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 컨트롤 바 (검색 & 플랫폼 필터 & 뷰 토글) -->
+    <div class="sticky top-16 z-30 bg-surface/95 backdrop-blur-md pt-2 pb-3 mb-4 border-b border-line">
+      <!-- 1차 플랫폼 필터 탭 (전 채널 확장) -->
+      <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-2">
+        <button onclick="setSourceFilter('')" id="tab-all" class="src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-primary text-white shadow-sm whitespace-nowrap transition-all">
+          전체 채널 (<span id="cnt-all">0</span>)
+        </button>
+        <button onclick="setSourceFilter('유튜브')" id="tab-유튜브" class="src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface-soft text-text-body hover:bg-line whitespace-nowrap transition-all">
+          유튜브 쇼츠 / 릴스
+        </button>
+        <button onclick="setSourceFilter('블로그')" id="tab-블로그" class="src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface-soft text-text-body hover:bg-line whitespace-nowrap transition-all">
+          네이버 블로그
+        </button>
+        <button onclick="setSourceFilter('오르비')" id="tab-오르비" class="src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface-soft text-text-body hover:bg-line whitespace-nowrap transition-all">
+          오르비
+        </button>
+        <button onclick="setSourceFilter('수만휘')" id="tab-수만휘" class="src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface-soft text-text-body hover:bg-line whitespace-nowrap transition-all">
+          수만휘
+        </button>
+        <button onclick="setSourceFilter('포만한')" id="tab-포만한" class="src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface-soft text-text-body hover:bg-line whitespace-nowrap transition-all">
+          포만한
+        </button>
+        <button onclick="setSourceFilter('디시')" id="tab-디시" class="src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface-soft text-text-body hover:bg-line whitespace-nowrap transition-all">
+          디시인사이드
+        </button>
+        <button onclick="setSourceFilter('로물콘')" id="tab-로물콘" class="src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface-soft text-text-body hover:bg-line whitespace-nowrap transition-all">
+          로물콘
+        </button>
+      </div>
+
+      <!-- 2차 검색창 & 뷰 토글 -->
+      <div class="mt-2 flex flex-col sm:flex-row gap-2 items-center justify-between">
+        <div class="relative w-full sm:w-96">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-text-sub"></i>
+          <input type="text" id="search-input" oninput="handleSearch()" placeholder="키워드 검색 (국어, 떨림, 잠, 긴장, 시험지, 마킹...)" 
+            class="w-full pl-10 pr-9 py-2 rounded-xl border border-line bg-surface-soft text-sm text-text-main placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all">
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-text-sub hover:text-text-main">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-1 bg-surface-soft p-1 rounded-xl border border-line w-full sm:w-auto justify-end">
+          <button onclick="setViewMode('list')" id="view-list-btn" class="flex-1 sm:flex-initial flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-white shadow-sm transition-all">
+            <i data-lucide="list" class="w-3.5 h-3.5 mr-1"></i>정갈한 리스트
+          </button>
+          <button onclick="setViewMode('card')" id="view-card-btn" class="flex-1 sm:flex-initial flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold text-text-sub hover:text-text-main transition-all">
+            <i data-lucide="grid" class="w-3.5 h-3.5 mr-1"></i>카드 뷰
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 체크 선택 및 다운로드 액션 바 -->
+    <div class="bg-surface rounded-2xl p-3 sm:p-4 border border-line shadow-card mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <label class="flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm font-bold text-text-main">
+          <input type="checkbox" id="chk-select-all" onchange="toggleSelectAll(this.checked)" class="custom-chk w-4 h-4 rounded text-primary border-line focus:ring-primary/20">
+          <span>전체 선택</span>
+        </label>
+        <span class="text-text-sub/40">|</span>
+        <div class="text-xs sm:text-sm font-semibold text-text-sub">
+          선택된 문구: <strong id="selected-count" class="text-primary font-black text-sm sm:text-base">0</strong>개
+        </div>
+      </div>
+
+      <!-- 다운로드 및 복사 버튼 그룹 -->
+      <div class="flex items-center gap-2">
+        <button onclick="downloadSelectedTXT()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-line bg-surface hover:bg-surface-soft text-text-body text-xs font-bold transition shadow-sm" title="선택한 문구를 메모장 텍스트 파일로 저장">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-primary"></i>
+          <span>TXT 다운로드</span>
+        </button>
+        <button onclick="downloadSelectedCSV()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-line bg-surface hover:bg-surface-soft text-text-body text-xs font-bold transition shadow-sm" title="선택한 문구를 엑셀 CSV 파일로 저장">
+          <i data-lucide="sheet" class="w-3.5 h-3.5 text-success"></i>
+          <span>CSV 다운로드</span>
+        </button>
+        <button onclick="copySelectedQuotes()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition shadow-sm" title="선택한 문구들을 클립보드에 일괄 복사">
+          <i data-lucide="copy-check" class="w-3.5 h-3.5"></i>
+          <span>선택 일괄 복사</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. 결과 요약 -->
+    <div class="flex items-center justify-between mb-3 px-1">
+      <div class="text-xs text-text-sub">
+        엄선된 실전 문구: <strong id="filter-count" class="text-primary font-bold">0</strong>개 (공감 많은 순)
+      </div>
+      <div class="text-xs text-text-sub flex items-center gap-1">
+        <i data-lucide="sparkle" class="w-3 h-3 text-warning-vivid"></i>
+        <span>체크박스를 선택하여 원하는 문구만 모아 다운로드하세요</span>
+      </div>
+    </div>
+
+    <!-- 5. 정갈한 리스트 뷰 (기본 뷰) -->
+    <div id="list-container" class="space-y-3">
+      <!-- 동적 렌더링 -->
+    </div>
+
+    <!-- 6. 카드 뷰 (선택 뷰) -->
+    <div id="cards-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- 동적 렌더링 -->
+    </div>
+
+    <!-- 검색 결과 없음 -->
+    <div id="no-results" class="hidden py-20 text-center bg-surface rounded-3xl border border-line shadow-card">
+      <div class="w-10 h-10 mx-auto rounded-full bg-primary-soft flex items-center justify-center text-primary mb-2">
+        <i data-lucide="search-x" class="w-5 h-5"></i>
+      </div>
+      <p class="text-text-main text-sm font-bold">조건에 일치하는 문구가 없습니다.</p>
+      <p class="text-text-sub text-xs mt-1">다른 키워드로 검색해 보세요.</p>
+    </div>
+
+  </main>
+
+  <!-- ==================== 플로팅 BottomNav ==================== -->
+  <aside class="fixed bottom-0 left-0 right-0 z-50 px-4 pb-4 pointer-events-none">
+    <nav class="max-w-xs mx-auto bg-surface/95 backdrop-blur-md border border-line rounded-2xl py-2 px-3 flex justify-between items-center shadow-nav pointer-events-auto">
+      <button onclick="setSourceFilter('')" class="flex flex-1 flex-col items-center justify-center gap-0.5 text-primary py-1">
+        <i data-lucide="align-left" class="w-4 h-4"></i>
+        <span class="text-[10px] font-bold">전체목록</span>
+      </button>
+      <button onclick="pickRandomQuote()" class="flex flex-1 flex-col items-center justify-center gap-0.5 text-text-sub hover:text-primary py-1">
+        <i data-lucide="shuffle" class="w-4 h-4"></i>
+        <span class="text-[10px] font-semibold">랜덤뽑기</span>
+      </button>
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-1 flex-col items-center justify-center gap-0.5 text-text-sub hover:text-primary py-1">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+        <span class="text-[10px] font-semibold">맨위로</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ==================== 인라인 데이터 및 로직 ==================== -->
+  <script>
+    const RAW_DATA = [{"quote": "지금 떨리는 건, 네가 그만큼 진심이었다는 증거다. 그 떨림조차 네가 노력해 온 시간의 무게니 당당하게 마주해라.", "source": "오르비", "likes": 182, "rank": 1}, {"quote": "불안하다는 건 잘하고 싶다는 뜻이다. 그 간절함이 내일 시험장에서 최고의 집중력으로 폭발할 것이다.", "source": "유튜브 쇼츠 / 릴스", "likes": 164, "rank": 2}, {"quote": "지금까지 버텨낸 것만으로도 너는 대단한 사람이다. 내일 하루, 네 당당함을 세상에 증명하고 와라.", "source": "유튜브 쇼츠 / 릴스", "likes": 160, "rank": 3}, {"quote": "시험지를 펼치는 순간, 출제자와의 싸움이 아니라 나와의 약속을 지키는 시간이다. 배운 대로만 침착하게 보여주고 와라.", "source": "유튜브 쇼츠 / 릴스", "likes": 158, "rank": 4}, {"quote": "내가 푼 것이 정답이고, 내가 넘긴 페이지가 곧 합격의 길이다. 쫄지 말고 지금까지 연습했던 그대로만 쏟아내고 와라.", "source": "오르비", "likes": 156, "rank": 5}, {"quote": "문제가 안 풀리면 '이건 나만 못 푸는 게 아니라 올해 킬러 문항이다' 생각하고 쿨하게 다음 문제로 넘어가라.", "source": "유튜브 쇼츠 / 릴스", "likes": 152, "rank": 6}, {"quote": "수능은 기적을 바라는 자리가 아니라, 네가 가진 평소 실력을 100% 온전히 수거해 오는 날이다.", "source": "유튜브 쇼츠 / 릴스", "likes": 151, "rank": 7}, {"quote": "두려움은 환상이고, 네가 1년간 푼 수만 개의 문제는 실체다. 실체가 환상을 이긴다.", "source": "유튜브 쇼츠 / 릴스", "likes": 149, "rank": 8}, {"quote": "시험장에 들어설 때 '내가 여기서 가장 치열하게 공부했다'는 오만함에 가까운 자신감을 가져라. 그 태도가 점수를 바꾼다.", "source": "유튜브 쇼츠 / 릴스", "likes": 148, "rank": 9}, {"quote": "남들이 넘기는 시험지 소리에 신경 쓰지 마라. 먼저 넘기는 놈이 먼저 망하는 법이다. 네 시험지의 속도가 곧 정답의 속도다.", "source": "디시인사이드 (한석원 마갤)", "likes": 147, "rank": 10}, {"quote": "시험지는 그냥 활자가 인쇄된 종이일 뿐이다. 떨 필요 없다. 종이가 사람을 이길 수는 없다.", "source": "디시인사이드 (한석원 마갤)", "likes": 146, "rank": 11}, {"quote": "너의 지난 1년은 결코 헛되지 않았다. 문제 밑에 그어진 수많은 밑줄과 닳아버린 샤프심들이 내일 너를 지켜줄 방패다.", "source": "유튜브 쇼츠 / 릴스", "likes": 145, "rank": 12}, {"quote": "전날 밤 잠이 잘 오지 않아도 절대 불안해하지 마라. 눈을 감고 누워 숨을 고르는 것만으로도 뇌는 필요한 휴식의 80% 이상을 취한다.", "source": "수만휘", "likes": 144, "rank": 13}, {"quote": "수학 22번이 막힌다고 수능이 끝난 게 아니다. 1번부터 21번까지 완벽하게 다 맞히면 이미 최상위권이다.", "source": "유튜브 쇼츠 / 릴스", "likes": 144, "rank": 14}, {"quote": "수능 날의 기적은 안 풀리던 문제가 갑자기 풀리는 게 아니라, 평소 네 실력이 온전히 100% 발휘되는 것이다.", "source": "오르비", "likes": 141, "rank": 15}, {"quote": "내가 어렵다면 대한민국 모든 수험생이 피눈물을 흘리고 있다. 나만 힘든 게 아니라는 확신이 최고의 무기다.", "source": "유튜브 쇼츠 / 릴스", "likes": 140, "rank": 16}, {"quote": "1교시 국어가 어렵게 느껴진다면 기억해라. 나만 어려운 게 아니라 전국 수험생이 다 똑같이 어렵다. 그 순간 평정심을 지키는 자가 승리한다.", "source": "포만한", "likes": 139, "rank": 17}, {"quote": "결과가 어찌 되든 오늘 하루 네 모든 것을 쏟아부었다면 너는 이미 인생의 가장 큰 고개를 넘어선 것이다.", "source": "오르비", "likes": 138, "rank": 18}, {"quote": "쉬는 시간에 정답을 맞춰보지 마라. 지나간 교시는 이미 끝난 경기다. 다음 교시를 지배하는 자가 마지막에 웃는다.", "source": "수만휘", "likes": 137, "rank": 19}, {"quote": "수능 날 가장 경계해야 할 것은 조급함이다. 한 문제를 더 맞히려고 서두르다 세 문제를 실수하는 우를 범하지 마라.", "source": "유튜브 쇼츠 / 릴스", "likes": 136, "rank": 20}, {"quote": "수능은 너를 평가하는 잣대일 뿐, 네 존재의 가치를 결정하는 시험이 아니다. 당당하고 떳떳하게 시험장을 마주해라.", "source": "오르비", "likes": 135, "rank": 21}, {"quote": "시험지에 휘둘리지 마라. 출제자가 파놓은 함정을 내려다보며 웃을 수 있는 여유가 고득점을 부른다.", "source": "유튜브 쇼츠 / 릴스", "likes": 135, "rank": 22}, {"quote": "수능은 실수를 가장 적게 하는 사람이 승리하는 시험이다. 어려운 문제에 매달리지 말고 아는 문제를 두 번 검토해라.", "source": "네이버 블로그", "likes": 134, "rank": 23}, {"quote": "답이 3번 같아서 불안할 때, 첫 번째 직관을 믿어라. 뚜렷한 반례를 찾지 못했다면 처음 떠올린 생각이 가장 정확하다.", "source": "유튜브 쇼츠 / 릴스", "likes": 133, "rank": 24}, {"quote": "숨이 턱 끝까지 찰 때 비로소 결승선이 보인다. 마지막 교시 종료령이 울릴 때까지 스스로를 한 번만 더 믿어줘라.", "source": "유튜브 쇼츠 / 릴스", "likes": 132, "rank": 25}, {"quote": "수능은 상대평가다. 내가 숨 막히면 경쟁자는 질식 직전이다. 한 호흡만 더 참고 버티는 자가 등급을 올린다.", "source": "네이버 블로그", "likes": 131, "rank": 26}, {"quote": "국어 지문이 튕길 때는 한 문장 한 문장의 주어와 서술어를 끊어 읽어라. 기본으로 돌아가는 자가 독해의 길을 뚫는다.", "source": "네이버 블로그", "likes": 130, "rank": 27}, {"quote": "남들이 한숨을 쉴 때 속으로 미소 지어라. 시험이 어려울수록 평정심을 지킨 네 등급은 더 높이 치솟는다.", "source": "디시인사이드 (한석원 마갤)", "likes": 130, "rank": 28}, {"quote": "수능 시험지는 네가 1년간 겪어낸 인내와 땀방울을 증명할 무대일 뿐이다. 주저하지 말고 힘차게 정답을 찍어라.", "source": "디시인사이드 (잇올 마갤)", "likes": 129, "rank": 29}, {"quote": "수능은 100점을 맞아야만 끝나는 시험이 아니다. 내가 아는 것을 하나도 빠짐없이 쏟아붓고 나오면 그것으로 네 승리다.", "source": "오르비", "likes": 128, "rank": 30}, {"quote": "수학 1페이지 4문항을 풀 때 절대 방심하지 마라. 쉬운 문제일수록 검산을 두 배로 철저히 해라.", "source": "디시인사이드 (한석원 마갤)", "likes": 128, "rank": 31}, {"quote": "마킹은 시험 종료 7분 전부터 차분하게 시작해라. 쫓기듯 마킹하다 밀려 쓰는 비극은 침착함 하나로 100% 예방할 수 있다.", "source": "네이버 블로그", "likes": 127, "rank": 32}, {"quote": "가장 어두운 새벽 직전에 가장 밝은 아침이 온다. 내일 오후 5시가 되면 이 길고 치열했던 터널도 찬란하게 끝난다.", "source": "유튜브 쇼츠 / 릴스", "likes": 126, "rank": 33}, {"quote": "선택지 두 개가 끝까지 헷갈릴 때는 지문으로 돌아가 근거 문장을 다시 확인해라. 매력적인 오답은 지문에 없는 말을 지어낸다.", "source": "네이버 블로그", "likes": 125, "rank": 34}, {"quote": "시험장에 앉아 호흡을 가다듬을 때, 너를 위해 기도하는 부모님의 따뜻한 손길을 기억하며 당당하게 펜을 쥐어라.", "source": "수만휘", "likes": 125, "rank": 35}, {"quote": "완벽한 환경이 아니어도 내 실력을 끌어내는 것이 진짜 실력이다. 불안을 품은 채로 덤덤하게 끝까지 버텨내는 사람이 결국 이긴다.", "source": "수만휘", "likes": 124, "rank": 36}, {"quote": "어차피 결전의 날은 왔다. 피할 수 없다면 사자가 되어 시험장 문을 박차고 들어가라.", "source": "디시인사이드 (잇올 마갤)", "likes": 124, "rank": 37}, {"quote": "시험지에 적힌 글자 하나하나를 내 것으로 장악해라. 끌려다니지 말고 네가 시험지를 지배한다는 태도로 내려다봐라.", "source": "오르비", "likes": 123, "rank": 38}, {"quote": "수학 4점짜리 앞에서 막혔다면 심호흡 한 번 하고 조건부터 다시 동그라미 쳐라. 출제자가 숨겨둔 힌트는 반드시 조건에 있다.", "source": "네이버 블로그", "likes": 122, "rank": 39}, {"quote": "쉬운 문제에서 1점을 지키는 것이 킬러 문제에서 4점을 쫓는 것보다 수능 날 훨씬 더 위대하다.", "source": "포만한", "likes": 122, "rank": 40}, {"quote": "평가원 기출을 풀며 다져온 너의 사고 체계를 의심하지 마라. 평가원의 출제 논리는 이미 너의 손끝에 체화되어 있다.", "source": "포만한", "likes": 121, "rank": 41}, {"quote": "수능은 100미터 전력질주가 아니라 8시간의 마라톤이다. 1교시 결과에 흔들리지 않고 마지막 교시까지 평정심을 유지해라.", "source": "로물콘", "likes": 121, "rank": 42}, {"quote": "영어 빈칸추론 4문항에 집착하다 뒤쪽 장문 독해를 놓치지 마라. 배점은 똑같이 2점, 3점이다.", "source": "수만휘", "likes": 120, "rank": 43}, {"quote": "친구들과 대화하며 정답을 비교하는 것은 내 손으로 멘탈을 부수는 짓이다. 귀마개를 꽂고 오직 다음 시간만 준비해라.", "source": "네이버 블로그", "likes": 119, "rank": 44}, {"quote": "내가 지금 고사장에 앉아있다는 것 자체가 지난 1년간의 치열한 싸움에서 도망치지 않았다는 자랑스러운 훈장이다.", "source": "로물콘", "likes": 119, "rank": 45}, {"quote": "첫 문제를 풀기 전 책상에 바르게 앉아 30초간 눈을 감아라. 마음에 고요가 찾아와야 글자가 또렷하게 읽힌다.", "source": "네이버 블로그", "likes": 118, "rank": 46}, {"quote": "지문이 어렵게 느껴질수록 문장의 호흡을 짧게 끊어 읽어라. 차분함만이 복잡한 킬러 지문의 실타래를 푼다.", "source": "오르비", "likes": 118, "rank": 47}, {"quote": "계산 실수가 잦은 편이라면 한 줄 쓸 때마다 속도를 10%만 늦춰라. 천천히 정확하게 푸는 것이 서두르다 고치는 것보다 세 배 빠르다.", "source": "포만한", "likes": 117, "rank": 48}, {"quote": "영어 듣기 평가 중에는 잡생각을 100% 차단해라. 듣기 1번부터 17번까지의 완벽한 득점이 1등급의 가장 단단한 주춧돌이다.", "source": "네이버 블로그", "likes": 116, "rank": 49}, {"quote": "정답을 고를 때 욕심내지 말고 조건에 충실해라. 출제자는 조건 바깥의 기교를 묻지 않는다.", "source": "포만한", "likes": 116, "rank": 50}, {"quote": "너는 결코 혼자가 아니다. 보이지 않는 곳에서 너의 치열한 노력을 응원하고 지켜봐 준 사람들의 마음이 네 등 뒤에 있다.", "source": "오르비", "likes": 115, "rank": 51}, {"quote": "어제까지의 불안은 책상 위에 두고 가라. 시험장 안으로 가지고 들어갈 것은 오직 '나는 할 수 있다'는 냉철한 믿음뿐이다.", "source": "수만휘", "likes": 115, "rank": 52}, {"quote": "국어 문학에서 감정에 치우치지 마라. 문학 문제 역시 철저하게 보기와 지문에 근거한 객관적 독해 싸움이다.", "source": "포만한", "likes": 114, "rank": 53}, {"quote": "시험 당일 아침 찬 공기를 깊게 들이마셔라. 네 심장이 뛰고 있다는 건 시험을 치를 준비가 완벽히 끝났다는 신호다.", "source": "네이버 블로그", "likes": 114, "rank": 54}, {"quote": "새로운 풀이법을 시험장에서 즉흥적으로 시도하지 마라. 네가 수천 번 훈련했던 가장 우직한 정석이 최고의 지름길이다.", "source": "포만한", "likes": 113, "rank": 55}, {"quote": "시험장 문을 열고 들어설 때의 서늘한 공기를 두려워하지 마라. 그 공기가 네 머리를 가장 맑게 깨워줄 것이다.", "source": "네이버 블로그", "likes": 113, "rank": 56}, {"quote": "네가 의심해야 할 것은 네 실력이 아니라, 시험장에서 피어오르는 근거 없는 불안감뿐이다. 너 자신을 믿어라.", "source": "오르비", "likes": 112, "rank": 57}, {"quote": "실패할까 봐 두려워하지 마라. 진정으로 두려워해야 할 것은 네 실력을 다 보여주지도 못하고 움츠러드는 것이다.", "source": "디시인사이드 (잇올 마갤)", "likes": 112, "rank": 58}, {"quote": "탐구영역은 시간 싸움이다. 30초 이상 막히면 별표를 치고 20번까지 전속력으로 완주한 뒤 다시 돌아와라.", "source": "오르비", "likes": 112, "rank": 59}, {"quote": "시험이 끝난 후 시험장을 걸어 나올 때의 그 해방감을 상상해라. 그 순간을 위해 지금 이 몇 시간만 온전히 집중해라.", "source": "네이버 블로그", "likes": 111, "rank": 60}, {"quote": "시간이 부족하다고 글자를 날려 쓰지 마라. 급할수록 손가락에 힘을 빼고 명확하게 계산식을 적어라.", "source": "포만한", "likes": 111, "rank": 61}, {"quote": "네가 긴장되는 만큼 앞자리, 옆자리 수험생도 온몸을 떨고 있다. 두려워할 필요 없다. 덤덤하게 내 것만 하고 오면 된다.", "source": "수만휘", "likes": 110, "rank": 62}, {"quote": "종이 울리고 펜을 놓는 순간, 너는 이미 스스로와의 싸움에서 이긴 승자다. 가슴을 펴고 당당하게 걸어 나와라.", "source": "수만휘", "likes": 110, "rank": 63}, {"quote": "시계 초침을 보며 초조해하지 마라. 지나간 시간은 흘려보내고, 지금 내 시선이 닿은 이 지문 하나에만 영혼을 실어라.", "source": "네이버 블로그", "likes": 109, "rank": 64}, {"quote": "머리가 하얘지는 순간이 오면 연필을 내려놓고 10초간 천장을 보며 깊게 숨을 들이마셔라. 산소가 공급되면 뇌는 금방 돌아온다.", "source": "로물콘", "likes": 109, "rank": 65}, {"quote": "OMR 카드 마킹 전 심호흡 세 번을 해라. 조급함이 실수를 부르고, 평정심이 기적을 만든다.", "source": "포만한", "likes": 108, "rank": 66}, {"quote": "끝날 때까지 끝난 게 아니다. 4교시 탐구 마지막 1분이 끝날 때까지 단 한 순간도 집중의 끈을 놓지 마라.", "source": "포만한", "likes": 107, "rank": 67}, {"quote": "문제를 풀다가 턱 막히면 턱을 치켜들고 어깨를 펴라. 움츠러든 자세가 뇌를 굳게 만든다. 자세가 집중력을 바꾼다.", "source": "네이버 블로그", "likes": 107, "rank": 68}, {"quote": "손이 떨릴 땐 펜을 꽉 쥐지 말고 살짝 풀어라. 몸의 긴장이 풀려야 두뇌의 회로가 부드럽게 작동한다.", "source": "네이버 블로그", "likes": 106, "rank": 69}, {"quote": "탐구 두 과목 사이의 2분은 뇌를 재부팅하는 골든타임이다. 첫 번째 과목은 잊고 완전히 새로운 백지상태로 임해라.", "source": "포만한", "likes": 106, "rank": 70}, {"quote": "불안을 억누르려 애쓰지 말고 자신감을 마음의 중심에 둬라. 네가 그동안 쌓아 올린 시간들은 결코 사라지지 않는다.", "source": "수만휘", "likes": 106, "rank": 71}, {"quote": "지금까지 걸어온 수백 일의 시간이 내일 하루에 배신하지 않는다. 침착하게 한 글자씩 짚어가며 네 페이스대로 풀어라.", "source": "수만휘", "likes": 105, "rank": 72}, {"quote": "시험장의 책상이 흔들리거나 히터가 답답해도 짜증 내지 마라. 외부 변수를 담담히 수용하는 자만이 실력을 온전히 꺼낸다.", "source": "오르비", "likes": 104, "rank": 73}, {"quote": "시험을 치르는 데 필요한 적당한 긴장감만 품어라. 고사장의 여러분이 반드시 길을 찾아낼 수 있다는 마음이 곧 정답을 만든다.", "source": "로물콘", "likes": 103, "rank": 74}, {"quote": "시험장 시계와 내 손목시계의 초 단위 오차를 미리 확인해라. 1분의 여유가 마킹의 실수를 막아준다.", "source": "네이버 블로그", "likes": 102, "rank": 75}, {"quote": "모르는 문제가 나오면 1초의 망설임도 없이 넘겨라. 아는 문제를 단 하나도 실수 없이 다 맞히는 것이 수능 최고의 필승 전략이다.", "source": "포만한", "likes": 98, "rank": 76}, {"quote": "점심시간에는 과식하지 말고 가볍게 몸을 움직여라. 오후 탐구영역의 승패는 맑고 가벼운 두뇌 상태가 결정한다.", "source": "네이버 블로그", "likes": 97, "rank": 77}, {"quote": "오늘 밤에는 새로운 것을 더 얹으려 하지 마라. 지금까지 흘린 땀방울이 네 뇌리에 선명히 새겨져 있음을 믿고 차분히 호흡해라.", "source": "로물콘", "likes": 88, "rank": 78}];
+
+    let currentSource = '';
+    let currentSearch = '';
+    let currentView = 'list';
+    let selectedSet = new Set(JSON.parse(localStorage.getItem('kstudy_pure_cheer_selected') || '[]'));
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('cnt-all').textContent = RAW_DATA.length;
+      updateSelectedUI();
+      pickRandomQuote();
+      render();
+      lucide.createIcons();
+    });
+
+    function updateSelectedUI() {
+      const cnt = selectedSet.size;
+      document.getElementById('selected-count').textContent = cnt;
+      localStorage.setItem('kstudy_pure_cheer_selected', JSON.stringify(Array.from(selectedSet)));
+    }
+
+    function toggleCheck(rank, isChecked) {
+      if (isChecked) {
+        selectedSet.add(rank);
+      } else {
+        selectedSet.delete(rank);
+      }
+      updateSelectedUI();
+      render();
+    }
+
+    function toggleSelectAll(isChecked) {
+      const visibleItems = getFilteredItems();
+      visibleItems.forEach(item => {
+        if (isChecked) selectedSet.add(item.rank);
+        else selectedSet.delete(item.rank);
+      });
+      updateSelectedUI();
+      render();
+    }
+
+    // 선택 항목 TXT 파일 다운로드
+    function downloadSelectedTXT() {
+      const selectedItems = RAW_DATA.filter(it => selectedSet.has(it.rank));
+      if (selectedItems.length === 0) {
+        showToast('선택된 문구가 없습니다. 먼저 원하는 문구를 체크해 주세요.');
+        return;
+      }
+
+      let content = "========================================================\n";
+      content += "🎓 K-STUDY 수능 실전 멘탈 & 용기 1~2줄 명문 선별 목록\n";
+      content += `총 ${selectedItems.length}개 선택 문항\n`;
+      content += "========================================================\n\n";
+
+      selectedItems.forEach((it, idx) => {
+        content += `[${idx + 1}] (${it.source} | 공감 ${it.likes})\n`;
+        content += `"${it.quote}"\n\n`;
+      });
+
+      downloadFile(content, "수능_실전멘탈_선별문구.txt", "text/plain;charset=utf-8;");
+      showToast(`체크한 ${selectedItems.length}개 문구가 TXT 파일로 다운로드되었습니다.`);
+    }
+
+    // 선택 항목 CSV (엑셀 호환) 다운로드
+    function downloadSelectedCSV() {
+      const selectedItems = RAW_DATA.filter(it => selectedSet.has(it.rank));
+      if (selectedItems.length === 0) {
+        showToast('선택된 문구가 없습니다. 먼저 원하는 문구를 체크해 주세요.');
+        return;
+      }
+
+      let csvContent = "\uFEFF순번,출처,공감수,수능 멘탈 명문 문구\n";
+      selectedItems.forEach((it, idx) => {
+        const cleanQ = it.quote.replace(/"/g, '""');
+        csvContent += `${idx + 1},"${it.source}",${it.likes},"${cleanQ}"\n`;
+      });
+
+      downloadFile(csvContent, "수능_실전멘탈_선별문구.csv", "text/csv;charset=utf-8;");
+      showToast(`체크한 ${selectedItems.length}개 문구가 CSV(엑셀) 파일로 다운로드되었습니다.`);
+    }
+
+    // 선택 항목 일괄 클립보드 복사
+    function copySelectedQuotes() {
+      const selectedItems = RAW_DATA.filter(it => selectedSet.has(it.rank));
+      if (selectedItems.length === 0) {
+        showToast('선택된 문구가 없습니다. 먼저 원하는 문구를 체크해 주세요.');
+        return;
+      }
+
+      let textToCopy = "";
+      selectedItems.forEach((it, idx) => {
+        textToCopy += `[${idx + 1}] "${it.quote}" (${it.source})\n`;
+      });
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast(`선택한 ${selectedItems.length}개 문구가 클립보드에 일괄 복사되었습니다.`);
+      }).catch(() => {
+        const t = document.createElement('textarea');
+        t.value = textToCopy;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+        showToast(`선택한 ${selectedItems.length}개 문구가 복사되었습니다.`);
+      });
+    }
+
+    function downloadFile(content, fileName, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function pickRandomQuote() {
+      if (!RAW_DATA || RAW_DATA.length === 0) return;
+      const rand = RAW_DATA[Math.floor(Math.random() * RAW_DATA.length)];
+      document.getElementById('hero-quote-text').textContent = `"${rand.quote}"`;
+      document.getElementById('hero-badge').textContent = rand.source;
+      document.getElementById('hero-likes').innerHTML = `<i data-lucide="heart" class="w-3.5 h-3.5 fill-danger"></i> 공감 ${rand.likes}`;
+      window.currentHero = rand;
+      lucide.createIcons();
+    }
+
+    function copyHeroQuote() {
+      if (window.currentHero) {
+        copyText(window.currentHero.quote);
+      }
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('문구가 복사되었습니다.');
+      }).catch(() => {
+        const t = document.createElement('textarea');
+        t.value = txt;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+        showToast('문구가 복사되었습니다.');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2200);
+    }
+
+    function setSourceFilter(src) {
+      currentSource = src;
+      document.querySelectorAll('.src-tab').forEach(btn => {
+        btn.className = 'src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface-soft text-text-body hover:bg-line whitespace-nowrap transition-all';
+      });
+      let activeId = 'tab-all';
+      if (src === '유튜브') activeId = 'tab-유튜브';
+      else if (src === '블로그') activeId = 'tab-블로그';
+      else if (src === '오르비') activeId = 'tab-오르비';
+      else if (src === '수만휘') activeId = 'tab-수만휘';
+      else if (src === '포만한') activeId = 'tab-포만한';
+      else if (src === '디시') activeId = 'tab-디시';
+      else if (src === '로물콘') activeId = 'tab-로물콘';
+
+      const activeBtn = document.getElementById(activeId);
+      if (activeBtn) {
+        activeBtn.className = 'src-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-primary text-white shadow-sm whitespace-nowrap transition-all';
+      }
+      render();
+    }
+
+    function handleSearch() {
+      currentSearch = document.getElementById('search-input').value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (currentSearch) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+      render();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      currentSearch = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      render();
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      const listBtn = document.getElementById('view-list-btn');
+      const cardBtn = document.getElementById('view-card-btn');
+      const listContainer = document.getElementById('list-container');
+      const cardsContainer = document.getElementById('cards-container');
+
+      if (mode === 'list') {
+        listBtn.className = 'flex-1 sm:flex-initial flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-white shadow-sm transition-all';
+        cardBtn.className = 'flex-1 sm:flex-initial flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold text-text-sub hover:text-text-main transition-all';
+        listContainer.classList.remove('hidden');
+        cardsContainer.classList.add('hidden');
+      } else {
+        cardBtn.className = 'flex-1 sm:flex-initial flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-white shadow-sm transition-all';
+        listBtn.className = 'flex-1 sm:flex-initial flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold text-text-sub hover:text-text-main transition-all';
+        cardsContainer.classList.remove('hidden');
+        listContainer.classList.add('hidden');
+      }
+    }
+
+    function getBadgeClass(src) {
+      if (src.includes('오르비')) return 'badge-orbi';
+      if (src.includes('수만휘')) return 'badge-suhui';
+      if (src.includes('포만한')) return 'badge-pomanhan';
+      if (src.includes('로물콘')) return 'badge-romul';
+      if (src.includes('디시')) return 'badge-dc';
+      if (src.includes('유튜브') || src.includes('쇼츠') || src.includes('릴스')) return 'badge-yt';
+      if (src.includes('블로그')) return 'badge-blog';
+      return 'badge-pomanhan';
+    }
+
+    function getFilteredItems() {
+      return RAW_DATA.filter((item) => {
+        if (currentSource && !item.source.includes(currentSource)) return false;
+        if (currentSearch && !item.quote.toLowerCase().includes(currentSearch)) return false;
+        return true;
+      });
+    }
+
+    function render() {
+      const filtered = getFilteredItems();
+      document.getElementById('filter-count').textContent = filtered.length;
+
+      const chkSelectAll = document.getElementById('chk-select-all');
+      if (filtered.length > 0 && filtered.every(it => selectedSet.has(it.rank))) {
+        chkSelectAll.checked = true;
+        chkSelectAll.indeterminate = false;
+      } else if (filtered.some(it => selectedSet.has(it.rank))) {
+        chkSelectAll.checked = false;
+        chkSelectAll.indeterminate = true;
+      } else {
+        chkSelectAll.checked = false;
+        chkSelectAll.indeterminate = false;
+      }
+
+      const listContainer = document.getElementById('list-container');
+      const cardsContainer = document.getElementById('cards-container');
+      const noResults = document.getElementById('no-results');
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = '';
+        cardsContainer.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      let listHtml = '';
+      let cardsHtml = '';
+
+      filtered.forEach((item) => {
+        const isChecked = selectedSet.has(item.rank);
+        const selectedClass = isChecked ? 'item-selected' : '';
+        const badgeClass = getBadgeClass(item.source);
+
+        // 1. 리스트 뷰
+        listHtml += `
+          <div class="bg-surface rounded-2xl p-4 sm:p-5 border border-line shadow-card card-transition flex items-start sm:items-center justify-between gap-3 sm:gap-4 ${selectedClass}">
+            <div class="flex items-start gap-3 sm:gap-4 flex-1">
+              <!-- 체크박스 -->
+              <div class="pt-1 sm:pt-0.5 shrink-0">
+                <input type="checkbox" onchange="toggleCheck(${item.rank}, this.checked)" ${isChecked ? 'checked' : ''} class="custom-chk w-4 h-4 rounded text-primary border-line focus:ring-primary/20">
+              </div>
+
+              <!-- 순번 -->
+              <span class="text-xs font-bold text-text-sub/70 w-6 pt-1 text-center shrink-0">#${item.rank}</span>
+
+              <!-- 문구 및 메타 -->
+              <div class="flex-1 cursor-pointer" onclick="toggleCheck(${item.rank}, ${!isChecked})">
+                <p class="font-quote text-base sm:text-lg font-bold text-text-main leading-snug">
+                  "${escapeHtml(item.quote)}"
+                </p>
+                <div class="flex items-center gap-2.5 mt-2">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${badgeClass}">${item.source}</span>
+                  <span class="flex items-center gap-1 text-xs font-bold text-danger">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-danger/20"></i>
+                    공감 ${item.likes.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 단일 복사 버튼 -->
+            <div class="flex items-center gap-1.5 shrink-0 pt-1 sm:pt-0">
+              <button onclick="copyText('${escapeJs(item.quote)}')" class="px-3 py-1.5 rounded-xl border border-line bg-surface hover:bg-surface-soft text-text-main text-xs font-bold transition flex items-center gap-1 shadow-sm" title="문구 복사">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">복사</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        // 2. 카드 뷰
+        cardsHtml += `
+          <div class="bg-surface rounded-3xl p-5 border border-line shadow-card card-transition flex flex-col justify-between ${selectedClass}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" onchange="toggleCheck(${item.rank}, this.checked)" ${isChecked ? 'checked' : ''} class="custom-chk w-4 h-4 rounded text-primary border-line focus:ring-primary/20">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-surface-soft text-text-sub border border-line">#${item.rank}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${badgeClass}">${item.source}</span>
+                </div>
+              </div>
+
+              <div class="my-3 cursor-pointer" onclick="toggleCheck(${item.rank}, ${!isChecked})">
+                <p class="font-quote text-base font-bold text-text-main leading-snug">
+                  "${escapeHtml(item.quote)}"
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-line flex items-center justify-between">
+              <span class="flex items-center gap-1 text-xs font-bold text-danger">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-danger/20"></i>
+                공감 ${item.likes.toLocaleString()}
+              </span>
+              <button onclick="copyText('${escapeJs(item.quote)}')" class="px-2.5 py-1.5 rounded-xl border border-line bg-surface hover:bg-surface-soft text-text-main text-xs font-bold transition flex items-center gap-1" title="문구 복사">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>복사</span>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      listContainer.innerHTML = listHtml;
+      cardsContainer.innerHTML = cardsHtml;
+      lucide.createIcons();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      if (!str) return '';
+      return str
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, ' ')
+        .replace(/\r/g, '');
+    }
+  </script>
+</body>
+</html>

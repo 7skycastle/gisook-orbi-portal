@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2029학년도 체육·태권도 전형 현황</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;
+--green:#047857;--green-bg:#ecfdf5;--green-line:#a7f3d0;--blue:#1d4ed8;--blue-bg:#eff6ff;--blue-line:#bfdbfe;
+--amber:#92400e;--amber-bg:#fffbeb;--amber-line:#fde68a;--red:#b91c1c;--red-bg:#fef2f2;--red-line:#fecaca;}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.6;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top .in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:800;font-size:13px}
+.brand h1{font-size:17px;margin:0;line-height:1.3}
+.brand .ver{font-size:12px;color:var(--muted)}
+nav.links{display:flex;flex-wrap:wrap;gap:6px}
+nav.links a{font-size:12.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft)}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 20px;scroll-margin-top:84px}
+section > h2{font-size:20px;margin:0 0 4px}
+.lead{color:var(--ink2);margin:0 0 14px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+.stat .n{font-size:24px;font-weight:800}
+.stat .l{font-size:12.5px;color:var(--muted)}
+.notice{border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:12px 14px;font-size:14px}
+.notice b{color:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px;color:var(--ink2);align-items:center}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;border:1px solid;white-space:nowrap;vertical-align:1px}
+.b-ok{color:var(--green);background:var(--green-bg);border-color:var(--green-line)}
+.b-part{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line)}
+.b-none{color:var(--muted);background:var(--soft);border-color:var(--line)}
+.b-fix{color:var(--blue);background:var(--blue-bg);border-color:var(--blue-line)}
+.b-warn{color:var(--red);background:var(--red-bg);border-color:var(--red-line)}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:12px;margin:8px 0 12px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:9px;padding:7px 14px;background:transparent;color:var(--ink2);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pane[hidden]{display:none}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 12px;font-size:13px}
+.fbar .grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fbar button,.fbar input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--soft);color:var(--ink2);cursor:pointer}
+.fbar input{cursor:text;border-radius:8px;min-width:150px}
+.fbar button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.fbar .cnt{color:var(--muted)}
+table.cmp th[data-sort]{cursor:pointer;user-select:none;white-space:nowrap}
+table.cmp th[aria-sort=descending]::after{content:" ▼"}
+table.cmp th[aria-sort=ascending]::after{content:" ▲"}
+table.cmp td[data-v]{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+table.mx,table.hist{min-width:980px}
+table.chg{min-width:760px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--soft);font-size:12.5px;color:var(--ink2);position:sticky;top:0}
+td.uni{background:var(--soft);width:180px;min-width:150px;border-right:1px solid var(--line)}
+.uname{font-weight:800}
+.unit{font-size:12.5px;color:var(--ink2)}
+.camp{font-size:12px;color:var(--muted)}
+.track{font-weight:700}
+.seat{font-size:12px;color:var(--muted)}
+td.ratio{font-weight:700;color:var(--green)}
+.pane-jeongsi td.ratio{color:var(--blue)}
+td.kind{font-weight:800;white-space:nowrap}
+td.k-susi{color:var(--green)} td.k-jeongsi{color:var(--blue)}
+.rate{font-weight:700}
+.cut{color:var(--ink2)}
+.unk{color:var(--muted);font-size:12.5px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.cites{display:block;margin-top:4px}
+a.cite{font-size:11.5px;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);margin-right:6px;white-space:normal}
+a.cite:hover{color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:2px;scroll-margin-top:84px}
+.card header h3{margin:0;font-size:17px}
+.sub{font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 4px;letter-spacing:.02em}
+.s-susi{color:var(--green)} .s-jeong{color:var(--blue)}
+ul.list{margin:0;padding-left:18px;font-size:13.5px}
+ul.list li{margin:3px 0}
+details.fixes{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.fixes summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue)}
+.tbl-wrap.inner{margin-top:8px}
+.tbl-wrap.inner table{min-width:520px;font-size:12.5px}
+td.old{color:var(--red);text-decoration:line-through;text-decoration-color:rgba(185,28,28,.45)}
+td.new{color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.pcol{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--soft)}
+.pcol h3{margin:0 0 8px;font-size:15px}
+ul.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.ptitle{font-weight:800}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.filters button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink2);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+ol.srcs{margin:0;padding-left:0;list-style:none;font-size:13px;display:flex;flex-direction:column;gap:8px}
+ol.srcs li{scroll-margin-top:84px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.sn{color:var(--muted);font-weight:700}
+.surl{font-size:12px;word-break:break-all}
+footer{max-width:1200px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:12.5px}
+@media (max-width:640px){section{padding:16px}.brand h1{font-size:15px}section > h2{font-size:18px}
+.top .in{padding:8px 16px;gap:6px}
+nav.links{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{white-space:nowrap;flex:0 0 auto}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat .n{font-size:20px}}
+@media print{.top{position:static}nav.links,.tabs,.filters{display:none}.pane[hidden]{display:block}section{break-inside:avoid-page}}
+.star{float:right;border:1px solid var(--line);background:var(--soft);color:var(--ink2);border-radius:999px;font-size:18px;line-height:1;padding:4px 10px;cursor:pointer}
+.star[aria-pressed=true]{background:#f5b301;color:#222;border-color:#f5b301}
+table.sched td,table.sched th{font-size:13px;vertical-align:top}
+.upcoming{margin:8px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:14px}
+.upcoming b{font-weight:700}
+.mtbl td,.mtbl th{font-size:13px;vertical-align:top}
+.mtbl .rm{border:0;background:none;cursor:pointer;color:var(--muted);font-size:13px}
+@media print{
+  .top,.fbar,.star,.tabs,footer,.legend,.np{display:none!important}
+  body.pm main>section:not(#mine){display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .tbl-wrap{overflow:visible!important}
+  a.cite{display:none}
+}
+
+/* K-Study 화이트톤 (v7 스타일): 슬레이트 + 에메랄드, 흰 카드, 명조(Gowun Batang) 제목, 라이트 전용 */
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--ink2:#475569;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;
+--green:#047857;--green-bg:#ecfdf5;--green-line:#a7f3d0;--blue:#334155;--blue-bg:#f1f5f9;--blue-line:#cbd5e1}
+body{background:#f8fafc;color:#1e293b}
+h1,h2,section > h2,.brand h1,.ucard h3,.card header h3{font-family:'Gowun Batang','Noto Sans KR',serif;font-weight:700;letter-spacing:-.01em}
+.top{background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:#0f172a;box-shadow:0 2px 4px rgba(15,23,42,.25)}
+.brand .mark svg{width:24px;height:24px}
+.kbadge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1e293b;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:1px 8px;margin-bottom:2px}
+.brand h1{font-size:19px;font-weight:900;color:#0f172a}
+nav.links a{border-radius:8px;border:1px solid #cbd5e1;background:#f1f5f9;color:#1e293b;font-weight:700}
+nav.links a:hover{background:#e2e8f0}
+nav.links a:first-child{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+section{border-radius:16px;border:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(15,23,42,.05);background:#fff}
+section > h2{font-size:21px;color:#0f172a;padding-bottom:10px;border-bottom:1px solid #e2e8f0;margin-bottom:12px}
+.kicker{color:#64748b;font-weight:800}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.stat .n{color:#0f172a}
+thead th{background:#ecfdf5;color:#022c22;border-bottom:1px solid #a7f3d0;font-weight:800}
+td.uni{background:#f8fafc}
+.tabs{background:#f1f5f9;border:1px solid #e2e8f0}
+.tabs button[aria-selected=true]{background:#059669;color:#fff;box-shadow:0 1px 2px rgba(5,150,105,.35)}
+.fbar button,.filters button,.fbar input{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+.fbar button[aria-pressed=true],.filters button[aria-pressed=true]{background:#059669;border-color:#059669;color:#fff}
+.card,.ucard,.pcol{background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.pcol{background:#f8fafc}
+.upcoming{background:#f8fafc;border-color:#e2e8f0}
+details.fixes summary{color:#047857}
+a{color:#047857}
+a.cite:hover{color:#047857}
+
+.chg{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chg li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}
+.chg .pt{font-weight:700;margin-bottom:2px}
+.ucard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:var(--card)}
+.ucard h3{margin:0;font-size:17px}
+.ucard .unit{font-size:13px;color:var(--muted)}
+.ucard .ov{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--blue-bg);border:1px solid var(--blue-line);color:var(--ink)}
+.trk{margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+.trk h4{margin:0 0 2px;font-size:14.5px}
+.trk .sm{font-size:13px;color:var(--ink2);margin-bottom:6px}
+table.df{width:100%;border-collapse:collapse;font-size:13px}
+table.df th,table.df td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+table.df th{background:var(--soft)}
+table.df td.it{white-space:nowrap;font-weight:700}
+table.df tr.r-keep{opacity:.72}
+.hideKeep tr.r-keep{display:none}
+.none{color:var(--muted)}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0 14px;font-size:13px}
+.fbar button,.fbar input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--soft);color:var(--ink2);cursor:pointer}
+.fbar input{cursor:text;border-radius:8px;min-width:170px}
+.fbar button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pgnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pgnav a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--soft);color:var(--ink2)}
+table.ov2 td,table.ov2 th{font-size:13px}
+@media print{.top,.fbar,.pgnav{display:none!important}body{background:#fff!important;color:#000!important}a.cite{display:none}.tbl-wrap{overflow:visible!important}}
+
+.ucard .ov{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #059669;color:#0f172a}
+.chg li{background:#f8fafc;border-color:#e2e8f0}
+table.df th{background:#ecfdf5;color:#022c22}
+.fbar button[aria-pressed=true]{background:#059669;border-color:#059669;color:#fff}
+.pgnav a{border-radius:8px;border-color:#cbd5e1;background:#f1f5f9;color:#1e293b;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><span class="kbadge">K-Study / Anti 표준 v11</span><h1>2029학년도 체육·태권도 전형 현황</h1><div class="ver">현 고1 · 공식 확정 내용 기준</div></div></div>
+  <nav class="links" aria-label="바로가기"><a href="#common">확정 내용</a><a href="#univs">대학별</a><a href="#next">예정</a><a href="#sources">출처</a></nav>
+</div></div>
+<main>
+<section id="intro">
+  <div class="kicker">2029학년도 · 현 고1</div>
+  <h2>체육학과·태권도학과 2029학년도 전형 현황</h2>
+  <p class="lead">현재 공식으로 확정된 2029학년도 내용은 대교협 「대학입학전형기본사항」과 2028학년도부터 이어지는 수능 체제뿐입니다. 체육·태권도 모집단위의 전형 비율, 실기 종목, 모집인원 같은 대학별 변화는 아직 공표되지 않았습니다.</p>
+  <div class="notice">대학별 2029학년도 시행계획은 2027년 4월 말까지 공표됩니다<span class="cites"><a class="cite" href="#src-KCUE27" title="2027학년도 대학입학전형기본사항 (2026.7.31 개정본) · PDF 5~6쪽">[2] 대교협 2027 기본사항 PDF 5~6쪽</a></span>. 그 전에 나오는 '대학별 2029 변경'은 확정된 내용이 아닙니다. 체육·태권도 전형 변화를 항목별로 비교한 자료는 <a href="수도권_체대_태권도_입시_2028학년도_변경사항_v11.html">2028학년도 페이지</a>에 있습니다.</div>
+  <div class="pgnav"><a href="수도권_체대_태권도_입시_대시보드_v11.html">메인 대시보드</a><a href="수도권_체대_태권도_입시_2028학년도_변경사항_v11.html">2028학년도 전형 변화</a></div>
+</section>
+<section id="common">
+  <div class="kicker">확정된 내용</div>
+  <h2>공식 발표 기준 2029학년도</h2>
+  <ul class="chg"><li><div class="pt">대교협 「2029학년도 대학입학전형기본사항」 (2026.8.28 발표)</div><div>고교학점제에 따라 소규모 학교 등에서 과목 이수 방식이 다양한 학생의 수강 노력을 대학이 고려하도록 권장, 원서접수 시스템 장애 시 구제방안, 농어촌 전형 거주요건 예외, 등록·등록포기 절차 명확화, 일정은 예년과 비슷하게 설정.</div><span class="cites"><a class="cite" href="#src-KDI29" title="「2029학년도 대학입학전형기본사항」 발표 (교육부·대교협 보도자료)">[1] 2029 기본사항 보도자료</a></span></li><li><div class="pt">대학별 2029 시행계획은 아직 없음</div><div>대학은 입학연도의 전 학년도가 시작되기 10개월 전까지(2029학년도는 2027년 4월 말) 시행계획을 공표합니다. 따라서 현재 &#x27;2029 확정&#x27;이라고 할 수 있는 대학별 변경 사항은 없습니다.</div><span class="cites"><a class="cite" href="#src-KCUE27" title="2027학년도 대학입학전형기본사항 (2026.7.31 개정본) · PDF 5~6쪽">[2] 대교협 2027 기본사항 PDF 5~6쪽</a></span></li><li><div class="pt">수능 체제</div><div>2028학년도부터 적용되는 통합형 수능 체제(위 2028 항목)가 2029학년도에도 이어집니다.</div><span class="cites"><a class="cite" href="#src-MOE28" title="미래 사회를 대비하는 2028 대학입시제도 개편 확정안 (보도자료 별첨) · PDF 1쪽">[3] 교육부 2028 개편 확정안 PDF 1쪽</a></span></li><li><div class="pt">학생선수 최저학력제 (참고)</div><div>2024년 11월 학교체육진흥법 개정으로 최저학력에 못 미친 초·중 학생선수도 기초학력보장 프로그램을 이수하면 대회에 참가할 수 있게 됐습니다(고교생은 이전부터 허용). 대입 실적 인정과 연동하는 규정은 없습니다.</div><span class="cites"><a class="cite" href="#src-NEWSIS241128" title="학교체육진흥법 개정안 국회 본회의 통과 보도">[4] 뉴시스 2024.11.28</a> <a class="cite" href="#src-EDPL241112" title="최저학력 미도달 학생선수 대회 참가 허용 (교육부 적극행정 유예)">[5] 교육플러스 2024.11.12</a></span></li></ul>
+</section>
+<section id="univs">
+  <div class="kicker">대학별</div>
+  <h2>대학별 2029학년도 시행계획 현황</h2>
+  <p class="lead">대학별 계획이 공표되면 체육·태권도 전형의 2028 → 2029 비교표를 이 자리에 채웁니다.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>대학 · 모집단위</th><th>2029학년도 시행계획</th><th>비고</th></tr></thead><tbody><tr><td class="uni"><div class="uname">한국체육대학교</div><div class="unit">태권도학과 (스포츠문화예술대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">경희대학교</div><div class="unit">태권도학과 (체육대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">용인대학교</div><div class="unit">태권도학과 (겨루기 및 품새 · 무도대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">가천대학교</div><div class="unit">체육학부 태권도전공 (예술·체육대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">신한대학교</div><div class="unit">태권도학부 (겨루기·품새·시범문화전공 · 태권도·체육대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">명지대학교</div><div class="unit">스포츠학부 (체육학전공 · 스포츠산업학전공)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">경기대학교</div><div class="unit">스포츠과학부 (스포츠건강과학·스포츠레저산업전공) · 체육학과</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">성균관대학교</div><div class="unit">스포츠과학과 (스포츠과학대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">중앙대학교</div><div class="unit">스포츠과학부 (생활·레저스포츠 · 스포츠산업 · 골프전공)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">동국대학교</div><div class="unit">체육교육과 (사범대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">인하대학교</div><div class="unit">체육교육과 (사범대학) · 스포츠과학과 (예술체육대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">서울대학교</div><div class="unit">체육교육과 (사범대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">고려대학교</div><div class="unit">체육교육과 (사범대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">연세대학교</div><div class="unit">체육교육학과 · 스포츠응용산업학과 (교육과학대학)</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">단국대학교 (천안)</div><div class="unit">생활체육학과 · 국제스포츠학부(태권도전공 등) — 스포츠과학대학</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr><tr><td class="uni"><div class="uname">상명대학교 (천안)</div><div class="unit">스포츠융합자유전공학부</div></td><td>공표 전 · 확정된 변경 사항 없음</td><td>2028학년도 전형이 그대로 이어질지는 확인할 수 없음</td></tr></tbody></table></div>
+</section>
+<section id="next">
+  <div class="kicker">앞으로 확인할 일</div>
+  <h2>예정된 공표</h2>
+  <ul class="chg"><li><div class="pt">2027년 4월 말</div><div>대학별 2029학년도 대학입학전형 시행계획 공표. 공표되면 체육·태권도 전형의 항목별 변화를 추가할 수 있습니다.</div><span class="cites"><a class="cite" href="#src-KCUE27" title="2027학년도 대학입학전형기본사항 (2026.7.31 개정본) · PDF 5~6쪽">[2] 대교협 2027 기본사항 PDF 5~6쪽</a></span></li></ul>
+</section>
+<section id="sources">
+  <div class="kicker">근거 문서</div>
+  <h2>출처</h2>
+  <ol class="srcs"><li id="src-KDI29"><span class="sn">[1]</span> <b>「2029학년도 대학입학전형기본사항」 발표 (교육부·대교협 보도자료)</b> · KDI 경제교육·정보센터 게재 · 2026.8.28<div class="surl"><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=285864" target="_blank" rel="noopener">https://eiec.kdi.re.kr/policy/materialView.do?num=285864</a></div></li><li id="src-KCUE27"><span class="sn">[2]</span> <b>2027학년도 대학입학전형기본사항 (2026.7.31 개정본)</b> · 한국대학교육협의회 · 2026.7.31<div class="surl"><a href="https://kcue.or.kr/_upload/news/2026/07/31/application_8366fe4b41bdfd2721e0b5596d3a265d.pdf" target="_blank" rel="noopener">https://kcue.or.kr/_upload/news/2026/07/31/application_8366fe4b41bdfd2721e0b5596d3a265d.pdf</a></div></li><li id="src-MOE28"><span class="sn">[3]</span> <b>미래 사회를 대비하는 2028 대학입시제도 개편 확정안 (보도자료 별첨)</b> · 교육부 · 2023.12.27<div class="surl"><a href="https://files-scs.pstatic.net/2024/07/02/Ic4S8r8egU/[교육부+12-27(수)+브리핑시(11시)+보도자료]+(별첨)+미래+사회를+대비하는+2028+대학입시제도+개편+확정안.pdf" target="_blank" rel="noopener">https://files-scs.pstatic.net/2024/07/02/Ic4S8r8egU/[교육부+12-27(수)+브리핑시(11시)+보도자료]+(별첨)+미래+사회를+대비하는+2028+대학입시제도+개편+확정안.pdf</a></div><div class=muted>교육부 보도자료 별첨의 사본</div></li><li id="src-NEWSIS241128"><span class="sn">[4]</span> <b>학교체육진흥법 개정안 국회 본회의 통과 보도</b> · 뉴시스 · 2024.11.28<div class="surl"><a href="https://www.newsis.com/view/NISX20241128_0002976693" target="_blank" rel="noopener">https://www.newsis.com/view/NISX20241128_0002976693</a></div><div class=muted>언론 보도(보조 근거)</div></li><li id="src-EDPL241112"><span class="sn">[5]</span> <b>최저학력 미도달 학생선수 대회 참가 허용 (교육부 적극행정 유예)</b> · 교육플러스 · 2024.11.12<div class="surl"><a href="https://www.edpl.co.kr/news/articleView.html?idxno=15150" target="_blank" rel="noopener">https://www.edpl.co.kr/news/articleView.html?idxno=15150</a></div><div class=muted>언론 보도(보조 근거)</div></li></ol>
+</section>
+</main>
+<footer>원문 대조 2026-11-14 · 참고용 자료이며 최종 판단은 대학 입학처 공지를 따르세요.</footer>
+<script>
+var gk='all', q='', ck=false;
+function ap(){
+  var n=0;
+  document.querySelectorAll('.ucard').forEach(function(c){
+    var ok=(gk==='all'||c.getAttribute('data-group')===gk)&&(!q||c.textContent.toLowerCase().indexOf(q)>=0)
+      &&(!ck||c.getAttribute('data-chg')!=='0');
+    c.hidden=!ok; if(ok)n++; });
+  var e=document.getElementById('ucnt'); if(e) e.textContent=n+'곳 표시';
+}
+document.querySelectorAll('[data-g]').forEach(function(b){ b.addEventListener('click',function(){
+  document.querySelectorAll('[data-g]').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+  gk=b.getAttribute('data-g'); ap(); }); });
+var qi=document.getElementById('uq'); if(qi) qi.addEventListener('input',function(){ q=qi.value.trim().toLowerCase(); ap(); });
+var kb=document.getElementById('keepbtn'); if(kb) kb.addEventListener('click',function(){
+  var on=kb.getAttribute('aria-pressed')!=='true'; kb.setAttribute('aria-pressed',on?'true':'false');
+  document.getElementById('univs').classList.toggle('hideKeep',on); });
+var cb=document.getElementById('chgbtn'); if(cb) cb.addEventListener('click',function(){
+  ck=cb.getAttribute('aria-pressed')!=='true'; cb.setAttribute('aria-pressed',ck?'true':'false'); ap(); });
+ap();
+</script>
+</body>
+</html>

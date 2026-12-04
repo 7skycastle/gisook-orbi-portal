@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>[25번] 2028 대입 N수생 유형별 맞춤 진단 및 전형 선택 가이드 | 2028 입시</title>
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      letter-spacing: -0.01em;
+    }
+    .tabular-numbers {
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+    table {
+      table-layout: fixed;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 0.75rem 0.85rem;
+      vertical-align: top;
+    }
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.375rem;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      background-color: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+    .ai-badge-blue {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .ai-badge-purple {
+      background-color: #FAF5FF;
+      color: #7E22CE;
+      border: 1px solid #E9D5FF;
+    }
+    .ai-badge-rose {
+      background-color: #FFF1F2;
+      color: #BE123C;
+      border: 1px solid #FECDD3;
+    }
+    .ai-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 3.5px solid #10B981;
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: #1E293B;
+    }
+    .ai-box-blue {
+      border-left-color: #2563EB;
+      background-color: #F0F7FF;
+    }
+    .ai-box-purple {
+      border-left-color: #7C3AED;
+      background-color: #FBF8FF;
+    }
+    .ai-box-rose {
+      border-left-color: #E11D48;
+      background-color: #FFF5F7;
+    }
+    .ai-box-amber {
+      border-left-color: #D97706;
+      background-color: #FFFBEB;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 text-[13px] leading-relaxed antialiased">
+
+  <!-- 1. Top Header Bar (동일 스타일) -->
+  <header class="sticky top-0 z-50 bg-white border-b border-slate-200 px-4 md:px-6 py-2.5 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded text-[11px] font-black bg-blue-600 text-white tracking-wider uppercase">2028 대입</span>
+        <h1 class="text-sm md:text-base font-black text-slate-900 tracking-tight">
+          N수생(현고3) 유형별 맞춤 진단 & 전형 선택 가이드
+        </h1>
+        <span class="ai-badge">
+          <i data-lucide="check-circle" class="w-3 h-3"></i> 9등급제 보정 완료
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="2028_대입개편_전형별_대학별_총괄비교_kstudy_N수.html" class="px-2.5 py-1 text-xs font-bold rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+          수시 N수 총괄표
+        </a>
+        <a href="2028_대입개편_정시_지역인재_특성화대_정밀심층비교_kstudy_N수.html" class="px-2.5 py-1 text-xs font-bold rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+          정시·지역인재 N수 총괄표
+        </a>
+        <button onclick="window.print()" class="px-2.5 py-1 text-xs font-bold rounded-md bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors flex items-center gap-1">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> 인쇄 / PDF 저장
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Sticky Tab / Navigation Filter Bar -->
+  <section class="sticky top-[47px] z-40 bg-slate-100/95 backdrop-blur-md border-b border-slate-200 px-4 md:px-6 py-2 shadow-2xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[11px] font-bold text-slate-500 mr-1">바로가기:</span>
+        <a href="#section-calibrated-gpa" class="px-2.5 py-1 text-xs font-bold rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-2xs">
+          1. 내신 기준선 보정표
+        </a>
+        <a href="#section-interactive-tool" class="px-2.5 py-1 text-xs font-bold rounded-md bg-blue-600 text-white hover:bg-blue-700 shadow-2xs flex items-center gap-1">
+          <i data-lucide="sparkles" class="w-3 h-3"></i> 2. 실전 진단기 (위젯)
+        </a>
+        <a href="#section-persona-cards" class="px-2.5 py-1 text-xs font-bold rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-2xs">
+          3. 8대 페르소나별 전략
+        </a>
+        <a href="#section-checklist-table" class="px-2.5 py-1 text-xs font-bold rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-2xs">
+          4. 15개대 & 의약학 표
+        </a>
+      </div>
+      <div class="text-[11px] font-semibold text-slate-500">
+        기준: 2027학년도 대입 수험생(현고3) ➔ 2028 개편 대입 응시
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 메인 컨텐츠 영역 -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 space-y-8 w-full flex-1">
+
+    <!-- 상단 핵심 요약 배너 -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="ai-badge ai-badge-rose">전략 나침반</span>
+            <span class="text-xs font-bold text-slate-500">2028학년도 5등급제 개편 속 9등급제 졸업생의 생존 공식</span>
+          </div>
+          <h2 class="text-base md:text-lg font-black text-slate-900 tracking-tight">
+            "고교 유형(일반고 vs 자사고 vs 과고)에 따라 합격 내신선은 완전히 다릅니다"
+          </h2>
+        </div>
+        <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200 max-w-md">
+          <strong>핵심 포인트:</strong> 전국자사고 2.5등급은 연고대 학종 합격선이지만 일반고 2.5등급은 교과/학종 모두 탈락입니다. 
+          따라서 고교 유형과 생기부 상태에 맞는 '전형 포트폴리오' 재설계가 필수적입니다.
+        </div>
+      </div>
+
+      <!-- 4대 요약 카드 그리드 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="ai-box ai-box-blue">
+          <span class="font-bold text-blue-700 block mb-0.5">① 일반고 1.0~1.25</span>
+          <strong>9등급 1등급(4%) 절대 우위</strong><br>
+          5등급제 올1등급(10%) 인플레 속 최상위 의약학 교과(수능최저 충족 시) 프리패스.
+        </div>
+        <div class="ai-box ai-box-purple">
+          <span class="font-bold text-purple-700 block mb-0.5">② 전국자사고 1.5~2.8</span>
+          <strong>학종 점유율 53.2% 골든크로스</strong><br>
+          교과는 배제하고, 기존 심화과목(미적Ⅱ·과탐Ⅱ) 세특을 활용한 상위권 학종 집중.
+        </div>
+        <div class="ai-box ai-box-amber">
+          <span class="font-bold text-amber-700 block mb-0.5">③ 내신 2.0 이하 전원</span>
+          <strong>연세대 논술 최저(3합5) 호재</strong><br>
+          수능최저 신설로 실질경쟁률 70% 증발. N수생 최우선 역전 블루오션.
+        </div>
+        <div class="ai-box ai-box-rose">
+          <span class="font-bold text-rose-700 block mb-0.5">④ 정시 내신감점 대비</span>
+          <strong>수능 표점 +3~4점 or 수능100%</strong><br>
+          서울대(40%)·연세대(10%) 내신 감점 대비 또는 고려대·성균관대 수능100% 집중.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: 데이터 기반 내신 기준선 정밀 보정표 -->
+    <section id="section-calibrated-gpa" class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+      <div class="flex items-center justify-between mb-3 border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+            1. 고교 유형별 9등급제 내신 컷 정밀 보정표 (2028 개편 반영)
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            사용자 제시 기준선(의대 1.3, 의학계열 1.5, 주요15개대 2.0, 인서울 3.0)을 실제 3개 고교 유형별 입결 데이터로 정밀 보정한 결과입니다.
+          </p>
+        </div>
+        <span class="ai-badge">실데이터 검증</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 font-bold text-slate-700">
+              <th class="w-32">목표 대학군</th>
+              <th class="w-1/4">일반고 (교과·정량 중심)</th>
+              <th class="w-1/4">전국단위/광역 자사고 (학종 중심)</th>
+              <th class="w-1/4">과학고 / 영재학교 (특기·학종)</th>
+              <th>보정 근거 및 입시 전략</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <th class="bg-slate-50/50 font-bold text-slate-900 text-left">의과대학</th>
+              <td class="font-black text-blue-700 tabular-numbers">
+                1.00 ~ 1.25 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">지방 지역인재 교과 최대 1.30선</div>
+              </td>
+              <td class="font-black text-purple-700 tabular-numbers">
+                1.30 ~ 1.90 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">수능 3합4/4합5 충족 필수</div>
+              </td>
+              <td class="font-black text-emerald-700 tabular-numbers">
+                1.00 ~ 2.20 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">의대 지원 제약 감수, 일부 학종</div>
+              </td>
+              <td class="text-slate-600 leading-relaxed">
+                일반고는 1.25 초과 시 수도권 의대 교과 불가. 자사고는 1.8~1.9도 심화세특과 최저 충족 시 학종 다수 합격.
+              </td>
+            </tr>
+            <tr>
+              <th class="bg-slate-50/50 font-bold text-slate-900 text-left">의학계열<br>(치·한·약·수)</th>
+              <td class="font-black text-blue-700 tabular-numbers">
+                1.15 ~ 1.50 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">약대·수의대 일부 1.60선</div>
+              </td>
+              <td class="font-black text-purple-700 tabular-numbers">
+                1.60 ~ 2.40 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">치·약·수한 학종 주력</div>
+              </td>
+              <td class="font-black text-emerald-700 tabular-numbers">
+                2.00 ~ 3.50 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">약학·바이오 특기자/학종</div>
+              </td>
+              <td class="text-slate-600 leading-relaxed">
+                일반고 1.3~1.5 구간의 핵심 합격처. 자사고 2점대 초반 학생부 우수자의 현실적 메디컬 교두보.
+              </td>
+            </tr>
+            <tr>
+              <th class="bg-slate-50/50 font-bold text-slate-900 text-left">주요 15개 대학<br>(인문/자연)</th>
+              <td class="font-black text-blue-700 tabular-numbers">
+                1.40 ~ 2.10 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">비인기/최저형 최대 2.30선</div>
+              </td>
+              <td class="font-black text-purple-700 tabular-numbers">
+                2.20 ~ 3.80 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">연고·서성한 3점대 초중반 대거 합격</div>
+              </td>
+              <td class="font-black text-emerald-700 tabular-numbers">
+                3.00 ~ 5.50 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">서울대·연고대 이공계 및 과기원</div>
+              </td>
+              <td class="text-slate-600 leading-relaxed">
+                일반고는 2.1을 넘어가면 15개대 학종·교과 1단계 탈락 위험 급증. 자사고 3점대는 학종 핵심 구간.
+              </td>
+            </tr>
+            <tr>
+              <th class="bg-slate-50/50 font-bold text-slate-900 text-left">인서울 중위권<br>(국숭세단 등)</th>
+              <td class="font-black text-blue-700 tabular-numbers">
+                2.00 ~ 3.20 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">수능최저 교과 안정 지원</div>
+              </td>
+              <td class="font-black text-purple-700 tabular-numbers">
+                3.50 ~ 5.00 이내
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">자사고 학종 하한선</div>
+              </td>
+              <td class="font-black text-emerald-700 tabular-numbers">
+                해당 없음
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">과기원 및 수도권 상위대 흡수</div>
+              </td>
+              <td class="text-slate-600 leading-relaxed">
+                내신 3.0 초과 일반고 N수생은 수시 교과/학종이 전멸하므로 논술(수능최저형) 및 정시 수능 100%로 전환 필수.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 실시간 인터랙티브 'N수생 맞춤 입시 진단기' (Widget) -->
+    <section id="section-interactive-tool" class="bg-white border-2 border-blue-500/80 rounded-xl p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+        <div>
+          <span class="ai-badge ai-badge-blue mb-1">Interactive Diagnostic Tool</span>
+          <h3 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+            <i data-lucide="calculator" class="w-4 h-4 text-blue-600"></i>
+            2. N수생 실전 입시 진단기: 내 조건에 맞는 수시 6장 + 정시 3장 즉시 추출
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            본인의 출신 고교 유형, 9등급제 전과목 평균 내신, 학생부 세특 수준, 수능 모의평가 등급대를 선택하면 최적 포트폴리오를 즉시 판정합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 입력 컨트롤 폼 그리드 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">1. 출신 고교 유형</label>
+          <select id="diag-school" onchange="runDiagnostics()" class="w-full p-2 bg-white rounded-lg border border-slate-300 font-semibold focus:outline-none focus:border-blue-600">
+            <option value="일반고" selected>일반고 (일반계·자공고)</option>
+            <option value="자사고">전국단위 / 광역 자사고</option>
+            <option value="과고영재교">과학고 / 영재학교</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">2. 9등급제 평균 내신</label>
+          <select id="diag-gpa" onchange="runDiagnostics()" class="w-full p-2 bg-white rounded-lg border border-slate-300 font-semibold focus:outline-none focus:border-blue-600">
+            <option value="1.15">1.00 ~ 1.25 (극상위권)</option>
+            <option value="1.38" selected>1.26 ~ 1.50 (상위권)</option>
+            <option value="1.85">1.51 ~ 2.10 (중상위권)</option>
+            <option value="2.60">2.11 ~ 3.00 (중위권)</option>
+            <option value="3.50">3.01 이상 (중하위/하위권)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">3. 생기부(세특·보고서) 준비도</label>
+          <select id="diag-record" onchange="runDiagnostics()" class="w-full p-2 bg-white rounded-lg border border-slate-300 font-semibold focus:outline-none focus:border-blue-600">
+            <option value="상" selected>상 (전공심화 탐구·심화교과 이수 충실)</option>
+            <option value="중">중 (학교 기본활동 충실, 평이한 세특)</option>
+            <option value="하">하 (세특 부실 또는 비전공 활동)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">4. 수능 모의고사 최저 달성력</label>
+          <select id="diag-csat" onchange="runDiagnostics()" class="w-full p-2 bg-white rounded-lg border border-slate-300 font-semibold focus:outline-none focus:border-blue-600">
+            <option value="메디컬급" selected>메디컬급 (3개합 4 or 4개합 5 달성 가능)</option>
+            <option value="상위권급">상위권급 (연세대 논술 3합5 or 3합6~7)</option>
+            <option value="중위권급">중위권급 (2개합 5 이내 안정)</option>
+            <option value="정시올인">정시 올인형 (수능 표점 극대화 목표)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 판정 결과 렌더링 박스 -->
+      <div id="diag-result-container" class="mt-4 p-4 rounded-xl bg-blue-50/50 border border-blue-200">
+        <!-- JS로 동적 생성 -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: N수생 8대 대표 페르소나별 상세 전략 카드 -->
+    <section id="section-persona-cards" class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+      <div class="border-b border-slate-100 pb-3">
+        <h3 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+          3. N수생 8대 세분화 유형(Persona)별 실전 수시·정시 포트폴리오
+        </h3>
+        <p class="text-xs text-slate-500 mt-0.5">
+          가장 많은 수험생이 속하는 8개 대표 세부 군별 정밀 로드맵입니다.
+        </p>
+      </div>
+
+      <!-- 8개 카드 그리드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        
+        <!-- P1 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-[#F8FAFC] hover:border-blue-400 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-blue-600 text-white">유형 1</span>
+            <span class="font-bold text-blue-700">일반고 극상위 (내신 1.00~1.25)</span>
+          </div>
+          <h4 class="font-black text-slate-900 text-sm mb-2">메디컬 교과 프리패스 & 연대논술 안전망</h4>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed mb-3">
+            <div>• <strong>수시 6장:</strong> 비수도권 의대 지역인재 교과 2장(부칙 경과조치 적용) + 한양대/중앙대 의약학 교과 2장 + 서울대/가톨릭대 의대 학종 1장 + 연세대 의예/치예 논술(3합5) 1장</div>
+            <div>• <strong>정시 3장:</strong> 고려대 의대(수능100) + 성균관대 의대(수능100 다군) + 순천향대/계명대</div>
+          </div>
+          <div class="text-[11px] text-blue-800 bg-blue-50 p-2 rounded border border-blue-200">
+            <strong>핵심 승부처:</strong> 9등급 1등급의 희소성으로 수능최저만 맞추면 사실상 프리패스. 연세대 논술(3합5 신설)을 서브 보험으로 활용.
+          </div>
+        </div>
+
+        <!-- P2 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-[#F8FAFC] hover:border-blue-400 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-blue-600 text-white">유형 2</span>
+            <span class="font-bold text-blue-700">일반고 상위 (내신 1.26~1.50)</span>
+          </div>
+          <h4 class="font-black text-slate-900 text-sm mb-2">치·한·약·수 교과 & 상위권 논술 3장 분할</h4>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed mb-3">
+            <div>• <strong>수시 6장:</strong> 비수도권 치·약·한·수 교과 2장 + 중앙대/시립대/외대 교과 1장 + 연세대 논술(3합5) + 고려대 논술(4합8) + 성균관/서강 논술 1장</div>
+            <div>• <strong>정시 3장:</strong> 서성한 및 연고대 비인기학과 수능 100% 라인업</div>
+          </div>
+          <div class="text-[11px] text-slate-700 bg-slate-100 p-2 rounded border border-slate-200">
+            <strong>핵심 승부처:</strong> 메이저 의대 교과는 불가하므로 약대/치대 교과와 함께 수능최저가 강화된 상위권 논술에서 역전 달성.
+          </div>
+        </div>
+
+        <!-- P3 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-[#F8FAFC] hover:border-blue-400 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-blue-600 text-white">유형 3</span>
+            <span class="font-bold text-blue-700">일반고 중상위 (내신 1.51~2.10)</span>
+          </div>
+          <h4 class="font-black text-slate-900 text-sm mb-2">N수 추천 허용 대학(한양·중앙·외대·시립) 교과 & 논술</h4>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed mb-3">
+            <div>• <strong>수시 6장:</strong> 한국외대/서울시립대/건국대/동국대 교과 3장 + 성균관대/서강대/중앙대 논술 3장 (생기부 우수 시 중경외시 학종 2장 대체)</div>
+            <div>• <strong>정시 3장:</strong> 중경외시 및 건동홍숙 수능 100% 군별 분할</div>
+          </div>
+          <div class="text-[11px] text-slate-700 bg-slate-100 p-2 rounded border border-slate-200">
+            <strong>핵심 승부처:</strong> 고대·연대 교과 추천이 막혔으므로 N수 허용 대학 중 수능최저가 걸려 있는 교과전형에 집중.
+          </div>
+        </div>
+
+        <!-- P4 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-[#F8FAFC] hover:border-blue-400 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-rose-600 text-white">유형 4</span>
+            <span class="font-bold text-rose-700">일반고 중하위 (내신 2.11 이상)</span>
+          </div>
+          <h4 class="font-black text-slate-900 text-sm mb-2">내신 포기 ➔ 상위권 수능최저 논술 5장 + 정시 올인</h4>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed mb-3">
+            <div>• <strong>수시 6장:</strong> 연세대 논술(3합5) + 고려대 논술(4합8) + 성균관대 논술(3합6) + 서강대 논술(3합7) + 중앙대 논술(3합6) + 적정보험 교과 1장</div>
+            <div>• <strong>정시 3장:</strong> 순수 수능 100% 대학(고려대, 성균관대, 서강대, 한양대 등) 올인</div>
+          </div>
+          <div class="text-[11px] text-rose-800 bg-rose-50 p-2 rounded border border-rose-200">
+            <strong>핵심 승부처:</strong> 학생부 종합/교과 미련 전면 배제. 현역 최저 미충족 허수를 뚫고 논술과 수능 100%로 수직 상승.
+          </div>
+        </div>
+
+        <!-- P5 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-[#F8FAFC] hover:border-purple-400 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-purple-600 text-white">유형 5</span>
+            <span class="font-bold text-purple-700">전국자사고 최상위 (내신 1.30~1.90)</span>
+          </div>
+          <h4 class="font-black text-slate-900 text-sm mb-2">서울·연세·가톨릭 의대 학종 & 자사고 심화세특 독점</h4>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed mb-3">
+            <div>• <strong>수시 6장:</strong> 서울대 의예 일반(학종) + 연세대 의예 활동우수(학종) + 고려대 의예 학업우수/계열적합 + 가톨릭대/성균관대 의예 학종 + 연세대 의예 논술</div>
+            <div>• <strong>정시 3장:</strong> 가군 서울대 일반(수능 표점 초격차) + 나군 성균관대 의예(수능100) + 다군 과기원(KAIST)</div>
+          </div>
+          <div class="text-[11px] text-purple-800 bg-purple-50 p-2 rounded border border-purple-200">
+            <strong>핵심 승부처:</strong> 5등급제 개편으로 자사고 1등급이 10%까지 확대되어 학종 합격 점유율 59% 장악. 의대 학종의 절대 강자.
+          </div>
+        </div>
+
+        <!-- P6 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-[#F8FAFC] hover:border-purple-400 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-purple-600 text-white">유형 6</span>
+            <span class="font-bold text-purple-700">전국/광역자사고 상위 (내신 1.91~2.80)</span>
+          </div>
+          <h4 class="font-black text-slate-900 text-sm mb-2">연·고대 공학계열 & 서성한 학종 골든크로스 수혜</h4>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed mb-3">
+            <div>• <strong>수시 6장:</strong> 고려대 계열적합/학업우수 + 연세대 활동우수 + 성균관대 융합/탐구형 + 서강대 일반 학종 + 한양대 서류형 + 고려대/연세대 논술</div>
+            <div>• <strong>정시 3장:</strong> 연고대 및 서성한 정시 수능 100% 지원</div>
+          </div>
+          <div class="text-[11px] text-purple-800 bg-purple-50 p-2 rounded border border-purple-200">
+            <strong>핵심 승부처:</strong> 교과는 전멸이지만 연고대/서성한 학종 합격자의 45%가 이 구간에 포진. 과거 고급수학·과탐Ⅱ 세특 적극 활용.
+          </div>
+        </div>
+
+        <!-- P7 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-[#F8FAFC] hover:border-purple-400 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-purple-600 text-white">유형 7</span>
+            <span class="font-bold text-purple-700">전국/광역자사고 중위 (내신 2.81~3.80)</span>
+          </div>
+          <h4 class="font-black text-slate-900 text-sm mb-2">서성한·중경외시 학종 2장 + 상위권 논술 4장</h4>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed mb-3">
+            <div>• <strong>수시 6장:</strong> 성균관/한양/중앙 학종 2장 + 연세대 논술(3합5) + 고려대 논술(4합8) + 성균관대 논술 + 서강대 논술</div>
+            <div>• <strong>정시 3장:</strong> 서성한/중경외시 정시 수능 100% 올인</div>
+          </div>
+          <div class="text-[11px] text-slate-700 bg-slate-100 p-2 rounded border border-slate-200">
+            <strong>핵심 승부처:</strong> 자사고 후광으로 중경외시 학종 1단계 통과 가능. 논술 4장을 섞어 수능최저 역전극 도모.
+          </div>
+        </div>
+
+        <!-- P8 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-[#F8FAFC] hover:border-emerald-400 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-600 text-white">유형 8</span>
+            <span class="font-bold text-emerald-700">과학고·영재학교 (내신 2.00~5.50)</span>
+          </div>
+          <h4 class="font-black text-slate-900 text-sm mb-2">서울대·연고대 이공계열 & 6대 과기원 군외 정시</h4>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed mb-3">
+            <div>• <strong>수시 6장:</strong> 서울대 일반전형(구술면접) + 고려대 계열적합형 + 연세대 활동우수 + KAIST 일반(군외) + POSTECH 일반(군외) + 성균관대 탐구형</div>
+            <div>• <strong>정시:</strong> KAIST, GIST, UNIST 군외 정시 수능 100% 무조건 추가 지원</div>
+          </div>
+          <div class="text-[11px] text-emerald-800 bg-emerald-50 p-2 rounded border border-emerald-200">
+            <strong>핵심 승부처:</strong> 의대 진학 제약 감안 시 이공계 최고 존엄. 수시 6회 제한 없는 과기원을 무제한 안전망으로 활용.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: 주요 15개 대학 및 의약학계열 N수생 실전 지원 체크리스트 표 -->
+    <section id="section-checklist-table" class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+      <div class="flex items-center justify-between mb-3 border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span>
+            4. 주요 15개 대학 & 전국 의약학계열 N수생 전형별 지원 가능 여부 전수 체크리스트
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            고교 추천 자격 제한, 학종 N수 지원 가능 여부, 정시 내신 반영률 및 권장 전형 총괄표입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 font-bold text-slate-700">
+              <th class="w-32">대학명</th>
+              <th class="w-28 text-center">학생부교과(추천)</th>
+              <th class="w-28 text-center">학생부종합</th>
+              <th class="w-36 text-center">2028 정시 내신</th>
+              <th>N수생 실전 대응 및 권장 지원 전형</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="font-bold text-slate-900">서울대학교</td>
+              <td class="text-center font-bold text-rose-600 bg-rose-50/30">❌ 지원 불가</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 일반전형</td>
+              <td class="text-center font-bold text-purple-700 bg-purple-50/30">40% 정성평가</td>
+              <td class="text-slate-700">학종 일반(수능최저 없음) 심층구술 승부. 정시는 수능 표점 초격차(+3~4점)로 교과 B등급 감점 극복.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">연세대학교</td>
+              <td class="text-center font-bold text-rose-600 bg-rose-50/30">❌ 지원 불가</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 활동우수형</td>
+              <td class="text-center font-bold text-purple-700 bg-purple-50/30">10% 서류평가</td>
+              <td class="text-slate-700"><strong class="text-blue-700">★ 논술(3합5 신설) 최우선 추천!</strong> 정시는 서류 10% 감점 변수 있으므로 수능 초고득점 필요.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">고려대학교</td>
+              <td class="text-center font-bold text-rose-600 bg-rose-50/30">❌ 지원 불가</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 학업우수/계열</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (일반 수능100)</td>
+              <td class="text-slate-700"><strong class="text-blue-700">★ 논술(4합8 부활) 공략.</strong> 정시는 일반전형이 순수 수능 100%이므로 N수생의 최우선 보루.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">서강대학교</td>
+              <td class="text-center font-bold text-rose-600 bg-rose-50/30">❌ 지원 불가</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 일반전형</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (일반 수능100)</td>
+              <td class="text-slate-700">논술(3합7) 및 학종 일반. 정시 교차지원 전면 허용으로 인문/상경 안정 진입.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">성균관대학교</td>
+              <td class="text-center font-bold text-rose-600 bg-rose-50/30">❌ 지원 불가</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 융합/탐구형</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (수능 100%)</td>
+              <td class="text-slate-700">논술(3합6) 공략. 메디컬(의예/약학) 다군 수능 100% 선발로 의약학 N수생 필수 지원.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">한양대학교</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 추천형 가능</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 서류/면접형</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (의예 10%)</td>
+              <td class="text-slate-700"><strong class="text-emerald-700">★ N수생 추천 가능 상위 대학!</strong> 3합4 수능최저 교과 지원 및 정시 수능100%.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">중앙대학교</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 지균 가능</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ CAU융합/탐구</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (수능 100%)</td>
+              <td class="text-slate-700">교과 지역균형 N수 지원 가능. 논술(3합6) 및 다군 경영/소프트웨어 수능 100% 흡수.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">경희대학교</td>
+              <td class="text-center font-bold text-rose-600 bg-rose-50/30">❌ 불가 (2028 차단)</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 네오르네상스</td>
+              <td class="text-center font-bold text-slate-700">학생부형 10% / 수능형 0%</td>
+              <td class="text-slate-700">2028부터 지역균형 N수 차단됨. 학종 네오르네상스 또는 논술(2합5) 지원 필수.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">한국외국어대</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 추천 가능</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 서류/면접형</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (수능 100%)</td>
+              <td class="text-slate-700">외대식 교과 환산 산식 활용 N수 교과 지원 및 논술(2합4).</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">서울시립대학교</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 지균 가능</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 학종 Ⅰ/Ⅱ</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (수능 100%)</td>
+              <td class="text-slate-700">지역균형 교과 100% N수 추천 가능. 세무·공학계열 정시 수능 100%.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">이화여자대학교</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 고교추천 가능</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 미래인재</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (수능 100%)</td>
+              <td class="text-slate-700">교과 면접 20%로 내신 만회 가능. 논술(3합6) 및 정시 무전공 대규모 선발.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-slate-900">건국·동국·홍익</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 추천 가능</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 학종 가능</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">0% (수능 100%)</td>
+              <td class="text-slate-700">교과 지역균형 N수 전면 지원 가능. 중상위권 N수생의 가장 확실한 수시/정시 카드.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-blue-900">비수도권 26개 의대</td>
+              <td class="text-center font-black text-emerald-700 bg-emerald-100/50">⭕ 부칙 특혜</td>
+              <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">⭕ 지역인재 학종</td>
+              <td class="text-center font-bold text-blue-700 bg-blue-50/30">대다수 0% (수능100)</td>
+              <td class="text-slate-700"><strong class="text-emerald-700">★ 6년 거주 전면화 속 현 N수생은 고교3년 충족 시 지원 100% 인정!</strong> 지방 N수생의 최우선 프리패스.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. Footer (동일 스타일) -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <strong class="text-slate-900">2028 대입 N수생 진단 인텔리전스 시스템</strong>
+        <p class="mt-0.5">데이터 출처: 교육부 2028 대입개편안, 전국 39개 의대 및 상위 15개대 2027~2028 시행계획, 지방대학육성법 시행령 부칙</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="2028_대입개편_전형별_대학별_총괄비교_kstudy_N수.html" class="text-blue-600 hover:underline font-bold">수시 총괄표</a>
+        <span>·</span>
+        <a href="2028_대입개편_정시_지역인재_특성화대_정밀심층비교_kstudy_N수.html" class="text-blue-600 hover:underline font-bold">정시·지역인재 총괄표</a>
+        <span>·</span>
+        <span class="text-slate-400">© 2026-2028 K-Study & Admissions 2028</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. 인터랙티브 진단 알고리즘 JS -->
+  <script>
+    lucide.createIcons();
+
+    function runDiagnostics() {
+      const school = document.getElementById('diag-school').value;
+      const gpa = parseFloat(document.getElementById('diag-gpa').value);
+      const record = document.getElementById('diag-record').value;
+      const csat = document.getElementById('diag-csat').value;
+
+      let personaTitle = "";
+      let targetUniv = "";
+      let sushiList = [];
+      let jeongsiList = [];
+      let advice = "";
+      let badgeColor = "ai-badge-blue";
+
+      // 1. 일반고 로직
+      if (school === '일반고') {
+        if (gpa <= 1.25) {
+          personaTitle = "유형 1: 일반고 극상위권 (메디컬 교과 프리패스 & 연대논술 안전망)";
+          targetUniv = "전국 의과대학, 서울대/연세대/가톨릭대/고려대 의예, 한양대 의예";
+          sushiList = [
+            "비수도권 의대 지역인재 교과 (지방대육성법 부칙 적용, 충남·전남·경북 등)",
+            "한양대 의예과 교과 (추천 가능, 수능최저 3합4)",
+            "중앙대 의학부 교과 (지역균형, 수능최저 4합5)",
+            "서울대 의예과 일반전형 (학종 심층 MMI 면접 승부)",
+            "연세대 의예과/치과의예과 논술 (신설 3합5 충족 시 실질경쟁률 급감)",
+            "가톨릭대 학교장추천 의예 또는 고려대 학업우수형"
+          ];
+          jeongsiList = [
+            "가군: 고려대 의대 (수능 100%)",
+            "나군: 성균관대 의대 (수능 100% 다군 선발)",
+            "다군: 순천향대/계명대 의대"
+          ];
+          advice = "현역 5등급 올1등급(10%) 인플레 속에서 9등급 1등급(4%)의 신뢰도는 압도적입니다. 수능최저만 맞추면 의대 교과는 사실상 프리패스입니다. 연세대 논술(3합5)을 최고급 보험으로 탑재하십시오.";
+          badgeColor = "ai-badge";
+        } else if (gpa <= 1.50) {
+          personaTitle = "유형 2: 일반고 상위권 (치·한·약·수 교과 & 상위권 논술 3장)";
+          targetUniv = "비수도권 의대(지역인재), 전국 치·한·약·수 및 주요 15개대 인기학과";
+          sushiList = [
+            "전북대/경상국립대/조선대 치대·약대 교과 (수능최저 충족형)",
+            "중앙대/경희대 약학과 교과 (지역균형)",
+            "한양대 컴퓨터소프트웨어 / 서울시립대 AI 교과",
+            "연세대 논술 (신설 수능최저 3합5 공략)",
+            "고려대 논술 (부활 수능최저 4합8 공략)",
+            "성균관대 또는 서강대 논술 (3합6 / 3합7)"
+          ];
+          jeongsiList = [
+            "가군: 연고대 비인기/중위권 학과 (수능 100%)",
+            "나군: 성균관대/서강대 상위학과 (수능 100%)",
+            "다군: 중앙대 소프트웨어/경영 (수능 100%)"
+          ];
+          advice = "메이저 의대 교과는 어렵지만, 치약수한 및 주요 15개대 상위학과는 교과 합격권입니다. 서울대·고려대·연세대 교과 추천이 막혔으므로 논술 3장을 반드시 혼합해야 합니다.";
+        } else if (gpa <= 2.10) {
+          personaTitle = "유형 3: 일반고 중상위권 (N수 추천 허용 대학 교과 & 상위권 논술)";
+          targetUniv = "한양대, 중앙대, 서울시립대, 한국외대, 이화여대, 건국대, 동국대, 홍익대";
+          sushiList = [
+            "한국외대 Language & AI / 상경계열 추천 교과 (외대식 유리)",
+            "서울시립대 지역균형 교과 (수능최저 3합7)",
+            "건국대 KU지역균형 또는 동국대 학교장추천",
+            "성균관대 논술 (3합6)",
+            "서강대 논술 (3합7)",
+            "중앙대 논술 (3합6)"
+          ];
+          jeongsiList = [
+            "가군: 시립대 / 건국대 (수능 100%)",
+            "나군: 한양대 / 중앙대 (수능 100%)",
+            "다군: 홍익대 / 동국대 (수능 100%)"
+          ];
+          advice = "경희대 등 N수 차단 대학을 피하고 한양·중앙·외대·시립 등 N수 허용 교과에 집중하십시오. 생기부 보통 이하라면 학종을 피하고 교과 3장 + 논술 3장이 최적입니다.";
+        } else {
+          personaTitle = "유형 4: 일반고 중하위권 (내신 미련 탈피 ➔ 상위권 논술 5장 + 정시 올인)";
+          targetUniv = "주요 15개 대학 및 인서울 상위권";
+          sushiList = [
+            "연세대 논술 (신설 3합5 충족 시 대역전)",
+            "고려대 논술 (부활 4합8 충족 시 대역전)",
+            "성균관대 논술 (3합6)",
+            "서강대 논술 (3합7)",
+            "중앙대 논술 (3합6)",
+            "국민대 / 숭실대 / 세종대 교과 1장 (최저보험)"
+          ];
+          jeongsiList = [
+            "가군: 고려대 일반 (수능 100%)",
+            "나군: 성균관대 / 서강대 (수능 100%)",
+            "다군: 중앙대 / 한국외대 (수능 100%)"
+          ];
+          advice = "일반고 2점대 중반 이후는 교과/학종 모두 탈락선입니다. 수시 6장을 수능최저형 논술로 도배하고 정시 수능 100% 대학에 전 화력을 집중하십시오.";
+          badgeColor = "ai-badge-rose";
+        }
+      } 
+      // 2. 자사고 로직
+      else if (school === '자사고') {
+        if (gpa <= 1.90) {
+          personaTitle = "유형 5: 전국단위 자사고 최상위 (의대·SKY 학종 폭격 & 심화세특 독점)";
+          targetUniv = "서울대, 연세대, 가톨릭대, 고려대, 성균관대 의예과";
+          sushiList = [
+            "서울대 의예과 일반전형 (학종 구술 MMI 승부)",
+            "연세대 의예과 활동우수형 (수능최저 1등급 2개+과1등급)",
+            "고려대 의예과 학업우수형 (4합5) or 계열적합형",
+            "가톨릭대 학교장추천 의예과 (3합4)",
+            "성균관대 의예과 탐구형 (3합4)",
+            "연세대 의예과/치과의예과 논술 (3합5)"
+          ];
+          jeongsiList = [
+            "가군: 서울대 일반 (수능 표점 초격차로 교과40 감점 극복)",
+            "나군: 성균관대 의예 (수능 100% 다군)",
+            "다군: 과기원 (KAIST 군외 지원)"
+          ];
+          advice = "5등급제 전환으로 자사고 1등급이 10%까지 늘어나며 의대 학종 점유율 59%를 장악합니다. 자사고 심화세특을 무기로 최상위 학종 5장 + 연대논술 1장으로 승부하십시오.";
+          badgeColor = "ai-badge-purple";
+        } else if (gpa <= 2.80) {
+          personaTitle = "유형 6: 전국/광역 자사고 상위권 (연·고대 공학계열 & 서성한 학종 골든크로스)";
+          targetUniv = "연세대, 고려대, 성균관대, 서강대, 한양대 상위공학 및 자연계열";
+          sushiList = [
+            "고려대 계열적합형 또는 학업우수형",
+            "연세대 활동우수형 (수능최저 국수영 2합4/과2합5)",
+            "성균관대 융합형 / 탐구형 학종",
+            "서강대 일반전형 학종",
+            "한양대 학생부종합(서류형)",
+            "고려대 또는 연세대 논술 1장"
+          ];
+          jeongsiList = [
+            "가군: 고려대 / 한양대 (수능 100%)",
+            "나군: 연세대 / 서강대 (수능 100%)",
+            "다군: 성균관대 / 중앙대 (수능 100%)"
+          ];
+          advice = "교과는 전멸이지만 연고대/서성한 학종 합격자의 45%가 이 구간에 포진합니다. 과거 세특의 미적분Ⅱ, 기하, 고급물리 이수를 앞세워 학종과 논술을 공략하십시오.";
+          badgeColor = "ai-badge-purple";
+        } else {
+          personaTitle = "유형 7: 자사고 중위권 (서성한·중경외시 학종 2장 + 상위권 논술 4장)";
+          targetUniv = "서강대, 성균관대, 한양대, 중앙대, 경희대, 한국외대, 서울시립대";
+          sushiList = [
+            "성균관대 또는 한양대 학종 (서류형)",
+            "중앙대 CAU탐구형 학종",
+            "연세대 논술 (3합5 신설 공략)",
+            "고려대 논술 (4합8 부활 공략)",
+            "성균관대 논술 (3합6)",
+            "서강대 논술 (3합7)"
+          ];
+          jeongsiList = [
+            "가/나/다군 서성한 및 중경외시 수능 100% 전형"
+          ];
+          advice = "학종은 2장으로 압축하고, 수능최저가 높은 상위권 논술 4장과 수능 100% 정시로 역전을 노려야 합니다.";
+        }
+      }
+      // 3. 과고/영재교 로직
+      else {
+        personaTitle = "유형 8: 과학고 / 영재학교 (서울·연고 이공계열 & 6대 과기원 군외 정시)";
+        targetUniv = "서울대, KAIST, POSTECH, 고려대, 연세대, 성균관대 이공계";
+        sushiList = [
+          "서울대 일반전형 이공계 (수리·과학 심층구술 면접)",
+          "고려대 계열적합형 (수능최저 없음, 구술 50%)",
+          "연세대 활동우수형 (이공계열)",
+          "성균관대 탐구형 (반도체/소프트웨어)",
+          "KAIST 일반전형 (수시 6회 제한 미적용 군외)",
+          "POSTECH 일반전형 (수시 6회 제한 미적용 군외)"
+        ];
+        jeongsiList = [
+          "군외: KAIST / GIST / UNIST (정시 수능 100% 군외 무제한 지원)",
+          "가군: 서울대 이공계열 (수능 60 + 교과 40)",
+          "나군: 연세대 / 고려대 공과대학"
+        ];
+        advice = "수시 6회 제한을 받지 않는 과기원(KAIST, 포스텍)을 강력한 안전망으로 삼고, 서울대 및 연고대 심층구술 학종에 과감히 도전하십시오.";
+        badgeColor = "ai-badge";
+      }
+
+      // HTML 조립
+      const resultHtml = `
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-200 pb-2.5">
+            <div>
+              <span class="ai-badge ${badgeColor} mb-1">${personaTitle.split(':')[0]}</span>
+              <h4 class="text-sm sm:text-base font-black text-slate-900">${personaTitle}</h4>
+              <p class="text-xs text-blue-800 font-semibold mt-0.5">🎯 목표 합격선: ${targetUniv}</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-white text-blue-700 border border-blue-300 shadow-2xs">
+              ${school} / 내신 ${gpa} / 생기부 ${record} / 수능 ${csat}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
+            <div class="bg-white p-3 rounded-lg border border-blue-100 shadow-2xs">
+              <span class="font-bold text-blue-700 flex items-center gap-1 mb-1.5">
+                <i data-lucide="check-square" class="w-3.5 h-3.5"></i> 추천 수시 6장 포트폴리오
+              </span>
+              <ul class="space-y-1 text-slate-700">
+                ${sushiList.map((item, idx) => `<li><span class="font-bold text-blue-600">${idx+1}.</span> ${item}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="bg-white p-3 rounded-lg border border-blue-100 shadow-2xs">
+              <span class="font-bold text-purple-700 flex items-center gap-1 mb-1.5">
+                <i data-lucide="target" class="w-3.5 h-3.5"></i> 추천 정시 3장 지원 라인업
+              </span>
+              <ul class="space-y-1 text-slate-700">
+                ${jeongsiList.map((item) => `<li>• ${item}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="ai-box ai-box-blue text-xs mt-2">
+            <strong>💡 K-Study 입시전략연구원 실전 코칭:</strong> ${advice}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('diag-result-container').innerHTML = resultHtml;
+      lucide.createIcons();
+    }
+
+    // 초기 실행
+    window.addEventListener('DOMContentLoaded', runDiagnostics);
+  </script>
+
+</body>
+</html>

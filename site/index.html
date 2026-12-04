@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기숙크롤링 전체 HTML 최종본 통합 포털 (Anti v1.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563EB',
+            accent: '#7C3AED',
+            csat: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+            serif: ['Gowun Batang', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .portal-overview { display: grid; gap: 1rem; align-items: start; }
+    .portal-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .portal-kpi { display: grid; gap: .12rem; min-height: 61px; padding: .48rem .72rem; border: 1px solid #dbe4ef; border-radius: .85rem; background: white; }
+    .portal-kpi span { font-size: .78rem; color: #475569; }
+    .portal-kpi strong { font-size: 1.2rem; color: #0f172a; line-height: 1.18; }
+    .portal-kpi small { color: #475569; font-size: .7rem; }
+    .portal-chart { padding: .62rem .9rem; min-width: 0; }
+    .portal-bar { display: grid; grid-template-columns: minmax(7.7rem, 9rem) 1fr 1.8rem; align-items: center; gap: .5rem; width: 100%; padding: .12rem .26rem; text-align: left; border-radius: .35rem; color: #334155; font-size: .76rem; line-height: 1.15; }
+    .portal-bar:hover, .portal-bar[aria-pressed=true] { background: #eff6ff; color: #1d4ed8; }
+    .portal-bar-track { display: block; height: .45rem; border-radius: 1rem; background: #e2e8f0; }
+    .portal-bar-track span { display: block; height: 100%; border-radius: inherit; }
+    .portal-bar strong { text-align: right; }
+    .portal-checkbox { width: 1rem; height: 1rem; flex: none; accent-color: #2563eb; cursor: pointer; }
+    .portal-icon { display: inline-grid; place-items: center; min-width: 1.9rem; min-height: 1.9rem; border-radius: .45rem; }
+    .portal-icon:hover { background: #f1f5f9; }
+    .portal-action { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2rem; padding: .28rem .58rem; border: 1px solid #dbe4ef; border-radius: .5rem; color: #334155; background: white; font-size: .76rem; font-weight: 700; white-space: nowrap; }
+    .portal-action:hover { background: #f1f5f9; }
+    .portal-open { color: white; background: #2563eb; border-color: #2563eb; }
+    .portal-open:hover { background: #1d4ed8; }
+    .portal-danger { color: #9f1239; }
+    .portal-action:disabled { opacity: .45; cursor: default; }
+    .portal-empty { padding: 2.25rem .6rem; text-align: center; color: #475569; }
+    :is(.portal-icon, .portal-bar, .portal-action, .portal-checkbox):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    @media (min-width: 768px) { .portal-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1190px) { .portal-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .serif-title { font-family: 'Gowun Batang', serif; }
+    .num-font { font-family: 'Noto Sans KR', sans-serif; font-variant-numeric: tabular-nums; }
+    .card-portal {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card-portal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.18);
+      border-color: #93C5FD;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    #toast {
+      visibility: hidden;
+      opacity: 0;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+    #toast.show {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 네비게이션 헤더 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">기숙크롤링 전체 HTML 최종본 통합 포털</h1>
+            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold">Anti v1.0</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5" id="portal-mode"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAuditModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+          <span>수록·삭제 안내</span>
+        </button>
+        <button onclick="toggleBookmarkModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+          <i data-lucide="bookmark" class="w-4 h-4 text-amber-500"></i>
+          <span>보관함</span>
+          <span id="bookmark-count" class="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-bold hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <section class="portal-overview" aria-label="포털 통계">
+      <div class="portal-kpis">
+        <div class="portal-kpi"><span>수록 자료</span><strong id="stat-total" class="num-font">–</strong><small id="stat-scope"></small></div>
+        <div class="portal-kpi"><span id="stat-status-label">게시 상태</span><strong id="stat-status">–</strong><small id="stat-status-note"></small></div>
+        <div class="portal-kpi"><span id="stat-cats-label">카테고리</span><strong id="stat-cats" class="num-font">–</strong><small id="stat-cats-note"></small></div>
+        <div class="portal-kpi"><span>수록 용량</span><strong id="stat-size" class="num-font">–</strong><small id="stat-size-note"></small></div>
+      </div>
+      <div class="portal-chart bg-white rounded-2xl border border-slate-200">
+        <h2 class="text-sm font-bold text-slate-900 mb-1">카테고리별 HTML 분포</h2>
+        <div id="portal-bars"></div>
+      </div>
+    </section>
+
+    <!-- 검색 · 카테고리 칩 · 정렬 · 뷰 전환 바 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">
+      <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="search-input" aria-label="자료 검색" type="text" oninput="applyFilters()" placeholder="제목, 파일명, 폴더 경로, 주요 키워드 검색 (예: 의대, V18, N수, 브로셔, 자료실)..." class="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="sort-select" aria-label="정렬" onchange="applyFilters()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="default">카테고리 · 번호순</option>
+            <option value="recent">최신 수정일순</option>
+            <option value="size">파일 용량 큰 순</option>
+            <option value="title">제목 가나다순</option>
+          </select>
+
+          <button id="btn-only-bookmarks" aria-pressed="false" onclick="toggleOnlyBookmarks()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span>북마크만</span>
+          </button>
+
+          <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5">
+            <button id="view-card-btn" onclick="setView('card')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-2xs inline-flex items-center gap-1">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              <span>카드</span>
+            </button>
+            <button id="view-list-btn" onclick="setView('list')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 inline-flex items-center gap-1">
+              <i data-lucide="list" class="w-3.5 h-3.5"></i>
+              <span>목록</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="category-chips" class="flex flex-wrap items-center gap-1.5 pt-1">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600 px-1">
+      <span role="status">표시 중 <strong id="visible-count" class="text-slate-900 num-font">0</strong>종 / 전체 <span id="total-count">0</span>종</span>
+      <span id="results-hint"></span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2" aria-label="자료 관리">
+      <label class="flex items-center gap-2 px-1 text-sm text-slate-800">
+        <input id="select-visible" class="portal-checkbox" type="checkbox"> 현재 목록 전체 선택
+      </label>
+      <span id="selection-count" class="text-sm text-slate-600" role="status">0종 선택</span>
+      <button type="button" id="remove-selection" class="portal-action portal-danger" disabled>선택 삭제</button>
+      <button type="button" id="browse-hidden" class="portal-action" aria-pressed="false">삭제한 자료 (0)</button>
+    </div>
+
+    <!-- 카드 갤러리 뷰 (첨부1 레이아웃 완벽 준수) -->
+    <section id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- JS 렌더링 -->
+    </section>
+
+    <!-- 리스트 테이블 뷰 -->
+    <section id="list-view" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+            <tr>
+              <th class="py-3 px-4 w-16">번호</th>
+              <th class="py-3 px-4">카테고리</th>
+              <th class="py-3 px-4">제목 및 경로</th>
+              <th class="py-3 px-4">검증 상태 · 규모</th>
+              <th class="py-3 px-4">수정일</th>
+              <th class="py-3 px-4 text-right">작업</th>
+            </tr>
+          </thead>
+          <tbody id="list-tbody" class="divide-y divide-slate-100">
+            <!-- JS 렌더링 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 보관함 모달 -->
+  <div id="bookmark-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[80vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bookmark" class="w-5 h-5 text-amber-500"></i>
+          <h3 class="font-bold text-slate-900 text-sm">자주 여는 HTML 보관함</h3>
+          <span id="modal-bm-count" class="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">0개</span>
+        </div>
+        <button onclick="toggleBookmarkModal()" class="p-1 text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-bm-list" class="p-4 overflow-y-auto divide-y divide-slate-100 flex-1 space-y-2 text-xs"></div>
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-between items-center">
+        <button onclick="clearBookmarks()" class="text-xs text-rose-600 font-semibold hover:underline">전체 비우기</button>
+        <button onclick="toggleBookmarkModal()" class="px-4 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-semibold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 제외·전수검증 기준 모달 -->
+  <div id="audit-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
+          <h3 class="font-bold text-slate-900 text-sm">전수 스캔 · 중복 제외 · Playwright 실행 검증 내역</h3>
+        </div>
+        <button onclick="toggleAuditModal()" class="p-1 text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="audit-content" class="p-5 overflow-y-auto space-y-3 text-xs text-slate-700">
+        <!-- JS 렌더링 -->
+      </div>
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+        <button onclick="toggleAuditModal()" class="px-4 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-semibold">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg" aria-live="polite"></span>
+    <button id="undo-removal" type="button" class="hidden underline text-white ml-2">실행 취소</button>
+  </div>
+
+  <footer class="mt-auto border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-1">
+      <p class="font-semibold text-slate-700">기숙크롤링 전체 HTML 최종본 통합 포털 (Anti-v1.0) · 2026-12-03 20:05 검증 완료</p>
+      <p>Playwright Chromium 실브라우저 구동 · 클릭 테스트 및 중복·구버전 전수 정리 반영</p>
+    </div>
+  </footer>
+
+  <script>
+    const PORTAL_DATA = [{"id":1,"num_str":"#01","cat":"2028 대입·입시포털","title":"2028 대입개편 통합 입시 포털 메인 (V18)","badge1":"전수검증 완료 (운영사이트 연동)","badge_tone":"blue","badge2":"630KB · 1~26번 통합","desc":"1~26번 전 항목의 진위 판단과 중복 통합을 마친 공식 사이트 V18입니다. file:// 환경에서는 브라우저 CORS 정책상 외부 JSON fetch가 제한되지만 기본 본문(86,321자)이 정상 출력되며, 전체 동적 기능은 운영 URL에서도 바로 확인할 수 있습니다.","rel":"2028_입시사이트_codex/index_codex_V18.html","size_bytes":642427,"size_label":"627 KB","mtime":"2026-12-02 21:36","sha":"016d7acab595","text_len":86562,"clicked":2,"status":"OK","live_url":"https://admissions-2028-shared.vercel.app/","url":"https://admissions-2028-shared.vercel.app/"},{"id":2,"num_str":"#02","cat":"2028 대입·입시포털","title":"2028 대입 N수 학부모 문답 가이드 (V2)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"22KB · 학부모 10문 10답","desc":"2028 대입 개편과 N수생 유불리에 대해 학부모가 가장 많이 묻는 10가지 질문을 정리한 V2 최종본입니다. 구버전 parents.html과 V1을 제외했습니다.","rel":"2028_입시사이트_codex/parents_codex_V2.html","size_bytes":22421,"size_label":"22 KB","mtime":"2026-11-25 16:43","sha":"dc4af56d4242","text_len":674,"clicked":0,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/parents_codex_V2.html"},{"id":3,"num_str":"#03","cat":"2028 대입·입시포털","title":"고1 2028 대입 기초 첫걸음 인텔리전스 (v2)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"52KB · 5등급제 입문","desc":"현 고1 대상 내신 5등급제·통합수능 구조를 처음부터 짚어 주는 최신 v2 가이드입니다. 구버전 v1을 대체합니다.","rel":"2028_입시사이트_codex/고1_2028_대입기초_인텔리전스_가이드_v2.html","size_bytes":52428,"size_label":"51 KB","mtime":"2026-12-03 11:26","sha":"fe1a0da5651e","text_len":1846,"clicked":3,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/%EA%B3%A01_2028_%EB%8C%80%EC%9E%85%EA%B8%B0%EC%B4%88_%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4_%EA%B0%80%EC%9D%B4%EB%93%9C_v2.html"},{"id":4,"num_str":"#04","cat":"2028 대입·입시포털","title":"2028 대입 상위권 대학 합격 로드맵 (V2)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"194KB · 상위권 15개대","desc":"상위권 대학 수시·정시 합격 전략과 전형 변화를 정리한 사이트 연계 V2 최종본입니다. 루트의 구버전 V1·상위권_codex_V1을 제외했습니다.","rel":"2028_입시사이트_codex/상위권_codex_V2.html","size_bytes":197490,"size_label":"193 KB","mtime":"2026-12-02 21:36","sha":"850de9f06509","text_len":8122,"clicked":1,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/%EC%83%81%EC%9C%84%EA%B6%8C_codex_V2.html"},{"id":5,"num_str":"#05","cat":"2028 대입·입시포털","title":"2028 대입 학생부교과전형 전수 비교 (V2)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"253KB · 교과 19개교+","desc":"주요 대학 학생부교과전형 반영 방식, 정성평가 비중, 추천 인원과 수능최저를 비교한 최신 V2입니다. 구버전 V1과 루트 사본을 제외했습니다.","rel":"2028_입시사이트_codex/교과비교_codex_V2.html","size_bytes":257963,"size_label":"252 KB","mtime":"2026-12-02 21:36","sha":"4ba8c6e73d76","text_len":22123,"clicked":1,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/%EA%B5%90%EA%B3%BC%EB%B9%84%EA%B5%90_codex_V2.html"},{"id":6,"num_str":"#06","cat":"2028 대입·입시포털","title":"2028 수시 학생부종합전형 서류·면접 흐름 (V3)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"92KB · 학종·면접 심층","desc":"2028 학종 서류평가 요소와 단계별 면접 흐름을 대학별로 비교한 최신 V3입니다. 구버전 V1·V2를 제외했습니다.","rel":"2028_입시사이트_codex/학종_서류면접_codex_V3.html","size_bytes":93276,"size_label":"91 KB","mtime":"2026-12-02 21:36","sha":"38810c4a2100","text_len":5974,"clicked":0,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/%ED%95%99%EC%A2%85_%EC%84%9C%EB%A5%98%EB%A9%B4%EC%A0%91_codex_V3.html"},{"id":7,"num_str":"#07","cat":"2028 대입·입시포털","title":"2028 진로·융합선택 과목 대학별 반영 비교 (V4)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"152KB · 진로·융합 V4","desc":"대학별 진로선택·융합선택 과목 반영 방식과 가산·감점 기준을 2028 시행계획 기준으로 정리한 최신 V4입니다. V1~V3를 제외했습니다.","rel":"2028_입시사이트_codex/2028_수시정시_진로융합선택_반영대학_비교_codex_V4.html","size_bytes":154638,"size_label":"151 KB","mtime":"2026-12-02 21:36","sha":"c452749ba540","text_len":3020,"clicked":3,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/2028_%EC%88%98%EC%8B%9C%EC%A0%95%EC%8B%9C_%EC%A7%84%EB%A1%9C%EC%9C%B5%ED%95%A9%EC%84%A0%ED%83%9D_%EB%B0%98%EC%98%81%EB%8C%80%ED%95%99_%EB%B9%84%EA%B5%90_codex_V4.html"},{"id":8,"num_str":"#08","cat":"2028 대입·입시포털","title":"[23번] 2027 vs 2028 전형별·대학별 총괄 비교표","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"712KB · N수생 특화판","desc":"2027학년도와 2028학년도 전형 구조를 한 표에 대조한 [23번] N수생 특화 최종본입니다. 동일 내용의 루트 미러 파일을 제외했습니다.","rel":"2028_입시사이트_codex/2028_수시_전형별_대학별_총괄비교_codex_V1.html","size_bytes":720988,"size_label":"704 KB","mtime":"2026-11-30 12:11","sha":"e151b62743be","text_len":78189,"clicked":1,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/2028_%EC%88%98%EC%8B%9C_%EC%A0%84%ED%98%95%EB%B3%84_%EB%8C%80%ED%95%99%EB%B3%84_%EC%B4%9D%EA%B4%84%EB%B9%84%EA%B5%90_codex_V1.html"},{"id":9,"num_str":"#09","cat":"2028 대입·입시포털","title":"[24번] 정시·지역인재 60%·특성화대 심층 비교","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"205KB · 지역인재·과기원","desc":"정시 변화, 비수도권 지역인재 60%, 특성화대·과기원 대응을 담은 [24번] 최종본입니다. 루트 미러 사본과 단문 보고서를 정리했습니다.","rel":"2028_입시사이트_codex/2028_정시_지역인재_특성화대_심층비교_codex_V1.html","size_bytes":209435,"size_label":"205 KB","mtime":"2026-11-30 12:11","sha":"b57585fc7eb8","text_len":16273,"clicked":3,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/2028_%EC%A0%95%EC%8B%9C_%EC%A7%80%EC%97%AD%EC%9D%B8%EC%9E%AC_%ED%8A%B9%EC%84%B1%ED%99%94%EB%8C%80_%EC%8B%AC%EC%B8%B5%EB%B9%84%EA%B5%90_codex_V1.html"},{"id":10,"num_str":"#10","cat":"2028 대입·입시포털","title":"[25번] 2028 N수생 유형별 맞춤 진단 가이드","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"52KB · 9등급↔5등급 진단","desc":"N수생 성적·고교 유형에 따른 전형 선택 진단 도구 [25번] 최종본입니다. 루트 중복 사본을 제외했습니다.","rel":"2028_입시사이트_codex/2028_N수생_유형별_맞춤진단_및_전형선택가이드_codex_V1.html","size_bytes":52627,"size_label":"51 KB","mtime":"2026-11-30 12:11","sha":"5e45aeb912fd","text_len":6242,"clicked":0,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/2028_N%EC%88%98%EC%83%9D_%EC%9C%A0%ED%98%95%EB%B3%84_%EB%A7%9E%EC%B6%A4%EC%A7%84%EB%8B%A8_%EB%B0%8F_%EC%A0%84%ED%98%95%EC%84%A0%ED%83%9D%EA%B0%80%EC%9D%B4%EB%93%9C_codex_V1.html"},{"id":11,"num_str":"#11","cat":"2028 대입·입시포털","title":"[26번] 2028 N수생 실전 생존 전략 정밀분석","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"17KB · 26번 보고서","desc":"2028 대입 개편 하에서 N수생의 수시 제한과 정시 생존 전략을 짚은 [26번] 보고서입니다. 루트 중복 사본을 제외했습니다.","rel":"2028_입시사이트_codex/2028_N수생_실전생존전략_정밀분석보고서_codex_V1.html","size_bytes":16994,"size_label":"17 KB","mtime":"2026-11-30 12:11","sha":"30b23d28b731","text_len":2416,"clicked":0,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/2028_N%EC%88%98%EC%83%9D_%EC%8B%A4%EC%A0%84%EC%83%9D%EC%A1%B4%EC%A0%84%EB%9E%B5_%EC%A0%95%EB%B0%80%EB%B6%84%EC%84%9D%EB%B3%B4%EA%B3%A0%EC%84%9C_codex_V1.html"},{"id":12,"num_str":"#12","cat":"2028 대입·입시포털","title":"2028 대입설명회 핵심전략 통합 프레젠테이션 (v21)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"79KB · 설명회 V21","desc":"입시설명회 발표용 핵심 데이터 장표와 원클릭 복사 기능을 모은 v21 최종본입니다. 구버전 v1~v20을 제외했습니다.","rel":"2027_2028_입시설명회_핵심전략_통합대시보드_v21.html","size_bytes":79736,"size_label":"78 KB","mtime":"2026-11-20 21:11","sha":"83f5cd500bd5","text_len":19174,"clicked":2,"status":"OK","live_url":"","url":"./documents/2027_2028_%EC%9E%85%EC%8B%9C%EC%84%A4%EB%AA%85%ED%9A%8C_%ED%95%B5%EC%8B%AC%EC%A0%84%EB%9E%B5_%ED%86%B5%ED%95%A9%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_v21.html"},{"id":13,"num_str":"#13","cat":"2028 대입·입시포털","title":"2028학년도 수시·정시 입시 변화 요약 대시보드","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"40KB · 여론+제도 요약","desc":"2028 수능 크롤링 데이터와 수시·정시 개편 포인트를 함께 정리한 입시 변화 대시보드입니다.","rel":"2028 수능 크롤링/2028학년도_입시변화_codex_V1/2028학년도_입시변화_codex_V1.html","size_bytes":40377,"size_label":"39 KB","mtime":"2026-11-23 12:01","sha":"ae43e6021b34","text_len":1932,"clicked":3,"status":"OK","live_url":"","url":"./documents/2028%20%EC%88%98%EB%8A%A5%20%ED%81%AC%EB%A1%A4%EB%A7%81/2028%ED%95%99%EB%85%84%EB%8F%84_%EC%9E%85%EC%8B%9C%EB%B3%80%ED%99%94_codex_V1/2028%ED%95%99%EB%85%84%EB%8F%84_%EC%9E%85%EC%8B%9C%EB%B3%80%ED%99%94_codex_V1.html"},{"id":14,"num_str":"#14","cat":"2028 대입·입시포털","title":"정시·지역인재 60%·무전공 정밀분석보고서","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"16KB · 무전공 포함","desc":"정시 변화와 지역인재 60%, 무전공(전공자율선택제) 고교 점유율을 별도 리포트로 정리한 분석 보고서입니다.","rel":"2028_대입개편_정시_지역인재_무전공_정밀분석보고서_codex.html","size_bytes":15849,"size_label":"15 KB","mtime":"2026-11-30 12:11","sha":"46b33bc7814a","text_len":2485,"clicked":0,"status":"OK","live_url":"","url":"./documents/2028_%EB%8C%80%EC%9E%85%EA%B0%9C%ED%8E%B8_%EC%A0%95%EC%8B%9C_%EC%A7%80%EC%97%AD%EC%9D%B8%EC%9E%AC_%EB%AC%B4%EC%A0%84%EA%B3%B5_%EC%A0%95%EB%B0%80%EB%B6%84%EC%84%9D%EB%B3%B4%EA%B3%A0%EC%84%9C_codex.html"},{"id":15,"num_str":"#15","cat":"의학계열·내신·교과","title":"2028 의학계열 39개교 & 상위 15개대 내신반영 마스터 (anti v4)","badge1":"신규 오류수정 v4 · 전탭 100% OK","badge_tone":"blue","badge2":"253KB · 의대39+상위15","desc":"전수 점검에서 발견된 v3의 renderMed 스키마 오류('min_sat')와 N수생 시뮬레이터·필터 불일치를 완전 수정해 v4로 신규 배포했습니다. 39개 의대와 15개대 전수 탭이 오류 없이 동작합니다.","rel":"2028_의학계열_15개대_수시_정시_내신반영_인텔리전스_마스터대시보드_anti_v4.html","size_bytes":258253,"size_label":"252 KB","mtime":"2026-12-03 19:54","sha":"0df2a8258a42","text_len":1161,"clicked":1,"status":"OK","live_url":"","url":"./documents/2028_%EC%9D%98%ED%95%99%EA%B3%84%EC%97%B4_15%EA%B0%9C%EB%8C%80_%EC%88%98%EC%8B%9C_%EC%A0%95%EC%8B%9C_%EB%82%B4%EC%8B%A0%EB%B0%98%EC%98%81_%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4_%EB%A7%88%EC%8A%A4%ED%84%B0%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_anti_v4.html"},{"id":16,"num_str":"#16","cat":"의학계열·내신·교과","title":"2027 vs 2028 메디컬 내신 모집요강·고교 상관분석 (anti v4)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"60KB · 지역인재 상관분석","desc":"메디컬 전문관 모집요강과 지역인재·특목자사고 상관관계를 정리한 v4 최종본입니다. 구버전 v1~v3를 제외했습니다.","rel":"2027_2028_의대_메디컬_내신모집요강_anti_v4.html","size_bytes":60850,"size_label":"59 KB","mtime":"2026-10-20 16:25","sha":"e2c8f3ef9dd0","text_len":7874,"clicked":0,"status":"OK","live_url":"","url":"./documents/2027_2028_%EC%9D%98%EB%8C%80_%EB%A9%94%EB%94%94%EC%BB%AC_%EB%82%B4%EC%8B%A0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_anti_v4.html"},{"id":17,"num_str":"#17","cat":"의학계열·내신·교과","title":"전국 의대 서류평가 판도 비교 핵심 4장 덱","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"24KB · 핵심 4장 요약","desc":"전국 의대 수시·정시 서류평가 확대 추세와 고교유형별 컷 분석을 4장 슬라이드로 정리한 브리핑 덱입니다.","rel":"docs/의대_서류평가변화_및_자사고2.60컷_핵심4장.html","size_bytes":24492,"size_label":"24 KB","mtime":"2026-10-20 16:25","sha":"3e7d3fc35e98","text_len":867,"clicked":2,"status":"OK","live_url":"","url":"./documents/docs/%EC%9D%98%EB%8C%80_%EC%84%9C%EB%A5%98%ED%8F%89%EA%B0%80%EB%B3%80%ED%99%94_%EB%B0%8F_%EC%9E%90%EC%82%AC%EA%B3%A02.60%EC%BB%B7_%ED%95%B5%EC%8B%AC4%EC%9E%A5.html"},{"id":18,"num_str":"#18","cat":"의학계열·내신·교과","title":"9등급 ↔ 5등급 내신 정밀 대응선 대시보드 (v2)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"25KB · 4등급 확대판","desc":"졸업생(9등급제)과 재학생(5등급제) 백분위·누적비율 환산 대응선을 시각 비교하는 v2 최종본입니다. v1을 제외했습니다.","rel":"내신_9등급_5등급_대응_대시보드_v2.html","size_bytes":25528,"size_label":"25 KB","mtime":"2026-11-30 14:41","sha":"d846e04ebccc","text_len":1720,"clicked":2,"status":"OK","live_url":"","url":"./documents/%EB%82%B4%EC%8B%A0_9%EB%93%B1%EA%B8%89_5%EB%93%B1%EA%B8%89_%EB%8C%80%EC%9D%91_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_v2.html"},{"id":19,"num_str":"#19","cat":"의학계열·내신·교과","title":"2028 진로선택·융합선택 대학별 반영 마스터 대시보드","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"73KB · K-Study 인텔리전스","desc":"고교학점제 진로·융합선택 이수 전략과 주요 대학 반영 방식을 K-Study 카드형으로 정리한 대시보드입니다.","rel":"2028_진로선택_융합선택_크롤링/2028_진로융합선택_대학별반영_마스터대시보드.html","size_bytes":73649,"size_label":"72 KB","mtime":"2026-11-25 13:33","sha":"c6935cdb2786","text_len":10251,"clicked":3,"status":"OK","live_url":"","url":"./documents/2028_%EC%A7%84%EB%A1%9C%EC%84%A0%ED%83%9D_%EC%9C%B5%ED%95%A9%EC%84%A0%ED%83%9D_%ED%81%AC%EB%A1%A4%EB%A7%81/2028_%EC%A7%84%EB%A1%9C%EC%9C%B5%ED%95%A9%EC%84%A0%ED%83%9D_%EB%8C%80%ED%95%99%EB%B3%84%EB%B0%98%EC%98%81_%EB%A7%88%EC%8A%A4%ED%84%B0%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C.html"},{"id":20,"num_str":"#20","cat":"의학계열·내신·교과","title":"2028~2030 고2·고1·중3 진로·융합 맞춤 설계 가이드","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"45KB · 학년별 설계","desc":"고2·고1·중3 학년별 교육과정 편제에 맞춘 진로·융합선택 과목 설계 가이드입니다.","rel":"2028_진로선택_융합선택_크롤링/2028_2030_고1_중3_진로융합_맞춤설계_마스터가이드.html","size_bytes":45625,"size_label":"45 KB","mtime":"2026-11-25 13:33","sha":"67b14523195d","text_len":2469,"clicked":3,"status":"OK","live_url":"","url":"./documents/2028_%EC%A7%84%EB%A1%9C%EC%84%A0%ED%83%9D_%EC%9C%B5%ED%95%A9%EC%84%A0%ED%83%9D_%ED%81%AC%EB%A1%A4%EB%A7%81/2028_2030_%EA%B3%A01_%EC%A4%913_%EC%A7%84%EB%A1%9C%EC%9C%B5%ED%95%A9_%EB%A7%9E%EC%B6%A4%EC%84%A4%EA%B3%84_%EB%A7%88%EC%8A%A4%ED%84%B0%EA%B0%80%EC%9D%B4%EB%93%9C.html"},{"id":21,"num_str":"#21","cat":"의학계열·내신·교과","title":"2027 vs 2028 대입 전형 구조 1장 총괄 변화표","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"15KB · 1장 완결표","desc":"2027과 2028 대입 개편 핵심 변화를 A4 한 장 인쇄·요약 관점으로 압축한 비교표입니다.","rel":"2028_의학계열_15개대_수시정시_내신반영_크롤링/2027_vs_2028_대입개편_핵심변화_총괄비교표_1장.html","size_bytes":14635,"size_label":"14 KB","mtime":"2026-11-25 13:33","sha":"5d8fe25fe494","text_len":2382,"clicked":0,"status":"OK","live_url":"","url":"./documents/2028_%EC%9D%98%ED%95%99%EA%B3%84%EC%97%B4_15%EA%B0%9C%EB%8C%80_%EC%88%98%EC%8B%9C%EC%A0%95%EC%8B%9C_%EB%82%B4%EC%8B%A0%EB%B0%98%EC%98%81_%ED%81%AC%EB%A1%A4%EB%A7%81/2027_vs_2028_%EB%8C%80%EC%9E%85%EA%B0%9C%ED%8E%B8_%ED%95%B5%EC%8B%AC%EB%B3%80%ED%99%94_%EC%B4%9D%EA%B4%84%EB%B9%84%EA%B5%90%ED%91%9C_1%EC%9E%A5.html"},{"id":22,"num_str":"#22","cat":"의학계열·내신·교과","title":"2028 개인 맞춤 시간표 시뮬레이터 (v3)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"51KB · 시뮬레이터 v3","desc":"수험생 유형과 선택과목에 맞춰 주간 학습 시간표를 설계·검증하는 시뮬레이터 v3 최종본입니다. v1~v2를 제외했습니다.","rel":"3. 시간표_v3.html","size_bytes":50969,"size_label":"50 KB","mtime":"2026-12-02 20:52","sha":"e9674cd0f5ac","text_len":1700,"clicked":2,"status":"OK","live_url":"","url":"./documents/3.%20%EC%8B%9C%EA%B0%84%ED%91%9C_v3.html"},{"id":23,"num_str":"#23","cat":"수능·여론·콘텐츠","title":"유튜브 입시·수능 실시간 트렌드 & AI 인텔리전스 (v13)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"6.4MB · 유튜브 v13","desc":"주요 입시·수험 유튜브 채널의 일일 트렌드, 영상 키워드, 반응 데이터를 분석한 anti_v13 최종본입니다. v1~v12와 루트 사본을 제외했습니다.","rel":"2028_입시사이트_codex/youtube_daily_trends_anti_v13.html","size_bytes":6449107,"size_label":"6,298 KB","mtime":"2026-11-30 14:14","sha":"8c1012681805","text_len":1499,"clicked":3,"status":"OK","live_url":"","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/youtube_daily_trends_anti_v13.html"},{"id":24,"num_str":"#24","cat":"수능·여론·콘텐츠","title":"수능 실전 멘탈 & 용기 1~2줄 명문 나침반","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"51KB · 멘탈 명문 DB","desc":"수능 직전과 재도전 시기 수험생에게 전달할 검증된 응원·용기 명문을 상황별로 검색·복사할 수 있는 대시보드입니다.","rel":"수능직전_응원_용기_공감명문_대시보드.html","size_bytes":51016,"size_label":"50 KB","mtime":"2026-11-02 20:07","sha":"05990c46d25e","text_len":7437,"clicked":3,"status":"OK","live_url":"","url":"./documents/%EC%88%98%EB%8A%A5%EC%A7%81%EC%A0%84_%EC%9D%91%EC%9B%90_%EC%9A%A9%EA%B8%B0_%EA%B3%B5%EA%B0%90%EB%AA%85%EB%AC%B8_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C.html"},{"id":25,"num_str":"#25","cat":"기숙학원 시장·인포","title":"2028 수험생·학부모 기숙학원 선택 및 생존 가이드 (anti v3)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"30KB · 소비자 가이드 v3","desc":"13,417건 여론 기반 주요 기숙학원 장단점과 성적대별 선택 포인트를 짚은 v3 최종본입니다. v1~v2를 제외했습니다.","rel":"기숙학원_2028_빅데이터_통합_전략_인텔리전스_anti_v3.html","size_bytes":30359,"size_label":"30 KB","mtime":"2026-09-29 10:53","sha":"b56773761944","text_len":3983,"clicked":0,"status":"OK","live_url":"","url":"./documents/%EA%B8%B0%EC%88%99%ED%95%99%EC%9B%90_2028_%EB%B9%85%EB%8D%B0%EC%9D%B4%ED%84%B0_%ED%86%B5%ED%95%A9_%EC%A0%84%EB%9E%B5_%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4_anti_v3.html"},{"id":26,"num_str":"#26","cat":"기숙학원 시장·인포","title":"소비자가 묻고 데이터가 답하다: 2028 기숙학원 선택 가이드","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"27KB · 수험생·학부모 Q&A","desc":"수험생 4,617명과 학부모 1,430명의 실제 질문 패턴에 데이터로 답하는 소비자 관점 가이드입니다.","rel":"기숙학원_2028_소비자선택_가이드_대시보드.html","size_bytes":26563,"size_label":"26 KB","mtime":"2026-10-01 13:55","sha":"68075e24fd6d","text_len":3717,"clicked":0,"status":"OK","live_url":"","url":"./documents/%EA%B8%B0%EC%88%99%ED%95%99%EC%9B%90_2028_%EC%86%8C%EB%B9%84%EC%9E%90%EC%84%A0%ED%83%9D_%EA%B0%80%EC%9D%B4%EB%93%9C_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C.html"},{"id":27,"num_str":"#27","cat":"원장·모집·검수","title":"강남하이퍼기숙의대관 2028 시즌ZERO 2면 브로셔 (v6)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"66KB · 최신 브로셔 v6","desc":"팩트체크를 거쳐 완성한 2028 시즌ZERO 2면 브로셔 v6 최종본입니다. 허위 1인실 언급이 포함된 구초안들을 제외했습니다.","rel":"강남하이퍼기숙의대관_2028_시즌ZERO_브로셔_v6.html","size_bytes":65907,"size_label":"64 KB","mtime":"2026-12-02 21:03","sha":"3781ed0bc2fc","text_len":3036,"clicked":3,"status":"OK","live_url":"","url":"./documents/%EA%B0%95%EB%82%A8%ED%95%98%EC%9D%B4%ED%8D%BC%EA%B8%B0%EC%88%99%EC%9D%98%EB%8C%80%EA%B4%80_2028_%EC%8B%9C%EC%A6%8CZERO_%EB%B8%8C%EB%A1%9C%EC%85%94_v6.html"},{"id":28,"num_str":"#28","cat":"원장·모집·검수","title":"강남하이퍼기숙 의대관 비학습변수 정밀 케어 시스템","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"36KB · 비학습케어 시안","desc":"허위 '전원 1인실 보장' 문구 없이 수면·식단·멘탈 비학습변수 관리 포인트를 반영해 보완된 모집 랜딩 시안입니다.","rel":"강남하이퍼_3대비학습변수케어_모집홈페이지.html","size_bytes":35574,"size_label":"35 KB","mtime":"2026-10-20 16:25","sha":"fa94409f732d","text_len":2562,"clicked":3,"status":"OK","live_url":"","url":"./documents/%EA%B0%95%EB%82%A8%ED%95%98%EC%9D%B4%ED%8D%BC_3%EB%8C%80%EB%B9%84%ED%95%99%EC%8A%B5%EB%B3%80%EC%88%98%EC%BC%80%EC%96%B4_%EB%AA%A8%EC%A7%91%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.html"},{"id":29,"num_str":"#29","cat":"고교·학원가·체대DB","title":"전국 1,882개 고교 대입·수능 경쟁력 대시보드 (V2)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"1.1MB · 1,882개교 V2","desc":"직업계고를 제외한 전국 1,882개 고교의 대입 실적과 수능 지표를 탐색·CSV 추출하는 V2 최종본입니다. 구버전과 대시보드22를 제외했습니다.","rel":"전국_고등학교_대입수능_경쟁력_대시보드_V2.html","size_bytes":1139931,"size_label":"1,113 KB","mtime":"2026-10-27 19:17","sha":"fe6a2a17bd66","text_len":5625,"clicked":1,"status":"OK","live_url":"","url":"./documents/%EC%A0%84%EA%B5%AD_%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%EB%8C%80%EC%9E%85%EC%88%98%EB%8A%A5_%EA%B2%BD%EC%9F%81%EB%A0%A5_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_V2.html"},{"id":30,"num_str":"#30","cat":"고교·학원가·체대DB","title":"전국 22개 거점 20,152개소 학원가 경쟁력 대시보드 (V2)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"5.1MB · 20,152개소 V2","desc":"전국 주요 학원가의 사교육 인프라, 브랜드 맵, 의대·입시 경쟁력을 분석한 V2 최종본입니다. 초기 판본을 제외했습니다.","rel":"전국_학원가_경쟁력_대시보드_V2.html","size_bytes":5258262,"size_label":"5,135 KB","mtime":"2026-10-27 19:17","sha":"afa3fa92d6e5","text_len":14130,"clicked":3,"status":"OK","live_url":"","url":"./documents/%EC%A0%84%EA%B5%AD_%ED%95%99%EC%9B%90%EA%B0%80_%EA%B2%BD%EC%9F%81%EB%A0%A5_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_V2.html"},{"id":31,"num_str":"#31","cat":"고교·학원가·체대DB","title":"수도권 체대·태권도학과 입시 전수 대시보드 (v27)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"1.2MB · 2028~2029 v27","desc":"수도권 체대·태권도학과 전형 변화를 총망라한 최신 v27입니다. 구버전 v23_원본 및 v1~v26 중간본을 제외했습니다.","rel":"Claude_Analysis/06_체대태권도_대시보드/수도권_체대_태권도_입시_대시보드_v27_claude.html","size_bytes":1252304,"size_label":"1,223 KB","mtime":"2026-11-16 17:16","sha":"99a37bd50086","text_len":5483,"clicked":3,"status":"OK","live_url":"","url":"./documents/Claude_Analysis/06_%EC%B2%B4%EB%8C%80%ED%83%9C%EA%B6%8C%EB%8F%84_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C/%EC%88%98%EB%8F%84%EA%B6%8C_%EC%B2%B4%EB%8C%80_%ED%83%9C%EA%B6%8C%EB%8F%84_%EC%9E%85%EC%8B%9C_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_v27_claude.html"},{"id":32,"num_str":"#32","cat":"고교·학원가·체대DB","title":"수도권 체대·태권도 2028학년도 전형 변경사항 (v11)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"347KB · 2028 변경 v11","desc":"2028학년도 기준 체대·태권도 대학별 변경사항을 단독 검증한 v11 최종표입니다.","rel":"기숙 크롤링-claude/체대태권도_대시보드_검증/수도권_체대_태권도_입시_2028학년도_변경사항_v11.html","size_bytes":355389,"size_label":"347 KB","mtime":"2026-11-16 15:15","sha":"c6d6d09fbead","text_len":56464,"clicked":3,"status":"OK","live_url":"","url":"./documents/%EA%B8%B0%EC%88%99%20%ED%81%AC%EB%A1%A4%EB%A7%81-claude/%EC%B2%B4%EB%8C%80%ED%83%9C%EA%B6%8C%EB%8F%84_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_%EA%B2%80%EC%A6%9D/%EC%88%98%EB%8F%84%EA%B6%8C_%EC%B2%B4%EB%8C%80_%ED%83%9C%EA%B6%8C%EB%8F%84_%EC%9E%85%EC%8B%9C_2028%ED%95%99%EB%85%84%EB%8F%84_%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD_v11.html"},{"id":33,"num_str":"#33","cat":"고교·학원가·체대DB","title":"수도권 체대·태권도 2029학년도 전형 현황 (v11)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"27KB · 2029 예고 v11","desc":"2029학년도 체육·태권도학과 입시 예고 변화를 별도 정리한 v11 최종본입니다.","rel":"기숙 크롤링-claude/체대태권도_대시보드_검증/수도권_체대_태권도_입시_2029학년도_변경사항_v11.html","size_bytes":27751,"size_label":"27 KB","mtime":"2026-11-16 15:15","sha":"fc65d6688b69","text_len":3388,"clicked":0,"status":"OK","live_url":"","url":"./documents/%EA%B8%B0%EC%88%99%20%ED%81%AC%EB%A1%A4%EB%A7%81-claude/%EC%B2%B4%EB%8C%80%ED%83%9C%EA%B6%8C%EB%8F%84_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_%EA%B2%80%EC%A6%9D/%EC%88%98%EB%8F%84%EA%B6%8C_%EC%B2%B4%EB%8C%80_%ED%83%9C%EA%B6%8C%EB%8F%84_%EC%9E%85%EC%8B%9C_2029%ED%95%99%EB%85%84%EB%8F%84_%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD_v11.html"},{"id":34,"num_str":"#34","cat":"에듀테크·개발·자료실","title":"2026년 11월 깃허브 트렌딩 순위 & 오픈소스 대시보드 (v8)","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"110KB · 깃허브 anti_v8","desc":"AI·개발 도구 중심 깃허브 트렌딩 저장소 순위와 인사이트를 정리한 v8 최종본입니다. v1~v7를 제외했습니다.","rel":"github_trending_ranking_anti_v8.html","size_bytes":111975,"size_label":"109 KB","mtime":"2026-11-25 14:23","sha":"1fec2a745ff0","text_len":2458,"clicked":3,"status":"OK","live_url":"","url":"./documents/github_trending_ranking_anti_v8.html"},{"id":35,"num_str":"#35","cat":"에듀테크·개발·자료실","title":"세라믹 밸런스 스튜디오 (학습 성향 진단 인터랙티브)","badge1":"Playwright 클릭검증 OK","badge_tone":"green","badge2":"46KB · 10문항 게임","desc":"10개의 양자택일 질문으로 수험생의 학습 리듬·성향을 진단하는 인터랙티브 밸런스 게임입니다.","rel":"orbi-collector/세라믹 밸런스 게임.html","size_bytes":45194,"size_label":"44 KB","mtime":"2026-11-18 18:38","sha":"c802bd42570f","text_len":173,"clicked":1,"status":"OK","live_url":"","url":"./documents/orbi-collector/%EC%84%B8%EB%9D%BC%EB%AF%B9%20%EB%B0%B8%EB%9F%B0%EC%8A%A4%20%EA%B2%8C%EC%9E%84.html"},{"id":36,"num_str":"#36","cat":"에듀테크·개발·자료실","title":"제5교시 멘탈영역 · 의대 합격 밸런스 진단 (v4)","badge1":"Playwright 클릭검증 OK","badge_tone":"green","badge2":"175KB · 10문항 진단 v4","desc":"고3·N수·반수별 멘탈 유형 10문항 자가 진단 및 결과 카드 공유 기능을 갖춘 v4 최종본입니다. v1~v3를 제외했습니다.","rel":"orbi-collector/제5교시_멘탈영역 v4.html","size_bytes":174178,"size_label":"170 KB","mtime":"2026-11-18 18:38","sha":"6e035b4f4439","text_len":57,"clicked":3,"status":"OK","live_url":"","url":"./documents/orbi-collector/%EC%A0%9C5%EA%B5%90%EC%8B%9C_%EB%A9%98%ED%83%88%EC%98%81%EC%97%AD%20v4.html"},{"id":37,"num_str":"#37","cat":"에듀테크·개발·자료실","title":"수능 생존 데스크 · 장비 세팅 인터랙티브 시안","badge1":"Playwright 실행 OK · 오류 0","badge_tone":"green","badge2":"76KB · 장비 체크리스트","desc":"수능 당일 필요한 시계·도시락·컨디션·마인드 세팅을 상호작용 카드로 점검하는 시안입니다.","rel":"orbi-collector/참고 자료/수능_생존_장비실_시안.html","size_bytes":76008,"size_label":"74 KB","mtime":"2026-11-18 18:38","sha":"bae6502d8c1d","text_len":1475,"clicked":1,"status":"OK","live_url":"","url":"./documents/orbi-collector/%EC%B0%B8%EA%B3%A0%20%EC%9E%90%EB%A3%8C/%EC%88%98%EB%8A%A5_%EC%83%9D%EC%A1%B4_%EC%9E%A5%EB%B9%84%EC%8B%A4_%EC%8B%9C%EC%95%88.html"},{"rel":"2026_통합과학_통합사회_전수크롤링/고3_N수생_통합과학_통합사회_고민순위_인포그래픽_anti_v1.html","size_bytes":496404,"title":"2026 고3·N수생 통합과학·통합사회 고민 순위 & 인포그래픽 | Anti V1","cat":"수능·여론·콘텐츠","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"485 KB","url":"./documents/2026_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C_%EC%A0%84%EC%88%98%ED%81%AC%EB%A1%A4%EB%A7%81/%EA%B3%A03_N%EC%88%98%EC%83%9D_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C_%EA%B3%A0%EB%AF%BC%EC%88%9C%EC%9C%84_%EC%9D%B8%ED%8F%AC%EA%B7%B8%EB%9E%98%ED%94%BD_anti_v1.html","id":38,"num_str":"#38"},{"rel":"2026_통합과학_통합사회_전수크롤링/통합과학_통합사회_2026_종합인텔리전스_대시보드_anti_v1.html","size_bytes":968252,"title":"2026 통합과학·통합사회 전 채널 빅데이터 인텔리전스 대시보드 | Anti V1","cat":"수능·여론·콘텐츠","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"946 KB","url":"./documents/2026_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C_%EC%A0%84%EC%88%98%ED%81%AC%EB%A1%A4%EB%A7%81/%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C_2026_%EC%A2%85%ED%95%A9%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_anti_v1.html","id":39,"num_str":"#39"},{"rel":"2026_통합과학_통합사회_전수크롤링/통합과학_통합사회_2026_종합인텔리전스_대시보드_anti_v2.html","size_bytes":981479,"title":"2026 통합과학·통합사회 전 채널 빅데이터 인텔리전스 마스터 대시보드 | Anti V2","cat":"수능·여론·콘텐츠","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"958 KB","url":"./documents/2026_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C_%EC%A0%84%EC%88%98%ED%81%AC%EB%A1%A4%EB%A7%81/%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C_2026_%EC%A2%85%ED%95%A9%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_anti_v2.html","id":40,"num_str":"#40"},{"rel":"2028_의학계열_15개대_수시정시_내신반영_크롤링/2028_의학계열_15개대_수시_정시_내신반영_인텔리전스_마스터대시보드_anti_v3.html","size_bytes":199819,"title":"2028 의학계열 39개교 & 주요 15개 대학 수시·정시 내신반영 및 서류·정성평가 인텔리전스 마스터 대시보드 (v1)","cat":"의학계열·내신·교과","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"195 KB","url":"./documents/2028_%EC%9D%98%ED%95%99%EA%B3%84%EC%97%B4_15%EA%B0%9C%EB%8C%80_%EC%88%98%EC%8B%9C%EC%A0%95%EC%8B%9C_%EB%82%B4%EC%8B%A0%EB%B0%98%EC%98%81_%ED%81%AC%EB%A1%A4%EB%A7%81/2028_%EC%9D%98%ED%95%99%EA%B3%84%EC%97%B4_15%EA%B0%9C%EB%8C%80_%EC%88%98%EC%8B%9C_%EC%A0%95%EC%8B%9C_%EB%82%B4%EC%8B%A0%EB%B0%98%EC%98%81_%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4_%EB%A7%88%EC%8A%A4%ED%84%B0%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_anti_v3.html","id":41,"num_str":"#41"},{"rel":"2028_입시사이트_codex/index_codex_V19.html","size_bytes":642561,"title":"2028 대입","cat":"2028 대입·입시포털","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"628 KB","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/index_codex_V19.html","id":42,"num_str":"#42"},{"rel":"2028_입시사이트_codex/index_codex_V20.html","size_bytes":643111,"title":"2028 대입","cat":"2028 대입·입시포털","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"628 KB","url":"./documents/2028_%EC%9E%85%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%8A%B8_codex/index_codex_V20.html","id":43,"num_str":"#43"},{"rel":"3. 시간표_v4.html","size_bytes":50556,"title":"2028 개인 맞춤 시간표 시뮬레이터 v4","cat":"2028 대입·입시포털","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"49 KB","url":"./documents/3.%20%EC%8B%9C%EA%B0%84%ED%91%9C_v4.html","id":44,"num_str":"#44"},{"rel":"3. 시간표_v5.html","size_bytes":51486,"title":"2028 개인 맞춤 시간표 시뮬레이터 v5","cat":"2028 대입·입시포털","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"50 KB","url":"./documents/3.%20%EC%8B%9C%EA%B0%84%ED%91%9C_v5.html","id":45,"num_str":"#45"},{"rel":"3. 시간표_v6.html","size_bytes":55151,"title":"2028 개인 맞춤 시간표 시뮬레이터 v6","cat":"2028 대입·입시포털","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"54 KB","url":"./documents/3.%20%EC%8B%9C%EA%B0%84%ED%91%9C_v6.html","id":46,"num_str":"#46"},{"rel":"HTML 261130/강남하이퍼기숙의대관_2028_시즌ZERO_브로셔_v10.html","size_bytes":61300,"title":"강남하이퍼기숙학원 의대관 · 2028 시즌ZERO 브로셔 (2면 삽입용 v10)","cat":"의학계열·내신·교과","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"60 KB","url":"./documents/HTML%20261130/%EA%B0%95%EB%82%A8%ED%95%98%EC%9D%B4%ED%8D%BC%EA%B8%B0%EC%88%99%EC%9D%98%EB%8C%80%EA%B4%80_2028_%EC%8B%9C%EC%A6%8CZERO_%EB%B8%8C%EB%A1%9C%EC%85%94_v10.html","id":47,"num_str":"#47"},{"rel":"HTML 261130/강남하이퍼기숙의대관_2028_시즌ZERO_브로셔_v7.html","size_bytes":61621,"title":"강남하이퍼기숙학원 의대관 · 2028 시즌ZERO 브로셔 (2면 삽입용 v7)","cat":"의학계열·내신·교과","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"60 KB","url":"./documents/HTML%20261130/%EA%B0%95%EB%82%A8%ED%95%98%EC%9D%B4%ED%8D%BC%EA%B8%B0%EC%88%99%EC%9D%98%EB%8C%80%EA%B4%80_2028_%EC%8B%9C%EC%A6%8CZERO_%EB%B8%8C%EB%A1%9C%EC%85%94_v7.html","id":48,"num_str":"#48"},{"rel":"HTML 261130/강남하이퍼기숙의대관_2028_시즌ZERO_브로셔_v8.html","size_bytes":61364,"title":"강남하이퍼기숙학원 의대관 · 2028 시즌ZERO 브로셔 (2면 삽입용 v8)","cat":"의학계열·내신·교과","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"60 KB","url":"./documents/HTML%20261130/%EA%B0%95%EB%82%A8%ED%95%98%EC%9D%B4%ED%8D%BC%EA%B8%B0%EC%88%99%EC%9D%98%EB%8C%80%EA%B4%80_2028_%EC%8B%9C%EC%A6%8CZERO_%EB%B8%8C%EB%A1%9C%EC%85%94_v8.html","id":49,"num_str":"#49"},{"rel":"HTML 261130/강남하이퍼기숙의대관_2028_시즌ZERO_브로셔_v9.html","size_bytes":61295,"title":"강남하이퍼기숙학원 의대관 · 2028 시즌ZERO 브로셔 (2면 삽입용 v9)","cat":"의학계열·내신·교과","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"60 KB","url":"./documents/HTML%20261130/%EA%B0%95%EB%82%A8%ED%95%98%EC%9D%B4%ED%8D%BC%EA%B8%B0%EC%88%99%EC%9D%98%EB%8C%80%EA%B4%80_2028_%EC%8B%9C%EC%A6%8CZERO_%EB%B8%8C%EB%A1%9C%EC%85%94_v9.html","id":50,"num_str":"#50"},{"rel":"강남하이퍼기숙의대관_2028_시즌ZERO_브로셔_v6_수정본.html","size_bytes":96882,"title":"강남하이퍼기숙학원 의대관 · 2028 시즌ZERO 브로셔 (2면 삽입용 v6)","cat":"의학계열·내신·교과","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"95 KB","url":"./documents/%EA%B0%95%EB%82%A8%ED%95%98%EC%9D%B4%ED%8D%BC%EA%B8%B0%EC%88%99%EC%9D%98%EB%8C%80%EA%B4%80_2028_%EC%8B%9C%EC%A6%8CZERO_%EB%B8%8C%EB%A1%9C%EC%85%94_v6_%EC%88%98%EC%A0%95%EB%B3%B8.html","id":51,"num_str":"#51"},{"rel":"내신_9등급_5등급_대응_대시보드_v3.html","size_bytes":17905,"title":"9등급(1.0~4.0) ↔ 5등급제 내신 정밀 대응표 대시보드 v3","cat":"의학계열·내신·교과","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"17 KB","url":"./documents/%EB%82%B4%EC%8B%A0_9%EB%93%B1%EA%B8%89_5%EB%93%B1%EA%B8%89_%EB%8C%80%EC%9D%91_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_v3.html","id":52,"num_str":"#52"},{"rel":"내신_9등급_5등급_대응_대시보드_v4.html","size_bytes":18568,"title":"9등급(1.0~4.0) ↔ 5등급제 내신 정밀 대응표 대시보드 v4","cat":"의학계열·내신·교과","badge1":"GitHub에서 추가","mtime":"2026-12-04","size_label":"18 KB","url":"./documents/%EB%82%B4%EC%8B%A0_9%EB%93%B1%EA%B8%89_5%EB%93%B1%EA%B8%89_%EB%8C%80%EC%9D%91_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_v4.html","id":53,"num_str":"#53"}];
+  const PUBLISHED = true;
+  const ACTIVE = "gisook_portal_hidden_v1";
+  const BOOKMARKS = "gisook_html_portal_bookmarks_v1";
+  const el = id => document.getElementById(id);
+  const escape = value => String(value ?? "").replace(/[&<>"']/g, ch =>
+    ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"})[ch]);
+  const icon = (name, size="w-4 h-4") => `<i data-lucide="${name}" class="${size}" aria-hidden="true"></i>`;
+  const updateIcons = () => window.lucide?.createIcons();
+  const files = new Map(PORTAL_DATA.map(item => [item.rel, item]));
+  const colors = ["#2563eb", "#059669", "#d97706", "#7c3aed", "#0284c7", "#db2777", "#64748b"];
+  const categories = [...new Set(PORTAL_DATA.map(item => item.cat))];
+  const relative = path => path.split("/").map(encodeURIComponent).join("/");
+  const url = item => item.url || "./" + relative(item.rel);
+  const toCopy = item => PUBLISHED ? new URL(url(item), location.href).href : item.rel;
+  const readKeys = key => {
+    try {
+      const result = JSON.parse(localStorage.getItem(key) || "[]");
+      return new Set(Array.isArray(result) ? result.filter(path => files.has(path)) : []);
+    } catch {
+      return new Set();
+    }
+  };
+  const saveKeys = (key, set) => {
+    try { localStorage.setItem(key, JSON.stringify([...set])); }
+    catch { /* The current page still works when storage is unavailable. */ }
+  };
+  const hidden = readKeys(ACTIVE);
+  const bookmarks = readKeys(BOOKMARKS);
+  const checked = new Set();
+  let currentCat = "전체";
+  let currentView = "card";
+  let onlyBookmarks = false;
+  let showingHidden = false;
+  let lastRemoved = [];
+  let toastTimer;
+
+  function getFilteredItems() {
+    const query = el("search-input").value.trim().toLowerCase();
+    const sort = el("sort-select").value;
+    const items = PORTAL_DATA.filter(item => {
+      if (hidden.has(item.rel) !== showingHidden) return false;
+      if (currentCat !== "전체" && item.cat !== currentCat) return false;
+      if (onlyBookmarks && !bookmarks.has(item.rel)) return false;
+      return !query || [item.num_str, item.cat, item.title, item.desc, item.rel, item.badge1, item.badge2]
+        .join(" ").toLowerCase().includes(query);
+    });
+    if (sort === "recent") items.sort((a, b) => (b.mtime || "").localeCompare(a.mtime || ""));
+    if (sort === "size") items.sort((a, b) => b.size_bytes - a.size_bytes);
+    if (sort === "title") items.sort((a, b) => a.title.localeCompare(b.title, "ko"));
+    return items;
+  }
+
+  function categoryCounts() {
+    const counts = new Map(categories.map(cat => [cat, 0]));
+    for (const item of PORTAL_DATA) {
+      if (!hidden.has(item.rel)) counts.set(item.cat, counts.get(item.cat) + 1);
+    }
+    return counts;
+  }
+
+  function renderOverview() {
+    const counts = categoryCounts();
+    const max = Math.max(1, ...counts.values());
+    el("portal-bars").innerHTML = categories.map((cat, index) => {
+      const count = counts.get(cat);
+      return `<button type="button" class="portal-bar" data-category="${escape(cat)}"
+          aria-label="${escape(cat)} ${count}종 보기" aria-pressed="${cat === currentCat && !showingHidden}">
+        <span class="portal-bar-label">${escape(cat)}</span>
+        <span class="portal-bar-track"><span style="width:${count / max * 100}%;background:${colors[index % colors.length]}"></span></span>
+        <strong class="num-font">${count}</strong>
+      </button>`;
+    }).join("");
+    const size = PORTAL_DATA.filter(item => !hidden.has(item.rel)).reduce((sum, item) => sum + item.size_bytes, 0);
+    el("stat-total").textContent = `${files.size - hidden.size}종`;
+    el("stat-size").textContent = `${(size / 1024 / 1024).toFixed(1)} MB`;
+    el("stat-scope").textContent = PUBLISHED ? "공개 목록 기준" : "523개 중 선별";
+    el("stat-status-label").textContent = PUBLISHED ? "게시 상태" : "브라우저 검증";
+    el("stat-status").textContent = PUBLISHED ? "공개 중" : "96/96";
+    el("stat-status-note").textContent = PUBLISHED ? "푸시 후 갱신" : "기존 검사 결과";
+    el("stat-cats-label").textContent = PUBLISHED ? "카테고리" : "오류 보완";
+    el("stat-cats").textContent = PUBLISHED ? `${[...counts.values()].filter(Boolean).length}개` : "V4 신규";
+    el("stat-cats-note").textContent = PUBLISHED ? "자료가 있는 분야" : "의학계열 15개대";
+    el("stat-size-note").textContent = PUBLISHED ? "목록에 표시된 HTML" : "기존 수록 목록";
+    el("portal-mode").textContent = PUBLISHED ? "공개 자료 · GitHub main 푸시 후 자동 갱신" : "로컬 자료 · 기존 검수 목록";
+    el("results-hint").textContent = PUBLISHED ? "자료를 새 탭에서 엽니다." : "자료를 같은 폴더에서 엽니다.";
+    el("category-chips").innerHTML = ["전체", ...categories].map(cat => {
+      const count = cat === "전체" ? files.size - hidden.size : counts.get(cat);
+      const active = currentCat === cat && !showingHidden;
+      const style = active ? "bg-blue-600 text-white border-blue-600" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+      return `<button type="button" data-category="${escape(cat)}" aria-pressed="${active}" class="px-3 py-1.5 rounded-full border text-xs font-semibold ${style}">
+        ${escape(cat)} <span class="ml-1 num-font">${count}</span></button>`;
+    }).join("");
+  }
+
+  function checkBox(item) {
+    return `<input type="checkbox" data-check="${escape(item.rel)}" ${checked.has(item.rel) ? "checked" : ""}
+        aria-label="${escape(item.title)} 선택" class="portal-checkbox">`;
+  }
+
+  function actionButtons(item, list=false) {
+    const path = escape(item.rel);
+    const label = PUBLISHED ? "URL 복사" : "경로 복사";
+    return `<button type="button" class="portal-action" data-copy="${path}">${list ? "" : icon("copy")} ${label}</button>
+      <a class="portal-action portal-open" href="${escape(url(item))}" target="_blank" rel="noopener noreferrer">최신본 열기 ${icon("external-link")}</a>`;
+  }
+
+  function managementButtons(item) {
+    const path = escape(item.rel);
+    const marked = bookmarks.has(item.rel);
+    return `<button type="button" class="portal-icon ${marked ? "text-amber-600" : "text-slate-500"}"
+        data-bookmark="${path}" title="보관함" aria-pressed="${marked}" aria-label="${escape(item.title)} 보관함">
+        ${icon("bookmark", marked ? "w-4 h-4 fill-amber-400" : "w-4 h-4")}</button>
+      <button type="button" class="portal-icon ${showingHidden ? "text-blue-700" : "text-rose-700"}"
+        data-remove="${path}" title="${showingHidden ? "복원" : "목록에서 삭제"}"
+        aria-label="${escape(item.title)} ${showingHidden ? "복원" : "삭제"}">${icon(showingHidden ? "undo-2" : "trash-2")}</button>`;
+  }
+
+  function renderCards(items) {
+    if (!items.length) return `<p class="col-span-full portal-empty">${showingHidden ? "삭제한 자료가 없습니다." : "조건에 맞는 자료가 없습니다."}</p>`;
+    return items.map(item => {
+      const badge = item.badge_tone === "blue" ? "bg-blue-50 text-blue-800 border-blue-200" : "bg-emerald-50 text-emerald-800 border-emerald-200";
+      const live = item.live_url && /^https:\/\//i.test(item.live_url) ? `<a class="text-xs font-bold text-blue-700" href="${escape(item.live_url)}" target="_blank" rel="noopener noreferrer">운영 사이트</a>` : "";
+      return `<article class="card-portal bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex min-w-0 items-center gap-2 text-xs font-bold text-slate-600">${checkBox(item)} <span>${escape(item.num_str)} · ${escape(item.cat)}</span></label>
+            <div class="flex items-center gap-1 shrink-0">${managementButtons(item)}</div>
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mt-2">${escape(item.title)}</h3>
+          <div class="flex flex-wrap items-center gap-2 mt-3">
+            <span class="px-2 py-0.5 rounded-full border text-xs font-bold ${badge}">${escape(item.badge1)}</span>
+            <span class="text-xs text-slate-600">${escape(item.badge2 || item.size_label)}</span>${live}
+          </div>
+          ${item.desc ? `<p class="text-sm text-slate-700 leading-relaxed mt-3 line-clamp-3">${escape(item.desc)}</p>` : ""}
+          <div class="mt-3 text-xs text-slate-500 truncate font-mono" title="${escape(item.rel)}">${escape(item.rel)} · ${escape(item.mtime)}</div>
+        </div>
+        <div class="pt-3.5 mt-4 border-t border-slate-100 flex items-center justify-between flex-wrap gap-2">${actionButtons(item)}</div>
+      </article>`;
+    }).join("");
+  }
+
+  function renderList(items) {
+    if (!items.length) return `<tr><td colspan="6" class="portal-empty">${showingHidden ? "삭제한 자료가 없습니다." : "조건에 맞는 자료가 없습니다."}</td></tr>`;
+    return items.map(item => `<tr class="hover:bg-slate-50">
+      <td class="py-3 px-4"><label class="flex items-center gap-2">${checkBox(item)}${escape(item.num_str)}</label></td>
+      <td class="py-3 px-4">${escape(item.cat)}</td>
+      <td class="py-3 px-4"><strong>${escape(item.title)}</strong><div class="text-xs text-slate-500">${escape(item.rel)}</div></td>
+      <td class="py-3 px-4">${escape(item.badge1)} <span class="text-slate-500">${escape(item.size_label)}</span></td>
+      <td class="py-3 px-4 whitespace-nowrap">${escape(item.mtime)}</td>
+      <td class="py-3 px-4"><div class="flex flex-wrap justify-end gap-1">${managementButtons(item)}${actionButtons(item, true)}</div></td>
+    </tr>`).join("");
+  }
+
+  function updateSelection(items) {
+    const total = items.filter(item => checked.has(item.rel)).length;
+    const all = el("select-visible");
+    all.checked = items.length > 0 && items.length === total;
+    all.indeterminate = total > 0 && total < items.length;
+    all.disabled = items.length === 0;
+    el("selection-count").textContent = `${total}종 선택`;
+    el("remove-selection").disabled = total === 0;
+    el("remove-selection").textContent = showingHidden ? "선택 복원" : "선택 삭제";
+  }
+
+  function applyFilters() {
+    const items = getFilteredItems();
+    el("visible-count").textContent = items.length;
+    el("total-count").textContent = showingHidden ? hidden.size : files.size - hidden.size;
+    el("browse-hidden").textContent = showingHidden ? "전체 목록으로" : `삭제한 자료 (${hidden.size})`;
+    el("browse-hidden").setAttribute("aria-pressed", String(showingHidden));
+    el("cards-grid").classList.toggle("hidden", currentView !== "card");
+    el("list-view").classList.toggle("hidden", currentView !== "list");
+    el("cards-grid").innerHTML = currentView === "card" ? renderCards(items) : "";
+    el("list-tbody").innerHTML = currentView === "list" ? renderList(items) : "";
+    updateSelection(items);
+    updateIcons();
+  }
+
+  function changeHidden(paths, restore) {
+    const change = paths.filter(path => hidden.has(path) === restore);
+    for (const path of change) {
+      if (restore) hidden.delete(path);
+      else hidden.add(path);
+      checked.delete(path);
+    }
+    lastRemoved = restore ? [] : change;
+    saveKeys(ACTIVE, hidden);
+    renderOverview();
+    updateBookmarkUI();
+    applyFilters();
+    showToast(`${change.length}종을 ${restore ? "복원했습니다." : "목록에서 삭제했습니다."}`, !restore);
+  }
+
+  function selectCategory(cat) {
+    currentCat = cat;
+    showingHidden = false;
+    checked.clear();
+    renderOverview();
+    applyFilters();
+  }
+
+  function setView(mode) {
+    currentView = mode;
+    for (const view of ["card", "list"]) {
+      const button = el(`view-${view}-btn`);
+      const active = view === mode;
+      button.classList.toggle("bg-white", active);
+      button.classList.toggle("text-blue-600", active);
+      button.classList.toggle("text-slate-600", !active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+    applyFilters();
+  }
+
+  function toggleOnlyBookmarks() {
+    onlyBookmarks = !onlyBookmarks;
+    checked.clear();
+    const button = el("btn-only-bookmarks");
+    button.setAttribute("aria-pressed", String(onlyBookmarks));
+    button.classList.toggle("bg-amber-50", onlyBookmarks);
+    applyFilters();
+  }
+
+  function toggleBookmark(path) {
+    const marked = bookmarks.has(path);
+    if (marked) bookmarks.delete(path);
+    else bookmarks.add(path);
+    saveKeys(BOOKMARKS, bookmarks);
+    updateBookmarkUI();
+    applyFilters();
+    showToast(marked ? "보관함에서 뺐습니다." : "보관함에 담았습니다.");
+  }
+
+  function updateBookmarkUI() {
+    const items = [...bookmarks].filter(path => !hidden.has(path)).map(path => files.get(path));
+    el("bookmark-count").classList.toggle("hidden", !items.length);
+    el("bookmark-count").textContent = items.length;
+    el("modal-bm-count").textContent = `${items.length}개`;
+    el("modal-bm-list").innerHTML = items.length ? items.map(item => `
+      <div class="py-2.5 flex items-center justify-between gap-2">
+        <strong>${escape(item.title)}</strong>
+        <div class="flex gap-2 shrink-0"><a class="portal-action portal-open" href="${escape(url(item))}" target="_blank" rel="noopener noreferrer">열기</a>
+          <button type="button" data-bookmark="${escape(item.rel)}" class="portal-action">보관 해제</button></div>
+      </div>`).join("") : `<p class="portal-empty">보관한 자료가 없습니다.</p>`;
+  }
+
+  function clearBookmarks() {
+    bookmarks.clear();
+    saveKeys(BOOKMARKS, bookmarks);
+    updateBookmarkUI();
+    applyFilters();
+    showToast("보관함을 비웠습니다.");
+  }
+
+  function showToast(message, undo=false) {
+    el("toast-msg").textContent = message;
+    el("undo-removal").classList.toggle("hidden", !undo);
+    el("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el("toast").classList.remove("show"), undo ? 6500 : 2600);
+  }
+
+  async function copyPath(item) {
+    const destination = toCopy(item);
+    try {
+      await navigator.clipboard.writeText(destination);
+      showToast(PUBLISHED ? "주소를 복사했습니다." : "경로를 복사했습니다.");
+    } catch {
+      window.prompt(PUBLISHED ? "주소 복사" : "경로 복사", destination);
+    }
+  }
+
+  function toggleModal(id) {
+    el(id).classList.toggle("hidden");
+    updateIcons();
+  }
+
+  const toggleAuditModal = () => toggleModal("audit-modal");
+  const toggleBookmarkModal = () => toggleModal("bookmark-modal");
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderOverview();
+    updateBookmarkUI();
+    setView("card");
+    el("audit-content").textContent = PUBLISHED
+      ? "공개용 HTML을 수록합니다. 원본 저장소 main에 새 HTML을 푸시하면 공개본을 다시 만듭니다. 목록에서 삭제한 자료는 이 브라우저에만 적용되며 언제든 복원할 수 있습니다."
+      : "기존 선별 목록을 보여줍니다. 목록에서 삭제한 자료는 이 브라우저에만 적용되며 언제든 복원할 수 있습니다.";
+  });
+
+  document.addEventListener("click", event => {
+    const action = event.target.closest("button");
+    if (!action) return;
+    const data = action.dataset;
+    if (data.category) selectCategory(data.category);
+    if (data.bookmark) toggleBookmark(data.bookmark);
+    if (data.remove) changeHidden([data.remove], showingHidden);
+    if (data.copy) copyPath(files.get(data.copy));
+    if (action.id === "remove-selection") changeHidden(getFilteredItems().filter(item => checked.has(item.rel)).map(item => item.rel), showingHidden);
+    if (action.id === "undo-removal") changeHidden(lastRemoved, true);
+    if (action.id === "browse-hidden") {
+      showingHidden = !showingHidden;
+      onlyBookmarks = false;
+      el("btn-only-bookmarks").setAttribute("aria-pressed", "false");
+      el("btn-only-bookmarks").classList.remove("bg-amber-50");
+      currentCat = "전체";
+      checked.clear();
+      applyFilters();
+      renderOverview();
+    }
+  });
+
+  document.addEventListener("change", event => {
+    const input = event.target;
+    if (input.dataset.check) {
+      if (input.checked) checked.add(input.dataset.check);
+      else checked.delete(input.dataset.check);
+      updateSelection(getFilteredItems());
+    }
+    if (input.id === "select-visible") {
+      for (const item of getFilteredItems()) {
+        if (input.checked) checked.add(item.rel);
+        else checked.delete(item.rel);
+      }
+      applyFilters();
+    }
+  });
+  </script>
+</body>
+</html>

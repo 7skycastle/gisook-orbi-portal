@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[v21.0] 2028 대입설명회 전용 데이터 프레젠테이션 & 원클릭 복사 허브</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Gowun Batang (Serif) & Noto Sans KR (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            serif: ['"Gowun Batang"', 'serif']
+          },
+          colors: {
+            primary: { DEFAULT: '#1e3a8a', dark: '#0f172a', light: '#3b82f6' },
+            accent: { DEFAULT: '#059669', warm: '#d97706', rose: '#e11d48' }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+    }
+    .font-serif-title {
+      font-family: 'Gowun Batang', serif;
+    }
+    /* 부드러운 스크롤 */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* 복사 성공 토스트 애니메이션 */
+    @keyframes toastFade {
+      0% { opacity: 0; transform: translate(-50%, 20px); }
+      15% { opacity: 1; transform: translate(-50%, 0); }
+      85% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, -20px); }
+    }
+    .toast-active {
+      animation: toastFade 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* 인쇄 최적화 */
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #fff; }
+      .slide-card { page-break-after: always; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION / HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand & Version -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md shadow-slate-900/20">
+          <i data-lucide="presentation" class="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs sm:text-sm font-black text-slate-900 tracking-tight">2028 대입설명회 전용 프레젠테이션 & 복사 허브</span>
+            <span class="text-[10.5px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">v21.0 연사 전용</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block">
+            데이터 분석 중심 슬라이드 20종 · 원클릭 대본/데이터 복사 · 4대 학년별 & 7대 테마별 필터
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Utilities -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button onclick="copyAllVisibleSummary()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 transition-all flex items-center gap-1.5 shadow-2xs" title="현재 보이는 슬라이드 요약 전체 복사">
+          <i data-lucide="copy" class="w-3.5 h-3.5 text-indigo-600"></i>
+          <span class="hidden md:inline">화면 전체 내용 복사</span>
+          <span class="md:hidden">전체 복사</span>
+        </button>
+
+        <button onclick="window.print()" class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-all flex items-center gap-1.5 shadow-2xs" title="발표 자료 인쇄">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">자료 인쇄</span>
+        </button>
+
+        <div class="h-6 w-px bg-slate-200 mx-1 hidden sm:block"></div>
+
+        <a href="2027_2028_입시설명회_핵심전략_통합대시보드_v20.html" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-all flex items-center gap-1.5 shadow-xs" title="기존 v20 대시보드 뷰로 이동">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span class="hidden lg:inline">v20 종합 대시보드</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 1. 상단 설명회 연사 브리핑 안내 배너 -->
+    <div class="mb-6 p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl text-white shadow-lg relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold mb-2.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>설명회 프레젠테이션 & 학부모 상담 원클릭 복사 모드</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight leading-snug">
+            2028 대입설명회 <span class="text-emerald-400">데이터 프레젠테이션 덱</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 font-normal mt-1.5 max-w-3xl leading-relaxed">
+            학부모 설명회, 원장 칼럼, PT 슬라이드 제작에 필요한 <strong>핵심 팩트 수치</strong>와 <strong>1분 오프닝 스피치 대본</strong>을 완벽히 정리했습니다. 버튼 한 번으로 복사하여 파워포인트나 한글/워드 문서에 즉시 붙여넣어 활용하세요.
+          </p>
+        </div>
+
+        <!-- 퀵 통계 뱃지 3종 -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0">
+          <div class="p-3 bg-white/10 rounded-2xl border border-white/10 text-center">
+            <div class="text-[10px] text-slate-300 font-bold">정밀 선별 슬라이드</div>
+            <div class="text-lg sm:text-xl font-black text-emerald-300 mt-0.5">20종 완비</div>
+          </div>
+          <div class="p-3 bg-white/10 rounded-2xl border border-white/10 text-center">
+            <div class="text-[10px] text-slate-300 font-bold">빅데이터 수집 근거</div>
+            <div class="text-lg sm:text-xl font-black text-amber-300 mt-0.5">1,610건</div>
+          </div>
+          <div class="p-3 bg-white/10 rounded-2xl border border-white/10 text-center">
+            <div class="text-[10px] text-slate-300 font-bold">원클릭 복사 지원</div>
+            <div class="text-lg sm:text-xl font-black text-indigo-200 mt-0.5">100% 완비</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 컨트롤 패널 (모드 선택 ↔ 학년 필터 ↔ 테마 필터 ↔ 검색) -->
+    <div class="mb-6 p-4 sm:p-5 bg-white rounded-3xl border border-slate-200 shadow-sm no-print">
+      
+      <!-- 1st Row: 뷰 모드 스위처 (학년별 모드 vs 테마별 모드 vs 원고형 리포트) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs sm:text-sm font-black text-slate-900 tracking-tight">설명회 정렬 기준 선택</span>
+        </div>
+
+        <div class="inline-flex p-1 bg-slate-100 rounded-2xl border border-slate-200 shadow-inner">
+          <button id="viewBtnCohort" onclick="switchFilterView('cohort')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-black transition-all duration-150 bg-slate-900 text-white shadow-xs flex items-center gap-1.5">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            <span>학년별 슬라이드 (4대 학년)</span>
+          </button>
+          <button id="viewBtnTheme" onclick="switchFilterView('theme')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-black transition-all duration-150 text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <span>테마별 슬라이드 (7대 핵심)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2nd Row: 학년별 필터 버튼군 (기본 모드) -->
+      <div id="filterCohortWrap" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <span class="text-xs font-bold text-slate-500 shrink-0 mr-1 pl-1">학년 선택:</span>
+        <button onclick="setFilterCohort('all')" data-cohort="all" class="cohort-filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-black bg-slate-900 text-white border border-slate-900 shadow-xs whitespace-nowrap">
+          전체 20개 슬라이드
+        </button>
+        <button onclick="setFilterCohort('g3')" data-cohort="g3" class="cohort-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span>현 고3 (내년 재수)</span>
+          <span class="text-[10.5px] text-slate-400 font-medium">5종</span>
+        </button>
+        <button onclick="setFilterCohort('g2')" data-cohort="g2" class="cohort-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <span>현 고2 (내년 고3)</span>
+          <span class="text-[10.5px] text-slate-400 font-medium">5종</span>
+        </button>
+        <button onclick="setFilterCohort('g1')" data-cohort="g1" class="cohort-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>현 고1 (내년 고2)</span>
+          <span class="text-[10.5px] text-slate-400 font-medium">5종</span>
+        </button>
+        <button onclick="setFilterCohort('mid')" data-cohort="mid" class="cohort-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span>현 중학생 (예비고1)</span>
+          <span class="text-[10.5px] text-slate-400 font-medium">5종</span>
+        </button>
+      </div>
+
+      <!-- 3rd Row: 테마별 필터 버튼군 (테마 모드 시 표시) -->
+      <div id="filterThemeWrap" class="hidden flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <span class="text-xs font-bold text-slate-500 shrink-0 mr-1 pl-1">테마 선택:</span>
+        <button onclick="setFilterTheme('all')" data-theme="all" class="theme-filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-black bg-slate-900 text-white border border-slate-900 shadow-xs whitespace-nowrap">
+          전체 테마
+        </button>
+        <button onclick="setFilterTheme('5등급 학점제')" data-theme="5등급 학점제" class="theme-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap">
+          5등급 학점제
+        </button>
+        <button onclick="setFilterTheme('진로선택과목')" data-theme="진로선택과목" class="theme-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap">
+          진로선택과목
+        </button>
+        <button onclick="setFilterTheme('수시')" data-theme="수시" class="theme-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap">
+          수시
+        </button>
+        <button onclick="setFilterTheme('정시')" data-theme="정시" class="theme-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap">
+          정시
+        </button>
+        <button onclick="setFilterTheme('수능 시험')" data-theme="수능 시험" class="theme-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap">
+          수능 시험
+        </button>
+        <button onclick="setFilterTheme('일반/자사고')" data-theme="일반/자사고" class="theme-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap">
+          일반/자사고
+        </button>
+        <button onclick="setFilterTheme('의학계열 입시')" data-theme="의학계열 입시" class="theme-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap">
+          의학계열 입시
+        </button>
+      </div>
+
+      <!-- 4th Row: 실시간 검색 & 카운터 -->
+      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs text-slate-500 font-medium flex items-center gap-1.5">
+          <span>현재 표시 중인 설명회 슬라이드:</span>
+          <span id="slideVisibleCount" class="font-extrabold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md">20</span>
+          <span>개</span>
+        </div>
+
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="slideSearchInput" oninput="handleSlideSearch(this.value)" placeholder="키워드 검색 (예: 13개대, 최저, 자사고, MMI...)" class="w-full pl-9 pr-4 py-1.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-indigo-500 transition-all">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. 설명회 슬라이드 카드 목록 렌더링 컨테이너 -->
+    <div id="slidesContainer" class="space-y-6 sm:space-y-8">
+      <!-- JavaScript로 슬라이드 20종 동적 렌더링 -->
+    </div>
+
+    <!-- 검색 결과 없을 때 Empty State -->
+    <div id="slideEmptyState" class="hidden py-16 text-center bg-white rounded-3xl border border-slate-200">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-sm font-bold text-slate-800">일치하는 설명회 슬라이드가 없습니다.</h3>
+      <p class="text-xs text-slate-500 mt-1">다른 검색어를 입력하시거나 필터를 전체로 변경해 보세요.</p>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-8 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <p class="font-bold text-slate-700">2028학년도 대입 입시설명회 전용 프레젠테이션 & 복사 허브 (v21.0)</p>
+        <p class="mt-0.5">데이터 출처: 오르비 · 수만휘 · 네이버 지식iN · 유튜브(EBSi/프라임랩/유니브클래스) 전수 마이닝</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold flex items-center gap-1 transition-all">
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+          <span>맨 위로</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastNotification" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity">
+    <div class="px-5 py-2.5 rounded-full bg-slate-900/95 text-white text-xs sm:text-[13px] font-bold shadow-2xl flex items-center gap-2 border border-slate-700 backdrop-blur-sm">
+      <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toastMessage">클립보드에 복사되었습니다!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 마스터 슬라이드 데이터셋 탑재
+    const SLIDES_DATA = [
+  {
+    "id": "slide_g3_1",
+    "cohort": "g3",
+    "cohortName": "현 고3 (내년 재수)",
+    "theme": "수능 시험",
+    "slideNum": "SLIDE 01",
+    "title": "2028 바뀐 수능 탐구 80분 신규 응시의 진실과 4주 부트캠프",
+    "headline": "\"탐구 2과목 선택 폐지, 문·이과 전원 통합사회·통합과학 80분 시험… 개념 학습량 35~40% 폭증\"",
+    "kpi": [
+      {
+        "label": "시험 시간 및 문항",
+        "val": "80분 (50문항)",
+        "sub": "통사 25문 + 통과 25문"
+      },
+      {
+        "label": "개념 학습량 순증",
+        "val": "+35 ~ 40%",
+        "sub": "8개 분과 융합"
+      },
+      {
+        "label": "N수생 언급 집중도",
+        "val": "45.5%",
+        "sub": "565건 집중 토론"
+      },
+      {
+        "label": "부트캠프 완성기한",
+        "val": "4주 완성",
+        "sub": "1~2월 조기선행 종료"
+      }
+    ],
+    "dataAnalysis": "오르비·수만휘 1,243건 분석 결과, N수생 불안의 45.5%(565건)가 '통사·통과 신규 응시'에 집중되어 있습니다. 문과는 물리·화학 킬러 노베이스 공포, 이과는 지리·윤리 방대한 암기 부담을 겪고 있습니다. 하지만 고1 8종 교과서 개념을 압축하면 4주 만에 1회독 완성이 가능합니다.",
+    "voice": [
+      "문과 N수생: \"고1 때 이후로 물·화는 쳐다보지도 않았는데 수능에서 봐야 한다니 눈앞이 캄캄합니다.\"",
+      "이과 N수생: \"지리, 윤리, 역사를 언제 다 외우나요. 국수 공부할 시간도 부족한데요.\""
+    ],
+    "speech": "학부모님, 수능이 바뀌어 재수하면 큰일 난다는 불안 마케팅에 절대 속지 마십시오! 통사·통과는 고1 수준의 융합 과목입니다. 우리 학원의 '1~2월 4주 완성 집중 부트캠프'를 통해 국어·수학 정규 진도를 건드리지 않고 주말 3시간 특강으로 2월 말에 1회독을 끝냅니다. 개념을 선점한 N수생에게 오히려 역대급 기회입니다.",
+    "solution": "1~2월 조기선행반 8종 교과서 압축 단권화 포켓북 완독 + 문과 과탐 킬러 클리닉 & 이과 사탐 암기 족보 제공"
+  },
+  {
+    "id": "slide_g3_2",
+    "cohort": "g3",
+    "cohortName": "현 고3 (내년 재수)",
+    "theme": "정시",
+    "slideNum": "SLIDE 02",
+    "title": "2028 정시 상위 15개대 중 13개대 학생부 반영 팩트체크 & 감점 극복법",
+    "headline": "\"수능 100% 선발 사실상 해체(외대·인하대 단 2곳만 유지), 그러나 수능 1문항이 내신 감점을 뒤집는다\"",
+    "kpi": [
+      {
+        "label": "정시 학생부 반영대",
+        "val": "13 / 15개교",
+        "sub": "86.7% 점유"
+      },
+      {
+        "label": "서울대 교과평가",
+        "val": "2단계 40점",
+        "sub": "정성평가 반영"
+      },
+      {
+        "label": "AA vs BB 실질격차",
+        "val": "1.5 ~ 2점",
+        "sub": "수능 1문항 이하"
+      },
+      {
+        "label": "감점 0점권 대학",
+        "val": "중앙대·서강대",
+        "sub": "출결만 10~11% 반영"
+      }
+    ],
+    "dataAnalysis": "서울대(교과 40점), 연세대(서류 100점), 고려대(교과 20%) 등 상위권 대학 정시에서 학생부 반영이 일반화되었습니다. 구 9등급제 N수생의 가장 큰 공포는 '내신 감점으로 정시 탈락'이지만, 서울대 실측 결과 AA와 BB의 실질 감점(1.5~2점)은 수능 표준점수 4점 문항 1개(2~3점)로 완벽히 뒤집힙니다.",
+    "voice": [
+      "수만휘 N수생: \"내신 4등급인데 정시로 서울대나 고려대 쓰면 내신 때문에 떨어지나요?\"",
+      "오르비 입시전문가: \"수능 표점 2점만 더 높으면 내신 감점 완전히 삭제됩니다. 쫄지 마세요.\""
+    ],
+    "speech": "정시에서 15개 대학 중 13개 대학이 학생부를 본다고 하니 N수생 학부모님들의 걱정이 태산입니다. 하지만 데이터의 진실을 보십시오! 서울대 교과평가에서 최고와 최저의 실질 격차는 1.5점 내외입니다. 수능 4점짜리 문제 하나 더 맞히면 내신 불리함은 흔적도 없이 사라집니다. 내신 핑계 대지 말고 수능 점수로 압도하면 됩니다.",
+    "solution": "유형 ① 출결반영(중앙대·서강대) 감점 없이 적극 지원 / 유형 ② 서류정성(서울대·연대) 수능 표점 +3점 여유폭 계산 후 지원"
+  },
+  {
+    "id": "slide_g3_3",
+    "cohort": "g3",
+    "cohortName": "현 고3 (내년 재수)",
+    "theme": "정시",
+    "slideNum": "SLIDE 03",
+    "title": "상위권 현역이 빠져나간 고려대·서강대 일반전형 '빈집털이' 공식",
+    "headline": "\"고려대 교과우수 489명, 서강대 지균 90명 현역 전용 신설… 수능 실전력 강한 N수생의 일반전형 독점\"",
+    "kpi": [
+      {
+        "label": "고대 교과우수(현역)",
+        "val": "489명",
+        "sub": "N수 지원 원천불가"
+      },
+      {
+        "label": "서강대 지균(현역)",
+        "val": "90명",
+        "sub": "졸업예정자 한정"
+      },
+      {
+        "label": "일반전형 N수 파이",
+        "val": "경쟁 완화",
+        "sub": "전교권 현역 이탈"
+      },
+      {
+        "label": "역발상 합격 전략",
+        "val": "빈집털이",
+        "sub": "수능 100% 지배"
+      }
+    ],
+    "dataAnalysis": "2028 전형계획에서 주요 대학들이 정시에서도 '졸업예정자(현역)'만 쓸 수 있는 교과우수 쿼터를 대거 신설했습니다. 이는 N수생에게 악재가 아니라, 내신이 좋은 현역 최상위권이 교과우수로 대거 빠져나가면서 N수생이 집중 응시하는 일반 수능전형의 경쟁 강도가 낮아지는 역설적 호재입니다.",
+    "voice": [
+      "오르비 수험생: \"고대 정시 교과우수 생기면 일반전형 컷 내려가는 거 맞나요?\"",
+      "재종학원 소장: \"현역 상위권이 교과우수로 분산되므로 일반전형은 수능 깡패 N수생들의 독무대입니다.\""
+    ],
+    "speech": "고려대가 정시에서 489명을 현역 전용으로 뽑는다고 N수생을 차별한다고 불평할 필요가 없습니다. 전교 1~2등 현역들이 전부 그쪽으로 빠져나갑니다! 그렇다면 수능 실전력이 압도적인 우리 N수생들은 일반전형에서 전교권 현역 없이 훨씬 수월하게 합격증을 휩쓸어 담을 수 있습니다. 이것이 데이터가 보여주는 최고의 빈집털이 전략입니다.",
+    "solution": "현역 쿼터 전형으로 인한 상위권 분산 효과를 노려 수능 지배 일반전형(수능 100%) 집중 타겟팅"
+  },
+  {
+    "id": "slide_g3_4",
+    "cohort": "g3",
+    "cohortName": "현 고3 (내년 재수)",
+    "theme": "수능 시험",
+    "slideNum": "SLIDE 04",
+    "title": "심화수학(미적Ⅱ·기하) 제외에 따른 공통수학 60:40 준킬러 타임어택",
+    "headline": "\"초고난도 킬러 문항 실종, 4점 준킬러 7~8개 대량 배치로 100분 타임어택 극대화… 실수 방지가 등급 가른다\"",
+    "kpi": [
+      {
+        "label": "수학 출제 범위",
+        "val": "대수·미적Ⅰ·확통",
+        "sub": "문이과 공통 출제"
+      },
+      {
+        "label": "준킬러 문항 수",
+        "val": "7 ~ 8문항",
+        "sub": "촘촘한 중상 난이도"
+      },
+      {
+        "label": "60:40 황금 룰",
+        "val": "60분 27문 컷",
+        "sub": "남은 40분 검토 루틴"
+      },
+      {
+        "label": "만점자 급증 리스크",
+        "val": "실수 = 2등급",
+        "sub": "무결점 풀이 필수"
+      }
+    ],
+    "dataAnalysis": "심화수학(미적분Ⅱ, 기하)이 제외되면서 출제 범위가 좁아졌습니다. 평가원은 변별력을 확보하기 위해 초고난도 1~2문제 대신, 4점짜리 준킬러 문항을 대량 배치하여 시험 시간(100분)의 타임어택을 유도합니다. 1문항 계산 실수로 등급이 추락하는 구조이므로 60분 컷 무결점 루틴이 생명입니다.",
+    "voice": [
+      "수만휘 이과생: \"심화수학 빠지면 만점자 쏟아져서 한 문제 삐끗하면 2등급 추락하는 거 아닌가요?\"",
+      "대치동 강사: \"킬러가 없어진 대신 4점 준킬러가 빡빡해서 시간 부족으로 멘탈 털리는 학생 많을 겁니다.\""
+    ],
+    "speech": "쉬워진 수학? 천만의 말씀입니다! 킬러가 없어진 대신 4점 준킬러가 촘촘하게 깔려 100분이 눈 깜짝할 사이에 지나갑니다. 한 문제 계산 실수로 1등급에서 2등급으로 떨어집니다. 그래서 우리 학원은 60분 안에 27문항을 완벽히 끝내고, 남은 40분 동안 신유형 해결과 계산 2회 검토를 마치는 'Zero-Defect 무결점 훈련'을 진행합니다.",
+    "solution": "100분 시험을 60분(기본 27문항 풀이) + 40분(신유형 3문항 및 오답 2회 검산)으로 분할 체화"
+  },
+  {
+    "id": "slide_g3_5",
+    "cohort": "g3",
+    "cohortName": "현 고3 (내년 재수)",
+    "theme": "의학계열 입시",
+    "slideNum": "SLIDE 05",
+    "title": "2028 의대 입시 정시 MMI 면접(20점) 도입 & 과탐 가산점 폐지",
+    "headline": "\"서울대 의대 정시 [수능 60 + 교과 20 + MMI 면접 20], 과탐 가산점 폐지로 통사·통과 무결점 만점 필수\"",
+    "kpi": [
+      {
+        "label": "서울대 의대 면접",
+        "val": "정시 20점",
+        "sub": "MMI 심층 면접"
+      },
+      {
+        "label": "과탐 가산점",
+        "val": "전면 폐지",
+        "sub": "공통 통사·통과 필수"
+      },
+      {
+        "label": "의대 수시 1등급컷",
+        "val": "1.12 선",
+        "sub": "5등급제 기준"
+      },
+      {
+        "label": "합격의 1차 관문",
+        "val": "탐구 만점",
+        "sub": "선택과목 유불리 소멸"
+      }
+    ],
+    "dataAnalysis": "2028 의대 정시에서는 수능 100% 선발이 사라집니다. 서울대 의대가 정시에서 MMI 면접 20점과 교과 20점을 반영하고, 연세대·고려대도 서류 정성평가를 도입합니다. 또한 과탐 가산점이 사라지므로 통합사회·통합과학 80분 시험 만점 확보가 의대 1차 기본 관문입니다.",
+    "voice": [
+      "오르비 의대 지망생: \"의대 정시에서 MMI 면접 20점이면 면접으로 뒤집히는 경우 꽤 나오겠네요.\"",
+      "입시연구소: \"의대 수시 컷 1.12 극상위권 유지 속에서 정시 면접 대비가 최종 당락 가릅니다.\""
+    ],
+    "speech": "2028 의대 입시는 수능 점수만 좋다고 붙는 시대가 끝났습니다. 서울대 의대 정시에서 면접이 20점입니다! 수능 100점 맞아도 MMI 상황 면접에서 버벅대면 탈락합니다. 또한 과탐 가산점이 없기 때문에 통합사회·통합과학에서 단 1점도 깎이지 않는 무결점 만점을 기본으로 깔고, MMI 심층 면접 시뮬레이션을 병행해야 의대 합격증을 쥡니다.",
+    "solution": "통사·통과 실전 모의 10회분 만점 확보 훈련 + 주 1회 의대 MMI 상황 딜레마 구술 시뮬레이션 가동"
+  },
+  {
+    "id": "slide_g2_1",
+    "cohort": "g2",
+    "cohortName": "현 고2 (내년 고3)",
+    "theme": "수능 시험",
+    "slideNum": "SLIDE 06",
+    "title": "2027 수능 마지막 9등급 배수진: \"재수하면 통사·통과 신규 직격탄\"",
+    "headline": "\"현행 선택형 수능의 마지막 기차 세대(08년생), 재수 시 전면 개편 수능 부담으로 현역 정시 승부 필수\"",
+    "kpi": [
+      {
+        "label": "현행 수능 막차",
+        "val": "2027학년도",
+        "sub": "9등급 체제 마지막"
+      },
+      {
+        "label": "재수 시 추가 부담",
+        "val": "통사·통과 필수",
+        "sub": "학습량 40% 증가"
+      },
+      {
+        "label": "재수 기숙 입소율",
+        "val": "역대 최고",
+        "sub": "배수진 심리 극대화"
+      },
+      {
+        "label": "국수영 조기 완성",
+        "val": "겨울방학 8주",
+        "sub": "고2 겨울이 승부처"
+      }
+    ],
+    "dataAnalysis": "08년생 고2 학생들의 가장 큰 심리적 압박은 '재수 리스크'입니다. 재수할 경우 2028 통합수능(통사·통과 신규 학습, 심화수학 제외, 정시 학생부 반영 13개대)이라는 선례 없는 개편을 정면으로 맞아야 하므로, 2027 수능 현역에서 무조건 끝내야 한다는 배수진 심리가 형성되어 있습니다.",
+    "voice": [
+      "수만휘 고2: \"재수하면 개편 수능 봐야 해서 무조건 내년에 대학 가야 합니다. 너무 불안해요.\"",
+      "학부모: \"재수 리스크 없애려면 이번 고2 겨울방학에 수능 진도를 완전히 끝내놔야겠죠?\""
+    ],
+    "speech": "학부모님, 현 고2 학생들은 현행 9등급 수능의 마지막 열차를 타고 있습니다. 재수하면 2028 개편 수능으로 넘어가 통사·통과를 처음부터 다시 배워야 합니다. 그렇기 때문에 이번 고2 겨울방학 8주 동안 국어·수학 수능 진도를 파이널 수준으로 조기 완성하여 2027 현역 정시에서 승부를 끝내는 완벽한 배수진을 쳐야 합니다.",
+    "solution": "고2 겨울방학 국·영·수 기출 3회독 조기 완료 + 3월 학평 전과목 1등급 목표 몰입 타임테이블 가동"
+  },
+  {
+    "id": "slide_g2_2",
+    "cohort": "g2",
+    "cohortName": "현 고2 (내년 고3)",
+    "theme": "수능 시험",
+    "slideNum": "SLIDE 07",
+    "title": "탐구 사탐런 열풍 분석과 과탐 1~2등급 컷 왜곡 대응책",
+    "headline": "\"자연계열 중하위권 사탐 대거 이탈로 과탐 응시자 급감… 목표 대학 과탐 가산점(3~5%) 정밀 대조 필수\"",
+    "kpi": [
+      {
+        "label": "사탐런 비율",
+        "val": "자연계 20%+",
+        "sub": "사탐 응시 급증"
+      },
+      {
+        "label": "과탐 1등급 컷",
+        "val": "극도로 상승",
+        "sub": "응시 모수 축소"
+      },
+      {
+        "label": "주요대 과탐 가산점",
+        "val": "3 ~ 5%",
+        "sub": "변환표준점수 반영"
+      },
+      {
+        "label": "사탐런 실행 기준",
+        "val": "과탐 3등급 이하",
+        "sub": "1~2등급은 유지 권장"
+      }
+    ],
+    "dataAnalysis": "자연계열 학생들의 사탐 교차지원(사탐런)이 확산되면서 과탐 응시 모수가 줄어 과탐 1~2등급 확보가 매우 빡빡해졌습니다. 하지만 상위권 자연계열 대학은 과탐 응시자에게 3~5% 가산점을 부여하거나 변환표준점수에서 우대를 주므로, 무작정 사탐런을 감행하면 최상위권 공대 지원이 차단될 수 있습니다.",
+    "voice": [
+      "오르비 고2: \"물리 3등급인데 사탐런 하는 게 맞을까요? 과탐 가산점 3%면 극복 가능한가요?\"",
+      "컨설팅 소장: \"목표 대학이 연고대 이상 공대라면 과탐을 유지하고, 중위권 대학 지망이면 사탐런이 유리합니다.\""
+    ],
+    "speech": "요즘 고2 사이에서 사탐런이 유행처럼 번지고 있습니다. 하지만 무턱대고 따라 하면 큰일 납니다! 과탐 3등급 이하 학생에게는 사탐런이 표준점수 구원투수가 될 수 있지만, 주요 상위권 공대는 과탐 가산점 3~5%를 줍니다. 목표 대학의 가산점 테이블을 정밀하게 대조한 뒤에 사탐런 여부를 결정해야 피를 보지 않습니다.",
+    "solution": "목표 대학 가산점 여부 시뮬레이션: SKY/메디컬 목표는 과탐 유지 / 중상위권 인서울 목표는 사탐런 고려"
+  },
+  {
+    "id": "slide_g2_3",
+    "cohort": "g2",
+    "cohortName": "현 고2 (내년 고3)",
+    "theme": "수시",
+    "slideNum": "SLIDE 08",
+    "title": "납치 방지 & 재수 차단을 위한 수시 2:4 포트폴리오 전략",
+    "headline": "\"재수를 피하려다 하향 지원 납치되는 비극 방지… 안정 2장 + 소신/적정 4장의 황금 배분 공식\"",
+    "kpi": [
+      {
+        "label": "수시 6장 배분",
+        "val": "2안정 + 4소신",
+        "sub": "재수방지·납치방지"
+      },
+      {
+        "label": "고2 2학기 내신",
+        "val": "분기점 확정",
+        "sub": "학종 vs 수능 노선"
+      },
+      {
+        "label": "수능 최저 충족률",
+        "val": "합격의 80%",
+        "sub": "실질 경쟁률 1/3 하락"
+      },
+      {
+        "label": "정시 40% 백업",
+        "val": "2.1만 명 선발",
+        "sub": "정시 안전망 구축"
+      }
+    ],
+    "dataAnalysis": "재수를 극도로 두려워하는 현 고2 수험생들이 흔히 범하는 실수가 수시 6장을 전부 하향 안정으로 써서 9월 수능 대박 후 수시 납치를 당하는 것입니다. 안정 2장(수능 최저 높은 교과)과 소신/적정 4장(학종 및 상향)으로 포트폴리오를 분산해야 재수 리스크와 납치 리스크를 동시에 막을 수 있습니다.",
+    "voice": [
+      "수만휘 학부모: \"재수하면 안 되니까 수시로 다 낮춰 써야 할까요? 만약 수능 잘 나오면 어쩌죠?\"",
+      "진학상담 교사: \"수능 최저가 걸려 있는 전형을 적절히 섞어야 수시 납치를 방지할 수 있습니다.\""
+    ],
+    "speech": "재수하기 싫다고 수시 원서를 6장 다 낮춰 쓰면 수능 시험장에 들어가지도 못하고 납치당합니다! 가장 과학적인 수시 포트폴리오는 '안정 2장 + 소신 4장'입니다. 특히 수능 최저학력기준이 높게 걸려 있는 안정 카드를 쓰면, 수능 점수가 잘 나왔을 때 정시로 더 높은 대학을 노릴 수 있는 완벽한 탈출구가 생깁니다.",
+    "solution": "수능 최저가 높은 교과전형 2장(안전망) + 목표 학과 학종/논술 4장(상향) 균형 배치"
+  },
+  {
+    "id": "slide_g2_4",
+    "cohort": "g2",
+    "cohortName": "현 고2 (내년 고3)",
+    "theme": "수능 시험",
+    "slideNum": "SLIDE 09",
+    "title": "2027 수능 1등급 확보를 위한 고2 겨울방학 8주 국·영·수 몰입 루틴",
+    "headline": "\"3월 학평 성적이 수능까지 간다는 법칙을 깨라… 겨울방학 8주 주 60시간 순공 타임테이블\"",
+    "kpi": [
+      {
+        "label": "겨울방학 골든타임",
+        "val": "8주 (56일)",
+        "sub": "대입 승패 가름"
+      },
+      {
+        "label": "주당 순공 시간",
+        "val": "60시간 목표",
+        "sub": "자기주도 몰입"
+      },
+      {
+        "label": "국어 독서 킬러",
+        "val": "매일 3지문",
+        "sub": "구조 독해 체화"
+      },
+      {
+        "label": "수학 기출 3회독",
+        "val": "수Ⅰ·수Ⅱ·선택",
+        "sub": "4점 기출 정복"
+      }
+    ],
+    "dataAnalysis": "고2 겨울방학은 수험생 인생에서 순공 시간을 가장 많이 확보할 수 있는 단 한 번의 황금기입니다. 3월 모의고사 전까지 국어 문학·독서 기출 분석과 수학 수Ⅰ/수Ⅱ 4점 기출 3회독이 끝나지 않으면 고3 진학 후 내신과 수시 준비에 쫓겨 수능 공부 시간이 완전히 사라집니다.",
+    "voice": [
+      "오르비 선배: \"고2 겨울방학 때 수학 4점 기출 다 못 끝내면 고3 올라가서 정시 절대 못 올립니다.\"",
+      "기숙학원 원장: \"겨울방학 8주 동안 아침 8시부터 밤 10시까지 순공 60시간을 채운 학생이 수능 1등급을 땁니다.\""
+    ],
+    "speech": "학부모님, 고3 올라가서 열심히 하겠다는 말은 거짓말입니다. 고3 1학기는 내신과 생기부 챙기느라 수능 공부할 시간이 없습니다. 이번 고2 겨울방학 8주가 수능 성적의 90%를 결정합니다. 아침 8시부터 밤 10시까지 주 60시간 순공을 채워 수학 기출 3회독을 끝내야 3월 학평 1등급과 2027 수능 피날레를 완성할 수 있습니다.",
+    "solution": "오전: 국어 독서 3지문+문학 4세트 / 오후: 수학 수Ⅰ·수Ⅱ 4점 기출 / 저녁: 과탐/사탐 개념 1회독 완독"
+  },
+  {
+    "id": "slide_g2_5",
+    "cohort": "g2",
+    "cohortName": "현 고2 (내년 고3)",
+    "theme": "의학계열 입시",
+    "slideNum": "SLIDE 10",
+    "title": "의대 정원 증원 안착 후 실질 합격선 분석과 정시 40% 돌파",
+    "headline": "\"상위 15개대 정시 40% 유지 기조 속, 의약학계열 입결 변동과 정시 수능 중심 선발선 실측\"",
+    "kpi": [
+      {
+        "label": "정시 40% 유지인원",
+        "val": "2.1만 명",
+        "sub": "상위 15개대"
+      },
+      {
+        "label": "9평 국어 최고표점",
+        "val": "144점",
+        "sub": "불국어 변별력"
+      },
+      {
+        "label": "9평 수학 최고표점",
+        "val": "137점",
+        "sub": "표점 7점 격차"
+      },
+      {
+        "label": "의대 합격 정시라인",
+        "val": "상위 0.8%",
+        "sub": "수능 중심 선발"
+      }
+    ],
+    "dataAnalysis": "의대 증원 2년차인 2027 대입에서는 증원 효과가 입결에 정착되면서 지역인재 수시 컷이 소폭 완화(1.28~1.35)되는 반면, 수도권 및 정시 의대 경쟁은 여전히 치열합니다. 특히 9평 실채점 결과 국어 표점(144점)이 수학(137점)을 압도하면서 국어 과목이 의약학계열 정시 합격의 최종 키가 되었습니다.",
+    "voice": [
+      "수만휘 의대반: \"의대 증원돼도 정시 의대는 국어 만점 안 나오면 힘들다는데 사실인가요?\"",
+      "입시메카 실측: \"국어 1등급 컷 130점대 유지 속에서 국어 표준점수 4점이 의대 합불을 가릅니다.\""
+    ],
+    "speech": "의대 정원이 늘어났다고 해서 쉬워진 것은 아닙니다! 지방 지역인재 전형은 수시 문턱이 조금 낮아졌지만, 수도권 의대와 정시 의대는 여전히 피 튀기는 전쟁입니다. 특히 9월 모평에서 보셨듯이 국어 표준점수가 144점까지 치솟으며 국어가 의대 당락의 최종 칼자루를 쥐었습니다. 수학 만점은 기본이고 국어 비문학을 뚫어야 의대에 합격합니다.",
+    "solution": "의대 정시 합격을 위한 국어 비문학 LEET 기출 심화 분석 + 수학 실전 75분 컷 훈련"
+  },
+  {
+    "id": "slide_g1_1",
+    "cohort": "g1",
+    "cohortName": "현 고1 (내년 고2)",
+    "theme": "5등급 학점제",
+    "slideNum": "SLIDE 11",
+    "title": "내신 5등급제 1등급 10%의 허와 실: \"전교권 동점자 속출과 2.4등급 추락 실측\"",
+    "headline": "\"9등급제 1등급(4%) 대비 2.5배 급증… 전교 20~25명이 전부 1등급, 중학 올A가 고1에서 2~3등급으로 갈리는 진실\"",
+    "kpi": [
+      {
+        "label": "5등급 1등급 비율",
+        "val": "10.0%",
+        "sub": "상위 10%까지"
+      },
+      {
+        "label": "전과목 1등급 실측치",
+        "val": "1.1%",
+        "sub": "42만 명 중 4,588명"
+      },
+      {
+        "label": "고1 첫 시험 추락선",
+        "val": "2.4등급",
+        "sub": "중학 올A 기준"
+      },
+      {
+        "label": "내신 변별력",
+        "val": "사실상 상실",
+        "sub": "동점자 대량 발생"
+      }
+    ],
+    "dataAnalysis": "2028 개편의 가장 큰 착시는 '1등급이 10%니까 내신 따기 쉬워졌다'는 착각입니다. 300명 학교에서 전교 30등까지 전부 1등급을 받으므로 대학은 내신 등급만으로 학생을 선별할 수 없습니다. 또한 전국 42만 명 실측 결과 전 과목 1등급은 1.1%에 불과하며, 중학 올A 학생의 70%가 2~3등급으로 추락합니다.",
+    "voice": [
+      "유튜브 댓글: \"대치동 거주 내신 3등급 09년생인데 대학 어디 갈 수 있나요?\"",
+      "수만휘 학부모: \"중학교 땐 전부 A였는데 고1 첫 시험 보고 2등급 후반 나와서 집안이 뒤집혔습니다.\""
+    ],
+    "speech": "학부모님, 1등급이 10%로 늘어났다고 좋아하셨습니까? 전교 1등부터 30등까지 성적표에 찍힌 숫자가 똑같습니다! 대학이 이 성적표를 보고 학생을 뽑을 수 있겠습니까? 내신 숫자의 변별력은 끝났습니다. 게다가 전국 실측을 해보니 전 과목 1등급은 1.1%밖에 안 됩니다. 1등급 10%라는 착시에서 벗어나 과목 위계와 수능 최저를 챙겨야 합격합니다.",
+    "solution": "내신 1등급은 기본 유지하되, 감점 방지를 위한 수행평가 무결점 관리 + 수능 최저 1등급 조기 병행"
+  },
+  {
+    "id": "slide_g1_2",
+    "cohort": "g1",
+    "cohortName": "현 고1 (내년 고2)",
+    "theme": "수시",
+    "slideNum": "SLIDE 12",
+    "title": "대학의 내신 무력화 대응: \"수능 최저학력기준(3합5)이 당락을 가른다\"",
+    "headline": "\"내신 1등급은 기본 입장권일 뿐… 일반고 내신 1.0을 받고도 수능 최저 미달로 수시 6탈하는 대참사 방지\"",
+    "kpi": [
+      {
+        "label": "수시 최저 강화",
+        "val": "3합 5 / 4합 5",
+        "sub": "주요대 교과전형"
+      },
+      {
+        "label": "일반고 1.0 탈락률",
+        "val": "65% 이상",
+        "sub": "수능 최저 미달"
+      },
+      {
+        "label": "실질 경쟁률",
+        "val": "1/3로 급락",
+        "sub": "최저 충족자 기준"
+      },
+      {
+        "label": "수시의 본질",
+        "val": "수능 최저",
+        "sub": "합격증의 열쇠"
+      }
+    ],
+    "dataAnalysis": "대학들은 5등급제 내신 동점자를 거르기 위해 수시 교과전형에서 수능 최저학력기준을 대폭 강화하고 있습니다. 일반고에서 전교 1등(내신 1.0)을 해도 3합 5나 4합 5를 맞추지 못하면 전원 불합격 처리됩니다. 반대로 수능 최저를 맞추는 순간 실질 경쟁률이 15:1에서 3:1로 급락합니다.",
+    "voice": [
+      "프라임랩 영상: \"일반고 가서 내신 1.0 따도 이거 못 맞추면 무조건 광탈입니다.\"",
+      "수만휘 학생: \"내신 1.0인데 모의고사 3~4등급 나와서 최저 맞출 수 있을지 너무 불안해요.\""
+    ],
+    "speech": "일반고 가서 내신 1.0 따면 서울대 간다고요? 수능 최저 3합 5 못 맞추면 원서 접수비만 날리고 6장 다 떨어집니다! 내신 1등급은 시험장에 들어갈 수 있는 입장권일 뿐, 합격증을 쥐어주는 것은 오직 수능 최저입니다. 고1 때부터 주말에 수능 최저 1등급 훈련을 병행하지 않으면 3학년 때 피눈물을 흘리게 됩니다.",
+    "solution": "주말 수능 최저 타임어택반 가동: 국·영·수·탐 중 확실한 1등급 3개 영역 조기 확정 훈련"
+  },
+  {
+    "id": "slide_g1_3",
+    "cohort": "g1",
+    "cohortName": "현 고1 (내년 고2)",
+    "theme": "진로선택과목",
+    "slideNum": "SLIDE 13",
+    "title": "고교학점제 선택과목 위계(미적Ⅱ·기하·물화생지Ⅱ)와 학종 세특",
+    "headline": "\"공대 가면서 물리학Ⅱ 피하면 서류 광탈… 진로선택 성취도 A 확보와 '진로 정체성 1줄 공식'\"",
+    "kpi": [
+      {
+        "label": "서울대 핵심권장",
+        "val": "물Ⅱ·미적Ⅱ",
+        "sub": "이공계열 필수"
+      },
+      {
+        "label": "성취도 A 환산",
+        "val": "1등급 보정",
+        "sub": "주요대 절대평가"
+      },
+      {
+        "label": "학종 서류 비중",
+        "val": "39.2% 점유",
+        "sub": "15개대 선발 1위"
+      },
+      {
+        "label": "세특 1줄 공식",
+        "val": "합격의 열쇠",
+        "sub": "진로 정체성 증명"
+      }
+    ],
+    "dataAnalysis": "고교학점제에서 대학 입학사정관이 가장 눈여겨보는 것은 '학생이 쉬운 과목으로 도망쳤는가, 어렵더라도 전공에 필요한 위계 과목을 이수했는가'입니다. 공대 지망생이 물리학Ⅱ나 기하를 이수하지 않으면 학종 서류평가에서 최하 등급을 받습니다. 진로선택 성취도 A 확보와 세특 1줄 공식이 필수입니다.",
+    "voice": [
+      "수만휘 고1: \"진로과목 성취도 A 받으면 대학교에서 1등급으로 쳐주나요?\"",
+      "입학사정관: \"어려운 물리학Ⅱ를 이수하고 B를 받은 학생이 쉬운 과목 A 받은 학생보다 높은 평가를 받습니다.\""
+    ],
+    "speech": "학부모님, 편한 과목만 골라 들으면 대입 망합니다! 기계공학과 간다는 아이가 내신 깎일까 봐 물리학Ⅱ 안 듣고 생활과학 들으면 서울대 사정관이 바로 탈락시킵니다. 전공에 맞는 위계 과목(미적Ⅱ, 기하, 물화생지Ⅱ)을 정면 돌파하여 성취도 A를 따고, 세특에 '내 아이만의 진로 정체성 1줄 공식'을 박아 넣어야 학종 문이 열립니다.",
+    "solution": "목표 학과별 필수 권장 과목표 대조 이수 + 교과 세특에 탐구 질문-실험-결론을 담은 1줄 공식 기재"
+  },
+  {
+    "id": "slide_g1_4",
+    "cohort": "g1",
+    "cohortName": "현 고1 (내년 고2)",
+    "theme": "5등급 학점제",
+    "slideNum": "SLIDE 14",
+    "title": "고1 겨울방학 브릿지: 고2 내신과 수능 최저를 동시에 잡는 8주 로드맵",
+    "headline": "\"고2 진로선택과목 절대평가 A 선점 + 공통수학 준킬러 훈련으로 고2 성적 폭등 유도\"",
+    "kpi": [
+      {
+        "label": "겨울방학 골든타임",
+        "val": "8주 완주",
+        "sub": "고2 내신 성패"
+      },
+      {
+        "label": "수학 선행 범위",
+        "val": "대수·미적Ⅰ",
+        "sub": "공통수학 심화"
+      },
+      {
+        "label": "과탐/사탐 개념",
+        "val": "진로선택 1과목",
+        "sub": "물Ⅰ/화Ⅰ 완독"
+      },
+      {
+        "label": "수능 최저 완성",
+        "val": "영어·국어 1등급",
+        "sub": "안전 최저 확보"
+      }
+    ],
+    "dataAnalysis": "고1 겨울방학은 1학년 내신 결과를 바탕으로 학종 유지 여부와 정시/수능 최저 노선을 확정하는 브릿지 기간입니다. 고2 때 본격화되는 일반선택/진로선택 과목(수학 대수, 미적Ⅰ, 과탐)의 개념 선행이 이뤄지지 않으면 고2 1학기 내신 시험에서 상위권 유지가 불가능합니다.",
+    "voice": [
+      "오르비 선배: \"고1 겨울방학 때 미적분Ⅰ 개념 2회독 안 해놓으면 고2 1학기 중간고사 때 멘붕 옵니다.\"",
+      "대치동 학원장: \"겨울방학 8주 동안 영어 1등급을 안정권으로 만들어놔야 고2 때 수학에 몰입할 수 있습니다.\""
+    ],
+    "speech": "고1 겨울방학은 고등학교 3년 중 가장 중요한 브릿지입니다. 고1 성적이 기대에 못 미쳤더라도 고2 진로선택 과목에서 성취도 A를 싹쓸이하고 수학 대수·미적Ⅰ 심화를 끝내놓으면 얼마든지 역전할 수 있습니다. 이번 방학 8주 동안 영어 1등급을 확실히 못 박고 수학 준킬러 훈련을 마쳐야 고2 때 치고 올라갈 수 있습니다.",
+    "solution": "영어 절대평가 95점 고정화 + 수학 대수·미적Ⅰ 2회독 + 진로선택 핵심 2과목 개념 선행 완결"
+  },
+  {
+    "id": "slide_g1_5",
+    "cohort": "g1",
+    "cohortName": "현 고1 (내년 고2)",
+    "theme": "수능 시험",
+    "slideNum": "SLIDE 15",
+    "title": "평가원 2028 통합사회·통합과학 예시문항 해부: 단순 암기 0%, 다학제 융합 준킬러",
+    "headline": "\"국어 비문학급 긴 제시문, 기체 부피와 호흡률 융합 해석… 기출 없는 수능을 꿰뚫는 쌍둥이 모의고사\"",
+    "kpi": [
+      {
+        "label": "단순 암기형 문항",
+        "val": "0%",
+        "sub": "중학 지식 배제"
+      },
+      {
+        "label": "자료 해석 융합형",
+        "val": "85% 이상",
+        "sub": "실험 가설 검증"
+      },
+      {
+        "label": "시험 시간 대비",
+        "val": "1문항당 1.6분",
+        "sub": "타임어택 발생"
+      },
+      {
+        "label": "실전 훈련 솔루션",
+        "val": "쌍둥이 10회",
+        "sub": "예시문항 1:1 모사"
+      }
+    ],
+    "dataAnalysis": "평가원이 공개한 2028 예시문항 분석 결과, 과거처럼 단편 지식을 묻는 문제는 단 1문항도 출제되지 않았습니다. 물리·화학의 기체 법칙과 생명과학의 세포 호흡 그래프를 융합 해석하거나, 지리적 기후와 경제적 무역 선택을 세트로 엮은 고난도 문항이 다수 포진되어 있습니다.",
+    "voice": [
+      "수만휘 고1: \"9모 통사 25번 그래프 문제 베트남/탄자니아 오류 논란 있을 정도로 자료 해석 까다로웠어요.\"",
+      "EBS 강사진: \"교과서 암기로는 3등급도 어렵습니다. 도표와 그래프 분석력을 키워야 1등급 나옵니다.\""
+    ],
+    "speech": "평가원이 공개한 예시문항을 보셨습니까? 교과서 달달 외워서 풀 수 있는 문제가 하나도 없습니다! 국어 비문학 지문처럼 긴 글을 읽고 화학 반응식과 생명 그래프를 동시에 해석해야 답이 나옵니다. 기출문제가 없다고 두려워하지 마십시오. 평가원 출제 논리를 1:1 모사한 '쌍둥이 모의고사 10회분' 실전 훈련으로 융합형 준킬러를 완벽하게 정복할 수 있습니다.",
+    "solution": "평가원 예시문항 논리 기반 주 1회 융합형 실전 모의고사 + 도표·그래프 데이터 해석 클리닉 운영"
+  },
+  {
+    "id": "slide_mid_1",
+    "cohort": "mid",
+    "cohortName": "현 중학생 (예비고1)",
+    "theme": "일반/자사고",
+    "slideNum": "SLIDE 16",
+    "title": "5등급제 시대 특목·자사고 vs 전략적 일반고 실리 비교 진단",
+    "headline": "\"자사고 1등급 10% 확대의 기회 vs 3~4등급(상위 66%) 추락 시 수시 카드 소멸 위험… 심화 상위 5% 판별법\"",
+    "kpi": [
+      {
+        "label": "자사고 1등급 문턱",
+        "val": "10.0%",
+        "sub": "과거 4% 대비 완화"
+      },
+      {
+        "label": "자사고 추락 위험선",
+        "val": "3~4등급",
+        "sub": "상위 66% 구간"
+      },
+      {
+        "label": "자사고 적합 기준",
+        "val": "심화 상위 5%",
+        "sub": "수학 킬러 해결력"
+      },
+      {
+        "label": "일반고 1.0 선점",
+        "val": "수시 프리패스",
+        "sub": "수능 최저 결합"
+      }
+    ],
+    "dataAnalysis": "5등급제로 1등급이 10%까지 늘어나 특목·자사고의 내신 부담이 줄어든 것은 사실입니다. 하지만 자사고에서 1~2등급(상위 34%) 안에 들지 못하고 3~4등급으로 밀리면 주요 15개대 수시 지원이 불가능해집니다. 수학·과학 심화 문제해결력이 상위 5% 이내인 학생만 자사고를 가고, 성실 암기형은 일반고 1.0 선점이 유리합니다.",
+    "voice": [
+      "로물콘 학부모: \"중학교 올A인데 외대부고나 상산고 보내도 될까요? 아니면 일반고 가서 1등급 딸까요?\"",
+      "입시컨설팅: \"중학 올A는 상위 30%입니다. 자사고 가면 3~4등급 받고 정시로 밀려날 확률 70%입니다.\""
+    ],
+    "speech": "학부모님, 고교 선택이 대입의 절반을 결정합니다! 5등급제로 자사고 가기 좋아졌다고 무턱대고 보냈다가 전교 100등 밖으로 밀리면 수시 6장 다 날아갑니다. 중학교 때 올A 맞았다고 자사고 가면 큰코다칩니다. 수학 심화 킬러를 스스로 풀어내는 상위 5% 아이만 자사고를 보내시고, 성실하고 꼼꼼한 아이는 전략적으로 일반고 가서 1등급을 싹쓸이하는 것이 SKY 진학의 지름길입니다.",
+    "solution": "학생 성향 진단: 킬러 문제해결형 -> 자사고 추천 / 꼼꼼한 지필관리형 -> 전략적 일반고 1.0 선점 추천"
+  },
+  {
+    "id": "slide_mid_2",
+    "cohort": "mid",
+    "cohortName": "현 중학생 (예비고1)",
+    "theme": "5등급 학점제",
+    "slideNum": "SLIDE 17",
+    "title": "중3 겨울방학 골든타임: 공통수학 1·2 심화 선행 + 통사·통과 1회독 완벽 종료",
+    "headline": "\"고1 1학기 지필고사가 3년 대입의 70%를 결정한다… 중3 겨울방학 8주 필수 완성 과제\"",
+    "kpi": [
+      {
+        "label": "고1 내신 영향력",
+        "val": "대입의 70%",
+        "sub": "첫인상 및 멘탈"
+      },
+      {
+        "label": "공통수학 선행",
+        "val": "공수 1·2 심화",
+        "sub": "블랙라벨/일품급"
+      },
+      {
+        "label": "통사·통과 완독",
+        "val": "1회독 완결",
+        "sub": "교과서 개념 단권화"
+      },
+      {
+        "label": "겨울방학 순공",
+        "val": "주 50시간",
+        "sub": "자기주도 습관"
+      }
+    ],
+    "dataAnalysis": "중3 겨울방학은 고등학교 3년의 승패를 결정하는 절대적 골든타임입니다. 고1 첫 중간고사에서 1등급을 받지 못하면 수시 학생부 관리에 대한 동기부여가 급격히 꺾입니다. 공통수학 1·2 심화 선행과 통합사회·통합과학 1회독이 2월 말까지 끝나야 3월 입학 후 내신 경쟁에서 살아남습니다.",
+    "voice": [
+      "진학티비: \"중3 겨울방학에 공통수학 1, 2 제대로 안 떼고 입학하면 1학기 중간고사 끝나고 바로 수포자 됩니다.\"",
+      "선배 조언: \"통합과학 1회독 안 하고 들어갔다가 1등급 10% 안에 못 들어서 2등급 받고 울었습니다.\""
+    ],
+    "speech": "중3 겨울방학 8주가 아이의 3년을 결정합니다! 3월에 고등학교 입학해서 공부하겠다는 생각은 착각입니다. 입학하자마자 4월 말에 첫 중간고사를 봅니다. 거기서 1등급을 찍어야 3년 내내 수시 우등생으로 달릴 수 있습니다. 이번 겨울방학 동안 공통수학 1·2 심화 선행과 통합사회·통합과학 1회독을 무조건 끝내야 합니다.",
+    "solution": "중3 12~2월 8주 로드맵: 공통수학 1·2 일품/블랙라벨 정복 + 통사·통과 8종 교과서 개념 단권화 종료"
+  },
+  {
+    "id": "slide_mid_3",
+    "cohort": "mid",
+    "cohortName": "현 중학생 (예비고1)",
+    "theme": "5등급 학점제",
+    "slideNum": "SLIDE 18",
+    "title": "중학 올A의 치명적 착시: \"자사고 진학 후 3~4등급 추락 시 수시 카드 소멸 위험\"",
+    "headline": "\"중학교 절대평가 A는 상위 20~30%… 고등학교 상대평가에서는 3~4등급(상위 66%)으로 밀리는 성적표의 비밀\"",
+    "kpi": [
+      {
+        "label": "중학 A등급 비율",
+        "val": "상위 20~30%",
+        "sub": "절대평가 착시"
+      },
+      {
+        "label": "고교 3등급 구간",
+        "val": "상위 34 ~ 66%",
+        "sub": "상대평가 충격"
+      },
+      {
+        "label": "수시 지원 불가선",
+        "val": "3등급 이하",
+        "sub": "주요대 서류 광탈"
+      },
+      {
+        "label": "성적표 충격 지수",
+        "val": "70% 학생",
+        "sub": "등급 하락 경험"
+      }
+    ],
+    "dataAnalysis": "중학교 성적표의 'A'는 절대평가(90점 이상)이므로 학교에 따라 전교생의 25~35%가 A를 받습니다. 이 학생들이 모두 고등학교에 진학하면 상대평가 5등급제 체제에서 1등급(10%)은커녕 2등급(34%) 밖인 3등급(상위 66%)으로 밀려나게 됩니다. 이 착시를 깨달아야 현실적인 고교 선택이 가능합니다.",
+    "voice": [
+      "학부모 커뮤니티: \"중학교 3년 내내 올A여서 공부 잘하는 줄 알았는데 고등학교 가니 반에서 10등 하네요.\"",
+      "입시전문가: \"중학 A를 고교 1등급으로 착각하는 순간 대입 로드맵의 첫 단추가 완전히 잘못 꿰어집니다.\""
+    ],
+    "speech": "학부모님, 아이 성적표에 찍힌 'A'에 속지 마십시오! 중학교 A는 잘하는 아이들이 받는 게 아니라, 전교생의 30%가 다 받는 흔한 점수입니다. 고등학교 상대평가에 오면 그 30% 중 3분의 2가 3등급, 4등급으로 추락합니다. 내 아이의 진짜 실력을 객관적인 수능 모의고사 점수로 냉정하게 검증하고 고등학교를 골라야 후회가 없습니다.",
+    "solution": "중3 11월 전국 모의고사 실전 테스트를 통해 객관적 전국 백분위 진단 후 고교 유형 최종 결정"
+  },
+  {
+    "id": "slide_mid_4",
+    "cohort": "mid",
+    "cohortName": "현 중학생 (예비고1)",
+    "theme": "의학계열 입시",
+    "slideNum": "SLIDE 19",
+    "title": "비수도권 의대 지역인재 최대 80% 의무선발과 지방 명문고 유불리",
+    "headline": "\"지방 의대 정원의 최대 80%가 지역인재 몫… 수도권 일반고 1.0 선점 vs 비수도권 명문고 진학 실리 비교\"",
+    "kpi": [
+      {
+        "label": "지역인재 선발비율",
+        "val": "최대 80%",
+        "sub": "지방 의대 의무"
+      },
+      {
+        "label": "지역인재 합격컷",
+        "val": "1.28 ~ 1.35",
+        "sub": "수도권 대비 완화"
+      },
+      {
+        "label": "수도권 의대 컷",
+        "val": "1.12 선",
+        "sub": "극상위권 유지"
+      },
+      {
+        "label": "의대 최적 로드맵",
+        "val": "지역인재 활용",
+        "sub": "지방 거점 명문고"
+      }
+    ],
+    "dataAnalysis": "정부의 지역인재 육성 정책에 따라 지방 의대의 60~80%가 해당 지역 고교 출신자만 지원할 수 있는 지역인재 전형으로 채워집니다. 이에 따라 지역인재 수시 합격선은 1.28~1.35 등급선까지 낮아져, 수도권 일반고(1.12컷)보다 훨씬 합격 확률이 높습니다. 의대 목표 시 중3 단계에서의 거주지/고교 선택이 결정적입니다.",
+    "voice": [
+      "로물콘: \"의대 보내려고 충청권이나 전북권 자사고로 이사 가는 학부모들 진짜 많아졌어요.\"",
+      "의대 전문 컨설턴트: \"수도권에서 피 튀기며 1.12 맞추는 것보다 비수도권 지역인재 1.3으로 의대 가는 게 훨씬 현실적입니다.\""
+    ],
+    "speech": "의대를 목표로 한다면 판을 넓게 보셔야 합니다! 지방 의대는 정원의 최대 80%를 그 지역 고등학교 졸업자만 뽑습니다. 수도권에서 1.12 맞추려고 피 말리는 전쟁을 할 때, 지방 명문고 학생들은 1.3 등급으로 지역인재 전형을 뚫고 의대에 합격합니다. 중3 단계에서 비수도권 명문고나 지역 자사고를 전략적으로 선택하는 것도 의대 합격의 강력한 지름길입니다.",
+    "solution": "의대 목표 가정: 비수도권 지역인재 해당 명문고/자사고 진학 타당성 검토 및 수능 최저 1등급 확보 플랜"
+  },
+  {
+    "id": "slide_mid_5",
+    "cohort": "mid",
+    "cohortName": "현 중학생 (예비고1)",
+    "theme": "5등급 학점제",
+    "slideNum": "SLIDE 20",
+    "title": "고교학점제 192학점 이수 체제와 입학 전 진로 정체성 1줄 설계",
+    "headline": "\"공통과목(고1) ➡️ 일반선택(고2) ➡️ 융합선택(고3) 192학점 이수 로드맵… 입학 전 진로 윤곽 완성 필수\"",
+    "kpi": [
+      {
+        "label": "고교 졸업 요건",
+        "val": "192학점 이수",
+        "sub": "3개년 이수 기준"
+      },
+      {
+        "label": "고1 공통과목",
+        "val": "48학점",
+        "sub": "국수영사과 상대평가"
+      },
+      {
+        "label": "진로·융합선택",
+        "val": "절대평가 A",
+        "sub": "성취도 평가 적용"
+      },
+      {
+        "label": "진로 정체성 공식",
+        "val": "입학 전 완성",
+        "sub": "3개년 세특 뼈대"
+      }
+    ],
+    "dataAnalysis": "고교학점제는 학생이 직접 192학점을 선택하여 이수하는 구조입니다. 1학년 공통과목(상대평가)을 거쳐 2~3학년에 어떤 선택과목을 이수하느냐가 대입 학종 서류평가를 좌우합니다. 중3 겨울방학 때 대략적인 희망 진로와 계열(공학, 자연, 의약, 인문경영)을 정해두지 않으면 1학년 2학기 과목 신청 때 갈팡질팡하다 기회를 놓치게 됩니다.",
+    "voice": [
+      "교육부 가이드: \"학생의 진로와 적성에 따른 과목 선택권이 확대되며, 대학은 과목 이수 이력을 정성평가합니다.\"",
+      "고교 교사: \"중3 때 진로 윤곽을 잡아오지 않은 학생은 1학년 때 선택과목 수요조사에서 남들 따라가다 망합니다.\""
+    ],
+    "speech": "고등학교 가면 대학생처럼 자기가 수업을 골라 듣는 고교학점제가 전면 시작됩니다. 아무 생각 없이 입학했다가 1학년 2학기에 과목 신청할 때 친구 따라 쉬운 과목 고르면 대입 학종은 끝장납니다. 중3 겨울방학에 '내 아이가 3년 동안 어떤 과목을 듣고 어떤 인재로 성장할지' 진로 정체성 1줄 공식을 미리 설계해 두어야 명문대 학종을 거머쥘 수 있습니다.",
+    "solution": "입학 전 계열별 3개년 과목 선택 이수 계획표(위계표) 사전 완성 + 독서 기반 진로 정체성 1줄 도출"
+  }
+];
+
+    let currentFilterMode = 'cohort'; // 'cohort' | 'theme'
+    let currentCohort = 'all';
+    let currentTheme = 'all';
+    let currentSearch = '';
+
+    // 1. 뷰 모드 전환 (학년별 ↔ 테마별)
+    function switchFilterView(mode) {
+      currentFilterMode = mode;
+      const btnCohort = document.getElementById('viewBtnCohort');
+      const btnTheme = document.getElementById('viewBtnTheme');
+      const wrapCohort = document.getElementById('filterCohortWrap');
+      const wrapTheme = document.getElementById('filterThemeWrap');
+
+      if (mode === 'cohort') {
+        btnCohort.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-black transition-all duration-150 bg-slate-900 text-white shadow-xs flex items-center gap-1.5';
+        btnTheme.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-black transition-all duration-150 text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+        wrapCohort.classList.remove('hidden');
+        wrapTheme.classList.add('hidden');
+        currentTheme = 'all';
+      } else {
+        btnTheme.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-black transition-all duration-150 bg-slate-900 text-white shadow-xs flex items-center gap-1.5';
+        btnCohort.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-black transition-all duration-150 text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+        wrapTheme.classList.remove('hidden');
+        wrapCohort.classList.add('hidden');
+        currentCohort = 'all';
+      }
+      renderSlides();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // 2. 학년 필터 설정
+    function setFilterCohort(cohort) {
+      currentCohort = cohort;
+      document.querySelectorAll('.cohort-filter-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-cohort') === cohort;
+        if (isTarget) {
+          btn.className = 'cohort-filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-black bg-slate-900 text-white border border-slate-900 shadow-xs whitespace-nowrap flex items-center gap-1';
+        } else {
+          btn.className = 'cohort-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap flex items-center gap-1';
+        }
+      });
+      renderSlides();
+    }
+
+    // 3. 테마 필터 설정
+    function setFilterTheme(theme) {
+      currentTheme = theme;
+      document.querySelectorAll('.theme-filter-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-theme') === theme;
+        if (isTarget) {
+          btn.className = 'theme-filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-[12.5px] font-black bg-slate-900 text-white border border-slate-900 shadow-xs whitespace-nowrap';
+        } else {
+          btn.className = 'theme-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 whitespace-nowrap';
+        }
+      });
+      renderSlides();
+    }
+
+    // 4. 실시간 검색 핸들러
+    function handleSlideSearch(query) {
+      currentSearch = query.trim().toLowerCase();
+      renderSlides();
+    }
+
+    // 5. 슬라이드 목록 필터링 및 HTML 렌더링 (데이터 분석 중심 에디토리얼 레이아웃)
+    function renderSlides() {
+      const container = document.getElementById('slidesContainer');
+      const emptyState = document.getElementById('slideEmptyState');
+      const countEl = document.getElementById('slideVisibleCount');
+
+      const filtered = SLIDES_DATA.filter(slide => {
+        // 학년 필터
+        if (currentFilterMode === 'cohort' && currentCohort !== 'all') {
+          if (slide.cohort !== currentCohort) return false;
+        }
+        // 테마 필터
+        if (currentFilterMode === 'theme' && currentTheme !== 'all') {
+          if (slide.theme !== currentTheme) return false;
+        }
+        // 검색어 필터
+        if (currentSearch) {
+          const fullText = `${slide.title} ${slide.headline} ${slide.dataAnalysis} ${slide.speech} ${slide.solution} ${slide.cohortName} ${slide.theme}`.toLowerCase();
+          if (!fullText.includes(currentSearch)) return false;
+        }
+        return true;
+      });
+
+      countEl.innerText = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map((s, idx) => {
+        // 학년별 테마 색상 뱃지
+        let cohortBadgeColor = 'bg-slate-100 text-slate-800 border-slate-300';
+        if (s.cohort === 'g3') cohortBadgeColor = 'bg-rose-50 text-rose-800 border-rose-200';
+        if (s.cohort === 'g2') cohortBadgeColor = 'bg-indigo-50 text-indigo-800 border-indigo-200';
+        if (s.cohort === 'g1') cohortBadgeColor = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        if (s.cohort === 'mid') cohortBadgeColor = 'bg-amber-50 text-amber-800 border-amber-200';
+
+        return `
+          <article class="slide-card bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-200 p-6 sm:p-8">
+            
+            <!-- [TOP] 슬라이드 번호, 뱃지, 원클릭 복사 버튼 툴바 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-black text-white bg-slate-900 px-2.5 py-1 rounded-lg tracking-wider">${s.slideNum}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${cohortBadgeColor}">${s.cohortName}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">${s.theme}</span>
+              </div>
+
+              <!-- 원클릭 복사 3대 버튼 -->
+              <div class="flex items-center gap-1.5 no-print shrink-0">
+                <button onclick="copySlideSection('${s.id}', 'all')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-all flex items-center gap-1 shadow-2xs" title="이 슬라이드 내용 전체 복사 (PT/문서용)">
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  <span>슬라이드 전체 복사</span>
+                </button>
+                <button onclick="copySlideSection('${s.id}', 'speech')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 transition-all flex items-center gap-1" title="1분 오프닝 스피치 대본만 복사">
+                  <i data-lucide="mic" class="w-3.5 h-3.5 text-indigo-600"></i>
+                  <span>대본 복사</span>
+                </button>
+                <button onclick="copySlideSection('${s.id}', 'data')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all flex items-center gap-1" title="핵심 팩트 수치만 복사">
+                  <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-slate-600"></i>
+                  <span>수치 복사</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- [HEADLINE & TITLE] 설명회용 대형 헤드라인 -->
+            <div class="mb-5">
+              <h2 class="text-lg sm:text-xl lg:text-2xl font-black text-slate-900 leading-snug tracking-tight mb-2">
+                ${s.title}
+              </h2>
+              <div class="p-3.5 bg-slate-50 rounded-2xl border-l-4 border-indigo-600 text-xs sm:text-[13.5px] font-bold text-slate-800 leading-relaxed">
+                ${s.headline}
+              </div>
+            </div>
+
+            <!-- [KEY DATA GRID] 데이터 분석 중심 4대 핵심 지표 박스 -->
+            <div class="mb-5">
+              <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-indigo-600"></i>
+                <span>핵심 분석 데이터 (Key Analytical Metrics)</span>
+              </div>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+                ${s.kpi.map(k => `
+                  <div class="p-3 sm:p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/80">
+                    <div class="text-[11px] font-bold text-slate-500 truncate">${k.label}</div>
+                    <div class="text-base sm:text-lg font-black text-slate-900 mt-0.5 tracking-tight">${k.val}</div>
+                    <div class="text-[10.5px] text-indigo-700 font-semibold mt-0.5 truncate">${k.sub}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- [DEEP DIVE & COMMUNITY VOICE] 정밀 데이터 분석 & 실제 수험생 목소리 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+              <!-- 분석 요약 -->
+              <div class="p-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
+                <div class="text-xs font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-primary"></i>
+                  <span>빅데이터 분석 핵심 진단</span>
+                </div>
+                <p class="text-xs sm:text-[12.5px] text-slate-600 leading-[1.8] font-normal">
+                  ${s.dataAnalysis}
+                </p>
+              </div>
+
+              <!-- 커뮤니티 실제 목소리 (오르비/수만휘/유튜브) -->
+              <div class="p-4 bg-slate-50/70 rounded-2xl border border-slate-200/80">
+                <div class="text-xs font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+                  <i data-lucide="message-square" class="w-3.5 h-3.5 text-amber-600"></i>
+                  <span>수험생·학부모 현장 여론 (오르비·수만휘 실제 댓글)</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${s.voice.map(v => `
+                    <div class="text-xs text-slate-700 font-medium leading-relaxed pl-2 border-l-2 border-amber-400">
+                      ${v}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- [SPEAKER SCRIPT] 연사용 1분 오프닝 스피치 대본 (강연자가 바로 읽는 용도) -->
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-indigo-50/70 via-white to-indigo-50/40 rounded-2xl border border-indigo-100 mb-4">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-indigo-950">
+                  <div class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                    <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>[🎙️ 설명회 연사 1분 핵심 스피치 대본 - 학부모 전달용]</span>
+                </div>
+                <button onclick="copySlideSection('${s.id}', 'speech')" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 flex items-center gap-1 no-print">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  <span>대본 복사</span>
+                </button>
+              </div>
+              <p class="text-[13px] sm:text-[14px] font-semibold text-slate-800 leading-[1.88] pl-1">
+                "${s.speech}"
+              </p>
+            </div>
+
+            <!-- [ACTION PLAN] 실전 대응 솔루션 공식 -->
+            <div class="p-3.5 bg-emerald-50/60 rounded-xl border border-emerald-200/70 flex items-start gap-2.5">
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-md shrink-0 mt-0.5">실전 해법</span>
+              <p class="text-xs sm:text-[12.5px] font-bold text-emerald-950 leading-relaxed">
+                ${s.solution}
+              </p>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // 6. 원클릭 클립보드 복사 함수 (섹션별 복사)
+    function copySlideSection(slideId, type) {
+      const slide = SLIDES_DATA.find(s => s.id === slideId);
+      if (!slide) return;
+
+      let copyText = '';
+      if (type === 'speech') {
+        copyText = `[${slide.cohortName} | ${slide.title} - 1분 스피치 대본]\n\n"${slide.speech}"\n\n[실전 해법]: ${slide.solution}`;
+        showToast('🎙️ 1분 스피치 대본이 복사되었습니다!');
+      } else if (type === 'data') {
+        const kpiText = slide.kpi.map(k => `• ${k.label}: ${k.val} (${k.sub})`).join('\n');
+        copyText = `[${slide.title} - 핵심 데이터 지표]\n\n${kpiText}\n\n분석 진단: ${slide.dataAnalysis}`;
+        showToast('📊 핵심 데이터 수치가 복사되었습니다!');
+      } else {
+        // 전체 복사 (마크다운 / PT 슬라이드용)
+        const kpiText = slide.kpi.map(k => `  - ${k.label}: ${k.val} (${k.sub})`).join('\n');
+        const voiceText = slide.voice.map(v => `  - ${v}`).join('\n');
+        copyText = `========================================================\n` +
+          `[${slide.slideNum}] ${slide.title} (${slide.cohortName} / ${slide.theme})\n` +
+          `========================================================\n\n` +
+          `【헤드라인】\n${slide.headline}\n\n` +
+          `【핵심 분석 데이터】\n${kpiText}\n\n` +
+          `【빅데이터 진단】\n${slide.dataAnalysis}\n\n` +
+          `【수험생·학부모 여론】\n${voiceText}\n\n` +
+          `【설명회 연사 1분 스피치 대본】\n"${slide.speech}"\n\n` +
+          `【실전 솔루션】\n${slide.solution}\n`;
+        showToast(`📋 [${slide.slideNum}] 슬라이드 전체가 복사되었습니다!`);
+      }
+
+      navigator.clipboard.writeText(copyText).catch(err => {
+        console.error('클립보드 복사 실패:', err);
+      });
+    }
+
+    // 7. 현재 화면에 표시된 모든 슬라이드 요약 복사
+    function copyAllVisibleSummary() {
+      const slides = SLIDES_DATA.filter(slide => {
+        if (currentFilterMode === 'cohort' && currentCohort !== 'all' && slide.cohort !== currentCohort) return false;
+        if (currentFilterMode === 'theme' && currentTheme !== 'all' && slide.theme !== currentTheme) return false;
+        return true;
+      });
+
+      let fullDoc = `# 2028 대입설명회 전용 프레젠테이션 덱 총람 (${slides.length}종)\n\n`;
+      slides.forEach(s => {
+        fullDoc += `### [${s.slideNum}] ${s.title} (${s.cohortName} / ${s.theme})\n`;
+        fullDoc += `- 헤드라인: ${s.headline}\n`;
+        s.kpi.forEach(k => {
+          fullDoc += `  • ${k.label}: ${k.val} (${k.sub})\n`;
+        });
+        fullDoc += `- 스피치: "${s.speech}"\n`;
+        fullDoc += `- 해법: ${s.solution}\n\n`;
+      });
+
+      navigator.clipboard.writeText(fullDoc).then(() => {
+        showToast(`📋 화면의 ${slides.length}개 슬라이드 전체 요약이 복사되었습니다!`);
+      });
+    }
+
+    // 8. 토스트 알림 표시
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.innerText = msg;
+      toast.className = 'fixed bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none toast-active';
+      setTimeout(() => {
+        toast.className = 'fixed bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity';
+      }, 2200);
+    }
+
+    // 초기 실행
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSlides();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

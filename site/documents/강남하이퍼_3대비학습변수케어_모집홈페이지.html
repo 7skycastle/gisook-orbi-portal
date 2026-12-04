@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>강남하이퍼기숙 의대관 | 비학습변수 정밀 케어 시스템</title>
+  <style>
+    :root {
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --white: #ffffff;
+      
+      /* 브랜드 대표 컬러 */
+      --purple: #6366f1;
+      --purple-dark: #4f46e5;
+      --purple-light: #f1eeff;
+
+      /* 4대 정밀 케어 파스텔 컬러 */
+      --lav: #f1eeff;         /* 학습 행동 (보라) */
+      --lav-dark: #6e61c9;
+      --mint: #e6f9f3;        /* 실전 수행 (민트) */
+      --mint-dark: #0d9488;
+      --peach: #fff1eb;       /* 환경·생활 (피치) */
+      --peach-dark: #ea580c;
+      --sky: #e9f4ff;         /* 컨디션 (스카이) */
+      --sky-dark: #0284c7;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background: #fafcff;
+      line-height: 1.68;
+      letter-spacing: -0.018em;
+    }
+    a { text-decoration: none; color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 44px)); margin: auto; }
+
+    /* Sticky Navigation */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navin {
+      height: 74px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 900; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); }
+    .brand small {
+      display: block; color: var(--purple); font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+    }
+    .links { display: flex; gap: 28px; font-size: 15px; font-weight: 700; color: var(--muted); }
+    .links a:hover { color: var(--purple); }
+    .cta-sm {
+      padding: 11px 22px; background: var(--purple); color: white !important;
+      border-radius: 999px; font-weight: 800; font-size: 14px;
+      transition: all 0.2s; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+    }
+    .cta-sm:hover { background: var(--purple-dark); transform: translateY(-1px); }
+
+    /* Hero Section */
+    .hero {
+      padding: 92px 0 78px;
+      background: radial-gradient(circle at 10% 20%, #ede9fe, transparent 38%),
+                  radial-gradient(circle at 90% 25%, #ccfbf1, transparent 36%),
+                  #fafcff;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 50px; align-items: center;
+    }
+    .tag {
+      display: inline-flex; gap: 8px; align-items: center; padding: 7px 15px;
+      border-radius: 999px; background: white; border: 1px solid rgba(99, 102, 241, 0.22);
+      font-size: 13px; font-weight: 800; color: var(--purple);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+    }
+    h1 {
+      font-size: clamp(38px, 4.8vw, 62px); line-height: 1.15; letter-spacing: -0.05em;
+      margin: 22px 0; font-weight: 900; color: var(--ink); word-break: keep-all;
+    }
+    .accent { color: var(--purple); }
+    .lead {
+      font-size: clamp(17px, 1.8vw, 20.5px); color: var(--muted); max-width: 660px;
+      margin: 0 0 34px; font-weight: 500; word-break: keep-all; line-height: 1.65;
+    }
+    .buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 16px 28px; border-radius: 14px; font-weight: 800; font-size: 15.5px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .primary {
+      background: var(--purple); color: white;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+    }
+    .primary:hover { background: var(--purple-dark); transform: translateY(-2px); }
+    .secondary { background: white; border: 1px solid var(--line); color: var(--ink); }
+    .secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+    /* Visual Dashboard */
+    .visual { position: relative; min-height: 490px; }
+    .blob {
+      position: absolute; border-radius: 36px;
+      box-shadow: 0 28px 75px rgba(30, 41, 59, 0.08);
+    }
+    .b1 { inset: 20px 24px 60px 10px; background: linear-gradient(145deg, #f5f3ff, #e0f2fe); border: 1px solid white; }
+    .b2 { right: 0; top: -10px; width: 190px; height: 190px; background: var(--peach); transform: rotate(6deg); opacity: 0.9; }
+    .dashboard {
+      position: absolute; inset: 36px 0 0 36px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid white; border-radius: 28px; padding: 30px;
+      box-shadow: 0 30px 75px rgba(30, 41, 59, 0.13);
+      backdrop-filter: blur(8px);
+    }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; }
+    .dash-head b { font-size: 17.5px; color: var(--ink); display: block; font-weight: 900; }
+    .dash-head div { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .dot-badge {
+      width: 48px; height: 48px; border-radius: 15px; background: var(--lav);
+      display: grid; place-items: center; font-weight: 900; color: var(--purple);
+      font-size: 17px;
+    }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+    .metric {
+      padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line);
+      background: white; transition: transform 0.2s;
+    }
+    .metric:hover { transform: translateY(-2px); }
+    .metric:nth-child(1) { background: var(--lav); border-color: rgba(99,102,241,0.15); }
+    .metric:nth-child(2) { background: var(--mint); border-color: rgba(13,148,136,0.15); }
+    .metric:nth-child(3) { background: var(--peach); border-color: rgba(234,88,12,0.15); }
+    .metric:nth-child(4) { background: var(--sky); border-color: rgba(2,132,199,0.15); }
+    .metric b { font-size: 32px; display: block; color: var(--ink); font-weight: 900; line-height: 1.1; }
+    .metric span { font-size: 12.5px; color: var(--muted); font-weight: 700; display: block; margin-top: 4px; }
+
+    /* Section Base */
+    section { padding: 90px 0; border-bottom: 1px solid var(--line); }
+    .kicker {
+      font-size: 12.5px; letter-spacing: 0.16em; font-weight: 900; color: var(--purple);
+      text-transform: uppercase; margin-bottom: 8px; display: inline-block;
+    }
+    h2 {
+      font-size: clamp(28px, 3.6vw, 45px); letter-spacing: -0.04em; line-height: 1.24;
+      margin: 8px 0 16px; font-weight: 900; color: var(--ink); word-break: keep-all;
+    }
+    .desc {
+      font-size: 17.5px; color: var(--muted); max-width: 840px; margin: 0;
+      line-height: 1.7; word-break: keep-all;
+    }
+
+    /* Grids */
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+
+    /* 4대 정밀 케어 카드 (시안 이미지 스타일 완벽 구현) */
+    .care-card {
+      padding: 28px 24px; border-radius: 22px; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.25s;
+    }
+    .care-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(30, 41, 59, 0.08); }
+    .care-card:nth-child(1) { background: var(--lav); border-color: #ddd6fe; }
+    .care-card:nth-child(2) { background: var(--mint); border-color: #99f6e4; }
+    .care-card:nth-child(3) { background: var(--peach); border-color: #fed7aa; }
+    .care-card:nth-child(4) { background: var(--sky); border-color: #bae6fd; }
+
+    .care-cate {
+      font-size: 12.5px; font-weight: 900; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 12px; display: block;
+    }
+    .care-card h3 { font-size: 21px; font-weight: 900; margin: 0 0 12px; color: var(--ink); }
+    .care-card p {
+      margin: 0 0 20px; font-size: 14.5px; color: #475569; line-height: 1.6; word-break: keep-all;
+    }
+    .care-bullets { list-style: none; padding: 0; margin: 0; border-top: 1px dashed rgba(0,0,0,0.12); padding-top: 14px; }
+    .care-bullets li {
+      font-size: 13.5px; color: #334155; margin-bottom: 8px; position: relative; padding-left: 14px; line-height: 1.45;
+    }
+    .care-bullets li::before {
+      content: "•"; position: absolute; left: 2px; color: var(--ink); font-weight: 900;
+    }
+    .care-bullets li:last-child { margin-bottom: 0; }
+
+    /* HOW: 3단계 프로세스 */
+    .process { background: linear-gradient(145deg, #f8fafc, #f1f5f9); }
+    .step-card {
+      background: white; border: 1px solid var(--line); border-radius: 22px; padding: 32px 28px;
+      box-shadow: 0 10px 25px rgba(30, 41, 59, 0.04);
+    }
+    .stepnum { font-size: 12px; font-weight: 900; color: var(--purple); letter-spacing: 0.12em; }
+    .step-card h3 { font-size: 21px; margin: 10px 0 12px; font-weight: 900; }
+    .step-desc { font-size: 14.5px; color: var(--muted); line-height: 1.6; margin: 0; }
+
+    /* TARGET: WHO IT'S FOR (시안 이미지 우측 하단 레이아웃 완벽 반영) */
+    .target-wrap {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; align-items: center;
+    }
+    .targetbox {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 1px solid var(--line); border-radius: 28px; padding: 36px;
+      box-shadow: 0 14px 40px rgba(30, 41, 59, 0.05);
+    }
+    .check-row {
+      display: flex; gap: 14px; margin: 20px 0; align-items: flex-start;
+    }
+    .check-row:first-child { margin-top: 0; }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-row i {
+      font-style: normal; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--mint); display: grid; place-items: center;
+      color: var(--mint-dark); font-weight: 900; flex-shrink: 0; font-size: 14px;
+    }
+    .check-row b { font-size: 16.5px; color: var(--ink); display: block; margin-bottom: 4px; font-weight: 900; }
+    .check-row span { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    /* Final CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%);
+      color: white; border-radius: 32px; padding: 56px 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 36px;
+      box-shadow: 0 25px 60px rgba(99, 102, 241, 0.28);
+    }
+    .cta-banner h2 { color: white; margin: 0; font-size: clamp(28px, 3.5vw, 42px); }
+    .cta-banner p { margin: 12px 0 0; color: #ede9fe; font-size: 17.5px; max-width: 640px; }
+    .cta-banner .btn {
+      background: white; color: var(--ink); white-space: nowrap; font-size: 16px;
+      padding: 18px 34px; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+    .cta-banner .btn:hover { background: #f8fafc; color: var(--purple-dark); transform: translateY(-2px); }
+
+    /* Footer */
+    footer {
+      padding: 36px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted);
+      background: white;
+    }
+
+    /* Responsive */
+    @media(max-width: 1024px) {
+      .hero-grid, .target-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .grid4 { grid-template-columns: 1fr 1fr; }
+      .grid3 { grid-template-columns: 1fr; }
+      .visual { min-height: 440px; }
+    }
+    @media(max-width: 680px) {
+      .grid4 { grid-template-columns: 1fr; }
+      .cta-banner { flex-direction: column; text-align: left; align-items: flex-start; padding: 40px 28px; }
+      .links { display: none; }
+      .dashboard { inset: 20px 0 0 0; }
+    }
+  </style>
+
+  <!-- Live In-Browser Editor Toolbar (실시간 인라인 편집기) -->
+  <style id="editor-style">
+    #editorToolbar {
+      position: fixed; right: 20px; bottom: 20px; z-index: 99999;
+      display: flex; flex-wrap: wrap; gap: 8px; max-width: 440px;
+      padding: 14px; background: rgba(15, 23, 42, 0.94); color: #fff;
+      border-radius: 18px; box-shadow: 0 20px 45px rgba(0,0,0,0.32);
+      font-family: -apple-system, sans-serif; backdrop-filter: blur(10px);
+    }
+    #editorToolbar button {
+      border: 0; border-radius: 10px; padding: 9px 13px; font-weight: 800; cursor: pointer; font-size: 12.5px;
+    }
+    #editToggle { background: #ede9fe; color: #5b21b6; }
+    #saveEdit { background: #ccfbf1; color: #115e59; }
+    #downloadEdit { background: #e0f2fe; color: #075985; }
+    #resetEdit { background: #ffedd5; color: #9a3412; }
+    .edit-help { width: 100%; font-size: 11px; line-height: 1.4; color: #94a3b8; margin-top: 4px; }
+    .editing [data-editable="true"] {
+      outline: 2px dashed rgba(99, 102, 241, 0.65); outline-offset: 4px; cursor: text;
+    }
+    .editing [data-editable="true"]:focus {
+      outline: 3px solid #6366f1; background: rgba(255, 255, 255, 0.9);
+    }
+    .editing [data-deletable="true"] { position: relative; }
+    .delete-handle {
+      display: none; position: absolute; right: 10px; top: 10px; z-index: 50;
+      border: 0 !important; border-radius: 999px !important; padding: 6px 12px !important;
+      background: #fee2e2 !important; color: #991b1b !important; font-size: 11px !important;
+      cursor: pointer; font-weight: 800; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .editing [data-deletable="true"] > .delete-handle { display: block; }
+    .editing a { pointer-events: none; }
+    .editing #editorToolbar, .editing #editorToolbar * { pointer-events: auto; }
+    #formatPanel {
+      display: none; width: 100%; gap: 6px; align-items: center; flex-wrap: wrap;
+      padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.15); margin-top: 4px;
+    }
+    .editing #formatPanel { display: flex; }
+    #formatPanel label { font-size: 11px; color: #cbd5e1; }
+    #formatPanel select, #formatPanel input[type="color"] {
+      height: 32px; border: 0; border-radius: 8px; background: white; color: #0f172a; padding: 0 8px; font-size: 12px;
+    }
+    #formatPanel input[type="color"] { width: 38px; padding: 2px; }
+    #formatPanel button { min-width: 32px; padding: 7px 10px; }
+    .editing [data-editable="true"].selected-editable {
+      outline: 3px solid #6366f1; background: rgba(255,255,255,0.92);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div class="nav">
+    <div class="wrap navin">
+      <div class="brand" data-editable="true">
+        <small data-editable="true">GANGNAM HYPER RESIDENTIAL CARE</small>
+        강남하이퍼기숙 의대관
+      </div>
+      <div class="links">
+        <a href="#why">WHY (손실 원인)</a>
+        <a href="#cases">4대 정밀 케어 (WHAT)</a>
+        <a href="#process">3단계 프로세스 (HOW)</a>
+        <a href="#target">자가진단 (WHO IT'S FOR)</a>
+      </div>
+      <a href="#consult" class="cta-sm" data-editable="true">정밀 상담 신청</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="tag" data-editable="true">✦ TOP-TIER MEDICAL ADMISSIONS CARE</div>
+        <h1 data-editable="true">
+          성적은 충분한데,<br>
+          <span class="accent" data-editable="true">왜 시험장에서 무너질까요?</span>
+        </h1>
+        <p class="lead" data-editable="true">
+          99%의 학습 설계 위에 의대 합격을 가르는 마지막 1%의 성과 손실까지 정밀하게 케어합니다.
+          실현 불가능한 공약 대신 학생 한 명의 잠자리, 식사 후 집중력, 시험장 행동 수칙을 실제로 바꾸는 현실적인 운영 프로토콜을 가동합니다.
+        </p>
+        <div class="buttons">
+          <a class="btn primary" href="#cases" data-editable="true">4대 정밀 케어 확인하기</a>
+          <a class="btn secondary" href="#target" data-editable="true">대표 진단 사례 보기</a>
+        </div>
+      </div>
+
+      <div class="visual">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="dashboard">
+          <div class="dash-head">
+            <div>
+              <b data-editable="true">성과 손실 정밀 케어 지표</b>
+              <div data-editable="true">학습 결과를 시험장에서 온전히 구현하는 시스템</div>
+            </div>
+            <div class="dot-badge" data-editable="true">1%</div>
+          </div>
+          
+          <div class="metrics">
+            <div class="metric" data-deletable="true">
+              <b data-editable="true">99%</b>
+              <span data-editable="true">학습 성과 설계</span>
+            </div>
+            <div class="metric" data-deletable="true">
+              <b data-editable="true">1%</b>
+              <span data-editable="true">비학습 성과 손실 방어</span>
+            </div>
+            <div class="metric" data-deletable="true">
+              <b data-editable="true">50개</b>
+              <span data-editable="true">실전 손실 패턴 DB</span>
+            </div>
+            <div class="metric" data-deletable="true">
+              <b data-editable="true">3단계</b>
+              <span data-editable="true">밀착형 행동 교정</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- WHY Section -->
+  <section id="why" data-deletable="true">
+    <div class="wrap">
+      <div class="kicker" data-editable="true">WHY CARE 1%?</div>
+      <h2 data-editable="true">의대 합격은 더 많은 공부보다<br>성과 손실을 줄이는 데서 갈립니다.</h2>
+      <p class="desc" data-editable="true">
+        최상위권은 이미 충분한 학습량과 과목별 설계를 갖추고 있습니다.
+        결과를 흔드는 것은 1~2문항의 실수, 컨디션 편차, 시간 배분 붕괴처럼 작지만 반복되는 책상 밖의 변수입니다.
+      </p>
+
+      <div class="grid3">
+        <div class="card" data-deletable="true" style="background:white;border:1px solid var(--line);border-radius:22px;padding:26px;">
+          <div style="width:48px;height:48px;border-radius:15px;background:var(--lav);display:grid;place-items:center;margin-bottom:16px;font-size:24px;">📘</div>
+          <h3 data-editable="true" style="margin:0 0 10px;font-size:20px;font-weight:800;">이미 충분한 학습</h3>
+          <p data-editable="true" style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;">
+            문제는 공부량 부족이 아닙니다. 쏟아부은 노력이 시험장에서 온전히 발현되는가가 승부를 결정합니다.
+          </p>
+        </div>
+
+        <div class="card" data-deletable="true" style="background:white;border:1px solid var(--line);border-radius:22px;padding:26px;">
+          <div style="width:48px;height:48px;border-radius:15px;background:var(--peach);display:grid;place-items:center;margin-bottom:16px;font-size:24px;">⚡</div>
+          <h3 data-editable="true" style="margin:0 0 10px;font-size:20px;font-weight:800;">작은 변수의 큰 손실</h3>
+          <p data-editable="true" style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;">
+            문제 오독, 방심, 수면 부족, 자습실 소음, 시험 불안이 단 한 문항과 합격선을 바꿉니다.
+          </p>
+        </div>
+
+        <div class="card" data-deletable="true" style="background:white;border:1px solid var(--line);border-radius:22px;padding:26px;">
+          <div style="width:48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;margin-bottom:16px;font-size:24px;">🔎</div>
+          <h3 data-editable="true" style="margin:0 0 10px;font-size:20px;font-weight:800;">조기 발견과 현실적 처방</h3>
+          <p data-editable="true" style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;">
+            반복되는 실수 패턴을 먼저 찾아내 생활과 시험장 행동 수칙을 조정하면 점수 편차를 없앨 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT CARE CASE: 4대 정밀 케어 (사용자 시안 이미지 완벽 구현) -->
+  <section id="cases" data-deletable="true">
+    <div class="wrap">
+      <div class="kicker" data-editable="true">STUDENT CARE CASE</div>
+      <h2 data-editable="true">
+        학생마다 다른 흔들림의 원인을 찾고,<br>
+        실전에서 바뀌는 방법으로 연결합니다.
+      </h2>
+      <p class="desc" data-editable="true">
+        반복되는 실수와 시간 부족, 컨디션과 생활 환경까지 살펴 학생에게 꼭 필요한 개선 방법을 안내합니다.
+      </p>
+
+      <div class="grid4">
+        <!-- 1. 학습 행동 -->
+        <div class="care-card" data-deletable="true">
+          <div>
+            <span class="care-cate" data-editable="true">학습 행동</span>
+            <h3 data-editable="true">반복되는 실수 줄이기</h3>
+            <p data-editable="true">
+              핵심어 시각화와 조건 재확인 루틴으로 실수를 줄입니다.
+            </p>
+          </div>
+          <ul class="care-bullets">
+            <li data-editable="true">발문 조건 밑줄 및 핵심어 동그라미 루틴 체화</li>
+            <li data-editable="true">계산 실수 방지 여백 분할 풀이법 지도</li>
+            <li data-editable="true">주간 오답 원인 분석표(오독/계산/개념) 정밀 복기</li>
+          </ul>
+        </div>
+
+        <!-- 2. 실전 수행 -->
+        <div class="care-card" data-deletable="true">
+          <div>
+            <span class="care-cate" data-editable="true">실전 수행</span>
+            <h3 data-editable="true">한 문항 매몰과 시간 붕괴</h3>
+            <p data-editable="true">
+              전략적 패스 기준과 과목 독립 루틴을 훈련합니다.
+            </p>
+          </div>
+          <ul class="care-bullets">
+            <li data-editable="true">안 풀리는 문항 3초 패스 행동 수칙 연습</li>
+            <li data-editable="true">앞 과목 잔상 지우기(과목 독립 마인드셋) 훈련</li>
+            <li data-editable="true">시험 종료 10분 전 OMR 마킹 우선 원칙 체화</li>
+          </ul>
+        </div>
+
+        <!-- 3. 환경·생활 (1인실 없이 실현 가능한 정밀 관리) -->
+        <div class="care-card" data-deletable="true">
+          <div>
+            <span class="care-cate" data-editable="true">환경·생활</span>
+            <h3 data-editable="true">소음·좌석·수면 리듬</h3>
+            <p data-editable="true">
+              학습 밀도를 방해하는 환경 변수를 빠르게 조정합니다.
+            </p>
+          </div>
+          <ul class="care-bullets">
+            <li data-editable="true">수면 성향 및 취침 패턴 기반 룸메이트 정밀 매칭</li>
+            <li data-editable="true">소음 스트레스 발생 시 24시간 내 좌석 재배치</li>
+            <li data-editable="true">15분 주기 생활지도 정숙 순찰로 빌런 소음 즉각 차단</li>
+          </ul>
+        </div>
+
+        <!-- 4. 컨디션 (실현 가능한 운영 관리) -->
+        <div class="care-card" data-deletable="true">
+          <div>
+            <span class="care-cate" data-editable="true">컨디션</span>
+            <h3 data-editable="true">후반 체력과 집중력 저하</h3>
+            <p data-editable="true">
+              식사·휴식·실전 훈련을 연결해 4교시까지 유지합니다.
+            </p>
+          </div>
+          <ul class="care-bullets">
+            <li data-editable="true">점심 직후 15분 공식 파워냅(Power Nap) 운영</li>
+            <li data-editable="true">식곤증 방어용 저자극 샐러드·단백질 선택 코너</li>
+            <li data-editable="true">매 자습 교시 전 3분 거북목·골반 의자 스트레칭</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW Section: 3단계 프로세스 -->
+  <section id="process" class="process" data-deletable="true">
+    <div class="wrap">
+      <div class="kicker" data-editable="true">HOW IT WORKS</div>
+      <h2 data-editable="true">진단 · 처방 · 변화</h2>
+      <p class="desc" data-editable="true">
+        학생마다 다른 성과 손실의 원인을 정확히 찾고, 개인별 해결 방법을 설계해 실제 변화까지 확인합니다.
+      </p>
+
+      <div class="grid3">
+        <div class="step-card" data-deletable="true">
+          <div class="stepnum" data-editable="true">01 DIAGNOSIS</div>
+          <h3 data-editable="true">성과 손실 요인 진단</h3>
+          <p class="step-desc" data-editable="true">
+            학습 상담과 모의고사 복기 데이터에서 반복되는 실수 패턴을 포착하고 생활 속 취약 변수를 특정합니다.
+          </p>
+        </div>
+
+        <div class="step-card" data-deletable="true">
+          <div class="stepnum" data-editable="true">02 PRESCRIPTION</div>
+          <h3 data-editable="true">개인별 정밀 처방</h3>
+          <p class="step-desc" data-editable="true">
+            학습 설계와 연결된 맞춤 실행안을 수립하고 룸메이트 매칭, 좌석 조정, 시험장 행동 수칙을 결합합니다.
+          </p>
+        </div>
+
+        <div class="step-card" data-deletable="true">
+          <div class="stepnum" data-editable="true">03 CHANGE</div>
+          <h3 data-editable="true">행동 변화 확인과 피드백</h3>
+          <p class="step-desc" data-editable="true">
+            실제 자습 집중도와 모의고사 성적의 변화를 추적하며 필요한 생활·행동 요소를 지속해서 보완합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR Section (사용자 시안 이미지 완벽 구현) -->
+  <section id="target" data-deletable="true">
+    <div class="wrap target-wrap">
+      <div>
+        <div class="kicker" data-editable="true">WHO IT’S FOR</div>
+        <h2 data-editable="true">
+          이런 학생에게<br>
+          더 필요합니다
+        </h2>
+        <p class="desc" data-editable="true">
+          충분히 공부하고 있음에도 시험마다 결과가 흔들리거나, 반복되는 실수와 컨디션 변화로 실력을 온전히 발휘하지 못하는 학생에게 더 세심한 점검과 해결 방향을 제공합니다.
+        </p>
+      </div>
+
+      <div class="targetbox">
+        <!-- 체크 1 -->
+        <div class="check-row" data-deletable="true">
+          <i>✓</i>
+          <div>
+            <b data-editable="true">시험마다 성적 편차가 큰 학생</b>
+            <span data-editable="true">평소 학습량과 실력에 비해 시험 결과의 변동 폭이 큰 경우</span>
+          </div>
+        </div>
+
+        <!-- 체크 2 -->
+        <div class="check-row" data-deletable="true">
+          <i>✓</i>
+          <div>
+            <b data-editable="true">같은 실수를 반복하는 학생</b>
+            <span data-editable="true">오독, 조건 누락, 시간 부족 등 비슷한 실수가 계속되는 경우</span>
+          </div>
+        </div>
+
+        <!-- 체크 3 -->
+        <div class="check-row" data-deletable="true">
+          <i>✓</i>
+          <div>
+            <b data-editable="true">컨디션에 따라 집중력이 달라지는 학생</b>
+            <span data-editable="true">수면, 체력, 불안, 생활 리듬에 따라 학습과 시험 수행이 흔들리는 경우</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section id="consult" class="final" data-deletable="true" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h2 data-editable="true">우리 아이의 성과를 흔드는<br>마지막 1%를 확인해 보세요.</h2>
+          <p data-editable="true">
+            강남하이퍼기숙 의대관의 <strong>정밀 케어 상담</strong>을 통해 개인별 성과 손실 요인을 점검하고 실현 가능한 최적의 행동 처방을 제안해 드립니다.
+          </p>
+        </div>
+        <div>
+          <a href="#" class="btn" data-editable="true">1% 정밀 케어 상담 신청하기 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap" data-editable="true">
+      <strong>강남하이퍼기숙 의대관</strong> · 비학습변수 정밀 케어 본부 · 고객센터: 02-000-0000 · 본 페이지의 사례와 수칙은 실제 수험생 지도 데이터 분석을 바탕으로 구성했습니다.
+    </div>
+  </footer>
+
+  <!-- Live In-Browser Editor Toolbar Script -->
+  <div id="editorToolbar">
+    <button id="editToggle" type="button">편집 모드 켜기</button>
+    <button id="saveEdit" type="button">내용 저장</button>
+    <button id="downloadEdit" type="button">수정본 다운로드</button>
+    <button id="resetEdit" type="button">원본 복원</button>
+    <div id="formatPanel">
+      <label for="fontSizeSelect">글자 크기</label>
+      <select id="fontSizeSelect">
+        <option value="">선택</option>
+        <option value="12">12px</option>
+        <option value="14">14px</option>
+        <option value="16">16px</option>
+        <option value="18">18px</option>
+        <option value="20">20px</option>
+        <option value="24">24px</option>
+        <option value="28">28px</option>
+        <option value="32">32px</option>
+        <option value="40">40px</option>
+        <option value="48">48px</option>
+        <option value="56">56px</option>
+        <option value="64">64px</option>
+      </select>
+      <button id="boldBtn" type="button" title="굵게"><b>B</b></button>
+      <button id="normalBtn" type="button" title="보통 굵기">보통</button>
+      <label for="colorPicker">색상</label>
+      <input id="colorPicker" type="color" value="#1e293b">
+      <button class="alignBtn" data-align="left" type="button">왼쪽</button>
+      <button class="alignBtn" data-align="center" type="button">가운데</button>
+      <button class="alignBtn" data-align="right" type="button">오른쪽</button>
+      <button id="clearFormat" type="button">서식 초기화</button>
+    </div>
+    <div class="edit-help">
+      * [편집 모드 켜기]를 누르면 브라우저의 모든 문구를 즉시 수정·삭제할 수 있으며, [수정본 다운로드]로 저장할 수 있습니다.
+    </div>
+  </div>
+
+  <script id="page-editor-script">
+  (function(){
+    const body = document.body;
+    const key = 'hyperMedicalFeasibleCare_V1';
+    const textSelector = 'h1,h2,h3,p,b,span,small,.kicker,.tag,.brand,.stepnum,footer .wrap,a.btn,li,.care-cate';
+    let selected = null;
+
+    document.querySelectorAll(textSelector).forEach(el => {
+      if(!el.closest('#editorToolbar')){
+        el.dataset.editable = 'true';
+        el.addEventListener('click', e => {
+          if(!body.classList.contains('editing')) return;
+          e.stopPropagation();
+          selectElement(el);
+        });
+        el.addEventListener('focus', () => selectElement(el));
+      }
+    });
+
+    document.querySelectorAll('section,.card,.care-card,.step-card,.metric,.check-row').forEach(el => {
+      el.dataset.deletable = 'true';
+      if(!el.querySelector(':scope > .delete-handle')){
+        const b = document.createElement('button');
+        b.className = 'delete-handle';
+        b.type = 'button';
+        b.textContent = '삭제';
+        b.onclick = (e) => {
+          e.stopPropagation();
+          if(confirm('이 카드를 삭제하시겠습니까?')){
+            if(selected && el.contains(selected)) selected = null;
+            el.remove();
+          }
+        };
+        el.appendChild(b);
+      }
+    });
+
+    function selectElement(el){
+      if(selected) selected.classList.remove('selected-editable');
+      selected = el; 
+      selected.classList.add('selected-editable');
+      const cs = getComputedStyle(el);
+      document.getElementById('fontSizeSelect').value = String(Math.round(parseFloat(cs.fontSize))) || '';
+      document.getElementById('colorPicker').value = rgbToHex(cs.color);
+    }
+
+    function rgbToHex(rgb){
+      const m = rgb.match(/\d+/g);
+      if(!m || m.length < 3) return '#1e293b';
+      return '#' + m.slice(0, 3).map(x => (+x).toString(16).padStart(2, '0')).join('');
+    }
+
+    function setEditing(on){
+      body.classList.toggle('editing', on);
+      document.querySelectorAll('[data-editable="true"]').forEach(el => el.contentEditable = on ? 'true' : 'false');
+      document.getElementById('editToggle').textContent = on ? '편집 모드 끄기' : '편집 모드 켜기';
+      if(!on && selected){
+        selected.classList.remove('selected-editable');
+        selected = null;
+      }
+    }
+
+    function needSelected(){
+      if(!selected){
+        alert('먼저 편집할 텍스트를 클릭해 주세요.');
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById('editToggle').onclick = () => setEditing(!body.classList.contains('editing'));
+    document.getElementById('fontSizeSelect').onchange = e => { if(needSelected() && e.target.value) selected.style.fontSize = e.target.value + 'px'; };
+    document.getElementById('boldBtn').onclick = () => { if(needSelected()) selected.style.fontWeight = '900'; };
+    document.getElementById('normalBtn').onclick = () => { if(needSelected()) selected.style.fontWeight = '400'; };
+    document.getElementById('colorPicker').oninput = e => { if(needSelected()) selected.style.color = e.target.value; };
+    document.querySelectorAll('.alignBtn').forEach(b => b.onclick = () => { if(needSelected()) selected.style.textAlign = b.dataset.align; });
+    document.getElementById('clearFormat').onclick = () => {
+      if(needSelected()){
+        ['font-size','font-weight','color','text-align','font-style','text-decoration'].forEach(p => selected.style.removeProperty(p));
+      }
+    };
+
+    function cleanClone(){
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('.delete-handle').forEach(x => x.remove());
+      clone.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
+      clone.querySelectorAll('.selected-editable').forEach(x => x.classList.remove('selected-editable'));
+      clone.querySelector('body').classList.remove('editing');
+      return clone;
+    }
+
+    document.getElementById('saveEdit').onclick = () => {
+      localStorage.setItem(key, cleanClone().outerHTML);
+      alert('이 브라우저에 수정된 문구와 서식이 안전하게 저장되었습니다.');
+    };
+
+    document.getElementById('downloadEdit').onclick = () => {
+      setEditing(false);
+      const clone = cleanClone();
+      const blob = new Blob(['<!doctype html>\n' + clone.outerHTML], {type: 'text/html;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '강남하이퍼_정밀케어_수정본.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+
+    document.getElementById('resetEdit').onclick = () => {
+      if(confirm('저장된 수정 내용을 초기화하고 최초 원본으로 복원할까요?')){
+        localStorage.removeItem(key);
+        location.reload();
+      }
+    };
+
+    const saved = localStorage.getItem(key);
+    if(saved && !sessionStorage.getItem('restoredOnceFeasible')){
+      sessionStorage.setItem('restoredOnceFeasible', '1');
+      document.open();
+      document.write(saved);
+      document.close();
+    }
+  })();
+  </script>
+</body>
+</html>

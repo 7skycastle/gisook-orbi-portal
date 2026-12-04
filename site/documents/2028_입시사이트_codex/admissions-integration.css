@@ -1,0 +1,73 @@
+#section-susi-master, .dashboard-nav a[href="#section-susi-master"] {
+  --section-tint: #eff6ff;
+  --section-edge: #93c5fd;
+  --section-accent: #1d4ed8;
+  --section-ink: #1e3a8a;
+}
+#section-susi-master { counter-set: section 23; }
+#section-jeongsi-regional, .dashboard-nav a[href="#section-jeongsi-regional"] {
+  --section-tint: #d1fae5;
+  --section-edge: #6ee7b7;
+  --section-accent: #047857;
+  --section-ink: #064e3b;
+}
+#section-nsu-diagnosis, .dashboard-nav a[href="#section-nsu-diagnosis"] {
+  --section-tint: #ede9fe;
+  --section-edge: #c4b5fd;
+  --section-accent: #6d28d9;
+  --section-ink: #2e1065;
+}
+#section-nsu-strategy, .dashboard-nav a[href="#section-nsu-strategy"] {
+  --section-tint: #ffe4e6;
+  --section-edge: #fda4af;
+  --section-accent: #be123c;
+  --section-ink: #881337;
+}
+.codex-notes .integration-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.integration-links a { color: var(--section-accent); font-weight: 700; }
+.integration-topic { min-width: 0; }
+.integration-topic > h3 { color: var(--section-ink); }
+.integration-topic .scroll { width: 100%; margin-top: .5rem; }
+.integration-topic table { min-width: 38rem; }
+.integration-topic table th[scope="row"] { min-width: 5.7rem; }
+#jeongsi-regional-eligibility th[scope="row"] small { display: block; color: #475569; font-weight: 500; }
+.integration-topic :is(input, select, button) { font-family: inherit; }
+.integration-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .7rem;
+  margin-block: .55rem;
+}
+.integration-fields label { display: grid; gap: .2rem; min-width: min(100%, 12rem); }
+.integration-fields input, .integration-fields select { width: 100%; min-width: 0; }
+.integration-fields button { margin: 0; }
+.integration-topic [hidden] { display: none !important; }
+.integration-chart { margin: .65rem 0 0; }
+.integration-chart img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+.integration-chart figcaption { margin-top: .45rem; }
+.rank-chart-scroll {
+  overflow-x: auto;
+  border: 1px solid #d7e2ee;
+  border-radius: .45rem;
+}
+.rank-chart-scroll a { display: block; min-width: 46rem; }
+#grade-average-ruler .grade-ruler-scroll a { min-width: 55rem; }
+#grade-scale-visual-panel .grade-rank-heading { margin-top: .8rem; color: var(--section-ink); }
+#grade-scale-visual-panel .rank-boundary-table {
+  width: 100%;
+  min-width: 0;
+  margin-block: .6rem;
+}
+#grade-scale-visual-panel .rank-boundary-table th[scope="row"] { min-width: 0; }
+#grade-scale-visual-panel .rank-chart-hint { display: none; }
+@media (max-width: 800px) {
+  #grade-scale-visual-panel:not(:has(#tab-btn-nomo[aria-pressed="true"])) .rank-chart-hint { display: block; }
+}

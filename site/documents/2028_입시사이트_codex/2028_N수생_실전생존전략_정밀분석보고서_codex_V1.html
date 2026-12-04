@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>[26번] 2028학년도 대입개편 N수생 실전 생존 전략 정밀분석보고서 | 2028 입시</title>
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      letter-spacing: -0.01em;
+    }
+    .tabular-numbers {
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+    table {
+      table-layout: fixed;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 0.75rem 0.85rem;
+      vertical-align: top;
+    }
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.375rem;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      background-color: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+    .ai-badge-blue {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .ai-badge-purple {
+      background-color: #FAF5FF;
+      color: #7E22CE;
+      border: 1px solid #E9D5FF;
+    }
+    .ai-badge-rose {
+      background-color: #FFF1F2;
+      color: #BE123C;
+      border: 1px solid #FECDD3;
+    }
+    .ai-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 3.5px solid #10B981;
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: #1E293B;
+    }
+    .ai-box-blue {
+      border-left-color: #2563EB;
+      background-color: #F0F7FF;
+    }
+    .ai-box-purple {
+      border-left-color: #7C3AED;
+      background-color: #FBF8FF;
+    }
+    .ai-box-rose {
+      border-left-color: #E11D48;
+      background-color: #FFF5F7;
+    }
+    .ai-box-amber {
+      border-left-color: #D97706;
+      background-color: #FFFBEB;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 text-[13px] leading-relaxed antialiased">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-50 bg-white border-b border-slate-200 px-4 md:px-6 py-2.5 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded text-[11px] font-black bg-blue-600 text-white tracking-wider uppercase">2028 대입</span>
+        <h1 class="text-sm md:text-base font-black text-slate-900 tracking-tight">
+          N수생 실전 생존 전략 정밀분석보고서
+        </h1>
+        <span class="ai-badge">
+          <i data-lucide="file-text" class="w-3 h-3"></i> 심층 인텔리전스 보고서
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="2028_대입개편_N수생_유형별_맞춤진단_및_전형선택가이드_codex.html" class="px-2.5 py-1 text-xs font-bold rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors">
+          N수생 맞춤진단기
+        </a>
+        <a href="2028_대입개편_전형별_대학별_총괄비교_kstudy_N수.html" class="px-2.5 py-1 text-xs font-bold rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+          수시 N수 총괄표
+        </a>
+        <a href="2028_대입개편_정시_지역인재_특성화대_정밀심층비교_kstudy_N수.html" class="px-2.5 py-1 text-xs font-bold rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+          정시 N수 총괄표
+        </a>
+        <button onclick="window.print()" class="px-2.5 py-1 text-xs font-bold rounded-md bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors flex items-center gap-1">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> 인쇄
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 space-y-6 w-full flex-1">
+
+    <!-- Summary Hero Banner -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="ai-badge ai-badge-rose">N수생 실전 인텔리전스</span>
+            <span class="text-xs font-bold text-slate-500">2027 고3 ➔ 2028 개편 대입 도전 수험생 필수 생존 전략</span>
+          </div>
+          <h2 class="text-lg md:text-xl font-black text-slate-900 tracking-tight">
+            2028 대입개편과 N수생 역학 구조: 4대 기회요인 vs 4대 위협요인 정밀 해부
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="ai-box ai-box-blue">
+          <span class="font-bold text-blue-700 block mb-0.5">기회 1. 연대논술 최저신설</span>
+          <strong>실질 경쟁률 70% 증발</strong><br>
+          3합5 수능최저 신설로 고3 현역 대거 탈락 예상. N수생 최대 블루오션.
+        </div>
+        <div class="ai-box ai-box-purple">
+          <span class="font-bold text-purple-700 block mb-0.5">기회 2. 지역인재 부칙특혜</span>
+          <strong>고교 3년만 충족 시 지원 인정</strong><br>
+          2028 중·고 6년 전면화에도 현 N수생은 종전 규정 적용으로 26개 의대 60% 지원 가능.
+        </div>
+        <div class="ai-box ai-box-amber">
+          <span class="font-bold text-amber-700 block mb-0.5">위협 1. 추천전형 N수 차단</span>
+          <strong>주요 6개대 고3 전용화</strong><br>
+          서울·연세·고려·성균·서강·경희 추천 차단 ➔ 한양·중앙·외대·시립 등 N수 허용 대학 우회.
+        </div>
+        <div class="ai-box ai-box-rose">
+          <span class="font-bold text-rose-700 block mb-0.5">위협 2. 정시 내신 반영</span>
+          <strong>서울대 40% · 연세대 10%</strong><br>
+          졸업생 세특 수정 불가. 수능 표점 초격차(+3~4점) 또는 고려대·성균관대 수능100% 집중.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: 기회 vs 위협 매트릭스 표 -->
+    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
+      <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <h3 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+          1. N수생 관점 4대 기회요인 vs 4대 위협요인 매트릭스
+        </h3>
+        <span class="ai-badge">SWOT 분석</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 font-bold text-slate-700">
+              <th class="w-24">구분</th>
+              <th class="w-44">핵심 개편 내용</th>
+              <th>N수생 영향도 및 실전 평가</th>
+              <th class="w-1/3">실전 대응 및 극복 방향</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="font-bold text-blue-700 bg-blue-50/30">기회 1</td>
+              <td class="font-bold text-slate-900">연세대 논술 최저(3합5) 신설</td>
+              <td class="text-slate-700">현역 최저 미충족률 70% 육박 예상. N수생 실질 경쟁률 1/3로 급감</td>
+              <td class="text-blue-700 font-semibold">수능 3합 5 충족 가능한 자연·인문 N수생 최우선 타겟팅</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-blue-700 bg-blue-50/30">기회 2</td>
+              <td class="font-bold text-slate-900">의대 지역인재 60% 부칙 특혜</td>
+              <td class="text-slate-700">중·고 6년 전면화에도, 현 N수생은 <strong>고교 3년 요건만 충족 시 지원 가능</strong></td>
+              <td class="text-blue-700 font-semibold">비수도권 고교 출신 N수생의 마지막 메디컬 프리패스 찬스 선점</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-blue-700 bg-blue-50/30">기회 3</td>
+              <td class="font-bold text-slate-900">9등급 1등급(4%)의 신뢰도</td>
+              <td class="text-slate-700">현역 5등급 1등급(10%) 인플레 속 대학들이 9등급 1등급을 최상위 우대</td>
+              <td class="text-blue-700 font-semibold">수능최저 기준 높은 교과전형(의치한약수) 집중 공략</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-blue-700 bg-blue-50/30">기회 4</td>
+              <td class="font-bold text-slate-900">과기원 정시 군외 & 무전공</td>
+              <td class="text-slate-700">과탐Ⅱ 필수 폐지 및 군외 선발 유지로 가/나/다군 외 추가 기회 확보</td>
+              <td class="text-blue-700 font-semibold">수능 표준점수 우수 이공계 N수생의 안정적 보험 카드 활용</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-rose-700 bg-rose-50/30">위협 1</td>
+              <td class="font-bold text-slate-900">주요 6개대 추천 N수 배제</td>
+              <td class="text-slate-700">서울대(지균), 연세·고려·성균·서강·경희 추천전형 고3 재학생 전용화</td>
+              <td class="text-rose-700 font-semibold">한양·중앙·외대·시립·건국·동국 등 N수 허용 대학으로 분할</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-rose-700 bg-rose-50/30">위협 2</td>
+              <td class="font-bold text-slate-900">정시 내신 반영 확대</td>
+              <td class="text-slate-700">서울대 40%, 연세대 10%. 졸업 후 학생부 세특 수정 불가능으로 감점 리스크</td>
+              <td class="text-rose-700 font-semibold">수능 표점 초격차(+3~4점) 확보 or 고려대·성균관대 수능100% 우회</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-rose-700 bg-rose-50/30">위협 3</td>
+              <td class="font-bold text-slate-900">통합수능(통사·통과) 전면화</td>
+              <td class="text-slate-700">자연계는 사회(경제·정법·윤리), 인문계는 과학(물리·화학) 신규 학습 부담</td>
+              <td class="text-rose-700 font-semibold">상반기(1~6월) 통합탐구 기본개념 조기 완강 필수</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-rose-700 bg-rose-50/30">위협 4</td>
+              <td class="font-bold text-slate-900">특목·자사 학종 점유율 53.2%</td>
+              <td class="text-slate-700">5등급제 개편으로 자사고 1등급 누적으로 일반고 N수생 학종 경쟁력 위축</td>
+              <td class="text-rose-700 font-semibold">일반고 N수생은 교과/논술/정시로, 자사고 N수생은 학종 유지</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: 수시 전형 N수생 생존 맵 -->
+    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
+      <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <h3 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          2. 수시 전형 N수생 생존 맵: 추천 차단 vs N수 허용 대학
+        </h3>
+        <span class="ai-badge">수시 포지셔닝</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="ai-box ai-box-rose">
+          <span class="font-bold text-rose-700 block mb-1">🚫 추천전형 N수생 지원 원천 차단 (6개교)</span>
+          • <strong>서울대학교:</strong> 지역균형 (고3 재학생 전용)<br>
+          • <strong>연세대학교:</strong> 추천형 (고3 재학생 전용, 최저 신설)<br>
+          • <strong>고려대학교:</strong> 학교추천 (고3 재학생 전용)<br>
+          • <strong>성균관대학교:</strong> 학교추천 (고3 재학생 전용)<br>
+          • <strong>서강대학교:</strong> 지역균형 (고3 재학생 전용)<br>
+          • <strong>경희대학교:</strong> 지역균형 (2028부터 졸업생 지원 전면 차단)
+        </div>
+        <div class="ai-box ai-box-blue">
+          <span class="font-bold text-blue-700 block mb-1">✅ N수생 추천 교과 지원 허용 (9개교)</span>
+          • <strong>한양대학교:</strong> 추천형 (재수·삼수 허용, 수능최저 3합4)<br>
+          • <strong>중앙대학교:</strong> 지역균형 (재수생 지원 가능, 4합5/3합6)<br>
+          • <strong>서울시립대학교:</strong> 지역균형 (재수생 추천 가능)<br>
+          • <strong>한국외국어대:</strong> 학교장추천 (N수 지원 가능, 외대식 산식)<br>
+          • <strong>이화여자대학교:</strong> 고교추천 (N수 허용, 면접 20% 결합)<br>
+          • <strong>건국대·동국대·홍익대·숙명여대:</strong> N수 전면 지원 가능
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 논술전형 & 정시 내신감점 시뮬레이션 -->
+    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
+      <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <h3 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+          3. 논술전형 블루오션 & 정시 내신감점 방어선
+        </h3>
+        <span class="ai-badge ai-badge-purple">논술 & 정시</span>
+      </div>
+      <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
+        <div class="ai-box ai-box-purple">
+          <strong>• 연세대 논술 수능최저 전격 신설 (3합 5):</strong> 2027학년도까지 수능최저 없이 100% 논술로 경쟁률 80:1~150:1 육박했으나, 2028학년도부터 국수영탐 3개 합 5 이내 신설로 실질 경쟁률 20:1 수준으로 급감. 수능 학습 역량 우수한 N수생에게 합격 문호 3배 확대.
+        </div>
+        <div class="ai-box ai-box-amber">
+          <strong>• 고려대 논술 부활 (4합 8):</strong> 수능최저 충족자 비율 30% 미만으로, N수생의 수능최저 충족 능력이 당락의 절대 변수.
+        </div>
+        <div class="ai-box ai-box-rose">
+          <strong>• 정시 내신 감점 극복 요구량:</strong><br>
+          - <strong>서울대 정시 (교과 40%):</strong> 자사고 N수생 교과 B등급(-4점) 감점 시 수능 표준점수 +3.5~4점 추가 획득 필수.<br>
+          - <strong>연세대 정시 (서류 10%):</strong> 학생부 세특 수정 불가능한 N수생은 수능 표준점수 +2~3점 초과 득점 또는 고려대·성균관대 수능100%로 선회 권장.
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <strong class="text-slate-900">2028 대입 정보 인텔리전스 포털</strong>
+        <p class="mt-0.5">데이터 출처: 교육부 2028 대입개편안, 한국대학교육협의회, 전국 39개 의과대학 및 상위 15개대 시행계획</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="2028_대입개편_N수생_유형별_맞춤진단_및_전형선택가이드_codex.html" class="text-blue-600 hover:underline font-bold">N수생 맞춤진단</a>
+        <span>·</span>
+        <span class="text-slate-400">© 2026-2028 Admissions 2028. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

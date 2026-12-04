@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2028 의학계열 39개교 & 주요 15개 대학 수시·정시 내신반영 및 서류·정성평가 인텔리전스 마스터 대시보드 (v1)</title>
+  
+  <!-- CDN 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-serif-kr {
+      font-family: "Gowun Batang", serif;
+    }
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* 뱃지 스타일 */
+    .badge-gyogwa { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-hakjong { background-color: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+    .badge-jeongsi { background-color: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .badge-eval { background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    /* 카드 호버 효과 */
+    .hover-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hover-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
+    }
+
+    /* 토스트 알림 */
+    #toast {
+      visibility: hidden;
+      min-width: 280px;
+      margin-left: -140px;
+      text-align: center;
+      position: fixed;
+      z-index: 100;
+      left: 50%;
+      bottom: 30px;
+      transition: visibility 0.3s, opacity 0.3s ease-in-out;
+      opacity: 0;
+    }
+    #toast.show {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- ================= 1. 최상단 헤더 네비게이션 ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-blue-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">2028 의학계열 & 주요 15개대 내신반영 인텔리전스</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                Anti-v1.0
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">수시(교과·학종) · 정시 내신반영 방식 · 학년별 반영비율 · 서류/정성평가 용어 정밀 해부</p>
+          </div>
+        </div>
+
+        <!-- 우측 액션 버튼들 -->
+        <div class="flex items-center space-x-2">
+          <button onclick="toggleBookmarkModal()" class="relative inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs">
+            <i data-lucide="bookmark" class="w-4 h-4 mr-1.5 text-amber-500"></i>
+            <span>보관함</span>
+            <span id="bookmark-badge" class="ml-1 px-1.5 py-0.2 bg-amber-500 text-white rounded-full text-[10px] font-bold hidden">0</span>
+          </button>
+          <button onclick="copyCurrentUrl()" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition shadow-2xs shadow-indigo-200">
+            <i data-lucide="share-2" class="w-4 h-4 mr-1.5"></i>
+            <span class="hidden sm:inline">대시보드 공유</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 메인 탭 네비게이션 -->
+      <div class="flex space-x-1 sm:space-x-3 border-t border-slate-100 overflow-x-auto py-2 scrollbar-none text-xs sm:text-sm font-semibold text-slate-600">
+        <button onclick="switchTab('tab-overview')" id="nav-tab-overview" class="tab-btn px-3 py-2 rounded-lg bg-indigo-50 text-indigo-700 font-bold flex items-center space-x-1.5 transition whitespace-nowrap">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>종합 인텔리전스</span>
+        </button>
+        <button onclick="switchTab('tab-terms')" id="nav-tab-terms" class="tab-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center space-x-1.5 transition whitespace-nowrap">
+          <i data-lucide="book-open-check" class="w-4 h-4 text-purple-600"></i>
+          <span class="font-bold text-purple-700">★ 서류·정성평가 용어 정밀해부</span>
+        </button>
+        <button onclick="switchTab('tab-nsu')" id="nav-tab-nsu" class="tab-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center space-x-1.5 transition whitespace-nowrap bg-rose-50/70 border border-rose-200/80">
+          <i data-lucide="users" class="w-4 h-4 text-rose-600"></i>
+          <span class="font-bold text-rose-700">★ N수생 9등급 변환·반영 총괄</span>
+          <span class="px-1.5 py-0.2 bg-rose-600 text-white rounded text-[10px] font-extrabold">NEW</span>
+        </button>
+        <button onclick="switchTab('tab-top15')" id="nav-tab-top15" class="tab-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center space-x-1.5 transition whitespace-nowrap">
+          <i data-lucide="building-2" class="w-4 h-4 text-blue-600"></i>
+          <span>주요 15개 대학 (전수)</span>
+        </button>
+        <button onclick="switchTab('tab-med39')" id="nav-tab-med39" class="tab-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center space-x-1.5 transition whitespace-nowrap">
+          <i data-lucide="stethoscope" class="w-4 h-4 text-emerald-600"></i>
+          <span>전국 39개 의과대학 (전수)</span>
+        </button>
+        <button onclick="switchTab('tab-grades')" id="nav-tab-grades" class="tab-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center space-x-1.5 transition whitespace-nowrap">
+          <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+          <span>학년별 반영비 & 졸업생 비교</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 메인 컨텐츠 영역 ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ================= TAB 1: 종합 인텔리전스 (KPI & 차트) ================= -->
+    <section id="tab-overview" class="tab-content space-y-6">
+      
+      <!-- 핵심 요약 히어로 배너 -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 text-white p-6 sm:p-8 shadow-xl">
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-semibold backdrop-blur-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>2028 대입 5등급제 & 통합수능 체제 정밀 대응</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight font-serif-kr">
+            "내신 등급 수치만으로는 불가능"<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-indigo-200 to-amber-200">
+              교과 정성평가 30% · 정시 학생부 반영
+            </span> 체제로 전면 재편
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            1등급 비율이 상위 4%에서 10%로 확대됨에 따라, 최상위권 대학 및 의학계열은 <strong class="text-amber-300 font-semibold">'과목 이수 위계(심화·융합선택)'</strong>와 <strong class="text-teal-300 font-semibold">'교과 세특의 질적 완성도'</strong>를 직접 검증하는 서류·정성평가를 수시 교과전형 및 정시 수능위주전형에 대거 전면 도입했습니다.
+          </p>
+        </div>
+        <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      </div>
+
+      <!-- 4대 핵심 KPI 카드 그리드 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover-card space-y-2">
+          <div class="flex items-center justify-between text-slate-500">
+            <span class="text-xs font-semibold">15개대 교과 서류평가 도입률</span>
+            <div class="p-2 rounded-lg bg-blue-50 text-blue-600"><i data-lucide="file-check-2" class="w-4 h-4"></i></div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-slate-900">60.0%</div>
+          <p class="text-xs text-blue-600 font-medium">15개교 중 9개교가 20~30% 정성평가 결합</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover-card space-y-2">
+          <div class="flex items-center justify-between text-slate-500">
+            <span class="text-xs font-semibold">의대 전학년 100% 균등반영</span>
+            <div class="p-2 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="check-circle" class="w-4 h-4"></i></div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-slate-900">100%</div>
+          <p class="text-xs text-emerald-600 font-medium">전국 39개 의대 학년별 가중치 완전 폐지</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover-card space-y-2">
+          <div class="flex items-center justify-between text-slate-500">
+            <span class="text-xs font-semibold">정시 내신(교과평가) 반영</span>
+            <div class="p-2 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="scale" class="w-4 h-4"></i></div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-slate-900">최대 40점</div>
+          <p class="text-xs text-rose-600 font-medium">서울대(40점)·고려대(20%) 등 정시 당락 직결</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover-card space-y-2">
+          <div class="flex items-center justify-between text-slate-500">
+            <span class="text-xs font-semibold">졸업생 3-1 반영 특권 대학</span>
+            <div class="p-2 rounded-lg bg-purple-50 text-purple-600"><i data-lucide="user-check" class="w-4 h-4"></i></div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-slate-900">성균관·한양</div>
+          <p class="text-xs text-purple-600 font-medium">N수생 3-2 학기 미반영 (재학생과 동일 5학기)</p>
+        </div>
+      </div>
+
+      <!-- 인포그래픽 차트 2분할 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 차트 1: 15개대 수시 교과전형 평가 방식 분포 -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="pie-chart" class="w-5 h-5 text-indigo-600"></i>
+              <span>상위 15개 대학 학생부교과전형 평가 방식 분포</span>
+            </h3>
+            <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">2028학년도 기준</span>
+          </div>
+          <div class="h-64 flex items-center justify-center">
+            <canvas id="chartGyogwaMethods"></canvas>
+          </div>
+          <p class="text-xs text-slate-500 text-center">
+            순수 교과정량 100% 대학은 급감하고, 교과 70~80%에 서류/정성평가 20~30%를 결합한 대학이 과반 이상을 차지함.
+          </p>
+        </div>
+
+        <!-- 차트 2: 대학별 교과·정시 서류/정성평가 실질 반영 비율 -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-blue-600"></i>
+              <span>주요 대학별 서류/정성평가 반영 비율 비교 (%)</span>
+            </h3>
+            <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded font-semibold">정성평가 비중</span>
+          </div>
+          <div class="h-64 flex items-center justify-center">
+            <canvas id="chartQualRatios"></canvas>
+          </div>
+          <p class="text-xs text-slate-500 text-center">
+            경희대(30%), 건국대(30%), 동국대(30%), 성균관대(20%), 고려대(20%), 서울대 정시(40점)
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 2: 서류·정성평가·종합전형 용어 정밀해부 ================= -->
+    <section id="tab-terms" class="tab-content hidden space-y-8">
+      
+      <!-- 안내 타이틀 -->
+      <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 rounded-2xl p-6 sm:p-8 text-white space-y-3">
+        <span class="px-3 py-1 rounded-full bg-purple-500/30 border border-purple-400/30 text-purple-200 text-xs font-semibold">
+          EVALUATION TERMINOLOGY & MECHANISM
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-serif-kr">
+          서류평가 vs 정성평가 vs 종합전형 vs 정시교과평가<br>
+          <span class="text-purple-300">비슷해 보이지만 본질적으로 다른 4대 평가 개념 완전 정복</span>
+        </h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          대입 요강에서 자주 혼용되는 '서류평가', '정성평가', '교과종합평가', '교과평가'는 <strong>평가 대상 영역, 평가위원 구성, 반영 요소, 실질 변별력</strong>에서 큰 차이가 있습니다. 수험생과 학부모가 반드시 알아야 할 본질적 차이를 정리했습니다.
+        </p>
+      </div>
+
+      <!-- 4대 개념 상세 비교 카드 그리드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 1. 학종 서류평가 -->
+        <div class="bg-white rounded-2xl border-2 border-purple-100 p-6 shadow-sm hover-card space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-black">1</span>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">학생부종합전형 '서류평가'</h3>
+                <span class="text-xs text-purple-600 font-medium">Comprehensive Document Evaluation</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">학생부 전체 100%</span>
+          </div>
+          
+          <div class="space-y-2 text-xs text-slate-700 bg-purple-50/50 p-4 rounded-xl border border-purple-100">
+            <div class="flex items-start space-x-2">
+              <strong class="text-purple-900 w-20 shrink-0">📌 평가 대상:</strong>
+              <span>학생부 전체 영역 (출결, 창체-자율/동아리/진로, 교과 세특, 행특)</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <strong class="text-purple-900 w-20 shrink-0">🎯 핵심 역량:</strong>
+              <span>학업역량(40~50%) + 진로역량(30~40%) + 공동체역량(20%) 종합 정성평가</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <strong class="text-purple-900 w-20 shrink-0">👥 평가 방식:</strong>
+              <span>입학사정관 2인 이상의 독립 다면 평가 (정량 환산 공식 없음)</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>💡 본질적 차이:</strong> 교과 성적의 단순 등급을 넘어, 학생이 처한 교육환경, 과목별 수강자 수, 원점수, 심화·융합 과목 선택의 위계성, 세특에 드러난 지적 호기심과 전공 관련 자기주도적 문제해결 과정을 총체적으로 평가합니다.
+          </p>
+        </div>
+
+        <!-- 2. 교과전형 서류/정성평가 -->
+        <div class="bg-white rounded-2xl border-2 border-blue-100 p-6 shadow-sm hover-card space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-black">2</span>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">학생부교과 '서류/정성평가'</h3>
+                <span class="text-xs text-blue-600 font-medium">Qualitative Component in Merit Track</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">주로 20~30% 결합</span>
+          </div>
+          
+          <div class="space-y-2 text-xs text-slate-700 bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+            <div class="flex items-start space-x-2">
+              <strong class="text-blue-900 w-20 shrink-0">📌 평가 대상:</strong>
+              <span>학생부 중 주로 <strong>'교과학습발달상황' (과목이수 + 세특)</strong>에 국한!</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <strong class="text-blue-900 w-20 shrink-0">🎯 핵심 역량:</strong>
+              <span>과목 이수 충실도(전공 관련 핵심과목 이수) 및 학업수행 충실도(세특)</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <strong class="text-blue-900 w-20 shrink-0">👥 대학별 명칭:</strong>
+              <span>교과종합평가(경희대 30%), 서류평가(고려대 20%, 건국대 30%), 정성평가(성균관대 20%)</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>💡 본질적 차이:</strong> 학종 서류평가와 달리 동아리나 진로활동 등 비교과 활동은 거의 보지 않습니다. 오직 <strong>'지원 학과에 필요한 핵심 과목을 회피하지 않고 이수했는가'</strong>와 <strong>'수업 중 탐구 세특의 질적 깊이'</strong>만 정성적으로 검증합니다.
+          </p>
+        </div>
+
+        <!-- 3. 정시 교과평가 -->
+        <div class="bg-white rounded-2xl border-2 border-rose-100 p-6 shadow-sm hover-card space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-black">3</span>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">정시모집 '교과평가 / 학생부'</h3>
+                <span class="text-xs text-rose-600 font-medium">Academic Record in CSAT Track</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">서울대 40점 · 고대 20%</span>
+          </div>
+          
+          <div class="space-y-2 text-xs text-slate-700 bg-rose-50/50 p-4 rounded-xl border border-rose-100">
+            <div class="flex items-start space-x-2">
+              <strong class="text-rose-900 w-20 shrink-0">📌 평가 대상:</strong>
+              <span>교과학습발달상황(과목이수 충실도, 성취도, 세특) + 출결상황</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <strong class="text-rose-900 w-20 shrink-0">🎯 핵심 역량:</strong>
+              <span>고교 교육과정 성실성, 수능 외 비수능 과목 방치 여부, 핵심권장과목 이수</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <strong class="text-rose-900 w-20 shrink-0">👥 평가 방식:</strong>
+              <span>서울대: A/B/C 절대평가 (점수차 최대 10점), 고려대: 교과 20% 정량 산출</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>💡 본질적 차이:</strong> 수능 올인으로 고교 수업을 등한시한 학생을 걸러내기 위한 장치입니다. 정시 극상위권(의대, 서울대)에서는 수능 1~2문제의 점수차가 매우 촘촘하므로, 교과평가에서 B나 C를 받을 경우 수능 만점자도 불합격할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 4. 정량 vs 정성 메커니즘 대조 -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-100 p-6 shadow-sm hover-card space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-black">4</span>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">내신 '정량평가' vs '정성평가'</h3>
+                <span class="text-xs text-emerald-600 font-medium">Quantitative vs Qualitative Mechanism</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">산출 방식의 본질</span>
+          </div>
+          
+          <div class="space-y-2 text-xs text-slate-700 bg-emerald-50/50 p-4 rounded-xl border border-emerald-100">
+            <div class="flex items-start space-x-2">
+              <strong class="text-emerald-900 w-20 shrink-0">🔢 정량평가:</strong>
+              <span>석차등급 숫자를 대학 환산표에 넣어 소수점 점수 기계적 계산 (컴퓨터 산출)</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <strong class="text-emerald-900 w-20 shrink-0">🧠 정성평가:</strong>
+              <span>수강자 수, 원점수, 세특 문구, 과목 도전 난이도를 사정관이 종합 맥락 해석</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <strong class="text-emerald-900 w-20 shrink-0">⚠️ 2028 변화:</strong>
+              <span>5등급제(1등급 10%)로 정량 변별력이 붕괴되어 대학들이 정성평가를 필수로 채택!</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>💡 결론:</strong> 과거에는 "교과 = 내신 숫자, 학종 = 세특과 활동, 정시 = 수능 점수"라는 구분이 명확했으나, 2028 체제에서는 <strong>모든 전형(교과·학종·정시)에 '정성적 과목이수 및 세특 검증'이 침투</strong>했습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 대학별 공식 용어 & 구체적 반영 방식 1:1 대조 매트릭스 테이블 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="table" class="w-5 h-5 text-indigo-600"></i>
+              <span>주요 대학별 공식 내신/서류 평가 용어 및 구체적 반영 방식 일람표</span>
+            </h3>
+            <p class="text-xs text-slate-500">대학마다 모집요강에서 규정하고 있는 정확한 명칭과 실질 평가 방식을 비교합니다.</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg self-start">
+            총 14개 주요 대학·의대 분석
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-700 border-b border-slate-200 font-bold">
+                <th class="py-3 px-3">대학명</th>
+                <th class="py-3 px-3">수시 교과전형 공식 용어 & 방식</th>
+                <th class="py-3 px-3">수시 학종 공식 용어 & 방식</th>
+                <th class="py-3 px-3">정시모집 내신 반영 방식</th>
+                <th class="py-3 px-3">학년별 반영비율 & N수생</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700" id="term-matrix-tbody">
+              <!-- JS로 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 3: 주요 15개 대학 전수 상세 ================= -->
+    <section id="tab-top15" class="tab-content hidden space-y-6">
+      
+      <!-- 상단 컨트롤 바 (검색 & 필터) -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-400"></i>
+          <input type="text" id="top15-search" oninput="filterTop15()" placeholder="대학명 또는 전형 특징 검색..." class="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <span class="text-xs font-semibold text-slate-500">필터:</span>
+          <button onclick="setTop15Filter('all')" class="top15-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white" data-filter="all">전체 (15)</button>
+          <button onclick="setTop15Filter('has_qual')" class="top15-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="has_qual">교과 정성평가 도입교 (9)</button>
+          <button onclick="setTop15Filter('jeongsi_eval')" class="top15-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="jeongsi_eval">정시 교과평가 대학</button>
+          <button onclick="setTop15Filter('grad_3_1')" class="top15-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="grad_3_1">졸업생 3-1 반영교</button>
+        </div>
+      </div>
+
+      <!-- 15개대 카드 그리드 컨테이너 -->
+      <div id="top15-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS로 동적 생성 -->
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: 전국 39개 의과대학 전수 상세 ================= -->
+    <section id="tab-med39" class="tab-content hidden space-y-6">
+      
+      <!-- 상단 컨트롤 바 -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-400"></i>
+          <input type="text" id="med-search" oninput="filterMed()" placeholder="의대명, 지역, 전형 검색..." class="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <span class="text-xs font-semibold text-slate-500">권역 필터:</span>
+          <button onclick="setMedRegion('all')" class="med-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-600 text-white" data-region="all">전체 (39)</button>
+          <button onclick="setMedRegion('수도권')" class="med-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200" data-region="수도권">수도권 (13)</button>
+          <button onclick="setMedRegion('영남권')" class="med-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200" data-region="영남권">영남권 (12)</button>
+          <button onclick="setMedRegion('호남권')" class="med-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200" data-region="호남권">호남권 (4)</button>
+          <button onclick="setMedRegion('충청·강원·제주')" class="med-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200" data-region="충청·강원·제주">충청·강원·제주 (10)</button>
+        </div>
+      </div>
+
+      <!-- 39개 의대 카드 그리드 컨테이너 -->
+      <div id="med-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS로 동적 생성 -->
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: 학년별 반영비 & 졸업생 비교표 ================= -->
+        <!-- ================= TAB (신규): N수생 내신 반영 총괄 인텔리전스 ================= -->
+    <section id="tab-nsu" class="tab-content hidden space-y-8">
+
+      <!-- 상단 핵심 브리핑 배너 -->
+      <div class="bg-gradient-to-r from-rose-950 via-indigo-950 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-rose-800/40">
+        <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 space-y-4">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold border border-rose-500/30">
+            <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
+            <span>2028 시행계획 기반 · 9등급 N수생의 5등급 체제 내신 변환·반영 방법 총괄</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight serif-title text-white">
+            9등급제 N수생의 내신은 2028 대학에서 어떻게 반영되나?
+          </h2>
+          <p class="text-sm text-slate-300 max-w-4xl leading-relaxed">
+            교육부·대교협이 정한 전국 공통 '9등급→5등급 일괄 변환표'는 없습니다. 2028 대입전형 시행계획 기준, 각 대학은 N수생의 9등급 내신을
+            <span class="text-amber-300 font-bold">① 별도 9등급 환산표·상위과목 추출</span>,
+            <span class="text-emerald-300 font-bold">② 재학생·졸업생 전형 트랙 분리(Ⅰ/Ⅱ)</span>,
+            <span class="text-sky-300 font-bold">③ 정성평가 직접 판독</span>,
+            <span class="text-purple-300 font-bold">④ 비교내신(수능·논술 성적 대체)</span>,
+            <span class="text-rose-300 font-bold">⑤ 재학생 전용으로 N수생 원천 차단</span>,
+            <span class="text-slate-200 font-bold">⑥ 내신 0%(수능·논술 100%)</span>
+            중 대학과 전형에 맞게 조합해 적용합니다.
+          </p>
+
+          <!-- 핵심 지표 4대 카드 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-3">
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-3.5 border border-white/10">
+              <span class="text-xs text-rose-300 block mb-1 font-semibold">주요 15개대 교과 N수 차단</span>
+              <div class="text-2xl sm:text-3xl font-black text-rose-400">13개교 <span class="text-xs text-slate-300 font-normal">(86.7%)</span></div>
+              <span class="text-[11px] text-slate-400 block mt-1">건국·동국대 외 대다수 고3 전용</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-3.5 border border-white/10">
+              <span class="text-xs text-emerald-300 block mb-1 font-semibold">별도 환산·트랙분리 대표</span>
+              <div class="text-2xl sm:text-3xl font-black text-emerald-400">별도 산식</div>
+              <span class="text-[11px] text-slate-400 block mt-1">국민(Ⅰ/Ⅱ)·동국(상위10)·상명·홍익</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-3.5 border border-white/10">
+              <span class="text-xs text-sky-300 block mb-1 font-semibold">정시 학생부 반영 주요대·의대</span>
+              <div class="text-2xl sm:text-3xl font-black text-sky-400">정성/교과 결합</div>
+              <span class="text-[11px] text-slate-400 block mt-1">서울·연세·한양·시립·동국·홍익·의대10+</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-3.5 border border-white/10">
+              <span class="text-xs text-amber-300 block mb-1 font-semibold">수능·논술 비교내신 대상</span>
+              <div class="text-2xl sm:text-3xl font-black text-amber-400">학생부 부재자</div>
+              <span class="text-[11px] text-slate-400 block mt-1">검정고시·외국고·장기졸업자 중심</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 1. 9등급제 N수생 내신 반영 6가지 유형(Typology) ================= -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-100 gap-2">
+          <div>
+            <div class="flex items-center space-x-2">
+              <i data-lucide="layers" class="w-5 h-5 text-indigo-600"></i>
+              <h3 class="text-lg font-bold text-slate-900 serif-title">9등급 N수생 → 2028 5등급 체제 내신 처리 6가지 유형</h3>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">각 유형 카드를 누르면 아래 통합표에서 해당 대학만 즉시 걸러 볼 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+
+          <!-- 유형 1 -->
+          <div onclick="filterNsuMatrixByType('type1')" class="cursor-pointer p-4 rounded-xl bg-blue-50/70 border border-blue-200 hover:border-blue-400 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-bold text-[11px]">유형 1 · 별도 9등급 환산·추출</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-blue-600"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">졸업자 전용 환산표 / 상위과목 추출</h4>
+            <p class="text-slate-600 leading-relaxed">
+              재학생 5등급 표와 구분된 <strong>졸업자 전용 9등급 배점표</strong>를 따로 두거나, 전 과목 대신 <strong>상위 10~20개 과목</strong>만 추려 산출합니다.
+            </p>
+            <div class="text-[11px] font-semibold text-blue-800 bg-white/80 p-2 rounded border border-blue-100">
+              건국(상위20)·동국(9등급 상위10)·홍익 정시(9등급 환산)·상명(9/5등급 별도표)·가천·숭실·광운·과기·인하
+            </div>
+          </div>
+
+          <!-- 유형 2 -->
+          <div onclick="filterNsuMatrixByType('type2')" class="cursor-pointer p-4 rounded-xl bg-teal-50/70 border border-teal-200 hover:border-teal-400 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-teal-600 text-white font-bold text-[11px]">유형 2 · 전형 트랙 분리 (Ⅰ/Ⅱ)</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-teal-600"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">재학생용(Ⅰ)과 N수생용(Ⅱ) 아예 분리</h4>
+            <p class="text-slate-600 leading-relaxed">
+              9등급과 5등급을 한 저울에 억지로 맞추지 않고, <strong>졸업생끼리만 따로 경쟁</strong>하는 별도 전형 트랙을 둡니다.
+            </p>
+            <div class="text-[11px] font-semibold text-teal-800 bg-white/80 p-2 rounded border border-teal-100">
+              국민대 교과우수자Ⅱ (2022.02~2027.02 졸업자 전용 · 공통일반 85% + 진로상위3 15%)
+            </div>
+          </div>
+
+          <!-- 유형 3 -->
+          <div onclick="filterNsuMatrixByType('type3')" class="cursor-pointer p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-emerald-400 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[11px]">유형 3 · 정성평가 직접 흡수</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-emerald-600"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">원점수·표준편차·이수맥락 직접 판독</h4>
+            <p class="text-slate-600 leading-relaxed">
+              9등급을 5등급으로 변환하지 않고 <strong>원점수, 과목평균, 표준편차, 수강자수, 세특</strong>을 사정관이 직접 읽고 평가합니다.
+            </p>
+            <div class="text-[11px] font-semibold text-emerald-800 bg-white/80 p-2 rounded border border-emerald-100">
+              전 대학 수시 학종 + 서울대 정시(40/의예20)·연세대 정시(10)·한양대 정시(10)·이화 정시학생부(15)·동국 정시(20)·울산대 의예(20)
+            </div>
+          </div>
+
+          <!-- 유형 4 -->
+          <div onclick="filterNsuMatrixByType('type4')" class="cursor-pointer p-4 rounded-xl bg-purple-50/70 border border-purple-200 hover:border-purple-400 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-purple-600 text-white font-bold text-[11px]">유형 4 · 비교내신 대체(수능·논술)</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-purple-600"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">수능·논술 점수나 대체서식으로 환산</h4>
+            <p class="text-slate-600 leading-relaxed">
+              <strong>학생부가 있는 일반 재수생은 본인 학생부 반영이 원칙!</strong> 검정고시·외국고·대학 기준 이전 장기졸업자만 수능·논술 비교내신을 씁니다.
+            </p>
+            <div class="text-[11px] font-semibold text-purple-800 bg-white/80 p-2 rounded border border-purple-100">
+              한양 정시(산출불가자 수능비교)·홍익 정시(비교내신)·서울대 정시(검정고시 대체서식) + 논술 내신반영대(중앙·서강·아주·인하 등)
+            </div>
+          </div>
+
+          <!-- 유형 5 -->
+          <div onclick="filterNsuMatrixByType('type5')" class="cursor-pointer p-4 rounded-xl bg-rose-50/70 border border-rose-200 hover:border-rose-400 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-[11px]">유형 5 · 재학생 전용 (N수 차단)</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-600"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">2028 졸업예정자만 지원 가능</h4>
+            <p class="text-slate-600 leading-relaxed">
+              9등급·5등급 혼재 산출 자체를 피하기 위해 <strong>고3 현역 전용으로 지원 자격을 좁힌</strong> 전형들입니다.
+            </p>
+            <div class="text-[11px] font-semibold text-rose-800 bg-white/80 p-2 rounded border border-rose-100">
+              15개대 교과 13개교(서울·연세·고려·한양·성균·서강·중앙·경희·외대·시립·이화·홍익·숙명) + 고려대 정시 교과우수 · 서강대 정시 지균
+            </div>
+          </div>
+
+          <!-- 유형 6 -->
+          <div onclick="filterNsuMatrixByType('type6')" class="cursor-pointer p-4 rounded-xl bg-slate-100/90 border border-slate-300 hover:border-slate-500 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-white font-bold text-[11px]">유형 6 · 내신 미반영 (수능·논술 100%)</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-700"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">9등급·5등급 환산 자체가 없는 전형</h4>
+            <p class="text-slate-600 leading-relaxed">
+              내신 유불리나 9등급 변환 걱정 없이 <strong>수능 또는 논술 성적만으로 선발</strong>하는 N수생 최우선 주력 전형입니다.
+            </p>
+            <div class="text-[11px] font-semibold text-slate-800 bg-white p-2 rounded border border-slate-200">
+              고려(일반)·성균(일반)·서강(일반)·경희(수능형)·외대·숭실·광운·과기 정시 / 연세·성균·경희·이화·가톨릭·가천 논술100 / 다수 의대 정시
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= 2. 유형별·학교별 N수생 9등급 반영 총괄 매트릭스 ================= -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-5">
+        <div class="flex flex-col gap-4 pb-4 border-b border-slate-100">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="flex items-center space-x-2">
+                <i data-lucide="table-properties" class="w-5 h-5 text-indigo-600"></i>
+                <h3 class="text-lg font-bold text-slate-900 serif-title">주요 대학 · 인서울 대학 · 의학계열 N수생 내신 반영 상세표</h3>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">2028학년도 시행계획 확정 원문 기준. 수시·정시에서 9등급제 졸업생의 성적을 어떻게 처리하는지 대학별로 비교하세요.</p>
+            </div>
+            <input type="text" id="nsu-matrix-search" oninput="renderNsuMatrix()" placeholder="대학명·키워드 검색 (예: 동국대, 비교내신, 10과목, 의대)" class="text-xs px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 w-full sm:w-72" />
+          </div>
+
+          <!-- 그룹 필터 + 유형 필터 -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-slate-500 mr-1">대학군:</span>
+            <button onclick="setNsuGroupFilter('all')" class="nsu-grp-btn px-2.5 py-1 rounded-md font-semibold bg-slate-900 text-white" data-grp="all">전체</button>
+            <button onclick="setNsuGroupFilter('top15')" class="nsu-grp-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-grp="top15">주요 15개대</button>
+            <button onclick="setNsuGroupFilter('inseoul')" class="nsu-grp-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-grp="inseoul">인서울 주요대</button>
+            <button onclick="setNsuGroupFilter('med')" class="nsu-grp-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-grp="med">의학계열(의대)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-bold text-slate-500 mr-1">반영 유형:</span>
+            <button onclick="filterNsuMatrixByType('all')" class="nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-indigo-600 text-white" data-type="all">전체 유형</button>
+            <button onclick="filterNsuMatrixByType('type1')" class="nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-type="type1">① 별도 9등급 환산·추출</button>
+            <button onclick="filterNsuMatrixByType('type2')" class="nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-type="type2">② 트랙 분리(Ⅰ/Ⅱ)</button>
+            <button onclick="filterNsuMatrixByType('type3')" class="nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-type="type3">③ 정성평가 직접 판독</button>
+            <button onclick="filterNsuMatrixByType('type4')" class="nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-type="type4">④ 비교내신(수능·논술)</button>
+            <button onclick="filterNsuMatrixByType('type5')" class="nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-type="type5">⑤ 재학생 전용(차단)</button>
+            <button onclick="filterNsuMatrixByType('type6')" class="nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-type="type6">⑥ 내신 0%(수능·논술100)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-700 border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-800 font-bold uppercase tracking-wider text-[11px]">
+              <tr>
+                <th class="py-3 px-3">대학명 (구분)</th>
+                <th class="py-3 px-3">9등급 N수생 반영 방식 (유형)</th>
+                <th class="py-3 px-3">수시 교과 (N수 자격 · 산식)</th>
+                <th class="py-3 px-3">수시 학종 · 논술 (비교내신)</th>
+                <th class="py-3 px-3">정시 학생부 · 9등급 처리</th>
+                <th class="py-3 px-3">N수생 실전 핵심 체크</th>
+              </tr>
+            </thead>
+            <tbody id="nsu-matrix-tbody" class="divide-y divide-slate-100 text-xs">
+              <!-- JS 동적 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= 3. N수생 9등급 내신 처리 핵심 오해 4문답 & 자가진단기 ================= -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- 좌측: 4문답 팩트체크 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center space-x-2 pb-3 border-b border-slate-100">
+            <i data-lucide="help-circle" class="w-5 h-5 text-rose-600"></i>
+            <h3 class="text-base font-bold text-slate-900 serif-title">N수생이 가장 자주 묻는 4가지 오해</h3>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1">
+              <strong class="text-rose-900 block">Q1. 재수생도 수능 성적으로 비교내신을 받나요?</strong>
+              <p class="text-slate-700 leading-relaxed">
+                <strong>아닙니다.</strong> 고교 학생부가 있는 일반 재수생·삼수생은 원칙적으로 본인 9등급 학생부를 사용합니다. 수능 비교내신은 <strong>학생부 산출이 불가능한 검정고시·외국고·대학 기준 연도 이전 장기 졸업자</strong>에게 적용됩니다. (단, 논술전형은 일정 졸업연도 이후 논술 성적 비교내신 적용 대학이 많음)
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
+              <strong class="text-blue-900 block">Q2. 9등급을 직접 5등급으로 변환해서 계산하나요?</strong>
+              <p class="text-slate-700 leading-relaxed">
+                전국 공통 변환식은 없습니다. <strong>국민대</strong>는 아예 전형(Ⅰ/Ⅱ)을 쪼갰고, <strong>상명대·홍익대 정시·동국대</strong>는 9등급 전용 환산표/상위과목 산식을 따로 둡니다. <strong>서울대·연세대·한양대 정시</strong>와 학종은 변환 없이 정성평가로 원점수·표준편차를 직접 읽습니다.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100 space-y-1">
+              <strong class="text-emerald-900 block">Q3. 주요 10~20과목만 추려서 변환한다는 건 어느 대학인가요?</strong>
+              <p class="text-slate-700 leading-relaxed">
+                <strong>동국대 수시 학교장추천인재</strong>(졸업자 9등급 상위 10과목 별도 산식), <strong>건국대 KU지역균형</strong>(상위 20과목), <strong>가천대 지역균형</strong>(사·과 상위 10과목 성취도)처럼 일부 우수 과목만 추출하는 대학이 있어 전 과목 평균이 낮아도 전략적 지원이 가능합니다.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-100 space-y-1">
+              <strong class="text-amber-900 block">Q4. 최종 졸업자 9등급 세부 배점표는 언제 확정되나요?</strong>
+              <p class="text-slate-700 leading-relaxed">
+                2028 시행계획에서는 '졸업자 별도 환산' 또는 '모집요강 공고'로 큰 틀만 예고한 대학이 많습니다. 세부 등급별 급간 배점과 비교내신 적용 기준 연도는 <strong>2027년 5월 수시 모집요강·9월 정시 모집요강</strong>에서 최종 확정됩니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: N수생 진단 시뮬레이터 -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-100 gap-2">
+            <div>
+              <div class="flex items-center space-x-2">
+                <i data-lucide="calculator" class="w-5 h-5 text-indigo-600"></i>
+                <h3 class="text-base font-bold text-slate-900 serif-title">N수생 2028 전형 & 내신 처리 방식 자가진단기</h3>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">졸업 구분과 9등급 내신대를 고르면 지원 가능한 교과 트랙과 정시 대응법을 바로 계산합니다.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50/70 p-4 rounded-xl border border-slate-200/60">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">1. 졸업 구분 (학생부 보유 여부)</label>
+              <select id="sim-grad-year" onchange="runNsuSimulator()" class="w-full text-xs font-semibold p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800">
+                <option value="재수">2027년 2월 졸업 (재수 · 9등급 학생부 보유)</option>
+                <option value="삼수">2026년 2월 이전 졸업 (삼수+ · 9등급 학생부 보유)</option>
+                <option value="장기졸업">장기 N수생 (비교내신 기준 연도 이전 졸업)</option>
+                <option value="검정고시">검정고시 · 외국고 (학생부 산출 불가)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">2. 출신 고교 유형</label>
+              <select id="sim-school-type" onchange="runNsuSimulator()" class="w-full text-xs font-semibold p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800">
+                <option value="일반고">일반고 / 자공고 (정량 유리)</option>
+                <option value="자사고">전국·광역 자사고 (세특·표준편차 유리)</option>
+                <option value="특목고">과학고·영재고·외고 (전문교과)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">3. 기존 9등급제 평균 내신</label>
+              <select id="sim-grade" onchange="runNsuSimulator()" class="w-full text-xs font-semibold p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800">
+                <option value="tier1">1.00 ~ 1.25등급 (의대·최상위권)</option>
+                <option value="tier2">1.26 ~ 1.65등급 (메디컬·상위권)</option>
+                <option value="tier3">1.66 ~ 2.30등급 (건동홍·국숭세단 교과/학종)</option>
+                <option value="tier4">2.31 ~ 3.50등급 (상위과목 추출/학종/논술)</option>
+                <option value="tier5">3.51등급 이하 (내신 0% 정시·논술 집중)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">4. 목표 지원 대학군</label>
+              <select id="sim-target" onchange="runNsuSimulator()" class="w-full text-xs font-semibold p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800">
+                <option value="의학계열">의학계열 (의·치·한·약·수)</option>
+                <option value="주요15개대">주요 15개대 & 인서울 대학</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="sim-result-card" class="bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 p-4 rounded-xl border border-indigo-100 space-y-3">
+            <!-- JS 동적 렌더링 -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="tab-grades" class="tab-content hidden space-y-6">
+      
+      <div class="bg-gradient-to-r from-amber-900 via-orange-950 to-slate-900 rounded-2xl p-6 sm:p-8 text-white space-y-3">
+        <span class="px-3 py-1 rounded-full bg-amber-500/30 border border-amber-400/30 text-amber-200 text-xs font-semibold">
+          ACADEMIC YEAR WEIGHTING & N-SU STRATEGY
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-serif-kr">
+          학년별 반영비율 & 재학생 vs 졸업생(N수생) 학기별 반영 비교<br>
+          <span class="text-amber-300">전학년 100% 통합 반영 체제와 3-2학기 반영 대학의 차이</span>
+        </h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          과거 1학년 20%, 2학년 30%, 3학년 50% 식의 학년별 비례 반영 공식은 상위 15개대 및 39개 의대 전원에서 <strong>완전 폐지</strong>되었습니다. 현재는 전학년 100% 통합 반영하며, N수생 지원 시 <strong>3학년 2학기 내신 반영 여부</strong>가 핵심 변수로 작용합니다.
+        </p>
+      </div>
+
+      <!-- 비교 핵심 요약 2단 그리드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center space-x-2 text-indigo-700 font-bold">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            <h3 class="text-base font-bold text-slate-900">재학생 (고3 현역) 반영 기준</h3>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs space-y-2 text-slate-700">
+            <div class="flex justify-between"><strong>반영 학기:</strong> <span class="font-bold text-indigo-900">1학년 1학기 ~ 3학년 1학기 (총 5개 학기)</span></div>
+            <div class="flex justify-between"><strong>학년별 가중치:</strong> <span class="font-bold text-indigo-900">없음 (1·2·3학년 전과목 단위수 100% 통합)</span></div>
+            <div class="flex justify-between"><strong>3학년 2학기:</strong> <span class="text-slate-500">수시 원서접수(9월) 특성상 반영 불가 (미반영)</span></div>
+          </div>
+          <p class="text-xs text-slate-600">
+            고3 수험생은 3학년 1학기까지의 내신 성적과 세특이 수시 전형의 100%를 결정합니다. 3학년 1학기 진로·융합선택 과목의 성취도와 세특이 합격의 열쇠입니다.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center space-x-2 text-amber-700 font-bold">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+            <h3 class="text-base font-bold text-slate-900">졸업생 (재수생·N수생) 반영 기준</h3>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-100 text-xs space-y-2 text-slate-700">
+            <div class="flex justify-between"><strong>6학기(3-2까지) 반영 대학:</strong> <span class="font-bold text-amber-900">연세대, 고려대, 서강대, 중앙대, 경희대 등</span></div>
+            <div class="flex justify-between"><strong>5학기(3-1까지만) 반영 대학:</strong> <span class="font-bold text-emerald-800">성균관대, 한양대, 이화여대 등</span></div>
+            <div class="flex justify-between"><strong>정시 교과평가(서울대):</strong> <span class="font-bold text-rose-800">3-2 학기 세특 및 전 교과 성취도까지 전수 검토</span></div>
+          </div>
+          <p class="text-xs text-slate-600">
+            고3 때 3학년 2학기 내신을 방치한 N수생은 <strong>성균관대, 한양대 등 3-1학기까지만 반영하는 대학</strong>을 지원하는 것이 절대적으로 유리합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 전수 학년별 반영 비교 테이블 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+          <i data-lucide="list-ordered" class="w-5 h-5 text-indigo-600"></i>
+          <span>상위 15개 대학 학년별 반영비율 & N수생 3-2학기 반영 상세 일람표</span>
+        </h3>
+        
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-700 border-b border-slate-200 font-bold">
+                <th class="py-3 px-3">대학명</th>
+                <th class="py-3 px-3">수시 내신 학년별 반영비율</th>
+                <th class="py-3 px-3">재학생 반영 학기</th>
+                <th class="py-3 px-3">졸업생(N수생) 반영 학기</th>
+                <th class="py-3 px-3">내신 산출 공식 및 핵심 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700" id="grade-matrix-tbody">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= 보관함 모달 ================= -->
+  <div id="bookmark-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[80vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="bookmark" class="w-5 h-5 text-amber-500"></i>
+          <h3 class="font-bold text-slate-900">관심 대학 보관함</h3>
+          <span id="bookmark-count-modal" class="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">0개</span>
+        </div>
+        <button onclick="toggleBookmarkModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="bookmark-list" class="p-4 overflow-y-auto divide-y divide-slate-100 flex-1 space-y-3">
+        <!-- JS로 동적 삽입 -->
+      </div>
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-between items-center">
+        <button onclick="clearAllBookmarks()" class="text-xs text-rose-600 hover:underline">전체 비우기</button>
+        <button onclick="toggleBookmarkModal()" class="px-4 py-2 bg-slate-900 text-white rounded-lg text-xs font-semibold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컴포넌트 -->
+  <div id="toast" class="bg-slate-900/95 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg border border-slate-700 backdrop-blur-md flex items-center space-x-2">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">알림 메시지</span>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-1">
+      <p class="font-semibold text-slate-700">2028학년도 대입개편안 대비 의학계열 및 주요 15개 대학 내신반영 인텔리전스 마스터 대시보드 (v1.0)</p>
+      <p>데이터 출처: 각 대학 2028 대입전형시행계획 및 기본방침, 대교협 공식 발표자료, 종로·메가·대성·이투스·유웨이 5대 입시연구소 종합</p>
+      <p class="text-[11px] text-slate-400">© Antigravity Admissions Intelligence System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ================= 자바스크립트 로직 & 데이터셋 임베딩 ================= -->
+  <script>
+    // 1. 전체 데이터셋 인라인 탑재
+    const ADMISSIONS_DATA = {"db": {"metadata": {"title": "2028학년도 상위 15개 대학 및 전국 39개 의과대학·의학계열 수시(교과/학종) 및 정시 내신반영 전수 분석 DB", "base_year": "2028학년도 대입 개편안 (현 고1 적용, 5등급 내신제 및 통합형 수능)", "source": "각 대학별 2028 대입전형 기본계획안, 대교협 발표자료, 대학별 입학처 발표 및 5대 입시기관 분석 종합", "created_at": "2026-11-24", "coverage": {"top15_universities_count": 15, "medical_universities_count": 39, "medical_specialized_fields": ["의예과", "치의예과", "한의예과", "약학과", "수의예과"]}}, "key_summary_insights": {"susi_gyogwa": {"core_trend": "내신 5등급제(1등급 10%) 전환으로 순수 교과 100% 선발 사실상 소멸. 상위권 대학 대다수가 '교과 정량 + 서류 정성평가(20~40%)' 하이브리드 선발 체제 구축", "document_evaluation_ratio": {"40_percent": ["서울시립대(지역균형)", "한양대(학생부교과-추천형)"], "30_percent": ["경희대(지역균형)", "건국대(KU지역균형)", "동국대(학교장추천인재)", "숙명여대(지역균형선발)"], "20_percent": ["연세대(추천형)", "고려대(학교추천)", "성균관대(학교장추천-진로정성)"], "15_to_20_percent": ["이화여대(고교추천, 서류15+출결5)"]}, "qualification_barrier": "연세대, 고려대, 성균관대, 중앙대, 경희대, 이화여대 등 상위 15개대 대다수가 '고교 졸업예정자(재학생)'로 지원 자격을 엄격히 제한하여 N수생의 교과 지원 원천 차단", "subject_reflection": "공통과목(30~40%) + 일반선택(40~50%) + 진로/융합선택(10~20%). 진로·융합선택은 성취도(A/B/C) 환산 및 세특 정성평가로 반영"}, "susi_hakjong": {"core_trend": "2028 대입 최대 단일 선발축. 5등급제로 인해 1등급 구간(누적 10%) 학생이 대거 쏟아짐에 따라 '이수과목의 난이도(진로/융합)', '위계성', '과세특 탐구역량'이 합불을 가르는 절대 지표로 등극", "snu_major_change": "서울대 지역균형전형 수능최저 전면 폐지(파격). 서류 100% 1단계(3배수) + 2단계 면접 30%. 일반전형은 심층 구술면접 50% 유지", "recommended_courses": {"medicine": ["미적분Ⅱ", "기하", "고급/심화수학", "생명과학(세포와물질대사/유전과진화)", "화학(물질의구조/화학반응의세계)", "의학보건융합"], "engineering": ["미적분Ⅱ", "기하", "고급수학", "물리학(역학과에너지/전자기와빛)", "화학"], "humanities": ["확률과통계", "사회문제탐구", "경제수학", "윤리와사상", "국제관계와국제기구"]}}, "jeongsi_naesin": {"core_trend": "순수 '수능 100%' 전형에서 '수능 + 학생부/교과평가' 결합 모델이 전국 최상위권 및 의대로 급속 확산", "participating_universities": {"seoul_natl": "지역균형: 수능60 + 교과평가40(일괄) / 일반전형: 1단계 수능100(3배수) → 2단계 수능60 + 교과평가40", "yonsei": "일반전형: 수능900(90%) + 학생부서류평가100(10% 정성평가 신설 도입)", "korea": "교과우수전형: 수능80 + 학생부교과20(정량 내신 반영, 일반전형은 수능100)", "hanyang": "일반전형: 수능90 + 학생부종합평가10", "seoul_si": "일반전형: 수능80 + 교과정량18 + 출결2", "dongguk": "일반전형: 수능95 + 학생부5", "national_med": "부산대, 경북대, 충남대 등 거점국립대 의대 정시 지역인재 및 일반에서 학생부 10~20% 반영 검토/확정"}}}, "top15_universities": [{"rank": 1, "univ_name": "서울대학교", "region": "서울", "susi_gyogwa": {"has_track": false, "track_name": "해당 없음 (전원 학종 선발)", "selection_method": "순수 교과전형 미운영 (지역균형전형이 고교추천 학종으로 운영)", "naesin_formula": "-", "qual_ratio": "-", "min_sat": "-", "eligibility": "-"}, "susi_hakjong": {"tracks": [{"track_name": "지역균형전형 (고교별 2명 추천)", "method": "1단계(3배수): 서류평가 100% / 2단계: 1단계 성적 70% + 면접 30%", "min_sat": "★ 수능최저 전면 폐지 (2028 개편)", "evaluation_focus": "학업소양, 진로/융합선택 과목 이수 충실도(전공 연계 핵심권장과목 필수 이수 여부), 전교과 성취도 균형, 세부능력및특기사항", "interview_type": "제출서류 기반 면접 (서류내용 확인 및 학업소양 평가, 10분)"}, {"track_name": "일반전형", "method": "1단계(2배수): 서류평가 100% / 2단계: 1단계 성적 50% + 면접및구술고사 50%", "min_sat": "수능최저 없음 (단, 체육교육과는 수능최저 적용)", "evaluation_focus": "학업능력, 지적호기심, 자기주도적 학업태도, 심화선택과목 이수 및 탐구 성취 수준", "interview_type": "제시문 기반 심층 구술면접 (전공적성 및 학업능력 평가, 30분~45분 준비 후 15분 면접)"}]}, "jeongsi": {"track_name": "정시모집 (지역균형 / 일반전형)", "method_jigyoon": "수능 60점 + 교과평가 40점 (일괄선발)", "method_general": "1단계(3배수): 수능 100% / 2단계: 1단계 성적 60점 + 교과평가 40점", "naesin_reflection_details": {"evaluation_type": "교과이수 충실도 정성평가 (절대평가 A/B/C 등급 부여, 2인 독립평가)", "scoring_diff": "A(40점), B(36점), C(30점) 등 실질 반영점수 차이 최대 10점 (정시 당락 뒤집힘)", "criteria": "① 전공 연계 교과목 이수 여부, ② 전 교과목 성취도 및 세특 탐구 완성도, ③ 과목별 선택의 다양성 및 도전성"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (가중치 없음)", "jeongsi_ratio": "전학년 100% 통합 (교과평가 40점 반영 시 전 학년 세특·이수과목 전수평가)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 전학년 반영 (총 6개 학기)", "formula_desc": "정량산출식 없음 (학종 100% 및 정시 교과평가 전원 2인 독립 절대정성평가)"}}, {"rank": 2, "univ_name": "연세대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (추천형)", "selection_method": "1단계(5배수): 학생부 교과 100% / 2단계: 1단계 80% + 교과정성(서류) 20%", "naesin_formula": "공통과목(30%) + 일반선택(50%) + 진로/융합선택(20%). 5등급 환산점수 적용", "qual_ratio": "20% (학생부 교과세특 정성평가 반영)", "min_sat": "국/수/탐1/탐2 중 2개 등급 합 4 이내 (영어 3등급, 한국사 4등급)", "eligibility": "당해연도 고교 졸업예정자만 지원 가능 (N수생 불가, 고교별 추천인원 재적 5% 이내)"}, "susi_hakjong": {"tracks": [{"track_name": "활동우수형 / 국제형", "method": "1단계(3~4배수): 서류평가 100% / 2단계: 1단계 60% + 제시문 면접 40%", "min_sat": "인문: 국/수/탐 중 2개합 4 이내 / 자연: 국/수/탐 중 2개합 5 이내 (영어 2등급)", "evaluation_focus": "학업역량(기초학업성취, 심화선택과목 이수도), 전공적합성, 발전가능성, 공동체역량", "interview_type": "제시문 기반 현장 대면 녹화 또는 구술 면접 (논리적 사고력 및 융합 분석력 평가)"}]}, "jeongsi": {"track_name": "정시 일반전형 (수능위주)", "method_general": "수능 900점(90%) + 학생부 서류평가 100점(10%) [★ 2028 내신 정성평가 전격 도입]", "naesin_reflection_details": {"evaluation_type": "학생부 교과학습발달상황 정성 서류평가 10%", "scoring_diff": "기본점수 부여 후 A/B/C 등급간 차등 배점 (동점자 및 1~2점차 초접전 구간에서 당락 결정)", "criteria": "수능 통합사회/통합과학 전면도입에 대응하여 고교 3년간 전공 관련 진로·융합선택 이수 충실도 검증"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 3, "univ_name": "고려대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (학교추천)", "selection_method": "일괄합산: 학생부 교과 80% + 서류평가 20%", "naesin_formula": "공통/일반선택(80%) + 진로/융합선택(20%). 성취도별 가산 및 석차등급 환산", "qual_ratio": "20% (교과이수 충실도 및 세특 정성평가)", "min_sat": "인문: 3개영역 등급합 7 / 자연: 3개영역 등급합 8 / 의예과: 4개영역 등급합 5", "eligibility": "당해연도 고교 졸업예정자(재학생)만 지원 가능 (재수생 이상 불가, 고교별 추천인원 4% 이내)"}, "susi_hakjong": {"tracks": [{"track_name": "학업우수전형", "method": "서류 100% (면접 폐지 체제 고착화)", "min_sat": "인문/자연: 4개영역 등급합 8 / 의예: 4개영역 등급합 5 (수능최저 매우 엄격)", "evaluation_focus": "학업역량(원점수/성취도/평균/이수단위 종합), 탐구역량, 자기주도성", "interview_type": "면접 없음 (서류 100% 선발)"}, {"track_name": "계열적합전형", "method": "1단계(5배수): 서류 100% / 2단계: 1단계 50% + 제시문 면접 50%", "min_sat": "수능최저 없음", "evaluation_focus": "전공관련 교과 이수 노력, 심화학업역량 (특목/영재/자사고 및 일반고 최상위권 경쟁)", "interview_type": "제시문 기반 심층 구술면접 (24분 준비, 7분 면접)"}]}, "jeongsi": {"track_name": "정시 교과우수전형 vs 일반전형", "method_jigyoon": "교과우수전형: 수능 80% + 학생부 교과 20% (정량 내신 반영)", "method_general": "일반전형: 수능 100%", "naesin_reflection_details": {"evaluation_type": "교과우수전형은 5등급제 정량 내신 반영 (1등급 200점 만점 기준 감점폭 설정)", "scoring_diff": "1등급 200점, 2등급 196점, 3등급 188점 등으로 2등급 이하 감점 누적 시 수능 백분위 1~2% 차이 상쇄", "criteria": "일반선택 및 진로선택 교과목의 석차등급 및 성취도 정량 계산"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 4, "univ_name": "성균관대학교", "region": "서울/수원", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (학교장추천)", "selection_method": "학생부 교과 100% (공통/일반 정량 80% + 진로/융합 정성 20%)", "naesin_formula": "공통/일반 80% + 진로선택/전문교과 20%(정성평가)", "qual_ratio": "20% (진로/융합선택 과목 세특 및 전공적합도 정성평가)", "min_sat": "국/수/탐1/탐2 중 3개 등급합 7 이내 (의예과: 3개합 4)", "eligibility": "당해연도 졸업예정자(재학생) 한정 (고교별 3학년 재적 10% 이내)"}, "susi_hakjong": {"tracks": [{"track_name": "융합형 / 탐구형 / 의예", "method": "서류 100% (일부 모집단위 및 의예과는 1단계 서류 100% 후 2단계 면접 30%)", "min_sat": "융합형: 없음 / 탐구형: 없음 / 의예: 3개 등급합 4", "evaluation_focus": "학업역량 50%, 개인역량 30%, 잠재역량 20% (진로선택과목 이수 적합성 중시)", "interview_type": "의예과 MMI(다중미니면접) 심층 인적성 면접"}]}, "jeongsi": {"track_name": "정시 일반전형 (수능위주)", "method_general": "수능 100% (단, 동점자 처리 시 학생부 교과/진로선택 이수현황 반영)", "naesin_reflection_details": {"evaluation_type": "수능 100% 기본, 학생부 비교과 및 교과이수 이력 모니터링", "scoring_diff": "동점자 발생 시 1순위: 수학, 2순위: 탐구, 3순위: 학생부 관련교과 이수단위", "criteria": "전공연계 권장과목 이수여부 간접 연계"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "★ 3학년 1학기까지 동일 반영 (재수생 3-2 미반영 특권)", "formula_desc": "전과목 또는 주요과목 석차등급/성취도를 이수단위 가중평균 산출"}}, {"rank": 5, "univ_name": "서강대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (지역균형)", "selection_method": "학생부 교과 90% + 출결 10%", "naesin_formula": "전과목 반영 (공통 40% + 일반 40% + 진로/융합 20%)", "qual_ratio": "정량 100% (정성평가 없음, 단 진로선택 성취도 반영)", "min_sat": "국/수/영/탐(1과목) 중 3개영역 각 3등급 이내 (한국사 4등급)", "eligibility": "당해연도 졸업예정자(고교별 최대 20명 추천)"}, "susi_hakjong": {"tracks": [{"track_name": "학생부종합 (일반)", "method": "서류 100% (면접 없음, 수능최저 없음)", "min_sat": "수능최저 없음", "evaluation_focus": "학업역량 50%, 공동체역량 20%, 성장가능성 30% (과목간 융합 탐구활동 중시)", "interview_type": "면접 없음"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 100%", "naesin_reflection_details": {"evaluation_type": "수능 성적 100%", "scoring_diff": "내신 직접 반영 없음", "criteria": "통합형 수능 점수 기반 선발"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 6, "univ_name": "한양대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (추천형)", "selection_method": "학생부 교과 60% + 서류 정성평가 40% [★ 서류 비중 극대화]", "naesin_formula": "국, 영, 수, 사, 과 전과목 5등급제 환산석차등급", "qual_ratio": "40% (학생부 세특 및 교과학습발달상황 정성평가)", "min_sat": "국/수/영/탐(1과목) 중 3개 등급합 7 이내", "eligibility": "당해연도 졸업예정자 (고교별 3학년 재적의 11% 이내)"}, "susi_hakjong": {"tracks": [{"track_name": "서류형 / 면접형 / 추천형", "method": "서류형: 서류 100% / 면접형: 1단계 서류 100% + 2단계 면접 30%", "min_sat": "서류형/면접형: 없음 / 추천형: 수능최저 적용(3개합 7)", "evaluation_focus": "비판적 사고역량, 창의적 문제해결력, 진로개발역량, 세특 중심 횡단평가", "interview_type": "면접형의 경우 제시문 또는 학생부 확인 심층면접"}]}, "jeongsi": {"track_name": "정시 일반전형 (수능위주)", "method_general": "수능 90% + 학생부 종합평가 10% [★ 정시 내신 정성평가 반영]", "naesin_reflection_details": {"evaluation_type": "학생부종합평가(출결, 교과학습발달상황 정성평가) 10%", "scoring_diff": "정시 총점 1,000점 중 학생부 100점 반영. A/B/C 등급평가로 5~10점 편차 발생", "criteria": "단순 내신등급이 아닌 충실한 수업 참여도 및 과세특 탐구태도 정성평가"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "★ 3학년 1학기까지 동일 반영 (재수생 3-2 미반영 특권)", "formula_desc": "전과목 또는 주요과목 석차등급/성취도를 이수단위 가중평균 산출"}}, {"rank": 7, "univ_name": "중앙대학교", "region": "서울/안성", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (지역균형)", "selection_method": "학생부 교과 70% + 비교과(출결) 30%", "naesin_formula": "공통/일반 90% + 진로/융합선택 10%", "qual_ratio": "정량 위주 (단, 2028 개편에 따라 서류정성 20% 도입 추진/확정 단계)", "min_sat": "국/수/영/탐 중 3개 영역 등급합 7 이내 (안성캠: 2개합 6, 의학: 4개합 5)", "eligibility": "고교 졸업예정자(재학생) 추천 (고교별 최대 20명)"}, "susi_hakjong": {"tracks": [{"track_name": "CAU융합형인재 / CAU어탐구형인재", "method": "융합형: 1단계 서류 100%(3.5배수) + 2단계 면접 30% / 탐구형: 서류 100%", "min_sat": "수능최저 없음", "evaluation_focus": "학업역량, 진로역량, 공동체역량 (탐구형은 전공 심화탐구 역량 50% 배점)", "interview_type": "융합형: 학생부 기반 확인 면접 (10분)"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 100%", "naesin_reflection_details": {"evaluation_type": "수능 100% 선발", "scoring_diff": "내신 직접 반영 없음", "criteria": "통합 수능 백분위 및 표준점수 반영"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 8, "univ_name": "경희대학교", "region": "서울/국제", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (지역균형)", "selection_method": "학생부 교과 및 출결 70% + 교과종합평가(서류정성) 30%", "naesin_formula": "공통/일반선택 80% + 진로선택 20%", "qual_ratio": "30% (교과이수 충실도 및 세특 정성평가 결합)", "min_sat": "인문: 2개합 5 / 자연: 2개합 5 / 의·한·치·약: 3개합 4", "eligibility": "당해연도 졸업예정자 (고교 재적의 5% 이내 추천)"}, "susi_hakjong": {"tracks": [{"track_name": "네오르네상스전형", "method": "1단계(3배수): 서류 100% / 2단계: 1단계 70% + 면접 30%", "min_sat": "수능최저 없음 (의학계열 포함)", "evaluation_focus": "학업역량(30%), 진로역량(50%), 공동체역량(20%)", "interview_type": "개인 서류확인 및 출제문항 면접 (의학계열은 인적성 면접 25분)"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 100%", "naesin_reflection_details": {"evaluation_type": "수능 100% 선발", "scoring_diff": "내신 직접 반영 없음", "criteria": "표준점수 및 백분위 활용"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 9, "univ_name": "한국외국어대학교", "region": "서울/글로벌", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (학교장추천)", "selection_method": "학생부 교과 100%", "naesin_formula": "공통/일반 80% + 진로선택 20% (환산점수 산출)", "qual_ratio": "정량 100%", "min_sat": "서울캠: 2개 영역 등급합 4 이내 (영어 1등급 수준)", "eligibility": "당해연도 졸업예정자 및 재수생 지원 가능 (고교별 20명 이내)"}, "susi_hakjong": {"tracks": [{"track_name": "면접형 / 서류형", "method": "면접형: 1단계 서류 100%(3배수) + 2단계 면접 50% / 서류형: 서류 100%", "min_sat": "수능최저 없음", "evaluation_focus": "학업역량(30%), 진로역량(40%), 공동체역량(30%)", "interview_type": "면접형: 학생부 기반 인적성 확인 면접 (10분)"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 100%", "naesin_reflection_details": {"evaluation_type": "수능 100%", "scoring_diff": "내신 미반영", "criteria": "수능 환산점수"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 10, "univ_name": "서울시립대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (지역균형선발)", "selection_method": "학생부 교과 60% + 서류평가 40% [★ 교과전형 서류정성 40% 극대화]", "naesin_formula": "전학년 전교과 5등급제 환산석차등급", "qual_ratio": "40% (교과학습발달상황, 세특 및 전공연계과목 정성평가)", "min_sat": "국/수/영/탐 중 3개 영역 등급합 7 이내", "eligibility": "고교 졸업예정자 (고교별 10명 추천)"}, "susi_hakjong": {"tracks": [{"track_name": "학생부종합 Ⅰ(면접형) / Ⅱ(서류형)", "method": "Ⅰ: 1단계 서류 100%(3배수) + 2단계 면접 50% / Ⅱ: 서류 100%", "min_sat": "수능최저 없음 (단, 학종Ⅱ 일부 학과 최저 신설 검토)", "evaluation_focus": "학업역량, 잠재역량, 사회역량 (모집단위별 인재상 1:1 매칭 평가)", "interview_type": "Ⅰ형: 학업 및 전공적합성 심층 블라인드 면접 (12분)"}]}, "jeongsi": {"track_name": "정시 일반전형 (수능위주)", "method_general": "수능 80% + 학생부 교과 18% + 출결 2% [★ 정시 내신 직접 반영]", "naesin_reflection_details": {"evaluation_type": "학생부 교과성적 정량 18% 반영 (5등급제 환산점수)", "scoring_diff": "교과 180점 만점 중 1등급(180점), 2등급(176점), 3등급(170점) 차등 감점", "criteria": "전교과 석차등급 정량 반영"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 11, "univ_name": "건국대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (KU지역균형)", "selection_method": "학생부 교과 70% + 서류평가 30%", "naesin_formula": "공통/일반/진로 전과목 반영", "qual_ratio": "30% (정성 서류평가: 교과이수 충실도 및 세특)", "min_sat": "국/수/영/탐(1과목) 중 2개 영역 등급합 5 이내 (수의예: 3개합 4)", "eligibility": "당해연도 졸업예정자 및 졸업생 (고교별 추천인원 제한 없음)"}, "susi_hakjong": {"tracks": [{"track_name": "KU자기추천", "method": "1단계(3배수): 서류 100% / 2단계: 1단계 70% + 면접 30%", "min_sat": "수능최저 없음", "evaluation_focus": "학업역량 30%, 진로역량 40%, 공동체역량 30%", "interview_type": "제출서류 기반 개별 면접 (10분)"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 100%", "naesin_reflection_details": {"evaluation_type": "수능 100%", "scoring_diff": "내신 미반영", "criteria": "수능 표준점수 환산"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 12, "univ_name": "동국대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (학교장추천인재)", "selection_method": "학생부 교과 70% + 서류종합평가 30%", "naesin_formula": "상위 10과목 정량 반영 (성취도 포함)", "qual_ratio": "30% (학생부 서류평가 결합)", "min_sat": "수능최저 없음 (단, 약학과 등 일부 최저 적용)", "eligibility": "당해연도 졸업예정자 및 졸업생 (고교별 최대 8명)"}, "susi_hakjong": {"tracks": [{"track_name": "Do Dream / Do Dream(소프트웨어)", "method": "1단계(3.5~4배수): 서류 100% / 2단계: 1단계 70% + 면접 30%", "min_sat": "수능최저 없음", "evaluation_focus": "전공적합성 45%, 학업역량 30%, 인성및사회성 25%", "interview_type": "제출서류 기반 면접 (전공수행능력 평가, 10분)"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 95% + 학생부 5% (출결/교과)", "naesin_reflection_details": {"evaluation_type": "학생부 5% (교과 및 비교과) 반영", "scoring_diff": "기본점수 높아 실질 영향력은 제한적이나 동점자 선별 기준 작동", "criteria": "학생부 5% 결합"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 13, "univ_name": "홍익대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (학교장추천자)", "selection_method": "학생부 교과 100%", "naesin_formula": "국, 영, 수, 사/과 계열별 반영", "qual_ratio": "정량 100%", "min_sat": "인문: 3개 등급합 7 / 자연: 3개 등급합 8", "eligibility": "졸업생 포함 지원 가능 (고교별 추천 10명 이내)"}, "susi_hakjong": {"tracks": [{"track_name": "학교생활우수자", "method": "서류 100% (면접 없음)", "min_sat": "인문: 3개합 7 / 자연: 3개합 8 (학종임에도 엄격한 수능최저 적용)", "evaluation_focus": "학업역량, 전공역량, 발전가능성", "interview_type": "면접 없음"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 100%", "naesin_reflection_details": {"evaluation_type": "수능 100%", "scoring_diff": "내신 미반영", "criteria": "표준점수 선발"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 14, "univ_name": "숙명여자대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (지역균형선발)", "selection_method": "학생부 교과 70% + 서류평가 30% [★ 서류 30% 결합 도입]", "naesin_formula": "공통/일반 80% + 진로선택 20%", "qual_ratio": "30% (진로/융합선택 세특 정성평가)", "min_sat": "2개 영역 등급합 5 이내 (약학부: 3개합 5)", "eligibility": "당해연도 졸업예정자 (고교 재적 10% 추천)"}, "susi_hakjong": {"tracks": [{"track_name": "숙명인재 (서류형 / 면접형)", "method": "서류형: 서류 100% / 면접형: 1단계 서류 100%(3배수) + 2단계 면접 40%", "min_sat": "약학부만 최저 적용 (3개합 5), 일반 모집단위 최저 없음", "evaluation_focus": "진로탐색능력, 학업수행역량, 공동체의식", "interview_type": "면접형: 제출서류 확인 기반 면접 (10~15분)"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 100%", "naesin_reflection_details": {"evaluation_type": "수능 100%", "scoring_diff": "내신 미반영", "criteria": "수능 백분위 반영"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}, {"rank": 15, "univ_name": "이화여자대학교", "region": "서울", "susi_gyogwa": {"has_track": true, "track_name": "학생부교과 (고교추천)", "selection_method": "학생부 교과 80% + 서류평가 15% + 출결 5%", "naesin_formula": "전과목 반영 (5등급제 환산점수)", "qual_ratio": "15% (서류 정성평가 결합)", "min_sat": "수능최저 없음 (면접 폐지 후 서류 결합 전환)", "eligibility": "당해연도 고교 졸업예정자만 지원 가능 (N수생 불가, 고교별 최대 20명)"}, "susi_hakjong": {"tracks": [{"track_name": "미래인재전형", "method": "서류 100% (면접 없음)", "min_sat": "인문: 3개 등급합 6 / 자연: 2개 등급합 5 / 의예·약학: 4개 등급합 5 (수능최저 매우 높음)", "evaluation_focus": "학업역량, 학교활동의 우수성, 발전잠재력", "interview_type": "면접 없음"}]}, "jeongsi": {"track_name": "정시 일반전형", "method_general": "수능 100%", "naesin_reflection_details": {"evaluation_type": "수능 100%", "scoring_diff": "내신 미반영", "criteria": "수능 표준점수 기반"}}, "grade_weighting": {"susi_ratio": "전학년 100% 통합 (과거 학년별 비례 20:40:40 등 폐지)", "jeongsi_ratio": "전학년 100% 통합 (내신 반영 시)", "current_student": "3학년 1학기까지 (총 5개 학기)", "graduate_student": "3학년 2학기까지 반영 (총 6개 학기)", "formula_desc": "전학년 교과목 단위수 가중평균 석차등급 환산점수 적용"}}], "medical_universities": [{"tier": "Tier 1 (메이저 BIG 5)", "univ_name": "서울대학교 의과대학", "field": "의예과", "location": "서울 (연건)", "susi_gyogwa": "교과전형 미선발 (전원 학종 선발)", "susi_hakjong_details": {"tracks": "지역균형 (추천 2명, 수능최저 전면폐지, 서류70+면접30) / 일반전형 (서류50+구술면접50, 수능최저 없음)", "recommended_subjects": "미적분Ⅱ, 기하, 생명과학(세포·유전), 화학(물질구조), 의학융합탐구", "interview": "일반전형: 60분 준비 후 45분 MMI(다중미니면접 3~4개 방 순환 심층면접)"}, "jeongsi_naesin": {"ratio": "지역균형: 수능60+교과평가40 / 일반: 1단계 수능100(3배수) → 2단계 수능60+교과평가40", "details": "교과이수 충실도(A/B/C) 40점 직접 반영. 1등급대 내신이라도 진로/융합선택 과목 미이수 시 감점"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 1 (메이저 BIG 5)", "univ_name": "연세대학교 의과대학", "field": "의예과", "location": "서울 (신촌)", "susi_gyogwa": "추천형 (1단계 교과100 5배수 → 2단계 교과80+서류20). 재학생만 지원 가능. 수능최저 국수탐 중 1등급 2개 이상", "susi_hakjong_details": {"tracks": "활동우수형 (1단계 서류100 4배수 → 2단계 서류60+면접40)", "recommended_subjects": "미적분Ⅱ, 기하, 화학, 생명과학 심화, 의학통계", "interview": "제시문 기반 의학 인적성 심층면접"}, "jeongsi_naesin": {"ratio": "수능 900점(90%) + 학생부 서류평가 100점(10%) [★ 2028 정시 내신 신설]", "details": "정시 최초로 학생부 교과/세특 10% 정성평가 결합. 의대 정시 합격선 0.1점차에서 절대적 변수"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 1 (메이저 BIG 5)", "univ_name": "가톨릭대학교 의과대학", "field": "의예과", "location": "서울 (반포)", "susi_gyogwa": "지역균형 (교과 100% 또는 교과80+서류20 개편안). 수능최저 4개합 5", "susi_hakjong_details": {"tracks": "학교장추천 / 가톨릭지도자추천 (1단계 서류100 4배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학 심화, 화학, 생명윤리, 고급수학", "interview": "의학 MMI 심층면접 (인성, 상황, 모의상황 3개방)"}, "jeongsi_naesin": {"ratio": "수능 100% + 인적성 P/F 면접 (동점자 처리 시 학생부 반영)", "details": "수능 100% 기반 선발이나 결격자 MMI 면접 반영"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 1 (메이저 BIG 5)", "univ_name": "성균관대학교 의과대학", "field": "의예과", "location": "수원/서울 (삼성서울병원)", "susi_gyogwa": "학교장추천 (교과80+진로정성20). 수능최저 3개합 4 (과탐 포함). 재학생만 지원 가능", "susi_hakjong_details": {"tracks": "탐구형/의예 (1단계 서류100 3배수 → 2단계 서류70+면접30)", "recommended_subjects": "수학/과학 전 영역 심화선택 필수 이수", "interview": "심층 인적성 MMI 면접 (20분)"}, "jeongsi_naesin": {"ratio": "수능 100% + 결격 판정 MMI 면접", "details": "수능 100% 표준점수 반영"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "★ 3학년 1학기까지 동일 반영 (3-2 내신 미반영)", "note": "의예과 내신 최상위권(1.0~1.1x) 극초미세 구간 형성"}}, {"tier": "Tier 1 (메이저 BIG 5)", "univ_name": "울산대학교 의과대학", "field": "의예과", "location": "서울/울산 (서울아산병원)", "susi_gyogwa": "교과전형 지역인재 중심 선발. 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "학생부종합 (1단계 서류100 4배수 → 2단계 서류60+면접40)", "recommended_subjects": "미적분Ⅱ, 기하, 생명과학, 화학 심화연구", "interview": "서울아산병원 연계 의학 MMI 심층구술평가 (30분)"}, "jeongsi_naesin": {"ratio": "수능 100% (면접 P/F)", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 2 (인서울 / 삼룡의)", "univ_name": "고려대학교 의과대학", "field": "의예과", "location": "서울 (안암)", "susi_gyogwa": "학교추천 (교과80+서류20). 재학생만 지원. 수능최저 4개합 5", "susi_hakjong_details": {"tracks": "학업우수 (서류100, 수능최저 4개합 5) / 계열적합 (서류50+제시문면접50, 수능최저 없음)", "recommended_subjects": "생명과학 전 영역, 화학, 미적분, 기하", "interview": "계열적합형: 제시문 기반 의학 인적성 및 학업능력 심층면접"}, "jeongsi_naesin": {"ratio": "교과우수전형: 수능80+교과20 / 일반전형: 수능100", "details": "교과우수전형 선택 시 5등급제 정량 내신 20% 직접 합산"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 2 (인서울 / 삼룡의)", "univ_name": "한양대학교 의과대학", "field": "의예과", "location": "서울 (성동)", "susi_gyogwa": "추천형 (교과60+서류정성40). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "면접형 (1단계 서류100 4배수 → 2단계 서류70+면접30) / 서류형 (서류100)", "recommended_subjects": "생명과학, 화학, 융합과학탐구", "interview": "MMI 심층 인적성 면접"}, "jeongsi_naesin": {"ratio": "수능 90% + 학생부종합평가 10% [★ 정시 내신 반영]", "details": "수능 1,000점 만점에 학생부 세특/출결 등 종합평가 100점 실질 합산"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "★ 3학년 1학기까지 동일 반영 (3-2 내신 미반영)", "note": "의예과 내신 최상위권(1.0~1.1x) 극초미세 구간 형성"}}, {"tier": "Tier 2 (인서울 / 삼룡의)", "univ_name": "경희대학교 의과대학", "field": "의예과", "location": "서울 (회기)", "susi_gyogwa": "지역균형 (교과70+교과종합평가30). 재학생 한정. 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "네오르네상스 (1단계 서류100 3배수 → 2단계 서류70+면접30). 수능최저 없음", "recommended_subjects": "생명과학, 화학, 미적분", "interview": "의학 MMI 면접 (25분 인적성 및 가치관 평가)"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 100% 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 2 (인서울 / 삼룡의)", "univ_name": "중앙대학교 의과대학", "field": "의예과", "location": "서울 (흑석)", "susi_gyogwa": "지역균형 (교과70+출결30). 재학생 한정. 수능최저 4개합 5", "susi_hakjong_details": {"tracks": "CAU융합형인재 (1단계 서류 3.5배수 → 2단계 서류70+면접30) / CAU어탐구형 (서류100)", "recommended_subjects": "화학, 생명과학, 수학 심화", "interview": "서류 기반 심층 확인 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 표준점수 100%"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 2 (인서울 / 삼룡의)", "univ_name": "이화여자대학교 의과대학", "field": "의예과", "location": "서울 (마곡/신촌)", "susi_gyogwa": "교과 미선발 (학종 및 정시 중심)", "susi_hakjong_details": {"tracks": "미래인재전형 (서류 100%). 수능최저 4개합 5 (매우 엄격)", "recommended_subjects": "생명과학, 화학, 수학 전반", "interview": "면접 없음"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "인문/자연 계열 분할 수능 100% 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 2 (인서울 / 삼룡의)", "univ_name": "한림대학교 의과대학 (삼룡의)", "field": "의예과", "location": "강원 춘천 / 수도권 성심병원군", "susi_gyogwa": "교과우수자 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "학교생활우수자 (1단계 서류100 4배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학, 화학, 영어독해 심화", "interview": "의학 MMI 심층면접 (복수 면접실 30분)"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 100% 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 2 (인서울 / 삼룡의)", "univ_name": "인제대학교 의과대학 (삼룡의)", "field": "의예과", "location": "부산/경남 / 백병원군", "susi_gyogwa": "의예과 교과 (교과100 또는 1단계 교과 후 면접). 수능최저 4개합 5", "susi_hakjong_details": {"tracks": "인제드림 / 자기추천 (서류 및 MMI 면접)", "recommended_subjects": "생명과학, 화학, 윤리", "interview": "MMI 5개 면접실 인적성 평가 (전국 최고 수준 심층성)"}, "jeongsi_naesin": {"ratio": "수능 100% + MMI 면접 결격 P/F", "details": "수능 중심 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 2 (인서울 / 삼룡의)", "univ_name": "순천향대학교 의과대학 (삼룡의)", "field": "의예과", "location": "충남 아산 / 수도권 서울·부천병원군", "susi_gyogwa": "일반학생(교과100) / 지역인재(교과100). 수능최저 4개합 6 (과탐 포함 시 우대)", "susi_hakjong_details": {"tracks": "일반학생(종합) (1단계 서류100 4배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학, 화학, 보건의료", "interview": "의학 인적성 확인 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 100% 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "가천대학교 의과대학", "field": "의예과", "location": "인천/성남 (길병원)", "susi_gyogwa": "학생부교과(가천바람개비 교과): 교과 100%. 수능최저 3개 1등급", "susi_hakjong_details": {"tracks": "가천의예 (1단계 서류100 4배수 → 2단계 서류50+면접50)", "recommended_subjects": "미적분, 생명과학, 화학", "interview": "의학 MMI 심층면접 (20분)"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "아주대학교 의과대학", "field": "의예과", "location": "경기 수원 (아주대병원)", "susi_gyogwa": "고교추천 교과 (교과100). 수능최저 4개합 5", "susi_hakjong_details": {"tracks": "ACE전형 (1단계 서류100 3배수 → 2단계 서류50+면접50)", "recommended_subjects": "생명과학, 화학, 미적분, 통계", "interview": "제시문 및 서류기반 MMI 면접 (25분)"}, "jeongsi_naesin": {"ratio": "수능 95% + 인적성 면접 5%", "details": "수능 위주이나 면접 실질 점수 반영"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "인하대학교 의과대학", "field": "의예과", "location": "인천 (인하대병원)", "susi_gyogwa": "지역균형 (교과100). 수능최저 3개 각 1등급", "susi_hakjong_details": {"tracks": "인하미래인재 (1단계 서류100 3.5배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학, 화학 심화", "interview": "개별 확인 및 상황 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 100% 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "경북대학교 의과대학", "field": "의예과", "location": "대구 (경북대병원)", "susi_gyogwa": "교과우수자 / 지역인재(교과80+서류20 검토). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "일반학생 / 지역인재 (1단계 서류100 3배수 → 2단계 서류70+면접30)", "recommended_subjects": "미적분, 기하, 생명과학, 화학", "interview": "제시문 기반 종합 MMI 면접"}, "jeongsi_naesin": {"ratio": "수능 100% (지역인재 수능+학생부 결합 방안 논의)", "details": "정시 거점국립대 전형 개편 진행"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "부산대학교 의과대학", "field": "의예과", "location": "부산/양산 (부산대병원)", "susi_gyogwa": "지역인재 교과 (교과80+학업역량서류20). 수능최저 3개합 4 (수학 포함)", "susi_hakjong_details": {"tracks": "지역인재 종합 (서류100 또는 1단계 서류 후 2단계 면접20)", "recommended_subjects": "수학/과학 위계성 이수 필수", "interview": "잠재역량 및 전공적합성 면접"}, "jeongsi_naesin": {"ratio": "수능 100% (지역인재 일부 학생부 반영 검토)", "details": "수능 중심 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "충남대학교 의과대학", "field": "의예과", "location": "대전 (충남대병원)", "susi_gyogwa": "일반/지역인재 교과 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "PRISM인재 (1단계 서류100 3배수 → 2단계 서류66.6%+면접33.3%)", "recommended_subjects": "생명과학, 화학 심화", "interview": "제출서류 기반 심층 구술면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 100% 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "전남대학교 의과대학", "field": "의예과", "location": "광주/화순 (전남대병원)", "susi_gyogwa": "일반/지역인재 교과 (교과100). 수능최저 3개합 5", "susi_hakjong_details": {"tracks": "고교생활우수자 (1단계 서류100 4배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학, 화학, 수학", "interview": "심층 인적성 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "충북대학교 의과대학", "field": "의예과", "location": "충북 청주 (충북대병원)", "susi_gyogwa": "학생부교과 / 지역인재 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "학생부종합Ⅰ/Ⅱ (서류 100%)", "recommended_subjects": "생명과학, 화학", "interview": "면접 없음 (서류 중심)"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 100% 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "전북대학교 의과대학", "field": "의예과", "location": "전북 전주 (전북대병원)", "susi_gyogwa": "일반학생 / 지역인재 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "큰사람전형 (1단계 서류100 4배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학, 화학, 보건의료", "interview": "서류 확인 및 인적성 평가"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "강원대학교 의과대학", "field": "의예과", "location": "강원 춘천 (강원대병원)", "susi_gyogwa": "일반/지역인재 교과 (교과100). 수능최저 3개합 5", "susi_hakjong_details": {"tracks": "미래인재전형 (1단계 서류100 3배수 → 2단계 서류60+면접40)", "recommended_subjects": "생명과학, 화학", "interview": "의학 인적성 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "제주대학교 의과대학", "field": "의예과", "location": "제주 (제주대병원)", "susi_gyogwa": "일반/지역인재 교과 (교과100). 수능최저 3개합 5", "susi_hakjong_details": {"tracks": "일반학생(종합) (서류 100% 또는 1단계 서류 후 면접)", "recommended_subjects": "생명과학, 화학, 지구환경", "interview": "인적성 심층면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 100% 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 3 (수도권 / 거점국립대)", "univ_name": "경상국립대학교 의과대학", "field": "의예과", "location": "경남 진주/창원 (경상국립대병원)", "susi_gyogwa": "일반/지역인재 교과 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "일반/지역인재 종합 (1단계 서류100 3배수 → 2단계 서류80+면접20)", "recommended_subjects": "생명과학, 화학, 미적분", "interview": "제출서류 기반 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "영남대학교 의과대학", "field": "의예과", "location": "대구/경북 경산 (영남대병원)", "susi_gyogwa": "일반학생 / 지역인재 (교과100). 수능최저 4개합 5 (과탐2 반영)", "susi_hakjong_details": {"tracks": "잠재능력우수자 (서류100 4배수 → 면접30)", "recommended_subjects": "생명과학, 화학", "interview": "인적성 구술면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "계명대학교 의과대학", "field": "의예과", "location": "대구 (동산병원)", "susi_gyogwa": "일반/지역인재 교과 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "학생부종합 (1단계 서류100 4배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학, 화학", "interview": "MMI 심층면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "대구가톨릭대학교 의과대학", "field": "의예과", "location": "대구 (대구가톨릭대병원)", "susi_gyogwa": "교과우수자/지역인재 (교과80+출결20). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "지역인재종합 (서류100 4배수 → 면접30)", "recommended_subjects": "생명과학, 화학, 가톨릭인성", "interview": "의학 MMI 심층면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "동아대학교 의과대학", "field": "의예과", "location": "부산 (동아대병원)", "susi_gyogwa": "지역인재 교과 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "잠재능력우수자 (서류100 3배수 → 면접30)", "recommended_subjects": "생명과학, 화학", "interview": "구술 인적성 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "원광대학교 의과대학", "field": "의예과", "location": "전북 익산 (원광대병원)", "susi_gyogwa": "일반/지역인재 교과 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "학생부종합 (서류100 4배수 → 면접30)", "recommended_subjects": "생명과학, 화학", "interview": "심층 인적성 구술면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "조선대학교 의과대학", "field": "의예과", "location": "광주 (조선대병원)", "susi_gyogwa": "일반/지역인재 교과 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "면접형 종합 (1단계 서류100 3배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학, 화학", "interview": "심층 구술면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "고신대학교 의과대학", "field": "의예과", "location": "부산 (복음병원)", "susi_gyogwa": "일반/지역인재 교과 (교과90+면접10). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "자기추천 종합 (서류100 3배수 → 면접30)", "recommended_subjects": "생명과학, 화학", "interview": "인적성 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "건국대학교(글로컬) 의과대학", "field": "의예과", "location": "충북 충주/서울 (건국대병원)", "susi_gyogwa": "교과우수자 / 지역인재 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "Cogito자기추천 (서류100 3배수 → 면접30)", "recommended_subjects": "생명과학, 화학, 미적분", "interview": "의학 MMI 심층면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "동국대학교(WISE) 의과대학", "field": "의예과", "location": "경북 경주/일산 (동국대일산병원)", "susi_gyogwa": "교과전형 / 지역인재 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "참사람전형 (1단계 서류100 4배수 → 2단계 서류70+면접30)", "recommended_subjects": "생명과학, 화학", "interview": "인적성 구술면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "단국대학교(천안) 의과대학", "field": "의예과", "location": "충남 천안 (단국대병원)", "susi_gyogwa": "교과전형 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "DKU인재 (서류100). 면접 없음", "recommended_subjects": "생명과학, 화학, 수학", "interview": "면접 없음 (서류 100%)"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "을지대학교 의과대학", "field": "의예과", "location": "대전/경기 의정부 (을지대병원)", "susi_gyogwa": "교과우수자 / 지역인재 (교과95+출결5). 수능최저 4개합 5", "susi_hakjong_details": {"tracks": "을지자기추천 (서류100 4배수 → 면접30)", "recommended_subjects": "생명과학, 화학", "interview": "의학 MMI 심층면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "건양대학교 의과대학", "field": "의예과", "location": "대전/충남 논산 (건양대병원)", "susi_gyogwa": "일반학생(면접): 교과80+면접20 / 지역인재(교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "학생부종합 (서류100 3배수 → 면접30)", "recommended_subjects": "생명과학, 화학", "interview": "의학 심층 대면면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "가톨릭관동대학교 의과대학", "field": "의예과", "location": "강원 강릉/인천 (국제성모병원)", "susi_gyogwa": "교과일반 / 지역인재 (교과100). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "CKU인재 (서류100 3배수 → 면접30)", "recommended_subjects": "생명과학, 화학", "interview": "인적성 면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}, {"tier": "Tier 4 (주요 사립의대 / 지역거점)", "univ_name": "연세대학교(미래) 의과대학", "field": "의예과", "location": "강원 원주 (원주세브란스)", "susi_gyogwa": "교과우수자 (교과80+면접20). 수능최저 3개합 4", "susi_hakjong_details": {"tracks": "학교생활우수자 / 강원인재 (서류100 3배수 → 면접30)", "recommended_subjects": "생명과학, 화학, 미적분", "interview": "의학 MMI 심층면접"}, "jeongsi_naesin": {"ratio": "수능 100%", "details": "수능 위주 선발"}, "grade_weighting": {"susi_ratio": "전학년 100% 균등 반영 (학년별 가중치 없음)", "jeongsi_ratio": "전학년 100% 통합", "current_student": "3학년 1학기까지 (5학기)", "graduate_student": "3학년 2학기까지 반영 (6학기)", "note": "전국 39개 의대 공통: 과거 1학년 20%, 2학년 30%, 3학년 50% 등의 차등반영 공식 완전 폐지"}}]}, "terms_deep_dive": {"concepts": [{"id": "hakjong_doc", "name": "학생부종합전형 '서류평가'", "en_name": "Comprehensive Document Evaluation", "badge_color": "purple", "scope": "학교생활기록부 전체 영역 (출결, 자율·동아리·진로활동, 교과 세부능력및특기사항, 행동특성및종합의견)", "method": "입학사정관 2인 이상의 다면 독립평가 (정성종합평가)", "key_factors": ["학업역량 (학업성취도, 학업태도, 탐구력)", "진로역량 (전공(계열) 관련 교과 이수 노력 및 성취도, 진로 탐색 활동과 경험)", "공동체역량 (협업과 소통능력, 나눔과 배려, 성실성과 규칙준수, 리더십)"], "distinction": "단순 내신 등급 수치가 아닌, 이수한 과목의 난이도와 위계(심화·융합선택), 원점수·수강자 수, 세특에 기록된 지적 호기심과 자기주도적 학업 수행 과정을 총체적으로 평가함."}, {"id": "gyogwa_qual", "name": "학생부교과전형 '서류/정성평가 (교과종합평가)'", "en_name": "Qualitative Component in Merit Track", "badge_color": "blue", "scope": "학교생활기록부 중 주로 '교과학습발달상황' (과목별 석차등급/성취도 + 원점수/평균/수강자수 + 세부능력및특기사항)에 한정", "method": "교과 정량평가(70~80%) + 교과 정성평가(20~30%) 합산", "key_factors": ["과목 이수 충실도: 지원 모집단위(전공) 관련 핵심 권장과목 이수 여부 및 수준", "교과 성취 수준: 일반선택 및 진로/융합선택 과목의 학업 성취도 및 세특 완성도", "학업 수행 태도: 수업 참여도, 탐구 의지, 교과 관련 주도적 노력"], "distinction": "학종 서류평가와 달리 창체활동(동아리, 자율, 진로)이나 행특 등의 비교과 비중은 배제하거나 최소화하고, '지원 학과와 관련된 교과목을 얼마나 제대로 선택하여 깊이 있게 이수했는가(교과 세특)'만을 집중 검증함."}, {"id": "jeongsi_eval", "name": "정시모집 '교과평가 / 학생부 반영'", "en_name": "Academic Record Evaluation in CSAT Track", "badge_color": "red", "scope": "교과학습발달상황(과목이수 충실도, 교과 성취도, 세특) 및 출결상황", "method": "수능 100% 선발의 한계를 보완하기 위해 수능 점수(60~80%) + 교과평가(20~40%)를 반영하거나 정량 감점/가산 방식 적용", "key_factors": ["전공 연계 핵심권장과목 필수 이수 여부 (미이수 시 실질적 B 또는 C 등급 감점)", "전 교과 성취도 균형 (수능 과목 외 비수능 과목 내신 방치 여부 검증)", "출결 성실성 (미인정 결석/지각 여부) 및 수업 태도(세특 기록 충실도)"], "distinction": "정시 합격권 수험생의 수능 점수 편차가 매우 촘촘한 상황에서, 서울대 교과평가(A/B/C 등급간 1~2점 차)나 고려대 교과우수(20점)는 수능 1~2문제 이상의 실질 변별력을 발휘하여 최종 당락을 직접 뒤집는 치명적 결정타가 됨."}, {"id": "quant_vs_qual", "name": "내신 '정량평가' vs '정성평가'의 본질적 차이", "en_name": "Quantitative vs Qualitative Comparison", "badge_color": "emerald", "scope": "성적 산출 메커니즘 전반", "method": "기계적 환산 수치 대입 vs 종합적 맥락 해석", "key_factors": ["정량평가: 석차등급(1~5등급) 또는 성취도(A/B/C)를 대학 환산점수표에 기계적으로 대입하여 소수점 점수 계산 (예: 1등급=100점, 2등급=96점...)", "정성평가: 지원자의 고교 교육환경, 수강자 수(예: 15명 소인수 과목 2등급의 가치), 평균 및 표준편차, 과목 선택의 도전성(심화과목 선택), 세특에 기재된 탐구 수준을 다각도로 해석하여 절대평가 등급 부여"], "distinction": "2028학년도 5등급제 개편으로 인해 1등급 비율이 상위 4%에서 10%로 대폭 확대되면서, 기존의 '단순 정량평가'만으로는 상위권 변별이 불가능해짐. 이에 따라 대학들이 교과전형 및 정시에서도 '정성평가'를 결합하는 것이 필수가 됨."}], "univ_term_matrix": [{"univ_name": "서울대학교", "category": "최상위", "susi_gyogwa": "미운영 (전원 학종 선발)", "hakjong_term": "서류평가 (100%)", "hakjong_scope": "학생부 전 영역 (학업소양, 전공연계 핵심권장과목 이수 충실도, 세특 다면평가)", "jeongsi_term": "교과평가 (지균 40점 / 일반 2단계 40점)", "jeongsi_method": "2인 독립 절대평가 (A: 10점, B: 6점, C: 0점 등 실질점수 차 최대 10점, 정시 1~2문제 역전)", "grade_weighting": "전학년 100% 통합 (가중치 없음), 재학생 1-1~3-1 / 졸업생 1-1~3-2 전학년 반영"}, {"univ_name": "연세대학교", "category": "최상위", "susi_gyogwa": "학생부교과 100% (추천형, 면접 폐지 후 수능최저 적용)", "hakjong_term": "서류평가 (100% / 활동우수형)", "hakjong_scope": "학생부 전 영역 종합 정성평가 (학업역량, 진로역량, 공동체역량)", "jeongsi_term": "수능 100% (2028 정시 학생부 반영안 검토 중)", "jeongsi_method": "수능 100% 선발 위주 (의예과 등 인적성 면접 P/N 결합)", "grade_weighting": "전학년 100% 통합 (과거 20:40:40 전면 폐지), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "고려대학교", "category": "최상위", "susi_gyogwa": "교과 80% + 서류평가 20% (학교추천)", "hakjong_term": "서류평가 (100% / 학업우수전형, 계열적합형)", "hakjong_scope": "교과추천 서류 20%는 '교과학습발달상황' 중심 평가! 학종은 학생부 전 영역 종합평가", "jeongsi_term": "교과우수전형 (수능 80% + 학생부교과 20% 정량반영)", "jeongsi_method": "수능 일반전형(수능 100%)과 교과우수전형(수능 80 + 교과 20) 이원화 운영", "grade_weighting": "전학년 100% 통합 (학년별 가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "성균관대학교", "category": "상위", "susi_gyogwa": "공통/일반 80%(정량) + 진로/전문 20%(정성평가) (학교장추천)", "hakjong_term": "서류평가 (100% / 융합형, 탐구형)", "hakjong_scope": "교과전형 정성 20%는 '진로선택 및 전문교과의 과목이수 적절성 및 세특 성취도'만 집중 평가", "jeongsi_term": "수능 100% (동점자 처리 시 학생부 반영)", "jeongsi_method": "수능 영역별 변환표준점수 선발 (의예과 인적성 면접)", "grade_weighting": "전학년 100% 통합 (학년별 가중치 없음), 재학생 3-1까지 / 졸업생 3-1까지 동일 반영"}, {"univ_name": "서강대학교", "category": "상위", "susi_gyogwa": "학생부교과 90% + 출결 10% (지역균형, 순수 정량)", "hakjong_term": "서류평가 (100% / 일반전형)", "hakjong_scope": "학생부 전 영역 다각도 종합평가 (성장잠재력 및 학업역량 중심)", "jeongsi_term": "수능 100%", "jeongsi_method": "수능 100% 일괄선발 (전 계열 교차지원 전면 개방)", "grade_weighting": "전학년 100% 통합 (학년별 가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "한양대학교", "category": "상위", "susi_gyogwa": "교과정량 90% + 학생부정성평가 10% (추천형)", "hakjong_term": "서류평가 (100% / 서류형, 추천형, 면접형 3원화)", "hakjong_scope": "교과 10% 정성평가는 횡단적 3개 영역(적성, 인성, 잠재력) 평가, 학종은 학생부 100% 종합평가", "jeongsi_term": "수능 100% (일부 전형 학생부 내신 동점자 기준)", "jeongsi_method": "수능 100% 선발", "grade_weighting": "전학년 100% 통합 (학년별 가중치 없음), 재학생 3-1까지 / 졸업생 3-1까지 동일 반영"}, {"univ_name": "중앙대학교", "category": "상위", "susi_gyogwa": "교과 70% + 비교과(출결) 30% (지역균형, 순수 정량)", "hakjong_term": "서류평가 (100% / CAU융합인재, CAU탐구형인재)", "hakjong_scope": "융합인재(학교생활 충실도, 균형역량) vs 탐구형인재(전공분야 심화탐구역량 50%) 분리 서류평가", "jeongsi_term": "수능 100%", "jeongsi_method": "수능 100% 일괄선발 (의학부 인적성 면접)", "grade_weighting": "전학년 100% 통합 (학년별 가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "경희대학교", "category": "상위", "susi_gyogwa": "교과·출결 70% + 교과종합평가 30% (지역균형)", "hakjong_term": "서류평가 (100% / 네오르네상스전형)", "hakjong_scope": "★ 교과종합평가 30%: 교과학습발달상황(교과이수 충실도 14% + 학업수행 충실도 16%)만 집중 정성평가", "jeongsi_term": "수능 100% (의예과 인적성 면접 도입)", "jeongsi_method": "수능 100% 선발 (동점자 발생 시 교과 성적 순)", "grade_weighting": "전학년 100% 통합 (학년별 가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "건국대학교", "category": "중상위", "susi_gyogwa": "교과 70% + 서류평가 30% (KU지역균형)", "hakjong_term": "서류평가 (100% / KU자기추천전형)", "hakjong_scope": "교과 서류평가 30%: 학생부 '교과학습발달상황'의 학업역량 및 진로역량 정성평가", "jeongsi_term": "수능 100%", "jeongsi_method": "수능 100% 선발", "grade_weighting": "전학년 100% 통합 (학년별 가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "동국대학교", "category": "중상위", "susi_gyogwa": "교과 70%(상위 10과목 정량) + 서류종합평가 30% (학교장추천)", "hakjong_term": "서류평가 (100% / DoDream전형)", "hakjong_scope": "정량은 상위 10과목만 보지만 서류 30%에서 교과 세특 및 전공관련 이수과목 충실도 엄격 정성평가", "jeongsi_term": "수능 100%", "jeongsi_method": "수능 100% 선발", "grade_weighting": "전학년 100% 통합 (학년별 가중치 없음, 교과 반영 시 상위 10과목 반영), 재학생 3-1 / 졸업생 3-2"}, {"univ_name": "가톨릭대학교(의대)", "category": "의학계열(Big5)", "susi_gyogwa": "교과 100% (지역균형, 의예과 선발)", "hakjong_term": "서류평가 (100% / 가톨릭지도자추천, 학교장추천)", "hakjong_scope": "생명존중 의식, 봉사정신, 수리과학 심화탐구 역량, 인성 다면 서류평가", "jeongsi_term": "수능 100% + 인적성 면접 (P/F 결격 판정)", "jeongsi_method": "수능 표준점수 합산 + 인적성 면접 통과 필수", "grade_weighting": "전학년 100% 균등 반영 (가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "울산대학교(의대)", "category": "의학계열(Big5)", "susi_gyogwa": "교과 100% (지역인재 의예과, 수능최저 3개합 4)", "hakjong_term": "서류평가 (100% / 일반학종, 지역인재학종)", "hakjong_scope": "생명과학/화학 심화이수, 의학탐구잠재력, 지적호기심 서류 다면평가", "jeongsi_term": "수능 100% + 다중미니면접(MMI, 실질점수 반영)", "jeongsi_method": "정시 수능 점수 + MMI 면접 반영", "grade_weighting": "전학년 100% 균등 반영 (가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "경북대학교(의대)", "category": "지거국 의대", "susi_gyogwa": "교과 80% + 서류평가 20% (교과우수자 / 지역인재)", "hakjong_term": "서류평가 (100% / 일반학생, 지역인재)", "hakjong_scope": "교과 세특의 수학/과학 이수 충실도 정성평가 20% 결합", "jeongsi_term": "수능 100% 또는 교과평가 결합 전형 운영", "jeongsi_method": "정시 지역인재 및 일반 수능 위주 선발", "grade_weighting": "전학년 100% 균등 반영 (가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}, {"univ_name": "부산대학교(의대)", "category": "지거국 의대", "susi_gyogwa": "교과 80% + 학업역량평가 20% (지역인재)", "hakjong_term": "서류평가 (100% / 학생부종합 지역인재)", "hakjong_scope": "학업역량평가: 수학·과학교과 세특의 학업수행 충실도 정성평가", "jeongsi_term": "수능 100% (지역인재 의예과 수능위주 선발)", "jeongsi_method": "수능 100% 선발", "grade_weighting": "전학년 100% 균등 반영 (가중치 없음), 재학생 3-1까지 / 졸업생 3-2까지 반영"}]}};
+
+    // 상태 관리 변수
+    let currentTab = 'tab-overview';
+    let bookmarks = JSON.parse(localStorage.getItem('admissions_bookmarks_v1') || '[]');
+    let currentTop15Filter = 'all';
+    let currentMedRegion = 'all';
+
+    // 초기화
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initCharts();
+      renderTermMatrix();
+      renderTop15();
+      renderMed();
+      renderGradeMatrix();
+      renderNsuMatrix();
+      runNsuSimulator();
+      updateBookmarkUI();
+    });
+
+    // 탭 전환 함수
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-bold');
+        btn.classList.add('text-slate-600');
+      });
+
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-indigo-50', 'text-indigo-700', 'font-bold');
+        activeBtn.classList.remove('text-slate-600');
+      }
+
+      currentTab = tabId;
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 차트 초기화
+        // ==========================================
+    // N수생 9등급 내신 반영 유형별·학교별 데이터 및 핸들러 (2028 시행계획 기반)
+    // ==========================================
+    const NSU_UNIV_MATRIX = [
+      // --- 주요 15개 대학 ---
+      {
+        univ: "서울대학교", group: "top15", group_label: "주요 15개대 · 의대",
+        types: ["type3", "type4", "type5"],
+        type_badge: "정성평가 직접 판독 · 지균 N수 차단",
+        type_color: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        gyogwa: "❌ 지원 불가 — 교과전형 미선발. 학종 지역균형도 2028 졸업예정자 전용(자사고·특목고 제외).",
+        hakjong_nonsul: "⭕ 학종 일반전형 지원 가능 (논술 미실시). 9등급 원점수·평균·표준편차·세특을 정성평가.",
+        jeongsi: "⚠️ 나군 일반 수능 60 + 교과역량평가 40 (의예·수의예 20+면접20). 검정고시 등은 대체서식 정성평가.",
+        check: "9등급을 5등급으로 바꾸는 표 없음. 3-2학기 포함 이수과목·세특·권장과목 충실도를 직접 평가."
+      },
+      {
+        univ: "연세대학교", group: "top15", group_label: "주요 15개대 · 의대",
+        types: ["type3", "type5", "type6"],
+        type_badge: "정시 정성 10% · 추천 N수 차단 · 논술 100%",
+        type_color: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        gyogwa: "❌ 지원 불가 — 추천형은 국내고 2028년 2월 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 종합인재·탐구인재 정성평가 가능. ⭕ 논술 100% (수능최저 신설, 내신 미반영).",
+        jeongsi: "⚠️ 정시 일반 수능 900 + 서류 정성 100 (의예 수능850+서류100+면접50). 국내고 재학 이력 검정고시자는 학생부 제출.",
+        check: "2028부터 정시 정량 50점이 서류 정성 100점으로 변경. 9등급·출결·이수과목을 정성 판독(수능 비례 비교내신 미명시)."
+      },
+      {
+        univ: "고려대학교", group: "top15", group_label: "주요 15개대 · 의대",
+        types: ["type5", "type6", "type3"],
+        type_badge: "교과·정시교과우수 N수 차단 · 정시일반 100%",
+        type_color: "bg-rose-100 text-rose-800 border-rose-300",
+        gyogwa: "❌ 지원 불가 — 학교추천은 국내고 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 학업우수·계열적합 학종 정성평가 가능. (의학과 논술 미선발)",
+        jeongsi: "⭕ 가군 일반 수능 100% (내신 0%, 검정고시 가능). ❌ 정시 교과우수(수능80+교과20)는 2028 졸업예정자 전용(N수 차단!).",
+        check: "2027엔 졸업생이 됐던 정시 교과우수가 2028엔 N수 불가로 바뀜. N수생은 오직 일반전형(수능 100%) 지원."
+      },
+      {
+        univ: "성균관대학교", group: "top15", group_label: "주요 15개대 · 의대",
+        types: ["type5", "type6", "type3"],
+        type_badge: "추천 N수 차단 · 정시일반·논술 100%",
+        type_color: "bg-slate-200 text-slate-800 border-slate-300",
+        gyogwa: "❌ 지원 불가 — 추천인재는 2028 졸업예정자(5등급제 성적 5학기 이상) 전용.",
+        hakjong_nonsul: "⭕ 성균인재·융합인재·탐구형 학종 가능. ⭕ 수리형 논술 등 논술 100%(내신 0%).",
+        jeongsi: "⭕ 일반형·특화형 순수 수능 100% (의예 인·적성 P/F). 학생부 학업성적은 동점자 처리용.",
+        check: "정시 일반형과 논술이 내신 영향 0%라 9등급 환산 불이익 없이 N수생 주력 공략 대학."
+      },
+      {
+        univ: "서강대학교", group: "top15", group_label: "주요 15개대",
+        types: ["type5", "type6", "type4", "type3"],
+        type_badge: "추천·정시지균 N수 차단 · 정시일반 100%",
+        type_color: "bg-slate-200 text-slate-800 border-slate-300",
+        gyogwa: "❌ 지원 불가 — 수시 지역균형은 2028 해당 학년도 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 학종 일반 정성평가. ⚠️ 논술 80%+교과10%+출결10% (장기졸업·검정고시 등 비교내신 기준 적용).",
+        jeongsi: "⭕ 정시 일반 나·다군 수능 100% (내신 0%). ❌ 정시 나군 지역균형(수능80+교과10+출결10)은 졸업예정자 전용!",
+        check: "신설된 정시 나군 지역균형은 N수생 지원 불가. 일반전형 수능 100%와 논술 전형 확인."
+      },
+      {
+        univ: "한양대학교", group: "top15", group_label: "주요 15개대 · 의대",
+        types: ["type5", "type3", "type4"],
+        type_badge: "추천 N수 차단 · 정시 정성10%+수능비교평가",
+        type_color: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        gyogwa: "❌ 지원 불가 — 2028 추천형(교과60+학종40)은 2028년 2월 이후 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 학업형(서류100)·면접형 학종 가능. ⚠️ 논술 90%+출결 10% (교과 정량 배점 없음).",
+        jeongsi: "⚠️ 정시 가·나·다군 일반 수능 90%+학생부종합평가 10%. 학생부 성적 산출 불가자(검정고시 등)는 수능 비교평가.",
+        check: "수시 교과 추천형이 N수생에게 닫힘. 정시는 학종정성 10%에서 과목이수·성취를 보고, 산출불가자는 수능 비교평가 적용."
+      },
+      {
+        univ: "중앙대학교", group: "top15", group_label: "주요 15개대 · 의대",
+        types: ["type5", "type3", "type4"],
+        type_badge: "지균 N수 차단 · 정시 서류33/출결11 · 논술비교내신",
+        type_color: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        gyogwa: "❌ 지원 불가 — 2028 지역균형(교과90+출결10)은 2025.03 이후 입학한 2028 졸업예정자 전용!",
+        hakjong_nonsul: "⭕ 학종 Core·All·Up 정성평가. ⚠️ 논술 80%+교과10%+출결10% (기준연도 이전 졸업자·검정고시 비교내신).",
+        jeongsi: "⚠️ 정시 일반이 수능89%+출결11%형과 수능67%+서류33%형(의학부 포함 일부)으로 구분 운영.",
+        check: "2027과 달리 2028부터 교과 지균이 재학생 전용으로 전환. 정시 지원 학과가 수능89형인지 서류33형인지 필수 구분."
+      },
+      {
+        univ: "경희대학교", group: "top15", group_label: "주요 15개대 · 의대",
+        types: ["type5", "type6", "type3"],
+        type_badge: "지균 N수 차단 · 정시 수능형100/학생부형10",
+        type_color: "bg-rose-100 text-rose-800 border-rose-300",
+        gyogwa: "❌ 지원 불가 — 2028 지역균형은 2028년 2월 국내고 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 네오르네상스(면접·서류형) 가능. ⭕ 논술 100% (수능최저 적용, 내신 0%).",
+        jeongsi: "⭕ 나군 일반 수능형(수능 100%) vs ⚠️ 수능·학생부형(수능90+교과5+출결2.5+봉사2.5) 병존.",
+        check: "정시에서 학생부형(교과+출결+봉사 10%)에 해당하지 않으면 순수 수능 100% 트랙으로 N수생 공략 가능."
+      },
+      {
+        univ: "한국외국어대학교", group: "top15", group_label: "주요 15개대",
+        types: ["type5", "type6"],
+        type_badge: "추천 N수 차단 · 정시 일반 수능 100%",
+        type_color: "bg-slate-200 text-slate-800 border-slate-300",
+        gyogwa: "❌ 지원 불가 — 학교장추천은 2028년 1월 이후 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 학종(면접형·서류형) 정성평가 가능. ⚠️ 논술전형은 학생부 20~30% 및 비교내신 규정 확인.",
+        jeongsi: "⭕ 서울·글로벌 일반전형 순수 수능 100% (학생부 배점 없음, 학폭 감점만 별도).",
+        check: "수시 교과는 닫혔으나 정시 일반전형이 100% 수능 선발이라 N수생에게 내신 변수가 전혀 없음."
+      },
+      {
+        univ: "서울시립대학교", group: "top15", group_label: "주요 15개대",
+        types: ["type5", "type6", "type1", "type4"],
+        type_badge: "지균 N수 차단 · 논술100 신설 · 정시교과18%",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "❌ 지원 불가 — 지역균형선발(교과60+서류40)은 2028 이후 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 학종 면접형 가능(서류형 폐지). ⭕ 논술 100% + 수능최저 도입(내신 미반영).",
+        jeongsi: "⚠️ 가·나군 일반 수능 80% + 교과 18% + 출결 2% 신설. N수생 9등급 환산·비교내신 요강 규정 확인.",
+        check: "논술이 100% 선발(최저 도입)로 바뀐 반면, 정시는 교과18+출결2가 새로 들어가므로 9등급 내신/출결 점검 필수."
+      },
+      {
+        univ: "이화여자대학교", group: "top15", group_label: "주요 15개대 · 의대",
+        types: ["type5", "type6", "type3"],
+        type_badge: "고교추천 N수 차단 · 정시 수능100 / 서류15%",
+        type_color: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        gyogwa: "❌ 지원 불가 — 고교추천(교과80+출결5+서류15)은 2028년 2월 국내고 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 미래인재(서류형·면접형) 가능. ⭕ 논술 100% (내신 미반영).",
+        jeongsi: "⭕ 수능전형 100% vs ⚠️ 수능-학생부전형(수능 85% + 교과·비교과 정성 서류 15%) 분리 선발.",
+        check: "내신 불리한 N수생은 정시 '수능 100% 전형'과 '논술 100%'로 지원 창구 분리 가능."
+      },
+      {
+        univ: "건국대학교", group: "top15", group_label: "주요 15개대 · 수의예",
+        types: ["type1", "type3", "type6"],
+        type_badge: "졸업자 허용 · 상위 20과목 9등급 환산",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 지원 가능 — KU지역균형(교과70+교과정성30). 국수영사과·한국사 중 상위 20과목 추출, 9등급 별도 산식.",
+        hakjong_nonsul: "⭕ KU자기추천 학종. ⭕ 논술 100% (내신 미반영).",
+        jeongsi: "⭕ KU일반 대다수 학과 수능 100%. ⚠️ 단과대 자유전공학부만 수능 90% + 교과정성 10%.",
+        check: "주요 15개대 중 드물게 교과전형 N수생 허용. 상위 20과목만 반영되므로 전과목보다 유리한 9등급 환산 산출 가능."
+      },
+      {
+        univ: "동국대학교", group: "top15", group_label: "주요 15개대",
+        types: ["type1", "type3", "type4"],
+        type_badge: "졸업자 허용 · 9등급 상위 10과목 별도 산식",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 지원 가능 — 학교장추천인재(교과70+서류30). 고3은 선택 상위 10개, 졸업자는 9등급 상위 10과목 별도 산식.",
+        hakjong_nonsul: "⭕ Do Dream 학종. ⚠️ 논술전형 교과 반영(비교내신 대상 기준 확인).",
+        jeongsi: "⚠️ 가·나·다군 일반 수능 80% + 학생부 정성평가 20%(기초학업·진로·출결, 기본점수 0점).",
+        check: "졸업생도 '상위 10과목'만 산출해 9등급 별도 산식으로 평가받음. 단, 정시 전체에 학생부 정성 20% 확대 주의."
+      },
+      {
+        univ: "홍익대학교", group: "top15", group_label: "주요 15개대",
+        types: ["type5", "type1", "type4"],
+        type_badge: "추천 N수 차단 · 정시 다군 9등급 환산·비교내신",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "❌ 지원 불가 — 서울 학교장추천자(교과95+출결5)는 2028년 2월 이후 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 학교생활우수자 학종 가능. ⚠️ 논술전형(비교내신 규정 확인).",
+        jeongsi: "⚠️ 서울 다군 인문·자연 수능 90% + 교과 10%. 2027.02 이전 졸업자는 9등급·진로선택 성취도 환산 및 비교내신 기준 적용.",
+        check: "2028부터 정시 다군 수능 100%가 폐지되고 교과 10%가 추가됨. 시행계획에 9등급 환산·비교내신 적용이 직접 명시됨."
+      },
+      {
+        univ: "숙명여자대학교", group: "top15", group_label: "주요 15개대 · 약학",
+        types: ["type5", "type3", "type6"],
+        type_badge: "지균 N수 차단 · 정시 가군 서류20% · 나다군 수능100",
+        type_color: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        gyogwa: "❌ 지원 불가 — 지역균형선발(교과70+서류30)은 국내 정규고 졸업예정자 전용.",
+        hakjong_nonsul: "⭕ 숙명인재 학종 가능. ⚠️ 논술(약학 등 최저 적용, 교과 반영 여부 확인).",
+        jeongsi: "⚠️ 가군 인문·자연 수능 80% + 서류(교과위주) 20% + 출결 감점. ⭕ 나군 약학·자전, 다군 첨단공학은 수능 100%.",
+        check: "군별로 정시 내신 반영이 갈림(가군 서류 20% vs 나군 약학·다군 수능 100%)."
+      },
+
+      // --- 인서울 주요 대학 ---
+      {
+        univ: "국민대학교", group: "inseoul", group_label: "인서울 주요대",
+        types: ["type2", "type6"],
+        type_badge: "Ⅰ(고3 5등급) / Ⅱ(졸업자 9등급) 전형 완전 분리",
+        type_color: "bg-teal-100 text-teal-800 border-teal-300",
+        gyogwa: "⭕ 별도 트랙 선발 — 교과우수자(학교장추천)Ⅱ는 2022.02~2027.02 국내고 졸업자 전용! 공통일반 85% + 진로상위3 15%.",
+        hakjong_nonsul: "⭕ 국민프런티어 등 학종 정성평가 가능.",
+        jeongsi: "⭕ 정시 일반전형 수능 100% 유지(졸업생 내신 부담 없음, 검정고시 별도 기준).",
+        check: "재학생(5등급)과 N수생(9등급)의 유불리 충돌을 없애기 위해 수시 교과 트랙을 Ⅰ/Ⅱ로 완전히 쪼갠 대표 대학."
+      },
+      {
+        univ: "숭실대학교", group: "inseoul", group_label: "인서울 주요대",
+        types: ["type1", "type4", "type6"],
+        type_badge: "2026~2028 졸업자 허용 · 정시 수능 100%",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 제한 허용 — 교과우수자(교과정량90+학생부정성10)는 2026·2027·2028년 졸업(예정)자 지원 가능(삼수생까지).",
+        hakjong_nonsul: "⭕ SSU미래인재 학종 가능. ⚠️ 논술 90%+교과 10% (장기졸업·검정고시 비교내신 확인).",
+        jeongsi: "⭕ 가·나·다군 일반전형 순수 수능 100% (학생부 배점 없음).",
+        check: "교과에서 진로선택 성취도를 등급(A·B=1, C·D=2, E=3)으로 환산하며, 2025.12 졸업자는 2026 졸업으로 간주."
+      },
+      {
+        univ: "광운대학교", group: "inseoul", group_label: "인서울 주요대",
+        types: ["type1", "type6"],
+        type_badge: "2026.01~ 졸업자 허용 · 정시 수능 100%",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 제한 허용 — 지역균형(자율전공 인문·자연, 교과90+출결10) 2026.01 이후 국내고 졸업(예정)자 허용. 융합선택 미반영.",
+        hakjong_nonsul: "⭕ 광운참빛인재 학종 가능.",
+        jeongsi: "⭕ 일반학생전형(비실기) 순수 수능 100% (통사·통과 가중치 적용).",
+        check: "수시 교과는 요강상 졸업자용 별도 석차등급 환산점수표를 적용하며, 정시는 내신 반영 없음."
+      },
+      {
+        univ: "서울과학기술대", group: "inseoul", group_label: "인서울 주요대",
+        types: ["type1", "type6"],
+        type_badge: "2025.12~ 졸업자 허용 · 정시 수능 100%",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 제한 허용 — 고교추천(교과 100%) 2025.12 이후 졸업(예정)자 허용. 반영교과 80학점 이상, 석차등급 이수학점 가중.",
+        hakjong_nonsul: "⭕ 서울텍인재·서울텍미래 학종. ⚠️ 논술 80%+교과 20%.",
+        jeongsi: "⭕ 가·나·다군 비실기 일반전형 순수 수능 100%.",
+        check: "진로·융합 성취도 반영 없이 석차등급 위주 100% 정량 산출. 9등급 졸업생은 별도 환산표 요강 대조."
+      },
+      {
+        univ: "상명대학교(서울)", group: "inseoul", group_label: "인서울 주요대",
+        types: ["type1", "type6"],
+        type_badge: "9등급·5등급 환산표 이원 고시 대표 대학",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 제한 허용 — 고교추천(2026.02 이후 국내고 졸업·예정자). ★ 시행계획에 9등급제와 5등급제 교과 환산표를 따로 제시.",
+        hakjong_nonsul: "⭕ 상명인재 학종 등.",
+        jeongsi: "⭕ 정시 수능위주 일반전형(수능 100% 중심).",
+        check: "9등급제 졸업생과 5등급제 재학생의 환산점수표가 어떻게 다르게 매겨지는지 공식 예시로 가장 명확한 대학."
+      },
+
+      // --- 의학계열 대표 대학 (수시/정시 내신 처리 핵심) ---
+      {
+        univ: "가톨릭대 (의예)", group: "med", group_label: "의학계열 (BIG 5)",
+        types: ["type3", "type6"],
+        type_badge: "의예 교과 미선발 · 정시 수능95+면접5(내신0%)",
+        type_color: "bg-slate-200 text-slate-800 border-slate-300",
+        gyogwa: "❌ 의예 교과전형 미선발 (학교장추천은 학종).",
+        hakjong_nonsul: "⭕ 학교장추천·가톨릭지도자 학종(서류+면접) N수 가능. ⭕ 논술 100%(내신 0%, 최저 3개합4 등).",
+        jeongsi: "⭕ 가군 일반Ⅲ 수능 95% + 인·적성면접 5% (교과 배점 없음).",
+        check: "정시·논술 모두 학생부 교과 배점이 없어 N수생 내신 환산 리스크가 0%인 메이저 의대."
+      },
+      {
+        univ: "울산대 (의예)", group: "med", group_label: "의학계열 (BIG 5)",
+        types: ["type3"],
+        type_badge: "전형 전원 정성평가 · 정시 서류 20%",
+        type_color: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        gyogwa: "❌ 의예 지역교과 미선발 (전원 학종 전환).",
+        hakjong_nonsul: "⭕ 잠재역량·지역인재·지역의사 학종(서류50+다면면접50). 논술 미실시.",
+        jeongsi: "⚠️ 가군 수능 80% + 학생부 정성평가 20% → 인·적성면접(P/F).",
+        check: "9등급을 5등급으로 수치 변환하지 않고 수시·정시 모두 사정관 정성평가로 학생부 원점수·세특·이수과목을 평가."
+      },
+      {
+        univ: "가천대 (의예)", group: "med", group_label: "의학계열 (수도권)",
+        types: ["type1", "type6"],
+        type_badge: "졸업자 교과 허용(9등급 별도 산식) · 정시 수능100%",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 졸업자 포함 — 학생부우수자·지역의사선발 교과 100%(국수영사과 전과목, 석차등급 산출 과목·대학 환산식 적용).",
+        hakjong_nonsul: "⭕ 가천의약학 학종(서류50+면접50). ⭕ 논술 100% (수능최저 3개 각1, 내신 0%).",
+        jeongsi: "⭕ 가군 일반전형1 순수 수능 100% (교과 배점 없음).",
+        check: "수도권 의대 중 드물게 교과전형 졸업자 허용. 정시·논술은 내신 0%."
+      },
+      {
+        univ: "아주대 · 인하대 (의예)", group: "med", group_label: "의학계열 (수도권)",
+        types: ["type3", "type4", "type6"],
+        type_badge: "의예 교과 미선발 · 논술 교과10(비교내신) · 정시 내신0%",
+        type_color: "bg-purple-100 text-purple-800 border-purple-300",
+        gyogwa: "❌ 의학과/의예과 수시 교과(고교추천·지균) 미선발.",
+        hakjong_nonsul: "⭕ ACE/미래인재 학종 N수 가능. ⚠️ 논술 90%+교과 10% (기준연도 이전 졸업자·검정고시 비교내신).",
+        jeongsi: "⭕ 아주대(수능95+면접5) · 인하대(수능 100%) 모두 정시 학생부 교과 배점 없음.",
+        check: "수도권 두 의대 모두 2028 의예 수시 교과를 두지 않으며, 정시에서도 학생부 내신을 반영하지 않음."
+      },
+      {
+        univ: "부산대 (의예)", group: "med", group_label: "의학계열 (지거국)",
+        types: ["type1", "type3", "type4"],
+        type_badge: "수시 교과80+역량20 · 정시 수능80+학업충실도20",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 교과우수·교과지역(교과 80%+학업역량 20%, 의예 세특 평가 가능). 졸업자 9등급 별도 환산 기준 적용.",
+        hakjong_nonsul: "⭕ 면접지역·지역의사 학종(서류70+면접30). 논술 폐지.",
+        jeongsi: "⚠️ 나군 수능우수·수능지역 수능 80% + 학생부 학업충실도 20% (산출 불가자 비교내신/대체평가).",
+        check: "정시에서도 학생부 학업충실도 20%를 반영하므로 정시 도전 N수생도 학생부 세특·성취 확인 필수."
+      },
+      {
+        univ: "경북대 (의예)", group: "med", group_label: "의학계열 (지거국)",
+        types: ["type1", "type4"],
+        type_badge: "수시 교과80+충실20 · 정시 수능90+교과10",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 지역인재 교과(교과 80%+교과이수충실도 20%). 졸업자 9등급 환산 기준 적용.",
+        hakjong_nonsul: "⭕ 일반·지역인재·지역의사 학종(서류70+면접30).",
+        jeongsi: "⚠️ 가군 일반·지역인재 수능 90% + 학생부 교과 10% + 인적성면접(P/F). 비교내신 대상자는 수능 환산.",
+        check: "정시 10%가 정량 교과이므로 9등급 졸업생은 본인 학생부 교과 환산점수가 들어감(검정고시 등만 비교내신)."
+      },
+      {
+        univ: "충남대 (의예)", group: "med", group_label: "의학계열 (지거국)",
+        types: ["type1", "type3", "type4"],
+        type_badge: "수시 2단계 정성 · 정시 교과100점+비교과100점",
+        type_color: "bg-purple-100 text-purple-800 border-purple-300",
+        gyogwa: "⭕ 일반·지역인재 교과(2단계 교과 100점+학생부 정성 100점). 졸업자 9등급 환산 기준 확인.",
+        hakjong_nonsul: "⭕ 학종Ⅰ·Ⅱ(서류·면접), 지역의사 서류 100%.",
+        jeongsi: "⚠️ 가군 일반·지역인재 수능 300점 + 학생부 교과 100점 + 비교과 100점 (산출 불가자 비교내신).",
+        check: "정시 총점 500점 중 교과+비교과가 200점(40% 배점) 구조라 실제 급간 점수 차이를 반드시 확인해야 함."
+      },
+      {
+        univ: "원광대 · 가톨릭관동대 (의예)", group: "med", group_label: "의학계열 (사립)",
+        types: ["type1", "type4"],
+        type_badge: "수시 교과 · 정시 수능 80% + 학생부 교과 20%",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 수시 교과전형 졸업자 9등급 환산(가톨릭관동: 교과90+출결10).",
+        hakjong_nonsul: "⭕ 학종 서류/면접(원광 지역인재 등).",
+        jeongsi: "⚠️ 정시 나군 원광대(수능 80%+학생부 정량 20%), 다군 가톨릭관동대(수능 80%+교과 20%). 산출 불가자 비교내신.",
+        check: "9등급 내신을 정량 20%로 직접 산출하므로 내신이 불리한 N수생은 타 수능 100% 의대와 실질 감점 폭 비교 필수."
+      },
+      {
+        univ: "연세대 미래 (의예)", group: "med", group_label: "의학계열 (사립)",
+        types: ["type1", "type4"],
+        type_badge: "정시 교과100점(등급75+성취도25) · 논술 교과10",
+        type_color: "bg-blue-100 text-blue-800 border-blue-300",
+        gyogwa: "⭕ 교과우수자(교과80+출결10+면접10). 등급+성취도 환산식(졸업자 별도 기준).",
+        hakjong_nonsul: "⭕ 학교생활·강원인재 학종. ⚠️ 논술 80%+교과10%+출결10% (비교내신 규정 확인).",
+        jeongsi: "⚠️ 나군 일반 수능 환산 800점 + 교과 100점 + 면접 100점 (5등급제 등급75%+성취도25%, 졸업자 환산식 적용).",
+        check: "정시에서도 교과(100점)와 면접(100점) 비중이 커서 9등급 졸업생은 성취도·등급 환산표 사전 체크 필수."
+      },
+      {
+        univ: "순천향 · 인제 · 전남 · 전북 · 충북 · 강원 · 제주 · 영남 · 계명 · 대가대 · 동국WISE · 경상국립 · 동아 · 조선대 (의예)",
+        group: "med", group_label: "의학계열 (지방국립/사립)",
+        types: ["type1", "type6"],
+        type_badge: "수시 교과 졸업자 환산 · 정시 수능 100% (또는 면접P/F)",
+        type_color: "bg-slate-200 text-slate-800 border-slate-300",
+        gyogwa: "⭕ 교과전형 졸업자 9등급 별도 환산표(단, 지역인재/지역의사 중·고교 소재·거주 요건 주의).",
+        hakjong_nonsul: "⭕ 각 대학 학종·면접 전형 정성평가.",
+        jeongsi: "⭕ 정시 일반·지역인재 순수 수능 100% (한림·단국천안 제외 대다수 학생부 배점 없음, 인제 면접 P/F).",
+        check: "정시에서는 9등급 내신 반영 없이 순수 수능 점수로 승부 가능. 수시 교과 도전 시 대학별 9등급 환산표 확인."
+      }
+    ];
+
+    let currentNsuGroupFilter = 'all';
+    let currentNsuTypeFilter = 'all';
+
+    function setNsuGroupFilter(grp) {
+      currentNsuGroupFilter = grp;
+      document.querySelectorAll('.nsu-grp-btn').forEach(btn => {
+        if (btn.getAttribute('data-grp') === grp) {
+          btn.className = 'nsu-grp-btn px-2.5 py-1 rounded-md font-semibold bg-slate-900 text-white';
+        } else {
+          btn.className = 'nsu-grp-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+      renderNsuMatrix();
+    }
+
+    function filterNsuMatrixByType(tp) {
+      currentNsuTypeFilter = tp;
+      document.querySelectorAll('.nsu-type-btn').forEach(btn => {
+        if (btn.getAttribute('data-type') === tp) {
+          btn.className = 'nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-indigo-600 text-white';
+        } else {
+          btn.className = 'nsu-type-btn px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+      renderNsuMatrix();
+    }
+
+    function renderNsuMatrix() {
+      const tbody = document.getElementById('nsu-matrix-tbody');
+      if (!tbody) return;
+      const q = (document.getElementById('nsu-matrix-search')?.value || '').trim().toLowerCase();
+
+      let list = NSU_UNIV_MATRIX;
+      if (currentNsuGroupFilter !== 'all') {
+        list = list.filter(u => u.group === currentNsuGroupFilter);
+      }
+      if (currentNsuTypeFilter !== 'all') {
+        list = list.filter(u => u.types.includes(currentNsuTypeFilter));
+      }
+      if (q) {
+        list = list.filter(u =>
+          (u.univ + ' ' + u.type_badge + ' ' + u.gyogwa + ' ' + u.hakjong_nonsul + ' ' + u.jeongsi + ' ' + u.check).toLowerCase().includes(q)
+        );
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">조건에 맞는 대학이 없습니다. 필터를 초기화해 주세요.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(u => `
+        <tr class="hover:bg-slate-50/80 transition align-top">
+          <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">
+            ${u.univ}
+            <span class="block text-[10px] text-slate-400 font-normal mt-0.5">${u.group_label}</span>
+          </td>
+          <td class="py-3 px-3">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold border ${u.type_color}">${u.type_badge}</span>
+          </td>
+          <td class="py-3 px-3 text-[11px] text-slate-700 leading-relaxed">${u.gyogwa}</td>
+          <td class="py-3 px-3 text-[11px] text-slate-700 leading-relaxed">${u.hakjong_nonsul}</td>
+          <td class="py-3 px-3 text-[11px] text-slate-700 leading-relaxed">${u.jeongsi}</td>
+          <td class="py-3 px-3 text-[11px] text-slate-600 leading-relaxed">${u.check}</td>
+        </tr>
+      `).join('');
+    }
+
+    function runNsuSimulator() {
+      const gradYear = document.getElementById('sim-grad-year')?.value;
+      const schoolType = document.getElementById('sim-school-type')?.value;
+      const grade = document.getElementById('sim-grade')?.value;
+      const target = document.getElementById('sim-target')?.value;
+      const container = document.getElementById('sim-result-card');
+      if (!container) return;
+
+      let handlingRule = '';
+      let openGyogwa = '';
+      let blockedTrack = '';
+      let strategy = '';
+
+      if (gradYear === '검정고시' || gradYear === '장기졸업') {
+        handlingRule = '학생부 성적 산출 불가 → 비교내신 적용(수능·논술 성적 비례 또는 검정고시 점수·대체서식)';
+        openGyogwa = '대다수 교과전형 제한 (일부 삼육대 2005년~ 등 장기 허용 대학 및 검정고시 비교내신 전형만 검토)';
+        blockedTrack = '주요 15개대 교과·국민대Ⅱ(2022.02~)·숭실·광운·상명 등 졸업연도 제한 교과전형';
+      } else if (gradYear === '삼수') {
+        handlingRule = '본인 9등급 학생부 직접 적용(별도 환산표·상위과목 산식·정성평가). 논술은 비교내신 대상 여부 대학별 확인.';
+        openGyogwa = '국민대 교과우수자Ⅱ(2022.02~), 건국대(상위20), 동국대(상위10), 가천대, 삼육대, 상명대·숭실·광운·과기대(2026년 2월 이후 확인)';
+        blockedTrack = '주요 15개대 중 13개교 교과 + 고려대 정시 교과우수 + 서강대 정시 지균';
+      } else {
+        handlingRule = '본인 9등급 학생부 직접 적용 (수능 비교내신 미적용! 대학별 9등급 환산표·상위과목 산식 또는 정성평가)';
+        openGyogwa = '건국대(KU지균 상위20과목), 동국대(9등급 상위10과목), 국민대Ⅱ(졸업자 전용), 숭실·광운·과기·상명·가천대·인하대·지방의대 일반교과';
+        blockedTrack = '주요 15개대 중 13개교 교과(서울·연세·고려·한양·성균·서강·중앙·경희·외대·시립·이화·홍익·숙명) + 고려 정시교과우수 + 서강 정시지균';
+      }
+
+      if (grade === 'tier1' || grade === 'tier2') {
+        strategy = target === '의학계열'
+          ? '9등급 1점대 초중반은 학종 정성평가에서 5등급 1등급(10%) 대비 희소성이 높습니다. 수시 교과는 가천대·지방의대 일반/지역인재로, 수시 학종·논술100%(가톨릭·성균·경희·이화·가천)와 정시 수능 100% 의대를 주력으로 잡으세요.'
+          : '상위 15개대 수시 교과는 건국·동국만 열려 있어 수시 학종(전 대학 허용)과 논술100%(연세·성균·경희·시립·이화·건국) + 정시 수능100% 위주 조합이 핵심입니다.';
+      } else if (grade === 'tier3' || grade === 'tier4') {
+        strategy = schoolType === '자사고'
+          ? '내신 숫자보다 원점수·표준편차·세특을 보는 학종(정성평가)이나 상위 과목만 뽑는 동국대(상위 10과목)·건국대(상위 20과목)·가천대 지역균형(사과 상위 10)이 유리합니다.'
+          : '전과목 내신 불리함을 피하려면 동국대(9등급 상위10과목)·건국대(상위20과목)·국민대Ⅱ(진로상위3 15%)나 내신 미반영 논술100%·정시 수능100% 대학을 노려야 합니다.';
+      } else {
+        strategy = '내신이 3.5등급 이하라면 정시 학생부 반영 대학(서울·연세·한양·중앙·시립·동국·홍익·숙명·부산·경북·충남·원광 등)의 감점 폭을 피하고, 순수 수능 100% 또는 논술 100% 전형에 집중해야 합니다.';
+      }
+
+      container.innerHTML = `
+        <div class="p-3 rounded-lg bg-white border border-indigo-200 text-xs">
+          <span class="font-bold text-indigo-800 block mb-1">📌 내 9등급 내신 적용 메커니즘</span>
+          <p class="text-slate-800 font-semibold leading-relaxed">${handlingRule}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-white border border-slate-200">
+            <span class="font-bold text-emerald-700 block mb-1">⭕ N수생 지원 가능한 주요 교과전형</span>
+            <p class="text-slate-700 leading-relaxed">${openGyogwa}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-slate-200">
+            <span class="font-bold text-rose-700 block mb-1">❌ 2028 졸업예정자 전용(N수 차단)</span>
+            <p class="text-slate-700 leading-relaxed">${blockedTrack}</p>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-900 text-slate-100 text-xs leading-relaxed">
+          <span class="font-bold text-amber-300">🎯 실전 지원 전략: </span>${strategy}
+        </div>
+      `;
+    }
+
+
+    function initCharts() {
+      // 1. 교과전형 평가 방식 도넛 차트
+      const ctx1 = document.getElementById('chartGyogwaMethods');
+      if (ctx1) {
+        new Chart(ctx1, {
+          type: 'doughnut',
+          data: {
+            labels: ['교과 정량 + 서류/정성평가 결합 (60%)', '순수 교과 100% 정량 (26.7%)', '교과전형 미운영-학종 선발 (13.3%)'],
+            datasets: [{
+              data: [9, 4, 2],
+              backgroundColor: ['#4f46e5', '#3b82f6', '#94a3b8'],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12 } }
+            }
+          }
+        });
+      }
+
+      // 2. 대학별 정성평가 비중 바 차트
+      const ctx2 = document.getElementById('chartQualRatios');
+      if (ctx2) {
+        new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: ['서울대(정시)', '경희대(교과)', '건국대(교과)', '동국대(교과)', '성균관(교과)', '고려대(교과)', '한양대(교과)'],
+            datasets: [{
+              label: '서류/정성평가 실질 반영 비율 (%)',
+              data: [40, 30, 30, 30, 20, 20, 10],
+              backgroundColor: ['#dc2626', '#4f46e5', '#4f46e5', '#4f46e5', '#2563eb', '#2563eb', '#38bdf8'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 50, ticks: { font: { size: 10 } } },
+              x: { ticks: { font: { size: 11 } } }
+            },
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+    }
+
+    // 용어 매트릭스 렌더링
+    function renderTermMatrix() {
+      const tbody = document.getElementById('term-matrix-tbody');
+      if (!tbody) return;
+      const matrix = ADMISSIONS_DATA.terms_deep_dive.univ_term_matrix;
+
+      tbody.innerHTML = matrix.map(item => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">
+            <span class="inline-block w-2 h-2 rounded-full mr-1.5 ${item.category.includes('최상위') ? 'bg-red-500' : (item.category.includes('의학') ? 'bg-emerald-500' : 'bg-blue-500')}"></span>
+            ${item.univ_name}
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-semibold text-blue-700">${item.susi_gyogwa}</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-bold text-purple-700">${item.hakjong_term}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${item.hakjong_scope}</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-bold text-rose-700">${item.jeongsi_term}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${item.jeongsi_method}</div>
+          </td>
+          <td class="py-3 px-3 text-[11px] font-medium text-slate-600">
+            ${item.grade_weighting}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // 주요 15개 대학 카드 렌더링
+    function renderTop15() {
+      const container = document.getElementById('top15-container');
+      if (!container) return;
+
+      const list = ADMISSIONS_DATA.db.top15_universities;
+      const query = (document.getElementById('top15-search')?.value || '').trim().toLowerCase();
+
+      const filtered = list.filter(u => {
+        const matchQuery = u.univ_name.toLowerCase().includes(query) ||
+          JSON.stringify(u).toLowerCase().includes(query);
+
+        if (!matchQuery) return false;
+
+        if (currentTop15Filter === 'has_qual') {
+          return u.susi_gyogwa.qual_ratio && u.susi_gyogwa.qual_ratio !== '-' && u.susi_gyogwa.qual_ratio !== '0%';
+        }
+        if (currentTop15Filter === 'jeongsi_eval') {
+          return u.jeongsi.track_name.includes('교과') || (u.jeongsi.naesin_reflection_details && u.jeongsi.naesin_reflection_details.evaluation_type !== '-');
+        }
+        if (currentTop15Filter === 'grad_3_1') {
+          return u.grade_weighting && u.grade_weighting.graduate_student.includes('3-1');
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400 text-sm">일치하는 대학이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(u => {
+        const isBookmarked = bookmarks.includes(u.univ_name);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover-card flex flex-col justify-between space-y-4">
+            <div>
+              <!-- 상단 헤더 -->
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="text-[10px] font-bold text-indigo-600 tracking-wider uppercase">TOP 15 RANK ${u.rank}</span>
+                  <h3 class="text-lg font-bold text-slate-900">${u.univ_name}</h3>
+                </div>
+                <button onclick="toggleBookmark('${u.univ_name}')" class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500 text-amber-500' : 'text-slate-400'}"></i>
+                </button>
+              </div>
+
+              <!-- 태그 뱃지 -->
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="badge-gyogwa px-2 py-0.5 rounded text-[11px] font-semibold">
+                  교과: ${u.susi_gyogwa.qual_ratio && u.susi_gyogwa.qual_ratio !== '-' ? '정성 ' + u.susi_gyogwa.qual_ratio : (u.susi_gyogwa.has_track ? '정량 100%' : '교과 미운영')}
+                </span>
+                <span class="badge-jeongsi px-2 py-0.5 rounded text-[11px] font-semibold">
+                  정시: ${u.jeongsi.naesin_reflection_details ? u.jeongsi.naesin_reflection_details.evaluation_type.slice(0, 10) : '수능 100%'}
+                </span>
+              </div>
+
+              <!-- 세부 정보 아코디언/섹션 -->
+              <div class="mt-4 space-y-3 text-xs">
+                <!-- 1. 수시 교과 -->
+                <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-100 space-y-1">
+                  <div class="font-bold text-blue-900 flex items-center justify-between">
+                    <span>수시 교과 (추천형)</span>
+                    <span class="text-[10px] font-normal text-blue-700">${u.susi_gyogwa.min_sat}</span>
+                  </div>
+                  <div class="text-slate-600">${u.susi_gyogwa.selection_method}</div>
+                  <div class="text-[11px] text-blue-800">산출식: ${u.susi_gyogwa.naesin_formula}</div>
+                </div>
+
+                <!-- 2. 수시 학종 -->
+                <div class="p-3 rounded-xl bg-purple-50/50 border border-purple-100 space-y-1">
+                  <div class="font-bold text-purple-900">수시 학생부종합</div>
+                  ${u.susi_hakjong.tracks.map(t => `
+                    <div class="border-t border-purple-100 pt-1 mt-1 text-slate-600">
+                      <strong class="text-purple-800">${t.track_name}:</strong> ${t.method}
+                      <div class="text-[11px] text-slate-500 mt-0.5">최저: ${t.min_sat}</div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- 3. 정시 내신반영 -->
+                <div class="p-3 rounded-xl bg-rose-50/50 border border-rose-100 space-y-1">
+                  <div class="font-bold text-rose-900">정시모집 내신 반영</div>
+                  <div class="text-slate-700">${u.jeongsi.method_jigyoon || u.jeongsi.method_general || '수능 100%'}</div>
+                  ${u.jeongsi.naesin_reflection_details && u.jeongsi.naesin_reflection_details.scoring_diff ? `
+                    <div class="text-[11px] text-rose-700 font-semibold mt-1">변별력: ${u.jeongsi.naesin_reflection_details.scoring_diff}</div>
+                  ` : ''}
+                </div>
+
+                <!-- 4. 학년별 반영비율 -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] space-y-1">
+                  <div class="font-bold text-slate-800 flex items-center justify-between">
+                    <span>학년별 반영비 & N수생</span>
+                    <span class="text-emerald-700 font-semibold">${u.grade_weighting.susi_ratio}</span>
+                  </div>
+                  <div class="text-slate-600"><strong>재학생:</strong> ${u.grade_weighting.current_student}</div>
+                  <div class="text-slate-600"><strong>졸업생:</strong> ${u.grade_weighting.graduate_student}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 카드 하단 버튼 -->
+            <button onclick="copyUnivDetails('${u.univ_name}')" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold flex items-center justify-center space-x-1 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>전형 요약 복사</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // 39개 의대 렌더링
+    function renderMed() {
+      const container = document.getElementById('med-container');
+      if (!container) return;
+
+      const list = ADMISSIONS_DATA.db.medical_universities;
+      const query = (document.getElementById('med-search')?.value || '').trim().toLowerCase();
+
+      const filtered = list.filter(m => {
+        const matchQuery = m.univ_name.toLowerCase().includes(query) ||
+          m.region.toLowerCase().includes(query) ||
+          JSON.stringify(m).toLowerCase().includes(query);
+
+        if (!matchQuery) return false;
+
+        if (currentMedRegion !== 'all') {
+          if (currentMedRegion === '수도권') return m.region === '서울' || m.region === '경기' || m.region === '인천';
+          if (currentMedRegion === '영남권') return m.region.includes('부산') || m.region.includes('대구') || m.region.includes('경북') || m.region.includes('경남') || m.region.includes('울산');
+          if (currentMedRegion === '호남권') return m.region.includes('광주') || m.region.includes('전남') || m.region.includes('전북');
+          if (currentMedRegion === '충청·강원·제주') return m.region.includes('대전') || m.region.includes('충남') || m.region.includes('충북') || m.region.includes('강원') || m.region.includes('제주');
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400 text-sm">일치하는 의과대학이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(m => {
+        const isBookmarked = bookmarks.includes(m.univ_name);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover-card flex flex-col justify-between space-y-4">
+            <div>
+              <!-- 상단 헤더 -->
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="text-[10px] font-bold text-emerald-600 tracking-wider uppercase">${m.tier} · ${m.region}</span>
+                  <h3 class="text-lg font-bold text-slate-900">${m.univ_name}</h3>
+                </div>
+                <button onclick="toggleBookmark('${m.univ_name}')" class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500 text-amber-500' : 'text-slate-400'}"></i>
+                </button>
+              </div>
+
+              <!-- 전형 요약 섹션 -->
+              <div class="mt-4 space-y-3 text-xs">
+                <!-- 1. 수시 교과 -->
+                <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-100 space-y-1">
+                  <div class="font-bold text-blue-900 flex items-center justify-between">
+                    <span>수시 교과 (일반/지역인재)</span>
+                    <span class="text-[10px] text-blue-700">${m.susi_gyogwa.min_sat}</span>
+                  </div>
+                  <div class="text-slate-600">${m.susi_gyogwa.method}</div>
+                  <div class="text-[11px] text-blue-800">정성평가: ${m.susi_gyogwa.qual_eval}</div>
+                </div>
+
+                <!-- 2. 수시 학종 -->
+                <div class="p-3 rounded-xl bg-purple-50/50 border border-purple-100 space-y-1">
+                  <div class="font-bold text-purple-900 flex items-center justify-between">
+                    <span>수시 학생부종합</span>
+                    <span class="text-[10px] text-purple-700">${m.susi_hakjong.min_sat}</span>
+                  </div>
+                  <div class="text-slate-600">${m.susi_hakjong.method}</div>
+                  <div class="text-[11px] text-purple-800">서류 주안점: ${m.susi_hakjong.focus}</div>
+                </div>
+
+                <!-- 3. 정시모집 -->
+                <div class="p-3 rounded-xl bg-rose-50/50 border border-rose-100 space-y-1">
+                  <div class="font-bold text-rose-900">정시모집 (수능위주)</div>
+                  <div class="text-slate-700">${m.jeongsi.method}</div>
+                  <div class="text-[11px] text-rose-700 font-semibold">내신/면접: ${m.jeongsi.naesin_reflection}</div>
+                </div>
+
+                <!-- 4. 학년별 반영비 & N수생 -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] space-y-1">
+                  <div class="font-bold text-slate-800 flex items-center justify-between">
+                    <span>학년별 반영비 & N수생</span>
+                    <span class="text-emerald-700 font-semibold">${m.grade_weighting.susi_ratio}</span>
+                  </div>
+                  <div class="text-slate-600"><strong>재학생:</strong> ${m.grade_weighting.current_student}</div>
+                  <div class="text-slate-600"><strong>졸업생:</strong> ${m.grade_weighting.graduate_student}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 복사 버튼 -->
+            <button onclick="copyUnivDetails('${m.univ_name}')" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold flex items-center justify-center space-x-1 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>의대 전형 복사</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // 학년별 반영비율 일람표 렌더링
+    function renderGradeMatrix() {
+      const tbody = document.getElementById('grade-matrix-tbody');
+      if (!tbody) return;
+
+      const top15 = ADMISSIONS_DATA.db.top15_universities;
+
+      tbody.innerHTML = top15.map(u => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">${u.univ_name}</td>
+          <td class="py-3 px-3 text-indigo-700 font-semibold">${u.grade_weighting.susi_ratio}</td>
+          <td class="py-3 px-3 text-slate-700">${u.grade_weighting.current_student}</td>
+          <td class="py-3 px-3 font-semibold ${u.grade_weighting.graduate_student.includes('특권') ? 'text-purple-700 bg-purple-50/50' : 'text-slate-700'}">
+            ${u.grade_weighting.graduate_student}
+          </td>
+          <td class="py-3 px-3 text-[11px] text-slate-500">${u.grade_weighting.formula_desc}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 필터 핸들러들
+    function setTop15Filter(filter) {
+      currentTop15Filter = filter;
+      document.querySelectorAll('.top15-filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === filter) {
+          btn.className = 'top15-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white';
+        } else {
+          btn.className = 'top15-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+      renderTop15();
+    }
+
+    function filterTop15() {
+      renderTop15();
+    }
+
+    function setMedRegion(region) {
+      currentMedRegion = region;
+      document.querySelectorAll('.med-filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-region') === region) {
+          btn.className = 'med-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-600 text-white';
+        } else {
+          btn.className = 'med-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+      renderMed();
+    }
+
+    function filterMed() {
+      renderMed();
+    }
+
+    // 보관함(북마크) 토글
+    function toggleBookmark(univName) {
+      const index = bookmarks.indexOf(univName);
+      if (index === -1) {
+        bookmarks.push(univName);
+        showToast(`'${univName}'이(가) 보관함에 추가되었습니다.`);
+      } else {
+        bookmarks.splice(index, 1);
+        showToast(`'${univName}'이(가) 보관함에서 삭제되었습니다.`);
+      }
+      localStorage.setItem('admissions_bookmarks_v1', JSON.stringify(bookmarks));
+      updateBookmarkUI();
+      renderTop15();
+      renderMed();
+    }
+
+    function updateBookmarkUI() {
+      const badge = document.getElementById('bookmark-badge');
+      const modalCount = document.getElementById('bookmark-count-modal');
+      const list = document.getElementById('bookmark-list');
+
+      if (badge) {
+        if (bookmarks.length > 0) {
+          badge.textContent = bookmarks.length;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      if (modalCount) modalCount.textContent = `${bookmarks.length}개`;
+
+      if (list) {
+        if (bookmarks.length === 0) {
+          list.innerHTML = `<div class="py-8 text-center text-slate-400 text-xs">보관된 대학이 없습니다. 대학 카드의 북마크 아이콘을 클릭해보세요.</div>`;
+        } else {
+          list.innerHTML = bookmarks.map(name => `
+            <div class="flex items-center justify-between py-2 text-xs">
+              <span class="font-bold text-slate-800">${name}</span>
+              <button onclick="toggleBookmark('${name}')" class="text-rose-500 hover:underline">삭제</button>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function toggleBookmarkModal() {
+      const modal = document.getElementById('bookmark-modal');
+      if (modal) modal.classList.toggle('hidden');
+    }
+
+    function clearAllBookmarks() {
+      bookmarks = [];
+      localStorage.setItem('admissions_bookmarks_v1', JSON.stringify(bookmarks));
+      updateBookmarkUI();
+      renderTop15();
+      renderMed();
+      showToast('보관함이 초기화되었습니다.');
+    }
+
+    // 토스트 알림 표시
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (toast && toastMsg) {
+        toastMsg.textContent = message;
+        toast.className = 'show bg-slate-900/95 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg border border-slate-700 backdrop-blur-md flex items-center space-x-2';
+        setTimeout(() => {
+          toast.className = toast.className.replace('show', '');
+        }, 2500);
+      }
+    }
+
+    // 대학 정보 복사
+    function copyUnivDetails(univName) {
+      const top15Item = ADMISSIONS_DATA.db.top15_universities.find(u => u.univ_name === univName);
+      const medItem = ADMISSIONS_DATA.db.medical_universities.find(m => m.univ_name === univName);
+      const item = top15Item || medItem;
+
+      if (!item) return;
+
+      let text = `[${item.univ_name} 2028 대입 전형 요약]
+`;
+      if (item.susi_gyogwa) {
+        text += `- 수시 교과: ${item.susi_gyogwa.selection_method || item.susi_gyogwa.method}
+`;
+      }
+      if (item.jeongsi) {
+        text += `- 정시 내신: ${item.jeongsi.track_name || item.jeongsi.method} (${item.jeongsi.naesin_reflection || '수능위주'})
+`;
+      }
+      if (item.grade_weighting) {
+        text += `- 학년별 반영비: ${item.grade_weighting.susi_ratio} (N수생: ${item.grade_weighting.graduate_student})
+`;
+      }
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`'${univName}' 요약 정보가 복사되었습니다.`);
+      }).catch(() => {
+        showToast('복사에 실패했습니다.');
+      });
+    }
+
+    function copyCurrentUrl() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('대시보드 링크가 클립보드에 복사되었습니다.');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>고1을 위한 2028 대입 기초 첫걸음 가이드 · 내신 5등급 수능 9등급제 완전 정복 · v2.0</title>
+
+  <!-- 웹 폰트 (Pretendard & Gowun Batang) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+            serif: ['Gowun Batang', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body { font-family: 'Pretendard', 'Noto Sans KR', sans-serif; -webkit-font-smoothing: antialiased; }
+    .serif-title { font-family: 'Gowun Batang', serif; }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    .tab-btn.active { background-color: #4f46e5; color: #ffffff; font-weight: 700; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    .tab-btn:not(.active) { background-color: #f1f5f9; color: #475569; }
+    .tab-btn:not(.active):hover { background-color: #e2e8f0; color: #1e293b; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800 bg-slate-50">
+
+  <!-- ================= 최상단 네비게이션 헤더 ================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- 로고 및 서비스 타이틀 -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h1 class="text-base sm:text-xl font-black text-slate-900 tracking-tight serif-title">
+                고1을 위한 2028 대입 기초 첫걸음
+              </h1>
+              <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold bg-indigo-100 text-indigo-700 border border-indigo-200">
+                입시 입문 가이드 v2.0 (2028 검증반영)
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+              내신 5등급제 · 수능 9등급제 · 입시 기본 용어 도식화 · 주요 대학 5등급제 교과 입결 매핑
+            </p>
+          </div>
+        </div>
+
+        <!-- 우측 원클릭 유틸리티 버튼 -->
+        <div class="flex items-center space-x-2">
+          <button onclick="copyCurrentUrl()" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs shadow-indigo-200 transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5 mr-1.5"></i>
+            <span class="hidden sm:inline">가이드 공유</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 상단 탭 네비게이션 바 -->
+      <div class="flex space-x-2 overflow-x-auto py-2.5 border-t border-slate-100 scrollbar-none text-xs sm:text-sm font-semibold">
+        <button onclick="switchTab('tab-hero')" id="nav-tab-hero" class="tab-btn active px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 whitespace-nowrap transition">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>1. 핵심 요약 (내신5 vs 수능9)</span>
+        </button>
+        <button onclick="switchTab('tab-terms')" id="nav-tab-terms" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 whitespace-nowrap transition">
+          <i data-lucide="book-open" class="w-4 h-4 text-purple-600"></i>
+          <span>2. 4대 기초 용어 도식화</span>
+        </button>
+        <button onclick="switchTab('tab-susi-tracks')" id="nav-tab-susi-tracks" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 whitespace-nowrap transition">
+          <i data-lucide="git-fork" class="w-4 h-4 text-blue-600"></i>
+          <span>3. 수시 3대 전형 구조도</span>
+        </button>
+        <button onclick="switchTab('tab-cutoffs')" id="nav-tab-cutoffs" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 whitespace-nowrap transition">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-600"></i>
+          <span>4. 5등급제 주요대 교과 입결</span>
+        </button>
+        <button onclick="switchTab('tab-calc')" id="nav-tab-calc" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 whitespace-nowrap transition">
+          <i data-lucide="calculator" class="w-4 h-4 text-amber-600"></i>
+          <span>5. 실시간 내신 환산기</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 메인 본문 컨테이너 ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- ================= TAB 1: 첫 화면 (Hero - 내신은 5등급, 수능은 9등급제) ================= -->
+    <section id="tab-hero" class="tab-content space-y-6">
+
+      <!-- 대형 Hero 배너 -->
+      <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden border border-indigo-800/40">
+        <div class="absolute -right-16 -bottom-16 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -top-16 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative z-10 space-y-5 max-w-4xl">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/30 text-indigo-200 text-xs font-bold border border-indigo-400/30 backdrop-blur-md">
+            <i data-lucide="compass" class="w-3.5 h-3.5 text-indigo-300"></i>
+            <span>현재 고1(2009년생)이 반드시 알아야 할 2028 대입의 절대 공식</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white serif-title leading-tight">
+            "내신은 5등급, 수능은 9등급제"
+          </h2>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+            2028 대입 개편의 가장 핵심적인 뼈대입니다. 
+            고등학교 중간·기말고사인 <strong class="text-emerald-400 font-bold">내신은 5등급제</strong>로 완화되어 상위 10%까지 모두 1등급을 받지만, 
+            전국 단위 시험인 <strong class="text-amber-400 font-bold">수능은 9등급제</strong>가 그대로 유지되어 상위 4%만 1등급을 받습니다.
+            이 두 제도의 차이를 이해하는 것이 성공적인 고등학교 3년 대입 전략의 출발점입니다!
+          </p>
+
+          <!-- 2분할 직관 비교 카드 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
+            
+            <!-- 내신 5등급제 박스 -->
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-extrabold border border-emerald-400/30">
+                  학교 내신 (중간·기말)
+                </span>
+                <span class="text-2xl font-black text-emerald-400">5등급제</span>
+              </div>
+              <div class="space-y-1.5 text-xs text-slate-200">
+                <div class="flex justify-between py-1 border-b border-white/10">
+                  <span>1등급 누적 비율</span>
+                  <span class="font-bold text-emerald-300">상위 10% (100명 중 10등까지!)</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-white/10">
+                  <span>2등급 누적 비율</span>
+                  <span class="font-bold text-slate-300">상위 34% (100명 중 34등까지)</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-white/10">
+                  <span>3등급 누적 비율</span>
+                  <span class="font-bold text-slate-300">상위 66% (중간 구간)</span>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-950/40 text-[11px] text-emerald-200 leading-snug border border-emerald-500/20">
+                💡 <strong>핵심 영향:</strong> 1등급 인원이 기존 4%에서 10%로 2.5배 늘어나 '내신 변별력'이 약화됩니다. 따라서 대학은 <strong>수능최저학력기준</strong>이나 <strong>서류(세특) 평가</strong>를 결합합니다!
+              </div>
+            </div>
+
+            <!-- 수능 9등급제 박스 -->
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs font-extrabold border border-amber-400/30">
+                  대학수학능력시험 (수능)
+                </span>
+                <span class="text-2xl font-black text-amber-400">9등급제 유지</span>
+              </div>
+              <div class="space-y-1.5 text-xs text-slate-200">
+                <div class="flex justify-between py-1 border-b border-white/10">
+                  <span>1등급 누적 비율</span>
+                  <span class="font-bold text-amber-300">상위 4% (100명 중 4등까지만!)</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-white/10">
+                  <span>2등급 누적 비율</span>
+                  <span class="font-bold text-slate-300">상위 11% (100명 중 11등까지)</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-white/10">
+                  <span>3등급 누적 비율</span>
+                  <span class="font-bold text-slate-300">상위 23% (100명 중 23등까지)</span>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-950/40 text-[11px] text-amber-200 leading-snug border border-amber-500/20">
+                💡 <strong>핵심 영향:</strong> 국어·수학·통합사회·통합과학 모두 문·이과 구분 없는 <strong>공통 수능</strong>으로 치러지며, 1등급 문이 좁아 <strong>수능 경쟁력이 대입의 결정타</strong>가 됩니다!
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 한 줄 요약 콜아웃 -->
+          <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-start space-x-3 text-xs sm:text-sm">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400 shrink-0 mt-0.5"></i>
+            <div class="text-slate-200 leading-relaxed">
+              <strong class="text-white">한눈에 보는 고1 실전 전략:</strong>
+              내신에서 1등급을 받았다고 안심하면 안 됩니다. 내신 1등급 안에 들어온 학생이 너무 많기 때문에, 
+              <strong>수능 최저학력기준(수능 2~3개 등급 합)</strong>을 맞추지 못하거나 <strong>세특(수업 활동 기록)</strong>이 부실하면 명문대 입학이 어렵습니다. 
+              <span class="text-amber-300 font-bold underline">내신 1등급 관리와 수능 공부를 고1부터 병행하는 것</span>이 합격의 지름길입니다!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 내신 5등급제 vs 9등급제 비율 시각화 바 차트 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-100 gap-1">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 serif-title flex items-center">
+            <i data-lucide="bar-chart-2" class="w-5 h-5 mr-2 text-indigo-600"></i>
+            등급별 누적 비율 한눈에 비교하기 (내신 5등급 vs 수능 9등급)
+          </h3>
+          <span class="text-xs text-slate-500">학생 100명 기준 석차 누적</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          
+          <!-- 5등급제 바 -->
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+            <span class="text-xs font-bold text-emerald-800 flex items-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-1.5"></span>
+              2028 고1 내신 (5등급제) 누적 비율
+            </span>
+            <div class="h-10 w-full rounded-lg overflow-hidden flex text-[11px] font-bold text-white text-center leading-10 shadow-inner">
+              <div style="width: 10%" class="bg-emerald-600" title="1등급: 상위 10%">1등급(10%)</div>
+              <div style="width: 24%" class="bg-emerald-500" title="2등급: 누적 34%">2등급(24%)</div>
+              <div style="width: 32%" class="bg-emerald-400 text-slate-900" title="3등급: 누적 66%">3등급(32%)</div>
+              <div style="width: 24%" class="bg-emerald-300 text-slate-900" title="4등급: 누적 90%">4등급(24%)</div>
+              <div style="width: 10%" class="bg-emerald-200 text-slate-900" title="5등급: 누적 100%">5등급(10%)</div>
+            </div>
+            <p class="text-[11px] text-slate-600">
+              * 100명 중 <strong>1등부터 10등까지 모두 1등급</strong>을 받습니다. 동점자가 많으면 1등급 비율이 10%를 넘을 수도 있습니다.
+            </p>
+          </div>
+
+          <!-- 9등급제 바 -->
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+            <span class="text-xs font-bold text-amber-800 flex items-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mr-1.5"></span>
+              수능 & 기존 내신 (9등급제) 누적 비율
+            </span>
+            <div class="h-10 w-full rounded-lg overflow-hidden flex text-[10px] font-bold text-white text-center leading-10 shadow-inner">
+              <div style="width: 4%" class="bg-amber-600" title="1등급: 상위 4%">1(4%)</div>
+              <div style="width: 7%" class="bg-amber-500" title="2등급: 누적 11%">2(7%)</div>
+              <div style="width: 12%" class="bg-amber-400 text-slate-900" title="3등급: 누적 23%">3(12%)</div>
+              <div style="width: 17%" class="bg-amber-300 text-slate-900" title="4등급: 누적 40%">4(17%)</div>
+              <div style="width: 20%" class="bg-slate-400 text-slate-900" title="5등급: 누적 60%">5(20%)</div>
+              <div style="width: 17%" class="bg-slate-300 text-slate-900" title="6등급: 누적 77%">6(17%)</div>
+              <div style="width: 12%" class="bg-slate-200 text-slate-900" title="7등급: 누적 89%">7</div>
+              <div style="width: 7%" class="bg-slate-100 text-slate-700" title="8등급: 누적 96%">8</div>
+              <div style="width: 4%" class="bg-slate-200 text-slate-600" title="9등급: 누적 100%">9</div>
+            </div>
+            <p class="text-[11px] text-slate-600">
+              * 100명 중 <strong>1등부터 4등까지만 1등급</strong>을 받습니다. 수능은 이 엄격한 9등급제를 그대로 유지합니다.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 2: 첨부 이미지 기반 4대 기초 용어 정복 ================= -->
+    <section id="tab-terms" class="tab-content hidden space-y-8">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 serif-title">
+          처음 듣는 입시 용어, 4가지 핵심 도식으로 끝내기
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500">
+          선배들과 선생님들이 매일 쓰는 대입 필수 어휘! 그림과 쉬운 비유로 완벽하게 이해해보세요.
+        </p>
+      </div>
+
+      <!-- 1. 정량평가 vs 정성평가 (이미지 2 반영) -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-xs space-y-5">
+        <div class="flex items-center space-x-2 pb-3 border-b border-slate-100">
+          <span class="w-7 h-7 rounded-lg bg-sky-500 text-white font-black text-sm flex items-center justify-center">1</span>
+          <h3 class="text-lg font-bold text-slate-900 serif-title">정량평가 vs 정성평가 (숫자 점수냐 vs 종합적 질이냐)</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- 정량평가 카드 -->
+          <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-sky-500 text-white font-extrabold text-sm shadow-xs">
+                정량평가 (定量)
+              </span>
+              <span class="text-xs font-bold text-sky-700">숫자·수치 중심</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-center space-x-2">
+                <i data-lucide="check" class="w-4 h-4 text-sky-600"></i>
+                <span><strong>양(Quantity), 객관적 점수:</strong> 누가 보아도 계산 결과가 똑같은 점수</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <i data-lucide="check" class="w-4 h-4 text-sky-600"></i>
+                <span><strong>수치화된 정보:</strong> 내신 등급(1.2등급), 원점수(95점), 수능 백분위(98)</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <i data-lucide="check" class="w-4 h-4 text-sky-600"></i>
+                <span><strong>대표 전형:</strong> <span class="bg-sky-200 px-1.5 py-0.5 rounded font-bold text-sky-900">학생부 교과전형</span>, 수능 정시 전형</span>
+              </li>
+            </ul>
+            <div class="bg-white p-3 rounded-xl border border-sky-100 text-[11px] text-slate-600">
+              💡 <strong>비유:</strong> 100m 달리기 기록 측정! 11.5초는 누가 심사해도 11.5초인 것처럼, 순수 수치로 줄을 세우는 방식입니다.
+            </div>
+          </div>
+
+          <!-- 정성평가 카드 -->
+          <div class="bg-purple-50/70 border-2 border-purple-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-purple-600 text-white font-extrabold text-sm shadow-xs">
+                정성평가 (定性)
+              </span>
+              <span class="text-xs font-bold text-purple-700">내용·역량 중심</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-center space-x-2">
+                <i data-lucide="check" class="w-4 h-4 text-purple-600"></i>
+                <span><strong>질(Quality), 주관적 점수:</strong> 과정의 노력과 탐구 깊이를 평가</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <i data-lucide="check" class="w-4 h-4 text-purple-600"></i>
+                <span><strong>평가자 기준:</strong> 입학사정관이 학생부 세특, 동아리, 전공 연계 탐구를 종합 검토</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <i data-lucide="check" class="w-4 h-4 text-purple-600"></i>
+                <span><strong>대표 전형:</strong> <span class="bg-purple-200 px-1.5 py-0.5 rounded font-bold text-purple-900">학생부 종합전형</span>, 서울대/연세대 정시 서류평가</span>
+              </li>
+            </ul>
+            <div class="bg-white p-3 rounded-xl border border-purple-100 text-[11px] text-slate-600">
+              💡 <strong>비유:</strong> 요리 오디션 평가! 재료의 양만 보는 것이 아니라, 요리사의 정성과 맛의 조화, 발전 가능성을 심사위원들이 토론하여 결정합니다.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. 상대평가 vs 절대평가 (이미지 3 반영) -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-xs space-y-5">
+        <div class="flex items-center space-x-2 pb-3 border-b border-slate-100">
+          <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-black text-sm flex items-center justify-center">2</span>
+          <h3 class="text-lg font-bold text-slate-900 serif-title">상대평가 vs 절대평가 (남보다 잘해야 하나 vs 기준만 넘으면 되나)</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- 상대평가 카드 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-slate-800 text-white font-extrabold text-sm">
+                상대평가 (석차 등수)
+              </span>
+              <span class="text-xs font-semibold text-slate-600">석차등급 1~5 (또는 9)</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li>• <strong>등수(석차):</strong> 전교생 중 내가 몇 등인지를 백분율로 나누어 등급 부여</li>
+              <li>• <strong>수능 표준점수, 백분위:</strong> 상대적인 위치에 따라 점수가 달라짐</li>
+              <li>• <strong>해당 과목:</strong> 2028 내신 5등급 과목, 수능 국어/수학/통합사회/통합과학</li>
+            </ul>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 text-[11px] text-slate-600">
+              ⚠️ 시험이 아무리 어려워도 10%는 1등급이 나오고, 시험이 너무 쉬워도 10%만 1등급을 받습니다.
+            </div>
+          </div>
+
+          <!-- 절대평가 카드 -->
+          <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-extrabold text-sm">
+                절대평가 (기준 점수)
+              </span>
+              <span class="text-xs font-semibold text-emerald-700">성취도 A, B, C, D, E</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li>• <strong>특정 절대 기준:</strong> 남의 성적과 무관하게 90점 이상이면 무조건 A</li>
+              <li>• <strong>성취평가제, 학점제 적용:</strong> 고교학점제 이수 기준 충족 여부 판단</li>
+              <li>• <strong>해당 과목:</strong> 수능 영어(90점 이상 1등급), 수능 한국사(40점 이상 1등급)</li>
+            </ul>
+            <div class="bg-white p-3 rounded-xl border border-emerald-100 text-[11px] text-slate-600">
+              ✨ 친구를 이길 필요 없이, 기준 점수만 넘기면 전원 A를 받을 수 있는 상생형 평가입니다.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. 백분위 vs 표준점수 (이미지 4 반영) -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-xs space-y-5">
+        <div class="flex items-center space-x-2 pb-3 border-b border-slate-100">
+          <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-black text-sm flex items-center justify-center">3</span>
+          <h3 class="text-lg font-bold text-slate-900 serif-title">백분위 vs 표준점수 (내 밑에 몇 명 있나 vs 시험이 얼마나 어려웠나)</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- 백분위 -->
+          <div class="bg-teal-50/70 border-2 border-teal-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-teal-600 text-white font-extrabold text-sm">
+                백분위 (Percentile)
+              </span>
+              <span class="text-xs font-bold text-teal-800">100명 환산 비율</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              수험생 전체를 100명으로 줄세웠을 때, <strong>'내 밑에 몇 퍼센트의 학생이 있는가'</strong>를 나타냅니다.
+            </p>
+            <div class="bg-white p-3 rounded-xl border border-teal-100 text-xs space-y-1 font-mono text-slate-700">
+              <div>• 상위 4% 안에 들면 ➡️ 백분위 <strong>96점</strong> (내 밑에 96명)</div>
+              <div>• 상위 10% 안에 들면 ➡️ 백분위 <strong>90점</strong> (내 밑에 90명)</div>
+              <div>• 상위 30% 안에 들면 ➡️ 백분위 <strong>70점</strong> (내 밑에 70명)</div>
+            </div>
+          </div>
+
+          <!-- 표준점수 -->
+          <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-indigo-600 text-white font-extrabold text-sm">
+                표준점수 (Standard Score)
+              </span>
+              <span class="text-xs font-bold text-indigo-800">난이도 보정 점수</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              원점수(100점 만점)의 한계를 극복하기 위해, <strong>'전체 평균에서 내 점수가 얼마나 높은가'</strong>를 계산한 점수입니다.
+            </p>
+            <div class="bg-white p-3 rounded-xl border border-indigo-100 text-xs space-y-1 font-mono text-slate-700">
+              <div>• <strong>불수능(어려운 시험):</strong> 평균이 낮아 만점자 표준점수가 145~150점까지 치솟음!</div>
+              <div>• <strong>물수능(쉬운 시험):</strong> 평균이 높아 만점을 받아도 표점이 130점대 초반에 머뭄</div>
+              <div>• 정시 상위권 대학은 원점수 대신 <strong>표준점수</strong>로 합격자를 뽑습니다!</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 3: 수시 3대 전형 구조도 (이미지 1 반영) ================= -->
+    <section id="tab-susi-tracks" class="tab-content hidden space-y-8">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 serif-title">
+          수시 모집 3대 전형 분류 완벽 정리
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500">
+          수시는 크게 3가지 길(교과, 학종, 논술)로 나뉩니다. 각 전형의 세부 선발 방식과 준비 방법을 확인하세요.
+        </p>
+      </div>
+
+      <!-- 인터랙티브 수시 트리 뷰 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- 1. 학생부교과전형 -->
+          <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/30 p-5 space-y-4">
+            <div class="flex items-center space-x-2">
+              <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">1</span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-base">학생부교과전형</h4>
+                <span class="text-[11px] text-emerald-700 font-semibold">내신 등급 숫자가 1순위</span>
+              </div>
+            </div>
+            
+            <p class="text-xs text-slate-600 leading-relaxed">
+              고등학교 시험 성적(내신 등급)을 공식에 넣어 정량적으로 산출한 점수가 당락을 결정합니다.
+            </p>
+
+            <div class="space-y-2 text-xs">
+              <div class="bg-white p-3 rounded-xl border border-emerald-100 space-y-1">
+                <span class="font-bold text-emerald-800 block">① 교과 100%</span>
+                <span class="text-slate-600">내신 등수만으로 100% 선발 (일부 수능최저 결합)</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-emerald-100 space-y-1">
+                <span class="font-bold text-emerald-800 block">② 교과 + 서류평가 (20~30%)</span>
+                <span class="text-slate-600">연세대, 고려대, 경희대, 건국대, 동국대 등 (세특 반영!)</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-emerald-100 space-y-1">
+                <span class="font-bold text-emerald-800 block">③ 교과 + 면접</span>
+                <span class="text-slate-600">1단계 교과로 뽑고 2단계 면접으로 최종 결정 (일부 단계별 교과면접 전형 등; 이화여대 고교추천은 2028 면접 폐지·서류15%+수능최저 3합7)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 학생부종합전형 -->
+          <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/30 p-5 space-y-4">
+            <div class="flex items-center space-x-2">
+              <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">2</span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-base">학생부종합전형 (학종)</h4>
+                <span class="text-[11px] text-purple-700 font-semibold">생기부 전체의 질(Quality) 평가</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              내신 성적뿐만 아니라 수업 발표, 탐구 보고서, 동아리 활동, 진로 연계 과목 이수 충실도를 종합 심사합니다.
+            </p>
+
+            <div class="space-y-2 text-xs">
+              <div class="bg-white p-3 rounded-xl border border-purple-100 space-y-1">
+                <span class="font-bold text-purple-800 block">① 1단계 서류 100% ➡️ 2단계 면접</span>
+                <span class="text-slate-600">서울대 일반, 연세대 종합인재형(기존 활동우수 개편), 경희대 네오르네상스 등 대표적인 방식</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-purple-100 space-y-1">
+                <span class="font-bold text-purple-800 block">② 서류 100% 일괄합산</span>
+                <span class="text-slate-600">면접 없이 생기부 서류만으로 선발 (성균관대·서강대 등; 한양대는 2028 학업형[서류100+수능최저]·면접형으로 개편)</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-purple-100 space-y-1">
+                <span class="font-bold text-purple-800 block">③ 서류 + 수능 최저학력기준</span>
+                <span class="text-slate-600">고려대 학업우수형(모집단위별 상이·의대 4합5), 이화여대 미래인재(서류형) 등 수능최저 결합형</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 논술전형 -->
+          <div class="rounded-2xl border-2 border-blue-200 bg-blue-50/30 p-5 space-y-4">
+            <div class="flex items-center space-x-2">
+              <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">3</span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-base">논술전형</h4>
+                <span class="text-[11px] text-blue-700 font-semibold">대학별 논술 시험 한판 승부</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              인문계열은 글쓰기·독해력(인문논술), 자연계열은 수학 서술형 풀이(수리논술)로 당락을 결정합니다.
+            </p>
+
+            <div class="space-y-2 text-xs">
+              <div class="bg-white p-3 rounded-xl border border-blue-100 space-y-1">
+                <span class="font-bold text-blue-800 block">① 인문논술 & 수리논술</span>
+                <span class="text-slate-600">인문계열(국어/사회 지문 분석) vs 자연계열(수학 심화 증명 및 계산)</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-blue-100 space-y-1">
+                <span class="font-bold text-blue-800 block">② 논술 100% 선발 대학</span>
+                <span class="text-slate-600">연세대, 고려대, 성균관대, 경희대, 건국대 등 (내신 완전 미반영!)</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-blue-100 space-y-1">
+                <span class="font-bold text-blue-800 block">③ 논술 + 수능 최저학력기준</span>
+                <span class="text-slate-600">수능 최저를 맞춘 학생만 실질 경쟁률 5:1~10:1로 급감하여 합격률 급상승!</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 4: 5등급제로 환산한 주요 대학 교과 입결 매핑 ================= -->
+    <section id="tab-cutoffs" class="tab-content hidden space-y-6">
+      
+      <div class="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg space-y-3">
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+          2028 고1 맞춤형 변환 데이터
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-black serif-title text-white">
+          9등급제 과거 입결 ➡️ 5등급제 환산 합격선 (주요 대학 교과)
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+          선배들의 9등급제 대학별 70% 컷(최종 합격자 평균)을 현재 고1의 5등급제 누적 백분율로 1:1 수학적 환산 매핑한 결과입니다. 
+          5등급제에서는 등급 숫자가 촘촘해지므로 <strong class="text-amber-300">0.05등급 차이로도 당락이 바뀔 수 있음</strong>에 유의하세요!
+        </p>
+      </div>
+
+      <!-- 대학 그룹별 5등급제 입결 카드 그리드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- 1. 전국 의과대학 -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-rose-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-rose-100">
+            <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-800 font-extrabold text-xs">최상위 메디컬</span>
+            <span class="text-xs text-rose-600 font-bold">전국 39개 의대</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-slate-500 font-medium">9등급제 기존 입결: 1.00 ~ 1.15등급</div>
+            <div class="text-2xl font-black text-rose-600 serif-title">
+              5등급제: 1.00 ~ 1.06등급
+            </div>
+            <span class="text-[11px] text-slate-500 block">전교 1~2등 초극상위 + 수능 3합4 최저 충족 필수</span>
+          </div>
+          <p class="text-[11px] text-slate-600 bg-rose-50/50 p-2.5 rounded-lg border border-rose-100">
+            * 5등급제 1.00등급이 전국에 약 3만 명 이상 발생하므로, <strong>수능최저(4합5/3합4)</strong>와 <strong>심화세특</strong>이 없으면 교과로도 탈락할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 2. 서울대 / 연세대 / 고려대 -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-indigo-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-indigo-100">
+            <span class="px-2.5 py-1 rounded bg-indigo-100 text-indigo-800 font-extrabold text-xs">최상위권 (SKY)</span>
+            <span class="text-xs text-indigo-600 font-bold">서울대·연세대·고려대</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-slate-500 font-medium">9등급제 기존 입결: 1.15 ~ 1.45등급</div>
+            <div class="text-2xl font-black text-indigo-600 serif-title">
+              5등급제: 1.06 ~ 1.18등급
+            </div>
+            <span class="text-[11px] text-slate-500 block">전교 3~5등 이내 (상위 1~3%)</span>
+          </div>
+          <p class="text-[11px] text-slate-600 bg-indigo-50/50 p-2.5 rounded-lg border border-indigo-100">
+            * 연세대 추천형(교과80+서류20), 고려대 학교추천(교과80+서류20)으로 <strong>서류 20% 정성평가가 합격의 최종 열쇠</strong>입니다.
+          </p>
+        </div>
+
+        <!-- 3. 서강대 / 성균관대 / 한양대 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span class="px-2.5 py-1 rounded bg-blue-100 text-blue-800 font-extrabold text-xs">상위권 (서성한)</span>
+            <span class="text-xs text-blue-600 font-bold">서강·성균관·한양</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-slate-500 font-medium">9등급제 기존 입결: 1.35 ~ 1.75등급</div>
+            <div class="text-2xl font-black text-blue-600 serif-title">
+              5등급제: 1.14 ~ 1.30등급
+            </div>
+            <span class="text-[11px] text-slate-500 block">전교 상위 2~5% 안팎</span>
+          </div>
+          <p class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+            * 수능 최저 3합7(국수영탐 3개 합 7) 충족 여부에 따라 실질 경쟁률이 절반 이하로 떨어집니다.
+          </p>
+        </div>
+
+        <!-- 4. 중앙대 / 경희대 / 한국외대 / 서울시립대 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span class="px-2.5 py-1 rounded bg-teal-100 text-teal-800 font-extrabold text-xs">중상위권 (중경외시)</span>
+            <span class="text-xs text-teal-600 font-bold">중앙·경희·외대·시립</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-slate-500 font-medium">9등급제 기존 입결: 1.60 ~ 2.10등급</div>
+            <div class="text-2xl font-black text-teal-600 serif-title">
+              5등급제: 1.25 ~ 1.50등급
+            </div>
+            <span class="text-[11px] text-slate-500 block">전교 상위 5~11% 안팎</span>
+          </div>
+          <p class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+            * 경희대 지역균형(교과70+서류30) 등 교과종합평가를 결합하는 대학이 늘어났습니다.
+          </p>
+        </div>
+
+        <!-- 5. 이화여대 / 건국대 / 동국대 / 홍익대 / 숙명여대 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span class="px-2.5 py-1 rounded bg-purple-100 text-purple-800 font-extrabold text-xs">중위권 상위 (건동홍숙·이화)</span>
+            <span class="text-xs text-purple-600 font-bold">이화·건국·동국·홍익·숙명</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-slate-500 font-medium">9등급제 기존 입결: 1.85 ~ 2.40등급</div>
+            <div class="text-2xl font-black text-purple-600 serif-title">
+              5등급제: 1.38 ~ 1.65등급
+            </div>
+            <span class="text-[11px] text-slate-500 block">전교 상위 8~16% 구간</span>
+          </div>
+          <p class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+            * 건국대·동국대는 서류 30%가 당락을 뒤집을 수 있어 1.5등급대 학생도 세특이 좋으면 역전 합격합니다.
+          </p>
+        </div>
+
+        <!-- 6. 국민대 / 숭실대 / 세종대 / 단국대 / 인서울 주요대 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 font-extrabold text-xs">인서울 중심권 (국숭세단 등)</span>
+            <span class="text-xs text-amber-700 font-bold">국민·숭실·세종·단국 등</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-slate-500 font-medium">9등급제 기존 입결: 2.20 ~ 2.80등급</div>
+            <div class="text-2xl font-black text-amber-600 serif-title">
+              5등급제: 1.55 ~ 1.85등급
+            </div>
+            <span class="text-[11px] text-slate-500 block">전교 상위 13~22% 구간</span>
+          </div>
+          <p class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+            * 5등급제 2등급 초반(2.0선)을 넘어가면 인서울 교과전형 지원이 불안정해지므로 학종 또는 정시로 선회해야 합니다.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 5: 실시간 내신 9등급 ↔ 5등급 인터랙티브 계산기 ================= -->
+    <section id="tab-calc" class="tab-content hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+        <div class="flex items-center space-x-3 pb-4 border-b border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 serif-title">
+              고1 내신 실시간 5등급제 환산 & 진단기
+            </h3>
+            <p class="text-xs text-slate-500">
+              과거 9등급제 기준 내신이나 본인의 예상 석차를 입력하면 2028 5등급제 환산 등급과 지원 권역을 즉시 계산합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          
+          <!-- 슬라이더 입력 폼 -->
+          <div class="space-y-5 bg-slate-50 p-6 rounded-2xl border border-slate-200/60">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-xs font-bold text-slate-700">기존 9등급제 기준 내신 등급</label>
+                <span id="calc-g9-val" class="text-xl font-black text-indigo-600 font-mono">1.50등급</span>
+              </div>
+              <input type="range" id="calc-slider" min="1.0" max="9.0" step="0.05" value="1.50" oninput="updateCalculator(this.value)" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
+              <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+                <span>1.0 (극상위)</span>
+                <span>3.0 (중상위)</span>
+                <span>5.0 (중간)</span>
+                <span>9.0 (최하위)</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200/60 space-y-2 text-xs text-slate-600">
+              <div class="flex justify-between">
+                <span>전국 누적 백분율(상위 %):</span>
+                <span id="calc-percentile" class="font-bold text-slate-800 font-mono">상위 4.0%</span>
+              </div>
+              <div class="flex justify-between">
+                <span>100명 중 예상 등수:</span>
+                <span id="calc-rank100" class="font-bold text-slate-800 font-mono">약 4등</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 환산 결과 표시 카드 -->
+          <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-100 space-y-4 text-center">
+            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">2028 고1 5등급제 환산 결과</span>
+            
+            <div class="space-y-1">
+              <div id="calc-g5-res" class="text-4xl sm:text-5xl font-black text-indigo-700 serif-title">
+                1.20 등급
+              </div>
+              <span id="calc-g5-name" class="inline-block text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mt-1">
+                5등급제 1등급 구간
+              </span>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-indigo-100 text-left text-xs space-y-1.5 shadow-2xs">
+              <span class="font-bold text-indigo-900 block">🎯 5등급제 합격 가능 지원 권역:</span>
+              <p id="calc-univ-target" class="text-slate-700 leading-relaxed font-medium">
+                연세대·고려대 상위과, 서강대·성균관대·한양대 교과/학종 안정권, 약대·치대 학종 지원 가능
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= 하단 푸터 ================= -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <p class="font-bold text-slate-700 serif-title text-sm">2028 대입 개편안(고1 적용) 맞춤형 기초 입시 인텔리전스 가이드</p>
+      <p>데이터 출처: 교육부 2028학년도 대입제도 개편안, 대교협 대학입학전형기본사항, 전국 39개 의과대학 및 주요 15개대 시행계획</p>
+      <p class="text-[11px] text-slate-400">© 2026 Admissions Intelligence Portal. Designed for 2028 High School Freshmen.</p>
+    </div>
+  </footer>
+
+  <!-- ================= JavaScript 로직 ================= -->
+  <script>
+    // 탭 전환 핸들러
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      }
+
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 9등급제 ➡️ 5등급제 수학적 보정 함수
+    function convert9to5(g9) {
+      // 9등급 누적 백분율 근사
+      let p = 0;
+      if (g9 <= 1.0) p = 0.0;
+      else if (g9 <= 2.0) p = (g9 - 1.0) * 11.0;
+      else if (g9 <= 3.0) p = 11.0 + (g9 - 2.0) * 12.0;
+      else if (g9 <= 4.0) p = 23.0 + (g9 - 3.0) * 17.0;
+      else if (g9 <= 5.0) p = 40.0 + (g9 - 4.0) * 20.0;
+      else if (g9 <= 6.0) p = 60.0 + (g9 - 5.0) * 17.0;
+      else if (g9 <= 7.0) p = 77.0 + (g9 - 6.0) * 12.0;
+      else if (g9 <= 8.0) p = 89.0 + (g9 - 7.0) * 7.0;
+      else p = 96.0 + (g9 - 8.0) * 4.0;
+
+      // 5등급제 매핑
+      let g5 = 1.0;
+      let name = "5등급제 1등급";
+      let targetUniv = "";
+
+      if (p <= 10.0) {
+        g5 = 1.0 + (p / 10.0) * 0.5; // 1.0 ~ 1.5
+        name = "5등급제 1등급 (상위 10% 이내)";
+        if (p <= 1.5) {
+          targetUniv = "전국 의과대학, 서울대 최상위과 교과/학종 사정권";
+        } else if (p <= 4.0) {
+          targetUniv = "연세대·고려대, 약대·치대·한의대, 서강·성균관·한양 최상위과";
+        } else {
+          targetUniv = "서성한 안정, 중앙대·경희대·외대·시립대 교과/학종 합격권";
+        }
+      } else if (p <= 34.0) {
+        g5 = 1.5 + ((p - 10.0) / 24.0) * 0.9; // 1.5 ~ 2.4
+        name = "5등급제 2등급 (상위 11~34%)";
+        if (p <= 18.0) {
+          targetUniv = "건국대·동국대·홍익대·숙명여대 교과/학종 유력, 인서울 상위권";
+        } else {
+          targetUniv = "국민대·숭실대·세종대·단국대 등 인서울 중위권 교과/학종, 논술 병행";
+        }
+      } else if (p <= 66.0) {
+        g5 = 2.4 + ((p - 34.0) / 32.0) * 0.8;
+        name = "5등급제 3등급 (상위 35~66%)";
+        targetUniv = "수도권 주요 대학, 지방 국립대 교과/학종, 논술 100% 전형 집중";
+      } else if (p <= 90.0) {
+        g5 = 3.2 + ((p - 66.0) / 24.0) * 0.9;
+        name = "5등급제 4등급 (상위 67~90%)";
+        targetUniv = "정시 수능 100% 전형 올인 또는 전문대/지방대 유망학과 공략";
+      } else {
+        g5 = 4.1 + ((p - 90.0) / 10.0) * 0.9;
+        name = "5등급제 5등급 (상위 91~100%)";
+        targetUniv = "정시 수능 위주 전형 집중";
+      }
+
+      return {
+        g5: Math.min(5.0, g5).toFixed(2),
+        percentile: p.toFixed(1),
+        rank100: Math.max(1, Math.round(p)),
+        name: name,
+        targetUniv: targetUniv
+      };
+    }
+
+    function updateCalculator(val) {
+      const g9 = parseFloat(val);
+      document.getElementById('calc-g9-val').innerText = g9.toFixed(2) + '등급';
+      
+      const res = convert9to5(g9);
+      document.getElementById('calc-percentile').innerText = '상위 ' + res.percentile + '%';
+      document.getElementById('calc-rank100').innerText = '약 ' + res.rank100 + '등';
+      document.getElementById('calc-g5-res').innerText = res.g5 + ' 등급';
+      document.getElementById('calc-g5-name').innerText = res.name;
+      document.getElementById('calc-univ-target').innerText = res.targetUniv;
+    }
+
+    function copyCurrentUrl() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('대시보드 주소가 복사되었습니다. 친구나 학부모님께 공유해보세요!');
+      }).catch(() => {
+        alert('주소 복사에 실패했습니다.');
+      });
+    }
+
+    // 초기화
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateCalculator(1.50);
+    });
+  </script>
+</body>
+</html>

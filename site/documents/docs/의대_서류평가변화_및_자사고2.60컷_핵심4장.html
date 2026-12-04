@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전국 의대 서류평가 실시 판도 비교 & 자사고 2.60 컷 당위성 (핵심 4장 덱)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #0b1120;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 20px;
+            min-height: 100vh;
+        }
+
+        .nav-bar {
+            width: 1333px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e293b;
+            padding: 12px 24px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+        .nav-title {
+            color: #f8fafc;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-title span {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-btn {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .nav-btn:hover { background: #2563eb; border-color: #3b82f6; }
+        .slide-counter {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 700;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .slide-wrapper {
+            position: relative;
+            width: 1333px;
+            height: 750px;
+        }
+        .slide {
+            display: none;
+            width: 1333px;
+            height: 750px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            padding: 34px 44px;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .slide.active { display: flex; }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #dc2626 100%);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            border: 1px solid #bfdbfe;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.6px;
+        }
+        .meta-right {
+            text-align: right;
+            font-size: 11.5px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+        .meta-right strong { color: #0f172a; }
+
+        .banner-top {
+            background: #0f172a;
+            color: #ffffff;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 14px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 14px; }
+        .card {
+            border-radius: 12px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card.red { background: #fef2f2; border: 2px solid #f87171; }
+        .card.blue { background: #eff6ff; border: 2px solid #93c5fd; }
+        .card.gray { background: #f8fafc; border: 2px solid #e2e8f0; }
+
+        .card-h2 { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+        .card-sub { font-size: 13px; font-weight: 800; color: #0f172a; margin-top: 10px; margin-bottom: 4px; }
+        .card-body { font-size: 12px; line-height: 1.65; color: #334155; }
+
+        table.matrix {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-top: 14px;
+        }
+        table.matrix th, table.matrix td {
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+        }
+        table.matrix th {
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 800;
+            text-align: center;
+        }
+        table.matrix td.center { text-align: center; }
+        table.matrix td.bold { font-weight: 800; }
+        table.matrix tr:nth-child(even) { background: #f8fafc; }
+
+        .tab-bar {
+            width: 1333px;
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .tab-item {
+            flex: 1;
+            background: #1e293b;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .tab-item.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <div class="nav-title">
+            🏥 메디컬 전문관 서류평가 비교 & 자사고 2.60 컷 당위성
+            <span>핵심 4장 덱</span>
+        </div>
+        <div class="nav-controls">
+            <button class="nav-btn" onclick="prevSlide()">◀ 이전</button>
+            <div class="slide-counter" id="slideNum">1 / 4</div>
+            <button class="nav-btn" onclick="nextSlide()">다음 ▶</button>
+        </div>
+    </div>
+
+    <div class="slide-wrapper">
+
+        <!-- SLIDE 1: 2028 서류 반영 vs 미반영 -->
+        <div class="slide active" id="slide-1">
+            <div class="header">
+                <div>
+                    <span class="badge" style="background:#fee2e2; color:#dc2626; border-color:#fca5a5;">2028 MEDICAL ADMISSION DATA</span>
+                    <h1>1. 2028학년도 서류 반영 vs 미반영 대학 집계표</h1>
+                </div>
+                <div class="meta-right"><strong>전국 39개 의과대학 전수분석</strong><br>5등급제 개편 대응 현황</div>
+            </div>
+            <div class="banner-top">【전국 39개 의과대학 2028학년도 서류평가 실시 현황】</div>
+            <div class="grid-2" style="height:510px;">
+                <div class="card red">
+                    <div>
+                        <div class="card-h2" style="color:#dc2626;">■ 서류 반영 대학 (24개교) 🔥 10개 대학 전격 폭증</div>
+                        <div class="card-sub">• 교과 서류 신설 (10개교):</div>
+                        <div class="card-body" style="font-weight:800; color:#b91c1c;">
+                            연세대, 가톨릭대, 울산대, 한양대, 인하대, 경북대, 부산대, 충남대, 전북대, 충북대, 경상국립대
+                        </div>
+                        <div class="card-sub" style="margin-top:18px;">• 기존 서류/학종 중심 (14개교):</div>
+                        <div class="card-body">
+                            서울대, 성균관대, 고려대, 중앙대, 경희대, 이화여대, 단국대, 건국대, 한림대, 아주대, 동국대, 원광대 등
+                        </div>
+                    </div>
+                    <div style="background:#ffffff; padding:10px; border-radius:6px; font-size:11.5px; color:#dc2626; font-weight:700;">
+                        ➔ 과반수 이상(61.5%) 의대가 서류 정성평가 의무 도입
+                    </div>
+                </div>
+                <div class="card gray">
+                    <div>
+                        <div class="card-h2" style="color:#64748b;">■ 서류 미반영 대학 (15개교) (40% 급감 축소)</div>
+                        <div class="card-sub">• 교과 100% 정량 고수 (10개교):</div>
+                        <div class="card-body">
+                            순천향대, 영남대, 전남대, 강원대, 제주대, 조선대, 을지대, 대구가톨릭대, 고신대, 관동대
+                        </div>
+                        <div class="card-sub" style="margin-top:18px;">• 교과 + 면접형 (정성서류 0%) (5개교):</div>
+                        <div class="card-body">
+                            인제대, 계명대, 동아대, 건양대, 가천대(교과)<br>
+                            (※ 정성 서류평가 없이 교과 100% 또는 단순 구술면접만 실시)
+                        </div>
+                    </div>
+                    <div style="background:#ffffff; padding:10px; border-radius:6px; font-size:11.5px; color:#475569; font-weight:700;">
+                        ➔ 단순 내신 1.00 프리패스 선발처 대폭 소멸
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: 2027 서류평가 실시 현황 -->
+        <div class="slide" id="slide-2">
+            <div class="header">
+                <div>
+                    <span class="badge" style="background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;">2027 MEDICAL ADMISSION DATA</span>
+                    <h1>전국 39개 의과대학 2027학년도 서류평가 실시 현황</h1>
+                </div>
+                <div class="meta-right"><strong>9등급제 체제 마지막 해</strong><br>정량 줄세우기 중심</div>
+            </div>
+            <div class="banner-top">【전국 39개 의과대학 2027학년도 서류평가 실시 현황】</div>
+            <div class="grid-2" style="height:510px;">
+                <div class="card blue">
+                    <div>
+                        <div class="card-h2" style="color:#1e3a8a;">■ 서류 반영 대학 (14개교) [소수 대학 중심]</div>
+                        <div class="card-sub">• 교과전형 서류 반영 (단 2개교):</div>
+                        <div class="card-body" style="font-weight:800; color:#1d4ed8;">
+                            고려대 (교과80+서류20)<br>경희대 (교과70+서류30)
+                        </div>
+                        <div class="card-sub" style="margin-top:18px;">• 학종/서류평가 선발 (12개교):</div>
+                        <div class="card-body">
+                            서울대 (지균/일반), 성균관대 (학과모집), 중앙대 (지역균형/탐구인재), 이화여대 (미래인재), 단국대 천안, 건국대 글로컬, 한림대, 아주대, 동국대 WISE, 원광대(학종), 연세대 미래(학종)
+                        </div>
+                    </div>
+                    <div style="background:#ffffff; padding:10px; border-radius:6px; font-size:11.5px; color:#1e40af; font-weight:700;">
+                        ➔ 교과전형 서류 반영은 전국에서 단 2개교에 불과
+                    </div>
+                </div>
+                <div class="card gray">
+                    <div>
+                        <div class="card-h2" style="color:#0f172a;">■ 서류 미반영 대학 (25개교) [압도적 64.1%]</div>
+                        <div class="card-sub">• 교과 100% 순수 정량 선발 (20개교):</div>
+                        <div class="card-body" style="font-size:11px; line-height:1.6;">
+                            <span style="color:#dc2626; font-weight:800;">[2028에 서류 신설하는 10개교가 2027년엔 전원 미반영]</span><br>
+                            연세대, 가톨릭대, 한양대, 인하대, 울산대, 경북대, 부산대, 충남대, 전북대, 충북대, 경상국립대, 순천향대, 영남대, 전남대, 강원대, 제주대, 조선대, 을지대, 대구가톨릭대, 고신대, 관동대
+                        </div>
+                        <div class="card-sub" style="margin-top:14px;">• 교과 + 단순 구술/면접형 (정성서류 0%) (5개교):</div>
+                        <div class="card-body" style="font-size:11px;">
+                            인제대 (교과80+면접20), 계명대 (교과80+면접20), 동아대 (교과70+면접30), 건양대 (교과80+면접20), 가천대 (교과 100% 정량 선발)
+                        </div>
+                    </div>
+                    <div style="background:#ffffff; padding:10px; border-radius:6px; font-size:11.5px; color:#0f172a; font-weight:700;">
+                        ➔ 일반고 내신 1.00 + 최저 맞추면 25개교 프리패스 합격
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: 2027 vs 2028 전격 비교 -->
+        <div class="slide" id="slide-3">
+            <div class="header">
+                <div>
+                    <span class="badge" style="background:#eff6ff; color:#2563eb; border-color:#93c5fd;">HEAD-TO-HEAD COMPARISON</span>
+                    <h1>[2027학년도 vs 2028학년도 서류평가 실시 현황 전격 비교]</h1>
+                </div>
+                <div class="meta-right"><strong>서류 반영 대학 14개교 ➔ 24개교 폭증</strong></div>
+            </div>
+
+            <!-- 상단 다이어그램 -->
+            <div style="background:#0f172a; border-radius:12px; padding:16px 24px; margin-top:14px; display:flex; justify-content:space-around; align-items:center;">
+                <div style="background:#1e293b; border:1px solid #475569; border-radius:8px; padding:12px 20px; width:40%;">
+                    <div style="color:#93c5fd; font-weight:800; font-size:12px; margin-bottom:6px;">【2027학년도: 9등급제】</div>
+                    <div style="color:#ffffff; font-size:13px; font-weight:700; line-height:1.6;">
+                        ■ 서류 반영 대학: &nbsp;&nbsp;<strong>14개교 (35.9%)</strong><br>
+                        ■ 서류 미반영 대학: <strong>25개교 (64.1%)</strong>
+                    </div>
+                </div>
+                <div style="color:#38bdf8; font-size:24px; font-weight:900;">➔ ➔</div>
+                <div style="background:#450a0a; border:1px solid #ef4444; border-radius:8px; padding:12px 20px; width:40%;">
+                    <div style="color:#fca5a5; font-weight:800; font-size:12px; margin-bottom:6px;">【2028학년도: 5등급제 개편】</div>
+                    <div style="color:#ffffff; font-size:13px; font-weight:700; line-height:1.6;">
+                        ■ 서류 반영 대학: &nbsp;&nbsp;<strong style="color:#f87171;">24개교 (61.5%) 🔥 (10개교 폭증)</strong><br>
+                        ■ 서류 미반영 대학: <strong>15개교 (38.5%) &nbsp;&nbsp;(10개교 급감)</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 표 -->
+            <div style="margin-top:16px;">
+                <table class="matrix">
+                    <tr><th>구분</th><th>2027학년도 (내신 9등급제)</th><th>2028학년도 (내신 5등급제 개편)</th><th>변화 내용 및 시사점</th></tr>
+                    <tr style="background:#fef2f2;">
+                        <td class="bold center" style="color:#dc2626;">서류 반영 대학</td>
+                        <td class="bold center">14개교 (35.9%)</td>
+                        <td class="bold center" style="color:#dc2626;">24개교 (61.5%)</td>
+                        <td style="line-height:1.5;">
+                            <strong style="color:#dc2626;">🔥 10개 대학 전격 증가 (+71.4% 폭증)</strong><br>
+                            가톨릭·연세·울산·경북·부산 등 주요 의대 대거 합류
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bold center">서류 미반영 대학</td>
+                        <td class="bold center">25개교 (64.1%)</td>
+                        <td class="bold center">15개교 (38.5%)</td>
+                        <td style="line-height:1.5;">
+                            <strong>10개 대학 급감 (-40.0% 축소)</strong><br>
+                            단순 내신 1.00 프리패스 선발처 대폭 소멸
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bold center" style="color:#2563eb;">교과전형 내<br>서류 반영 대학</td>
+                        <td class="bold center">단 2개교 (5.1%)<br>(고려대, 경희대)</td>
+                        <td class="bold center" style="color:#2563eb;">12개교 (30.8%)<br>(10개 대학 신설 합류)</td>
+                        <td style="line-height:1.5;">
+                            <strong style="color:#2563eb;">교과전형의 급격한 '학종화'</strong><br>
+                            내신 1등급 10% 양산으로 서류 정성평가 필수화
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: 자사고 2.60 컷 설정의 4대 필연적 근거 -->
+        <div class="slide" id="slide-4">
+            <div class="header">
+                <div>
+                    <span class="badge" style="background:#fef3c7; color:#b45309; border-color:#fcd34d;">DATA-DRIVEN RATIONALE</span>
+                    <h1>[2. 자사고 내신 컷을 '2.60등급'으로 잡은 4대 필연적 근거]</h1>
+                </div>
+                <div class="meta-right"><strong>5대 커뮤니티 빅데이터 N=1,188건 실증</strong><br>수능 최저 방어율 분석</div>
+            </div>
+
+            <div style="margin-top:14px;">
+                <table class="matrix">
+                    <tr><th>구분</th><th>분석 항목</th><th>자사고 2.60등급 설정 근거</th><th>입시 데이터 및 학원 전략</th></tr>
+                    <tr>
+                        <td class="center bold" style="color:#b45309;">제1근거</td>
+                        <td class="bold">2028 5등급제<br>제도적 정합성</td>
+                        <td class="bold" style="color:#b45309;">5등급제 체제 '2등급'의<br>최후 마지노선</td>
+                        <td style="line-height:1.6;">
+                            • 5등급제에서 1등급은 10%, <strong>2등급은 상위 34%까지</strong>입니다.<br>
+                            • 자사고 350명 기준 전교 105~115등 선이 정확히 <strong>2.55~2.60등급</strong>이며, 대학 입학처가 서류 평가 시 '2등급군'으로 인정하는 심리적 마지노선입니다.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="center bold" style="color:#dc2626;">제2근거</td>
+                        <td class="bold">1,188건 빅데이터<br>실제 합격선</td>
+                        <td class="bold" style="color:#dc2626;">전국자사고 실제 의대<br>수시 합격 컷</td>
+                        <td style="line-height:1.6;">
+                            • 5대 커뮤니티 전수 마이닝 결과:<br>
+                            &nbsp;&nbsp;- <strong>상산고 2.35등급 ➔ 전남대 의대</strong> 지역인재 최초합<br>
+                            &nbsp;&nbsp;- <strong>외대부고 2.41등급 ➔ 순천향대 의대</strong> 학종 합격<br>
+                            &nbsp;&nbsp;- <strong>상산고 2.58등급 ➔ 원광대/조선대 의대</strong> 최종 추합<br>
+                            &nbsp;&nbsp;- <strong>하나고 2.62등급 ➔ 강원대 의대</strong> 학종 문 닫고 합격<br>
+                            • 즉, <strong>2.60등급은 실제 데이터로 검증된 '의대 합격의 진짜 끝선'</strong>입니다.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="center bold" style="color:#15803d;">제3근거</td>
+                        <td class="bold">수능 최저 (3합4)<br>안정적 방어율</td>
+                        <td class="bold" style="color:#15803d;">수능 3합4 충족률<br>90% 붕괴 분기점</td>
+                        <td style="line-height:1.6;">
+                            • <strong>자사고 1.80~2.60등급 구간:</strong> 수능 3합4 충족률 <strong>91.2% 유지</strong>.<br>
+                            • <strong>2.60등급 초과(2.70~3.00등급):</strong> 충족률이 70%대로 급락.<br>
+                            • 학원 입장에서 학생을 받아 의대에 최종 합격(Output)시킬 수 있는 <strong>수능 실력 보증 상한선이 2.60</strong>입니다.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="center bold" style="color:#1d4ed8;">제4근거</td>
+                        <td class="bold">학원 마케팅<br>블루오션 독점</td>
+                        <td class="bold" style="color:#1d4ed8;">강남 대형 재종<br>(2.2~2.4 컷) 탈락자 흡수</td>
+                        <td style="line-height:1.6;">
+                            • 강남대성, 시대인재 등은 자사고 컷을 2.2~2.4등급으로 빡빡하게 잡습니다.<br>
+                            • 이로 인해 자사고 전교 70~100등(2.41~2.60등급)의 '수능 피지컬은 최강이나 내신만 살짝 밀린 우수 자원'이 갈 곳이 없습니다.<br>
+                            • 우리 학원이 2.60으로 문호를 열면 <strong>이 알짜배기 자원을 단독으로 싹쓸이 흡수</strong>할 수 있습니다.
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 하단 탭 바 -->
+    <div class="tab-bar">
+        <div class="tab-item active" onclick="goToSlide(1)">1. 2028 서류 반영/미반영 집계</div>
+        <div class="tab-item" onclick="goToSlide(2)">2. 2027 서류평가 실시 현황</div>
+        <div class="tab-item" onclick="goToSlide(3)">3. 2027 vs 2028 전격 비교</div>
+        <div class="tab-item" onclick="goToSlide(4)">4. 자사고 2.60 컷 4대 근거</div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 4;
+
+        function updateSlide() {
+            for (let i = 1; i <= totalSlides; i++) {
+                const s = document.getElementById('slide-' + i);
+                if (s) s.classList.remove('active');
+            }
+            const activeSlide = document.getElementById('slide-' + currentSlide);
+            if (activeSlide) activeSlide.classList.add('active');
+
+            document.getElementById('slideNum').innerText = currentSlide + ' / ' + totalSlides;
+
+            const tabs = document.querySelectorAll('.tab-item');
+            tabs.forEach((tab, idx) => {
+                if (idx + 1 === currentSlide) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+    </script>
+</body>
+</html>

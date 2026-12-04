@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강남하이퍼기숙학원 의대관 · 2028 시즌ZERO 브로셔 (2면 삽입용 v7)</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Paperlogy', 'Pretendard', 'Noto Sans KR', sans-serif;
+      color: #222222;
+      background: #e2e6ef;
+      margin: 0;
+    }
+
+    .font-num {
+      font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-page {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(17, 29, 68, 0.16);
+      flex-shrink: 0;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .sidebar-left {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 20.5mm;
+      background: #111d44;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 13mm;
+    }
+
+    .sidebar-right {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 20.5mm;
+      background: #111d44;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 7mm;
+    }
+
+    .sidebar-pill-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      background: #1f294f;
+      color: #dce1f1;
+      font-size: 8pt;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 6mm 2.2mm;
+      border-radius: 3px;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .page-inner-left {
+      margin-left: 20.5mm;
+      height: 100%;
+      padding: 10.5mm 11mm 9.5mm 10.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-inner-right {
+      margin-right: 20.5mm;
+      height: 100%;
+      padding: 10mm 10mm 8.5mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pill-banner-outer {
+      border: 1.5px solid #111d44;
+      border-radius: 9999px;
+      padding: 2px;
+      background: #ffffff;
+    }
+
+    .pill-banner-inner {
+      border: 0.65px solid #111d44;
+      border-radius: 9999px;
+      padding: 2.3mm 5.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5mm;
+    }
+
+    .section-dot-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 1.8mm;
+    }
+
+    .section-dot-title h2 {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.4pt;
+      font-weight: 700;
+      color: #111d44;
+      margin: 0;
+    }
+
+    .section-dot-title h2::before {
+      content: '';
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 9999px;
+      background: #23315f;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .brochure-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 0.75px solid #c7cbd7;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 8pt;
+    }
+
+    .brochure-table thead th {
+      background: #23315f;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1.8mm 2.5mm;
+      text-align: center;
+      border-right: 0.5px solid #3c4c81;
+    }
+
+    .brochure-table thead th:last-child {
+      border-right: none;
+    }
+
+    .brochure-table tbody td {
+      padding: 1.85mm 2.5mm;
+      border-top: 0.5px solid #d3d6e2;
+      border-right: 0.5px solid #d3d6e2;
+      color: #2a2a2a;
+      vertical-align: middle;
+      line-height: 1.35;
+    }
+
+    .brochure-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .brochure-table tbody tr:nth-child(even) td {
+      background: #eef0f6;
+    }
+
+    .brochure-table tbody tr:nth-child(odd) td {
+      background: #ffffff;
+    }
+
+    /* 과목 컬러 (3. 시간표_v6.html 통일) */
+    .korean  { background-color: #e4effe; color: #354e96; border-left: 2px solid #669ef8; }
+    .math    { background-color: #fef4a7; color: #7f522a; border-left: 2px solid #efc43e; }
+    .english { background-color: #fcdbee; color: #8f2f56; border-left: 2px solid #f070af; }
+    .science { background-color: #ddfbec; color: #1f6f59; border-left: 2px solid #45c89d; }
+    .social  { background-color: #fff2e0; color: #89422a; border-left: 2px solid #fa9249; }
+
+    /* 상단 전체 시간표 (가로형: 교시 × 월~토) */
+    .full-avail-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      border: 0.75px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .full-avail-table th, .full-avail-table td {
+      border: 0.5px solid #cbd5e1;
+      padding: 1mm 1.1mm;
+      vertical-align: top;
+    }
+    .full-avail-table thead th {
+      background: #23315f;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 7.2pt;
+      text-align: center;
+      padding: 1.2mm 1mm;
+      vertical-align: middle;
+    }
+    .full-avail-period {
+      background: #eef0f6;
+      text-align: center;
+      vertical-align: middle !important;
+      font-weight: 800;
+      font-size: 7pt;
+      color: #111d44;
+    }
+    .full-avail-pill {
+      border-radius: 2.5px;
+      padding: 0.6mm 0.8mm;
+      font-size: 6pt;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      border-top: 0.4px solid rgba(15, 23, 42, 0.1);
+      border-right: 0.4px solid rgba(15, 23, 42, 0.1);
+      border-bottom: 0.4px solid rgba(15, 23, 42, 0.1);
+      white-space: nowrap;
+    }
+    .full-avail-empty {
+      border-radius: 2.5px;
+      border: 0.5px dashed #cbd5e1;
+      background: #f8fafc;
+      height: 3.6mm;
+    }
+
+    /* 하단 2x2 예시 시간표 카드 */
+    .ex-card {
+      background: #f7f8fc;
+      border: 0.8px solid #c7cbd7;
+      border-radius: 7px;
+      padding: 2.3mm 2.6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ex-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+    .ex-table th, .ex-table td {
+      border: 0.5px solid #cbd5e1;
+      text-align: center;
+      vertical-align: middle;
+      padding: 0.7mm 0.15mm;
+      font-size: 5.2pt;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+    .ex-table thead th {
+      background: #eef0f6;
+      color: #111d44;
+      font-weight: 800;
+      font-size: 5.8pt;
+      padding: 0.9mm 0.2mm;
+    }
+    .ex-period-td {
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 5.4pt;
+    }
+    .ex-cell-filled {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ex-cell-disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+    }
+    .ex-study-td {
+      background: #f8fafc;
+      color: #354c96;
+      font-weight: 800;
+      font-size: 6pt;
+    }
+
+    .spread-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      padding: 20px 16px 36px;
+    }
+
+    body.edit-mode [data-editable="true"]:hover {
+      outline: 1.5px dashed rgba(201, 162, 78, 0.85);
+      outline-offset: 2px;
+      border-radius: 3px;
+      cursor: text;
+    }
+    body.edit-mode [data-editable="true"]:focus {
+      outline: 2px solid #e9c27a;
+      outline-offset: 2px;
+      background-color: rgba(233, 194, 122, 0.14) !important;
+      border-radius: 3px;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        width: 210mm;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .spread-stage {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .pdf-page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        display: block !important;
+      }
+      .pdf-page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      [data-editable="true"] {
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="edit-mode">
+
+  <!-- 상단 컨트롤 바 -->
+  <header class="no-print sticky top-0 z-50 bg-[#111d44] text-white border-b border-white/15 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-[#23315f] border border-[#e9c27a]/40 text-[#e9c27a] flex items-center justify-center">
+          <i data-lucide="pen-line" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight">강남하이퍼기숙학원 의대관 · 2028 시즌ZERO 브로셔</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e9c27a] text-[#111d44]">개편 v7 · 전체시간표+유형별 4종</span>
+          </div>
+          <p class="text-[11px] text-[#dce1f1]/80">문구를 클릭해 바로 고친 뒤 [수정본 HTML 저장] 또는 [A4 2페이지 PDF 인쇄]를 누르세요.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-wrap text-xs">
+        <button id="btn-edit-toggle" onclick="toggleEditMode()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold inline-flex items-center gap-1">
+          <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+          <span>직접 수정 ON</span>
+        </button>
+        <button onclick="toggleChartEditor()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold inline-flex items-center gap-1">
+          <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-[#e9c27a]"></i>
+          <span>차트 수정</span>
+        </button>
+        <button onclick="saveEditedHtml()" class="px-3 py-1.5 rounded-lg bg-[#253466] hover:bg-[#354c96] border border-[#e9c27a]/60 text-[#e9c27a] font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>수정본 HTML 저장</span>
+        </button>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-[#e9c27a] hover:bg-[#f0cf8e] text-[#111d44] font-extrabold inline-flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span>A4 2페이지 PDF 인쇄</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button onclick="setView('both')" class="view-chip px-2.5 py-1 rounded bg-[#e9c27a] text-[#111d44] font-bold" data-view="both">2면 펼침</button>
+        <button onclick="setView('p1')" class="view-chip px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold" data-view="p1">1면(좌)</button>
+        <button onclick="setView('p2')" class="view-chip px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold" data-view="p2">2면(우)</button>
+        <div class="relative ml-1">
+          <i data-lucide="search" class="w-3 h-3 text-[#dce1f1]/60 absolute left-2 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="text" oninput="highlightSearch()" placeholder="문구 검색..." class="pl-6 pr-2.5 py-1 rounded bg-white/10 border border-white/15 text-white placeholder-[#dce1f1]/50 text-[11px] focus:outline-none focus:border-[#e9c27a] w-44" />
+        </div>
+        <button onclick="copyAllText()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[#dce1f1] font-semibold">원고 복사</button>
+        <button onclick="resetEdits()" class="px-2.5 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-semibold">초기화</button>
+      </div>
+      <div class="flex items-center gap-2 text-[#dce1f1]/80">
+        <span id="save-status">자동 임시저장 켜짐 (브라우저 보관)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 차트 수치 편집 패널 -->
+  <div id="chartEditorModal" class="no-print hidden fixed top-24 right-6 z-50 w-80 bg-white rounded-xl shadow-2xl border border-[#c7cbd7] p-4 text-xs">
+    <div class="flex items-center justify-between border-b border-[#d8dbe4] pb-2 mb-3">
+      <strong class="text-[#111d44] text-sm">차트 항목 · 수치 직접 수정</strong>
+      <button onclick="toggleChartEditor()" class="text-[#555] hover:text-[#111d44] font-bold">닫기</button>
+    </div>
+    <div id="chartEditorRows" class="space-y-2"></div>
+    <button onclick="applyChartEditor()" class="mt-3 w-full py-2 rounded-lg bg-[#23315f] text-white font-bold hover:bg-[#111d44]">차트 즉시 반영</button>
+  </div>
+
+  <!-- ================= 2페이지 브로셔 스테이지 ================= -->
+  <main id="brochure-root" class="spread-stage">
+
+    <!-- ==================== PAGE 1 (좌측면 · 짝수면 레이아웃) ==================== -->
+    <section id="page-p1" class="pdf-page">
+      <aside class="sidebar-left">
+        <div class="sidebar-pill-label" data-editable="true">2028 시즌ZERO 전략</div>
+      </aside>
+
+      <div class="page-inner-left">
+        <!-- 1. 상단 이중 테두리 캡슐 배너 + 리드 카피 (v6_수정본 반영) -->
+        <div>
+          <div class="pill-banner-outer">
+            <div class="pill-banner-inner">
+              <span class="text-[13pt] font-bold text-[#111d44] tracking-tight" data-editable="true">2028 개정 수능</span>
+              <span class="text-[17pt] font-extrabold text-[#23315f] tracking-tight" data-editable="true">7주 빠른 전략 &amp; 통합탐구 Day</span>
+            </div>
+          </div>
+
+          <div class="mt-[2.6mm] text-center">
+            <p class="text-[9.4pt] font-bold text-[#23315f] mb-[0.6mm]" data-editable="true">선택과목 없는 첫 통합수능 — 1월 3일 시즌ZERO로 7주 기본기를 세웁니다</p>
+            <p class="text-[8.1pt] text-[#444444] leading-[1.45] m-0" data-editable="true">
+              국수영은 월~토 진행, 월·수 [통합탐구 DAY] 12시간으로 빠른 완성
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. 2028 개편수능 불안 지표 가로 한 행 배치 -->
+        <div>
+          <div class="section-dot-title">
+            <h2 data-editable="true">2028 개편수능 불안 지표</h2>
+            <span class="text-[7.2pt] text-[#777777] font-num" data-editable="true">6대 채널 1,243건 실증 분석 (표본 1,243건 · 댓글 5,047개)</span>
+          </div>
+
+          <div class="bg-[#f7f8fc] border border-[#c7cbd7] rounded-[8px] p-[2.8mm] grid grid-cols-12 gap-[3.5mm] items-center">
+            <div class="col-span-4 flex flex-col justify-between gap-[1.8mm]">
+              <div class="bg-[#23315f] text-white rounded-[6px] p-[2.1mm] text-center">
+                <div class="text-[6.8pt] text-[#dce1f1]" data-editable="true">통사·통과 신규 부담</div>
+                <div class="text-[13pt] font-extrabold text-[#e9c27a] font-num leading-tight mt-0.5" data-editable="true">45.5%</div>
+                <div class="text-[6.5pt] text-[#dce1f1]/85 font-num" data-editable="true">565건 집중 언급</div>
+              </div>
+              <div class="bg-[#ffffff] border border-[#c7cbd7] rounded-[6px] p-[2.1mm] text-center">
+                <div class="text-[6.8pt] text-[#555555]" data-editable="true">분석 원문·댓글</div>
+                <div class="text-[12.5pt] font-extrabold text-[#111d44] font-num leading-tight mt-0.5" data-editable="true">6,290건</div>
+                <div class="text-[6.4pt] text-[#555555] font-num" data-editable="true">본문 1,243 · 댓글 5,047</div>
+              </div>
+              <p class="text-[6.4pt] text-[#555555] leading-[1.3] m-0" data-editable="true">
+                ※ 수만휘·오르비·지식iN 등 6대 채널 집계 (2025.09~2026.09)
+              </p>
+            </div>
+
+            <div class="col-span-8 h-[41mm]">
+              <canvas id="chartNsu2028"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. N수생 핵심 과제 2가지 -->
+        <div>
+          <div class="section-dot-title">
+            <h2 data-editable="true">2028 개편수능, N수생이 먼저 잡아야 할 2가지</h2>
+            <span class="text-[7.2pt] text-[#777777]" data-editable="true">새 범위 · 공백 진단</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-[3mm]">
+            <div class="bg-[#eef0f6] border border-[#d3d6e2] rounded-[7px] px-[3.2mm] py-[2.4mm]">
+              <div class="flex items-center justify-between mb-[1mm]">
+                <span class="text-[8.6pt] font-bold text-[#111d44] flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-[15px] h-[15px] rounded-full bg-[#23315f] text-white text-[7pt] font-num">1</span>
+                  <span data-editable="true">처음 만나는 통합사회 · 통합과학</span>
+                </span>
+                <span class="px-1.5 py-0.5 rounded bg-[#23315f] text-[#e9c27a] text-[6.5pt] font-bold font-num" data-editable="true">565건 · 45.5%</span>
+              </div>
+              <p class="text-[7.8pt] text-[#333333] leading-[1.42] m-0" data-editable="true">
+                깊이는 줄고, 범위는 확대! 7주에 모든 개념정리!
+              </p>
+            </div>
+
+            <div class="bg-[#ffffff] border border-[#d3d6e2] rounded-[7px] px-[3.2mm] py-[2.4mm]">
+              <div class="flex items-center justify-between mb-[1mm]">
+                <span class="text-[8.6pt] font-bold text-[#111d44] flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-[15px] h-[15px] rounded-full bg-[#23315f] text-white text-[7pt] font-num">2</span>
+                  <span data-editable="true">선택과목 폐지로 생긴 국·수 공백</span>
+                </span>
+                <span class="px-1.5 py-0.5 rounded bg-[#354c96] text-white text-[6.5pt] font-bold font-num" data-editable="true">예시·수학 126건</span>
+              </div>
+              <p class="text-[7.8pt] text-[#333333] leading-[1.42] m-0" data-editable="true">
+                미적 출신의 확통, 화작 출신의 문법 빈틈을 1/3 진단평가로 가려 채웁니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 시즌ZERO & 정규반 시기별 운영 안내 -->
+        <div>
+          <div class="section-dot-title">
+            <h2 data-editable="true">1월 3일 시즌ZERO · 2월 21일 정규반 시기별 운영 안내</h2>
+            <span class="text-[7.2pt] text-[#777777]" data-editable="true">시기별 맞춤 독립 커리큘럼</span>
+          </div>
+
+          <table class="brochure-table">
+            <thead>
+              <tr>
+                <th style="width: 18%;" data-editable="true">운영 항목</th>
+                <th style="width: 41%;" data-editable="true">1월 3일 시즌ZERO (7주)</th>
+                <th style="width: 41%;" data-editable="true">2월 21일 재수정규반</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center font-bold text-[#111d44]" data-editable="true">통사 · 통과</td>
+                <td data-editable="true">전 단원 개념 1회독 · 매주 토 25문항 확인테스트</td>
+                <td data-editable="true">전 단원 핵심 개념과 기출·예시문항 체계적 정규 진도</td>
+              </tr>
+              <tr>
+                <td class="text-center font-bold text-[#111d44]" data-editable="true">국 · 수 학습</td>
+                <td data-editable="true">확통 4T · 화법과 언어 2T 진단 분반 완성</td>
+                <td data-editable="true">공통과목 전 영역 정규 수업 + 취약 영역 선택 보완</td>
+              </tr>
+              <tr>
+                <td class="text-center font-bold text-[#111d44]" data-editable="true">학습 · 입시 관리</td>
+                <td data-editable="true">1/4~1/7 정시 원서접수 기간 전략담임 1:1 상담</td>
+                <td data-editable="true">입소 진단 기반 수준별 반 편성 · 개인 맞춤 시간표 설계</td>
+              </tr>
+              <tr>
+                <td class="text-center font-bold text-[#111d44]" data-editable="true">시즌 로드맵</td>
+                <td data-editable="true">2/14 종합평가 · 개인 약점 리포트 도출</td>
+                <td data-editable="true">시즌1 개념~파이널 실전까지 연간 합격 커리큘럼 가동</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. [첨부1 삭제 → 첨부2 자리이동] 통합탐구 DAY, 주 12T (7주 84T) 3단 완성 -->
+        <div>
+          <div class="section-dot-title">
+            <h2 data-editable="true">통합탐구 DAY, 주 12T (7주 84T) 3단 완성</h2>
+            <span class="text-[7.2pt] text-[#777777]" data-editable="true">월·수 각 6T 집중 편성</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-[2.8mm]">
+            <div class="bg-[#eef0f6] border border-[#d3d6e2] rounded-[7px] p-[2.6mm]">
+              <div class="text-[7.2pt] font-bold text-[#354c96]" data-editable="true">STEP 01 · 개념 압축 3T</div>
+              <div class="text-[9pt] font-extrabold text-[#111d44] mt-[0.5mm]" data-editable="true">교과서 핵심 정리</div>
+              <p class="text-[7.4pt] text-[#444444] leading-[1.38] mt-[0.8mm] mb-0" data-editable="true">
+                고1 통합과학·통합사회 핵심 원리를 월·수 각 3T 안에 압축합니다.
+              </p>
+            </div>
+            <div class="bg-[#eef0f6] border border-[#d3d6e2] rounded-[7px] p-[2.6mm]">
+              <div class="text-[7.2pt] font-bold text-[#354c96]" data-editable="true">STEP 02 · 자료해석 3T</div>
+              <div class="text-[9pt] font-extrabold text-[#111d44] mt-[0.5mm]" data-editable="true">신유형 실전 문제 풀이</div>
+              <p class="text-[7.4pt] text-[#444444] leading-[1.38] mt-[0.8mm] mb-0" data-editable="true">
+                역학·산화환원·환율·헌법 사례 등 계산·자료 문항을 집중 훈련합니다.
+              </p>
+            </div>
+            <div class="bg-[#23315f] text-white rounded-[7px] p-[2.6mm]">
+              <div class="text-[7.2pt] font-bold text-[#e9c27a]" data-editable="true">STEP 03 · 주간 실전</div>
+              <div class="text-[9pt] font-extrabold text-white mt-[0.5mm]" data-editable="true">25문항 · 40분 점검</div>
+              <p class="text-[7.4pt] text-[#dce1f1] leading-[1.38] mt-[0.8mm] mb-0" data-editable="true">
+                매주 토요일 25문항·40분 확인테스트와 4·5주 누적평가로 약점을 잡습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 (우측면 · 홀수면 레이아웃) ==================== -->
+    <section id="page-p2" class="pdf-page">
+      <aside class="sidebar-right">
+        <img src="data:image/png;base64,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" alt="강남하이퍼기숙학원 의대관" class="w-[14.5mm] h-auto select-none pointer-events-none" />
+      </aside>
+
+      <div class="page-inner-right">
+        <!-- 1. 상단 이중 테두리 캡슐 배너 (v6_수정본 반영) -->
+        <div>
+          <div class="pill-banner-outer">
+            <div class="pill-banner-inner">
+              <span class="text-[13pt] font-bold text-[#111d44] tracking-tight" data-editable="true">자습시간 확보 최적화</span>
+              <span class="text-[17.5pt] font-extrabold text-[#23315f] tracking-tight" data-editable="true">나만의 시간표 만들기</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 상단 가로형 전체 시간표 (3. 시간표_v6.html 기반: 교시 × 월~토) -->
+        <div>
+          <div class="section-dot-title">
+            <h2 data-editable="true">전체 선택 가능 강좌표 (월~토 · 교시당 최대 4개)</h2>
+            <div class="flex items-center gap-1 text-[5.8pt] font-bold">
+              <span class="px-1 py-0.5 rounded science">통과</span>
+              <span class="px-1 py-0.5 rounded social">통사</span>
+              <span class="px-1 py-0.5 rounded math">수학</span>
+              <span class="px-1 py-0.5 rounded korean">국어</span>
+              <span class="px-1 py-0.5 rounded english">영어</span>
+            </div>
+          </div>
+
+          <table class="full-avail-table">
+            <colgroup>
+              <col style="width: 14mm;" />
+              <col />
+              <col />
+              <col />
+              <col />
+              <col />
+              <col />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>교시</th>
+                <th>월</th>
+                <th>화</th>
+                <th>수</th>
+                <th>목</th>
+                <th>금</th>
+                <th>토</th>
+              </tr>
+            </thead>
+            <tbody id="full-avail-body"></tbody>
+          </table>
+        </div>
+
+        <!-- 3. 하단 2x2 유형별 나만의 시간표 예시 (각 행에 2개씩 · 제목 크게) -->
+        <div>
+          <div class="section-dot-title">
+            <h2 data-editable="true">목표·학습 성향별 나만의 시간표 구성 예시 4선</h2>
+            <span class="text-[7.2pt] text-[#777777]" data-editable="true">필요한 강좌만 선택 · 잔여 교시는 자습(T)</span>
+          </div>
+
+          <div id="example-grid-4" class="grid grid-cols-2 gap-[2.8mm]"></div>
+        </div>
+
+        <!-- 4. 하단 공식 네이비 푸터 -->
+        <div>
+          <div class="bg-[#111d44] text-white rounded-[8px] px-[4.5mm] py-[2.5mm] flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[8.5pt] font-bold text-[#e9c27a]" data-editable="true">2027. 1. 3.(일) 개강 · 7주 과정 (2. 21.(일) 정규반 개강)</div>
+              <div class="text-[7pt] text-[#dce1f1] mt-0.5" data-editable="true">경기도 용인시 처인구 양지읍 중부대로 2374-8 강남하이퍼기숙학원 의대관</div>
+            </div>
+            <div class="text-right shrink-0 border-l border-white/20 pl-[3.5mm]">
+              <div class="text-[6.5pt] text-[#dce1f1]">입학 상담실</div>
+              <div class="text-[11pt] font-extrabold text-[#e9c27a] font-num" data-editable="true">031-874-9001</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="no-print fixed bottom-6 right-6 z-50 hidden px-4 py-2.5 rounded-xl bg-[#111d44] text-white text-xs font-bold shadow-lg border border-[#e9c27a]">
+    저장했습니다.
+  </div>
+
+  <script id="chart-config-data" type="application/json">
+    {"labels":["통사·통과 부담","정시 학생부","극심한 불안","내신5·최저","예시·신유형","지원제한·수학"],"values":[565,270,240,150,99,67]}
+  </script>
+
+  <script>
+    lucide.createIcons();
+
+    const STORAGE_KEY = 'gh_season_zero_brochure_v7_state';
+    let isEditMode = true;
+    let chartInstance = null;
+
+    // 3. 시간표_v6.html 기반 전체 선택 가능 시간표 (교시 × 월~토)
+    const FULL_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const PERIOD_INFO = [
+      { p: 1, time: '8:10-9:50' },
+      { p: 2, time: '10:10-11:50' },
+      { p: 3, time: '2:00~3:40' },
+      { p: 4, time: '4:00-5:40' }
+    ];
+
+    const FULL_COURSES = {
+      mon: [
+        ['통과 [MED]', '통과 [심화]', '통과 [기본]', '대수 [MED]'],
+        ['통과 [MED]', '통과 [심화]', '통과 [기본]', '문학 [MED]'],
+        ['통과 [MED]', '통과 [심화]', '통과 [기본]', '구문 [MED]'],
+        ['통과 [MED]', '통과 [심화]', '통과 [기본]']
+      ],
+      tue: [
+        ['대수 [MED]', '대수 [심화]', '미적 [MED]', '구문 [MED]'],
+        ['문학 [MED]', '문학 [심화]', '문학 [기본]', '구문 [심화]'],
+        ['독서 [MED]', '독서 [심화]', '대수 [MED]', '미적 [심화]'],
+        ['구문 [MED]', '독해 [심화]', '독서 [심화]', '확통 [심화]']
+      ],
+      wed: [
+        ['통사 [MED]', '통사 [심화]', '통사 [기본]', '미적 [MED]'],
+        ['통사 [MED]', '통사 [심화]', '통사 [기본]', '독서 [MED]'],
+        ['통사 [MED]', '통사 [심화]', '통사 [기본]', '구문 [MED]'],
+        ['통사 [MED]', '통사 [심화]', '통사 [기본]']
+      ],
+      thu: [
+        ['대수 [MED]', '대수 [기본]', '확통 [MED]', '화언 [기본]'],
+        ['문학 [MED]', '문학 [기본]', '미적 [MED]', '구문 [심화]'],
+        ['구문 [MED]', '구문 [기본]', '독서 [MED]', '확통 [심화]'],
+        ['화언 [MED]', '화언 [기본]', '대수 [심화]', '독해 [MED]']
+      ],
+      fri: [
+        ['미적 [MED]', '미적 [기본]', '확통 [MED]', '문학 [MED]'],
+        ['구문 [MED]', '어법 [심화]', '독서 [MED]', '대수 [MED]'],
+        ['대수 [심화]', '미적 [심화]', '확통 [기본]', '화언 [심화]'],
+        ['대수 [피드백]', '미적 [피드백]', '독서 [실전]', '어법 [실전]']
+      ],
+      sat: [
+        ['통과 [실전]', '통사 [실전]', '대수 [심화]', '구문 [심화]'],
+        ['통과 [피드백]', '통사 [피드백]', '미적 [심화]', '독서 [심화]']
+      ]
+    };
+
+    // 첨부 4·5·6·7 예시 시간표 4종
+    const EXAMPLE_PLANS = [
+      {
+        title: '① 표준 시간표 예시',
+        badge: '총 28T',
+        stats: { sci: 6, soc: 4, mat: 6, kor: 6, eng: 6 },
+        study: ['2T', '4T', '2T', '4T', '2T', '2T'],
+        grid: [
+          ['통과 [기본]', '대수 [MED]', '통사 [심화]', '', '미적 [MED]', ''],
+          ['통과 [심화]', '', '통사 [심화]', '구문 [심화]', '문학 [MED]', '통과 [피드백]'],
+          ['독해 [심화]', '독서 [MED]', '', '', '', '-'],
+          ['', '', '확통 [심화]', '화언 [기본]', '어법 [실전]', '-']
+        ]
+      },
+      {
+        title: '② 통합탐구+수학 중심',
+        badge: '총 16T',
+        stats: { sci: 4, soc: 4, mat: 8, kor: 0, eng: 0 },
+        study: ['4T', '6T', '4T', '6T', '6T', '2T'],
+        grid: [
+          ['통과 [심화]', '대수 [MED]', '', '확통 [MED]', '', '통사 [실전]'],
+          ['', '', '통사 [MED]', '', '', ''],
+          ['통과 [MED]', '', '', '', '미적 [심화]', '-'],
+          ['', '', '미적 [MED]', '', '', '-']
+        ]
+      },
+      {
+        title: '③ 자습중심 시간표',
+        badge: '총 8T',
+        stats: { sci: 2, soc: 0, mat: 4, kor: 2, eng: 0 },
+        study: ['6T', '6T', '8T', '6T', '6T', '4T'],
+        grid: [
+          ['통과 [MED]', '대수 [MED]', '', '', '미적 [MED]', ''],
+          ['', '', '', '문학 [MED]', '', ''],
+          ['', '', '', '', '', '-'],
+          ['', '', '', '', '', '-']
+        ]
+      },
+      {
+        title: '④ 국어+수학 중심',
+        badge: '총 24T',
+        stats: { sci: 2, soc: 2, mat: 8, kor: 12, eng: 0 },
+        study: ['6T', '2T', '4T', '4T', '4T', '0T'],
+        grid: [
+          ['통과 [MED]', '대수 [MED]', '통사 [MED]', '확통 [심화]', '미적 [MED]', '대수 [심화]'],
+          ['', '문학 [MED]', '', '', '문학 [MED]', '독서 [심화]'],
+          ['', '독서 [MED]', '문학 [MED]', '', '', '-'],
+          ['', '', '', '화언 [MED]', '', '-']
+        ]
+      }
+    ];
+
+    function getSubjClass(name) {
+      if (!name || name === '-') return '';
+      if (name.includes('통과')) return 'science';
+      if (name.includes('통사')) return 'social';
+      if (['대수', '미적', '확통'].some(k => name.includes(k))) return 'math';
+      if (['문학', '독서', '화언'].some(k => name.includes(k))) return 'korean';
+      return 'english';
+    }
+
+    function renderFullAvailTable() {
+      const tbody = document.getElementById('full-avail-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      PERIOD_INFO.forEach(({ p, time }) => {
+        const tr = document.createElement('tr');
+        const pTd = document.createElement('td');
+        pTd.className = 'full-avail-period';
+        pTd.innerHTML = `${p}교시<span class="block text-[5.4pt] font-normal text-[#555555] font-num mt-[0.3mm]">${time}</span>`;
+        tr.appendChild(pTd);
+
+        FULL_DAYS.forEach(d => {
+          const maxP = d === 'sat' ? 2 : 4;
+          const td = document.createElement('td');
+          if (p > maxP) {
+            td.className = 'bg-[#f1f5f9] text-center align-middle text-[#94a3b8] text-[7pt] font-bold';
+            td.style.verticalAlign = 'middle';
+            td.textContent = '-';
+          } else {
+            td.className = 'bg-white';
+            const stack = document.createElement('div');
+            stack.className = 'flex flex-col gap-[0.7mm]';
+            const list = FULL_COURSES[d][p - 1] || [];
+            for (let i = 0; i < 4; i++) {
+              if (i < list.length) {
+                const pill = document.createElement('div');
+                pill.className = `full-avail-pill ${getSubjClass(list[i])}`;
+                pill.textContent = list[i];
+                stack.appendChild(pill);
+              } else {
+                const empty = document.createElement('div');
+                empty.className = 'full-avail-empty';
+                stack.appendChild(empty);
+              }
+            }
+            td.appendChild(stack);
+          }
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderExampleGrid() {
+      const container = document.getElementById('example-grid-4');
+      if (!container) return;
+      container.innerHTML = EXAMPLE_PLANS.map((plan, idx) => {
+        const rowsHtml = PERIOD_INFO.map(({ p, time }, rIdx) => {
+          const cells = plan.grid[rIdx].map(val => {
+            if (val === '-') {
+              return `<td class="ex-cell-disabled">-</td>`;
+            }
+            if (!val) {
+              return `<td></td>`;
+            }
+            return `<td class="ex-cell-filled ${getSubjClass(val)}">${val}</td>`;
+          }).join('');
+          return `
+            <tr>
+              <td class="ex-period-td">${p}교시<span class="block text-[4.8pt] font-normal text-[#64748b] font-num">${time}</span></td>
+              ${cells}
+            </tr>
+          `;
+        }).join('');
+
+        const studyCells = plan.study.map(s => `<td class="ex-study-td font-num">${s}</td>`).join('');
+
+        return `
+          <div class="ex-card">
+            <div class="flex items-center justify-between border-b border-[#d3d6e2] pb-[1.2mm] mb-[1.4mm]">
+              <h3 class="text-[10.5pt] font-extrabold text-[#111d44] m-0 tracking-tight" data-editable="true">${plan.title}</h3>
+              <span class="px-[2mm] py-[0.4mm] rounded bg-[#23315f] text-[#e9c27a] text-[7pt] font-extrabold font-num" data-editable="true">${plan.badge}</span>
+            </div>
+
+            <table class="ex-table">
+              <colgroup>
+                <col style="width: 10mm;" />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>교시</th>
+                  <th>월</th>
+                  <th>화</th>
+                  <th>수</th>
+                  <th>목</th>
+                  <th>금</th>
+                  <th>토</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr>
+                  <td class="ex-period-td">자습</td>
+                  ${studyCells}
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="grid grid-cols-5 gap-[1mm] mt-[1.4mm] text-center text-[5.8pt] font-extrabold font-num">
+              <div class="rounded py-[0.7mm] science">통과 ${plan.stats.sci}</div>
+              <div class="rounded py-[0.7mm] social">통사 ${plan.stats.soc}</div>
+              <div class="rounded py-[0.7mm] math">수학 ${plan.stats.mat}</div>
+              <div class="rounded py-[0.7mm] korean">국어 ${plan.stats.kor}</div>
+              <div class="rounded py-[0.7mm] english">영어 ${plan.stats.eng}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getChartConfig() {
+      try {
+        return JSON.parse(document.getElementById('chart-config-data').textContent);
+      } catch {
+        return {
+          labels: ['통사·통과 부담', '정시 학생부', '극심한 불안', '내신5·최저', '예시·신유형', '지원제한·수학'],
+          values: [565, 270, 240, 150, 99, 67]
+        };
+      }
+    }
+
+    function applyEditableState() {
+      document.querySelectorAll('[data-editable="true"]').forEach((el, idx) => {
+        if (!el.dataset.editId) el.dataset.editId = 'ed-' + idx;
+        el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+        el.setAttribute('spellcheck', 'false');
+      });
+    }
+
+    function restoreSavedEdits() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        if (state.texts) {
+          document.querySelectorAll('[data-editable="true"]').forEach(el => {
+            const id = el.dataset.editId;
+            if (id && state.texts[id] !== undefined) {
+              el.innerHTML = state.texts[id];
+            }
+          });
+        }
+        if (state.chart) {
+          document.getElementById('chart-config-data').textContent = JSON.stringify(state.chart);
+        }
+      } catch (e) {}
+    }
+
+    function saveToLocalStorage() {
+      try {
+        const texts = {};
+        document.querySelectorAll('[data-editable="true"]').forEach(el => {
+          texts[el.dataset.editId] = el.innerHTML;
+        });
+        const chart = getChartConfig();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ texts, chart }));
+        const st = document.getElementById('save-status');
+        if (st) st.textContent = '방금 자동 저장됨 (' + new Date().toLocaleTimeString('ko-KR') + ')';
+      } catch (e) {}
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode', isEditMode);
+      applyEditableState();
+      const btn = document.getElementById('btn-edit-toggle');
+      if (isEditMode) {
+        btn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold inline-flex items-center gap-1';
+        btn.innerHTML = '<i data-lucide="edit-3" class="w-3.5 h-3.5"></i><span>직접 수정 ON</span>';
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/20 text-white font-semibold inline-flex items-center gap-1';
+        btn.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i><span>직접 수정 OFF</span>';
+      }
+      lucide.createIcons();
+    }
+
+    function saveEditedHtml() {
+      saveToLocalStorage();
+      const clone = document.documentElement.cloneNode(true);
+      const toastEl = clone.querySelector('#toast');
+      if (toastEl) toastEl.classList.add('hidden');
+      const modalEl = clone.querySelector('#chartEditorModal');
+      if (modalEl) modalEl.classList.add('hidden');
+      const clonedBody = clone.querySelector('body');
+      if (clonedBody) clonedBody.classList.add('edit-mode');
+
+      const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '강남하이퍼기숙의대관_2028_시즌ZERO_브로셔_v7_수정본.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('수정한 내용으로 HTML 파일을 저장했습니다.');
+    }
+
+    function resetEdits() {
+      if (!confirm('브라우저에 임시 저장된 수정 내용을 지우고 처음 원고로 되돌릴까요?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function setView(mode) {
+      document.querySelectorAll('.view-chip').forEach(btn => {
+        if (btn.dataset.view === mode) {
+          btn.className = 'view-chip px-2.5 py-1 rounded bg-[#e9c27a] text-[#111d44] font-bold';
+        } else {
+          btn.className = 'view-chip px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold';
+        }
+      });
+      document.getElementById('page-p1').style.display = (mode === 'both' || mode === 'p1') ? 'block' : 'none';
+      document.getElementById('page-p2').style.display = (mode === 'both' || mode === 'p2') ? 'block' : 'none';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function copyAllText() {
+      const p1 = document.getElementById('page-p1').innerText.trim();
+      const p2 = document.getElementById('page-p2').innerText.trim();
+      const txt = '[1면 · 7주 빠른 전략 & 통합탐구 Day]\n' + p1 + '\n\n==============================\n\n[2면 · 나만의 시간표 만들기]\n' + p2;
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('2면 전체 원고를 복사했습니다.');
+      });
+    }
+
+    function highlightSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      document.querySelectorAll('.pdf-page [data-editable="true"]').forEach(el => {
+        el.style.backgroundColor = '';
+        if (q && el.textContent.includes(q)) {
+          el.style.backgroundColor = 'rgba(233, 194, 122, 0.35)';
+        }
+      });
+    }
+
+    const barValueLabelPlugin = {
+      id: 'barValueLabels',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        ctx.save();
+        ctx.font = '700 9.5px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#111d44';
+        ctx.textBaseline = 'middle';
+        chart.getDatasetMeta(0).data.forEach((bar, i) => {
+          const val = chart.data.datasets[0].data[i];
+          ctx.fillText(val + '건', bar.x + 6, bar.y);
+        });
+        ctx.restore();
+      }
+    };
+
+    function renderChart() {
+      const cfg = getChartConfig();
+      const ctx = document.getElementById('chartNsu2028');
+      if (!ctx) return;
+      if (chartInstance) chartInstance.destroy();
+      const maxVal = Math.max(...cfg.values, 100);
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        plugins: [barValueLabelPlugin],
+        data: {
+          labels: cfg.labels,
+          datasets: [{
+            label: '언급 건수',
+            data: cfg.values,
+            backgroundColor: ['#111d44', '#23315f', '#354c96', '#55669e', '#c9a24e', '#8c95b5'],
+            borderRadius: 4,
+            barThickness: 13
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          devicePixelRatio: 2,
+          layout: { padding: { right: 42 } },
+          plugins: { legend: { display: false } },
+          scales: {
+            x: {
+              grid: { color: '#dde0e9' },
+              ticks: { font: { size: 8.5, family: 'Noto Sans KR' }, color: '#555555', maxTicksLimit: 5 },
+              max: Math.ceil(maxVal * 1.16)
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 9, weight: 'bold', family: 'Paperlogy, Noto Sans KR' }, color: '#111d44' }
+            }
+          }
+        }
+      });
+    }
+
+    function toggleChartEditor() {
+      const modal = document.getElementById('chartEditorModal');
+      const willShow = modal.classList.contains('hidden');
+      if (willShow) {
+        const cfg = getChartConfig();
+        document.getElementById('chartEditorRows').innerHTML = cfg.labels.map((lbl, idx) => `
+          <div class="grid grid-cols-12 gap-1.5 items-center">
+            <input type="text" data-clabel="${idx}" value="${lbl}" class="col-span-7 px-2 py-1 border border-[#c7cbd7] rounded text-[11px]" />
+            <input type="number" data-cval="${idx}" value="${cfg.values[idx]}" class="col-span-5 px-2 py-1 border border-[#c7cbd7] rounded text-[11px] font-num text-right" />
+          </div>
+        `).join('');
+      }
+      modal.classList.toggle('hidden');
+    }
+
+    function applyChartEditor() {
+      const labels = Array.from(document.querySelectorAll('[data-clabel]')).map(el => el.value.trim() || '항목');
+      const values = Array.from(document.querySelectorAll('[data-cval]')).map(el => Number(el.value) || 0);
+      document.getElementById('chart-config-data').textContent = JSON.stringify({ labels, values });
+      renderChart();
+      saveToLocalStorage();
+      showToast('차트 수치를 반영했습니다.');
+    }
+
+    renderFullAvailTable();
+    renderExampleGrid();
+    applyEditableState();
+    restoreSavedEdits();
+    renderChart();
+
+    document.getElementById('brochure-root').addEventListener('input', () => {
+      saveToLocalStorage();
+    });
+  </script>
+</body>
+</html>

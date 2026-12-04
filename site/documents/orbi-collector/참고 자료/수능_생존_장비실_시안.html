@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>수능 생존 데스크 | 강남하이퍼 의대관</title>
+  <style>
+    :root {
+      --bg: #090d10;
+      --panel: #101820;
+      --panel-2: #16212b;
+      --panel-3: #1b2a35;
+      --ink: #edf4f8;
+      --muted: #8191a1;
+      --line: rgba(181, 205, 224, .16);
+      --line-strong: rgba(181, 205, 224, .3);
+      --accent: #62b5ff;
+      --amber: #f1b45b;
+      --danger: #e56b61;
+      --success: #66c4a1;
+      --shadow: 0 32px 80px rgba(0, 0, 0, .38);
+      color-scheme: dark;
+      font-family: "Pretendard", "SUIT", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 51% 18%, rgba(120, 168, 175, .12), transparent 33%),
+        linear-gradient(180deg, #080c0f 0%, #0d1419 48%, #080c0f 100%);
+      word-break: keep-all;
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .shell {
+      width: min(1520px, 100%);
+      margin: 0 auto;
+      padding: 18px 22px 32px;
+    }
+
+    .topbar {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 29px;
+      height: 29px;
+      display: block;
+      border: 1px solid rgba(98, 181, 255, .55);
+      color: var(--accent);
+      font: 900 10px/1 ui-monospace, monospace;
+      clip-path: polygon(0 7px, 7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+    }
+    .top-meta { color: var(--muted); font: 750 11px/1.2 ui-monospace, monospace; letter-spacing: .11em; }
+
+    .mission-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: end;
+      padding: 28px 0 22px;
+    }
+    .eyebrow { margin-bottom: 9px; color: var(--accent); font: 850 11px/1 ui-monospace, monospace; letter-spacing: .16em; }
+    h1 { margin: 0; font-size: clamp(28px, 3vw, 48px); line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; }
+    h1:focus { outline: none; }
+    .mission-copy { max-width: 680px; margin: 12px 0 0; color: #9dacba; font-size: 14px; line-height: 1.65; text-wrap: pretty; }
+    .mission-index { text-align: right; }
+    .mission-index strong { display: block; color: var(--accent); font: 800 29px/1 ui-monospace, monospace; letter-spacing: -.05em; }
+    .mission-index span { color: var(--muted); font: 800 10px/1.5 ui-monospace, monospace; letter-spacing: .1em; }
+
+    .progress-rail {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-bottom: 14px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .015);
+    }
+    .progress-step {
+      position: relative;
+      min-width: 0;
+      padding: 13px 12px 12px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+    .progress-step:last-child { border-right: 0; }
+    .progress-step::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+      transition: right .3s ease;
+    }
+    .progress-step.current::after, .progress-step.complete::after { right: 0; }
+    .progress-step b { display: block; color: #536475; font: 800 10px/1 ui-monospace, monospace; }
+    .progress-step span { display: block; margin-top: 5px; color: #7f8e9d; font-size: 12px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .progress-step.current span, .progress-step.complete span { color: var(--ink); }
+
+    .equipment-room {
+      min-height: 690px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 285px;
+      border: 1px solid var(--line-strong);
+      background: rgba(9, 15, 22, .86);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      min-height: 80px;
+      padding: 17px 18px 15px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .035), transparent);
+    }
+    .panel-kicker { color: var(--accent); font: 800 10px/1 ui-monospace, monospace; letter-spacing: .13em; }
+    .panel-title { margin: 7px 0 0; font-size: 18px; line-height: 1.2; letter-spacing: -.035em; }
+    .panel-hint { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    .inventory-panel { display: none; }
+    .inventory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+    .inventory-card {
+      position: relative;
+      min-width: 0;
+      min-height: 194px;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: linear-gradient(155deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .inventory-card:hover { border-color: rgba(98, 181, 255, .5); background: rgba(98, 181, 255, .055); transform: translateY(-2px); }
+    .inventory-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: linear-gradient(155deg, rgba(98, 181, 255, .16), rgba(98, 181, 255, .025));
+      box-shadow: inset 0 0 0 1px rgba(98, 181, 255, .25), 0 0 24px rgba(98, 181, 255, .08);
+    }
+    .inventory-card[aria-pressed="true"]::after {
+      content: "SELECTED";
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      color: var(--accent);
+      font: 800 8px/1 ui-monospace, monospace;
+      letter-spacing: .08em;
+    }
+    .item-visual { height: 92px; display: grid; place-items: center; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 50% 60%, rgba(98, 181, 255, .1), transparent 62%); }
+    .item-visual svg { width: 86%; height: 82px; color: var(--accent); }
+    .item-copy { display: block; padding: 10px 10px 12px; }
+    .item-copy strong { display: block; font-size: 12px; line-height: 1.25; letter-spacing: -.02em; }
+    .item-copy small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.38; }
+    .item-copy em { display: block; margin-top: 5px; color: #aebcc7; font-size: 9px; font-style: normal; line-height: 1.42; text-wrap: pretty; }
+    .item-code { position: absolute; left: 9px; top: 8px; color: #627384; font: 750 8px/1 ui-monospace, monospace; }
+
+    .character-bay {
+      position: relative;
+      min-width: 0;
+      min-height: 690px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(98, 181, 255, .13), transparent 44%),
+        linear-gradient(rgba(146, 188, 221, .03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(146, 188, 221, .025) 1px, transparent 1px),
+        linear-gradient(180deg, #0a1218 0%, #0c151b 62%, #0a0f12 100%);
+      background-size: auto, 56px 56px, 56px 56px, auto;
+    }
+    .character-bay::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(241, 180, 91, .65), transparent);
+      box-shadow: 0 0 18px rgba(241, 180, 91, .28);
+      animation: scan 5s ease-in-out infinite;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .character-bay::after {
+      content: "";
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: -5%;
+      height: 37%;
+      pointer-events: none;
+      opacity: .44;
+      background:
+        linear-gradient(180deg, rgba(241, 180, 91, .13), rgba(98, 181, 255, .05)),
+        repeating-linear-gradient(90deg, transparent 0 44px, rgba(128, 174, 207, .08) 45px 46px);
+      clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+      transform: perspective(430px) rotateX(54deg);
+      transform-origin: bottom center;
+    }
+    .bay-label {
+      position: absolute;
+      left: 18px;
+      top: 17px;
+      z-index: 3;
+      color: #7e91a2;
+      font: 800 9px/1.5 ui-monospace, monospace;
+      letter-spacing: .11em;
+    }
+    .bay-label b { color: var(--accent); font-weight: 800; }
+    .character-bay > #characterSvg {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #resultCharacterSvg { overflow: visible; }
+    #characterSvg [data-layer="baseBody"],
+    #characterSvg [data-layer="hands"],
+    #characterSvg [data-layer="head"],
+    #resultCharacterSvg [data-layer="baseBody"],
+    #resultCharacterSvg [data-layer="hands"],
+    #resultCharacterSvg [data-layer="head"] { display: none; }
+    .equip-flash { animation: equipPulse .42s ease-out; }
+
+    .skill-tree-stage {
+      position: relative;
+      z-index: 3;
+      min-height: 690px;
+      padding: 68px clamp(18px, 3vw, 42px) 34px;
+    }
+    .skill-tree-stage::before {
+      content: "";
+      position: absolute;
+      top: 105px;
+      bottom: 76px;
+      left: 50%;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(98, 181, 255, .22), rgba(241, 180, 91, .34), rgba(98, 181, 255, .12));
+      box-shadow: 0 0 22px rgba(98, 181, 255, .18);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .skill-tree {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .tree-tier {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(122px, .26fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .tree-tier::before {
+      content: "";
+      position: absolute;
+      left: calc(26% + 9px);
+      right: 50%;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(98, 181, 255, .32), rgba(98, 181, 255, 0));
+      opacity: .7;
+      pointer-events: none;
+    }
+    .tier-meta {
+      position: relative;
+      padding: 12px 0;
+      text-align: right;
+    }
+    .tier-count { color: var(--accent); font: 850 11px/1 ui-monospace, monospace; letter-spacing: .12em; }
+    .tier-name { display: block; margin-top: 7px; color: var(--ink); font-size: 13px; font-weight: 900; letter-spacing: -.02em; }
+    .tier-kicker { display: block; margin-top: 5px; color: #7d8c9a; font-size: 10px; font-weight: 750; line-height: 1.35; }
+    .tree-options {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      padding: 10px;
+      border: 1px solid rgba(181, 205, 224, .12);
+      background: rgba(8, 15, 22, .58);
+      backdrop-filter: blur(10px);
+    }
+    .tree-options::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -14px;
+      width: 14px;
+      height: 14px;
+      border: 1px solid rgba(98, 181, 255, .35);
+      background: #081019;
+      transform: translateX(-50%) rotate(45deg);
+      box-shadow: 0 0 18px rgba(98, 181, 255, .16);
+    }
+    .tree-tier.locked .tree-options { opacity: .34; }
+    .skill-node {
+      position: relative;
+      min-height: 88px;
+      padding: 12px 12px 11px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      clip-path: polygon(0 7px, 7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+    }
+    .skill-node:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(98, 181, 255, .58);
+      background: rgba(98, 181, 255, .07);
+    }
+    .skill-node:disabled { cursor: not-allowed; opacity: .38; }
+    .skill-node[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: linear-gradient(145deg, rgba(98, 181, 255, .18), rgba(98, 181, 255, .035));
+      box-shadow: inset 0 0 0 1px rgba(98, 181, 255, .22), 0 0 24px rgba(98, 181, 255, .08);
+    }
+    .skill-node[aria-pressed="true"]::after {
+      content: "LINKED";
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      color: var(--accent);
+      font: 850 8px/1 ui-monospace, monospace;
+      letter-spacing: .1em;
+    }
+    .node-code { color: #647686; font: 800 8px/1 ui-monospace, monospace; letter-spacing: .08em; }
+    .node-title { display: block; margin-top: 14px; font-size: 13px; font-weight: 900; line-height: 1.25; letter-spacing: -.025em; }
+    .node-desc { display: block; margin-top: 6px; color: #8fa0ad; font-size: 10px; line-height: 1.42; }
+    .tree-tier.current .tree-options {
+      border-color: rgba(98, 181, 255, .26);
+      box-shadow: inset 0 0 0 1px rgba(98, 181, 255, .06), 0 22px 52px rgba(0, 0, 0, .22);
+    }
+    .unlock-gate {
+      position: relative;
+      width: min(420px, 82%);
+      margin: 4px auto 0;
+      padding: 15px 18px;
+      border: 1px solid rgba(241, 180, 91, .34);
+      background: rgba(241, 180, 91, .055);
+      text-align: center;
+      color: #d7e3ec;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+    .unlock-gate span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--amber);
+      font: 850 9px/1 ui-monospace, monospace;
+      letter-spacing: .13em;
+    }
+    .skill-flash { animation: equipPulse .42s ease-out; }
+
+    .slot-panel { min-width: 0; border-left: 1px solid var(--line); background: rgba(13, 21, 30, .82); }
+    .slot-rack { display: grid; gap: 8px; padding: 12px; }
+    .slot-card {
+      min-width: 0;
+      min-height: 94px;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .018);
+      text-align: left;
+      cursor: pointer;
+    }
+    .slot-card[data-filled="true"] { border-color: rgba(98, 181, 255, .4); background: linear-gradient(105deg, rgba(98, 181, 255, .09), rgba(255, 255, 255, .015)); }
+    .slot-card:disabled { opacity: .34; cursor: not-allowed; }
+    .slot-icon { width: 46px; height: 58px; display: grid; place-items: center; border: 1px solid var(--line); color: #516273; font: 800 9px/1 ui-monospace, monospace; }
+    .slot-card[data-filled="true"] .slot-icon { color: var(--accent); border-color: rgba(98, 181, 255, .35); }
+    .slot-type { display: block; color: #718191; font: 800 9px/1 ui-monospace, monospace; letter-spacing: .1em; }
+    .slot-name { display: block; margin-top: 8px; color: #718191; font-size: 12px; font-weight: 800; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .slot-card[data-filled="true"] .slot-name { color: var(--ink); }
+
+    .room-footer {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .back-btn, .restart-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      color: #9fb0be;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 10px 13px;
+    }
+    .back-btn[disabled] { opacity: .28; cursor: default; }
+    .auto-note { font: 750 9px/1 ui-monospace, monospace; letter-spacing: .09em; }
+
+    .result-step { display: none; }
+    .result-step.active { display: block; }
+    .result-shell {
+      display: grid;
+      grid-template-columns: minmax(500px, 1.25fr) minmax(330px, .75fr);
+      min-height: 760px;
+      border: 1px solid var(--line-strong);
+      background: #0a1119;
+      box-shadow: var(--shadow);
+    }
+    .result-hero { position: relative; min-height: 760px; overflow: hidden; border-right: 1px solid var(--line); background: radial-gradient(circle at 50% 45%, rgba(56, 111, 151, .18), transparent 48%), #081019; }
+    .result-hero::after { content: ""; position: absolute; inset: 8%; border: 1px solid rgba(98, 181, 255, .12); pointer-events: none; }
+    .result-badge { position: absolute; top: 24px; left: 28px; z-index: 3; color: var(--accent); font: 850 10px/1 ui-monospace, monospace; letter-spacing: .13em; }
+    .result-callsign { position: absolute; top: 44px; left: 28px; z-index: 3; font-size: clamp(28px, 3vw, 46px); font-weight: 900; letter-spacing: -.055em; }
+    #resultCharacterMount { position: absolute; top: 105px; left: 0; right: 0; height: 900px; display: grid; place-items: center; }
+    #resultCharacterMount svg { width: min(96%, 760px); height: 900px; transform: translateY(-150px); filter: drop-shadow(0 35px 40px rgba(0, 0, 0, .42)); }
+    .leader { position: absolute; z-index: 4; min-width: 150px; padding: 8px 10px; border-left: 2px solid var(--accent); background: rgba(7, 13, 20, .82); backdrop-filter: blur(8px); }
+    .leader b { display: block; color: var(--accent); font: 800 8px/1 ui-monospace, monospace; letter-spacing: .11em; }
+    .leader span { display: block; margin-top: 5px; font-size: 11px; font-weight: 800; }
+    .leader.weapon { right: 5%; top: 39%; }
+    .leader.armor { left: 5%; top: 31%; }
+    .leader.kit { left: 7%; top: 62%; }
+
+    .result-report { padding: 30px 28px; display: flex; flex-direction: column; }
+    .result-kicker { color: var(--accent); font: 850 10px/1 ui-monospace, monospace; letter-spacing: .13em; }
+    .result-report h2 { margin: 12px 0 0; font-size: 30px; line-height: 1.14; letter-spacing: -.045em; }
+    .result-copy { margin: 13px 0 0; color: #9aabba; font-size: 13px; line-height: 1.65; text-wrap: pretty; }
+    .countermeasure { margin-top: 22px; padding: 17px; border: 1px solid rgba(242, 169, 59, .33); background: rgba(242, 169, 59, .06); }
+    .countermeasure b { display: block; color: var(--amber); font: 850 9px/1 ui-monospace, monospace; letter-spacing: .1em; }
+    .countermeasure strong { display: block; margin-top: 8px; font-size: 16px; }
+    .gear-summary { display: grid; gap: 8px; margin-top: 16px; }
+    .gear-row { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .gear-row b { color: #718292; font: 800 9px/1.4 ui-monospace, monospace; letter-spacing: .08em; }
+    .gear-row strong { font-size: 12px; line-height: 1.4; }
+    .gear-row small { display: block; margin-top: 4px; color: #8193a1; font-size: 10px; line-height: 1.45; }
+    .result-actions { margin-top: auto; display: grid; gap: 9px; padding-top: 24px; }
+    .primary, .secondary {
+      min-height: 50px;
+      border: 1px solid var(--accent);
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .primary { background: var(--accent); color: #07111a; }
+    .secondary { background: rgba(98, 181, 255, .055); color: var(--ink); }
+    .result-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; text-align: center; }
+    .result-canvas-wrap { position: relative; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 34px; }
+    .result-canvas-wrap::before { content: "9:16 저장 카드 미리보기"; position: absolute; top: 14px; left: 0; color: #7f91a0; font-size: 10px; font-weight: 750; }
+    #resultCanvas { display: block; width: min(100%, 360px); height: auto; aspect-ratio: 9 / 16; margin: 0 auto; background: #09111a; border: 1px solid var(--line); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(3, 7, 11, .82);
+      backdrop-filter: blur(12px);
+    }
+    .modal.open { display: grid; }
+    .modal-card { width: min(480px, 100%); border: 1px solid var(--line-strong); background: #101923; box-shadow: 0 40px 100px rgba(0, 0, 0, .55); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .modal-head strong { font-size: 15px; }
+    .modal-close { width: 36px; height: 36px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+    .modal-body { padding: 20px; }
+    .share-steps { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: share; }
+    .share-steps li { counter-increment: share; position: relative; padding: 0 0 13px 34px; color: #a6b4c0; font-size: 12px; line-height: 1.5; }
+    .share-steps li::before { content: counter(share, decimal-leading-zero); position: absolute; left: 0; color: var(--accent); font: 800 10px/1.6 ui-monospace, monospace; }
+    .field { margin-top: 12px; }
+    .field label { display: block; margin-bottom: 6px; color: #aebbc5; font-size: 11px; font-weight: 800; }
+    .field input, .field select { width: 100%; min-height: 45px; padding: 0 12px; border: 1px solid var(--line-strong); background: #09111a; color: var(--ink); }
+    .agree { display: flex; gap: 8px; margin: 14px 0; color: #8293a1; font-size: 10px; line-height: 1.5; }
+    .form-error { min-height: 18px; margin-top: 8px; color: #ff968d; font-size: 10px; }
+
+    @keyframes scan { 0%, 100% { transform: translateY(0); opacity: .2; } 50% { transform: translateY(540px); opacity: .8; } }
+    @keyframes equipPulse { 0% { filter: drop-shadow(0 0 0 rgba(98, 181, 255, 0)); } 35% { filter: drop-shadow(0 0 22px rgba(98, 181, 255, .72)); } 100% { filter: drop-shadow(0 0 0 rgba(98, 181, 255, 0)); } }
+
+    @media (max-width: 1120px) {
+      .equipment-room { grid-template-columns: 1fr; }
+      .slot-panel { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+      .slot-rack { grid-template-columns: repeat(5, 1fr); }
+      .slot-card { grid-template-columns: 34px 1fr; min-height: 74px; }
+      .slot-icon { width: 34px; height: 42px; }
+      .tree-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .shell { padding: 10px 10px 24px; }
+      .topbar { min-height: 44px; }
+      .top-meta { display: none; }
+      .mission-head { grid-template-columns: 1fr; gap: 0; padding: 22px 4px 17px; }
+      .mission-copy { font-size: 12px; }
+      .mission-index { display: none; }
+      .progress-step { padding: 10px 5px; text-align: center; }
+      .progress-step b { font-size: 9px; }
+      .progress-step span { font-size: 0; }
+      .progress-step span::after { content: attr(data-short); font-size: 9px; }
+      .equipment-room { display: flex; flex-direction: column; min-height: 0; border-left: 0; border-right: 0; }
+      .character-bay { order: 1; min-height: 0; border-bottom: 1px solid var(--line-strong); }
+      .character-bay::before { animation: none; top: 54%; opacity: .35; }
+      .skill-tree-stage { min-height: 0; padding: 54px 10px 24px; }
+      .skill-tree-stage::before { left: 20px; top: 90px; bottom: 70px; }
+      .skill-tree { gap: 14px; }
+      .tree-tier { grid-template-columns: 1fr; gap: 8px; }
+      .tree-tier::before, .tree-options::before { display: none; }
+      .tier-meta { text-align: left; padding-left: 28px; }
+      .tree-options { grid-template-columns: 1fr; padding: 8px; }
+      .skill-node { min-height: 76px; }
+      .inventory-panel { display: none; }
+      .panel-head { min-height: 72px; padding: 14px; }
+      .panel-title { font-size: 17px; }
+      .inventory-grid { display: flex; overflow-x: auto; gap: 8px; scroll-snap-type: x mandatory; padding: 10px 10px 15px; }
+      .inventory-panel, .slot-panel { position: relative; }
+      .inventory-panel::after, .slot-panel::after { content: "옆으로 넘겨 선택"; position: absolute; right: 8px; bottom: 4px; z-index: 4; padding: 3px 6px; color: #9fc7e2; background: rgba(7, 13, 20, .9); font-size: 8px; font-weight: 800; pointer-events: none; }
+      .inventory-card { flex: 0 0 174px; min-height: 176px; scroll-snap-align: start; }
+      .item-visual { height: 78px; }
+      .item-visual svg { height: 70px; }
+      .slot-panel { order: 3; grid-column: auto; }
+      .slot-panel .panel-head { display: none; }
+      .slot-rack { display: flex; overflow-x: auto; gap: 7px; padding: 10px; }
+      .slot-card { flex: 0 0 164px; min-height: 66px; }
+      .room-footer { padding: 4px; }
+      .auto-note { font-size: 8px; }
+      .result-shell { grid-template-columns: 1fr; }
+      .result-hero { min-height: 620px; border-right: 0; border-bottom: 1px solid var(--line); }
+      #resultCharacterMount { top: 62px; height: 560px; }
+      #resultCharacterMount svg { width: 100%; height: 560px; }
+      .leader { min-width: 125px; }
+      .leader.weapon { top: 43%; }
+      .leader.armor { top: 34%; }
+      .leader.kit { top: auto; bottom: 18%; }
+      .result-report { padding: 24px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">GH</span><span>강남하이퍼 의대관</span></div>
+      <div class="top-meta">2026 SURVIVAL DESK / INTERACTIVE PROTOTYPE</div>
+    </header>
+
+    <section id="equipScreen">
+      <header class="mission-head">
+        <div>
+          <div class="eyebrow">SURVIVAL DESK</div>
+          <h1>지금 너에게 필요한 생존 세팅을 완성해.</h1>
+          <p class="mission-copy">다섯 개의 선택이 내 캐릭터의 책상 위에 쌓입니다. 정답을 맞히는 테스트가 아니라, 오늘의 약점과 루틴을 버틸 도구를 직접 고르는 수능 생존 데스크입니다.</p>
+        </div>
+        <div class="mission-index"><strong id="loadoutIndex">01/05</strong><span>DESK SYNC</span></div>
+      </header>
+
+      <nav class="progress-rail" id="progressRail" aria-label="생존 세팅 단계"></nav>
+
+      <div class="equipment-room">
+        <section class="inventory-panel" aria-labelledby="inventoryTitle">
+          <header class="panel-head">
+            <div class="panel-kicker" id="inventoryKicker">IDENTITY SELECT</div>
+            <h2 class="panel-title" id="inventoryTitle">목표 계열을 선택해</h2>
+            <p class="panel-hint" id="inventoryHint">캐릭터의 패치와 포인트 컬러가 결정됩니다.</p>
+          </header>
+          <div class="inventory-grid" id="inventoryGrid"></div>
+        </section>
+
+        <section class="character-bay" aria-label="현재 캐릭터 생존 데스크 모습">
+          <div class="bay-label"><b>LIVE</b> 데스크 미리보기<br><span id="bayStatus">기본 책상 준비</span></div>
+          <div class="skill-tree-stage" aria-label="survival skill tree">
+            <div class="skill-tree" id="skillTree"></div>
+            <div class="unlock-gate"><span>CHARACTER UNLOCK</span>5개의 루트가 연결되면 결과 캐릭터가 해금됩니다</div>
+          </div>
+          <svg id="characterSvg" viewBox="0 0 720 960" role="img" aria-labelledby="characterTitle characterDesc">
+            <title id="characterTitle">나의 수능 생존 데스크 캐릭터</title>
+            <desc id="characterDesc">선택한 목표, 약점, 과목, 루틴과 멘탈 상태가 책상 위 세팅으로 반영된 캐릭터</desc>
+            <defs>
+              <linearGradient id="charSuit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#566675"/><stop offset=".23" stop-color="#293642"/><stop offset=".62" stop-color="#131d26"/><stop offset="1" stop-color="#080d12"/></linearGradient>
+              <linearGradient id="charPlate" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#748491"/><stop offset=".18" stop-color="#3c4b57"/><stop offset=".58" stop-color="#17212a"/><stop offset="1" stop-color="#090f15"/></linearGradient>
+              <linearGradient id="charVisor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bd8ff" stop-opacity=".78"/><stop offset=".45" stop-color="#244d6a" stop-opacity=".72"/><stop offset="1" stop-color="#07121d" stop-opacity=".94"/></linearGradient>
+              <radialGradient id="charGlow"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+              <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <style>
+                .suit{fill:url(#charSuit);stroke:#667784;stroke-width:2}.plate{fill:url(#charPlate);stroke:#98a7b2;stroke-width:2}.underplate{fill:#111a22;stroke:#394854;stroke-width:2}.seam{fill:none;stroke:#91a0aa;stroke-opacity:.54;stroke-width:2}.edge{fill:none;stroke:currentColor;stroke-width:3}.micro{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:1.5}.dark{fill:#080d12}.metal{fill:#798792;stroke:#c2cbd1;stroke-width:1.5}
+              </style>
+            </defs>
+            <g data-layer="backdrop" aria-hidden="true">
+              <path d="M47 214 L142 166 L142 742 L46 796 Z" fill="#0d1821" stroke="#6c8aa0" stroke-opacity=".28"/>
+              <path d="M673 214 L578 166 L578 742 L674 796 Z" fill="#0d1821" stroke="#6c8aa0" stroke-opacity=".28"/>
+              <path d="M61 246 L124 218 V337 L61 360 Z M61 389 L124 371 V494 L61 508 Z M61 538 L124 526 V651 L61 655 Z" fill="#15232e" stroke="#557185" stroke-opacity=".28"/>
+              <path d="M659 246 L596 218 V337 L659 360 Z M659 389 L596 371 V494 L659 508 Z M659 538 L596 526 V651 L659 655 Z" fill="#15232e" stroke="#557185" stroke-opacity=".28"/>
+              <path d="M186 94 H534 L496 139 H224 Z" fill="#d4edff" opacity=".08"/>
+              <path d="M235 112 H485" stroke="#bce3ff" stroke-width="5" opacity=".18" filter="url(#softGlow)"/>
+              <ellipse cx="360" cy="862" rx="224" ry="47" fill="#02070b" opacity=".7"/>
+              <ellipse cx="360" cy="842" rx="189" ry="39" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="3"/>
+              <ellipse cx="360" cy="842" rx="151" ry="27" fill="none" stroke="#8eb4ce" stroke-opacity=".18"/>
+              <path d="M360 842 L84 960 M360 842 L636 960 M250 850 L198 960 M470 850 L522 960" stroke="#8eb4ce" stroke-opacity=".14"/>
+              <circle cx="360" cy="432" r="254" fill="none" stroke="#91b8d2" stroke-opacity=".09"/>
+              <circle cx="360" cy="432" r="202" fill="none" stroke="#91b8d2" stroke-opacity=".07" stroke-dasharray="8 13"/>
+            </g>
+            <g data-layer="statusBack"></g>
+            <g data-layer="kitBack"></g>
+            <g data-layer="mascot" aria-hidden="true">
+              <ellipse cx="360" cy="790" rx="244" ry="44" fill="#02070b" opacity=".58"/>
+              <path d="M150 635 H570 L532 804 H188 Z" fill="#151d22" stroke="#667784" stroke-width="3"/>
+              <path d="M164 635 H556 L531 692 H189 Z" fill="#26323a" stroke="#8d9ca6" stroke-width="3"/>
+              <path d="M194 666 H526" stroke="#394b55" stroke-width="3" opacity=".7"/>
+              <path d="M218 804 V882 M502 804 V882" stroke="#596771" stroke-width="10" stroke-linecap="round"/>
+              <path d="M283 597 Q236 595 216 623 Q201 642 209 664 Q235 660 274 640 Z" fill="#ef9b43" stroke="#2d2318" stroke-width="4"/>
+              <path d="M437 597 Q484 595 504 623 Q519 642 511 664 Q485 660 446 640 Z" fill="#ef9b43" stroke="#2d2318" stroke-width="4"/>
+              <path d="M246 540 Q252 475 300 444 Q352 410 414 440 Q467 466 475 535 Q487 645 360 664 Q237 643 246 540 Z" fill="#f1a34c" stroke="#2c2118" stroke-width="5"/>
+              <path d="M262 532 Q300 472 360 472 Q421 472 458 532 Q450 623 360 639 Q271 623 262 532 Z" fill="#ffd29b" opacity=".92"/>
+              <path d="M290 451 L321 479 M258 486 L302 505 M430 451 L399 479 M462 486 L418 505 M282 592 L322 585 M438 592 L398 585" stroke="#2b2119" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+              <circle cx="318" cy="550" r="16" fill="#101820"/>
+              <circle cx="402" cy="550" r="16" fill="#101820"/>
+              <circle cx="312" cy="544" r="5" fill="#fff" opacity=".9"/>
+              <circle cx="396" cy="544" r="5" fill="#fff" opacity=".9"/>
+              <path d="M348 582 Q360 592 372 582" fill="none" stroke="#2b2119" stroke-width="5" stroke-linecap="round"/>
+              <path d="M360 568 L349 559 H371 Z" fill="#2b2119"/>
+              <path d="M283 628 Q245 646 227 690" stroke="#f1a34c" stroke-width="24" stroke-linecap="round"/>
+              <path d="M437 628 Q475 646 493 690" stroke="#f1a34c" stroke-width="24" stroke-linecap="round"/>
+              <path d="M232 688 H324 M396 688 H488" stroke="#ffd29b" stroke-width="22" stroke-linecap="round"/>
+              <rect x="292" y="642" width="136" height="91" rx="18" fill="#f4ac57" stroke="#2b2119" stroke-width="4"/>
+              <path d="M310 677 H410 M315 704 H399" stroke="#2b2119" stroke-width="5" stroke-linecap="round" opacity=".32"/>
+            </g>
+            <g data-layer="baseBody">
+              <g id="baseBodyArt">
+                <path class="suit" d="M302 494 L350 489 L370 655 L349 810 L282 810 L276 650 Z"/>
+                <path class="suit" d="M370 489 L423 494 L448 651 L438 810 L372 810 L353 655 Z"/>
+                <path class="plate" d="M278 802 L350 802 L348 850 L266 850 L254 831 Z"/>
+                <path class="plate" d="M371 802 L440 802 L460 833 L450 850 L373 850 Z"/>
+                <path class="seam" d="M295 612 L342 617 M382 617 L429 610 M310 704 L344 708 M380 708 L422 701"/>
+                <path class="suit" d="M282 277 Q360 245 439 281 L465 467 Q430 518 360 518 Q293 518 258 469 Z"/>
+                <path class="underplate" d="M298 289 L359 270 L422 291 L432 386 L390 425 L330 425 L288 386 Z"/>
+                <path class="seam" d="M360 281 L360 415 M299 334 L421 334 M319 431 L302 492 M403 431 L422 492"/>
+                <path class="suit" d="M273 289 Q238 297 219 345 L183 483 L226 497 L282 386 Z"/>
+                <path class="suit" d="M445 289 Q482 298 498 350 L536 477 L493 493 L438 387 Z"/>
+                <path class="plate" d="M180 470 L230 477 L238 521 L190 529 L169 502 Z"/>
+                <path class="plate" d="M489 472 L538 461 L551 495 L529 524 L482 518 Z"/>
+                <path class="dark" d="M309 485 Q360 501 414 485 L420 523 L302 523 Z"/>
+                <rect x="290" y="507" width="139" height="22" rx="6" fill="#29343d" stroke="#65727d" stroke-width="2"/>
+                <rect x="319" y="506" width="27" height="25" rx="3" fill="#0a1015" stroke="#81909a"/>
+                <rect x="375" y="506" width="27" height="25" rx="3" fill="#0a1015" stroke="#81909a"/>
+                <path d="M291 849 L351 849 L362 872 L338 889 L246 889 L246 866 Z" fill="#111920" stroke="#71808c" stroke-width="2"/>
+                <path d="M373 849 L449 849 L477 871 L468 889 L377 889 L363 871 Z" fill="#111920" stroke="#71808c" stroke-width="2"/>
+              </g>
+            </g>
+            <g data-layer="armor"></g>
+            <g data-layer="kitFront"></g>
+            <g data-layer="weaponBack"></g>
+            <g data-layer="hands">
+              <path d="M183 489 Q194 473 219 482 L238 503 L225 527 L195 526 L174 510 Z" fill="#121b22" stroke="#73818b" stroke-width="2"/>
+              <path d="M493 485 Q511 466 535 480 L549 501 L532 525 L501 520 L483 504 Z" fill="#121b22" stroke="#73818b" stroke-width="2"/>
+              <path class="seam" d="M187 491 L223 516 M501 487 L532 516"/>
+            </g>
+            <g data-layer="weaponFront"></g>
+            <g data-layer="head">
+              <path d="M308 175 Q323 119 360 111 Q406 116 420 173 L412 258 L360 282 L306 256 Z" fill="#151e26" stroke="#798791" stroke-width="3"/>
+              <path d="M319 163 Q357 130 404 164 L401 221 Q360 247 317 218 Z" fill="url(#charVisor)" stroke="currentColor" stroke-width="3"/>
+              <path d="M313 158 L329 126 L352 113 M407 160 L394 126 L371 113" class="seam"/>
+              <path d="M305 193 L292 205 L297 238 L310 246 M414 190 L429 203 L423 239 L411 248" class="plate"/>
+              <path d="M329 268 L344 291 L377 291 L392 266" fill="#0b1117" stroke="#66747e" stroke-width="2"/>
+            </g>
+            <g data-layer="targetPatch"></g>
+            <g data-layer="statusFront"></g>
+          </svg>
+        </section>
+
+        <aside class="slot-panel" aria-labelledby="slotTitle">
+          <header class="panel-head">
+            <div class="panel-kicker">DESK SETTING</div>
+            <h2 class="panel-title" id="slotTitle">현재 세팅</h2>
+            <p class="panel-hint">완성된 항목을 눌러 선택을 다시 바꿀 수 있습니다.</p>
+          </header>
+          <div class="slot-rack" id="slotRack"></div>
+        </aside>
+      </div>
+
+      <footer class="room-footer">
+        <button class="back-btn" id="backBtn" type="button">← 이전 세팅</button>
+        <span class="auto-note">선택 · 책상 반영 · 다음 항목 이동</span>
+      </footer>
+    </section>
+
+    <section class="result-step" id="resultStep" aria-labelledby="resultTitle">
+      <header class="mission-head">
+        <div>
+          <div class="eyebrow">DESK COMPLETE</div>
+          <h1 id="resultTitle" tabindex="-1">나의 수능 생존 데스크 완성</h1>
+          <p class="mission-copy">내가 고른 다섯 가지 선택이 하나의 책상 세팅으로 조합됐습니다.</p>
+        </div>
+        <button class="restart-btn" id="restartBtn" type="button">처음부터 다시 세팅</button>
+      </header>
+      <div class="result-shell">
+        <section class="result-hero" aria-label="완성된 캐릭터 결과">
+          <div class="result-badge">SURVIVAL DESK / ISSUED</div>
+          <div class="result-callsign" id="resultCallsign">MED-STABLE</div>
+          <div id="resultCharacterMount"></div>
+          <div class="leader armor"><b>RISK</b><span id="leaderArmor"></span></div>
+          <div class="leader weapon"><b>SUBJECT</b><span id="leaderWeapon"></span></div>
+          <div class="leader kit"><b>KIT</b><span id="leaderKit"></span></div>
+        </section>
+        <aside class="result-report">
+          <div class="result-kicker" id="resultTarget">MEDICAL TARGET</div>
+          <h2>이 캐릭터가<br>지금의 너를 보여줘.</h2>
+          <p class="result-copy" id="resultCopy"></p>
+          <div class="countermeasure"><b>COUNTERMEASURE ACTIVE</b><strong id="countermeasureName"></strong></div>
+          <div class="gear-summary" id="gearSummary"></div>
+          <div class="result-canvas-wrap"><canvas id="resultCanvas" width="1080" height="1920" aria-label="SNS 결과 카드 미리보기"></canvas></div>
+          <div class="result-actions">
+            <button class="primary" id="downloadBtn" type="button">스토리 카드 저장</button>
+            <button class="secondary" id="eventBtn" type="button">스토리 인증하기</button>
+          </div>
+          <p class="result-note">결과 확인은 인증 없이 가능합니다. 인증 참여 시 저장한 카드를 활용하세요.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <p id="liveStatus" class="sr-only" aria-live="polite"></p>
+
+  <div class="modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-card">
+      <header class="modal-head"><strong id="modalTitle">SNS 인증 이벤트 참여</strong><button class="modal-close" id="modalClose" type="button" aria-label="닫기">×</button></header>
+      <div class="modal-body">
+        <ol class="share-steps" id="modalDesc">
+          <li>스토리 카드를 저장해 인스타그램 스토리 또는 피드에 올립니다.</li>
+          <li>공개 계정 또는 확인 가능한 게시물로 인증합니다.</li>
+          <li>아래 정보를 남기면 참여 확인 안내를 받을 수 있습니다.</li>
+        </ol>
+        <div class="field"><label for="name">이름</label><input id="name" autocomplete="name" aria-describedby="formError" required></div>
+        <div class="field"><label for="grade">학년</label><select id="grade" aria-describedby="formError" required><option value="">선택</option><option>고3</option><option>N수</option></select></div>
+        <div class="field"><label for="phone">연락처</label><input id="phone" inputmode="numeric" autocomplete="tel" aria-describedby="formError" placeholder="숫자만 입력" required></div>
+        <label class="agree"><input id="agree" type="checkbox" aria-describedby="formError" required><span>이벤트 참여 확인을 위한 개인정보 수집 및 이용에 동의합니다. 실제 운영 시 보유 기간과 처리 방침 문구를 확정합니다.</span></label>
+        <div class="form-error" id="formError" role="alert"></div>
+        <button class="primary" id="submitEvent" type="button" style="width:100%">인증 참여 정보 남기기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stepOrder = ["target", "risk", "subject", "routine", "mental"];
+    const stepMeta = {
+      target: { slot: "TARGET CORE", kicker: "목표 좌표", title: "목표 계열을 선택해", hint: "결과 캐릭터의 기본 정체성과 색상이 결정됩니다.", short: "목표" },
+      risk: { slot: "RISK SIGNAL", kicker: "현재 위기", title: "지금 가장 위험한 신호는?", hint: "현재 점수를 가장 크게 흔드는 요인을 고릅니다.", short: "위기" },
+      subject: { slot: "SUBJECT NODE", kicker: "보강 과목", title: "먼저 강화할 과목 노드는?", hint: "가장 먼저 손봐야 할 과목/유형을 고릅니다.", short: "과목" },
+      routine: { slot: "ROUTINE MODULE", kicker: "학습 루틴", title: "장착할 학습 루틴은?", hint: "오늘부터 점수를 지킬 행동 루틴을 고릅니다.", short: "루틴" },
+      mental: { slot: "MENTAL COUNTER", kicker: "멘탈 대응", title: "마지막까지 버틸 대응 장치는?", hint: "시험 직전과 실전에서 흔들림을 막는 장치를 고릅니다.", short: "멘탈" }
+    };
+
+    const choices = {
+      target: [
+        { id: "medical", title: "의대", name: "MED CORE", desc: "전 과목 방어와 실수 최소화가 핵심인 루트", code: "TG-MED", accent: "#62b5ff" },
+        { id: "dental", title: "치대", name: "DEN CORE", desc: "고득점 유지력과 과목별 균형이 중요한 루트", code: "TG-DEN", accent: "#75d2dc" },
+        { id: "pharm", title: "약대", name: "PHR CORE", desc: "탐구·수학·영어의 안정적 누적 관리 루트", code: "TG-PHR", accent: "#a48cff" },
+        { id: "kmed", title: "한의대", name: "KMD CORE", desc: "국수탐 균형과 장기 루틴 유지력 루트", code: "TG-KMD", accent: "#e5ae62" },
+        { id: "vet", title: "수의대", name: "VET CORE", desc: "실전 점수 방어와 탐구 완성도 중심 루트", code: "TG-VET", accent: "#66c4a1" },
+        { id: "top", title: "상위권 대학", name: "TOP CORE", desc: "강점 극대화와 약점 손실 최소화 루트", code: "TG-TOP", accent: "#e7796d" }
+      ],
+      risk: [
+        { id: "score", title: "공부 시간은 긴데 점수가 안 오름", name: "OUTPUT GAP", desc: "투입량은 충분하지만 방법 점검이 필요한 상태", code: "RK-01" },
+        { id: "wrong", title: "오답이 쌓이기만 함", name: "ERROR STACK", desc: "틀린 이유가 다음 행동으로 연결되지 않는 상태", code: "RK-02" },
+        { id: "mock", title: "실모만 보면 점수가 흔들림", name: "MOCK SHAKE", desc: "평소 실력과 시험장 점수 사이에 간극이 있는 상태", code: "RK-03" },
+        { id: "routine", title: "계획은 있는데 실행이 무너짐", name: "PLAN DRIFT", desc: "할 일은 많은데 하루가 끝나면 남는 게 적은 상태", code: "RK-04" },
+        { id: "sleep", title: "생활 리듬이 자주 깨짐", name: "RHYTHM ALERT", desc: "수면, 식사, 휴식, 집중 시간이 일정하지 않은 상태", code: "RK-05" },
+        { id: "mental", title: "멘탈이 점수보다 먼저 흔들림", name: "NOISE CUT", desc: "불안, 압박, 비교, 피로가 집중력을 갉아먹는 상태", code: "RK-06" }
+      ],
+      subject: [
+        { id: "kor", title: "국어 독서", name: "TEXT SPLIT", desc: "지문 구조, 정보량, 시간 압박에서 흔들리는 타입", code: "SN-01" },
+        { id: "math", title: "수학 조건 해석", name: "CONDITION MAP", desc: "문제를 보고 어떤 개념을 꺼내야 할지 늦는 타입", code: "SN-02" },
+        { id: "eng", title: "영어 구문/빈칸", name: "LOGIC BRIDGE", desc: "문장 구조와 논리 흐름에서 흔들리는 타입", code: "SN-03" },
+        { id: "sci", title: "탐구 자료 해석", name: "DATA CORE", desc: "개념을 자료와 조건으로 바꾸는 힘이 부족한 타입", code: "SN-04" },
+        { id: "mistake", title: "실수/검토", name: "MISS CHECK", desc: "아는 문제를 놓치거나 마지막 검토가 불안한 타입", code: "SN-05" },
+        { id: "operation", title: "시험 운영", name: "TIME ORDER", desc: "순서, 손절 기준, 마킹 루틴이 흔들리는 타입", code: "SN-06" }
+      ],
+      routine: [
+        { id: "steady", title: "3분 개념 복구", name: "RECALL 3", desc: "해설 전에 먼저 스스로 개념을 떠올리는 루틴", code: "RT-01" },
+        { id: "burst", title: "시간 제한 훈련", name: "TIME BOX", desc: "최대 풀이 시간과 버릴 문제 기준을 정하는 루틴", code: "RT-02" },
+        { id: "late", title: "컨디션 고정 루틴", name: "FIXED RHYTHM", desc: "수면, 식사, 휴식, 집중 시간대를 맞추는 루틴", code: "RT-03" },
+        { id: "planner", title: "하루 마감 리셋", name: "DAILY CLOSE", desc: "완료 과제와 다음 행동을 기준으로 하루를 닫는 루틴", code: "RT-04" },
+        { id: "review", title: "오답 원인 태깅", name: "ERROR TAG", desc: "계산, 개념, 조건, 시간 압박을 분리해 기록하는 루틴", code: "RT-05" },
+        { id: "sim", title: "시험장 시뮬레이션", name: "FIELD SIM", desc: "수능 순서, 쉬는 시간, OMR, 전환까지 연습하는 루틴", code: "RT-06" }
+      ],
+      mental: [
+        { id: "compare", title: "비교 차단", name: "SIGNAL MUTE", desc: "친구, 커뮤니티, 등급컷 신호를 잠시 끊는 장치", code: "FX-01" },
+        { id: "drop", title: "점수 집착 완화", name: "REBOOT", desc: "실모 점수에 기분과 자신감이 묶이지 않게 하는 장치", code: "FX-02" },
+        { id: "pressure", title: "압박감 해제", name: "PRESSURE RELEASE", desc: "큰 목표를 오늘의 행동 단위로 낮추는 장치", code: "FX-03" },
+        { id: "mistake", title: "실수 복구", name: "STABILIZER", desc: "한 문제의 실수가 다음 문제로 번지지 않게 하는 장치", code: "FX-04" },
+        { id: "unknown", title: "시간 공포 제어", name: "SCAN", desc: "시계를 보는 순간 급해지는 판단을 늦추는 장치", code: "FX-05" },
+        { id: "tired", title: "집중 재부팅", name: "RECOVERY CHARGE", desc: "멍함, 피로, 잡생각에서 다시 몰입으로 돌아오는 장치", code: "FX-06" }
+      ]
+    };
+    const state = {};
+    let current = 0;
+    let autoTimer = null;
+    let lastModalTrigger = null;
+    let lastEquipAnnouncement = "";
+    let cardReadyPromise = Promise.resolve();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const characterSvg = document.getElementById("characterSvg");
+    const inventoryGrid = document.getElementById("inventoryGrid");
+    const skillTree = document.getElementById("skillTree");
+    const resultStep = document.getElementById("resultStep");
+    const equipScreen = document.getElementById("equipScreen");
+    const liveStatus = document.getElementById("liveStatus");
+
+    function itemFor(key, id) {
+      return choices[key].find((item) => item.id === id);
+    }
+
+    function thumbSvg(key, index) {
+      const shapes = [
+        '<path d="M28 66 L58 20 L88 66 L58 54 Z"/><circle cx="58" cy="44" r="10"/>',
+        '<circle cx="58" cy="44" r="25"/><path d="M58 16 V72 M30 44 H86"/>',
+        '<path d="M24 62 L38 26 L72 18 L92 46 L74 70 L42 72 Z"/><path d="M39 43 H79"/>',
+        '<rect x="27" y="20" width="62" height="49" rx="8"/><path d="M39 32 H77 M39 44 H68 M39 56 H81"/>',
+        '<path d="M25 62 L91 24 M37 70 L96 36"/><circle cx="54" cy="47" r="12"/>',
+        '<circle cx="58" cy="45" r="27"/><path d="M58 18 L68 42 L91 45 L68 50 L58 72 L49 50 L25 45 L49 41 Z"/>'
+      ];
+      const symbol = shapes[index % shapes.length];
+      return `<svg viewBox="0 0 116 88" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".86">${symbol}</g><path d="M8 76 H108" stroke="currentColor" stroke-opacity=".25"/><text x="9" y="14" fill="currentColor" opacity=".45" font-size="7" font-family="monospace">${stepMeta[key].slot}-${String(index + 1).padStart(2, "0")}</text></svg>`;
+    }
+
+    function renderProgress() {
+      const rail = document.getElementById("progressRail");
+      rail.innerHTML = stepOrder.map((key, index) => {
+        const status = index === current ? "current" : state[key] ? "complete" : "";
+        return `<button type="button" class="progress-step ${status}" data-index="${index}" ${index > current && !state[key] ? 'aria-disabled="true"' : ""}><b>0${index + 1}</b><span data-short="${stepMeta[key].short}">${stepMeta[key].slot}</span></button>`;
+      }).join("");
+      rail.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const index = Number(button.dataset.index);
+          if (index <= current || state[stepOrder[index]]) showStep(index, true);
+        });
+      });
+      document.getElementById("loadoutIndex").textContent = `${String(current + 1).padStart(2, "0")}/05`;
+    }
+
+    function renderSkillTree() {
+      skillTree.innerHTML = stepOrder.map((key, tierIndex) => {
+        const meta = stepMeta[key];
+        const selectedId = state[key];
+        const isCurrent = tierIndex === current;
+        const isLocked = tierIndex > current && !selectedId;
+        const status = isCurrent ? "current" : selectedId ? "complete" : "locked";
+        const nodes = choices[key].map((item) => {
+          const isSelected = selectedId === item.id;
+          const disabled = !isCurrent && !isSelected;
+          return `<button type="button" class="skill-node" data-key="${key}" data-id="${item.id}" aria-pressed="${isSelected}" ${disabled ? "disabled" : ""}>
+            <span class="node-code">${item.code}</span>
+            <span class="node-title">${item.title}</span>
+            <span class="node-desc">${isSelected || isCurrent ? item.desc : "LOCKED"}</span>
+          </button>`;
+        }).join("");
+        return `<section class="tree-tier ${status}" aria-label="${meta.slot}">
+          <div class="tier-meta">
+            <span class="tier-count">${String(tierIndex + 1).padStart(2, "0")} / 05</span>
+            <span class="tier-name">${meta.slot}</span>
+            <span class="tier-kicker">${isLocked ? "다음 루트를 연결하면 열립니다" : meta.kicker}</span>
+          </div>
+          <div class="tree-options">${nodes}</div>
+        </section>`;
+      }).join("");
+      skillTree.querySelectorAll(".skill-node:not(:disabled)").forEach((button) => {
+        button.addEventListener("click", () => {
+          const index = stepOrder.indexOf(button.dataset.key);
+          if (index !== current) showStep(index, true);
+          else equipChoice(button.dataset.key, button.dataset.id);
+        });
+      });
+    }
+
+    function renderInventory(key) {
+      const meta = stepMeta[key];
+      document.getElementById("inventoryKicker").textContent = meta.kicker;
+      document.getElementById("inventoryTitle").textContent = meta.title;
+      document.getElementById("inventoryHint").textContent = meta.hint;
+      inventoryGrid.innerHTML = choices[key].map((item, index) => `
+        <button type="button" class="inventory-card" data-key="${key}" data-id="${item.id}" aria-pressed="${state[key] === item.id}">
+          <span class="item-code">${item.code}</span>
+          <span class="item-visual">${thumbSvg(key, index)}</span>
+          <span class="item-copy"><strong>${item.title}</strong><small>${item.name}</small><em>${item.desc}</em></span>
+        </button>
+      `).join("");
+      inventoryGrid.querySelectorAll(".inventory-card").forEach((button) => {
+        button.addEventListener("click", () => equipChoice(key, button.dataset.id));
+      });
+      renderSkillTree();
+    }
+
+    function targetPatchSvg(id) {
+      if (!id) return "";
+      const label = { medical: "MED", dental: "DEN", pharm: "PHR", kmed: "KMD", vet: "VET", top: "TOP" }[id];
+      const glyph = { medical: "+", dental: "◇", pharm: "Rx", kmed: "○", vet: "V", top: "▲" }[id];
+      return `<g data-item="${id}" color="currentColor">
+        <rect x="304" y="680" width="112" height="39" rx="9" fill="#101820" stroke="currentColor" stroke-width="3"/>
+        <text x="335" y="706" text-anchor="middle" fill="currentColor" font-size="18" font-weight="900" font-family="monospace">${glyph}</text>
+        <text x="382" y="706" text-anchor="middle" fill="#edf4f8" font-size="16" font-weight="900" font-family="monospace">${label}</text>
+        <path d="M292 721 H428" stroke="currentColor" stroke-width="3" opacity=".45"/>
+      </g>`;
+    }
+
+    function armorSvg(id) {
+      if (!id) return "";
+      const variants = {
+        score: ["점수", "#f1b45b", "M98 202 L123 185 L148 202 L148 248 L98 248 Z"],
+        wrong: ["오답", "#e56b61", "M101 193 H151 V252 H101 Z"],
+        mock: ["실모", "#75d2dc", "M97 202 Q126 176 155 202 V250 H97 Z"],
+        routine: ["복구", "#66c4a1", "M99 194 H153 L142 253 H88 Z"],
+        sleep: ["수면", "#a48cff", "M100 209 Q126 181 154 209 Q144 250 101 250 Z"],
+        mental: ["멘탈", "#62b5ff", "M126 185 L159 211 L146 254 H106 L93 211 Z"]
+      };
+      const [label, fill, shape] = variants[id];
+      return `<g data-item="${id}">
+        <path d="${shape}" fill="${fill}" stroke="#f4e5c6" stroke-width="3"/>
+        <path d="M108 216 H140 M108 230 H134" stroke="#1a2126" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        <text x="126" y="278" text-anchor="middle" fill="#edf4f8" font-size="18" font-weight="900">${label}</text>
+        <path d="M155 248 C196 291 219 328 235 390" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 10" opacity=".5"/>
+      </g>`;
+    }
+
+    function kitBackSvg(id) {
+      if (!id) return "";
+      const variants = {
+        steady: '<rect x="470" y="522" width="104" height="134" rx="10"/><path d="M490 548 H554 M490 579 H548 M490 610 H560"/>',
+        burst: '<path d="M488 520 H544 L558 648 H474 Z"/><path d="M499 500 H533 L540 520 H492 Z"/>',
+        late: '<circle cx="522" cy="584" r="55"/><path d="M522 546 V584 L548 601"/>',
+        planner: '<rect x="468" y="528" width="118" height="94" rx="8"/><path d="M491 554 H563 M491 582 H550 M491 610 H568"/>',
+        review: '<rect x="472" y="531" width="112" height="88" rx="6"/><path d="M492 555 H562 M492 581 H554 M492 607 H570"/><path d="M500 619 V650 H556 V619"/>',
+        sim: '<rect x="484" y="522" width="80" height="128" rx="34"/><circle cx="524" cy="578" r="28"/><path d="M524 558 V578 L542 589"/>'
+      };
+      return `<g data-item="${id}" color="currentColor" fill="#121c23" stroke="#92a2ad" stroke-width="3">
+        ${variants[id]}
+        <path d="M464 666 H591" stroke="currentColor" stroke-width="4" opacity=".62"/>
+      </g>`;
+    }
+
+    function kitFrontSvg(id) {
+      if (!id) return "";
+      const variants = {
+        steady: '<text x="522" y="706" text-anchor="middle">PLAN</text>',
+        burst: '<text x="522" y="706" text-anchor="middle">WATER</text>',
+        late: '<text x="522" y="706" text-anchor="middle">ALARM</text>',
+        planner: '<text x="522" y="706" text-anchor="middle">TODAY</text>',
+        review: '<text x="522" y="706" text-anchor="middle">REVIEW</text>',
+        sim: '<text x="522" y="706" text-anchor="middle">TIMER</text>'
+      };
+      return `<g data-item="${id}" color="currentColor" fill="currentColor" font-size="18" font-weight="900" font-family="monospace" opacity=".92">${variants[id]}</g>`;
+    }
+
+    function weaponBackSvg(id) {
+      if (!id) return "";
+      return `<g data-item="${id}" opacity=".5"><path d="M186 608 H324" stroke="#02070b" stroke-width="19" stroke-linecap="round"/></g>`;
+    }
+
+    function weaponSvg(id) {
+      if (!id) return "";
+      const variants = {
+        kor: '<rect x="175" y="555" width="118" height="92" rx="8"/><path d="M196 582 H272 M196 609 H258"/><path d="M301 552 L318 544 L322 638 L305 644 Z"/>',
+        math: '<rect x="174" y="560" width="124" height="86" rx="8"/><path d="M198 588 H272 M198 618 H246"/><path d="M312 552 L342 620 M342 552 L312 620"/>',
+        eng: '<rect x="178" y="558" width="128" height="90" rx="8"/><path d="M198 586 H282 M198 612 H266"/><text x="239" y="642" text-anchor="middle" font-size="22">A</text>',
+        sci: '<rect x="174" y="558" width="124" height="90" rx="8"/><circle cx="237" cy="603" r="28"/><path d="M209 603 H265 M237 575 V631"/>',
+        mistake: '<rect x="178" y="558" width="124" height="90" rx="8"/><path d="M199 584 H279 M199 611 H268"/><path d="M318 552 L336 570 L301 641 L282 640 Z"/>',
+        operation: '<rect x="176" y="558" width="128" height="90" rx="8"/><path d="M196 586 H281 M196 613 H257"/><circle cx="326" cy="602" r="31"/><path d="M326 580 V602 L345 612"/>'
+      };
+      return `<g data-item="${id}" color="currentColor">
+        <g fill="#f7f0df" stroke="#2a343a" stroke-width="4" stroke-linejoin="round">${variants[id]}</g>
+        <path d="M188 662 H335" stroke="currentColor" stroke-width="5" opacity=".76"/>
+      </g>`;
+    }
+
+    function statusBackSvg(id) {
+      if (!id) return "";
+      const dash = { compare: "3 15", drop: "20 8", pressure: "2 6", mistake: "34 10", unknown: "7 11", tired: "1 9" }[id];
+      return `<g data-item="${id}" color="currentColor" opacity=".72">
+        <ellipse cx="360" cy="548" rx="260" ry="176" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="${dash}"/>
+        <ellipse cx="360" cy="548" rx="212" ry="136" fill="url(#charGlow)" opacity=".3"/>
+      </g>`;
+    }
+
+    function statusFrontSvg(id) {
+      if (!id) return "";
+      const label = itemFor("mental", id).name;
+      const marks = {
+        compare: '<path d="M119 342 H188 M532 342 H601"/><path d="M143 330 L119 342 L143 354 M577 330 L601 342 L577 354"/>',
+        drop: '<path d="M126 420 C177 370 202 461 246 411 M474 411 C518 461 543 370 594 420"/>',
+        pressure: '<path d="M139 321 L178 360 L139 399 M581 321 L542 360 L581 399"/>',
+        mistake: '<circle cx="360" cy="430" r="278"/><path d="M346 139 H374 M346 721 H374 M69 416 V444 M651 416 V444"/>',
+        unknown: '<path d="M111 432 Q176 366 237 425 M609 432 Q544 366 483 425"/><circle cx="360" cy="431" r="248" stroke-dasharray="5 18"/>',
+        tired: '<path d="M121 370 H171 M549 370 H599 M105 430 H161 M559 430 H615 M121 490 H171 M549 490 H599"/>'
+      };
+      return `<g data-item="${id}" color="currentColor">
+        <g fill="none" stroke="currentColor" stroke-width="3" opacity=".78" filter="url(#softGlow)" transform="translate(0 90)">${marks[id]}</g>
+        <rect x="238" y="904" width="244" height="28" rx="14" fill="#061019" stroke="currentColor"/>
+        <text x="360" y="923" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" font-family="monospace">${label} MODE</text>
+      </g>`;
+    }
+
+    function renderCharacter(nextState = state) {
+      const accent = itemFor("target", nextState.target)?.accent || "#62b5ff";
+      document.documentElement.style.setProperty("--accent", accent);
+      characterSvg.style.color = accent;
+      characterSvg.querySelector('[data-layer="targetPatch"]').innerHTML = targetPatchSvg(nextState.target);
+      characterSvg.querySelector('[data-layer="armor"]').innerHTML = armorSvg(nextState.risk);
+      characterSvg.querySelector('[data-layer="kitBack"]').innerHTML = kitBackSvg(nextState.routine);
+      characterSvg.querySelector('[data-layer="kitFront"]').innerHTML = kitFrontSvg(nextState.routine);
+      characterSvg.querySelector('[data-layer="weaponBack"]').innerHTML = weaponBackSvg(nextState.subject);
+      characterSvg.querySelector('[data-layer="weaponFront"]').innerHTML = weaponSvg(nextState.subject);
+      characterSvg.querySelector('[data-layer="statusBack"]').innerHTML = statusBackSvg(nextState.mental);
+      characterSvg.querySelector('[data-layer="statusFront"]').innerHTML = statusFrontSvg(nextState.mental);
+      const filled = stepOrder.filter((key) => nextState[key]).length;
+      document.getElementById("bayStatus").textContent = filled ? `${filled}개 세팅 반영 완료` : "기본 책상 준비";
+    }
+
+    function renderSlots() {
+      const rack = document.getElementById("slotRack");
+      rack.innerHTML = stepOrder.map((key, index) => {
+        const item = itemFor(key, state[key]);
+        const disabled = !item && index > current;
+        return `<button type="button" class="slot-card" data-slot="${key}" data-filled="${Boolean(item)}" ${disabled ? "disabled" : ""}><span class="slot-icon">0${index + 1}</span><span><span class="slot-type">${stepMeta[key].slot}</span><span class="slot-name">${item ? item.name : "미장착"}</span></span></button>`;
+      }).join("");
+      rack.querySelectorAll(".slot-card").forEach((button) => button.addEventListener("click", () => showStep(stepOrder.indexOf(button.dataset.slot), true)));
+    }
+
+    function announceEquipped(key, id) {
+      const item = itemFor(key, id);
+      lastEquipAnnouncement = `${item.name} 반영 완료.`;
+      liveStatus.textContent = `${lastEquipAnnouncement} ${stepMeta[key].slot} 항목이 갱신되었습니다.`;
+    }
+
+    function equipChoice(key, id) {
+      window.clearTimeout(autoTimer);
+      state[key] = id;
+      inventoryGrid.querySelectorAll(".inventory-card").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.id === id)));
+      renderCharacter();
+      renderSlots();
+      renderProgress();
+      renderSkillTree();
+      announceEquipped(key, id);
+      characterSvg.classList.remove("equip-flash");
+      skillTree.classList.remove("skill-flash");
+      void characterSvg.getBoundingClientRect();
+      characterSvg.classList.add("equip-flash");
+      skillTree.classList.add("skill-flash");
+      autoTimer = window.setTimeout(() => {
+        if (current < stepOrder.length - 1) showStep(current + 1, true);
+        else showResult();
+      }, reduceMotion ? 0 : 420);
+    }
+
+    function showStep(index, shouldFocus = false) {
+      window.clearTimeout(autoTimer);
+      current = Math.max(0, Math.min(index, stepOrder.length - 1));
+      equipScreen.hidden = false;
+      resultStep.classList.remove("active");
+      renderInventory(stepOrder[current]);
+      renderCharacter();
+      renderSlots();
+      renderProgress();
+      document.getElementById("backBtn").disabled = current === 0;
+      if (shouldFocus) {
+        skillTree.querySelector(".tree-tier.current .skill-node:not(:disabled)")?.focus();
+        liveStatus.textContent = `${lastEquipAnnouncement} ${current + 1}단계. ${stepMeta[stepOrder[current]].title}`.trim();
+        lastEquipAnnouncement = "";
+      }
+    }
+
+    function makeCallsign() {
+      const a = { medical: "MED", dental: "DEN", pharm: "PHR", kmed: "KMD", vet: "VET", top: "TOP" }[state.target];
+      const b = { score: "STABLE", wrong: "RECALL", mock: "FIELD", routine: "RESET", sleep: "RECOVER", mental: "CALM" }[state.risk];
+      return `${a}-${b}`;
+    }
+
+    function cloneCharacter() {
+      const clone = characterSvg.cloneNode(true);
+      clone.id = "resultCharacterSvg";
+      clone.removeAttribute("aria-labelledby");
+      clone.setAttribute("aria-label", "완성된 나의 수능 생존 데스크 캐릭터");
+      clone.querySelectorAll('[data-layer="baseBody"], [data-layer="hands"], [data-layer="head"]').forEach((layer) => {
+        layer.setAttribute("display", "none");
+      });
+      return clone;
+    }
+
+    function showResult() {
+      const target = itemFor("target", state.target);
+      const armor = itemFor("risk", state.risk);
+      const weapon = itemFor("subject", state.subject);
+      const kit = itemFor("routine", state.routine);
+      const effect = itemFor("mental", state.mental);
+      equipScreen.hidden = true;
+      resultStep.classList.add("active");
+      document.getElementById("resultCallsign").textContent = makeCallsign();
+      document.getElementById("resultTarget").textContent = `${target.title} TARGET / ${target.code}`;
+      document.getElementById("resultCopy").textContent = `${target.desc}. ${weapon.title}에서 점수를 지키고, 현재 가장 큰 위험인 ‘${armor.title}’을 오래 끌지 않기 위한 책상 세팅입니다. 캐릭터 주변에 놓인 도구처럼 오늘의 루틴에서도 한 가지씩 실제 행동으로 사용하세요.`;
+      document.getElementById("countermeasureName").textContent = `${effect.name} — ${effect.desc}`;
+      document.getElementById("leaderArmor").textContent = armor.name;
+      document.getElementById("leaderWeapon").textContent = weapon.name;
+      document.getElementById("leaderKit").textContent = kit.name;
+      document.getElementById("gearSummary").innerHTML = [
+        ["TOOL", weapon.name, weapon.desc], ["RISK", armor.name, armor.desc], ["ROUTINE", kit.name, kit.desc], ["MOOD", effect.name, effect.desc]
+      ].map(([type, name, desc]) => `<div class="gear-row"><b>${type}</b><span><strong>${name}</strong><small>${desc}</small></span></div>`).join("");
+      const mount = document.getElementById("resultCharacterMount");
+      mount.replaceChildren(cloneCharacter());
+      cardReadyPromise = drawCard({ target, armor, weapon, kit, effect, callsign: makeCallsign() });
+      const resultTitle = document.getElementById("resultTitle");
+      resultTitle.focus();
+      liveStatus.textContent = `${lastEquipAnnouncement} 세팅 완료. 나의 수능 생존 캐릭터 결과가 표시되었습니다.`.trim();
+      lastEquipAnnouncement = "";
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+
+    async function svgToImage(svg) {
+      svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      const source = new XMLSerializer().serializeToString(svg);
+      const url = URL.createObjectURL(new Blob([source], { type: "image/svg+xml;charset=utf-8" }));
+      try {
+        return await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = reject;
+          image.src = url;
+        });
+      } finally {
+        window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      }
+    }
+
+    function roundedRect(ctx, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + width, y, x + width, y + height, r);
+      ctx.arcTo(x + width, y + height, x, y + height, r);
+      ctx.arcTo(x, y + height, x, y, r);
+      ctx.arcTo(x, y, x + width, y, r);
+      ctx.closePath();
+    }
+
+    function drawCardLabel(ctx, { x, y, width, type, name, anchorX, anchorY, accent, side }) {
+      const edgeX = side === "right" ? x : x + width;
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(anchorX, anchorY);
+      ctx.lineTo(edgeX, y + 52);
+      ctx.stroke();
+      roundedRect(ctx, x, y, width, 104, 7);
+      ctx.fillStyle = "rgba(5,13,20,.9)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(181,205,224,.24)";
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.font = "800 19px monospace";
+      ctx.fillText(type, x + 18, y + 34);
+      ctx.fillStyle = "#edf4f8";
+      ctx.font = "800 25px sans-serif";
+      const shortName = name.length > 13 ? `${name.slice(0, 13)}…` : name;
+      ctx.fillText(shortName, x + 18, y + 75);
+    }
+
+    async function drawCard(result) {
+      const canvas = document.getElementById("resultCanvas");
+      const ctx = canvas.getContext("2d");
+      const accent = result.target.accent;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#071018";
+      ctx.fillRect(0, 0, 1080, 1920);
+      const glow = ctx.createRadialGradient(540, 760, 120, 540, 760, 720);
+      glow.addColorStop(0, `${accent}38`);
+      glow.addColorStop(1, "rgba(7,16,24,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 1080, 1550);
+      ctx.strokeStyle = "rgba(180,205,224,.11)";
+      ctx.lineWidth = 1;
+      for (let x = 60; x < 1080; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
+      for (let y = 70; y < 1920; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+      ctx.fillStyle = accent;
+      ctx.font = "800 26px monospace";
+      ctx.fillText("SURVIVAL DESK / ISSUED", 70, 86);
+      ctx.fillStyle = "#edf4f8";
+      ctx.font = "900 72px sans-serif";
+      ctx.fillText(result.callsign, 68, 170);
+      ctx.fillStyle = "rgba(237,244,248,.66)";
+      ctx.font = "700 29px sans-serif";
+      ctx.fillText(`${result.target.title} TARGET · 2026 DESK SET`, 70, 222);
+      const image = await svgToImage(cloneCharacter());
+      ctx.drawImage(image, 20, 190, 1040, 1380);
+      drawCardLabel(ctx, { x: 45, y: 560, width: 288, type: "RISK", name: result.armor.name, anchorX: 418, anchorY: 675, accent, side: "left" });
+      drawCardLabel(ctx, { x: 747, y: 700, width: 288, type: "TOOL", name: result.weapon.name, anchorX: 642, anchorY: 790, accent, side: "right" });
+      drawCardLabel(ctx, { x: 45, y: 1125, width: 288, type: "KIT", name: result.kit.name, anchorX: 405, anchorY: 1100, accent, side: "left" });
+      roundedRect(ctx, 66, 1570, 948, 126, 8);
+      ctx.fillStyle = "rgba(242,169,59,.075)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(242,169,59,.45)";
+      ctx.stroke();
+      ctx.fillStyle = "#f2a93b";
+      ctx.font = "800 21px monospace";
+      ctx.fillText("COUNTERMEASURE ACTIVE", 92, 1612);
+      ctx.fillStyle = "#edf4f8";
+      ctx.font = "900 37px sans-serif";
+      ctx.fillText(result.effect.name, 92, 1663);
+      ctx.fillStyle = accent;
+      ctx.font = "800 19px monospace";
+      ctx.fillText("FINAL ROUTINE", 92, 1748);
+      ctx.fillStyle = "#edf4f8";
+      ctx.font = "800 29px sans-serif";
+      ctx.fillText(result.effect.desc, 92, 1792);
+      ctx.strokeStyle = "rgba(181,205,224,.24)";
+      ctx.beginPath(); ctx.moveTo(66, 1835); ctx.lineTo(1014, 1835); ctx.stroke();
+      ctx.fillStyle = "rgba(237,244,248,.66)";
+      ctx.font = "700 24px sans-serif";
+      ctx.fillText("강남하이퍼 의대관", 67, 1882);
+      ctx.textAlign = "right";
+      ctx.fillText("결과 카드 저장 · SNS 인증", 1013, 1882);
+      ctx.textAlign = "left";
+    }
+
+    document.getElementById("backBtn").addEventListener("click", () => showStep(current - 1));
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      window.clearTimeout(autoTimer);
+      autoTimer = null;
+      stepOrder.forEach((key) => delete state[key]);
+      current = 0;
+      lastEquipAnnouncement = "";
+      showStep(0, true);
+      liveStatus.textContent = "생존 세팅이 초기화되었습니다. 1단계. 목표 계열을 선택해";
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+    document.getElementById("downloadBtn").addEventListener("click", async () => {
+      await cardReadyPromise;
+      const resultCanvas = document.getElementById("resultCanvas");
+      const blob = await new Promise((resolve, reject) => {
+        resultCanvas.toBlob((value) => {
+          if (value) resolve(value);
+          else reject(new Error("PNG 생성 실패"));
+        }, "image/png");
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.download = `수능_생존_캐릭터_${makeCallsign()}.png`;
+      link.href = url;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const eventButton = document.getElementById("eventBtn");
+      eventButton.classList.remove("secondary");
+      eventButton.classList.add("primary");
+      document.getElementById("downloadBtn").classList.remove("primary");
+      document.getElementById("downloadBtn").classList.add("secondary");
+      eventButton.focus();
+    });
+
+    const eventModal = document.getElementById("eventModal");
+    const modalClose = document.getElementById("modalClose");
+    function openModal(trigger) {
+      lastModalTrigger = trigger;
+      eventModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      modalClose.focus();
+    }
+    function closeModal() {
+      eventModal.classList.remove("open");
+      document.body.style.overflow = "";
+      lastModalTrigger?.focus();
+    }
+    document.getElementById("eventBtn").addEventListener("click", (event) => openModal(event.currentTarget));
+    modalClose.addEventListener("click", closeModal);
+    eventModal.addEventListener("click", (event) => { if (event.target === eventModal) closeModal(); });
+    eventModal.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeModal();
+      if (event.key === "Tab") {
+        const focusable = Array.from(eventModal.querySelectorAll('button, input, select, [href], [tabindex]:not([tabindex="-1"])')).filter((element) => !element.disabled);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    document.getElementById("submitEvent").addEventListener("click", () => {
+      const name = document.getElementById("name");
+      const grade = document.getElementById("grade");
+      const phone = document.getElementById("phone");
+      const agree = document.getElementById("agree");
+      const error = document.getElementById("formError");
+      [name, grade, phone, agree].forEach((field) => field.removeAttribute("aria-invalid"));
+      const invalid = !name.value.trim() ? name : !grade.value ? grade : !/^\d{9,11}$/.test(phone.value.replace(/\D/g, "")) ? phone : !agree.checked ? agree : null;
+      if (invalid) {
+        invalid.setAttribute("aria-invalid", "true");
+        error.textContent = "이름, 학년, 연락처와 동의 여부를 확인해 주세요.";
+        invalid.focus();
+        return;
+      }
+      error.style.color = "#66c4a1";
+      error.textContent = "시안에서는 서버 전송 없이 참여 완료 화면만 확인합니다.";
+    });
+
+    renderCharacter();
+    renderSlots();
+    showStep(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2028-2030 학년별(고2·고1·중3) 대입 진로·융합선택 전수 인텔리전스 | K-Study</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #080d1a;
+      color: #f1f5f9;
+      word-break: keep-all;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #111827;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 3px;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen custom-scroll antialiased selection:bg-indigo-500 selection:text-white pb-16">
+
+  <!-- 네비게이션 헤더 -->
+  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur-md px-4 lg:px-8 py-4 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <i data-lucide="layers" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">2022 개정 교육과정 완벽 분석</span>
+            <span class="text-xs text-slate-400">K-Study 입시데이터연구소</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">2028-2030 학년별(고2·고1·중3) 진로·융합선택 전수 인텔리전스</h1>
+        </div>
+      </div>
+      
+      <!-- 학년 퀵 전환 탭 -->
+      <div class="flex items-center p-1 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold w-full md:w-auto">
+        <button id="btn-g11" onclick="switchGradeTab('g11')" class="grade-tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 transition-all">
+          현 고2 (2028 대입)
+        </button>
+        <button id="btn-g10" onclick="switchGradeTab('g10')" class="grade-tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-lg text-slate-400 hover:text-white transition-all">
+          현 고1 (2029 대입)
+        </button>
+        <button id="btn-g9" onclick="switchGradeTab('g9')" class="grade-tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-lg text-slate-400 hover:text-white transition-all">
+          현 중3 (2030 대입)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-8">
+
+    <!-- ========================================== -->
+    <!-- [SECTION 1] 현 고2 (2028 대입) 실전 수시 셈법 -->
+    <!-- ========================================== -->
+    <div id="view-g11" class="space-y-8">
+      <!-- 상단 브리프 -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-indigo-500">
+        <div class="flex items-center gap-2 text-xs font-bold text-indigo-400 mb-1.5">
+          <i data-lucide="crosshair" class="w-4 h-4"></i> 현 고2 (2028학년도 대입 / 2008년생) 실전 수시 전투 모드
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">"대학별 융합선택 정량 셈법과 교과 서류평가(20~40%) 역전 극대화"</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
+          내신 5등급제 전환으로 1등급 누적이 4%에서 10%로 늘어났습니다. 이로 인해 교과전형에서 단순 1등급은 더 이상 합격을 보장하지 못합니다. 
+          대학들은 등급이 나오지 않는 사회·과학 융합선택(절대평가 성취도)을 <strong>아예 제외</strong>하거나, <strong>A=1등급으로 인정</strong>하거나, <strong>서류 정성평가 20~40%</strong>를 결합해 학생을 골라냅니다. 대학별 유불리 공식을 꿰뚫고 3학년 융합선택 세특을 최고 수준으로 마무리지어야 합니다.
+        </p>
+      </div>
+
+      <!-- 20개 대학 정량 셈법 매트릭스 테이블 -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="table" class="w-5 h-5 text-indigo-400"></i>
+              상위 15개대 및 의학계열 20개 대학 정량 셈법 & 서류 비중 전수 비교표
+            </h3>
+            <p class="text-xs text-slate-400">2028학년도 대입전형시행계획 예고안 및 대학별 공식 발표 기준</p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">전수 20개 대학</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800 custom-scroll">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900/90 text-slate-300 border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-3.5 font-bold min-w-[90px]">대학명</th>
+                <th class="py-3 px-3.5 font-bold min-w-[140px]">대표 전형</th>
+                <th class="py-3 px-3.5 font-bold min-w-[130px]">전형 구성비율</th>
+                <th class="py-3 px-3.5 font-bold min-w-[150px]">진로선택 반영</th>
+                <th class="py-3 px-3.5 font-bold min-w-[170px]">융합선택(절대평가) 반영</th>
+                <th class="py-3 px-3.5 font-bold min-w-[120px]">수능최저학력기준</th>
+                <th class="py-3 px-3.5 font-bold min-w-[200px]">실전 합격 전략</th>
+              </tr>
+            </thead>
+            <tbody id="quant-table-body" class="divide-y divide-slate-800/60 text-slate-300">
+              <!-- JS로 20개 대학 데이터 동적 바인딩 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3학년 1학기 융합선택 세특 10대 추천 주제 -->
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+            현 고2 수시 서류평가 역전용 융합선택 세특 10대 추천 탐구 주제
+          </h3>
+          <p class="text-xs text-slate-400">사정관의 눈을 사로잡는 전공 연계 심화 수치 모델링 및 최신 논문 결합 주제</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" id="setek-grid">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- [SECTION 2] 현 고1 (2029 대입) 3개년 테크트리 -->
+    <!-- ========================================== -->
+    <div id="view-g10" class="space-y-8 hidden">
+      <!-- 상단 브리프 -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-cyan-500">
+        <div class="flex items-center gap-2 text-xs font-bold text-cyan-400 mb-1.5">
+          <i data-lucide="git-branch" class="w-4 h-4"></i> 현 고1 (2029학년도 대입 / 2009년생) 과목 설계 골든타임
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">"1학년 공통내신 확정 직후, 2·3학년 진로·융합선택 테크트리 확정"</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
+          1학년 2학기가 마무리되는 지금, 2~3학년 때 들을 선택과목을 최종 확정해야 합니다. 
+          서울대, 연세대, 고려대, 카이스트 및 의대 사정관은 <strong>'일반선택 기초 ➔ 진로선택 심화 ➔ 융합선택'</strong>의 체계적 이수 경로를 철저히 검증합니다. 
+          쉬운 과목으로 내신만 챙기려다 전공 핵심 권장과목을 누락하면 학종 1단계에서 서류 컷을 당합니다.
+        </p>
+      </div>
+
+      <!-- 5대 계열별 3개년 마스터 테크트리 -->
+      <div class="space-y-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="compass" class="w-5 h-5 text-cyan-400"></i>
+          전공 계열별 5대 마스터 테크트리 (과목 위계 로드맵)
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5" id="tech-tree-grid">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 1학년 내신 성적대별(1.0~1.3 / 1.4~2.0 / 2.1~3.0) 트랙 분기 전략 -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="target" class="w-5 h-5 text-emerald-400"></i>
+          1학년 내신 성적대별 2·3학년 입시 트랙 분기 처방전
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs" id="tier-strategy-grid">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 공동교육과정(클러스터) 신청 안내 -->
+      <div class="glass-card rounded-2xl p-6 border border-indigo-500/30 space-y-3 bg-gradient-to-r from-slate-900 via-indigo-950/30 to-slate-900">
+        <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+          <i data-lucide="network" class="w-5 h-5"></i>
+          시도교육청 온·오프라인 공동교육과정(클러스터) 신청 필수 가이드
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          우리 학교에 <strong>미적분Ⅱ, 기하, 고급 물리학, 세포와 물질대사, 인공지능 수학</strong>이 개설되지 않는다고 포기하면 안 됩니다.
+          서울(콜라보캠퍼스), 경기(온라인 고교학점제), 부산, 대구 등 교육청 포털에서 방학 전후(1월/7월) 열리는 공동교육과정을 이수하면 학생부에 정식 교과목으로 등재되며, 사정관에게 자기주도성 최고점을 받습니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- [SECTION 3] 현 중3 (2030 대입) 고교 선택 & 192학점 -->
+    <!-- ========================================== -->
+    <div id="view-g9" class="space-y-8 hidden">
+      <!-- 상단 브리프 -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-purple-500">
+        <div class="flex items-center gap-2 text-xs font-bold text-purple-400 mb-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> 현 중3 (2030학년도 대입 / 2010년생, 예비 고1) 고교 선택 및 선행 모드
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">"5등급제 체제에서 자사고 vs 일반고 선택과 겨울방학 12주 마스터플랜"</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
+          고등학교 원서 접수를 앞둔 중3의 최대 승부처는 고교 유형 선택입니다. 
+          내신 5등급제에서는 1등급(상위 10%) 풀이 과거 9등급제(4%) 대비 2.5배 넓어져 자사고 상위 30% 학생도 1~2등급권에 들어옵니다. 
+          자사고의 압도적 심화과목 커리큘럼을 활용할지, 일반고에서 내신 1.0을 선점해 의대 지역인재 교과전형을 노릴지 냉정하게 계산해야 합니다.
+        </p>
+      </div>
+
+      <!-- 고교 4대 유형 정밀 비교 -->
+      <div class="space-y-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="school" class="w-5 h-5 text-purple-400"></i>
+          고교 4대 유형(전국자사 vs 과중고 vs 외고·국제고 vs 일반고) 5등급제 득실 비교
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="highschool-grid">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 고교학점제 192학점 이수 구조 -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="file-check" class="w-5 h-5 text-indigo-400"></i>
+            2022 개정 고교학점제 192학점 이수 구조 완벽 해부
+          </h3>
+          <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">총 192학점 = 교과 174 + 창체 18</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="font-bold text-indigo-400 block text-sm">1. 1학점 기준 (수업량 감축)</span>
+            <p class="text-slate-300 leading-relaxed">50분 수업 16회 기준 (기존 17회에서 1회 감축). 고교 3년간 교과 174학점 + 창체 18학점 총 192학점을 이수합니다.</p>
+          </div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="font-bold text-amber-400 block text-sm">2. 기초교과 50% 제한선</span>
+            <p class="text-slate-300 leading-relaxed">국어, 수학, 영어, 한국사 교과의 총 이수학점이 전체 교과(174학점)의 50%(87학점)를 넘지 못하도록 규제됩니다.</p>
+          </div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="font-bold text-rose-400 block text-sm">3. 미이수(I등급) 방지 기준</span>
+            <p class="text-slate-300 leading-relaxed">출석률 2/3 이상 및 학업성취율 40% 이상을 넘겨야 졸업이 인정되며, 미달 시 방학 중 보충수업을 필수로 들어야 합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 겨울방학 12주 완결 주차별 학습 로드맵 -->
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="calendar" class="w-5 h-5 text-emerald-400"></i>
+          예비 고1 겨울방학(12월~2월) 12주 완결 골든타임 학습 로드맵
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs" id="winter-grid">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 데이터 주입 및 로직 -->
+  <script>
+    const DATA = {"meta": {"title": "2028-2030 대입 학년별(고2·고1·중3) 진로·융합선택 전수 인텔리전스", "author": "K-Study 입시데이터연구소", "updated_at": "2026-11-24", "curriculum": "2022 개정 교육과정 (고교학점제 전면 적용)"}, "grade_11": {"cohort": "현 고2 (2028학년도 대입 대상 / 2008년생)", "identity": "2022 개정 교육과정 첫 수능 및 5등급제 수시 첫 실전 세대", "urgency_level": "최고 (당장 3학년 수강신청 마감 및 2027년 수시 원서 접수)", "quant_formulas_20_univ": [{"univ": "서울대", "type": "수시 지균 / 정시 지균·일반", "gyogwa_ratio": "수시 100% 서류(교과평가 포함) / 정시 20~40% 교과평가", "career_score": "정량 석차등급 산출식 없음. A/B/C 3단계 정성평가", "convergence_score": "사회·과학 9개 과목 절대평가 성적(A~E) 및 세특 정성평가", "min_sat": "수시: 3개 영역 등급합 7 이내", "strategy": "융합과학 탐구, 과학사 등 이수 시 정성평가 A등급 부여의 결정적 근거"}, {"univ": "연세대", "type": "추천형 (교과)", "gyogwa_ratio": "교과 100% (면접 개편안 결합)", "career_score": "성취도 A=1등급, B=2등급 환산", "convergence_score": "성취도 A=1등급 전면 반영", "min_sat": "국수영탐(1) 중 2합 4 (자연 수학포함, 영어 3이내)", "strategy": "융합선택 A 확보 필수. 미적분Ⅱ, 기하, 과학 진로 3과목 미이수 시 감점"}, {"univ": "고려대", "type": "학교추천 (교과)", "gyogwa_ratio": "교과 80% + 서류 정성평가 20%", "career_score": "성취도 A=1등급 산출 + 성취비율 감안", "convergence_score": "성취도 A 점수화 + 서류 20% 정성평가", "min_sat": "인문 3합 7 / 자연 3합 7 / 의대 4합 5", "strategy": "내신 1등급 밀집으로 서류 20%(진로·융합 세특 및 권장과목 이수)가 실질 합불 결정"}, {"univ": "서강대", "type": "지역균형 (교과)", "gyogwa_ratio": "교과 90% + 출결 10%", "career_score": "상위 12과목 중 성취도 A는 무조건 1등급 처리", "convergence_score": "석차등급 없어도 성취도 A=1등급으로 상위 12과목 산출에 전면 포함", "min_sat": "3개 각 3등급 이내 (수능최저 완만)", "strategy": "융합선택 A가 많으면 교과 만점자 속출. 일반선택 1~2개 삐끗해도 완벽 방어 가능"}, {"univ": "성균관대", "type": "학교장추천 (교과)", "gyogwa_ratio": "교과 정량 80% + 정성평가 20%", "career_score": "성취도 A=1등급 부여", "convergence_score": "성취도 A 점수화 + 정성 20% 교과이수 충실도 평가", "min_sat": "3합 7 이내 (의예 3합 4)", "strategy": "정량 80% 변별력이 낮아 정성 20%에서 진로선택 난이도와 세특이 합격 가름"}, {"univ": "한양대", "type": "추천형 (교과)", "gyogwa_ratio": "교과 정량 60% + 서류 종합평가 40%", "career_score": "성취도 A 만점 환산", "convergence_score": "서류 40% 및 정시 10% 전면 정성평가", "min_sat": "3개 등급합 7 이내", "strategy": "상위권 대학 중 교과전형 서류 비중(40%) 최대. 사실상 학종이므로 세특 완성도 필수"}, {"univ": "중앙대", "type": "지역균형 (교과)", "gyogwa_ratio": "교과 90% + 출결 10%", "career_score": "전 과목 성취도 A=1등급 환산", "convergence_score": "성취도 환산 점수 반영", "min_sat": "3합 7 이내 (약학 4합 5)", "strategy": "정량 중심 90%이므로 전과목 1등급 및 진로·융합선택 성취도 A 유지가 절대적"}, {"univ": "경희대", "type": "지역균형 (교과)", "gyogwa_ratio": "교과 70% + 교과종합평가 정성 30%", "career_score": "석차등급 vs 성취도 치환점수 중 상위 성적 자동 채택", "convergence_score": "★ 교과 정량 점수 계산에서 전면 제외 (정성 30%에서만 평가)", "min_sat": "2합 5 이내 (의예/한의예 3합 4)", "strategy": "융합선택 성적이 정량에 안 들어가므로 성적 부담 없이 과목 이수해 서류 30% 만점 공략"}, {"univ": "한국외대", "type": "학교장추천 (교과)", "gyogwa_ratio": "교과 100%", "career_score": "성취도 A=1등급 환산", "convergence_score": "성취도 등급화 전면 반영", "min_sat": "2합 4 이내", "strategy": "교과 100% 전형이므로 진로·융합선택 A 확보가 필수적"}, {"univ": "서울시립대", "type": "지역균형선발 (교과)", "gyogwa_ratio": "교과 100% (서류 결합 검토)", "career_score": "전 교과 성취도 환산표 적용", "convergence_score": "성취도 반영 + 도시과학 특성화 정성 연계", "min_sat": "3합 7 이내", "strategy": "도시·환경·전자공학 계열 진로선택 및 기후변화 등 융합선택 세특 가점 큼"}, {"univ": "이화여대", "type": "고교추천 (교과)", "gyogwa_ratio": "교과 80% + 면접 20%", "career_score": "성취도 A=1등급 환산", "convergence_score": "교과 점수화 + 면접 20% 구술 질문", "min_sat": "수능최저 없음", "strategy": "면접 20%에서 진로·융합선택 과목 세특 기반 구술 질문 방어가 관건"}, {"univ": "건국대", "type": "KU지역균형 (교과)", "gyogwa_ratio": "교과 70% + 서류 정성 30%", "career_score": "성취도 A=1등급 환산", "convergence_score": "서류 30%에서 KU:PICK 위계 준수 정밀 검증", "min_sat": "2합 5 이내 (수의예 3합 4)", "strategy": "일반선택 건너뛰고 융합선택만 들으면 서류 30%에서 탈락"}, {"univ": "동국대", "type": "학교장추천 (교과)", "gyogwa_ratio": "상위 10과목 70% + 서류 30%", "career_score": "성취도 A 인정 및 상위 10과목 추출", "convergence_score": "서류 30% 핵심 반영 (Zone 매트릭스)", "min_sat": "수능최저 없음", "strategy": "상위 10과목 반영으로 정량 동점자 폭발, 서류 30% 세특이 당락 결정"}, {"univ": "홍익대", "type": "학교장추천 (교과)", "gyogwa_ratio": "교과 100%", "career_score": "성취도 A=1등급 환산", "convergence_score": "★ 교과 정량 산출에서 전면 제외", "min_sat": "3합 8 이내 (수능최저 엄격)", "strategy": "융합선택 정량 제외이므로 공통·일반 1등급 사수 및 높은 수능최저 충족이 필수"}, {"univ": "숙명여대", "type": "지역균형선발 (교과)", "gyogwa_ratio": "교과 100% (서류 전환 검토)", "career_score": "성취도 A 만점 부여", "convergence_score": "★ 교과 점수 계산 제외 ➔ 정성평가 요소로 전환", "min_sat": "2합 5 이내 (약학 3합 5)", "strategy": "약학부 수시 지원자는 화학·생명 진로선택 A와 융합과학 탐구 세특 필수"}, {"univ": "가톨릭대(의예)", "type": "가톨릭지도자추천 / 지역균형", "gyogwa_ratio": "교과 정량 + 인적성 / 학종 서류 100% ➔ MMI", "career_score": "교과 성취도 A / 학종 ★진로역량 50% 초대형 반영", "convergence_score": "진로역량 50%의 핵심 정성 평가지표", "min_sat": "3합 4 또는 4합 5", "strategy": "2028부터 학종 진로역량 50% 확대. 세포물질대사, 생물유전, 화학반응 세특 필수"}, {"univ": "울산대(의예)", "type": "지역인재 / 학생부종합", "gyogwa_ratio": "서류 100% ➔ 심층 MMI 면접", "career_score": "물·화·생 전분야 진로선택 성취도 A", "convergence_score": "MMI 면접 질문 연계 검증", "min_sat": "3합 4 또는 4합 5", "strategy": "아산병원 연계 의과학 연구 역량을 위해 물리·화학·생명 심화 전수 이수 요구"}, {"univ": "아주대(의학)", "type": "고교추천 (교과) / 아주ACE", "gyogwa_ratio": "교과 100% / 학종 서류 100% ➔ 면접", "career_score": "성취도 A=1등급 환산", "convergence_score": "★ 사회/과학 융합선택 중 상위 5개 과목만 선별 반영", "min_sat": "4합 5 (과탐 2과목 평균)", "strategy": "자신 있는 융합선택 5과목에서 A를 반드시 확보해야 교과 100% 방어 가능"}, {"univ": "가천대(의예)", "type": "학생부우수자 / 가천의약학", "gyogwa_ratio": "국수영과 전 과목 교과 100% / 학종", "career_score": "우수학기 배제, 전 과목 평균 반영", "convergence_score": "성취도 반영 + 학종 면접 질문", "min_sat": "3합 4 이내", "strategy": "의약학은 전 과목을 보므로 소수 과목이라도 진로·융합 B등급 감점 치명적"}, {"univ": "경북대·부산대(의예)", "type": "지역인재 교과 (60~80% 선발)", "gyogwa_ratio": "교과 80~100% + 서류 결합", "career_score": "성취도 A=1등급 환산", "convergence_score": "부산대(전과목 반영) vs 경북대(상위과목/정성 결합)", "min_sat": "3합 4~4합 5", "strategy": "합격선 1.0~1.1 형성. 진로·융합 전과목 A 확보 후 4합 5 수능최저 충족에 올인"}], "setek_recommendations_10": [{"category": "의약학", "course": "세포와 물질대사 (진로선택)", "topic": "암세포 대사 재프로그래밍(와버그 효과)과 미토콘드리아 표적 항암 치료 메커니즘", "key_focus": "해당과정 억제제와 ATP 생성 경로를 화학 반응식과 연계하여 분석"}, {"category": "의약학", "course": "생물의 유전 (진로선택)", "topic": "CRISPR-Cas9 유전자 가위의 오프타깃(Off-target) 효과와 염기교정 유전자가위(Base Editor)의 임상적 발전", "key_focus": "희귀 유전병 환자의 표적 서열 변이 극복 과정 수치화"}, {"category": "의약학", "course": "화학 반응의 세계 (진로선택)", "topic": "표적 약물 전달체(DDS)에서 지질나노입자(LNP)의 pH 감응형 이온화 지질 화학적 구조 변화", "key_focus": "엔도솜 탈출 효율과 pKa 값의 상관관계 계산"}, {"category": "의약학", "course": "융합과학 탐구 (융합선택)", "topic": "단일세포 RNA 시퀀싱(scRNA-seq) 데이터를 활용한 알츠하이머 미세아교세포 아형 변화 탐구", "key_focus": "빅데이터 바이오인포매틱스 분석 툴 활용 경험 강조"}, {"category": "반도체·AI", "course": "미적분Ⅱ (진로선택)", "topic": "인공신경망 역전파(Backpropagation) 알고리즘에서 편미분과 연쇄법칙(Chain Rule)의 최적화 유도", "key_focus": "경사하강법(Gradient Descent) 손실함수 수렴 조건 수학적 증명"}, {"category": "반도체·AI", "course": "전자기와 양자 (진로선택)", "topic": "3nm 이하 첨단 반도체 공정에서 GAA(Gate-All-Around) 구조와 양자 터널링 전류 억제 메커니즘", "key_focus": "MOSFET 한계와 나노시트(Nanosheet) 정전용량 모델링"}, {"category": "반도체·AI", "course": "인공지능 수학 (진로선택)", "topic": "주성분 분석(PCA)에서 공분산 행렬의 고윳값 분해와 특잇값 분해(SVD)를 통한 고차원 데이터 축소", "key_focus": "파이썬 넘파이 기반 이미지 압축 실습"}, {"category": "공학일반", "course": "역학과 에너지 (진로선택)", "topic": "도심항공교통(UAM) 기체의 틸트로터 공기역학적 천이비행 불안정성 해석", "key_focus": "양력-항력비와 베르누이 방정식 응용"}, {"category": "경영·경제", "course": "경제수학 (진로선택)", "topic": "소비자 효용 극대화를 위한 라그랑주 승수법(Lagrange Multiplier) 적용 및 탄력성 분석", "key_focus": "가격 탄력성과 한계대체율 수식 모델링"}, {"category": "인문·사회", "course": "사회문제 탐구 (융합선택)", "topic": "생성형 AI 도입에 따른 플랫폼 노동자의 알고리즘 통제와 노동법적 보호 방안 실증 조사", "key_focus": "설문 데이터 통계 검증과 정책 대안 제시"}]}, "grade_10": {"cohort": "현 고1 (2029학년도 대입 대상 / 2009년생)", "identity": "2022 개정 교육과정 2년차 세대 (선택과목 테크트리 확정자)", "urgency_level": "높음 (1학년 공통내신 마무리 직후 2·3학년 수강신청 설계)", "five_master_tech_trees": [{"field": "① 의학·치의학·약학·한의학 (메디컬 트랙)", "goal": "서울대, 가톨릭대, 연세대, 성균관대 의예 및 전국 39개 의대", "g2_fall": "일반선택 물리학, 화학, 생명과학 3과목 필수 이수 + 수학(대수, 미적분Ⅰ, 확률과 통계)", "g3_spring": "진로선택: 미적분Ⅱ, 기하, 세포와 물질대사, 화학 반응의 세계", "g3_fall": "진로선택: 생물의 유전, 물질과 에너지 + 융합선택: 융합과학 탐구", "warning": "절대 화학이나 생명과학 일반선택을 빼먹지 말 것. 위계 없는 심화과목은 사정관이 즉시 필터링함"}, {"field": "② 차세대 반도체 · 인공지능 · 컴퓨터공학", "goal": "서울대 컴공/전기, KAIST, 고려대 반도체, 성균관대 반도체", "g2_fall": "일반선택 물리학, 화학 + 수학(대수, 미적분Ⅰ) + 정보, 정보과제연구", "g3_spring": "진로선택: 미적분Ⅱ, 기하, 전자기와 양자, 인공지능 수학", "g3_fall": "진로선택: 역학과 에너지 + 융합선택: 과학의 역사와 문화, 소프트웨어와 생활", "warning": "미적분Ⅱ와 물리학 계열 과목 미이수 시 상위 15개대 공대 지원 자체가 불가능에 가까움"}, {"field": "③ 기계항공우주 · 신소재 · 화학공학", "goal": "서울대 기계/재료, 연세대 화생공, 고려대 기계, 한양대 미래자동차", "g2_fall": "일반선택 물리학, 화학 + 수학(대수, 미적분Ⅰ, 확통)", "g3_spring": "진로선택: 미적분Ⅱ, 기하, 역학과 에너지, 물질과 에너지", "g3_fall": "진로선택: 화학 반응의 세계, 전자기와 양자 + 융합선택: 융합과학 탐구", "warning": "화학공학은 화학뿐 아니라 물리학 진로선택(역학과 에너지) 이수가 필수 평가 기준임"}, {"field": "④ 바이오헬스 · 생명공학 · 환경생태", "goal": "서울대 생명과학, 고려대 바이오시스템, 성균관대 바이오뇌공학", "g2_fall": "일반선택 화학, 생명과학, 지구과학 + 수학(대수, 미적분Ⅰ, 확통)", "g3_spring": "진로선택: 미적분Ⅱ, 세포와 물질대사, 화학 반응의 세계", "g3_fall": "진로선택: 생물의 유전 + 융합선택: 기후변화와 환경생태, 융합과학 탐구", "warning": "바이오 계열도 미적분Ⅱ 이수 여부를 학업역량 지표로 강력히 반영함"}, {"field": "⑤ 경영 · 경제 · 금융 · 빅데이터 (상경 트랙)", "goal": "서울대 경영/경제, 연세대 경영, 고려대 경영, 성균관대 글로벌경영", "g2_fall": "일반선택 경제, 사회문화, 세계사 + 수학(대수, 미적분Ⅰ, 확률과 통계)", "g3_spring": "진로선택: 경제수학, 미적분Ⅱ + 융합선택: 금융과 경제생활", "g3_fall": "융합선택: 사회문제 탐구, 윤리문제 탐구, 빅데이터 분석", "warning": "인문이라도 상경계열 학종은 미적분Ⅰ/경제수학 이수 여부가 당락의 50%를 차지함"}], "joint_curriculum_guide": {"title": "전국 17개 시도교육청 공동교육과정(클러스터) 정복 가이드", "channels": [{"region": "서울", "platform": "서울 콜라보 캠퍼스 (오프라인 거점형/온라인)", "apply_month": "12월 말 ~ 1월 초 / 7월 초"}, {"region": "경기", "platform": "경기 꿈의대학 & 온라인 고교학점제 포털", "apply_month": "1월 중 / 8월 중"}, {"region": "인천/부산/대구/대전", "platform": "시도교육청 공동교육과정 지원센터", "apply_month": "방학 직전 공고 확인"}], "essential_alternative_courses": ["고급 물리학 (공과대/물리 지망생 필수)", "고급 생명과학 / 세포와 물질대사 (의약학 지망생 필수)", "인공지능 수학 / 빅데이터 기초 (소프트웨어/AI 지망생 필수)", "과학과제 연구 / 융합과학 탐구 (학종 탐구보고서 세특용)"]}, "score_tier_strategy": [{"tier": "내신 1.0 ~ 1.3 구간 (극상위권)", "track": "의예과·약학과 및 서울대·연세대·고려대 교과/학종 듀얼 트랙", "prescription": "2~3학년 진로선택 전 과목 A를 사수하며 내신 환산 1.0 유지. 융합선택 1~2개에서 의학 킬러 세특을 채우고 수능최저(3합 4 또는 4합 5) 학습에 주 30시간 이상 배분."}, {"tier": "내신 1.4 ~ 2.0 구간 (상위권)", "track": "고려대(서류20%), 한양대(서류40%), 성균관대(정성20%) 및 상위 15개대 학종 역전 트랙", "prescription": "단순 교과 1등급이 아니므로 정량 100% 교과로는 한계. 소인수 심화 진로선택(역학과 에너지, 세포물질대사 등)을 자청해 듣고 세특에서 압도적 탐구력을 증명하여 정성평가 20~40%에서 1등급 학생들을 역전."}, {"tier": "내신 2.1 ~ 3.0 구간 (중상위권)", "track": "서울대 정시(교과 20~40%) 및 고려대 교과우수(수능80%+교과20%), 한양대 정시(수능90%+학생부10%) 병행", "prescription": "수시 올인보다 정시를 주축으로 삼되, 상위권 대학 정시에서 학생부 교과평가(10~40%)가 도입되었으므로 진로선택 A등급 유지와 기본 권장과목 이수로 정시 감점을 원천 차단."}]}, "grade_9": {"cohort": "현 중3 (2030학년도 대입 대상 / 2010년생, 예비 고1)", "identity": "고교학점제 192학점 완결 적용 및 5등급제 세대", "urgency_level": "전략적 (고교 선택 원서 접수 및 겨울방학 12주 골든타임)", "highschool_four_types": [{"name": "전국단위 자사고 (하나고, 외대부고, 상산고, 민사고, 포항제철고 등)", "grade_sim": "5등급제 전환으로 1등급 풀이 상위 4% ➔ 10%로 2.5배 확대. 자사고 상위 30~40% 학생도 1~2등급권 진입", "pros": "AP/고급과목, 전문과학, 융합선택 과목 수십 개 개설. 학생부 세특 기록이 일반고와 차원이 다름. 의대 및 서울대 학종 절대 강자", "cons": "전국 최상위권 경쟁으로 공통수학에서 밀리면 2~3등급대로 떨어져 일반 교과전형 지원 제한", "verdict": "중학교 수학·과학 심화(블랙라벨 완독, 공통수학 선행 완료)가 되어 있다면 무조건 도전 권장"}, {"name": "광역단위 자사고 & 과학중점학교", "grade_sim": "자사고 커리큘럼의 이점과 일반고 수준의 내신 경쟁이 절충된 하이브리드", "pros": "과학중점반의 경우 과학 8과목(물·화·생·지 일반 및 진로선택) 전수 이수 보장. 공대 및 메디컬 서류평가에서 매우 긍정적 평가", "cons": "이과 쏠림이 심해 문과 학생에게는 내신 불리", "verdict": "이공계열 및 의약학을 목표로 하는 남학생 또는 이과 성향 학생에게 가성비 최상의 선택"}, {"name": "외국어고 · 국제고 (2028 수능 통합형 개편 수혜)", "grade_sim": "수능 문이과 통합 및 사탐/과탐 공통 응시 체제로 인해 자연계 도피 부담 감소", "pros": "인문·사회·어문·국제정치 관련 진로·융합선택 과목 개설 독보적. 서울대·연세대·고려대 인문계열 및 로스쿨 지망생에게 유리", "cons": "의대나 자연계 공대 진학은 교육과정상 수학·과학 진로선택 개설 부족으로 매우 불리", "verdict": "경영, 경제, 로스쿨, 외교, 미디어를 꿈꾸는 인문계 극상위권 학생에게 강력 추천"}, {"name": "지역 명문 일반계 고등학교", "grade_sim": "성실한 내신 관리로 1등급(1.0) 획득 용이. 5등급제에서 1등급 인플레이션 방어 필요", "pros": "전교 1등 확보 시 상위권 대학 학교장추천 및 지방 의대 지역인재 교과전형(60~80% 쿼터) 무혈입성 가능", "cons": "고급 심화과목 폐강 위험, 수능최저 충족을 위한 학원가 인프라 부족 가능성", "verdict": "내신 성실도가 극도로 높고, 지역인재 의대나 교과전형을 노리는 전략형 학생에게 유리"}], "credit_192_framework": {"total_credits": 192, "subject_credits": 174, "creative_credits": 18, "rules": ["1학점 = 50분 기준 16회 수업 (기존 단위제 17회에서 1회 감축)", "기초 교과(국·영·수·한국사) 이수 학점 총합이 전체 교과(174학점)의 50%(87학점)를 초과할 수 없음", "과목 이수 기준: 과목 출석률 2/3 이상 + 학업성취율 40% 이상 (미충족 시 I등급/미이수 처리, 보충 이수 필수)"]}, "winter_12week_masterplan": [{"weeks": "1 ~ 4주차 (12월 중순 ~ 1월 중순)", "math": "공통수학1 기본 개념서(기본정석/개념원리) + 필수유형서(쎈 B단계) 전 범위 1회독 완독", "science": "공통과학1 물리(역학과 에너지) 및 화학(물질의 구조) 킬러 파트 개념 정립", "reading": "관심 전공 기초 서적 1권 정독 및 독서록 작성 (예: '의학의 역사', '알고리즘의 세계')"}, {"weeks": "5 ~ 8주차 (1월 중순 ~ 2월 중순)", "math": "공통수학1 고난도 심화(일품, 고쟁이, 1등급수학) + 공통수학2 기본 개념 1회독 병행", "science": "공통과학2 생명과학(세포와 유전) 및 지구환경 융합 파트 개념 완성", "reading": "관심 전공 심화 서적 1권 정독 (예: '이기적 유전자', '반도체 제국의 미래')"}, {"weeks": "9 ~ 12주차 (2월 중순 ~ 입학 전)", "math": "인근 고등학교 공통수학 1학기 중간고사 5개년 기출 서술형 실전 모의고사 10회분 풀이", "science": "공통과학1·2 서술형 대비 및 탐구보고서 가설 설정 연습", "reading": "고교 3개년 192학점 이수 마스터플랜 자가 설계표 작성 완료"}]}};
+
+    function renderG11() {
+      const tbody = document.getElementById('quant-table-body');
+      tbody.innerHTML = '';
+
+      DATA.grade_11.quant_formulas_20_univ.forEach(item => {
+        const isExclude = item.convergence_score.includes('제외');
+        const badgeClass = isExclude ? 'bg-amber-950/60 text-amber-400 border-amber-800/60' : 'bg-emerald-950/60 text-emerald-400 border-emerald-800/60';
+
+        const row = `
+          <tr class="hover:bg-slate-800/40 transition-colors">
+            <td class="py-3 px-3.5 font-bold text-white">${item.univ}</td>
+            <td class="py-3 px-3.5 text-slate-300">${item.type}</td>
+            <td class="py-3 px-3.5 text-indigo-300 font-semibold">${item.gyogwa_ratio}</td>
+            <td class="py-3 px-3.5 text-slate-300">${item.career_score}</td>
+            <td class="py-3 px-3.5">
+              <span class="px-2 py-0.5 rounded text-[11px] border font-medium ${badgeClass}">
+                ${item.convergence_score}
+              </span>
+            </td>
+            <td class="py-3 px-3.5 text-slate-400">${item.min_sat}</td>
+            <td class="py-3 px-3.5 text-slate-300 text-[11.5px] leading-relaxed">${item.strategy}</td>
+          </tr>
+        `;
+        tbody.insertAdjacentHTML('beforeend', row);
+      });
+
+      const setekGrid = document.getElementById('setek-grid');
+      setekGrid.innerHTML = '';
+      DATA.grade_11.setek_recommendations_10.forEach((item, idx) => {
+        const color = item.category === '의약학' ? 'text-rose-400 border-rose-500/20 bg-rose-500/10' :
+                      item.category.includes('반도체') ? 'text-cyan-400 border-cyan-500/20 bg-cyan-500/10' :
+                      'text-amber-400 border-amber-500/20 bg-amber-500/10';
+
+        const card = `
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${color}">${item.category}</span>
+              <span class="text-slate-400 font-medium">${item.course}</span>
+            </div>
+            <div class="font-bold text-white text-sm tracking-tight">${item.topic}</div>
+            <p class="text-slate-400 text-[11.5px] leading-relaxed">
+              <span class="text-indigo-400 font-semibold">탐구 핵심:</span> ${item.key_focus}
+            </p>
+          </div>
+        `;
+        setekGrid.insertAdjacentHTML('beforeend', card);
+      });
+    }
+
+    function renderG10() {
+      const treeGrid = document.getElementById('tech-tree-grid');
+      treeGrid.innerHTML = '';
+      DATA.grade_10.five_master_tech_trees.forEach(tree => {
+        const card = `
+          <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-3.5 text-xs">
+            <div class="border-b border-slate-800 pb-2.5">
+              <h4 class="text-base font-bold text-cyan-300 mb-1">${tree.field}</h4>
+              <span class="text-slate-400 text-[11px]">목표 대학: ${tree.goal}</span>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-indigo-400 font-semibold block mb-0.5">2학년 이수 테크</span>
+                <p class="text-slate-200 leading-relaxed">${tree.g2_fall}</p>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-emerald-400 font-semibold block mb-0.5">3학년 1학기 진로선택</span>
+                <p class="text-slate-200 leading-relaxed">${tree.g3_spring}</p>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-purple-400 font-semibold block mb-0.5">3학년 2학기 융합선택</span>
+                <p class="text-slate-200 leading-relaxed">${tree.g3_fall}</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-300/90 bg-amber-950/20 p-2.5 rounded-lg border border-amber-900/40 leading-relaxed">
+              * ${tree.warning}
+            </p>
+          </div>
+        `;
+        treeGrid.insertAdjacentHTML('beforeend', card);
+      });
+
+      const tierGrid = document.getElementById('tier-strategy-grid');
+      tierGrid.innerHTML = '';
+      DATA.grade_10.score_tier_strategy.forEach(tier => {
+        const card = `
+          <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+            <span class="font-bold text-sm text-indigo-300 block">${tier.tier}</span>
+            <span class="text-[11px] font-semibold text-emerald-400 block">${tier.track}</span>
+            <p class="text-slate-300 leading-relaxed text-[11.5px]">${tier.prescription}</p>
+          </div>
+        `;
+        tierGrid.insertAdjacentHTML('beforeend', card);
+      });
+    }
+
+    function renderG9() {
+      const hsGrid = document.getElementById('highschool-grid');
+      hsGrid.innerHTML = '';
+      DATA.grade_9.highschool_four_types.forEach(hs => {
+        const card = `
+          <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <h4 class="text-base font-bold text-white">${hs.name}</h4>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">5등급제 분석</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed"><strong class="text-indigo-400">내신 시뮬레이션:</strong> ${hs.grade_sim}</p>
+            <div class="space-y-1.5 pt-1">
+              <p class="text-emerald-300 leading-relaxed"><strong>장점:</strong> ${hs.pros}</p>
+              <p class="text-rose-300 leading-relaxed"><strong>단점:</strong> ${hs.cons}</p>
+            </div>
+            <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800 text-slate-200 text-[11.5px]">
+              <strong class="text-indigo-400">추천 판정:</strong> ${hs.verdict}
+            </div>
+          </div>
+        `;
+        hsGrid.insertAdjacentHTML('beforeend', card);
+      });
+
+      const winterGrid = document.getElementById('winter-grid');
+      winterGrid.innerHTML = '';
+      DATA.grade_9.winter_12week_masterplan.forEach(w => {
+        const card = `
+          <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3 text-xs">
+            <span class="font-bold text-emerald-400 block text-sm border-b border-slate-800 pb-2">${w.weeks}</span>
+            <div class="space-y-2 text-[11.5px]">
+              <div>
+                <span class="text-indigo-400 font-semibold block">[수학 선행]</span>
+                <p class="text-slate-300 leading-relaxed">${w.math}</p>
+              </div>
+              <div>
+                <span class="text-cyan-400 font-semibold block">[과학 선행]</span>
+                <p class="text-slate-300 leading-relaxed">${w.science}</p>
+              </div>
+              <div>
+                <span class="text-purple-400 font-semibold block">[진로 독서]</span>
+                <p class="text-slate-300 leading-relaxed">${w.reading}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        winterGrid.insertAdjacentHTML('beforeend', card);
+      });
+    }
+
+    function switchGradeTab(grade) {
+      document.querySelectorAll('.grade-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/30');
+        btn.classList.add('text-slate-400');
+      });
+      
+      const targetBtn = document.getElementById('btn-' + grade);
+      if (targetBtn) {
+        targetBtn.classList.remove('text-slate-400');
+        targetBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/30');
+      }
+
+      document.getElementById('view-g11').classList.add('hidden');
+      document.getElementById('view-g10').classList.add('hidden');
+      document.getElementById('view-g9').classList.add('hidden');
+
+      document.getElementById('view-' + grade).classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderG11();
+      renderG10();
+      renderG9();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
