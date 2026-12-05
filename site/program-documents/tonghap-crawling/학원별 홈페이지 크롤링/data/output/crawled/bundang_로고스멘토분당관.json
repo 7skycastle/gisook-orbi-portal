@@ -1,0 +1,117 @@
+{
+  "url": "http://blog.naver.com/peacell",
+  "status": "success_full",
+  "academy_info": {
+    "name": "로고스멘토 분당관",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 정자동 17-1 젤존타워1 4층 404호",
+    "phone": "031-718-2283",
+    "brand": "로고스멘토"
+  },
+  "meta": {
+    "title": "약술형논술, 로고스멘토 약술논술전문 : 네이버 블로그",
+    "description": "가천대를 비롯한 약논술 15개 대학 합격의 산실 로고스멘토입니다.\n강동관 02-489-2283\n(등록번호 7820)\n분당관 031-718-2283\n(등록번호 5806)\n노원관 02-930-2283\n(등록번호 2022-26)\n영통관 031-204-2283\n(등록번호 7820)\n서초관 02-535-2283\n(등록번호 14734)\n부천관 032-323-2283\n(등록번호 6796)\n\n수강료 안내(링크 페이지)\nhttps://m.site.naver.com/20XG4\nO-061494",
+    "og_image": "https://blogpfthumb-phinf.pstatic.net/MjAyNTA3MjVfNjkg/MDAxNzUzNDE4OTg5MzU4.JuEMJ1yJn22PaU4fFb8FZSqH0sk3qZ2-nORGDP4sXtAg.-q_yxkZSPfT7EXhIbwr-temvF8hPiBtl3zyE6d4fGvwg.PNG/%EB%A1%9C%EA%B3%A01.png/%EB%A1%9C%EA%B3%A01.png?type=f204_204",
+    "keywords": []
+  },
+  "gnb_menus": [],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#003344",
+      "border": "#333333"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "블로그 마켓 가입 완료",
+      "body": "내 상품 관리에서 배송비 설정 후상품 판매를 시작해보세요!\n블로그 마켓 가입 완료 레이어 닫기",
+      "items": []
+    },
+    "about": {
+      "title": "",
+      "body": "이 블로그의 저작물은 별도표시가 없는 한 아래 조건에따라 사용 가능합니다\n저작자 명시 필수\n영리적 사용 불가\n동일조건 유지시 변경 허가",
+      "items": []
+    },
+    "programs": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "네이버는 블로그를 통해 저작물이 무단으로 공유되는 것을 막기 위해,\n\t\t\t\t\t\t저작권을 침해하는 컨텐츠가 포함되어 있는 게시물의 경우 글보내기 기능을 제한하고 있습니다.\n상세한 안내를 받고 싶으신 경우 네이버 고객센터로 문의주시면 도움드리도록 하겠습니다.\n\t\t\t\t\t\t건강한 인터넷 환경을 만들어 나갈 수 있도록 고객님의 많은 관심과 협조를 부탁드립니다.",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "이 블로그의 저작물은 별도표시가 없는 한 아래 조건에따라 사용 가능합니다\n저작자 명시 필수\n영리적 사용 불가\n동일조건 유지시 변경 허가",
+      "class_id": " content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "2009년 6월 30일 네이버 여행 서비스가 종료되었습니다.네이버 여행 서비스를 이용해 주신 여러분께 감사드리며,더 좋은 서비스로 보답할 수 있도록 노력하겠습니다.",
+      "class_id": " content3"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "네이버는 블로그를 통해 저작물이 무단으로 공유되는 것을 막기 위해,\n\t\t\t\t\t\t저작권을 침해하는 컨텐츠가 포함되어 있는 게시물의 경우 글보내기 기능을 제한하고 있습니다.\n상세한 안내를 받고 싶으신 경우 네이버 고객센터로 문의주시면 도움드리도록 하겠습니다.\n\t\t\t\t\t\t건강한 인터넷 환경을 만들어 나갈 수 있도록 고객님의 많은 관심과 협조를 부탁드립니다.",
+      "class_id": " content"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "네이버는 블로그를 통해 저작물이 무단으로 공유되는 것을 막기 위해,\n\t\t\t\t\t\t저작권을 침해하는 컨텐츠가 포함되어 있는 게시물의 경우 주제 분류 기능을 제한하고 있습니다.\n상세한 안내를 받고 싶으신 경우 네이버 고객센터로 문의주시면 도움드리도록 하겠습니다.\n\t\t\t\t\t\t건강한 인터넷 환경을 만들어 나갈 수 있도록 고객님의 많은 관심과 협조를 부탁드립니다.",
+      "class_id": " content"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "이용자 분들이 홍보성 도배, 스팸 게시물로 불편을 겪지 않도록다음과 같은 경우 해당 게시물 등록이 일시적으로 제한됩니다.\n특정 게시물 대량으로 등록되거나 해당 게시물에서 자주 사용하는문구가 포함된 경우\n특정 게시물이 과도하게 반복 작성되거나 해당 게시물에서 자주 사용하는문구가 포함된 경우\n스팸 게시물이 확대 생성되는 것을 방지하기 위하여 문구 및 사용 제한기간을상세하게 안내해 드리지 못하는 점 양해 부탁 드립니다. 모두가 행복한 인터넷문화를 만들기 위한 네이버의 노력이오니 회원님의 양해와 협조 부탁드립니다.\n더 궁금하신 사항은고객센터로 문의하시면 자세히 알려드리겠습니다.",
+      "class_id": " c_contents"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "이 글의 공감수도 함께 차감됩니다.",
+      "class_id": " content1"
+    },
+    {
+      "classified_type": "hero",
+      "title": "블로그 마켓 가입 완료",
+      "body": "내 상품 관리에서 배송비 설정 후상품 판매를 시작해보세요!\n블로그 마켓 가입 완료 레이어 닫기",
+      "class_id": " blog_market_bridge_set_delivery_content"
+    }
+  ]
+}

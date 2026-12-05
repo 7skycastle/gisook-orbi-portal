@@ -1,0 +1,114 @@
+{
+  "version": "4.0.0",
+  "algorithm": "sha256",
+  "commit": "3159192",
+  "date": "2026-09-17",
+  "note": "파일 일치 검사이며 배포자의 전자서명은 아니다.",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "3ade5cb6f768a74ce0689dacef75173a7dee11fe58d0cd1541e3b80806eab190",
+      "bytes": 3583
+    },
+    {
+      "path": "INSTALL_PROMPT.md",
+      "sha256": "8dafe1c6df27b2e2f665e79e9d8dc4c703302f40b43acb67f3070e511cfb2345",
+      "bytes": 1274
+    },
+    {
+      "path": "INSTALL.md",
+      "sha256": "7c9042415a9042d1494dd3ce8fd9d61001f99cff213dde28e8c87ecf9095069b",
+      "bytes": 3710
+    },
+    {
+      "path": "references/channels.md",
+      "sha256": "2d1793b078e2a8b6251d6683ab8fc05b08894dc3587583896c73a2ead9712500",
+      "bytes": 8793
+    },
+    {
+      "path": "references/off-page.md",
+      "sha256": "1b7bac2d8dc42e3f06cd57b2b800413b934bdfc486ca81aea6b53abab868e5c3",
+      "bytes": 10754
+    },
+    {
+      "path": "references/rules.json",
+      "sha256": "748d2274b02fe150bc36125e4e281e66599bd0ed8d6cfc28a0ed5d6d05c2c07f",
+      "bytes": 22012
+    },
+    {
+      "path": "references/rules.md",
+      "sha256": "b551da0709f3daebc0c8df363389e4bf3cc573b1f2a418dddc892caaab20fd60",
+      "bytes": 16764
+    },
+    {
+      "path": "references/site-structure.md",
+      "sha256": "24c205e7bf42babc07db1d000f0574b660c39ad931065ce362e3c616a669e316",
+      "bytes": 8752
+    },
+    {
+      "path": "scripts/analyze-site.mjs",
+      "sha256": "003f07f35722dba2088f69d2cd8903dc69d90073608ead9f6de70c207d7fe9ab",
+      "bytes": 26169
+    },
+    {
+      "path": "scripts/analyze-youtube.mjs",
+      "sha256": "bcbec1d35079b1111ddaddf6499ba8b3f3d82a3e42f5bad064b52269e3a686c5",
+      "bytes": 15910
+    },
+    {
+      "path": "scripts/build-report.mjs",
+      "sha256": "81fa0f8b364902039ca406942d924011771fc6c552524b7e0146c167a5a7735c",
+      "bytes": 8145
+    },
+    {
+      "path": "scripts/channel-guidance.mjs",
+      "sha256": "61fc46b81f13147e712cfaa2db98415ac31810563237a370202054a6a5a45eb7",
+      "bytes": 2389
+    },
+    {
+      "path": "scripts/check-answers.mjs",
+      "sha256": "d2c825efb1573c164b415b0c2a6eea0598eb3fd03cd5cf3cb922f18e07c0271f",
+      "bytes": 14424
+    },
+    {
+      "path": "scripts/check-entity.mjs",
+      "sha256": "fa8ef68293bf43381324af7dbd0268783af9b02ba40955f1660286fb5c31aa61",
+      "bytes": 6648
+    },
+    {
+      "path": "scripts/check-facts.mjs",
+      "sha256": "3353c400c13b5018fb85480ab48e073fbe73b3b4ebd6f3531344b9a7e31d237a",
+      "bytes": 5264
+    },
+    {
+      "path": "scripts/check-structure.mjs",
+      "sha256": "c78eb283c0cced90c78b11f108c048d1e8c94f2656c8bc5db1afa29f6e88889f",
+      "bytes": 5151
+    },
+    {
+      "path": "scripts/fetch-post.mjs",
+      "sha256": "2658c7987255f19d7f93876df671da0945fda8c9d7d485a59c7e30bcfff0d408",
+      "bytes": 12471
+    },
+    {
+      "path": "scripts/safe-get.mjs",
+      "sha256": "3a3fc6493f23ec84408d606f1cb7ec2c1b8f9b9735dfbccf0d647abef8dfc413",
+      "bytes": 7490
+    },
+    {
+      "path": "scripts/tally-mentions.mjs",
+      "sha256": "212cbb3cbec313bd8c294c2e0e83375d5015cf3b92c91e7a51c715a2a1df69ba",
+      "bytes": 9459
+    },
+    {
+      "path": "seogeo.profile.json",
+      "sha256": "5f568ab095c3e58a53c5367f4946c08d3994ab24a34a6679e31133de7b8b048e",
+      "bytes": 1201
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "41e7fe68f266a6f8e03be9c6561b696ccc108c3c341636a349c783982697e41d",
+      "bytes": 27255
+    }
+  ]
+}

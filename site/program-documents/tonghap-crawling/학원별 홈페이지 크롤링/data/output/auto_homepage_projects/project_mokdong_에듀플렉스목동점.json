@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "3961a85e-cc38-4ace-8302-a10e5cb69d39",
+  "revision": 1,
+  "name": "에듀플렉스 목동점",
+  "updatedAt": "2026-10-20T10:25:21.871359Z",
+  "academy": {
+    "name": "에듀플렉스 목동점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "성적을 바꾸는 자기주도학습, 매니저의 1:1 코칭으로 지금 시작하세요",
+    "phone": "02-2643-1604",
+    "url": "http://www.eduplex.net",
+    "address": "서울 양천구 신정동 321-7 센트럴프라자 5층 503~506호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "a1bd6ff6-ee3e-4cba-a358-06f8fbff1616",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "10435e58-52b5-45f2-a5fd-46e058de4917",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스 목동점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-2643-1604",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a0fbe7ed-0270-49d6-8bf4-0457d9e87531",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스",
+            "body": "성적을 바꾸는 자기주도학습, 매니저의 1:1 코칭으로 지금 시작하세요",
+            "button": "입학 상담 신청",
+            "link": "02-2643-1604",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3cac43e4-d596-4387-98bf-e141e0d8f0f4",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스 목동점 교육 철학 및 시스템",
+            "body": "스스로 이겨낼 수 있는멘틸리티, GRIT\n문제해결력,Problem Sloving Skill\n이용할 수 있는 질문력,X-Meta Cognition\n그 문제를 해결해낼 수 있는\nProblem Sloving Skill",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5e3772ed-0b64-4066-97f9-365741668986",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학원의 설립・운영 및 과외교습에 관한 법률\n에듀플렉스 에듀코치 개별지도 대치학원(제9339호), 보습 주 1회 수업기준(초등 96,000원 / 중등 108,000원 / 고등 120,000원)\n※ 대치본원 기준으로 지점에 따라 약간의 차이가 있을 수 있습니다.",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "479fbce2-66d3-4c18-8f25-cac21d197dc1",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "be11434e-0712-473e-908b-4b24466d1547",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5270b99f-6e69-476d-ad06-6b2332ad005e",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-2643-1604\n위치: 서울 양천구 신정동 321-7 센트럴프라자 5층 503~506호",
+            "button": "전화 상담 연결",
+            "link": "tel:02-2643-1604",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ba3849b4-b9bb-4368-9f2b-d9857a69e2db",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 에듀플렉스 목동점. All rights reserved.",
+            "body": "주소: 서울 양천구 신정동 321-7 센트럴프라자 5층 503~506호 | 대표번호: 02-2643-1604",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

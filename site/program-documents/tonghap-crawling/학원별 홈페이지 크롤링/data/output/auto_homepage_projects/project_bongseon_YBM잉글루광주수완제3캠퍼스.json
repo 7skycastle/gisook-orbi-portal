@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "6d79e726-0105-4f5d-ae0a-1dbaa2c4c97a",
+  "revision": 1,
+  "name": "YBM잉글루 광주수완제3캠퍼스",
+  "updatedAt": "2026-10-20T10:25:17.212060Z",
+  "academy": {
+    "name": "YBM잉글루 광주수완제3캠퍼스",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "YBM만의 체계적인 커리큘럼으로 1:1 맞춤형 영어 학습, 빈틈없는 영어공부!",
+    "phone": "062-953-2965",
+    "url": "http://www.ybmengloo.com",
+    "address": "전남광주통합특별시 광산구 장덕동 1066 4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "e84fba6d-37ca-4e2c-afc7-077b8f8f14d0",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "9cc153f3-6f73-41ac-b017-e8850d0c6d7a",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "YBM잉글루 광주수완제3캠퍼스",
+            "body": "",
+            "button": "상담 문의",
+            "link": "062-953-2965",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a553e326-44db-4a6c-a532-54edaa8a9bfd",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "초ㆍ중등 영어전문 - YBM 잉글루",
+            "body": "꿈을 심고 미래를 수확하는리딩팜\n꿈을 심고 미래를 수확하는리딩팜\n영어를 부담없이 매일매일 즐겁게이브릿지\n영어를 부담없이 매일매일 즐겁게이브릿지\n외국인 강사와 개인별로 진행하는화상수업",
+            "button": "입학 상담 신청",
+            "link": "062-953-2965",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "73bbe603-8285-4470-bc3c-8c7c417c3f11",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "공지사항",
+            "body": "i잉글루 체험하기\ni잉글루 체험하기\nICE Mall\nICE Mall\nABC Phonics",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "38840f54-19fd-4895-b398-eca5d03a1048",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "잉글루 특징",
+            "body": "잉글루는특별합니다\n잉글루 특징개개인의 수준에 맞춘 1:1 맞춤형 학습으로최적화된 교육환경을 제공합니다.\n개개인의 수준에 맞춘 1:1 맞춤형 학습으로최적화된 교육환경을 제공합니다.\n커리큘럼온라인, 오프라인뿐만 아니라 YBM만의 인프라를 통해실생활 영어로 연계되는 커리큘럼을 진행합니다.\n온라인, 오프라인뿐만 아니라 YBM만의 인프라를 통해실생활 영어로 연계되는 커리큘럼을 진행합니다.",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ff7befa8-19b2-4de7-a5b2-40fec0b71d05",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c5a3d7dd-caec-4329-a922-e98404ebf9de",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "잉글루와글와글\n[의정부민락 제1] 잉글루 덕분에 JET 시험 1급을 받았어요!\n[의정부민락 제1] 잉글루 덕분에 JET 시험 1급을 받았어요!\n[천안두정 제1] 태권도 선수가 되어 영어로 인터뷰하고 싶어요\n[천안두정 제1] 태권도 선수가 되어 영어로 인터뷰하고 싶어요",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e14c8df0-66b0-4e16-a5e0-87de607bb651",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 062-953-2965\n위치: 전남광주통합특별시 광산구 장덕동 1066 4층",
+            "button": "전화 상담 연결",
+            "link": "tel:062-953-2965",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8511df9c-2781-42f7-b046-26b7bd44324c",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 YBM잉글루 광주수완제3캠퍼스. All rights reserved.",
+            "body": "주소: 전남광주통합특별시 광산구 장덕동 1066 4층 | 대표번호: 062-953-2965",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

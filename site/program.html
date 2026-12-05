@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>프로그램 통합</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./docs/html-portal/portal-chat.css"><link rel="stylesheet" href="./docs/html-portal/integration.css"><script type="application/json" id="portal-chat-settings">{"portal":"https://7skycastle.github.io/gisook-orbi-portal/","index":"./program-chat-index.json","relay":"https://tkd-ai-relay.6skycastle.workers.dev","storagePrefix":"program-portal-chat-v1:","emptyMessage":"프로그램 자료에서 관련 근거를 찾지 못했습니다. 서비스명이나 기능을 구체적으로 적어 주세요."}</script><script src="./docs/html-portal/portal-chat.js" defer></script><script src="./docs/html-portal/program.js" defer></script></head><body class="program-page"><header class="integration-header"><div class="integration-header-inner"><div class="integration-logo" aria-hidden="true">▱</div><div><nav class="portal-nav" aria-label="통합 메뉴"><a href="./">기숙 크롤링 통합</a><a class="active" aria-current="page" href="./program.html">프로그램 통합</a></nav><p class="integration-subtitle">4개 저장소의 크롤링 자료를 한곳에서</p></div></div></header><main class="program-main">    <div class="ask-layout">
+      <section class="ask" id="portal-ask" aria-labelledby="portal-ask-title">
+        <div class="ask-head">
+          <h2 class="ask-title" id="portal-ask-title"><span>AI</span> 자료 질문하기</h2>
+          <button class="ask-reset" type="button">새 대화</button>
+        </div>
+        <div class="ask-thread" role="log" aria-live="polite" aria-label="대화 내용" hidden></div>
+        <form class="ask-form">
+          <input aria-label="포털 자료 질문" autocomplete="off" required maxlength="300" placeholder="프로그램과 학습 앱 자료에 대해 물어보세요">
+          <button class="ask-send" type="submit" aria-label="질문 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        </form>
+        <p class="ask-status" role="status"></p>
+      </section>
+      <aside class="ask-history" aria-labelledby="portal-ask-history-title">
+        <div class="ask-history-head">
+          <h2 id="portal-ask-history-title">대화 기록</h2>
+          <span class="ask-history-storage">이 브라우저에 저장</span>
+        </div>
+        <div class="ask-history-content">
+          <p class="ask-history-empty">아직 저장된 대화가 없습니다.</p>
+          <ul class="ask-history-list" aria-label="저장된 대화 목록"></ul>
+        </div>
+      </aside>
+    </div>
+
+<section class="program-intro"><div><p class="eyebrow">PROGRAM LIBRARY</p><h1>프로그램 크롤링 통합</h1><p>학습 앱부터 AI 도구, 학원 시스템까지. 저장소별 자료를 검색하고 원본 대시보드를 확인하세요.</p></div><div class="program-total"><strong id="total">–</strong><span>개의 HTML 자료</span></div></section><section class="program-controls" aria-label="자료 검색과 필터"><label class="search-label" for="search">자료 검색</label><input id="search" type="search" placeholder="제목, 주제, 파일명 검색"><div class="filters"><label>저장소 <select id="repo"><option value="">전체 저장소</option></select></label><label>주제 <select id="category"><option value="">전체 주제</option></select></label></div></section><div class="result-bar"><strong id="status" role="status">자료를 불러오고 있습니다.</strong><span>원본 저장소 및 경로 표시 · 자료별 내용과 작성 시점 확인 필요</span></div><section id="results" class="program-grid" aria-label="프로그램 자료 목록"></section><button id="more" class="more" hidden type="button">더 보기</button></main><footer class="program-footer">프로그램 통합 · 저장소의 공개 자료 모음</footer></body></html>

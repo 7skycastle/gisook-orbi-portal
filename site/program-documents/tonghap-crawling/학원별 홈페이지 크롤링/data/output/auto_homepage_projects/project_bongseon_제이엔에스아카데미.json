@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "9dfda2e4-2de8-40d1-8897-ede9a30325f3",
+  "revision": 1,
+  "name": "제이엔에스아카데미",
+  "updatedAt": "2026-10-20T10:25:18.028259Z",
+  "academy": {
+    "name": "제이엔에스아카데미",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "22년 영어 독서교육 현장 경험으로 영어 교육의 기준과 영어 독서교육  학습 전형을 만드는 리딩스타(주) 리딩스타, 북헌터스 \n리딩스타는 22년 동안 학생들과 학부모님의 신뢰를 바탕으로 함께 성장해 현재 한국, 베트남, 뉴질랜드 등 여러 나라에 영어 독서 프로그램과 학습시스템을 제공하고 있습니다.\n리딩스타는 영어를 모국어가 아닌 외국어로 배우는 EFL 환경에서, 영어 독서 교육을 주목하고 평가, 정독, 다독 학습프그램 개발에 지속적인 연구를 계속해 오고 있습니다 \n학생 수준별 학습과 RSPT평가를 통한 영어원서를 추천하고, 학습자의 언어 추론 능력과 깊은 언어 사고력을 길러주는 것은 물론, 스스로 학습에 몰입할 수 있도록 국내, 해외에서 영어 정독과 다독 학습 효과와 경험을 S러닝 커브로 구축해서  1year = 1grade 목표를 달성과  자기주도 학습역량을 길러줍니다.\n리딩스타의 영어 교육은 과목으로서의 영어를 넘어, 자유롭게 자신의 생각을 펼칠 수 있는 AGI 미래를 준비하는 글로벌 인재로서의 자질을 기르는 교육입니다.\n\n리딩스타는 오프라인 교육 사업을 국내·국외로 확장 운영하고 다년간 사용으로 검증된 영어도서관(e-ReadingStar), 독자적으로 개발한 평가 시스템(RSPT Program)을 LMS 학습시스템기반으로 글로벌 에듀테크 기업으로 도약하여 EFL(영어 외국어 환경)의 영어 독서교육 세계 표준을 만들어 가고 있습니다.",
+    "phone": "062-675-2124",
+    "url": "http://www.readingstar.co.kr",
+    "address": "전남광주통합특별시 남구 봉선동 538 층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#9ca3af",
+      "border": "#a7abc3"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "458c8669-18a9-489d-a482-aa5725d4a22c",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "c52ea4e8-4d6e-4126-90e8-df0d845b9d0f",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "제이엔에스아카데미",
+            "body": "",
+            "button": "상담 문의",
+            "link": "062-675-2124",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "75c65dda-5039-4c14-8350-011b5f2a8e34",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "홈",
+            "body": "22년 영어 독서교육 현장 경험으로 영어 교육의 기준과 영어 독서교육  학습 전형을 만드는 리딩스타(주) 리딩스타, 북헌터스 \n리딩스타는 22년 동안 학생들과 학부모님의 신뢰를 바탕으로 함께 성장해 현재 한국, 베트남, 뉴질랜드 등 여러 나라에 영어 독서 프로그램과 학습시스템을 제공하고 있습니다.\n리딩스타는 영어를 모국어가 아닌 외국어로 배우는 EFL 환경에서, 영어 독서 교육을 주목하고 평가, 정독, 다독 학습프그램 개발에 지속적인 연구를 계속해 오고 있습니다 \n학생 수준별 학습과 RSPT평가를 통한 영어원서를 추천하고, 학습자의 언어 추론 능력과 깊은 언어 사고력을 길러주는 것은 물론, 스스로 학습에 몰입할 수 있도록 국내, 해외에서 영어 정독과 다독 학습 효과와 경험을 S러닝 커브로 구축해서  1year = 1grade 목표를 달성과  자기주도 학습역량을 길러줍니다.\n리딩스타의 영어 교육은 과목으로서의 영어를 넘어, 자유롭게 자신의 생각을 펼칠 수 있는 AGI 미래를 준비하는 글로벌 인재로서의 자질을 기르는 교육입니다.\n\n리딩스타는 오프라인 교육 사업을 국내·국외로 확장 운영하고 다년간 사용으로 검증된 영어도서관(e-ReadingStar), 독자적으로 개발한 평가 시스템(RSPT Program)을 LMS 학습시스템기반으로 글로벌 에듀테크 기업으로 도약하여 EFL(영어 외국어 환경)의 영어 독서교육 세계 표준을 만들어 가고 있습니다.",
+            "button": "입학 상담 신청",
+            "link": "062-675-2124",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8711b05e-ab1e-4795-9310-d0905f0eb3ad",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "제이엔에스아카데미 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "effd97d3-c8c7-4fd6-aaba-257fe9613218",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dbf20119-e3ed-4308-84f0-baaa9de01cd3",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f4a0eeae-e3b1-418c-be2f-df19922d256c",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "604a8fe3-b7c8-4439-8036-2320de54b887",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 062-675-2124\n위치: 전남광주통합특별시 남구 봉선동 538 층",
+            "button": "전화 상담 연결",
+            "link": "tel:062-675-2124",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "317b1d50-56bb-4cf9-b253-e11c4f3e5121",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 제이엔에스아카데미. All rights reserved.",
+            "body": "주소: 전남광주통합특별시 남구 봉선동 538 층 | 대표번호: 062-675-2124",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

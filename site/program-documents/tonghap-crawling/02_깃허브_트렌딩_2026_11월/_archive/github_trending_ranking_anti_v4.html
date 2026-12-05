@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026년 11월 깃허브 트렌딩 순위</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Noto Sans KR & Gowun Batang -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .font-serif-kr {
+      font-family: 'Gowun Batang', serif;
+    }
+    /* 부드러운 전환 효과 */
+    .smooth-transition {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    /* 아코디언 드롭다운 부드러운 애니메이션 */
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.2s ease-out;
+      overflow: hidden;
+    }
+    .accordion-content.collapsed {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    .accordion-content.expanded {
+      max-height: 400px;
+      opacity: 1;
+    }
+    /* 토스트 알림 애니메이션 */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #toast.hide {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <!-- 토스트 알림창 -->
+  <div id="toast" class="hide fixed bottom-8 right-8 z-50 flex items-center gap-3 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-slate-700 text-sm font-medium">
+    <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+    <span id="toast-message">저장소 링크가 복사되었습니다!</span>
+  </div>
+
+  <!-- 상단 네비게이션 & 브랜드 헤더 -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm font-bold text-lg">
+          <i data-lucide="github" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 text-base">K-Study / Anti 깃허브 트렌딩</span>
+          <span class="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-200">v4 영상중심</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="bookmark-toggle-btn" onclick="toggleBookmarkFilter()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-xs font-medium text-slate-700 shadow-sm smooth-transition">
+          <i data-lucide="bookmark" class="w-4 h-4 text-amber-500"></i>
+          <span>보관함 (<span id="bookmark-count">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+
+    <!-- 첨부 1 반영: 오직 본 제목만 깔끔하게 남긴 와이드 배너 -->
+    <section class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-7 text-white shadow-lg relative overflow-hidden border border-slate-800">
+      <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+        <i data-lucide="trending-up" class="w-64 h-64"></i>
+      </div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight font-serif-kr text-white">
+            2026년 11월 깃허브 트렌딩 순위
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 font-normal">
+            유튜브 쇼츠 및 롱폼 영상 속 엄선된 핵심 오픈소스 프로젝트 총 집대성 (영상 중심 매핑)
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-300 bg-white/10 px-3.5 py-2 rounded-xl backdrop-blur-sm self-start md:self-auto border border-white/10">
+          <i data-lucide="calendar" class="w-4 h-4 text-blue-400"></i>
+          <span>2026.11 실시간 트렌드 전수 분석</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI 요약 통계 카드 3종 (첨부4의 왼쪽 채널별 차트/오픈소스수 삭제, 핵심 3지표로 정돈) -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <span class="text-xs font-medium text-slate-500">분석 영상 & 쇼츠 프로젝트</span>
+          <div class="text-2xl font-bold text-slate-900 mt-1">52개 <span class="text-xs font-normal text-emerald-600">엄선 수집</span></div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+          <i data-lucide="video" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <span class="text-xs font-medium text-slate-500">누적 깃허브 스타 합계</span>
+          <div class="text-2xl font-bold text-slate-900 mt-1">4,105,050+ <span class="text-xs font-normal text-amber-500">Stars</span></div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+          <i data-lucide="star" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <span class="text-xs font-medium text-slate-500">최대 화제 분야</span>
+          <div class="text-2xl font-bold text-slate-900 mt-1">AI 에이전트 & 코딩 <span class="text-xs font-normal text-blue-600">54% 점유</span></div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 첨부 4 오른쪽 요구사항: 대분류 중심의 하나의 막대 인포그래픽(비중 바) -->
+    <section class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="bar-chart-horizontal" class="w-4 h-4 text-blue-600"></i>
+          11월 화제의 오픈소스 대분류별 비중
+        </h2>
+        <span class="text-xs text-slate-500">총 52개 프로젝트 분포</span>
+      </div>
+
+      <!-- 단일 막대 그래픽 바 -->
+      <div class="w-full h-5 rounded-full overflow-hidden flex bg-slate-100 shadow-inner">
+        <div style="width: 100.0%; background-color: #db2777;" 
+             class="h-full relative group cursor-pointer transition-all hover:brightness-110" 
+             title="미디어 & 하드웨어/기타: 52개 (100.0%)"
+             onclick="selectParentCategory('미디어 & 하드웨어/기타')">
+        </div>
+      </div>
+
+      <!-- 범례 그리드 -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 pt-1 text-xs text-slate-600">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group" onclick="selectParentCategory('AI 코딩 & 에이전트')">
+          <span class="w-3 h-3 rounded-full inline-block group-hover:scale-110 smooth-transition" style="background-color: #2563eb;"></span>
+          <span class="truncate">AI 코딩 & 에이전트</span>
+          <span class="font-bold text-slate-700 ml-auto">0</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group" onclick="selectParentCategory('브라우저 & OS 자동화')">
+          <span class="w-3 h-3 rounded-full inline-block group-hover:scale-110 smooth-transition" style="background-color: #0d9488;"></span>
+          <span class="truncate">브라우저 & OS 자동화</span>
+          <span class="font-bold text-slate-700 ml-auto">0</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group" onclick="selectParentCategory('데이터 & 스크래핑')">
+          <span class="w-3 h-3 rounded-full inline-block group-hover:scale-110 smooth-transition" style="background-color: #d97706;"></span>
+          <span class="truncate">데이터 & 스크래핑</span>
+          <span class="font-bold text-slate-700 ml-auto">0</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group" onclick="selectParentCategory('보안 & 모의해킹')">
+          <span class="w-3 h-3 rounded-full inline-block group-hover:scale-110 smooth-transition" style="background-color: #dc2626;"></span>
+          <span class="truncate">보안 & 모의해킹</span>
+          <span class="font-bold text-slate-700 ml-auto">0</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group" onclick="selectParentCategory('인프라 & 개발환경')">
+          <span class="w-3 h-3 rounded-full inline-block group-hover:scale-110 smooth-transition" style="background-color: #7c3aed;"></span>
+          <span class="truncate">인프라 & 개발환경</span>
+          <span class="font-bold text-slate-700 ml-auto">0</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group" onclick="selectParentCategory('미디어 & 하드웨어/기타')">
+          <span class="w-3 h-3 rounded-full inline-block group-hover:scale-110 smooth-transition" style="background-color: #db2777;"></span>
+          <span class="truncate">미디어 & 하드웨어/기타</span>
+          <span class="font-bold text-slate-700 ml-auto">52</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 검색 & 대분류 아코디언 필터 영역 (첨부 2 반영) -->
+    <section class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+      
+      <!-- 실시간 검색 입력창 -->
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input type="text" id="search-input" oninput="applyFilters()" 
+               placeholder="프로젝트명, 저장소 주소, 채널명, 용도 키워드로 실시간 검색... (예: Auto Ontology, Scrapling, 츄즈잇)" 
+               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm outline-none smooth-transition">
+      </div>
+
+      <!-- 대분류 선택 탭 & 아코디언 드롭다운 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
+            <i data-lucide="tag" class="w-4 h-4 text-blue-600"></i>
+            <span>대분류 필터 (클릭 시 하위 소분류가 열립니다):</span>
+          </div>
+          <button onclick="resetCategoryFilter()" class="text-xs text-slate-500 hover:text-blue-600 underline">전체 보기</button>
+        </div>
+
+        <!-- 대분류 버튼 목록 -->
+        <div class="flex flex-wrap gap-2" id="parent-cat-buttons">
+          <button onclick="selectParentCategory('전체')" class="cat-pill active px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm" data-cat="전체">
+            전체 분야 (52)
+          </button>
+          <button onclick="selectParentCategory('AI 코딩 & 에이전트')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="AI 코딩 & 에이전트">
+            <span class="w-2 h-2 rounded-full" style="background-color: #2563eb;"></span>
+            <span>AI 코딩 & 에이전트 (0)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-AI 코딩 & 에이전트"></i>
+          </button>
+          <button onclick="selectParentCategory('브라우저 & OS 자동화')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="브라우저 & OS 자동화">
+            <span class="w-2 h-2 rounded-full" style="background-color: #0d9488;"></span>
+            <span>브라우저 & OS 자동화 (0)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-브라우저 & OS 자동화"></i>
+          </button>
+          <button onclick="selectParentCategory('데이터 & 스크래핑')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="데이터 & 스크래핑">
+            <span class="w-2 h-2 rounded-full" style="background-color: #d97706;"></span>
+            <span>데이터 & 스크래핑 (0)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-데이터 & 스크래핑"></i>
+          </button>
+          <button onclick="selectParentCategory('보안 & 모의해킹')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="보안 & 모의해킹">
+            <span class="w-2 h-2 rounded-full" style="background-color: #dc2626;"></span>
+            <span>보안 & 모의해킹 (0)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-보안 & 모의해킹"></i>
+          </button>
+          <button onclick="selectParentCategory('인프라 & 개발환경')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="인프라 & 개발환경">
+            <span class="w-2 h-2 rounded-full" style="background-color: #7c3aed;"></span>
+            <span>인프라 & 개발환경 (0)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-인프라 & 개발환경"></i>
+          </button>
+          <button onclick="selectParentCategory('미디어 & 하드웨어/기타')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="미디어 & 하드웨어/기타">
+            <span class="w-2 h-2 rounded-full" style="background-color: #db2777;"></span>
+            <span>미디어 & 하드웨어/기타 (52)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-미디어 & 하드웨어/기타"></i>
+          </button>
+        </div>
+
+        <!-- 소분류 아코디언 패널 (선택된 대분류에 따라 동적 노출) -->
+        <div id="subcat-accordion" class="accordion-content collapsed bg-slate-50/80 rounded-xl p-3 border border-slate-200">
+          <div class="text-xs font-semibold text-slate-500 mb-2 flex items-center justify-between">
+            <span id="accordion-title">소분류 세부 선택:</span>
+            <span class="text-[11px] text-slate-400">소분류 태그 클릭 시 해당 태그만 집중 필터링됩니다</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="subcat-container">
+            <!-- 자바스크립트로 동적 렌더링 -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 정렬 및 뷰 전환 바 -->
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+        <div class="text-slate-600 font-medium">
+          총 <span id="filtered-count" class="font-bold text-blue-600">0</span>개의 프로젝트가 표시 중입니다.
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">정렬:</span>
+            <select id="sort-select" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 outline-none">
+              <option value="stars_desc">GitHub 스타 순 (높은순)</option>
+              <option value="title_asc">프로젝트명 순 (가나다)</option>
+              <option value="video_type">영상 유형 (쇼츠 우선)</option>
+            </select>
+          </div>
+          <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm">
+            <button id="view-card-btn" onclick="setViewMode('card')" class="p-1.5 bg-blue-50 text-blue-600">
+              <i data-lucide="grid" class="w-4 h-4"></i>
+            </button>
+            <button id="view-list-btn" onclick="setViewMode('list')" class="p-1.5 text-slate-400 hover:text-slate-600">
+              <i data-lucide="list" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 프로젝트 카드/리스트 컨테이너 (3열 반응형 그리드) -->
+    <section id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 자바스크립트로 렌더링 -->
+    </section>
+
+    <!-- 검색 결과 없을 때 안내 -->
+    <div id="no-results" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <i data-lucide="search-x" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+      <h3 class="text-base font-bold text-slate-700">검색 조건에 맞는 프로젝트가 없습니다</h3>
+      <p class="text-xs text-slate-400 mt-1">다른 키워드로 검색하거나 대분류 필터를 '전체'로 재설정해 보세요.</p>
+      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-sm">
+        필터 초기화
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 데이터 스크립트 및 인터랙션 로직 -->
+  <script>
+    // 52개 영상 중심 프로젝트 데이터 주입
+    const ALL_PROJECTS = [{"name_ko": "REA", "name_en": "rea", "repo": "morluto/rea", "repo_url": "https://github.com/morluto/rea", "stars_num": 414000, "stars_str": "★ 414k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "역분석/리버스 엔지니어링", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "week_tag": "week1", "video_title": "클로드 스킬 순위 깃허브 별 제일 많은 10개 슈퍼파워스 카파시 ECC", "video_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "뭐든지 거꾸로 뜯어보는 역분석·웹사이트 복제 도구입니다. UI나 웹 구조를 한 번에 분석해 복제 코드를 생성합니다.", "rank": 1}, {"name_ko": "맷 포콕 스킬", "name_en": "skills", "repo": "mattpocock/skills", "repo_url": "https://github.com/mattpocock/skills", "stars_num": 329600, "stars_str": "★ 329.6k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "코딩 에이전트 스킬", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "week_tag": "week1", "video_title": "이틀 연속 1위 괴물이 휩쓴 깃허브 트렌딩 TOP8!", "video_url": "https://youtu.be/LCTvboTNvYQ", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=344s", "description": "유명 개발자 맷 포콕이 실무에 활용하는 코딩 에이전트용 스킬 27개 모음입니다. 작업 전 질문을 통해 의도를 맞추는 스킬을 제공합니다.", "rank": 2}, {"name_ko": "슈퍼파워즈", "name_en": "superpowers", "repo": "obra/superpowers", "repo_url": "https://github.com/obra/superpowers", "stars_num": 324000, "stars_str": "★ 324k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "에이전트 기획/TDD", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8! 명령어로 블렌더 끝내기", "video_url": "https://youtu.be/U8paQYAp5y4", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=24s", "description": "에이전트가 코드부터 마구 쓰지 않고 먼저 질문과 브레인스토밍을 통해 설계안과 작업 목록을 수립하게 만드는 기술 묶음입니다.", "rank": 3}, {"name_ko": "ECC", "name_en": "ECC", "repo": "affaan-m/ECC", "repo_url": "https://github.com/affaan-m/ECC", "stars_num": 309000, "stars_str": "★ 309k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "에이전트 워크플로우 틀", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8! 명령어로 블렌더 끝내기", "video_url": "https://youtu.be/U8paQYAp5y4", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=480s", "description": "AI 에이전트가 우왕좌왕하지 않고 계획, 테스트, 구현, 리뷰 순서로 일하도록 통제하는 개발 프레임워크입니다.", "rank": 4}, {"name_ko": "카파시 스킬", "name_en": "andrej-karpathy-skills", "repo": "multica-ai/andrej-karpathy-skills", "repo_url": "https://github.com/multica-ai/andrej-karpathy-skills", "stars_num": 227000, "stars_str": "★ 227k", "parent_cat": "보안 & 코드 품질", "sub_cat": "개발 프로세스 표준", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "week_tag": "week1", "video_title": "클로드 스킬 순위 깃허브 별 제일 많은 10개", "video_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "안드레이 카파시의 개발 철학을 담아 단 하나의 지침 파일로 클로드의 군더더기 코딩 습관을 단번에 교정하는 스킬입니다.", "rank": 5}, {"name_ko": "파이어크롤", "name_en": "Firecrawl", "repo": "firecrawl/firecrawl", "repo_url": "https://github.com/firecrawl/firecrawl", "stars_num": 207000, "stars_str": "★ 207k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "웹 마크다운 크롤러", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8! 명령어로 블렌더 끝내기", "video_url": "https://youtu.be/U8paQYAp5y4", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=241s", "description": "웹페이지를 AI 에이전트가 읽기 편한 마크다운 문서로 변환해 넘겨주는 크롤러입니다. 단일 실행 파일로 로컬 MCP 구동이 가능합니다.", "rank": 6}, {"name_ko": "앤트로픽 스킬즈", "name_en": "anthropics/skills", "repo": "anthropics/skills", "repo_url": "https://github.com/anthropics/skills", "stars_num": 196850, "stars_str": "★ 196.8k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "오피스 자동화 스킬", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "역대급 무료 로컬 AI 에이전트 등장! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/ITfjfCHb4tE", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=253s", "description": "앤트로픽이 공개한 클로드 전용 스킬 모음으로, 워드, PDF, 파워포인트, 엑셀 문서를 자동으로 생성하고 다듬어 줍니다.", "rank": 7}, {"name_ko": "포니테일", "name_en": "ponytail", "repo": "DietrichGebert/ponytail", "repo_url": "https://github.com/DietrichGebert/ponytail", "stars_num": 181000, "stars_str": "★ 181k", "parent_cat": "보안 & 코드 품질", "sub_cat": "코드 리뷰/품질", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "week_tag": "week1", "video_title": "클로드 스킬 순위 깃허브 별 제일 많은 10개", "video_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "가장 게으른 시니어 개발자처럼 과도한 리팩토링 없이 딱 필요한 만큼만 최소한으로 수정하도록 에이전트를 유도하는 스킬입니다.", "rank": 8}, {"name_ko": "UI UX 프로 맥스", "name_en": "ui-ux-pro-max-skill", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", "stars_num": 143000, "stars_str": "★ 143k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "디자인 시스템/UI", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "week_tag": "week1", "video_title": "클로드 스킬 순위 깃허브 별 제일 많은 10개", "video_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "AI가 짠 밋밋한 화면도 프로 UI/UX 디자이너가 만진 것처럼 타이포그래피와 여백을 고급스럽게 업그레이드해 주는 스킬입니다.", "rank": 9}, {"name_ko": "그래피파이", "name_en": "graphify", "repo": "Graphify-Labs/graphify", "repo_url": "https://github.com/Graphify-Labs/graphify", "stars_num": 140000, "stars_str": "★ 140k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "데이터/SQL AI", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "week_tag": "week1", "video_title": "클로드 스킬 순위 깃허브 별 제일 많은 10개", "video_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "복잡한 대규모 코드베이스 전체를 한눈에 파악할 수 있는 지식 그래프(Knowledge Graph) 인터랙티브 지도로 시각화해 줍니다.", "rank": 10}, {"name_ko": "클로드 멤", "name_en": "Claude-Mem", "repo": "thedotmack/claude-mem", "repo_url": "https://github.com/thedotmack/claude-mem", "stars_num": 118800, "stars_str": "★ 118.8k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "에이전트 메모리/문맥", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "week_tag": "week1", "video_title": "이틀 연속 1위 괴물이 휩쓴 깃허브 트렌딩 TOP8!", "video_url": "https://youtu.be/LCTvboTNvYQ", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=45s", "description": "에이전트의 이전 작업 기억을 압축 저장했다가 새 세션에서 필요한 맥락을 다시 불러와 주는 메모리 도구입니다.", "rank": 11}, {"name_ko": "케이브맨", "name_en": "caveman", "repo": "JuliusBrussee/caveman", "repo_url": "https://github.com/JuliusBrussee/caveman", "stars_num": 116000, "stars_str": "★ 116k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "문맥 프록시/토큰 절감", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "week_tag": "week1", "video_title": "클로드 스킬 순위 깃허브 별 제일 많은 10개", "video_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "불필요한 공손한 수식어를 싹 빼고 원시인처럼 극도로 압축된 핵심 키워드로만 대화해 토큰 소모를 70% 이상 획기적으로 줄여줍니다.", "rank": 12}, {"name_ko": "에이전트 스킬즈", "name_en": "Agent Skills", "repo": "addyosmani/agent-skills", "repo_url": "https://github.com/addyosmani/agent-skills", "stars_num": 116000, "stars_str": "★ 116k", "parent_cat": "보안 & 코드 품질", "sub_cat": "개발 프로세스 표준", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "깃허브에서 난리난 오픈소스 트렌딩 TOP8", "video_url": "https://youtu.be/jvHCrI8P-w4", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=359s", "description": "구글 엔지니어링 리드 아디 오스마니가 제작한 도구로, 에이전트가 6단계 엔지니어링 절차를 준수하도록 이끕니다.", "rank": 13}, {"name_ko": "셜록", "name_en": "Sherlock", "repo": "sherlock-project/sherlock", "repo_url": "https://github.com/sherlock-project/sherlock", "stars_num": 106000, "stars_str": "★ 106k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "OSINT/계정 탐색", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "역대급 무료 로컬 AI 에이전트 등장! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/ITfjfCHb4tE", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=407s", "description": "아이디 하나만 넣으면 400개 이상 소셜 사이트에서 동일 계정을 일괄 검색해 결과를 정리해 줍니다.", "rank": 14}, {"name_ko": "스크래플링", "name_en": "Scrapling", "repo": "D4Vinci/Scrapling", "repo_url": "https://github.com/D4Vinci/Scrapling", "stars_num": 104200, "stars_str": "★ 104.2k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "웹 스크래핑/크롤러", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "week_tag": "week1", "video_title": "이틀 연속 1위 괴물이 휩쓴 깃허브 트렌딩 TOP8!", "video_url": "https://youtu.be/LCTvboTNvYQ", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=229s", "description": "웹사이트 구조가 바뀌어도 요소를 다시 찾는 적응형 추적과 MCP 서버 기능을 갖춘 스크래핑 도구입니다.", "rank": 15}, {"name_ko": "제드", "name_en": "Zed", "repo": "zed-industries/zed", "repo_url": "https://github.com/zed-industries/zed", "stars_num": 94000, "stars_str": "★ 94k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "고성능 에디터/IDE", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "역대급 무료 로컬 AI 에이전트 등장! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/ITfjfCHb4tE", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=148s", "description": "아톰 제작진이 러스트로 개발한 초고속 코드 에디터로 실시간 협업과 내장 AI 패널을 지원합니다.", "rank": 16}, {"name_ko": "시큐리티 오딧 스킬", "name_en": "Security Audit Skill", "repo": "cloudflare/security-audit-skill", "repo_url": "https://github.com/cloudflare/security-audit-skill", "stars_num": 76600, "stars_str": "★ 76.6k", "parent_cat": "보안 & 코드 품질", "sub_cat": "보안 감사/취약점", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "week_tag": "week1", "video_title": "이틀 연속 1위 괴물이 휩쓴 깃허브 트렌딩 TOP8!", "video_url": "https://youtu.be/LCTvboTNvYQ", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=140s", "description": "클라우드플레어가 공개한 스킬로 6단계를 거쳐 반박 검증을 통과한 취약점만 보고합니다.", "rank": 17}, {"name_ko": "라스트 서티 데이즈", "name_en": "last30days-skill", "repo": "mvanhorn/last30days-skill", "repo_url": "https://github.com/mvanhorn/last30days-skill", "stars_num": 73000, "stars_str": "★ 73k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "커뮤니티 반응 분석", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8! 명령어로 블렌더 끝내기", "video_url": "https://youtu.be/U8paQYAp5y4", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=88s", "description": "지난 30일간의 커뮤니티 실제 반응과 특허/채용 단서를 한 장의 요약 리포트로 정리해 줍니다.", "rank": 18}, {"name_ko": "미니마인드", "name_en": "MiniMind", "repo": "jingyaogong/minimind", "repo_url": "https://github.com/jingyaogong/minimind", "stars_num": 69000, "stars_str": "★ 69k", "parent_cat": "🎨 미디어 & 기타/연구", "sub_cat": "LLM 학습 교육/경량화", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8! 명령어로 블렌더 끝내기", "video_url": "https://youtu.be/U8paQYAp5y4", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=416s", "description": "64M 파라미터 경량 모델을 RTX 3090 1장으로 밑바닥부터 학습시키는 실전 교육용 저장소입니다.", "rank": 19}, {"name_ko": "CLI 애니씽", "name_en": "CLI-Anything", "repo": "HKUDS/CLI-Anything", "repo_url": "https://github.com/HKUDS/CLI-Anything", "stars_num": 63000, "stars_str": "★ 63k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "GUI 앱의 CLI 제어", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8! 명령어로 블렌더 끝내기", "video_url": "https://youtu.be/U8paQYAp5y4", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=145s", "description": "블렌더 3D 모델링, draw.io 다이어그램 등 복잡한 GUI 소프트웨어를 마우스 없이 명령어로 제어합니다.", "rank": 20}, {"name_ko": "크롬 데브툴즈 MCP", "name_en": "Chrome DevTools MCP", "repo": "ChromeDevTools/chrome-devtools-mcp", "repo_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp", "stars_num": 56000, "stars_str": "★ 56k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "브라우저 디버깅/성능", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "깃허브에서 난리난 오픈소스 트렌딩 TOP8", "video_url": "https://youtu.be/jvHCrI8P-w4", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=299s", "description": "에이전트가 실제 크롬 창을 열어 페이지 렌더링 성능과 네트워크 오류를 직접 디버깅합니다.", "rank": 21}, {"name_ko": "오픈 코드 리뷰", "name_en": "Open Code Review", "repo": "alibaba/open-code-review", "repo_url": "https://github.com/alibaba/open-code-review", "stars_num": 53900, "stars_str": "★ 53.9k", "parent_cat": "보안 & 코드 품질", "sub_cat": "코드 리뷰/품질", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "깃허브에서 난리난 오픈소스 트렌딩 TOP8", "video_url": "https://youtu.be/jvHCrI8P-w4", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=238s", "description": "알리바바가 사내 개발자 2만 명과 검증한 토큰 절감형 줄 단위 AI 코드 리뷰 도구입니다.", "rank": 22}, {"name_ko": "uv 파이썬 패키저", "name_en": "uv", "repo": "astral-sh/uv", "repo_url": "https://github.com/astral-sh/uv", "stars_num": 52000, "stars_str": "★ 52k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "고성능 에디터/IDE", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "클로드를 전문 해커로 만든다.. 오늘의 깃허브 트렌딩 TOP 16", "video_url": "https://youtu.be/wD_KuqThn1g", "video_timestamp_url": "https://www.youtube.com/watch?v=wD_KuqThn1g&t=264s", "description": "러스트(Rust)로 제작되어 기존 pip 대비 10배~100배 빠른 속도로 파이썬 가상환경과 패키지를 관리해 주는 차세대 초고속 도구입니다.", "rank": 23}, {"name_ko": "에이전트 브라우저", "name_en": "agent-browser", "repo": "vercel-labs/agent-browser", "repo_url": "https://github.com/vercel-labs/agent-browser", "stars_num": 48000, "stars_str": "★ 48k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "브라우저 자동화/MCP", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "역대급 무료 로컬 AI 에이전트 등장! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/ITfjfCHb4tE", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=195s", "description": "웹 화면에 고유 번호표를 붙여 에이전트가 오차 없이 크롬을 직접 조작하고 테스트합니다.", "rank": 24}, {"name_ko": "클로드 코드 공식 규칙", "name_en": "CLAUDE.md Rules", "repo": "anthropics/claude-code", "repo_url": "https://github.com/anthropics/claude-code", "stars_num": 45000, "stars_str": "★ 45k", "parent_cat": "보안 & 코드 품질", "sub_cat": "에이전트 규칙/개발 표준", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "클로드 코드 창시자 Boris가 밝힌 진짜 활용법", "video_url": "https://youtu.be/TkOaKEM47lk", "video_timestamp_url": "https://www.youtube.com/watch?v=TkOaKEM47lk", "description": "앤트로픽 공식 코드 검증 규칙 및 CLAUDE.md 설계 원칙으로 에이전트 환각을 방어합니다.", "rank": 25}, {"name_ko": "T3 코드", "name_en": "T3-Code", "repo": "pingdotgg/t3-code", "repo_url": "https://github.com/pingdotgg/t3-code", "stars_num": 42000, "stars_str": "★ 42k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "고성능 에디터/IDE", "channel": "Solostack", "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ", "video_type": "동영상", "week": "11월 1주", "week_tag": "week1", "video_title": "이번 주 개발자가 놓치면 안 될 GitHub 트렌딩 Top 10", "video_url": "https://youtu.be/U0XB5-GUkEk", "video_timestamp_url": "https://www.youtube.com/watch?v=U0XB5-GUkEk&t=330s", "description": "풀스택 웹 개발에 최적화된 타입스크립트 기반 스타터킷 및 실시간 AI 코드 제너레이터 툴킷입니다.", "rank": 26}, {"name_ko": "클로드 퀵스타트", "name_en": "claude-quickstarts", "repo": "anthropics/claude-quickstarts", "repo_url": "https://github.com/anthropics/claude-quickstarts", "stars_num": 34000, "stars_str": "★ 34k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "코딩 에이전트 스킬", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "앤트로픽·메타·YC 대표가 전부 풀었다..오늘 깃허브 TOP 11", "video_url": "https://youtu.be/QMDi_8YV_Hs", "video_timestamp_url": "https://www.youtube.com/watch?v=QMDi_8YV_Hs&t=153s", "description": "앤트로픽이 직접 공개한 공식 클로드 에이전트 앱 스타터킷 모음으로, 고객 지원 봇부터 금융 분석, 코딩 보조까지 10분 만에 배포 가능합니다.", "rank": 27}, {"name_ko": "아스트릭스 디자인 시스템", "name_en": "Astryx", "repo": "meta/astryx", "repo_url": "https://github.com/meta/astryx", "stars_num": 30270, "stars_str": "★ 30.3k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "디자인 시스템/UI", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "역대급 무료 로컬 AI 에이전트 등장! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/ITfjfCHb4tE", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=286s", "description": "메타가 사내 13,000개 앱에 적용한 7개 테마 150여 개 컴포넌트 표준 디자인 시스템입니다.", "rank": 28}, {"name_ko": "유니버", "name_en": "Univer", "repo": "dream-num/univer", "repo_url": "https://github.com/dream-num/univer", "stars_num": 29000, "stars_str": "★ 29k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "오피스/스프레드시트", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-A", "week_tag": "week4a", "video_title": "클로드를 괴물 해커로 만들어주는 오픈소스! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/TaKY7_aTeyg", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=29s", "description": "설치 2줄로 웹 앱에 엑셀과 동일한 스프레드시트와 문서 편집 화면을 임베드합니다.", "rank": 29}, {"name_ko": "에이전트 데스크톱", "name_en": "Agent Desktop", "repo": "vercel-labs/agent-desktop", "repo_url": "https://github.com/vercel-labs/agent-desktop", "stars_num": 26500, "stars_str": "★ 26.5k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "OS 자동화/데스크톱", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "week_tag": "week1", "video_title": "이틀 연속 1위 괴물이 휩쓴 깃허브 트렌딩 TOP8!", "video_url": "https://youtu.be/LCTvboTNvYQ", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=285s", "description": "OS 접근성 정보를 읽어 AI가 맥 파인더 등 데스크톱 앱을 직접 제어하는 도구입니다.", "rank": 30}, {"name_ko": "지브레인", "name_en": "gbrain", "repo": "google/gbrain", "repo_url": "https://github.com/google/gbrain", "stars_num": 21500, "stars_str": "★ 21.5k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "데이터/SQL AI", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "앤트로픽·메타·YC 대표가 전부 풀었다..오늘 깃허브 TOP 11", "video_url": "https://youtu.be/QMDi_8YV_Hs", "video_timestamp_url": "https://www.youtube.com/watch?v=QMDi_8YV_Hs&t=178s", "description": "구글 연구진이 공개한 로컬 지식 베이스 검색 및 임베딩 추론 가속 엔진으로, 사내 문서를 초고속 벡터화하여 AI 에이전트에 연결합니다.", "rank": 31}, {"name_ko": "에이지 유아이", "name_en": "AG-UI", "repo": "ag-ui-protocol/ag-ui", "repo_url": "https://github.com/ag-ui-protocol/ag-ui", "stars_num": 20500, "stars_str": "★ 20.5k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "에이전트 UI 프로토콜", "channel": "Solostack", "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ", "video_type": "동영상", "week": "11월 4주-A", "week_tag": "week4a", "video_title": "클로드를 괴물 해커로 만들어주는 오픈소스! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/TaKY7_aTeyg", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=96s", "description": "에이전트와 UI 간 실시간 조작 및 승인 신호를 표준화한 31개 이벤트 규약 프로토콜입니다.", "rank": 32}, {"name_ko": "아케인", "name_en": "arcane", "repo": "arcane-labs/arcane", "repo_url": "https://github.com/arcane-labs/arcane", "stars_num": 19500, "stars_str": "★ 19.5k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "클라우드 에뮬레이터", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "클로드를 전문 해커로 만든다.. 오늘의 깃허브 트렌딩 TOP 16", "video_url": "https://youtu.be/wD_KuqThn1g", "video_timestamp_url": "https://www.youtube.com/watch?v=wD_KuqThn1g&t=152s", "description": "복잡한 도커(Docker) 명령어를 터미널에서 칠 필요 없이, 클릭 몇 번으로 로컬 컨테이너와 데이터베이스를 한 번에 띄우는 GUI 도구입니다.", "rank": 33}, {"name_ko": "오픈마우스봇", "name_en": "OpenMausBot", "repo": "milind-soni/OpenMausBot", "repo_url": "https://github.com/milind-soni/OpenMausBot", "stars_num": 19000, "stars_str": "★ 19k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "로컬 AI 봇/데스크톱", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "역대급 무료 로컬 AI 에이전트 등장! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/ITfjfCHb4tE", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=344s", "description": "메신저 모양 데스크톱 앱에서 로컬 가상 환경을 띄워 안전하게 일하는 AI 봇 도구입니다.", "rank": 34}, {"name_ko": "PR 에이전트", "name_en": "pr-agent", "repo": "qodo-ai/pr-agent", "repo_url": "https://github.com/qodo-ai/pr-agent", "stars_num": 18900, "stars_str": "★ 18.9k", "parent_cat": "보안 & 코드 품질", "sub_cat": "코드 리뷰/품질", "channel": "Solostack", "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "이번 주 개발자가 놓치면 안 될 GitHub 트렌딩 Top 10 (11월 2주)", "video_url": "https://youtu.be/9tLK7m20CO0", "video_timestamp_url": "https://www.youtube.com/watch?v=9tLK7m20CO0&t=20s", "description": "깃허브 풀 리퀘스트(PR)를 자동으로 읽어 변경점을 요약하고 코드 개선 제안 및 문서화까지 마치는 AI 코드 리뷰 에이전트입니다.", "rank": 35}, {"name_ko": "데일리 스톡 애널리시스", "name_en": "daily_stock_analysis", "repo": "StockAnalysis/daily_stock_analysis", "repo_url": "https://github.com/StockAnalysis/daily_stock_analysis", "stars_num": 18200, "stars_str": "★ 18.2k", "parent_cat": "🎨 미디어 & 기타/연구", "sub_cat": "금융 투자/리스크 관리", "channel": "AI INFO MAP", "channel_url": "https://www.youtube.com/channel/UCsKgBcUrrSTdsl2p1eE29Lg", "video_type": "쇼츠", "week": "11월 3주", "week_tag": "week3", "video_title": "이번 주 뜬 저장소는? | GitHub 트렌딩 Top 10", "video_url": "https://www.youtube.com/shorts/Ltj27_wBQJo", "video_timestamp_url": "https://www.youtube.com/shorts/Ltj27_wBQJo", "description": "글로벌 여러 시장의 주식 지표와 재무 데이터를 종합 분석해 매일 아침 자동 리포트와 알림을 전송해 주는 오픈소스 프로젝트입니다.", "rank": 36}, {"name_ko": "오픈봇", "name_en": "OpenBot", "repo": "openbot-community/OpenBot", "repo_url": "https://github.com/openbot-community/OpenBot", "stars_num": 17500, "stars_str": "★ 17.5k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "로컬 AI 봇/데스크톱", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "OpenAI가 크롬 구멍까지 찾아낸 도구를 풀었다.. 깃허브 TOP 12", "video_url": "https://youtu.be/4EbqAbu2HBs", "video_timestamp_url": "https://www.youtube.com/watch?v=4EbqAbu2HBs&t=214s", "description": "일반 스마트폰을 로봇의 두뇌로 활용해 자율주행과 객체 인식을 수행하는 오픈소스 로보틱스 소프트웨어 스택입니다.", "rank": 37}, {"name_ko": "루뷰", "name_en": "RuView", "repo": "ruview-org/ruview", "repo_url": "https://github.com/ruview-org/ruview", "stars_num": 16800, "stars_str": "★ 16.8k", "parent_cat": "보안 & 코드 품질", "sub_cat": "코드 리뷰/품질", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "앤트로픽·메타·YC 대표가 전부 풀었다..오늘 깃허브 TOP 11", "video_url": "https://youtu.be/QMDi_8YV_Hs", "video_timestamp_url": "https://www.youtube.com/watch?v=QMDi_8YV_Hs&t=243s", "description": "러스트(Rust) 기반으로 단 1초 만에 수만 줄의 코드베이스 구조를 파악하고 보안 취약점과 순환 참조를 색출하는 초고속 코드 뷰어입니다.", "rank": 38}, {"name_ko": "고스트 다운로더", "name_en": "Ghost-Downloader-3", "repo": "XiaoYouChR/Ghost-Downloader-3", "repo_url": "https://github.com/XiaoYouChR/Ghost-Downloader-3", "stars_num": 15000, "stars_str": "★ 15k", "parent_cat": "🎨 미디어 & 기타/연구", "sub_cat": "미디어 다운로더", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8! 명령어로 블렌더 끝내기", "video_url": "https://youtu.be/U8paQYAp5y4", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=301s", "description": "타임라인에서 원하는 구간만 잘라 고속 다운로드하는 무료 미디어 다운로더입니다.", "rank": 39}, {"name_ko": "슈어", "name_en": "Sure", "repo": "we-promise/sure", "repo_url": "https://github.com/we-promise/sure", "stars_num": 15000, "stars_str": "★ 15k", "parent_cat": "🎨 미디어 & 기타/연구", "sub_cat": "개인 금융/셀프호스팅", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "깃허브에서 난리난 오픈소스 트렌딩 TOP8", "video_url": "https://youtu.be/jvHCrI8P-w4", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=95s", "description": "내 로컬 서버에 직접 구축해 AI로 지출 패턴과 예산 이상을 분석하는 셀프호스팅 가계부입니다.", "rank": 40}, {"name_ko": "플래노테이터", "name_en": "Plannotator", "repo": "backnotprop/plannotator", "repo_url": "https://github.com/backnotprop/plannotator", "stars_num": 13200, "stars_str": "★ 13.2k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "에이전트 계획 검토", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-A", "week_tag": "week4a", "video_title": "클로드를 괴물 해커로 만들어주는 오픈소스! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/TaKY7_aTeyg", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=157s", "description": "에이전트의 작업 계획을 브라우저에 시각화하여 줄 단위 삭제 및 피드백을 전달합니다.", "rank": 41}, {"name_ko": "코덱스 시큐리티", "name_en": "Codex Security", "repo": "openai/codex-security", "repo_url": "https://github.com/openai/codex-security", "stars_num": 13000, "stars_str": "★ 13k", "parent_cat": "보안 & 코드 품질", "sub_cat": "보안 자동화/패치", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "깃허브에서 난리난 오픈소스 트렌딩 TOP8", "video_url": "https://youtu.be/jvHCrI8P-w4", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=154s", "description": "OpenAI의 보안 점검 도구로 코드 취약점을 심층 탐색하고 자동 패치(Patch diff)를 만듭니다.", "rank": 42}, {"name_ko": "엘리펀트 골드피쉬 모델", "name_en": "elephant-goldfish-model", "repo": "system-design/elephant-goldfish-model", "repo_url": "https://github.com/system-design/elephant-goldfish-model", "stars_num": 12400, "stars_str": "★ 12.4k", "parent_cat": "보안 & 코드 품질", "sub_cat": "개발 프로세스 표준", "channel": "AI INFO MAP", "channel_url": "https://www.youtube.com/channel/UCsKgBcUrrSTdsl2p1eE29Lg", "video_type": "쇼츠", "week": "11월 3주", "week_tag": "week3", "video_title": "이번 주 뜬 저장소는? | GitHub 트렌딩 Top 10", "video_url": "https://www.youtube.com/shorts/Ltj27_wBQJo", "video_timestamp_url": "https://www.youtube.com/shorts/Ltj27_wBQJo", "description": "소프트웨어 아키텍처 설계 시 장기 기억(Elephant)과 단기 컨텍스트(Goldfish)를 분리해 독립 검토를 수행하는 시스템 디자인 도구입니다.", "rank": 43}, {"name_ko": "헤르메스 인에이블러", "name_en": "HermesEnabler", "repo": "hermes-ai/HermesEnabler", "repo_url": "https://github.com/hermes-ai/HermesEnabler", "stars_num": 11200, "stars_str": "★ 11.2k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "코딩 에이전트 스킬", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "week_tag": "week2", "video_title": "OpenAI가 크롬 구멍까지 찾아낸 도구를 풀었다.. 깃허브 TOP 12", "video_url": "https://youtu.be/4EbqAbu2HBs", "video_timestamp_url": "https://www.youtube.com/watch?v=4EbqAbu2HBs&t=107s", "description": "오픈소스 LLM 모델에 함수 호출(Function Calling)과 추론(CoT) 능력을 주입해 상용 모델 수준의 에이전트로 업그레이드하는 프레임워크입니다.", "rank": 44}, {"name_ko": "스티치 스킬즈", "name_en": "Stitch Skills", "repo": "google-labs-code/stitch-skills", "repo_url": "https://github.com/google-labs-code/stitch-skills", "stars_num": 10000, "stars_str": "★ 10k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "디자인 코드 변환", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-A", "week_tag": "week4a", "video_title": "클로드를 괴물 해커로 만들어주는 오픈소스! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/TaKY7_aTeyg", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=356s", "description": "구글 랩스 Stitch를 연결해 자연어 설명으로 UI 캔버스를 그리고 React 코드로 변환합니다.", "rank": 45}, {"name_ko": "클로드 버그헌터", "name_en": "Claude-BugHunter", "repo": "elementalsouls/Claude-BugHunter", "repo_url": "https://github.com/elementalsouls/Claude-BugHunter", "stars_num": 9000, "stars_str": "★ 9k", "parent_cat": "보안 & 코드 품질", "sub_cat": "모의 해킹/취약점 감사", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-A", "week_tag": "week4a", "video_title": "클로드를 괴물 해커로 만들어주는 오픈소스! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/TaKY7_aTeyg", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=220s", "description": "681개 취약점 패턴과 83개 기술로 클로드를 화이트해커로 구동하는 보안 감사 스킬입니다.", "rank": 46}, {"name_ko": "모던 웹 가이던스", "name_en": "Modern Web Guidance", "repo": "GoogleChrome/modern-web-guidance-src", "repo_url": "https://github.com/GoogleChrome/modern-web-guidance-src", "stars_num": 8530, "stars_str": "★ 8.5k", "parent_cat": "보안 & 코드 품질", "sub_cat": "웹 표준 가이드", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "깃허브에서 난리난 오픈소스 트렌딩 TOP8", "video_url": "https://youtu.be/jvHCrI8P-w4", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=30s", "description": "구글 크롬 팀이 에이전트가 구식 코드를 짜지 않도록 최신 웹 표준을 로컬에서 안내합니다.", "rank": 47}, {"name_ko": "바이브코딩 깃허브 맵", "name_en": "Vibe Coding Ecosystem", "repo": "honjobs/vibe-coding-map", "repo_url": "https://github.com/honjobs/vibe-coding-map", "stars_num": 8500, "stars_str": "★ 8.5k", "parent_cat": "💻 개발 도구 & 오피스/UI", "sub_cat": "AI 개발 생태계 맵", "channel": "혼잡스", "channel_url": "https://www.youtube.com/channel/UCidyOPC0asenYpq_Mgbfa0w", "video_type": "동영상", "week": "11월 3주", "week_tag": "week3", "video_title": "클로드 완벽 가이드 & 깃허브 에코시스템 총정리", "video_url": "https://youtu.be/FXmf7Du3564", "video_timestamp_url": "https://www.youtube.com/watch?v=FXmf7Du3564", "description": "클로드 플랜별 활용법과 깃허브 오픈소스 도구를 단계별로 연결한 통합 생태계 지도입니다.", "rank": 48}, {"name_ko": "앱스토어 컴플라이언스", "name_en": "app-store-compliance", "repo": "mjmirza/app-store-compliance", "repo_url": "https://github.com/mjmirza/app-store-compliance", "stars_num": 4000, "stars_str": "★ 4k", "parent_cat": "보안 & 코드 품질", "sub_cat": "앱 심사 거절 사전 검사", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-B", "week_tag": "week4b", "video_title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8! 명령어로 블렌더 끝내기", "video_url": "https://youtu.be/U8paQYAp5y4", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=355s", "description": "앱스토어 심사 거절 패턴 124개를 등록 전 사전 검사해 리젝을 미연에 방지합니다.", "rank": 49}, {"name_ko": "루프포지", "name_en": "LoopForge", "repo": "Tencent/LoopForge", "repo_url": "https://github.com/Tencent/LoopForge", "stars_num": 3100, "stars_str": "★ 3.1k", "parent_cat": "🤖 AI 에이전트 & 자동화", "sub_cat": "멀티에이전트 워크스페이스", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-A", "week_tag": "week4a", "video_title": "클로드를 괴물 해커로 만들어주는 오픈소스! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/TaKY7_aTeyg", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=475s", "description": "테스트 실패 시 앞 단계로 자동 되돌아가 재시도하며 PR을 완성하는 텐센트 플랫폼입니다.", "rank": 50}, {"name_ko": "페이퍼 오케스트라", "name_en": "Paper Orchestra", "repo": "google-research/paper-orchestra", "repo_url": "https://github.com/google-research/paper-orchestra", "stars_num": 2900, "stars_str": "★ 2.9k", "parent_cat": "🎨 미디어 & 기타/연구", "sub_cat": "학술 논문 자동화", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-A", "week_tag": "week4a", "video_title": "클로드를 괴물 해커로 만들어주는 오픈소스! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/TaKY7_aTeyg", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=303s", "description": "실험 로그를 바탕으로 에이전트 5명이 분업하여 학회 양식 논문과 PDF를 자동 작성합니다.", "rank": 51}, {"name_ko": "스킬 이밸류에이터", "name_en": "SkillEvaluator", "repo": "NVIDIA/SkillEvaluator", "repo_url": "https://github.com/NVIDIA/SkillEvaluator", "stars_num": 2600, "stars_str": "★ 2.6k", "parent_cat": "보안 & 코드 품질", "sub_cat": "스킬 보안 검증", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주-A", "week_tag": "week4a", "video_title": "클로드를 괴물 해커로 만들어주는 오픈소스! 깃허브 트렌딩 TOP8", "video_url": "https://youtu.be/TaKY7_aTeyg", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=414s", "description": "스킬 파일에 프롬프트 인젝션 등 위험 지시가 있는지 사전 검사하는 엔비디아 도구입니다.", "rank": 52}];
+    
+    // 대분류-소분류 매핑 정보
+    const CATEGORIES_CONFIG = [{"name": "AI 코딩 & 에이전트", "color": "#2563eb", "subcats": ["코딩 에이전트 스킬", "에이전트 메모리/문맥", "에이전트 워크플로우 툴", "에이전트 UI 프로토콜", "에이전트 계획 검토", "에이전트 기획/TDD", "멀티에이전트 워크스페이스", "로컬 AI 봇/데스크톱", "LLM 학습 교육/경량화"]}, {"name": "브라우저 & OS 자동화", "color": "#0d9488", "subcats": ["브라우저 자동화/MCP", "OS 자동화/데스크톱", "브라우저 디버깅/성능", "GUI 앱의 CLI 제어"]}, {"name": "데이터 & 스크래핑", "color": "#d97706", "subcats": ["데이터/SQL AI", "웹 스크래핑/크롤러", "웹 마크다운 크롤러"]}, {"name": "보안 & 모의해킹", "color": "#dc2626", "subcats": ["보안 감사/취약점", "보안 자동화/패치", "모의 해킹/취약점 감사", "스킬 보안 검증", "OSINT/계정 탐색"]}, {"name": "인프라 & 개발환경", "color": "#7c3aed", "subcats": ["클라우드 에뮬레이터", "고성능 에디터/IDE", "문맥 프록시/토큰 절감", "개발 프로세스 표준", "에이전트 규칙/개발 표준", "코드 리뷰/품질", "앱 심사 거절 사전 검사"]}, {"name": "미디어 & 하드웨어/기타", "color": "#db2777", "subcats": ["하드웨어/미디어 유틸", "디스크 레이저 버닝", "미디어 다운로더", "영상/게임 AI 업스케일", "디자인 시스템/UI", "오피스 자동화 스킬", "오피스/스프레드시트", "금융 투자/리스크 관리", "개인 금융/셀프호스팅", "학술 논문 자동화", "디자인 코드 변환", "커뮤니티 반응 분석", "물리 시뮬레이터", "웹 표준 가이드"]}];
+
+    // 전역 상태
+    let currentParentCat = '전체';
+    let currentSubCat = '전체';
+    let currentViewMode = 'card';
+    let isBookmarkOnly = false;
+    let bookmarks = JSON.parse(localStorage.getItem('kstudy_github_bookmarks_v4') || '[]');
+
+    // 초기화 실행
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateBookmarkCount();
+      applyFilters();
+    });
+
+    // 토스트 알림 함수
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.innerText = message;
+      toast.classList.remove('hide');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+        toast.classList.add('hide');
+      }, 2500);
+    }
+
+    // 북마크 토글
+    function toggleBookmark(repoUrl, event) {
+      event.stopPropagation();
+      const index = bookmarks.indexOf(repoUrl);
+      if (index > -1) {
+        bookmarks.splice(index, 1);
+        showToast('보관함에서 제거되었습니다.');
+      } else {
+        bookmarks.push(repoUrl);
+        showToast('보관함에 저장되었습니다.');
+      }
+      localStorage.setItem('kstudy_github_bookmarks_v4', JSON.stringify(bookmarks));
+      updateBookmarkCount();
+      applyFilters();
+    }
+
+    function updateBookmarkCount() {
+      document.getElementById('bookmark-count').innerText = bookmarks.length;
+    }
+
+    function toggleBookmarkFilter() {
+      isBookmarkOnly = !isBookmarkOnly;
+      const btn = document.getElementById('bookmark-toggle-btn');
+      if (isBookmarkOnly) {
+        btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-800');
+        showToast('보관함에 담긴 프로젝트만 표시합니다.');
+      } else {
+        btn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-800');
+      }
+      applyFilters();
+    }
+
+    // 깃허브 URL 클립보드 복사 및 새창 이동 (첨부 6 반영)
+    function openGithubAndCopy(url, event) {
+      event.stopPropagation();
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('GitHub 주소 복사 완료 & 새 창으로 이동합니다!');
+      }).catch(() => {
+        showToast('새 창으로 이동합니다.');
+      });
+      window.open(url, '_blank');
+    }
+
+    // 영상 타임스탬프로 새창 이동 (신규 요구사항 반영)
+    function openVideoTimestamp(url, event) {
+      event.stopPropagation();
+      window.open(url, '_blank');
+    }
+
+    // 뷰 모드 전환 (카드 ↔ 리스트)
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const cardBtn = document.getElementById('view-card-btn');
+      const listBtn = document.getElementById('view-list-btn');
+      const container = document.getElementById('projects-container');
+
+      if (mode === 'card') {
+        cardBtn.className = 'p-1.5 bg-blue-50 text-blue-600';
+        listBtn.className = 'p-1.5 text-slate-400 hover:text-slate-600';
+        container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
+      } else {
+        listBtn.className = 'p-1.5 bg-blue-50 text-blue-600';
+        cardBtn.className = 'p-1.5 text-slate-400 hover:text-slate-600';
+        container.className = 'flex flex-col gap-3';
+      }
+      applyFilters();
+    }
+
+    // 대분류 선택 및 아코디언 제어 (첨부 2 반영)
+    function selectParentCategory(catName) {
+      currentParentCat = catName;
+      currentSubCat = '전체';
+
+      // 대분류 버튼 스타일 갱신
+      document.querySelectorAll('#parent-cat-buttons button').forEach(btn => {
+        const cat = btn.getAttribute('data-cat');
+        if (cat === catName) {
+          btn.className = 'cat-pill active px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm flex items-center gap-1.5';
+          const icon = btn.querySelector('i');
+          if (icon) icon.classList.add('rotate-180', 'text-white');
+        } else {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5';
+          const icon = btn.querySelector('i');
+          if (icon) icon.classList.remove('rotate-180', 'text-white');
+        }
+      });
+
+      // 아코디언 드롭다운 업데이트
+      const accordion = document.getElementById('subcat-accordion');
+      const subcatContainer = document.getElementById('subcat-container');
+      const accordionTitle = document.getElementById('accordion-title');
+
+      if (catName === '전체') {
+        accordion.classList.remove('expanded');
+        accordion.classList.add('collapsed');
+      } else {
+        const matched = CATEGORIES_CONFIG.find(c => c.name === catName);
+        if (matched && matched.subcats.length > 0) {
+          accordionTitle.innerText = `[${catName}] 소분류 세부 선택:`;
+          let html = `<button onclick="selectSubCategory('전체')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 text-white border border-blue-600" data-subcat="전체">소분류 전체</button>`;
+          matched.subcats.forEach(sc => {
+            html += `<button onclick="selectSubCategory('${sc}')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-blue-400 hover:text-blue-600 smooth-transition" data-subcat="${sc}">${sc}</button>`;
+          });
+          subcatContainer.innerHTML = html;
+          accordion.classList.remove('collapsed');
+          accordion.classList.add('expanded');
+        } else {
+          accordion.classList.remove('expanded');
+          accordion.classList.add('collapsed');
+        }
+      }
+
+      applyFilters();
+    }
+
+    function selectSubCategory(subCat) {
+      currentSubCat = subCat;
+      document.querySelectorAll('#subcat-container button').forEach(btn => {
+        if (btn.getAttribute('data-subcat') === subCat) {
+          btn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 text-white border border-blue-600';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-blue-400 hover:text-blue-600 smooth-transition';
+        }
+      });
+      applyFilters();
+    }
+
+    function resetCategoryFilter() {
+      selectParentCategory('전체');
+    }
+
+    function resetAllFilters() {
+      document.getElementById('search-input').value = '';
+      currentParentCat = '전체';
+      currentSubCat = '전체';
+      isBookmarkOnly = false;
+      document.getElementById('bookmark-toggle-btn').classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-800');
+      selectParentCategory('전체');
+    }
+
+    // 필터링 및 렌더링 총괄 함수
+    function applyFilters() {
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const sortVal = document.getElementById('sort-select').value;
+
+      let filtered = ALL_PROJECTS.filter(p => {
+        // 북마크 필터
+        if (isBookmarkOnly && !bookmarks.includes(p.repo_url)) return false;
+
+        // 대분류 필터
+        if (currentParentCat !== '전체' && p.parent_cat !== currentParentCat) return false;
+
+        // 소분류 필터
+        if (currentSubCat !== '전체' && p.sub_cat !== currentSubCat) return false;
+
+        // 검색어 필터
+        if (keyword) {
+          const matchTitle = p.title.toLowerCase().includes(keyword);
+          const matchTitleEn = (p.title_en || '').toLowerCase().includes(keyword);
+          const matchRepo = (p.repo_url || '').toLowerCase().includes(keyword);
+          const matchDesc = (p.description || '').toLowerCase().includes(keyword);
+          const matchChannel = (p.channel || '').toLowerCase().includes(keyword);
+          if (!matchTitle && !matchTitleEn && !matchRepo && !matchDesc && !matchChannel) return false;
+        }
+
+        return true;
+      });
+
+      // 정렬 처리
+      if (sortVal === 'stars_desc') {
+        filtered.sort((a, b) => b.stars_num - a.stars_num);
+      } else if (sortVal === 'title_asc') {
+        filtered.sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+      } else if (sortVal === 'video_type') {
+        filtered.sort((a, b) => {
+          if (a.video_type === '쇼츠' && b.video_type !== '쇼츠') return -1;
+          if (a.video_type !== '쇼츠' && b.video_type === '쇼츠') return 1;
+          return b.stars_num - a.stars_num;
+        });
+      }
+
+      // UI 렌더링
+      document.getElementById('filtered-count').innerText = filtered.length;
+      renderProjects(filtered);
+    }
+
+    // 카드 / 리스트 개별 렌더링
+    function renderProjects(list) {
+      const container = document.getElementById('projects-container');
+      const noResults = document.getElementById('no-results');
+
+      if (list.length === 0) {
+        container.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      if (currentViewMode === 'card') {
+        container.innerHTML = list.map(item => createCardHTML(item)).join('');
+      } else {
+        container.innerHTML = list.map(item => createListHTML(item)).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    // 카드 형태 HTML 생성 (첨부 5, 6 완벽 준수)
+    function createCardHTML(item) {
+      const isBookmarked = bookmarks.includes(item.repo_url);
+      const isShorts = item.video_type === '쇼츠';
+      
+      // 영상 배지 스타일
+      const videoBadge = isShorts 
+        ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-600 border border-rose-200">⚡ 쇼츠</span>'
+        : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200">🎬 동영상</span>';
+
+      return `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-blue-400 hover:shadow-md smooth-transition flex flex-col justify-between group relative">
+          
+          <div>
+            <!-- 상단 헤더: 채널 출처(클릭 시 채널 이동), 주차, 영상 뱃지, 북마크 버튼 -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center flex-wrap gap-1.5">
+                <!-- 출처 클릭 시 해당 채널 URL로 새 창 이동 -->
+                <button onclick="window.open('${item.channel_url}', '_blank')" 
+                        class="px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-700 transition-colors flex items-center gap-1 border border-slate-200" 
+                        title="${item.channel} 채널로 이동">
+                  <i data-lucide="tv" class="w-3 h-3 text-slate-400"></i>
+                  <span>${item.channel}</span>
+                </button>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">${item.week}</span>
+                ${videoBadge}
+              </div>
+              <button onclick="toggleBookmark('${item.repo_url}', event)" class="text-slate-400 hover:text-amber-500 p-1 smooth-transition" title="보관함 저장">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400 text-amber-500' : ''}"></i>
+              </button>
+            </div>
+
+            <!-- 프로젝트 명칭 및 영문 -->
+            <div class="mb-3">
+              <h3 class="text-base font-extrabold text-slate-900 group-hover:text-blue-600 smooth-transition flex items-center gap-1.5 flex-wrap">
+                <span>${item.title}</span>
+                <span class="text-xs font-normal text-slate-400 font-mono">${item.title_en || ''}</span>
+              </h3>
+            </div>
+
+            <!-- 첨부 5 요구사항: 소분류 회색박스 & 오른쪽 끝 스타 개수 (줄바꿈 방지 flex 양끝 정렬) -->
+            <div class="flex items-center justify-between gap-2 mb-3 bg-slate-50 p-2 rounded-xl border border-slate-100">
+              <span class="text-xs font-medium px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200 truncate">
+                ${item.sub_cat}
+              </span>
+              <span class="text-xs font-bold text-amber-600 whitespace-nowrap flex items-center gap-1 shrink-0">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
+                ${item.stars_str}
+              </span>
+            </div>
+
+            <!-- 설명 박스 -->
+            <p class="text-xs text-slate-600 leading-relaxed bg-slate-50/50 p-3 rounded-xl border border-slate-100 mb-4 line-clamp-3">
+              ${item.description}
+            </p>
+          </div>
+
+          <!-- 첨부 6 & 신규 요구사항: 하단 2버튼 라인 -->
+          <!-- 좌측: 영상으로 이동 (타임스탬프 또는 쇼츠 링크) / 우측: GitHub 이동 & 주소 복사 -->
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            
+            <!-- 영상으로 이동 버튼 -->
+            <button onclick="openVideoTimestamp('${item.video_timestamp_url}', event)" 
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 smooth-transition" 
+                    title="해당 영상/쇼츠 재생 구간으로 이동">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5 text-rose-500"></i>
+              <span>영상으로 이동</span>
+            </button>
+
+            <!-- GitHub 이동 & 주소 복사 버튼 -->
+            <button onclick="openGithubAndCopy('${item.repo_url}', event)" 
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 smooth-transition" 
+                    title="GitHub 저장소 새 창 열기 & 주소 복사">
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-500"></i>
+              <span>GitHub 이동 & 복사</span>
+            </button>
+
+          </div>
+
+        </div>
+      `;
+    }
+
+    // 리스트 형태 HTML 생성
+    function createListHTML(item) {
+      const isBookmarked = bookmarks.includes(item.repo_url);
+      const isShorts = item.video_type === '쇼츠';
+      const videoBadge = isShorts 
+        ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-600 border border-rose-200">⚡ 쇼츠</span>'
+        : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200">🎬 동영상</span>';
+
+      return `
+        <div class="bg-white rounded-xl p-4 border border-slate-200 hover:border-blue-400 hover:shadow-sm smooth-transition flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 flex-1">
+            <div class="flex items-center flex-wrap gap-2 text-xs">
+              <button onclick="window.open('${item.channel_url}', '_blank')" class="font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 hover:text-blue-600">
+                ${item.channel}
+              </button>
+              <span class="text-slate-400">|</span>
+              <span class="text-slate-600">${item.week}</span>
+              ${videoBadge}
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${item.sub_cat}</span>
+              <span class="font-bold text-amber-600 flex items-center gap-1 ml-auto md:ml-2">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
+                ${item.stars_str}
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold text-slate-900">${item.title}</h3>
+              <span class="text-xs text-slate-400 font-mono">${item.title_en || ''}</span>
+            </div>
+            <p class="text-xs text-slate-600 line-clamp-1">${item.description}</p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleBookmark('${item.repo_url}', event)" class="p-2 text-slate-400 hover:text-amber-500 rounded-lg border border-slate-200">
+              <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400 text-amber-500' : ''}"></i>
+            </button>
+            <button onclick="openVideoTimestamp('${item.video_timestamp_url}', event)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-100 flex items-center gap-1">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+              <span>영상</span>
+            </button>
+            <button onclick="openGithubAndCopy('${item.repo_url}', event)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 flex items-center gap-1">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>GitHub</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+  </script>
+</body>
+</html>

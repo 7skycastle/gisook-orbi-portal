@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "66256376-f21e-4f94-9be0-c4fbdadf1cb3",
+  "revision": 1,
+  "name": "RVD입시컨설팅학원",
+  "updatedAt": "2026-10-20T10:25:21.882877Z",
+  "academy": {
+    "name": "RVD입시컨설팅학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "RVD입시컨설팅학원 공식 홈페이지입니다.",
+    "phone": "02-599-9630",
+    "url": "https://blog.naver.com/sky_rvd2015",
+    "address": "서울 서초구 방배동 875-15 서린빌딩 2층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "153326f3-4f03-4103-8ecb-e1da72c6ab51",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "75a22dec-5c8a-4d6d-9130-086e8c7032fc",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "RVD입시컨설팅학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-599-9630",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "26246843-cbce-44af-ae6a-79cc125104ce",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "RVD 입시컨설팅 : 네이버 블로그",
+            "body": "RVD입시컨설팅학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "02-599-9630",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e767005f-bc9f-495e-8bcf-16f50bbc7a3c",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "RVD입시컨설팅학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d2630227-7314-413b-8196-921be5f0116e",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dce2fa48-2a68-4ff3-961e-de8cb06bdaa2",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ac279ad0-f87e-4bdd-8a60-20664addff65",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "51a9cab1-e9a0-482c-9412-b26da7231e24",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-599-9630\n위치: 서울 서초구 방배동 875-15 서린빌딩 2층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-599-9630",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e1de1d2d-5bf7-4420-9f3f-27c74bc2b603",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 RVD입시컨설팅학원. All rights reserved.",
+            "body": "주소: 서울 서초구 방배동 875-15 서린빌딩 2층 | 대표번호: 02-599-9630",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

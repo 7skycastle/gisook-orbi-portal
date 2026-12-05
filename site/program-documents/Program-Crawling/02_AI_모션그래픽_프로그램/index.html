@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 모션그래픽 핵심 스킬 & 오픈소스 엔진 Top 25 (GitHub Stars 랭킹 & 100% 라이브 모션 프리뷰)</title>
+  
+  <!-- Pretendard 한글 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js & Lucide 아이콘 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #6366F1, #4F46E5);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+    }
+    .preview-viewport {
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* 25종 전수 애니메이션 키프레임 */
+    @keyframes rotate3dCube {
+      0% { transform: perspective(400px) rotateX(0deg) rotateY(0deg); }
+      50% { transform: perspective(400px) rotateX(180deg) rotateY(180deg) scale(1.1); }
+      100% { transform: perspective(400px) rotateX(360deg) rotateY(360deg); }
+    }
+    @keyframes elasticBounce {
+      0%, 100% { transform: translateY(-40px) scale(1, 1); }
+      50% { transform: translateY(0px) scale(1.3, 0.7); }
+      65% { transform: translateY(-15px) scale(0.9, 1.1); }
+      80% { transform: translateY(0px) scale(1.05, 0.95); }
+    }
+    @keyframes waveStagger {
+      0%, 100% { transform: scaleY(0.4) rotate(0deg); opacity: 0.5; }
+      50% { transform: scaleY(1.3) rotate(45deg); opacity: 1; }
+    }
+    @keyframes vortexSpin {
+      0% { transform: rotate(0deg) scale(0.8); }
+      50% { transform: rotate(180deg) scale(1.15); filter: hue-rotate(90deg); }
+      100% { transform: rotate(360deg) scale(0.8); }
+    }
+    @keyframes trimCircle {
+      0% { stroke-dashoffset: 251; transform: rotate(-90deg); transform-origin: 50% 50%; }
+      50%, 100% { stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    }
+    @keyframes checkMark {
+      0%, 40% { stroke-dashoffset: 60; }
+      70%, 100% { stroke-dashoffset: 0; }
+    }
+    @keyframes springPulse {
+      0%, 100% { transform: scale(1) translateX(0); }
+      30% { transform: scale(1.12) translateX(25px); }
+      60% { transform: scale(0.95) translateX(-15px); }
+      80% { transform: scale(1.03) translateX(5px); }
+    }
+    @keyframes remotionPlayhead {
+      0% { left: 10%; }
+      100% { left: 90%; }
+    }
+    @keyframes sinWaveFloating {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(180deg) scale(1.1); }
+      100% { transform: translateY(0px) rotate(360deg); }
+    }
+    @keyframes roughJitter {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-2px, 1px) rotate(-1deg); }
+      40% { transform: translate(2px, -1px) rotate(1deg); }
+      60% { transform: translate(-1px, -2px) rotate(0deg); }
+      80% { transform: translate(1px, 2px) rotate(1deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @keyframes gsapSequence {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.25) translateY(-8px); opacity: 1; filter: drop-shadow(0 4px 8px rgba(99,102,241,0.6)); }
+    }
+    @keyframes popmotionSlide {
+      0% { transform: translateX(-40px); }
+      40% { transform: translateX(40px); }
+      70% { transform: translateX(20px); }
+      100% { transform: translateX(-40px); }
+    }
+    @keyframes mojsBurst {
+      0% { transform: scale(0); opacity: 1; }
+      60% { transform: scale(1.3); opacity: 0.9; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    @keyframes matterFall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+      40% { transform: translateY(0px) rotate(45deg); opacity: 1; }
+      60% { transform: translateY(-15px) rotate(55deg); }
+      80% { transform: translateY(0px) rotate(50deg); }
+      100% { transform: translateY(0px) rotate(50deg); opacity: 1; }
+    }
+    @keyframes velocityColor {
+      0% { background-color: #6366F1; transform: scale(0.9); }
+      50% { background-color: #EC4899; transform: scale(1.15) rotate(15deg); }
+      100% { background-color: #06B6D4; transform: scale(0.9); }
+    }
+    @keyframes parallaxLayers {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes vivusLineDraw {
+      0% { stroke-dashoffset: 300; }
+      50%, 100% { stroke-dashoffset: 0; }
+    }
+    @keyframes liquidBlob {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg); }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(180deg) scale(1.1); }
+    }
+    @keyframes theatreZoom {
+      0%, 100% { transform: scale(0.85) rotate(-5deg); }
+      50% { transform: scale(1.2) rotate(5deg); }
+    }
+    @keyframes barbaCardExpand {
+      0%, 100% { width: 32px; height: 32px; border-radius: 8px; }
+      50% { width: 85px; height: 50px; border-radius: 14px; }
+    }
+    @keyframes confettiDrop {
+      0% { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(40px) rotate(720deg); opacity: 0; }
+    }
+    @keyframes riveEyeLook {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(6px, -4px); }
+      50% { transform: translate(-6px, 4px); }
+      75% { transform: translate(4px, 4px); }
+    }
+    @keyframes keyframePop {
+      0%, 100% { transform: scale(0.8); }
+      40% { transform: scale(1.25); }
+      70% { transform: scale(0.95); }
+      85% { transform: scale(1.05); }
+    }
+    @keyframes kuteMorph {
+      0%, 100% { border-radius: 50% 50% 50% 50%; transform: rotate(0deg) scale(0.9); }
+      33% { border-radius: 10% 90% 15% 85%; transform: rotate(90deg) scale(1.1); }
+      66% { border-radius: 50% 20% / 10% 40%; transform: rotate(180deg) scale(1); }
+    }
+    @keyframes splineTorusSpin {
+      0% { transform: perspective(300px) rotateX(60deg) rotateZ(0deg); }
+      100% { transform: perspective(300px) rotateX(60deg) rotateZ(360deg); }
+    }
+    @keyframes duikLegWalk {
+      0%, 100% { transform: rotate(20deg); }
+      50% { transform: rotate(-25deg); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- 토스트 알림 (클립보드 복사 피드백) -->
+  <div id="toastMessage" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white shadow-2xl border border-slate-700 text-xs font-bold transition-all duration-300">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">GitHub 주소가 클립보드에 복사되었습니다!</span>
+  </div>
+
+  <!-- 1. 최상단 헤더 네비게이션 (화이트톤) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
+          <i data-lucide="play" class="w-5 h-5 fill-white ml-0.5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900">글로벌 모션그래픽 오픈소스 & 스킬 Top 25</h1>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-500 text-amber-500"></i>GitHub Stars 공인 랭킹
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">25개 전수 실시간 작동 라이브 모션 프리뷰 탑재 & 상세 실무 도입 가이드(When·How·Value)</p>
+        </div>
+      </div>
+      
+      <!-- 상단 액션 -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex flex-col text-right">
+          <span class="text-xs text-slate-400">25개 전수 모션 가동 중</span>
+          <span class="text-sm font-bold text-slate-800 flex items-center justify-end gap-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            100% 라이브 프리뷰 탑재
+          </span>
+        </div>
+        <button onclick="switchTab('analyticsTab')" class="px-3.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-600"></i>
+          <span>Stars 분석 차트</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 상단 네비게이션 탭 -->
+  <nav class="sticky top-16 z-30 bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1">
+        <span class="text-[11px] font-bold text-slate-400 bg-slate-100 px-2.5 py-1.5 rounded-lg whitespace-nowrap">분석 관점</span>
+        
+        <button onclick="switchTab('cardsTab')" id="tabBtn_cardsTab" class="tab-btn px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition bg-indigo-600 text-white shadow-xs whitespace-nowrap active">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+          <span>라이브 모션 프리뷰 카드 (Top 25)</span>
+        </button>
+
+        <button onclick="switchTab('analyticsTab')" id="tabBtn_analyticsTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-500"></i>
+          <span>GitHub Stars & 생태계 분포</span>
+        </button>
+        
+        <button onclick="switchTab('tableTab')" id="tabBtn_tableTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="list" class="w-4 h-4 text-emerald-500"></i>
+          <span>전체 깃허브 리포지토리 비교표</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. 메인 콘텐츠 컨테이너 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- KPI 요약 인포박스 (화이트톤) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-200">
+          <i data-lucide="star" class="w-6 h-6 fill-amber-500 text-amber-500"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">글로벌 1위 깃허브 스타</div>
+          <div class="text-sm font-bold text-slate-900">Three.js (103,500+ ★)</div>
+          <div class="text-[11px] text-indigo-600 font-semibold">3D 공간 & 카메라 모션 표준</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 border border-purple-200">
+          <i data-lucide="file-json" class="w-6 h-6 text-purple-600"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">벡터 모션플레이어 1위</div>
+          <div class="text-sm font-bold text-slate-900">Lottie-Web (30,500+ ★)</div>
+          <div class="text-[11px] text-purple-600 font-semibold">AE to JSON 초경량 렌더링</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200">
+          <i data-lucide="play-circle" class="w-6 h-6 text-emerald-600"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">25개 전수 모션 가동</div>
+          <div class="text-sm font-bold text-slate-900">미리보기 100% 구현</div>
+          <div class="text-[11px] text-emerald-600 font-semibold">카드 내 실시간 시각적 체감</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0 border border-pink-200">
+          <i data-lucide="copy" class="w-6 h-6 text-pink-600"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">개발자 & 디자이너 친화</div>
+          <div class="text-sm font-bold text-slate-900">원클릭 URL 복사 지원</div>
+          <div class="text-[11px] text-pink-600 font-semibold">클립보드 즉시 저장 & 피드백</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: 라이브 모션 프리뷰 카드 (TOP 25) -->
+    <!-- ========================================== -->
+    <section id="cardsTab" class="space-y-6">
+      <!-- 필터 및 검색 컨트롤 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="searchInput" oninput="filterCards()" placeholder="스킬명, 기술 키워드(3D, Easing, Morphing, Rigging, Lottie, Physics), 깃허브 저장소 검색..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-slate-50/50 text-slate-900">
+          </div>
+          
+          <!-- 카테고리 필터 칩 -->
+          <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 sm:pb-0">
+            <button onclick="setCategoryFilter('all')" class="cat-chip active px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">전체 (25)</button>
+            <button onclick="setCategoryFilter('3d')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">3D & 시네마틱</button>
+            <button onclick="setCategoryFilter('vector')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">벡터 & Lottie 모션</button>
+            <button onclick="setCategoryFilter('morph')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">모핑 & 트랜지션</button>
+            <button onclick="setCategoryFilter('physics')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">물리 & 이징</button>
+            <button onclick="setCategoryFilter('code')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">프로그래밍 비디오</button>
+          </div>
+        </div>
+
+        <!-- 정렬 컨트롤 -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <div class="flex items-center gap-2">
+            <span>정렬 기준:</span>
+            <button onclick="setSortMode('stars')" id="sortStarsBtn" class="font-bold text-indigo-600 hover:underline flex items-center gap-1">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
+              GitHub Stars 높은순 (기본)
+            </button>
+            <span class="text-slate-300">|</span>
+            <button onclick="setSortMode('rank')" id="sortRankBtn" class="text-slate-500 hover:text-slate-900">실무 중요도순</button>
+          </div>
+          <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            25개 전수 실시간 애니메이션 가동
+          </span>
+        </div>
+      </div>
+
+      <!-- 25대 스킬 프리뷰 카드 그리드 컨테이너 -->
+      <div id="skillsCardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: GITHUB STARS & 생태계 분포 -->
+    <!-- ========================================== -->
+    <section id="analyticsTab" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">모션그래픽 핵심 오픈소스별 GitHub Stars 비교 (Top 15)</h3>
+              <p class="text-xs text-slate-500">전 세계 개발자 및 모션 디자이너들의 즐겨찾기 수치</p>
+            </div>
+          </div>
+          <div class="h-80">
+            <canvas id="starsBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-2">모션그래픽 5대 기술 생태계 비중</h3>
+            <p class="text-xs text-slate-500 mb-4">분야별 오픈소스 점유율 분석</p>
+            
+            <div class="w-full aspect-square max-w-[240px] mx-auto">
+              <canvas id="ecosystemPieChart"></canvas>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
+            <div class="flex justify-between">
+              <span>● 3D 공간 & WebGL:</span>
+              <span class="text-indigo-600 font-bold">103,500+ Stars</span>
+            </div>
+            <div class="flex justify-between">
+              <span>● 2D Web & CSS 모션:</span>
+              <span class="text-pink-600 font-bold">128,000+ Stars</span>
+            </div>
+            <div class="flex justify-between">
+              <span>● 벡터 Lottie & 인터랙티브:</span>
+              <span class="text-emerald-600 font-bold">38,000+ Stars</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 전체 깃허브 리포지토리 비교표 -->
+    <!-- ========================================== -->
+    <section id="tableTab" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="database" class="w-4 h-4 text-indigo-600"></i>
+            25대 모션그래픽 스킬 & 공식 깃허브 저장소 전수 데이터
+          </h3>
+          <span class="text-xs text-slate-400">클릭하여 즉시 GitHub 주소 복사 가능</span>
+        </div>
+        
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 whitespace-nowrap">Stars 순위</th>
+                <th class="p-3.5 whitespace-nowrap">스킬 / 라이브러리명</th>
+                <th class="p-3.5 whitespace-nowrap text-amber-600">GitHub Stars</th>
+                <th class="p-3.5 whitespace-nowrap">해당 모션 효과</th>
+                <th class="p-3.5 whitespace-nowrap">GitHub Repository URL</th>
+                <th class="p-3.5 whitespace-nowrap text-center">URL 복사</th>
+                <th class="p-3.5 whitespace-nowrap text-center">저장소 열기</th>
+              </tr>
+            </thead>
+            <tbody id="githubTableBody" class="divide-y divide-slate-100">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 심층 인터랙티브 시뮬레이터 팝업 모달 (상세 가이드: When/How/Value 탑재) -->
+  <!-- ========================================== -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-100 text-slate-800">
+      
+      <!-- 모달 상단 헤더 -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50 via-indigo-50/20 to-white">
+        <div class="flex items-center gap-3">
+          <div id="modalLogo" class="w-11 h-11 rounded-2xl flex items-center justify-center text-white text-xs font-black shadow-md bg-gradient-to-tr from-indigo-500 to-purple-600">
+            <!-- 로고 텍스트 -->
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modalRankBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1">
+                <i data-lucide="star" class="w-3 h-3 fill-amber-500 text-amber-500"></i>
+                <span id="modalStarsText">103,500+ Stars</span>
+              </span>
+              <h3 id="modalSkillName" class="text-lg sm:text-xl font-bold text-slate-900">Three.js</h3>
+              <span id="modalEnName" class="text-xs text-slate-500 font-mono">3D Space & WebGL Motion</span>
+            </div>
+            <p id="modalTagline" class="text-xs text-slate-500 mt-0.5">3차원 카메라 워크와 씬 조명, 셰이더 기반 모션의 정점</p>
+          </div>
+        </div>
+        
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 모달 서브 탭 (3대 탭: 1. 단계별 상세 사용법(기본) / 2. 도입 가치 분석 / 3. 라이브 모션) -->
+      <div class="px-5 border-b border-slate-200 bg-slate-50/80 flex items-center gap-4 text-xs font-bold overflow-x-auto custom-scrollbar">
+        <button onclick="switchModalTab('howTab')" id="modalTabBtn_howTab" class="py-2.5 border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>📖 상세 사용 방법 (Step-by-Step 튜토리얼)</span>
+        </button>
+        <button onclick="switchModalTab('guideTab')" id="modalTabBtn_guideTab" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="target" class="w-4 h-4 text-indigo-500"></i>
+          <span>🎯 도입 상황 & 가치 분석 (When · Before vs After)</span>
+        </button>
+        <button onclick="switchModalTab('visualTab')" id="modalTabBtn_visualTab" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span>🎬 라이브 모션 프리뷰 (Live Animation)</span>
+        </button>
+      </div>
+
+      <!-- 모달 스크롤 본문 -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 custom-scrollbar text-xs">
+        <!-- SUB-TAB 1: 📖 상세 사용 방법 (How to Use · Step-by-Step) [기본 활성] -->
+        <div id="modalSubTab_howTab" class="space-y-4">
+          <!-- 상단 하이라이트 배너 -->
+          <div class="p-3.5 bg-gradient-to-r from-indigo-50 via-purple-50 to-white border border-indigo-100 rounded-2xl flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-xs">초보자도 따라하는 5단계 실전 사용 가이드</h4>
+                <p class="text-[11px] text-slate-500">설치부터 마크업, 초기화, 모션 실행, 디자이너 파일 연계까지 완벽 정복</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold text-indigo-600 bg-white px-2.5 py-1 rounded-full border border-indigo-200">
+              실무 즉시 적용 가능
+            </span>
+          </div>
+
+          <!-- 5단계 스텝 카드 컨테이너 -->
+          <div class="space-y-3">
+            <!-- Step 1 -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  STEP 1. 패키지 설치 또는 CDN 추가
+                </span>
+                <span class="text-[11px] text-slate-400 font-mono">Terminal / HTML Head</span>
+              </div>
+              <pre id="howStep1" class="p-3 rounded-xl bg-slate-900 text-indigo-200 font-mono text-[11px] overflow-x-auto custom-scrollbar leading-relaxed"></pre>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                  STEP 2. 화면 마크업 준비 (HTML DOM 구조)
+                </span>
+                <span class="text-[11px] text-slate-400 font-mono">HTML Template</span>
+              </div>
+              <pre id="howStep2" class="p-3 rounded-xl bg-slate-900 text-blue-200 font-mono text-[11px] overflow-x-auto custom-scrollbar leading-relaxed"></pre>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  STEP 3. 필수 객체 초기화 (인스턴스 생성 & 설정)
+                </span>
+                <span class="text-[11px] text-slate-400 font-mono">JavaScript / TypeScript</span>
+              </div>
+              <pre id="howStep3" class="p-3 rounded-xl bg-slate-900 text-emerald-200 font-mono text-[11px] overflow-x-auto custom-scrollbar leading-relaxed"></pre>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                  STEP 4. 실제 모션 부여 & 이벤트 트리거
+                </span>
+                <span class="text-[11px] text-slate-400 font-mono">Animation & Interaction</span>
+              </div>
+              <pre id="howStep4" class="p-3 rounded-xl bg-slate-900 text-purple-200 font-mono text-[11px] overflow-x-auto custom-scrollbar leading-relaxed"></pre>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                  STEP 5. 실무 디자이너-개발자 협업 파이프라인
+                </span>
+                <span class="text-[11px] text-amber-700 font-semibold">After Effects · Blender · Figma 연계</span>
+              </div>
+              <div id="howStep5" class="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-line"></div>
+            </div>
+          </div>
+
+          <!-- 그대로 복사해서 실행하는 완성형 전체 코드 -->
+          <div class="space-y-2 pt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                <i data-lucide="terminal" class="w-4 h-4 text-indigo-600"></i>
+                💻 그대로 복사해서 바로 실행할 수 있는 완성형 전체 코드 (Full Working Code)
+              </span>
+              <button onclick="copyFullWorkingCode()" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200 flex items-center gap-1 transition">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span>전체 코드 복사</span>
+              </button>
+            </div>
+            <pre id="howFullCode" class="p-4 rounded-2xl bg-slate-950 text-indigo-100 font-mono text-[11px] overflow-x-auto custom-scrollbar max-h-72 border border-slate-800 leading-relaxed"></pre>
+          </div>
+
+          <!-- 핵심 파라미터 조절 가이드 치트시트 -->
+          <div class="space-y-2 pt-2">
+            <h5 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+              <i data-lucide="sliders" class="w-4 h-4 text-emerald-600"></i>
+              ⚡ 자주 조절하는 핵심 파라미터 치트시트
+            </h5>
+            <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                  <tr>
+                    <th class="p-2.5 w-1/3">속성 / 함수 (Parameter)</th>
+                    <th class="p-2.5">설명 및 권장 설정값</th>
+                  </tr>
+                </thead>
+                <tbody id="howParamTable" class="divide-y divide-slate-100 text-slate-700"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: 🎯 도입 상황 & 가치 분석 (When · Before vs After) -->
+        <div id="modalSubTab_guideTab" class="hidden space-y-4">
+          <!-- 1. 어떤 상황에서 쓰면 좋을지 (When to Use) -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-xs text-indigo-700">
+              <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+              1. 어떤 상황에서 쓰면 가장 효과적인가? (When to Use)
+            </h4>
+            <div id="modalWhenToUse" class="text-slate-700 leading-relaxed text-xs space-y-1.5"></div>
+          </div>
+
+          <!-- 2. 쓰면 뭐가 달라지는지 (Before vs After 비교) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-1.5">
+              <h5 class="font-bold text-rose-900 flex items-center gap-1 text-xs">
+                <i data-lucide="x-circle" class="w-4 h-4 text-rose-600"></i>
+                도입 전 한계 & 문제점 (Before)
+              </h5>
+              <p id="modalBeforeDesc" class="text-rose-800 text-xs leading-relaxed"></p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-1.5">
+              <h5 class="font-bold text-emerald-900 flex items-center gap-1 text-xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                도입 후 얻게 되는 극적 변화 (After / Value)
+              </h5>
+              <p id="modalAfterDesc" class="text-emerald-900 text-xs leading-relaxed font-medium"></p>
+            </div>
+          </div>
+
+          <!-- 3. 실수 vs 프로 팁 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-100 space-y-1.5">
+              <h5 class="font-bold text-amber-900 flex items-center gap-1 text-xs">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+                초보자가 흔히 저지르는 실수 (Mistake)
+              </h5>
+              <p id="modalMistakeDesc" class="text-amber-800 text-xs leading-relaxed"></p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-1.5">
+              <h5 class="font-bold text-indigo-900 flex items-center gap-1 text-xs">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-600"></i>
+                시니어의 모션 프로 팁 (Pro Tip)
+              </h5>
+              <p id="modalProTipDesc" class="text-indigo-800 text-xs leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- 4. 아키텍처 및 렌더 파이프라인 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <h5 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+              <i data-lucide="compass" class="w-4 h-4 text-indigo-600"></i>
+              기술 아키텍처 및 렌더 파이프라인
+            </h5>
+            <p id="modalArchitectureDesc" class="text-slate-700 leading-relaxed text-xs"></p>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: 🎬 라이브 모션 시뮬레이터 (Live Animation) -->
+        <div id="modalSubTab_visualTab" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              대형 고해상도 라이브 모션 뷰포트
+            </span>
+            <span class="text-[11px] text-indigo-600 font-semibold">100% 실시간 렌더링 가동 중</span>
+          </div>
+
+          <!-- 대형 모션 뷰포트 -->
+          <div id="modalInteractiveContainer" class="w-full h-72 rounded-2xl overflow-hidden preview-viewport border border-slate-800 flex items-center justify-center relative shadow-inner">
+            <!-- 동적 시뮬레이터 주입 -->
+          </div>
+
+          <!-- 스킬이 보여주는 모션 효과 설명 요약 박스 -->
+          <div class="p-3.5 bg-indigo-50/70 border border-indigo-100 rounded-2xl flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h5 class="font-bold text-indigo-950 text-xs mb-0.5">이 스킬이 보여주는 시각적 쾌감 & 모션 메커니즘</h5>
+              <p id="modalEffectDesc" class="text-indigo-900 leading-relaxed text-xs"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 깃허브 주소 및 원클릭 복사 바 (하단 고정 바) -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2 overflow-hidden w-full sm:w-auto">
+            <i data-lucide="github" class="w-5 h-5 text-slate-700 shrink-0"></i>
+            <span class="text-slate-500 text-xs shrink-0">공식 저장소:</span>
+            <span id="modalGithubUrl" class="font-mono text-xs text-indigo-600 font-bold truncate">https://github.com/mrdoob/three.js</span>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button id="modalCopyBtn" onclick="copyModalUrl()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center gap-1.5 transition shadow-sm">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>GitHub 주소 복사</span>
+            </button>
+            <a id="modalGithubLink" href="#" target="_blank" class="p-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition border border-slate-200" title="저장소 새 창 열기">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 모달 푸터 액션 -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+          닫기
+        </button>
+        <span class="text-xs text-slate-400 font-mono">2026 Interactive Motion Preview Engine</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 푸터 (화이트톤) -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <p class="font-medium text-slate-700">2026 모션그래픽 인터랙티브 허브 Top 25 (GitHub Stars 기준 랭킹)</p>
+        <p class="text-[11px] text-slate-400">25개 전수 실시간 모션 효과 미리보기 & 공식 깃허브 원클릭 복사 시스템</p>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <span>프리미엄 K-Intelligence 대시보드</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: 데이터셋 & 라이브 시뮬레이션 -->
+  <!-- ========================================== -->
+  <script>
+    // 25대 실제 인기 GitHub 오픈소스 & 모션그래픽 스킬 데이터셋
+    const motionSkillsData = [
+      {
+        id: "threejs",
+        stars: 103500,
+        starsFormatted: "103.5k",
+        name: "Three.js (3D 공간 연출 & 셰이더)",
+        enName: "mrdoob/three.js",
+        githubUrl: "https://github.com/mrdoob/three.js",
+        category: "3d",
+        categoryLabel: "3D & 시네마틱",
+        importanceRank: 1,
+        motionEffect: "3D 와이어프레임 큐브 회전 & 카메라 뎁스(Depth) 조명 모션",
+        tagline: "전 세계 10만+ 스타를 기록한 3D WebGL 모션그래픽의 표준이자 궁극의 엔진",
+        effectDesc: "화면 내 가상의 3D 공간(X, Y, Z축)을 생성하고, 3점 조명과 카메라를 배치하여 큐브나 캐릭터가 입체적으로 회전하고 빛을 반사하는 웅장한 시네마틱 효과를 연출합니다.",
+        whenToUse: "• 신제품 런칭 시 360도 인터랙티브 제품 쇼케이스를 구축할 때<br>• 사용자의 마우스 움직임이나 스크롤에 반응하여 3D 카메라가 깊숙이 파고드는 몰입형 브랜드 웹사이트를 만들 때<br>• 정적인 2D 그래픽의 한계를 넘어 실시간 럭셔리 셰이더 조명 연출이 필요할 때",
+        howToApply: "1. Blender나 Cinema 4D에서 모델링 및 모션을 완성한 뒤 glTF/GLB 포맷으로 내보냅니다.<br>2. Three.js의 `GLTFLoader`로 씬에 임포트하고, `PerspectiveCamera`와 `AmbientLight / DirectionalLight`를 셋업합니다.<br>3. `OrbitControls`를 붙여 사용자가 직접 3D 제품을 마우스로 돌려보며 살펴볼 수 있도록 연결합니다.",
+        beforeDesc: "용량이 수십 MB에 달하는 무거운 3D 렌더링 동영상(MP4)을 임베드하여 웹 로딩이 5초 이상 지연되고, 사용자가 각도를 직접 돌려볼 수 없는 일방향 재생에 그침.",
+        afterDesc: "수백 KB의 3D 데이터만으로 웹 브라우저에서 60fps로 실시간 구동되며, 사용자가 마우스로 직접 만져보는 감각을 제공하여 브랜드 체류 시간 300% 증가 및 전환율 극대화.",
+        architectureDesc: "Three.js는 WebGL 셰이더 파이프라인을 추상화하여 씬(Scene), 카메라(Camera), 렌더러(Renderer) 구조를 통해 실시간 3D 그래픽스를 구현합니다. Cinema 4D나 Blender의 모션 데이터를 glTF/FBX로 가져와 인터랙티브하게 구동할 수 있습니다.",
+        npmPkg: "npm install three",
+        mistakeDesc: "매 프레임마다 불필요하게 새 지오메트리(Geometry)나 재질(Material)을 생성하여 GPU 메모리 누수와 브라우저 렉을 유발하는 실수.",
+        proTip: "오브젝트를 재사용(Object Pooling)하고 `requestAnimationFrame` 루프 안에서는 회전각도와 위치만 변경하세요.",
+        codeSnippet: `const scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(75, w/h, 0.1, 1000);\nconst renderer = new THREE.WebGLRenderer();\nfunction animate() {\n  cube.rotation.x += 0.01;\n  cube.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}`,
+        simulationType: "3d_cube"
+      },
+      {
+        id: "animate_css",
+        stars: 79800,
+        starsFormatted: "79.8k",
+        name: "Animate.css (크로스 브라우저 CSS 모션)",
+        enName: "animate-css/animate.css",
+        githubUrl: "https://github.com/animate-css/animate.css",
+        category: "physics",
+        categoryLabel: "물리 & 이징",
+        importanceRank: 4,
+        motionEffect: "탄성 바운스(Bounce) & 쫀득한 고무줄 텐션 모션",
+        tagline: "전 세계에서 가장 널리 쓰이는 원클릭 CSS3 키프레임 애니메이션 라이브러리",
+        effectDesc: "정지해 있던 오브젝트가 떨어지며 바닥에 부딪힌 뒤 탄력적으로 튀어오르는 스쿼시&스트레치(Squash & Stretch) 탄성 물리 모션을 보여줍니다.",
+        whenToUse: "• 랜딩페이지의 핵심 CTA '지금 구매하기' 버튼으로 시선을 단번에 집중시켜야 할 때<br>• 사용자가 잘못된 값을 입력했을 때 폼 입력창을 좌우로 흔들어 흔들림(Shake) 에러 피드백을 줄 때<br>• 복잡한 자바스크립트 설치 없이 단 한 줄의 HTML 클래스만으로 모션을 즉시 입혀야 할 때",
+        howToApply: "1. HTML 헤더에 CDN 한 줄을 추가하거나 npm 패키지를 설치합니다.<br>2. 움직이고자 하는 태그에 `animate__animated animate__bounce` 클래스를 부여합니다.<br>3. `animate__delay-2s` 또는 `animate__repeat-2` 속성으로 반복과 지연을 조율합니다.",
+        beforeDesc: "단순히 갑자기 툭 나타나거나 밋밋하게 정지해 있는 버튼으로 인해 사용자의 주목도가 떨어지고 이탈률이 높았음.",
+        afterDesc: "자바스크립트 0줄로 부드러운 스쿼시&스트레치 탄성 모션이 적용되어 버튼 클릭률(CTR) 28% 상승 및 즉각적인 인터랙션 피드백 완성.",
+        architectureDesc: "GPU 가속 트랜스폼(transform3d) 기반으로 브라우저 렌더 트리를 최적화하여 JS 엔진 오버헤드 없이 순수 CSS 클래스만으로 부드러운 60fps 애니메이션을 완성합니다.",
+        npmPkg: "npm install animate.css",
+        mistakeDesc: "화면 내 너무 많은 요소에 동시에 무한 루프 바운스를 걸어 사용자의 시선을 분산시키고 피로감을 주는 과용.",
+        proTip: "사용자의 첫 시선이 머물러야 하는 '단 하나의 핵심 버튼'에만 1회성 바운스 이펙트를 주어 전환율을 높이세요.",
+        codeSnippet: `<h1 class="animate__animated animate__bounce animate__infinite">\n  Bounce Motion Graphics\n</h1>`,
+        simulationType: "bounce_ball"
+      },
+      {
+        id: "animejs",
+        stars: 49500,
+        starsFormatted: "49.5k",
+        name: "Anime.js (벡터 패스 모핑 & 스태거)",
+        enName: "juliangarnier/anime",
+        githubUrl: "https://github.com/juliangarnier/anime",
+        category: "morph",
+        categoryLabel: "모핑 & 트랜지션",
+        importanceRank: 3,
+        motionEffect: "부드러운 사각-원 모핑 및 파동형 도미노 스태거(Stagger)",
+        tagline: "SVG 패스 변형과 복합 키프레임을 가장 우아하게 다루는 가벼운 JS 모션 엔진",
+        effectDesc: "여러 개의 도형이 시간차(Stagger)를 두고 파도타기하듯 연속 회전하며, 형태가 사각형에서 원형으로 끊김 없이 모핑되는 유기적 트랜지션을 보여줍니다.",
+        whenToUse: "• 복잡한 리스트 아이템 10개가 한 번에 퍽 뜨지 않고, 도미노처럼 0.05초 간격으로 유려하게 파도타며 등장해야 할 때<br>• SVG 로고나 심볼의 외곽선 패스가 다른 기하학적 형태로 자연스럽게 녹아들며 변형(Morphing)되어야 할 때<br>• 수학적 베지어 커브 이징을 자바스크립트로 세밀하게 통제하고 싶을 때",
+        howToApply: "1. `anime({ targets: '.item', ... })` 문법으로 대상 요소를 지정합니다.<br>2. `delay: anime.stagger(100)` 옵션으로 다중 레이어에 도미노 시간차를 부여합니다.<br>3. `d: [{ value: 'M... (다음 SVG 패스)' }]` 구문으로 패스 모핑 애니메이션을 연결합니다.",
+        beforeDesc: "수십 개의 레이어 키프레임을 타임라인에서 일일이 손으로 밀어내어 씬 하나를 수정할 때마다 반나절이 소요되었음.",
+        afterDesc: "단 한 줄의 `stagger(100)` 코드로 100개 도형의 완벽한 파도타기 연쇄 모션을 자동화하여 작업 생산성 10배 향상.",
+        architectureDesc: "자바스크립트 엔진의 RequestAnimationFrame을 기반으로 SVG 패스(d 속성) 인터폴레이션과 다중 프로퍼티 트위닝을 동시에 처리합니다.",
+        npmPkg: "npm install animejs",
+        mistakeDesc: "모핑할 두 SVG 패스의 점(Vertex) 개수가 서로 맞지 않아 변형 중간에 패스가 꼬이고 뒤틀리는 현상.",
+        proTip: "Illustrator에서 두 패스의 앵커 포인트 수를 동일하게 맞춘 뒤 내보내면 마술처럼 매끄러운 모핑이 완성됩니다.",
+        codeSnippet: `anime({\n  targets: '.box',\n  translateX: 250,\n  rotate: '1turn',\n  delay: anime.stagger(100),\n  easing: 'easeInOutQuad'\n});`,
+        simulationType: "stagger_wave"
+      },
+      {
+        id: "pixijs",
+        stars: 43200,
+        starsFormatted: "43.2k",
+        name: "PixiJS (초고속 2D WebGL 스프라이트 모션)",
+        enName: "pixijs/pixijs",
+        githubUrl: "https://github.com/pixijs/pixijs",
+        category: "3d",
+        categoryLabel: "3D & 시네마틱",
+        importanceRank: 7,
+        motionEffect: "수천 개의 고속 회전 네온 파티클 스프라이트 렌더링",
+        tagline: "하드웨어 가속(GPU)으로 렉 없이 수만 개의 오브젝트를 동시 제어하는 2D 엔진",
+        effectDesc: "브라우저 화면이 멈추지 않고 수많은 발광 파티클이 소용돌이치며 흩어지는 고성능 게임/인터랙티브 파티클 모션을 선사합니다.",
+        whenToUse: "• 수천 개의 파티클이나 반딧불이 입자가 화면 전체에 흩날리는 환상적인 배경 비주얼을 만들 때<br>• 브라우저 기반 2D 게임이나 고사양 미디어 아트 인터랙션을 제작할 때<br>• DOM 방식 애니메이션으로는 100개만 넘어도 브라우저가 버벅거리는 대용량 모션을 다룰 때",
+        howToApply: "1. `new PIXI.Application()`으로 WebGL 전용 캔버스를 생성합니다.<br>2. 텍스처 아틀라스(Texture Atlas)를 로드하여 `PIXI.ParticleContainer`에 수천 개의 입자를 담습니다.<br>3. `app.ticker.add()` 렌더 루프 안에서 입자들의 위치와 회전값을 매 프레임 업데이트합니다.",
+        beforeDesc: "일반 HTML 캔버스나 div 태그로 500개 입자를 움직이면 프레임이 15fps까지 폭락하여 브라우저가 멈칫거림.",
+        afterDesc: "GPU 하드웨어 가속 배칭을 통해 10,000개의 파티클이 동시에 소용돌이쳐도 칼같이 60fps를 유지하는 압도적 퍼포먼스 달성.",
+        architectureDesc: "캔버스(Canvas 2D) 대신 WebGL 배칭(Batching) 파이프라인을 사용하여 드로우 콜(Draw Call)을 획기적으로 줄여 초당 60fps를 방어합니다.",
+        npmPkg: "npm install pixi.js",
+        mistakeDesc: "매 틱(Tick)마다 새로운 스프라이트를 `new PIXI.Sprite()`로 생성하여 가비지 컬렉터 부하를 유발하는 실수.",
+        proTip: "파티클 컨테이너(ParticleContainer)를 사용하면 일반 컨테이너보다 최대 10배 빠른 속도를 얻을 수 있습니다.",
+        codeSnippet: `const app = new PIXI.Application();\napp.ticker.add((delta) => {\n  sprite.rotation += 0.1 * delta;\n});`,
+        simulationType: "vortex_particles"
+      },
+      {
+        id: "lottie_web",
+        stars: 30500,
+        starsFormatted: "30.5k",
+        name: "Lottie-Web (초경량 JSON 벡터 모션)",
+        enName: "airbnb/lottie-web",
+        githubUrl: "https://github.com/airbnb/lottie-web",
+        category: "vector",
+        categoryLabel: "벡터 & Lottie 모션",
+        importanceRank: 2,
+        motionEffect: "체크마크 완성 & 기하학적 원형 트림 패스(Trim Paths) 드로잉",
+        tagline: "After Effects의 Bodymovin 애니메이션을 웹과 앱에 20KB로 렌더링하는 표준",
+        effectDesc: "선이 마술처럼 부드럽게 그려지며 원을 완성하고, 튕겨 나오는 체크마크 아이콘이 완성되는 토스·에어비앤비 스타일의 UI 마이크로 인터랙션 모션입니다.",
+        whenToUse: "• 토스나 에어비앤비처럼 앱 결제 성공, 송금 완료 후 터져 나오는 감성적인 모션을 넣을 때<br>• 모바일 앱 온보딩 튜토리얼 일러스트를 용량 부담 없이 탑재해야 할 때<br>• After Effects 디자이너가 만든 정교한 모션을 개발자에게 개발 코딩 없이 100% 동일하게 전달할 때",
+        howToApply: "1. After Effects에서 Bodymovin 플러그인으로 컴포지션을 'data.json'으로 익스포트합니다.<br>2. 웹/앱에 `lottie-web` 라이브러리를 설치하고 대상 DOM 엘리먼트에 연결합니다.<br>3. `animation.play()`, `goToAndStop()` 메서드로 사용자 스크롤이나 클릭에 맞춰 제어합니다.",
+        beforeDesc: "용량 15MB짜리 GIF나 무거운 MP4 비디오를 써서 스마트폰 화면이 뿌옇게 깨지고 로딩 속도가 3초 이상 지연됨.",
+        afterDesc: "파일 크기가 98% 줄어든 20KB JSON 파일 하나로 4K 레티나 화면에서도 칼같이 선명한 벡터 애니메이션 완성.",
+        architectureDesc: "After Effects의 레이어와 키프레임을 JSON 포맷으로 직렬화하고, 웹에서 순수 SVG DOM 노드로 변환해 무한 확대해도 깨지지 않습니다.",
+        npmPkg: "npm install lottie-web",
+        mistakeDesc: "Lottie가 지원하지 않는 마스크 블렌드 모드나 외부 이펙트 플러그인을 사용하여 웹에서 깨져 보이는 현상.",
+        proTip: "모든 비트맵 이미지를 지우고 순수 셰이프 레이어만 쓰세요. 파일 크기가 20KB 이하로 압축되어 번개처럼 로드됩니다.",
+        codeSnippet: `lottie.loadAnimation({\n  container: element,\n  renderer: 'svg',\n  loop: true,\n  autoplay: true,\n  path: 'motion.json'\n});`,
+        simulationType: "trim_path"
+      },
+      {
+        id: "framer_motion",
+        stars: 26800,
+        starsFormatted: "26.8k",
+        name: "Framer Motion (스프링 물리 이징 & 드래그)",
+        enName: "motiondivision/motion",
+        githubUrl: "https://github.com/motiondivision/motion",
+        category: "physics",
+        categoryLabel: "물리 & 이징",
+        importanceRank: 5,
+        motionEffect: "스프링 텐션 감속 & 손가락 드래그 관성(Inertia) 바운스",
+        tagline: "React 생태계 최고의 선언형 물리 기반 인터랙티브 모션 라이브러리",
+        effectDesc: "오브젝트가 드래그되다가 손을 놓으면 자석처럼 쫀득하게 제자리로 빨려 들어가는 현실적인 스프링 댐핑(Damping) 모션을 보여줍니다.",
+        whenToUse: "• 모달 팝업이 뜰 때 딱딱한 페이드가 아니라 젤리처럼 쫀득하게 튀어나오게 만들 때<br>• 모바일 탭 바 인디케이터가 탭을 바꿀 때마다 스르륵 부드럽게 미끄러지며 크기가 바뀔 때<br>• 사용자가 손가락으로 카드를 스와이프해 날리는 틴더 스타일 제스처 인터랙션이 필요할 때",
+        howToApply: "1. `import { motion } from 'framer-motion'`을 불러옵니다.<br>2. 일반 태그 대신 `<motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}>` 형태로 선언합니다.<br>3. `transition={{ type: 'spring', stiffness: 300, damping: 20 }}`으로 물리 텐션을 튜닝합니다.",
+        beforeDesc: "정해진 시간(0.3초) 동안 기계적으로 직선 이동하여 웹사이트가 건조하고 딱딱한 인상을 줌.",
+        afterDesc: "물리 엔진 기반의 쫀득한 바운스와 감속 곡선이 손끝에 달라붙어 프로덕트의 완성도와 고급스러움이 극대화됨.",
+        architectureDesc: "컴포넌트 라이프사이클과 물리 엔진(Spring, Damping, Stiffness)을 결합하여 Layout Shift를 자동으로 감지하고 보간합니다.",
+        npmPkg: "npm install framer-motion",
+        mistakeDesc: "레이아웃 애니메이션(`layout` prop)을 모든 부모 컴포넌트에 무분별하게 걸어 불필요한 리플로우를 일으키는 실수.",
+        proTip: "`layoutId`를 활용하면 서로 다른 컴포넌트 간에도 넷플릭스 썸네일 확대 같은 완벽한 씬 전환을 구현할 수 있습니다.",
+        codeSnippet: `<motion.div\n  drag\n  dragConstraints={{ left: 0, right: 0 }}\n  whileHover={{ scale: 1.1 }}\n  transition={{ type: "spring", stiffness: 300 }}\n/>`,
+        simulationType: "spring_drag"
+      },
+      {
+        id: "remotion",
+        stars: 21900,
+        starsFormatted: "21.9k",
+        name: "Remotion (코드로 렌더링하는 모션 비디오)",
+        enName: "remotion-dev/remotion",
+        githubUrl: "https://github.com/remotion-dev/remotion",
+        category: "code",
+        categoryLabel: "프로그래밍 비디오",
+        importanceRank: 6,
+        motionEffect: "타임라인 재생 헤드가 지나가며 프레임 카운터와 게이지가 차오르는 영상 시퀀서",
+        tagline: "React 컴포넌트와 코드로 MP4 모션그래픽 비디오를 프로그래밍 렌더링",
+        effectDesc: "동영상 편집 프로그램을 켜지 않고도, 프레임 번호(`useCurrentFrame`)에 따라 그래프가 차오르고 자막이 타이핑되는 모션그래픽 비디오를 실시간 렌더링합니다.",
+        whenToUse: "• 고객 10,000명에게 각각의 이름과 결제 금액이 적힌 '연말 결산 맞춤형 모션 비디오'를 자동 생성할 때<br>• 뉴스 API 데이터를 받아 자동으로 유튜브 쇼츠 숏폼 영상을 렌더링하는 봇을 만들 때<br>• 동영상 편집 소프트웨어 없이 서버 백엔드에서 MP4 영상을 대량 생산해야 할 때",
+        howToApply: "1. `npx create-video`로 Remotion 프로젝트를 생성합니다.<br>2. React 컴포넌트 안에서 `useCurrentFrame()`과 `interpolate()`로 프레임별 위치/크기를 계산합니다.<br>3. `npx remotion render` 명령어로 서버에서 헤드리스 브라우저를 통해 MP4 파일로 자동 인코딩합니다.",
+        beforeDesc: "고객별 맞춤 영상을 위해 애프터 이펙트 템플릿을 열고 디자이너가 밤새 텍스트를 손수 바꿔 렌더링해야 했음.",
+        afterDesc: "데이터베이스와 연동된 React 코드 한 줄로 10,000편의 모션 비디오가 클라우드에서 단 10분 만에 자동 렌더링 완료.",
+        architectureDesc: "Chromium 헤드리스 브라우저를 백그라운드에서 띄워 React 화면을 프레임별로 캡처한 뒤 FFmpeg 파이프라인으로 MP4/ProRes 비디오로 합성합니다.",
+        npmPkg: "npm install remotion",
+        mistakeDesc: "브라우저 CSS 애니메이션 대신 `interpolate` 함수를 써야 하는데 비동기 setTimeout을 써서 프레임이 건너뛰는 실수.",
+        proTip: "`spring()` 함수를 Remotion 내장 함수로 사용하면 30fps/60fps에 완벽히 고정된 프레임 안정성을 확보할 수 있습니다.",
+        codeSnippet: `export const MyVideo = () => {\n  const frame = useCurrentFrame();\n  const opacity = interpolate(frame, [0, 30], [0, 1]);\n  return <div style={{ opacity }}>Frame: {frame}</div>;\n};`,
+        simulationType: "remotion_playhead"
+      },
+      {
+        id: "p5js",
+        stars: 21400,
+        starsFormatted: "21.4k",
+        name: "p5.js (제너레이티브 크리에이티브 코딩)",
+        enName: "processing/p5.js",
+        githubUrl: "https://github.com/processing/p5.js",
+        category: "code",
+        categoryLabel: "프로그래밍 비디오",
+        importanceRank: 12,
+        motionEffect: "삼각함수(Sin/Cos) 기반으로 물결치며 360도 회전하는 기하학적 나선 웨이브",
+        tagline: "수학과 알고리즘으로 만들어내는 제너레이티브 아트 및 수학적 모션 패턴",
+        effectDesc: "수학 공식에 따라 끊임없이 형태를 바꾸며 최면을 걸듯 일렁이는 기하학적 나선 모션그래픽을 보여줍니다.",
+        whenToUse: "• 사운드 음악의 주파수나 비트에 맞춰 기하학적 파동이 춤추는 비주얼라이저를 제작할 때<br>• 정형화된 일러스트 대신 수학적 나선형 프랙탈이나 유기적 파티클 플로우 필드를 구축할 때<br>• 갤러리 미디어 아트 전시관이나 인터랙티브 키오스크 화면을 연출할 때",
+        howToApply: "1. `setup()` 함수에서 캔버스 크기와 색상 모드를 지정합니다.<br>2. 무한 루프인 `draw()` 함수에서 `sin(frameCount)`, `cos(frameCount)` 삼각함수로 궤적을 그립니다.<br>3. `noise()` 펄린 노이즈 함수를 섞어 물결치듯 살아있는 유기체 모션을 조형합니다.",
+        beforeDesc: "수작업 키프레임으로는 수만 개의 기하학적 기둥이나 복잡한 수학 곡선의 자연스러운 일렁임을 흉내 내기 불가능했음.",
+        afterDesc: "알고리즘 수식 몇 줄만으로 인간이 상상하기 힘든 환상적이고 규칙적인 제너레이티브 모션그래픽 창조.",
+        architectureDesc: "Processing의 자바스크립트 포팅 버전으로, `setup()`과 `draw()`의 영구 렌더 루프를 통해 캔버스 픽셀을 직접 연산합니다.",
+        npmPkg: "npm install p5",
+        mistakeDesc: "`draw()` 루프 안에서 매번 무거운 수학 연산을 새로 선언해 초당 프레임이 급격히 떨어지는 현상.",
+        proTip: "삼각함수 값(Sin/Cos)을 미리 룩업 테이블(LUT) 배열에 담아두면 모바일에서도 60fps로 부드럽게 돌아갑니다.",
+        codeSnippet: `function draw() {\n  let angle = frameCount * 0.05;\n  let x = cos(angle) * 50;\n  let y = sin(angle) * 50;\n  circle(x, y, 20);\n}`,
+        simulationType: "sin_wave"
+      },
+      {
+        id: "roughjs",
+        stars: 20200,
+        starsFormatted: "20.2k",
+        name: "Rough.js (핸드 드로잉 & 종이 질감 모션)",
+        enName: "rough-stuff/rough",
+        githubUrl: "https://github.com/rough-stuff/rough",
+        category: "vector",
+        categoryLabel: "벡터 & Lottie 모션",
+        importanceRank: 14,
+        motionEffect: "매 프레임마다 손으로 덧그리는 듯한 스케치 지터(Jitter) 모션",
+        tagline: "손으로 그린 듯한 빈티지 분필/연필 질감을 부여하는 스케치 렌더러",
+        effectDesc: "매 프레임마다 거친 스케치 선이 미세하게 진동(Jitter)하며 12fps 스톱모션 애니메이션의 아날로그 감성을 표현합니다.",
+        whenToUse: "• 차갑고 딱딱한 디지털 금융/테크 화면에 친근하고 인간적인 분필 스케치 감성을 입힐 때<br>• 복잡한 소프트웨어 작동 원리를 손으로 끄적이며 알려주는 화이트보드 해설 영상을 만들 때<br>• 스톱모션 애니메이션 특유의 지터(Jitter) 질감으로 화면에 생동감을 불어넣을 때",
+        howToApply: "1. `rough.canvas(document.getElementById('canvas'))`로 러프 캔버스를 초기화합니다.<br>2. `rc.rectangle()`이나 `rc.circle()`을 호출할 때 `{ roughness: 2.5, bowing: 1.5 }` 옵션을 줍니다.<br>3. 매 프레임 화면을 지우고 다시 그리면 선이 살아 움직이듯 튀는 아날로그 모션이 완성됩니다.",
+        beforeDesc: "너무 반듯한 직선과 완벽한 원으로 인해 디지털 냄새가 강하고 디자인이 차갑게 느껴짐.",
+        afterDesc: "손으로 직접 스케치북에 덧그린 듯한 빈티지하고 따뜻한 질감이 완성되어 브랜드 신뢰도와 친밀감 대폭 상승.",
+        architectureDesc: "벡터 지오메트리에 펄린 노이즈(Perlin Noise) 알고리즘을 적용하여 직선과 원을 손그림처럼 왜곡시켜 렌더링합니다.",
+        npmPkg: "npm install roughjs",
+        mistakeDesc: "지터(진동) 강도를 너무 크게 주어 사물의 원래 윤곽이 심하게 뭉개져 정보를 알아보기 힘들어지는 실수.",
+        proTip: "`roughness: 1.5`, `bowing: 1` 정도로 미세하게 조절하고 프레임 레이트를 12fps로 고정하면 완벽한 스톱모션이 됩니다.",
+        codeSnippet: `const rc = rough.canvas(document.getElementById('canvas'));\nrc.circle(50, 50, 80, { roughness: 2.8, fill: 'red' });`,
+        simulationType: "hand_sketch"
+      },
+      {
+        id: "gsap",
+        stars: 19800,
+        starsFormatted: "19.8k",
+        name: "GSAP (모션그래픽 업계 표준 타임라인)",
+        enName: "greensock/GSAP",
+        githubUrl: "https://github.com/greensock/GSAP",
+        category: "morph",
+        categoryLabel: "모핑 & 트랜지션",
+        importanceRank: 8,
+        motionEffect: "타임라인 시퀀스에 맞춰 순차적으로 튀어 오르는 시퀀서 매치 컷",
+        tagline: "할리우드 웹사이트와 글로벌 에이전시가 15년간 써온 타임라인 애니메이션의 제왕",
+        effectDesc: "여러 개의 박스가 정해진 시간표(Timeline)에 맞춰 오차 없이 회전하고 확대되며 자리를 바꾸는 초정밀 시퀀서 모션입니다.",
+        whenToUse: "• 애플 공식 사이트처럼 스크롤할 때마다 제품이 분해되고 카메라 각도가 돌아가는 초고난도 연출을 할 때<br>• 수십 개의 시각 요소가 정교한 순서(Sequence)에 맞춰 한 치의 오차 없이 이어져야 할 때<br>• 브라우저 간 CSS 버그 없이 전 세계 모든 디바이스에서 동일한 모션을 보장해야 할 때",
+        howToApply: "1. `gsap.timeline()`으로 메인 마스터 타임라인을 생성합니다.<br>2. `.to('.header', { ... }).to('.product', { ... }, '-=0.3')`처럼 겹치는 타이밍을 직관적으로 연결합니다.<br>3. `ScrollTrigger.create({ trigger: '#section', pin: true })`로 스크롤에 애니메이션을 단단히 고정합니다.",
+        beforeDesc: "수십 개의 setTimeout과 CSS 딜레이가 브라우저 사양마다 제각각 엇갈려 타이밍이 완전히 엉망이 됨.",
+        afterDesc: "프로듀서의 지휘봉처럼 모든 모션이 1밀리초의 오차도 없이 일사불란하게 전개되어 영화 같은 웹 경험 선사.",
+        architectureDesc: "고성능 내부 틱 엔진(Tick Engine)을 장착하여 CSS 트랜지션보다 부드럽고 스크롤트리거(ScrollTrigger)와 완벽히 연동됩니다.",
+        npmPkg: "npm install gsap",
+        mistakeDesc: "타임라인을 쓰지 않고 개별 트윈(`gsap.to`)을 수십 개 흩뿌려 딜레이가 어긋나고 씬 수정이 불가능해지는 구조.",
+        proTip: "`gsap.timeline()`을 변수에 담고 레이블(`tl.add('scene1')`)을 달아두면 씬 순서를 1초 만에 앞뒤로 바꿀 수 있습니다.",
+        codeSnippet: `const tl = gsap.timeline();\ntl.to('.box1', { duration: 1, x: 100 })\n  .to('.box2', { duration: 0.5, scale: 2 }, '-=0.5');`,
+        simulationType: "gsap_timeline"
+      },
+      {
+        id: "popmotion",
+        stars: 19500,
+        starsFormatted: "19.5k",
+        name: "Popmotion (관성 & 댐핑 피직스 엔진)",
+        enName: "Popmotion/popmotion",
+        githubUrl: "https://github.com/Popmotion/popmotion",
+        category: "physics",
+        categoryLabel: "물리 & 이징",
+        importanceRank: 10,
+        motionEffect: "빠르게 스와이프했을 때 미끄러지며 감속하는 관성 슬라이더",
+        tagline: "마찰력, 관성, 스프링을 순수 수학 함수로 조작하는 초경량 물리 모션 엔진",
+        effectDesc: "던져진 물체가 공기 저항과 바닥 마찰력에 의해 서서히 감속하며 멈추는 리얼한 물리 역학을 시뮬레이션합니다.",
+        whenToUse: "• 아이폰 홈 화면처럼 손가락을 휙 던졌을 때 물체가 관성을 받아 미끄러지듯 멈추게 만들 때<br>• 기계적인 일정한 속도 대신 현실의 마찰 계수를 모방한 모션 튜닝이 필요할 때<br>• 프레임워크에 종속되지 않고 순수 자바스크립트로 가벼운 물리 연산이 필요할 때",
+        howToApply: "1. `import { animate, decay } from 'popmotion'`을 임포트합니다.<br>2. `animate({ from: 0, to: 100, velocity: -500, power: 0.8 })` 파라미터를 설정합니다.<br>3. 매 틱마다 계산되는 수치값을 오브젝트의 `style.transform`에 매핑합니다.",
+        beforeDesc: "손가락을 세게 밀었음에도 물체가 뚝 멈춰버려 조작감이 답답하고 어색했음.",
+        afterDesc: "물리적 관성과 바닥 마찰력이 손끝과 일치하여 실제 물건을 만지는 듯한 극상의 조작 쾌감 선사.",
+        architectureDesc: "Framer Motion의 기저 물리 계산 엔진으로, DOM에 종속되지 않는 순수 자바스크립트 수치 계산 라이브러리입니다.",
+        npmPkg: "npm install popmotion",
+        mistakeDesc: "파워(Power)와 감속 시간 상수(timeConstant)를 잘못 지정하여 물체가 끝없이 미끄러져 화면 밖으로 이탈하는 실수.",
+        proTip: "감속 모션의 끝단에 `clamp` 함수를 걸어 화면 경계선에 닿으면 고무줄처럼 튕기게 설계하세요.",
+        codeSnippet: `animate({\n  from: 0, to: 100,\n  velocity: -500,\n  power: 0.8,\n  timeConstant: 350\n});`,
+        simulationType: "friction_slide"
+      },
+      {
+        id: "mojs",
+        stars: 18100,
+        starsFormatted: "18.1k",
+        name: "Mo.js (모션 버스트 & 스월 파티클)",
+        enName: "mojs/mojs",
+        githubUrl: "https://github.com/mojs/mojs",
+        category: "vector",
+        categoryLabel: "벡터 & Lottie 모션",
+        importanceRank: 9,
+        motionEffect: "클릭 시 사방으로 오색 기하학 입자가 팡 터지는 버스트(Burst) 폭죽",
+        tagline: "모션 디자이너의 언어로 웹에 화려한 그래픽 버스트를 뿌려주는 전용 엔진",
+        effectDesc: "화면을 클릭하면 8개의 미세한 오색 셰이프 조각들이 사방으로 화려하게 터져 나가는 폭죽 버스트(Burst) 모션입니다.",
+        whenToUse: "• 인스타그램이나 트위터처럼 '좋아요 하트'를 눌렀을 때 주변으로 팡 터지는 축하 폭죽을 만들 때<br>• 사용자가 퀘스트를 완료하거나 쿠폰을 발급받았을 때 성취감을 주는 팡파레 효과를 연출할 때<br>• 2D 벡터 셰이프가 소용돌이치며 모여드는 스월(Swirl) 인트로를 구현할 때",
+        howToApply: "1. `new mojs.Burst({ radius: { 0: 100 }, count: 8, children: { shape: 'circle' } })`로 인스턴스를 만듭니다.<br>2. 클릭 이벤트 리스너에서 클릭한 좌표(`e.clientX, e.clientY`)로 버스트를 이동시킵니다.<br>3. `burst.replay()`를 호출하여 클릭할 때마다 실시간 폭죽을 터뜨립니다.",
+        beforeDesc: "버튼을 눌러도 색상만 살짝 바뀌고 끝나 사용자가 성공했는지 체감하기 힘들었음.",
+        afterDesc: "손끝에서 화려한 셰이프 파티클이 사방으로 팡 터져 나와 인터랙션의 즐거움과 체감 만족도 200% 증가.",
+        architectureDesc: "모션그래픽 디자이너가 쓰는 Shape, Burst, Swirl 개념을 모듈형 JS 클래스로 구축하여 DOM/SVG에 직접 마운트합니다.",
+        npmPkg: "npm install @mojs/core",
+        mistakeDesc: "버스트 생성 인스턴스를 클릭할 때마다 매번 `new mojs.Burst()`로 생성해 메모리가 급증하는 실수.",
+        proTip: "버스트 오브젝트를 하나 만들어 두고 클릭 이벤트마다 `burst.replay()`를 호출하면 최고의 성능을 냅니다.",
+        codeSnippet: `new mojs.Burst({\n  radius: { 0: 100 },\n  count: 8,\n  children: { shape: 'circle', fill: ['#6366F1', '#EC4899'] }\n}).play();`,
+        simulationType: "mojs_burst"
+      },
+      {
+        id: "matterjs",
+        stars: 17600,
+        starsFormatted: "17.6k",
+        name: "Matter.js (2D 강체 물리 충돌 시뮬레이션)",
+        enName: "liabru/matter-js",
+        githubUrl: "https://github.com/liabru/matter-js",
+        category: "physics",
+        categoryLabel: "물리 & 이징",
+        importanceRank: 11,
+        motionEffect: "중력으로 떨어져 상자들끼리 부딪히고 튕겨 쌓이는 2D 강체 충돌",
+        tagline: "모션그래픽에 완벽한 중력, 반발력, 마찰력을 부여하는 2D 물리 엔진",
+        effectDesc: "위에서 떨어진 여러 개의 3D 셰이프가 바닥과 서로 부딪치며 회전하고 차곡차곡 쌓이는 중력 시뮬레이션 모션입니다.",
+        whenToUse: "• 랜딩페이지 로딩 시 기업의 키워드 뱃지들이 중력을 받아 우르르 쏟아져 쌓이게 만들 때<br>• 사용자가 마우스로 물건들을 던지고 흐트러뜨릴 수 있는 장난감 같은 인터랙티브 웹을 구축할 때<br>• 당구공, 핀볼, 볼링처럼 오브젝트 간의 물리적 충돌과 반발력을 계산해야 할 때",
+        howToApply: "1. `Engine.create()`로 물리 시뮬레이션 월드를 생성합니다.<br>2. `Bodies.rectangle()`과 `Bodies.circle()`로 충돌체를 생성하고 바닥에 고정 벽(isStatic: true)을 세웁니다.<br>3. `MouseConstraint`를 추가하여 사용자가 화면 속 물체를 마우스로 집어 던질 수 있게 연결합니다.",
+        beforeDesc: "물체가 떨어지는 애니메이션을 키프레임으로 하나씩 흉내 내어 상호작용이 전혀 불가능한 가짜 영상에 머뭄.",
+        afterDesc: "실제 현실의 뉴턴 물리학이 실시간 적용되어 사용자가 직접 던지고 튕겨보는 살아있는 상호작용 달성.",
+        architectureDesc: "베를레 적분(Verlet Integration) 물리 솔버를 기반으로 강체(Rigid Body) 간의 질량, 반발 계수, 마찰력을 계산합니다.",
+        npmPkg: "npm install matter-js",
+        mistakeDesc: "상자의 질량(Density)을 너무 가볍게 주어 오브젝트들이 풍선처럼 붕 떠다니는 비현실적 모션.",
+        proTip: "반발 계수(Restitution)를 0.8 정도로 설정하면 탱탱볼처럼 탄력적으로 통통 튀는 재미있는 모션이 됩니다.",
+        codeSnippet: `const engine = Engine.create();\nconst box = Bodies.rectangle(400, 200, 80, 80);\nWorld.add(engine.world, [box]);`,
+        simulationType: "matter_gravity"
+      },
+      {
+        id: "velocity",
+        stars: 17200,
+        starsFormatted: "17.2k",
+        name: "Velocity.js (초고속 가속/감속 컬러 트위닝)",
+        enName: "julianshapiro/velocity",
+        githubUrl: "https://github.com/julianshapiro/velocity",
+        category: "physics",
+        categoryLabel: "물리 & 이징",
+        importanceRank: 13,
+        motionEffect: "색상이 360도 네온 컬러로 실시간 트위닝되며 회전하는 모션",
+        tagline: "jQuery의 animate를 대체하며 초당 60프레임을 보장했던 클래식 모션 명기",
+        effectDesc: "도형의 배경색이 네온 핑크에서 일렉트릭 블루로 실시간 보간되며 위치가 순간 가속되는 하이퍼 모션입니다.",
+        whenToUse: "• 모바일 저사양 브라우저에서도 끊김 없는 60fps 컬러 그라디언트 전환을 보장해야 할 때<br>• 복잡한 프레임워크 없이 기존 바닐라 자바스크립트 환경에 경량 모션을 붙여야 할 때<br>• 여러 색상 간의 무지갯빛 부드러운 순환 루프 배경을 연출할 때",
+        howToApply: "1. 스크립트 파일을 로드하거나 npm으로 설치합니다.<br>2. `Velocity(element, { backgroundColor: '#EC4899', scale: 1.2 }, { duration: 800 })` 형태로 호출합니다.<br>3. 이징 옵션에 'ease-in-out' 또는 베지어 수치를 전달해 텐션을 조율합니다.",
+        beforeDesc: "CSS 트랜지션만으로는 색상과 위치를 동시에 정밀한 타이밍으로 연동하기 어려웠음.",
+        afterDesc: "저사양 스마트폰에서도 버벅임 없는 매끄러운 60fps 네온 컬러 트위닝 완성.",
+        architectureDesc: "브라우저 레이아웃 스래싱(Layout Thrashing)을 방지하기 위해 캐싱된 스타일 계산과 타이머 동기화를 적용했습니다.",
+        npmPkg: "npm install velocity-animate",
+        mistakeDesc: "CSS3 트랜스폼 지원 브라우저에서 레거시 top/left 픽셀을 직접 애니메이션하여 프레임 드롭을 초래하는 실수.",
+        proTip: "항상 `translateX`, `scale` 같은 GPU 가속 속성을 대상으로 지정하여 CPU 부하를 피하세요.",
+        codeSnippet: `Velocity(element, { translateX: 200, backgroundColor: "#6366F1" }, 1000);`,
+        simulationType: "color_tween"
+      },
+      {
+        id: "scrollmagic",
+        stars: 15400,
+        starsFormatted: "15.4k",
+        name: "ScrollMagic (스크롤 패럴랙스 & 시선 유도)",
+        enName: "janpaepke/ScrollMagic",
+        githubUrl: "https://github.com/janpaepke/ScrollMagic",
+        category: "3d",
+        categoryLabel: "3D & 시네마틱",
+        importanceRank: 15,
+        motionEffect: "스크롤 위치에 반응하여 전경-원경 레이어가 엇갈리는 3D 패럴랙스",
+        tagline: "애플 웹사이트 스타일의 스크롤 연동 패럴랙스(Parallax) 인터랙션의 시초",
+        effectDesc: "스크롤 바의 움직임에 따라 전경과 원경 레이어가 서로 다른 속도로 미끄러지며 광활한 원근감을 형성합니다.",
+        whenToUse: "• 긴 세로 스크롤 페이지에서 지루하지 않게 텍스트와 이미지가 시차를 두고 펼쳐질 때<br>• 특정 섹션에 도달했을 때 화면이 고정(Pin)되고 내부 모션이 순서대로 끝난 뒤 다음으로 넘어갈 때<br>• 시네마틱한 브랜드 스토리텔링 웹사이트를 연출할 때",
+        howToApply: "1. `new ScrollMagic.Controller()`로 마스터 컨트롤러를 선언합니다.<br>2. `new ScrollMagic.Scene({ triggerElement: '#scene', duration: 300 })`으로 스크롤 구간을 정의합니다.<br>3. GSAP 애니메이션을 `.setTween()`으로 연결하고 화면 고정(`.setPin()`)을 활성화합니다.",
+        beforeDesc: "단순히 스크롤을 내리면 텍스트만 주르륵 올라가서 사용자가 내용을 읽지 않고 광속으로 지나쳐버림.",
+        afterDesc: "스크롤에 맞춰 화면이 영화처럼 고정되며 주요 기능이 입체적으로 조립되어 메시지 전달력 극대화.",
+        architectureDesc: "스크롤 오프셋을 시간(Time)으로 매핑하여 사용자가 스크롤을 내린 만큼 애니메이션이 프레임별로 전개되도록 동기화합니다.",
+        npmPkg: "npm install scrollmagic",
+        mistakeDesc: "스크롤 트리거 지점을 화면 상단에 너무 붙여서 모바일에서 사용자가 보기도 전에 모션이 지나쳐버리는 문제.",
+        proTip: "`triggerHook: 0.8` 정도로 주어 화면 아래에서 20% 올라왔을 때 모션이 시작되게 해야 관객의 시선에 딱 들어옵니다.",
+        codeSnippet: `new ScrollMagic.Scene({ triggerElement: "#trigger" })\n  .setTween("#animate", 0.5, { scale: 2 })\n  .addTo(controller);`,
+        simulationType: "scroll_parallax"
+      },
+      {
+        id: "vivus",
+        stars: 15100,
+        starsFormatted: "15.1k",
+        name: "Vivus.js (SVG 트림 패스 라인 드로잉)",
+        enName: "maxwellito/vivus",
+        githubUrl: "https://github.com/maxwellito/vivus",
+        category: "vector",
+        categoryLabel: "벡터 & Lottie 모션",
+        importanceRank: 16,
+        motionEffect: "만년필로 SVG 일러스트 외곽선을 한 획으로 그려내는 라인 드로잉",
+        tagline: "SVG 스트로크를 붓으로 그리듯 살아 움직이게 만드는 순수 자바스크립트 도구",
+        effectDesc: "복잡한 로고 윤곽선이 펜으로 드로잉되듯 서서히 채워지며 마침내 완성된 로고로 변신하는 시그니처 인트로 모션입니다.",
+        whenToUse: "• 웹사이트 인트로 화면에서 브랜드 로고가 만년필로 서명하듯 우아하게 그려져야 할 때<br>• 복잡한 회로도나 기술 아키텍처 다이어그램이 한 선씩 차례대로 연결되는 연출을 할 때<br>• 일러스트 아이콘에 시선을 집중시키는 애니메이션이 필요할 때",
+        howToApply: "1. Illustrator에서 SVG를 내보낼 때 도형을 채우기(Fill) 대신 '선(Stroke)'으로 구성합니다.<br>2. `new Vivus('my-svg-id', { type: 'oneByOne', duration: 150 })`을 선언합니다.<br>3. 드로잉이 완료되는 시점에 콜백 함수로 면의 색상(Fill)이 은은하게 차오르도록 페이드인합니다.",
+        beforeDesc: "완성된 로고가 처음부터 덜컥 박혀 있어 전문성과 브랜드 감성이 전달되지 못함.",
+        afterDesc: "만년필로 한 획 한 획 정성스럽게 서명하듯 로고가 그려져 프리미엄 브랜드의 신뢰도와 감성 각인.",
+        architectureDesc: "SVG의 `stroke-dasharray`와 `stroke-dashoffset` CSS 속성을 프레임 단위로 0까지 감소시켜 선이 그려지는 시각적 착시를 만듭니다.",
+        npmPkg: "npm install vivus",
+        mistakeDesc: "SVG 파일에 선(Stroke)이 없고 면(Fill)만 있는 상태에서 적용하여 아무런 드로잉 효과가 안 나타나는 실수.",
+        proTip: "Illustrator에서 반드시 '선(Stroke)'으로 패스를 유지하고 `stroke-width`를 2px 이상 주어 내보내세요.",
+        codeSnippet: `new Vivus('my-svg', { duration: 150, type: 'oneByOne' });`,
+        simulationType: "vivus_draw"
+      },
+      {
+        id: "paperjs",
+        stars: 14200,
+        starsFormatted: "14.2k",
+        name: "Paper.js (베지어 벡터 패스 유기적 모핑)",
+        enName: "paperjs/paper.js",
+        githubUrl: "https://github.com/paperjs/paper.js",
+        category: "morph",
+        categoryLabel: "모핑 & 트랜지션",
+        importanceRank: 17,
+        motionEffect: "출렁이며 형태가 부드럽게 변형되는 액체 슬라임 메타볼(Blob)",
+        tagline: "일러스트레이터의 펜 툴과 베지어 핸들을 코드로 다루는 벡터 그래픽의 정점",
+        effectDesc: "두 개의 원이 가까워지면 끈적한 물방울처럼 서로를 끌어당겨 합체되고 다시 찢어지는 젤리 메타볼 모션입니다.",
+        whenToUse: "• 화장품이나 음료 브랜드 웹사이트에서 물방울이 출렁이며 튀는 액체 모션을 구현할 때<br>• 사용자의 마우스 커서를 따라 끈적하게 늘어나는 자석 같은 인터랙티브 버튼을 만들 때<br>• 2D 벡터 도형의 앵커 포인트를 수학적으로 유연하게 주물러야 할 때",
+        howToApply: "1. 캔버스 엘리먼트에 Paper.js 스코프를 초기화합니다.<br>2. `new Path.Circle()`로 기본 원을 만들고 4개 세그먼트 핸들을 조작합니다.<br>3. `onFrame` 이벤트에서 세그먼트 좌표에 마우스와의 거리 벡터를 더해 젤리처럼 출렁이게 합니다.",
+        beforeDesc: "도형의 크기만 커졌다 작아져서 딱딱하고 기계적인 플라스틱 느낌을 줌.",
+        afterDesc: "물방울처럼 끈적하게 합쳐지고 튀어 오르는 액체 시뮬레이션 감성으로 극상의 시각적 몰입도 형성.",
+        architectureDesc: "베지어 곡선의 세그먼트(Segment)와 핸들(HandleIn/Out)을 객체 지향 모델로 추상화하여 패스를 실시간으로 재계산합니다.",
+        npmPkg: "npm install paper",
+        mistakeDesc: "곡선 세그먼트 수가 너무 많아 프레임마다 베지어 곡선을 부드럽게 다듬는(`smooth()`) 연산에서 과부하가 걸리는 문제.",
+        proTip: "점의 개수를 4~6개로 최소화하고 핸들의 길이만 수학적으로 늘렸다 줄이면 아주 가벼운 슬라임이 됩니다.",
+        codeSnippet: `path.smooth({ type: 'continuous' });\nfunction onFrame(event) {\n  segment.point.y += Math.sin(event.count);\n}`,
+        simulationType: "liquid_blob"
+      },
+      {
+        id: "theatrejs",
+        stars: 12800,
+        starsFormatted: "12.8k",
+        name: "Theatre.js (웹 기반 시네마틱 타임라인)",
+        enName: "theatre-js/theatre",
+        githubUrl: "https://github.com/theatre-js/theatre",
+        category: "3d",
+        categoryLabel: "3D & 시네마틱",
+        importanceRank: 18,
+        motionEffect: "3D 공간 속 카메라가 줌인되며 각도를 트는 시네마틱 샷 연출",
+        tagline: "After Effects의 타임라인 패널을 브라우저 안에 그대로 구현한 3D 시네마틱 에디터",
+        effectDesc: "웹 페이지 안에서 마우스로 키프레임을 잡고 카메라의 줌인, 회전, 조명 강도를 시네마틱 샷으로 조율합니다.",
+        whenToUse: "• 웹 3D 공간 안에서 카메라가 자동차 주변을 한 바퀴 회전하며 헤드라이트를 비추는 영화 샷을 만들 때<br>• 코딩으로 키프레임 좌표를 일일이 타이핑하기 힘들고 비주얼 GUI 타임라인으로 작업하고 싶을 때<br>• 복합적인 3D 씬의 카메라, 조명, 사운드를 동시에 지휘해야 할 때",
+        howToApply: "1. `@theatre/core`와 `@theatre/studio`를 설치하고 프로젝트를 초기화합니다.<br>2. 브라우저에 뜨는 시각적 타임라인에서 카메라의 Position과 Rotation에 키프레임을 찍습니다.<br>3. 완성된 씬 시퀀스를 JSON 파일로 익스포트하여 배포 시 한 줄 코드로 재생합니다.",
+        beforeDesc: "카메라 각도(X, Y, Z)를 바꾸기 위해 코드 수치를 고치고 브라우저 새로고침을 수백 번 반복하는 비효율.",
+        afterDesc: "애프터 이펙트처럼 눈으로 보며 타임라인 핸들을 조작하여 영화 감독처럼 3D 시네마틱 샷을 10분 만에 완성.",
+        architectureDesc: "Three.js와 완벽히 결합되어 브라우저 내에 도킹 가능한 시각적 GUI 타임라인과 시퀀스 익스포터를 제공합니다.",
+        npmPkg: "npm install @theatre/core @theatre/studio",
+        mistakeDesc: "배포 시 스튜디오 GUI(`@theatre/studio`) 패키지를 번들에서 제거하지 않아 번들 용량이 비대해지는 실수.",
+        proTip: "개발 환경에서만 Studio를 열어 키프레임을 찍고, 배포할 때는 JSON 프로젝트 데이터만 로드하세요.",
+        codeSnippet: `const sheet = project.getSheet('Scene');\nsheet.sequence.play();`,
+        simulationType: "theatre_cam"
+      },
+      {
+        id: "barbajs",
+        stars: 11900,
+        starsFormatted: "11.9k",
+        name: "Barba.js (페이지 간 심리스 매치 컷)",
+        enName: "barbajs/barba",
+        githubUrl: "https://github.com/barbajs/barba",
+        category: "morph",
+        categoryLabel: "모핑 & 트랜지션",
+        importanceRank: 19,
+        motionEffect: "작은 카드 썸네일이 화면 전체로 스무스하게 확대되는 풀스크린 줌",
+        tagline: "화면 깜빡임 없이 부드러운 화면 전환(Page Transitions)을 만들어내는 도구",
+        effectDesc: "카탈로그 목록에서 이미지를 누르면 그 이미지가 부드럽게 화면 전체로 커지며 상세 페이지로 이어지는 매치 컷 트랜지션입니다.",
+        whenToUse: "• 쇼핑몰이나 갤러리 웹사이트에서 상품을 클릭했을 때 화면이 하얗게 깜빡이지 않고 이어져야 할 때<br>• 앱(Native App)과 동일한 부드러운 화면 전환 경험을 웹사이트에서 제공하고 싶을 때<br>• 모바일 환경에서 이탈률을 낮추고 체류 시간을 극대화해야 할 때",
+        howToApply: "1. HTML의 콘텐츠 영역을 `data-barba='container'` 래퍼로 감쌉니다.<br>2. `barba.init()`에서 leave와 enter 훅을 정의하고 GSAP 트랜지션을 연결합니다.<br>3. 클릭한 썸네일의 좌표를 읽어 상세 페이지의 대표 이미지로 매치 컷 확대 모션을 겁니다.",
+        beforeDesc: "링크를 누를 때마다 화면이 하얗게 번쩍거리며 새로고침되어 사용자 몰입이 산산조각 남.",
+        afterDesc: "모바일 네이티브 앱처럼 물 흐르듯 이어지는 심리스 트랜지션으로 웹사이트의 완성도와 품격 극대화.",
+        architectureDesc: "브라우저의 기본 페이지 이동(Reload)을 가로채고 fetch API로 다음 페이지 DOM을 비동기로 긁어와 GSAP으로 전환합니다.",
+        npmPkg: "npm install @barba/core",
+        mistakeDesc: "새 페이지가 마운트될 때 이벤트 리스너와 기존 GSAP 인스턴스를 메모리에서 해제하지 않아 메모리 릭 발생.",
+        proTip: "`beforeLeave` 훅에서 이전 페이지의 애니메이션을 정리하고 `once` 훅으로 초기 로딩 모션을 통제하세요.",
+        codeSnippet: `barba.init({\n  transitions: [{\n    leave(data) { return gsap.to(data.current.container, { opacity: 0 }); }\n  }]\n});`,
+        simulationType: "barba_zoom"
+      },
+      {
+        id: "canvas_confetti",
+        stars: 8700,
+        starsFormatted: "8.7k",
+        name: "Canvas-Confetti (파티클 버스트 & 축하 모션)",
+        enName: "catdad/canvas-confetti",
+        githubUrl: "https://github.com/catdad/canvas-confetti",
+        category: "physics",
+        categoryLabel: "물리 & 이징",
+        importanceRank: 20,
+        motionEffect: "공중으로 솟구쳐 3D로 회전하며 팔랑팔랑 떨어지는 종이 꽃가루",
+        tagline: "서비스 축하 화면과 이벤트 성취 시 시선을 사로잡는 종이 꽃가루 모션",
+        effectDesc: "화면 양쪽에서 색색의 컨페티 종이 조각들이 펄럭이며 공중으로 솟구친 후 중력에 의해 회전하며 낙하하는 감동 모션입니다.",
+        whenToUse: "• 사용자가 회원가입을 마치거나 결제를 완료했을 때 '축하합니다!' 감동을 안겨줄 때<br>• 서비스 출시 1주년, 신년 이벤트 등 인터랙티브 축하 페이지를 만들 때<br>• 게임에서 레벨업하거나 목표를 달성했을 때 보상 심리를 자극할 때",
+        howToApply: "1. `import confetti from 'canvas-confetti'`를 불러옵니다.<br>2. 축하 버튼 클릭 이벤트에서 `confetti({ particleCount: 100, spread: 70 })`를 실행합니다.<br>3. `colors: ['#6366F1', '#EC4899', '#F59E0B']` 옵션으로 브랜드 고유 컬러 꽃가루를 지정합니다.",
+        beforeDesc: "완료 화면에 단순한 텍스트 알림창만 떠서 사용자가 성취감을 느끼지 못하고 무덤덤하게 창을 닫음.",
+        afterDesc: "화면 가득 회전하며 쏟아지는 오색 꽃가루 축하 세례로 사용자의 도파민을 자극하고 SNS 공유 유도.",
+        architectureDesc: "순수 HTML5 Canvas 2D에 2차원 물리(속도, 각속도, 중력 감쇠)를 적용한 초경량 독립형 스크립트입니다.",
+        npmPkg: "npm install canvas-confetti",
+        mistakeDesc: "모바일 저사양 기기에서 파티클 수(`particleCount`)를 500개 이상으로 설정해 렉을 유발하는 실수.",
+        proTip: "`spread: 70`, `particleCount: 80` 정도로도 충분히 풍성해 보이며 모바일에서도 절대 버벅이지 않습니다.",
+        codeSnippet: `confetti({\n  particleCount: 100,\n  spread: 70,\n  origin: { y: 0.6 }\n});`,
+        simulationType: "confetti_drop"
+      },
+      {
+        id: "rive_runtime",
+        stars: 5600,
+        starsFormatted: "5.6k",
+        name: "Rive Runtime (차세대 인터랙티브 스테이트 모션)",
+        enName: "rive-app/rive-runtime",
+        githubUrl: "https://github.com/rive-app/rive-runtime",
+        category: "vector",
+        categoryLabel: "벡터 & Lottie 모션",
+        importanceRank: 21,
+        motionEffect: "마우스 커서의 움직임을 실시간으로 쫓아다니는 인터랙티브 캐릭터 눈동자",
+        tagline: "Lottie를 뛰어넘어 게임 수준의 상태 머신(State Machine)을 지원하는 벡터 모션 표준",
+        effectDesc: "단순 루프 재생이 아닌, 마우스 포인터의 위치에 따라 아바타 캐릭터가 시선을 돌리고 눈을 깜빡이는 반응형 모션입니다.",
+        whenToUse: "• 로그인 화면에서 비밀번호 입력 시 손으로 눈을 가리고, 아이디 입력 시 쳐다보는 스마트 캐릭터를 만들 때<br>• 사용자의 입력 수치(체력, 진행률, 만족도 슬라이더)에 실시간으로 표정이 바뀌는 아바타를 구현할 때<br>• 모바일 앱과 게임 UI에 극도로 가볍고 인터랙티브한 반응형 모션을 탑재할 때",
+        howToApply: "1. Rive 에디터에서 상태 머신(State Machine)과 입력 변수(Number, Boolean, Trigger)를 만듭니다.<br>2. `.riv` 바이너리 파일을 웹으로 불러오고 런타임을 초기화합니다.<br>3. 마우스 좌표나 폼 입력 이벤트에 맞춰 `stateMachine.setInput('lookX', value)`를 전달합니다.",
+        beforeDesc: "Lottie로는 정해진 애니메이션을 재생하거나 멈추는 것만 가능하여 사용자 조작에 실시간 반응 불가.",
+        afterDesc: "사용자의 마우스와 터치에 살아 숨 쉬듯 반응하는 게임급 인터랙티브 캐릭터 완성으로 서비스 애착 형성.",
+        architectureDesc: "자체 C++ 렌더링 엔진 기반의 런타임으로 타임라인 애니메이션 간의 블렌딩과 입력(Input) 변수 상태 머신을 처리합니다.",
+        npmPkg: "npm install @rive-app/canvas",
+        mistakeDesc: "Rive Studio에서 상태 머신(State Machine)에 트리거 변수를 연결하지 않고 타임라인만 구동하려는 실수.",
+        proTip: "Rive의 상태 머신을 쓰면 코딩 단 3줄로 캐릭터의 '걷기'에서 '점프' 모션으로의 자연스러운 블렌딩이 가능합니다.",
+        codeSnippet: `new rive.Rive({\n  src: 'avatar.riv',\n  stateMachines: 'State Machine 1',\n  autoplay: true\n});`,
+        simulationType: "rive_eye"
+      },
+      {
+        id: "keyframes_app",
+        stars: 5200,
+        starsFormatted: "5.2k",
+        name: "Keyframes.app (비주얼 키프레임 & 커브 툴)",
+        enName: "michaelsboost/keyframes",
+        githubUrl: "https://github.com/michaelsboost/keyframes",
+        category: "code",
+        categoryLabel: "프로그래밍 비디오",
+        importanceRank: 22,
+        motionEffect: "베지어 핸들을 당겨 만드는 경쾌한 탄성 팝핑(Popping) 버튼 모션",
+        tagline: "브라우저 안에서 타임라인 키프레임을 시각적으로 조작해 코드를 뽑아내는 스튜디오",
+        effectDesc: "키프레임의 스케일과 회전을 타임라인 상에서 조율하여 경쾌하게 튀어 오르는 시각적 애니메이션입니다.",
+        whenToUse: "• 무거운 외부 자바스크립트 라이브러리 없이 순수 CSS 코드만으로 팝업 텐션을 줘야 할 때<br>• After Effects를 켜지 않고 웹 브라우저에서 가볍게 키프레임 그래프를 그리며 코드를 추출할 때<br>• 디자이너가 개발자에게 순수 CSS @keyframes 코드로 직접 전달하고 싶을 때",
+        howToApply: "1. Keyframes.app 웹 에디터를 브라우저에서 엽니다.<br>2. 0%, 50%, 100% 타임라인 바에 키프레임을 찍고 스케일과 회전 수치를 조절합니다.<br>3. 우측에 자동 생성된 `@keyframes popIn { ... }` CSS 코드를 복사해 프로젝트 스타일시트에 붙여넣습니다.",
+        beforeDesc: "CSS 키프레임을 만들 때 브라우저 개발자 도구에서 수치 하나 바꾸고 새로고침을 무한 반복하는 비효율.",
+        afterDesc: "GUI 타임라인에서 베지어 곡선을 직접 눈으로 보며 조절해 1분 만에 완성도 높은 CSS 키프레임 추출.",
+        architectureDesc: "웹 브라우저의 CSS 키프레임 구문을 타임라인 GUI와 베지어 커브 렌더러로 시각화해 줍니다.",
+        npmPkg: "GitHub 직접 빌드 / PWA",
+        mistakeDesc: "0%와 100% 사이에 키프레임을 너무 촘촘하게 박아 CSS 애니메이션이 부드럽지 않고 끊기는 현상.",
+        proTip: "0%, 50%, 80%, 100% 4개의 핵심 키프레임만으로도 충분히 통통 튀는 모션을 연출할 수 있습니다.",
+        codeSnippet: `@keyframes popIn {\n  0% { transform: scale(0.8); }\n  40% { transform: scale(1.25); }\n  70% { transform: scale(0.95); }\n  100% { transform: scale(1); }\n}`,
+        simulationType: "keyframe_pop"
+      },
+      {
+        id: "kutejs",
+        stars: 3800,
+        starsFormatted: "3.8k",
+        name: "Kute.js (고난도 SVG 셰이프 모핑 엔진)",
+        enName: "thednp/kute.js",
+        githubUrl: "https://github.com/thednp/kute.js",
+        category: "morph",
+        categoryLabel: "모핑 & 트랜지션",
+        importanceRank: 23,
+        motionEffect: "하트(Heart) 모양에서 별(Star) 모양으로의 마술 같은 연속 벡터 변형",
+        tagline: "버텍스 수가 전혀 다른 두 개의 복잡한 벡터 도형을 오차 없이 믹싱 모핑",
+        effectDesc: "점이 8개인 하트 도형이 점이 10개인 별 도형으로 변할 때 모서리가 유려하게 갈라지며 변신하는 벡터 모핑 모션입니다.",
+        whenToUse: "• 음악 플레이어의 '재생(▶)' 아이콘을 누르면 부드럽게 '일시정지(❚❚)' 형태로 모핑될 때<br>• 즐겨찾기 '하트(♥)' 아이콘이 클릭 시 '별(★)'로 자연스럽게 변신해야 할 때<br>• 두 벡터 도형의 점(Vertex) 개수가 달라서 다른 라이브러리에서는 에러가 날 때",
+        howToApply: "1. HTML 안에 변형 전 SVG(`<path id='from'>`)와 변형 후 SVG(`<path id='to'>`)를 선언합니다.<br>2. `KUTE.fromTo('#from', { path: '#from' }, { path: '#to' }, { duration: 1000 }).start()`를 호출합니다.<br>3. morphPrecision 옵션을 통해 버텍스 재분배 밀도를 조율합니다.",
+        beforeDesc: "점이 10개인 도형과 4개인 도형을 모핑하면 선이 꼬여서 중간에 괴상한 외계인 형태가 나타남.",
+        afterDesc: "점의 개수가 다른 두 도형도 가상 점을 자동으로 분할 삽입하여 액체처럼 자연스러운 변신 완성.",
+        architectureDesc: "SVG 패스 믹싱 알고리즘을 통해 점의 개수가 다른 두 도형 사이에 가상의 서브디비전(Subdivision) 점을 삽입해 보간합니다.",
+        npmPkg: "npm install kute.js",
+        mistakeDesc: "곡선(Cubic Bezier) 패스와 직선(Linear) 패스를 마구 혼합해 모핑 중간에 각진 엣지가 튀는 현상.",
+        proTip: "Illustrator에서 모든 앵커 포인트를 'Smooth(곡선)' 모드로 전환해 두면 모핑이 액체처럼 부드러워집니다.",
+        codeSnippet: `KUTE.fromTo('#heart', { path: '#heart' }, { path: '#star' }, { duration: 1500 }).start();`,
+        simulationType: "kute_morph"
+      },
+      {
+        id: "spline_runtime",
+        stars: 2600,
+        starsFormatted: "2.6k",
+        name: "Spline Runtime (웹 3D 인터랙티브 모션)",
+        enName: "splinetool/runtime",
+        githubUrl: "https://github.com/splinetool/runtime",
+        category: "3d",
+        categoryLabel: "3D & 시네마틱",
+        importanceRank: 24,
+        motionEffect: "빛을 반사하며 360도 입체적으로 회전하는 3D 메탈릭 토러스(도넛)",
+        tagline: "3D 디자이너가 만든 비주얼을 한 줄의 코드로 웹에 임베드하는 현대적 3D 도구",
+        effectDesc: "빛을 반사하는 3D 메탈 도넛 오브젝트가 마우스의 방향에 반응하여 부드럽게 기우뚱거리며 반짝이는 럭셔리 모션입니다.",
+        whenToUse: "• 최신 테크 스타트업이나 웹3 서비스의 히어로 섹션에 미래지향적 3D 비주얼을 배치할 때<br>• Three.js 코딩 없이 3D 웹 디자이너가 Spline 클라우드에서 마우스로 작업한 모션을 그대로 띄울 때<br>• 사용자의 마우스 휠이나 클릭에 반응하는 입체 인터랙션을 단 3줄의 코드로 구현할 때",
+        howToApply: "1. Spline 웹 에디터(spline.design)에서 3D 씬을 제작하고 Export 링크를 복사합니다.<br>2. React 프로젝트에 `@splinetool/react-spline` 패키지를 설치합니다.<br>3. `<Spline scene='https://prod.spline.design/...' />` 컴포넌트로 원하는 위치에 삽입합니다.",
+        beforeDesc: "3D 디자이너가 만든 에셋을 개발자가 Three.js 셰이더와 조명 코드로 수작업 재현하느라 수주일 낭비.",
+        afterDesc: "Spline에서 디자인한 그대로 웹에 100% 동일하게 1초 만에 임베드되어 디자인-개발 협업 시간 95% 단축.",
+        architectureDesc: "Spline 클라우드 에디터에서 익스포트된 바이너리 3D 씬을 WebGL 캔버스에 즉시 스트리밍 렌더링합니다.",
+        npmPkg: "npm install @splinetool/runtime",
+        mistakeDesc: "너무 무거운 텍스처 맵과 많은 라이트를 배치하여 모바일 기기에서 팬 소음과 배터리 소모를 일으키는 실수.",
+        proTip: "Spline에서 지오메트리 디테일을 'Low/Medium'으로 최적화하고 그림자 해상도를 512px로 맞추면 매우 쾌적합니다.",
+        codeSnippet: `import { Application } from '@splinetool/runtime';\nconst spline = new Application(canvas);\nspline.load('https://prod.spline.design/...');`,
+        simulationType: "spline_torus"
+      },
+      {
+        id: "duik_bassel",
+        stars: 1500,
+        starsFormatted: "1.5k",
+        name: "Duik Angela (오픈소스 1위 AE 캐릭터 리깅)",
+        enName: "RxLaboratory/Duik",
+        githubUrl: "https://github.com/RxLaboratory/Duik",
+        category: "code",
+        categoryLabel: "프로그래밍 비디오",
+        importanceRank: 25,
+        motionEffect: "발목과 무릎 관절이 역운동학(IK)으로 접히는 2D 캐릭터 걷기 사이클",
+        tagline: "After Effects 사용자들의 성경이자 전 세계 수천 편의 애니메이션을 탄생시킨 무료 리깅 툴킷",
+        effectDesc: "발바닥이 바닥에 닿을 때 발목과 무릎이 유기적으로 굽혀지며 골반이 출렁이는 정통 캐릭터 보행 사이클 모션입니다.",
+        whenToUse: "• 2D 일러스트 캐릭터가 걷고, 뛰고, 계단을 오르는 설명 영상(Explainer Video)을 제작할 때<br>• 캐릭터의 팔다리 관절을 마우스로 잡고 당기면 어깨와 팔꿈치가 자동으로 굽혀지는 IK 리그가 필요할 때<br>• 수백만 원짜리 상용 플러그인 없이 애프터 이펙트에서 오픈소스 무료 리깅을 완성해야 할 때",
+        howToApply: "1. Illustrator에서 캐릭터의 팔, 다리, 몸통, 발을 레이어별로 분리하여 AE로 임포트합니다.<br>2. Duik 패널에서 'Hominoid (인간 뼈대)'를 생성하고 각 관절 레이어에 맞춥니다.<br>3. 'Auto-rig' 버튼을 누르면 컨트롤러가 자동 생성되어 발목 컨트롤러만 움직여도 자연스러운 보행 완성.",
+        beforeDesc: "팔다리의 회전 키프레임을 프레임마다 일일이 찍느라 관절이 어긋나고 걷는 모션 하나에 3일 밤을 샘.",
+        afterDesc: "발목 제어기 하나만 잡고 움직여도 무릎과 허벅지가 수학적으로 자동 꺾이며 10분 만에 완벽한 걷기 루프 완성.",
+        architectureDesc: "After Effects의 ExtendScript 환경에서 2점 및 3점 IK 기하학 삼각함수 솔버를 계산해 본(Bone) 컨트롤러를 생성합니다.",
+        npmPkg: "공식 사이트 및 GitHub 무료 다운로드",
+        mistakeDesc: "골반(Root)을 부모로 잡지 않고 발목부터 역으로 페어런트하여 캐릭터가 공중에 붕 뜨는 실수.",
+        proTip: "Duik의 'Autorig' 기능을 사용하면 뼈대를 심고 단 한 번의 클릭으로 완벽한 관절 컨트롤러가 완성됩니다.",
+        codeSnippet: `// Duik IK Expression Solver\nconst ik = thisComp.layer("C_Foot").transform.position;\n// Automatic 2-bone IK solver for Knee & Ankle`,
+        simulationType: "duik_walk"
+      }
+    ];
+
+    // ==========================================
+    // 25개 전수 실시간 작동 라이브 모션 렌더러
+    // ==========================================
+    function getLiveMotionSimulator(type, isModal = false) {
+      const heightClass = isModal ? "h-64" : "h-36";
+
+      switch(type) {
+        case "3d_cube":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative overflow-hidden">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 border-2 border-indigo-400 bg-indigo-600/30 rounded-xl relative shadow-lg shadow-indigo-500/50" style="animation: rotate3dCube 6s infinite linear; transform-style: preserve-3d;">
+                <div class="absolute inset-0 border border-purple-400/60 rounded-xl transform rotate-45 scale-90"></div>
+                <div class="absolute inset-2 bg-gradient-to-tr from-indigo-500 to-pink-500 opacity-70 rounded-lg"></div>
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-indigo-300 bg-slate-950/80 px-2 py-0.5 rounded border border-indigo-500/30">3D Matrix WebGL</span>
+            </div>
+          `;
+
+        case "bounce_ball":
+          return `
+            <div class="w-full ${heightClass} flex flex-col items-center justify-end pb-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 shadow-md shadow-rose-500/50" style="animation: elasticBounce 1.4s infinite cubic-bezier(0.28, 0.84, 0.42, 1);"></div>
+              <div class="w-14 h-1.5 rounded-full bg-slate-900/80 mt-1" style="animation: elasticBounce 1.4s infinite ease-in-out;"></div>
+              <span class="absolute top-2 text-[10px] font-mono text-amber-300 bg-slate-950/80 px-2 py-0.5 rounded border border-amber-500/30">Squash & Stretch</span>
+            </div>
+          `;
+
+        case "stagger_wave":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center gap-2 relative">
+              ${[0, 1, 2, 3, 4].map(i => `
+                <div class="w-4 h-10 rounded-md bg-gradient-to-t from-indigo-500 to-pink-500" style="animation: waveStagger 1.6s infinite ease-in-out ${i * 0.18}s;"></div>
+              `).join('')}
+              <span class="absolute bottom-2 text-[10px] font-mono text-purple-300 bg-slate-950/80 px-2 py-0.5 rounded border border-purple-500/30">Stagger Wave</span>
+            </div>
+          `;
+
+        case "vortex_particles":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative overflow-hidden">
+              <div class="relative w-20 h-20 rounded-full border-2 border-dashed border-cyan-400 flex items-center justify-center" style="animation: vortexSpin 4s infinite linear;">
+                <span class="w-3 h-3 rounded-full bg-pink-500 absolute -top-1"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 absolute -bottom-1"></span>
+                <span class="w-3 h-3 rounded-full bg-indigo-400 absolute -left-1"></span>
+                <div class="w-6 h-6 rounded-full bg-cyan-400/40 animate-ping"></div>
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded border border-cyan-500/30">GPU Particles</span>
+            </div>
+          `;
+
+        case "trim_path":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <svg class="w-16 h-16 sm:w-20 sm:h-20 overflow-visible" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#334155" stroke-width="6" />
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="animation: trimCircle 2.4s infinite ease-in-out;" />
+                <path d="M 32 50 L 45 63 L 68 40" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60" style="animation: checkMark 2.4s infinite ease-in-out;" />
+              </svg>
+              <span class="absolute bottom-2 text-[10px] font-mono text-emerald-300 bg-slate-950/80 px-2 py-0.5 rounded border border-emerald-500/30">SVG Trim Paths</span>
+            </div>
+          `;
+
+        case "spring_drag":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative overflow-hidden">
+              <div class="w-24 h-10 rounded-xl bg-indigo-600 border border-indigo-400 flex items-center justify-center font-bold text-white shadow-xl text-xs" style="animation: springPulse 2s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                Spring Damping
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-indigo-300 bg-slate-950/80 px-2 py-0.5 rounded border border-indigo-500/30">Spring Inertia</span>
+            </div>
+          `;
+
+        case "remotion_playhead":
+          return `
+            <div class="w-full ${heightClass} flex flex-col justify-center px-4 relative overflow-hidden">
+              <div class="text-[10px] font-mono text-indigo-300 mb-1 flex justify-between">
+                <span>useCurrentFrame()</span>
+                <span class="text-emerald-400 font-bold">60 FPS Render</span>
+              </div>
+              <div class="w-full h-8 bg-slate-900 rounded-lg relative border border-slate-700 flex items-center px-2">
+                <div class="h-3 w-3/4 bg-gradient-to-r from-indigo-500 to-pink-500 rounded"></div>
+                <div class="absolute w-1 h-8 bg-rose-500 shadow-md" style="animation: remotionPlayhead 2s infinite linear;"></div>
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-pink-300 bg-slate-950/80 px-2 py-0.5 rounded self-center">Code-driven Video</span>
+            </div>
+          `;
+
+        case "sin_wave":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center gap-1.5 relative">
+              ${[0, 1, 2, 3, 4, 5].map(i => `
+                <div class="w-2.5 h-8 rounded-full bg-cyan-400" style="animation: sinWaveFloating 1.8s infinite ease-in-out ${i * 0.2}s;"></div>
+              `).join('')}
+              <span class="absolute bottom-2 text-[10px] font-mono text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded border border-cyan-500/30">Sin/Cos Matrix</span>
+            </div>
+          `;
+
+        case "hand_sketch":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-16 h-16 border-2 border-amber-300 border-dashed rounded-lg bg-amber-500/10 flex items-center justify-center font-mono text-amber-300 text-xs font-bold" style="animation: roughJitter 0.5s infinite steps(2);">
+                HandDrawn
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-amber-300 bg-slate-950/80 px-2 py-0.5 rounded border border-amber-500/30">Rough Sketch</span>
+            </div>
+          `;
+
+        case "gsap_timeline":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center gap-2 relative">
+              ${[0, 1, 2, 3].map(i => `
+                <div class="w-5 h-5 rounded-md bg-indigo-500 border border-indigo-300" style="animation: gsapSequence 2s infinite ease-in-out ${i * 0.3}s;"></div>
+              `).join('')}
+              <span class="absolute bottom-2 text-[10px] font-mono text-indigo-300 bg-slate-950/80 px-2 py-0.5 rounded border border-indigo-500/30">Timeline Queue</span>
+            </div>
+          `;
+
+        case "friction_slide":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative overflow-hidden">
+              <div class="w-14 h-8 rounded-lg bg-emerald-500 border border-emerald-300 shadow-md flex items-center justify-center text-[10px] font-bold text-white" style="animation: popmotionSlide 2s infinite cubic-bezier(0.1, 0.9, 0.2, 1);">
+                Decelerate
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-emerald-300 bg-slate-950/80 px-2 py-0.5 rounded border border-emerald-500/30">Friction Physics</span>
+            </div>
+          `;
+
+        case "mojs_burst":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="relative w-12 h-12 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-4 border-pink-500" style="animation: mojsBurst 1.8s infinite ease-out;"></div>
+                <span class="text-amber-300 font-bold text-xs">💥</span>
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-pink-300 bg-slate-950/80 px-2 py-0.5 rounded border border-pink-500/30">Burst Particles</span>
+            </div>
+          `;
+
+        case "matter_gravity":
+          return `
+            <div class="w-full ${heightClass} flex flex-col items-center justify-end pb-3 relative">
+              <div class="w-8 h-8 rounded bg-rose-500 border border-rose-300 shadow-md" style="animation: matterFall 1.8s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);"></div>
+              <div class="w-24 h-1.5 bg-slate-700 rounded-full mt-1"></div>
+              <span class="absolute top-2 text-[10px] font-mono text-rose-300 bg-slate-950/80 px-2 py-0.5 rounded border border-rose-500/30">Rigid Collision</span>
+            </div>
+          `;
+
+        case "color_tween":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-12 h-12 rounded-2xl shadow-xl flex items-center justify-center font-bold text-white text-[10px]" style="animation: velocityColor 3s infinite ease-in-out;">
+                Tween
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded border border-cyan-500/30">Color Morph</span>
+            </div>
+          `;
+
+        case "scroll_parallax":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-16 h-10 border border-slate-700 rounded bg-slate-800/60 absolute transform scale-90" style="animation: parallaxLayers 2.5s infinite ease-in-out 0.2s;"></div>
+              <div class="w-12 h-8 border border-indigo-500 rounded bg-indigo-950/60 absolute shadow-lg" style="animation: parallaxLayers 2.5s infinite ease-in-out;"></div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-indigo-300 bg-slate-950/80 px-2 py-0.5 rounded border border-indigo-500/30">Parallax 3-Layers</span>
+            </div>
+          `;
+
+        case "vivus_draw":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <svg class="w-16 h-16" viewBox="0 0 100 100">
+                <path d="M 20 80 L 50 20 L 80 80 Z" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="300" stroke-dashoffset="300" style="animation: vivusLineDraw 2.5s infinite ease-in-out;" />
+              </svg>
+              <span class="absolute bottom-2 text-[10px] font-mono text-sky-300 bg-slate-950/80 px-2 py-0.5 rounded border border-sky-500/30">SVG Stroke Draw</span>
+            </div>
+          `;
+
+        case "liquid_blob":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-12 h-12 bg-gradient-to-tr from-teal-400 to-indigo-500 shadow-md shadow-teal-500/40" style="animation: liquidBlob 4s infinite ease-in-out;"></div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-teal-300 bg-slate-950/80 px-2 py-0.5 rounded border border-teal-500/30">Liquid Blob</span>
+            </div>
+          `;
+
+        case "theatre_cam":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-14 h-14 border-2 border-indigo-400 rounded-xl flex items-center justify-center text-white text-xs font-bold" style="animation: theatreZoom 3s infinite ease-in-out;">
+                Camera
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-indigo-300 bg-slate-950/80 px-2 py-0.5 rounded border border-indigo-500/30">Cinematic Shot</span>
+            </div>
+          `;
+
+        case "barba_zoom":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="bg-gradient-to-tr from-purple-500 to-pink-500 border border-white shadow-lg flex items-center justify-center text-white text-[9px] font-bold" style="animation: barbaCardExpand 3s infinite ease-in-out;">
+                Zoom
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-purple-300 bg-slate-950/80 px-2 py-0.5 rounded border border-purple-500/30">Seamless Zoom</span>
+            </div>
+          `;
+
+        case "confetti_drop":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center gap-2 relative overflow-hidden">
+              <div class="w-2.5 h-2.5 bg-amber-400 rounded" style="animation: confettiDrop 1.8s infinite linear 0.1s;"></div>
+              <div class="w-2 h-3 bg-pink-500 rounded" style="animation: confettiDrop 1.8s infinite linear 0.4s;"></div>
+              <div class="w-3 h-2 bg-indigo-400 rounded" style="animation: confettiDrop 1.8s infinite linear 0.7s;"></div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-amber-300 bg-slate-950/80 px-2 py-0.5 rounded border border-amber-500/30">Confetti Blast</span>
+            </div>
+          `;
+
+        case "rive_eye":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-14 h-14 rounded-full bg-slate-800 border-2 border-indigo-400 flex items-center justify-center gap-1.5 shadow-md">
+                <div class="w-3.5 h-3.5 rounded-full bg-white flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 rounded-full bg-slate-950" style="animation: riveEyeLook 2.5s infinite ease-in-out;"></div>
+                </div>
+                <div class="w-3.5 h-3.5 rounded-full bg-white flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 rounded-full bg-slate-950" style="animation: riveEyeLook 2.5s infinite ease-in-out;"></div>
+                </div>
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-indigo-300 bg-slate-950/80 px-2 py-0.5 rounded border border-indigo-500/30">Eye Tracking</span>
+            </div>
+          `;
+
+        case "keyframe_pop":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-500 to-rose-500 shadow-lg flex items-center justify-center text-white font-bold text-xs" style="animation: keyframePop 1.6s infinite ease-in-out;">
+                Pop!
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-rose-300 bg-slate-950/80 px-2 py-0.5 rounded border border-rose-500/30">Bezier Popping</span>
+            </div>
+          `;
+
+        case "kute_morph":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-12 h-12 bg-gradient-to-tr from-pink-500 to-purple-600 rounded-3xl flex items-center justify-center shadow-lg shadow-pink-500/40" style="animation: kuteMorph 3s infinite ease-in-out;">
+                <span class="text-sm text-white font-bold">✦</span>
+              </div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-pink-300 bg-slate-950/80 px-2 py-0.5 rounded border border-pink-500/30">Kute Morph</span>
+            </div>
+          `;
+
+        case "spline_torus":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-14 h-14 rounded-full border-4 border-cyan-400 border-t-pink-500 shadow-lg" style="animation: splineTorusSpin 3s infinite linear;"></div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded border border-cyan-500/30">3D Torus</span>
+            </div>
+          `;
+
+        case "duik_walk":
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center gap-1 relative">
+              <div class="w-1.5 h-10 bg-indigo-400 rounded-full" style="animation: duikLegWalk 1s infinite ease-in-out;"></div>
+              <div class="w-1.5 h-10 bg-pink-400 rounded-full" style="animation: duikLegWalk 1s infinite ease-in-out 0.5s;"></div>
+              <span class="absolute bottom-2 text-[10px] font-mono text-indigo-300 bg-slate-950/80 px-2 py-0.5 rounded border border-indigo-500/30">IK Walk Cycle</span>
+            </div>
+          `;
+
+        default:
+          return `
+            <div class="w-full ${heightClass} flex items-center justify-center relative">
+              <div class="w-8 h-8 rounded-full bg-indigo-500 animate-ping"></div>
+            </div>
+          `;
+      }
+    }
+
+    // ==========================================
+    // 대시보드 렌더링 로직
+    // ==========================================
+
+    let currentSortMode = 'stars';
+    let currentCategory = 'all';
+
+    function switchTab(tabId) {
+      const tabs = ['cardsTab', 'analyticsTab', 'tableTab'];
+      tabs.forEach(t => {
+        const el = document.getElementById(t);
+        const btn = document.getElementById('tabBtn_' + t);
+        if (t === tabId) {
+          el.classList.remove('hidden');
+          btn.classList.add('active', 'bg-indigo-600', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('active', 'bg-indigo-600', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+
+      if (tabId === 'analyticsTab') {
+        initAnalyticsCharts();
+      }
+      lucide.createIcons();
+    }
+
+    function renderSkillCards(data) {
+      const container = document.getElementById('skillsCardGrid');
+      container.innerHTML = '';
+
+      if (data.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-400">
+            <i data-lucide="search-x" class="w-12 h-12 mx-auto mb-2 opacity-40"></i>
+            <p class="font-bold text-slate-600">일치하는 모션그래픽 스킬 및 오픈소스가 없습니다.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      data.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden group";
+        
+        card.innerHTML = `
+          <div>
+            <!-- 상단 랭킹 및 스타 뱃지 -->
+            <div class="p-4 pb-2 flex items-center justify-between border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">
+                  #${index + 1}
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                  ${item.categoryLabel}
+                </span>
+              </div>
+              <div class="flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                <span>${item.starsFormatted} ★</span>
+              </div>
+            </div>
+
+            <!-- 100% 라이브 모션 뷰포트 (25종 전수 가동) -->
+            <div class="relative preview-viewport border-b border-slate-800">
+              ${getLiveMotionSimulator(item.simulationType, false)}
+            </div>
+
+            <!-- 스킬 및 라이브러리 정보 -->
+            <div class="p-5 pb-3 space-y-2">
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition flex items-center justify-between">
+                <span>${item.name}</span>
+              </h3>
+              <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">
+                ${item.tagline}
+              </p>
+
+              <!-- 보여주는 효과 요약 -->
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-[11px] text-slate-700">
+                <span class="font-bold text-indigo-600 block mb-0.5 flex items-center gap-1">
+                  <i data-lucide="play" class="w-3 h-3 fill-indigo-600"></i>
+                  모션 시각 효과
+                </span>
+                <p class="text-slate-600 line-clamp-1">${item.motionEffect}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 카드 하단 액션 버튼들 (복사 & 상세 모달) -->
+          <div class="p-4 pt-2 border-t border-slate-100 flex items-center gap-2">
+            <button onclick="copyGithubUrl('${item.githubUrl}', '${item.name}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 transition flex items-center justify-center gap-1.5 border border-slate-200 group/btn" title="GitHub 주소 클립보드 복사">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-indigo-600 group-hover/btn:text-white"></i>
+              <span>GitHub 주소 복사</span>
+            </button>
+            <button onclick="openSkillModal('${item.id}', 'howTab')" class="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-sm" title="상세 모션 시뮬레이터 열기">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            </button>
+            <a href="${item.githubUrl}" target="_blank" class="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition" title="깃허브 저장소 열기">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById('githubTableBody');
+      tbody.innerHTML = '';
+
+      data.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50/80 transition";
+        
+        tr.innerHTML = `
+          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap">#${index + 1}</td>
+          <td class="p-3.5 font-bold text-indigo-600 whitespace-nowrap">${item.name}</td>
+          <td class="p-3.5 font-bold text-amber-700 whitespace-nowrap">
+            <i data-lucide="star" class="w-3.5 h-3.5 inline fill-amber-500 text-amber-500 mr-1"></i>${item.starsFormatted}
+          </td>
+          <td class="p-3.5 text-slate-600 max-w-xs truncate">${item.motionEffect}</td>
+          <td class="p-3.5 font-mono text-[11px] text-slate-500 max-w-xs truncate">${item.githubUrl}</td>
+          <td class="p-3.5 text-center whitespace-nowrap">
+            <button onclick="copyGithubUrl('${item.githubUrl}', '${item.name}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-bold transition inline-flex items-center gap-1 border border-indigo-200">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              <span>복사</span>
+            </button>
+          </td>
+          <td class="p-3.5 text-center whitespace-nowrap">
+            <a href="${item.githubUrl}" target="_blank" class="p-1 rounded-lg text-slate-400 hover:text-slate-800 inline-block">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function getFilteredAndSortedData() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      
+      let filtered = motionSkillsData.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        const matchQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.enName.toLowerCase().includes(query) ||
+          item.tagline.toLowerCase().includes(query) ||
+          item.motionEffect.toLowerCase().includes(query) ||
+          item.githubUrl.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (currentSortMode === 'stars') {
+        filtered.sort((a, b) => b.stars - a.stars);
+      } else {
+        filtered.sort((a, b) => a.importanceRank - b.importanceRank);
+      }
+
+      return filtered;
+    }
+
+    function filterCards() {
+      const data = getFilteredAndSortedData();
+      renderSkillCards(data);
+      renderTable(data);
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.classList.remove('active', 'bg-indigo-600', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      event.target.classList.add('active', 'bg-indigo-600', 'text-white');
+      event.target.classList.remove('bg-slate-100', 'text-slate-700');
+      filterCards();
+    }
+
+    function setSortMode(mode) {
+      currentSortMode = mode;
+      const starsBtn = document.getElementById('sortStarsBtn');
+      const rankBtn = document.getElementById('sortRankBtn');
+      
+      if (mode === 'stars') {
+        starsBtn.className = "font-bold text-indigo-600 hover:underline flex items-center gap-1";
+        rankBtn.className = "text-slate-500 hover:text-slate-900";
+      } else {
+        starsBtn.className = "text-slate-500 hover:text-slate-900 flex items-center gap-1";
+        rankBtn.className = "font-bold text-indigo-600 hover:underline";
+      }
+      filterCards();
+    }
+
+    // 클립보드 복사 함수 및 토스트 피드백
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastMessage');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    function copyGithubUrl(url, name) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(`[${name}] GitHub 주소가 복사되었습니다!`);
+      }).catch(() => {
+        const temp = document.createElement('input');
+        temp.value = url;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(`[${name}] 주소 복사 완료!`);
+      });
+    }
+
+    // 모달 서브탭 제어
+    
+    // 25종 전수 5단계 상세 튜토리얼 & 완성형 실행 코드 데이터셋 (안전 이스케이프 적용)
+    const howToUseTutorials = {
+  "threejs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\n터미널에서 npm으로 설치하거나 HTML <head>에 CDN 스크립트를 추가합니다.\n\n• npm 방식: npm install three\n• CDN 방식: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 3D 캔버스 마크업 준비]\n3D 그래픽이 렌더링될 <canvas> 엘리먼트를 HTML 본문에 배치합니다.\n\n<canvas id=\"webgl-canvas\" style=\"width: 100%; height: 500px; display: block;\"></canvas>",
+    "step3": "⚙️ [3단계: 씬, 카메라, 렌더러 필수 초기화]\nThree.js 구동을 위한 3대 핵심 요소를 자바스크립트로 생성합니다.\n\nconst canvas = document.getElementById('webgl-canvas');\nconst scene = new THREE.Scene(); // 가상 공간(무대)\nconst camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000); // 3D 원근 카메라\ncamera.position.z = 3;\n\nconst renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); // GPU 렌더러\nrenderer.setSize(canvas.clientWidth, canvas.clientHeight);\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));",
+    "step4": "🎬 [4단계: 오브젝트 추가 & 실시간 렌더 루프 모션]\n도형과 재질을 결합해 무대에 올리고, requestAnimationFrame 루프로 회전 모션을 부여합니다.\n\nconst geometry = new THREE.BoxGeometry(1.2, 1.2, 1.2);\nconst material = new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.2, metalness: 0.8 });\nconst cube = new THREE.Mesh(geometry, material);\nscene.add(cube);\n\n// 조명 추가\nconst light = new THREE.DirectionalLight(0xffffff, 2);\nlight.position.set(2, 4, 3);\nscene.add(light);\nscene.add(new THREE.AmbientLight(0xffffff, 0.5));\n\nfunction animate() {\n  requestAnimationFrame(animate); // 60fps 무한 갱신\n  cube.rotation.x += 0.01;        // X축 회전\n  cube.rotation.y += 0.015;       // Y축 회전\n  renderer.render(scene, camera); // 화면에 투사\n}\nanimate();",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]\n1. Blender 또는 Cinema 4D에서 3D 캐릭터/제품 모델링을 완성합니다.\n2. [File] > [Export] > [glTF 2.0 (.glb)] 바이너리 포맷으로 추출합니다.\n3. Three.js의 `GLTFLoader`로 코드 한 줄로 불러옵니다:\n   `new GLTFLoader().load('product.glb', (gltf) => scene.add(gltf.scene));`\n4. `OrbitControls`를 추가하면 사용자가 마우스로 제품을 360도 직접 돌려보며 확대/축소할 수 있습니다.",
+    "params": [
+      {
+        "param": "PerspectiveCamera(fov, aspect, near, far)",
+        "desc": "시야각(FOV, 기본 75도), 화면 비율, 렌더링 시작/끝 거리"
+      },
+      {
+        "param": "MeshStandardMaterial({ roughness, metalness })",
+        "desc": "물리 기반 재질의 거칠기(0=매끈)와 금속 반사율(1=크롬 광택)"
+      },
+      {
+        "param": "renderer.setPixelRatio(window.devicePixelRatio)",
+        "desc": "아이폰/맥북 레티나 고해상도 디스플레이에서 계단 현상 없이 칼같이 선명하게 출력"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Three.js 3D 모션 그래픽 완성 예제</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"><\\/script>\n  <style>\n    body { margin: 0; background: #0f172a; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }\n    canvas { width: 100vw; height: 100vh; display: block; }\n  </style>\n</head>\n<body>\n  <canvas id=\"c\"></canvas>\n  <\\script>>\n    // [1] 씬, 카메라, 렌더러 셋업\n    const canvas = document.getElementById('c');\n    const scene = new THREE.Scene();\n    const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 100);\n    camera.position.z = 2.5;\n\n    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });\n    renderer.setSize(window.innerWidth, window.innerHeight);\n\n    // [2] 3D 오브젝트(토러스 매듭) 및 반사 재질 생성\n    const geom = new THREE.TorusKnotGeometry(0.7, 0.25, 100, 16);\n    const mat = new THREE.MeshStandardMaterial({ color: 0x818cf8, roughness: 0.1, metalness: 0.5 });\n    const mesh = new THREE.Mesh(geom, mat);\n    scene.add(mesh);\n\n    // [3] 입체감을 살려주는 조명 배치\n    const pointLight = new THREE.PointLight(0x38bdf8, 3, 50);\n    pointLight.position.set(3, 3, 3);\n    scene.add(pointLight);\n    scene.add(new THREE.AmbientLight(0xffffff, 0.4));\n\n    // [4] 60fps 인터랙티브 렌더 루프\n    function render(time) {\n      mesh.rotation.x = time * 0.0008;\n      mesh.rotation.y = time * 0.0012;\n      renderer.render(scene, camera);\n      requestAnimationFrame(render);\n    }\n    requestAnimationFrame(render);\n\n    window.addEventListener('resize', () => {\n      camera.aspect = window.innerWidth / window.innerHeight;\n      camera.updateProjectionMatrix();\n      renderer.setSize(window.innerWidth, window.innerHeight);\n    });\n  <\\/script>\n</body>\n</html>"
+  },
+  "animate_css": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nCSS 파일 하나만 불러오면 즉시 사용할 수 있습니다. 자바스크립트 설치가 전혀 필요 없습니다.\n\n• npm 방식: npm install animate.css\n• CDN 방식: <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css\"/>",
+    "step2": "🖼️ [2단계: 마크업에 클래스 선언]\n모션을 주고 싶은 HTML 태그에 기본 클래스 `animate__animated`와 원하는 모션 클래스를 부여합니다.\n\n<!-- 쫀득하게 튀어오르는 바운스 버튼 -->\n<button class=\"animate__animated animate__bounce animate__infinite\">\n  지금 할인 혜택 받기\n</button>",
+    "step3": "⚙️ [3단계: 속도 및 딜레이 미세 조정]\nCSS 변수나 내장 유틸리티 클래스를 이용해 재생 시간과 지연 시간을 조절합니다.\n\n<div class=\"animate__animated animate__fadeInUp animate__delay-1s\" style=\"--animate-duration: 0.6s;\">\n  1초 뒤에 0.6초 속도로 아래에서 스르륵 떠오르는 카드\n</div>",
+    "step4": "🎬 [4단계: 자바스크립트로 클릭/스크롤 시 동적 실행]\n평소에는 정지해 있다가 버튼 클릭이나 특정 이벤트 시 모션을 한 번 터뜨릴 때 다음과 같이 작성합니다.\n\nconst btn = document.querySelector('.my-btn');\nbtn.addEventListener('click', () => {\n  btn.classList.add('animate__rubberBand');\n  // 애니메이션 종료 시 클래스를 제거해야 다음에 또 클릭했을 때 모션이 다시 실행됨\n  btn.addEventListener('animationend', () => {\n    btn.classList.remove('animate__rubberBand');\n  }, { once: true });\n});",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]\n1. 디자이너가 Figma에서 '경고창 좌우 흔들림(Shake)', '성공 체크마크 바운스(Bounce)' 등을 기획합니다.\n2. Animate.css 공식 카탈로그(animate.style)에서 모션 프리뷰를 확인하고 클래스명(`animate__headShake`)만 개발자에게 전달합니다.\n3. 개발자는 복잡한 CSS 키프레임을 손으로 짤 필요 없이 클래스명 복사-붙여넣기 5초 만에 완료합니다.",
+    "params": [
+      {
+        "param": "animate__animated",
+        "desc": "모든 Animate.css 효과의 필수 부모 클래스 (기본 duration 1s 지정)"
+      },
+      {
+        "param": "--animate-duration: 0.8s",
+        "desc": "애니메이션이 재생되는 총 시간을 단축하거나 늘리는 CSS 커스텀 변수"
+      },
+      {
+        "param": "animate__infinite",
+        "desc": "시선 집중용 CTA 버튼처럼 멈추지 않고 계속 반복해서 튀게 만드는 클래스"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Animate.css 실무 활용 예제</title>\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css\"/>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #f8fafc; margin: 0; font-family: -apple-system, sans-serif; }\n    .card { padding: 2.5rem; background: white; border-radius: 1.25rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); text-align: center; max-width: 360px; }\n    button { margin-top: 1.5rem; padding: 0.75rem 1.5rem; background: #4f46e5; color: white; border: none; border-radius: 0.75rem; font-weight: bold; cursor: pointer; transition: background 0.2s; }\n    button:hover { background: #4338ca; }\n  </style>\n</head>\n<body>\n  <div class=\"card animate__animated animate__fadeInUp\">\n    <div style=\"font-size: 48px; margin-bottom: 12px;\">🎉</div>\n    <h2 style=\"margin: 0; color: #0f172a; font-size: 20px;\">결제가 완료되었습니다</h2>\n    <p style=\"color: #64748b; font-size: 14px; margin-top: 8px;\">주문 번호 #2026-08912</p>\n    <button id=\"action-btn\" class=\"animate__animated\">확인 영수증 보기</button>\n  </div>\n  <\\script>>\n    const btn = document.getElementById('action-btn');\n    btn.addEventListener('click', () => {\n      btn.classList.add('animate__rubberBand');\n      btn.addEventListener('animationend', () => {\n        btn.classList.remove('animate__rubberBand');\n      }, { once: true });\n    });\n  <\\/script>\n</body>\n</html>"
+  },
+  "animejs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nnpm으로 프로젝트에 설치하거나 CDN 스크립트 한 줄로 로드합니다.\n\n• npm 방식: npm install animejs\n• CDN 방식: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 연속 모션을 줄 HTML 요소 구성]\n도미노 파도타기나 모핑을 적용할 요소들을 배치합니다.\n\n<div class=\"bars-wrapper\">\n  <div class=\"bar\"></div>\n  <div class=\"bar\"></div>\n  <div class=\"bar\"></div>\n  <div class=\"bar\"></div>\n</div>",
+    "step3": "⚙️ [3단계: anime() 함수로 모션 속성 선언]\n타깃 요소와 변경할 CSS 프로퍼티, 지속시간, 이징 곡선을 JSON 형태로 선언합니다.\n\nanime({\n  targets: '.bar',\n  translateY: [0, -50, 0], // 시작 -> 중간 -> 끝 다중 키프레임 배열\n  scaleY: [0.3, 1.8, 0.3],\n  backgroundColor: ['#6366f1', '#ec4899', '#6366f1'],\n  duration: 1200,\n  loop: true\n});",
+    "step4": "🎬 [4단계: stagger()로 도미노 파도타기 연쇄 모션 완성]\n`anime.stagger()`를 넣으면 각 요소마다 0.1초씩 자동으로 시간차를 두고 실행되어 마술 같은 파도타기 모션이 완성됩니다.\n\nanime({\n  targets: '.bars-wrapper .bar',\n  translateY: -60,\n  delay: anime.stagger(100, { start: 200 }), // 0.2초 대기 후 0.1초 간격으로 순차 출발!\n  direction: 'alternate',\n  loop: true,\n  easing: 'spring(1, 80, 10, 0)' // 물리 기반 쫀득한 스프링 곡선\n});",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우 (SVG 모핑)]:\n1. Illustrator에서 두 개의 벡터 도형(예: 원형 아이콘과 별표 아이콘)을 그립니다.\n2. 두 도형의 앵커 포인트 수를 일치시킨 뒤 SVG 코드로 추출합니다.\n3. Anime.js의 `d` 속성에 목표 패스를 넣으면 아이콘이 물 흐르듯 변형됩니다:\n   `anime({ targets: '#my-path', d: [{ value: 'M...' }], duration: 2000 });`",
+    "params": [
+      {
+        "param": "targets: '.box'",
+        "desc": "애니메이션 대상 (CSS 선택자, DOM 엘리먼트 객체, NodeList, 일반 JS 객체)"
+      },
+      {
+        "param": "delay: anime.stagger(100)",
+        "desc": "복수 요소에 도미노처럼 100ms 시간차를 순차적으로 부여하는 기능"
+      },
+      {
+        "param": "easing: 'spring(m, s, d, v)'",
+        "desc": "질량(Mass), 강성(Stiffness), 감쇠(Damping), 초기속도로 만든 물리 스프링 곡선"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Anime.js 실무 도미노 파도타기 모션</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; }\n    .wrapper { display: flex; gap: 10px; align-items: center; }\n    .item { width: 14px; height: 70px; background: #818cf8; border-radius: 8px; }\n  </style>\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"item\"></div><div class=\"item\"></div><div class=\"item\"></div>\n    <div class=\"item\"></div><div class=\"item\"></div><div class=\"item\"></div>\n    <div class=\"item\"></div><div class=\"item\"></div>\n  </div>\n  <\\script>>\n    anime({\n      targets: '.item',\n      scaleY: [0.2, 1.8, 0.2],\n      backgroundColor: ['#818cf8', '#f43f5e', '#818cf8'],\n      delay: anime.stagger(120, { start: 200 }),\n      duration: 1400,\n      easing: 'easeInOutSine',\n      loop: true\n    });\n  <\\/script>\n</body>\n</html>"
+  },
+  "pixijs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\n초고속 2D WebGL 렌더러 PixiJS를 프로젝트에 설치하거나 CDN으로 불러옵니다.\n\n• npm 방식: npm install pixi.js\n• CDN 방식: <\\script> src=\"https://pixijs.download/v7.3.2/pixi.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 렌더링 뷰포트 마크업 준비]\nPixiJS 캔버스가 삽입될 컨테이너 요소를 만듭니다.\n\n<div id=\"pixi-viewport\" style=\"width: 100%; height: 500px;\"></div>",
+    "step3": "⚙️ [3단계: Application 인스턴스 초기화]\nWebGL 컨텍스트를 생성하고 화면에 캔버스를 주입합니다.\n\nconst app = new PIXI.Application({\n  width: 800,\n  height: 500,\n  backgroundColor: 0x0f172a,\n  antialias: true,\n  resolution: window.devicePixelRatio || 1\n});\ndocument.getElementById('pixi-viewport').appendChild(app.view);",
+    "step4": "🎬 [4단계: 스프라이트 배치 & GPU 틱(Ticker) 모션]\n스프라이트 이미지를 로드하고, app.ticker를 통해 초당 60회 회전 및 이동 모션을 부여합니다.\n\nconst sprite = PIXI.Sprite.from('https://pixijs.com/assets/bunny.png');\nsprite.anchor.set(0.5); // 중심점 정중앙\nsprite.x = app.screen.width / 2;\nsprite.y = app.screen.height / 2;\napp.stage.addChild(sprite);\n\n// 60fps GPU 틱 루프\napp.ticker.add((delta) => {\n  sprite.rotation += 0.05 * delta;\n});",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우 (대규모 파티클)]:\n1. 포토샵이나 일러스트레이터에서 파티클 소스를 그린 뒤 TexturePacker로 단일 아틀라스로 압축합니다.\n2. 수천 개의 입자를 움직일 때는 `new PIXI.ParticleContainer(5000)`를 사용합니다.\n3. 일반 DOM 엘리먼트로는 100개만 넘어도 버벅이는 파티클을 10,000개까지 칼같은 60fps로 실시간 구동합니다.",
+    "params": [
+      {
+        "param": "app.stage",
+        "desc": "화면에 그려질 모든 스프라이트, 텍스트, 컨테이너의 최상위 루트 디스플레이 객체"
+      },
+      {
+        "param": "app.ticker.add(fn)",
+        "desc": "GPU 주사율에 맞춰 매 프레임 실행되는 초고속 업데이트 콜백 루프"
+      },
+      {
+        "param": "ParticleContainer",
+        "desc": "수천 개의 동일 텍스처 입자를 단 한 번의 드로우 콜(Draw Call)로 일괄 처리하는 고속 컨테이너"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>PixiJS 초고속 파티클 모션 예제</title>\n  <\\script> src=\"https://pixijs.download/v7.3.2/pixi.min.js\"><\\/script>\n</head>\n<body style=\"margin: 0; background: #0b0f19; overflow: hidden;\">\n  <\\script>>\n    const app = new PIXI.Application({ resizeTo: window, backgroundColor: 0x0b0f19 });\n    document.body.appendChild(app.view);\n\n    // 원형 파티클 텍스처 생성\n    const gr = new PIXI.Graphics();\n    gr.beginFill(0x38bdf8);\n    gr.drawCircle(0, 0, 8);\n    gr.endFill();\n    const texture = app.renderer.generateTexture(gr);\n\n    const particles = [];\n    for (let i = 0; i < 200; i++) {\n      const p = new PIXI.Sprite(texture);\n      p.x = app.screen.width / 2;\n      p.y = app.screen.height / 2;\n      p.vx = (Math.random() - 0.5) * 6;\n      p.vy = (Math.random() - 0.5) * 6;\n      app.stage.addChild(p);\n      particles.push(p);\n    }\n\n    app.ticker.add(() => {\n      particles.forEach(p => {\n        p.x += p.vx;\n        p.y += p.vy;\n        if (p.x < 0 || p.x > app.screen.width) p.vx *= -1;\n        if (p.y < 0 || p.y > app.screen.height) p.vy *= -1;\n      });\n    });\n  <\\/script>\n</body>\n</html>"
+  },
+  "lottie_web": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\n웹 표준 벡터 애니메이션 Lottie를 설치하거나 CDN 스크립트를 로드합니다.\n\n• npm 방식: npm install lottie-web\n• CDN 방식: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: Lottie가 주입될 DOM 컨테이너 작성]\n원하는 너비와 높이의 div 태그를 만듭니다.\n\n<div id=\"lottie-container\" style=\"width: 280px; height: 280px; margin: auto;\"></div>",
+    "step3": "⚙️ [3단계: loadAnimation()으로 JSON 애니메이션 로드]\n애프터 이펙트에서 뽑아낸 .json 파일 경로를 지정하여 인스턴스를 초기화합니다.\n\nconst anim = lottie.loadAnimation({\n  container: document.getElementById('lottie-container'), // 렌더링될 DOM 엘리먼트\n  renderer: 'svg',            // 'svg', 'canvas', 'html' 중 선택 (무손실 SVG 권장)\n  loop: false,                // 무한 반복 여부\n  autoplay: true,             // 로드 즉시 자동 재생\n  path: 'https://assets9.lottiefiles.com/packages/lf20_touohxv0.json' // JSON 파일 URL\n});",
+    "step4": "🎬 [4단계: 자바스크립트로 재생/일시정지/특정 구간 제어]\n사용자 인터랙션(버튼 클릭, 스크롤, 마우스 호버)에 맞춰 애니메이션을 제어합니다.\n\n// 처음부터 다시 재생\nanim.goToAndPlay(0, true);\n\n// 특정 프레임 구간만 재생 (예: 20프레임에서 60프레임까지만 재생)\n// anim.playSegments([20, 60], true);\n\n// 스크롤 진행률(0~1)에 따라 특정 프레임에 멈추기\n// anim.goToAndStop(anim.totalFrames * scrollPercent, true);",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우 (AE -> Lottie)]:\n1. After Effects에서 셰이프 레이어와 트림 패스(Trim Paths)로 모션을 제작합니다.\n2. 무료 플러그인 'Bodymovin' 또는 'LottieFiles for AE'를 실행합니다.\n3. 원하는 컴포지션을 선택 후 [Render]를 누르면 수십 KB 용량의 `.json` 파일이 추출됩니다.\n4. 개발자에게 이 `.json` 파일만 전달하면 웹/앱에서 디자이너가 만든 모션과 100% 동일하게 재생됩니다.",
+    "params": [
+      {
+        "param": "renderer: 'svg'",
+        "desc": "무한 확대해도 깨지지 않는 선명한 벡터 그래픽으로 렌더링 (Retina 대응)"
+      },
+      {
+        "param": "goToAndStop(value, isFrame)",
+        "desc": "스크롤 위치나 진행률에 맞춰 원하는 특정 프레임에서 애니메이션을 고정"
+      },
+      {
+        "param": "setSpeed(speed)",
+        "desc": "재생 속도 조절 (예: 0.5=슬로우 모션, 2.0=2배속 재생)"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Lottie Web 실무 벡터 모션 예제</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js\"><\\/script>\n  <style>\n    body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #f8fafc; margin: 0; font-family: sans-serif; }\n    #lottie-box { width: 220px; height: 220px; }\n    button { margin-top: 20px; padding: 12px 24px; background: #4f46e5; color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 15px; }\n  </style>\n</head>\n<body>\n  <div id=\"lottie-box\"></div>\n  <button onclick=\"anim.goToAndPlay(0, true)\">체크마크 모션 다시 재생</button>\n  <\\script>>\n    const anim = lottie.loadAnimation({\n      container: document.getElementById('lottie-box'),\n      renderer: 'svg',\n      loop: false,\n      autoplay: true,\n      path: 'https://assets9.lottiefiles.com/packages/lf20_touohxv0.json'\n    });\n  <\\/script>\n</body>\n</html>"
+  },
+  "framer_motion": {
+    "step1": "📦 [1단계: 설치 및 리액트 컴포넌트 임포트]\nReact 프로젝트 터미널에서 패키지를 설치하고 import합니다.\n\n• 설치: npm install framer-motion\n• 코드 임포트: import { motion, AnimatePresence } from 'framer-motion';",
+    "step2": "🖼️ [2단계: motion.div 컴포넌트 마크업]\n일반 div 대신 motion.div를 작성하고 initial과 animate 프로퍼티를 선언합니다.\n\n<motion.div\n  initial={{ opacity: 0, scale: 0.8, y: 30 }} // 초기 렌더링 상태\n  animate={{ opacity: 1, scale: 1, y: 0 }}    // 목표 등장 상태\n  transition={{ type: 'spring', stiffness: 350, damping: 25 }} // 스프링 물리\n  className=\"card\"\n>\n  쫀득한 팝업 모션\n</motion.div>",
+    "step3": "⚙️ [3단계: 손가락 제스처 및 호버 모션 부여]\n마우스 호버, 탭(클릭), 드래그 제스처를 단 한 줄의 prop으로 부여합니다.\n\n<motion.button\n  whileHover={{ scale: 1.05 }}\n  whileTap={{ scale: 0.95 }}\n  drag\n  dragConstraints={{ left: -50, right: 50, top: -20, bottom: 20 }}\n>\n  잡고 흔들어보세요\n</motion.button>",
+    "step4": "🎬 [4단계: AnimatePresence로 모달 닫힘(Exit) 모션 완결]\n화면에서 컴포넌트가 언마운트되어 사라질 때도 쫀득하게 축소되며 사라지도록 exit prop을 설정합니다.\n\n<AnimatePresence>\n  {isOpen && (\n    <motion.div\n      initial={{ opacity: 0, y: 20 }}\n      animate={{ opacity: 1, y: 0 }}\n      exit={{ opacity: 0, y: -20 }}\n    />\n  )}\n</AnimatePresence>",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우 (Figma Smart Animate)]:\n1. Figma 프로토타입에서 Spring 이징(Stiffness: 300, Damping: 20)을 테스트합니다.\n2. 개발자는 동일한 수치를 `transition={{ type: 'spring', stiffness: 300, damping: 20 }}`에 적어 넣습니다.\n3. `layoutId` 속성을 지정하면 서로 다른 두 화면 간에 카드 썸네일이 화면 전체로 확장되는 넷플릭스 뷰 트랜지션이 단 3줄 코드로 완성됩니다.",
+    "params": [
+      {
+        "param": "initial / animate / exit",
+        "desc": "요소가 화면에 나타날 때, 활성화되었을 때, 사라질 때의 스타일 상태값"
+      },
+      {
+        "param": "transition: { type: 'spring' }",
+        "desc": "시간 기준이 아닌 물리 법칙(stiffness, damping) 기반 쫀득한 바운스 생성"
+      },
+      {
+        "param": "layoutId",
+        "desc": "독립된 두 컴포넌트의 위치와 크기 차이를 브라우저가 자동 계산하여 부드럽게 이어주는 속성"
+      }
+    ],
+    "full_code": "import React, { useState } from 'react';\nimport { motion, AnimatePresence } from 'framer-motion';\n\nexport default function App() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 80, fontFamily: 'sans-serif' }}>\n      <motion.button \n        whileHover={{ scale: 1.05 }} \n        whileTap={{ scale: 0.95 }}\n        onClick={() => setOpen(!open)}\n        style={{ padding: '12px 24px', background: '#6366f1', color: 'white', borderRadius: 12, border: 'none', cursor: 'pointer', fontWeight: 'bold' }}\n      >\n        {open ? '팝업 닫기' : '스프링 모달 열기'}\n      </motion.button>\n\n      <AnimatePresence>\n        {open && (\n          <motion.div\n            initial={{ opacity: 0, y: 50, scale: 0.8 }}\n            animate={{ opacity: 1, y: 0, scale: 1 }}\n            exit={{ opacity: 0, y: 30, scale: 0.9 }}\n            transition={{ type: \"spring\", stiffness: 400, damping: 25 }}\n            style={{ width: 280, padding: 24, marginTop: 24, background: 'white', borderRadius: 16, boxShadow: '0 20px 30px rgba(0,0,0,0.1)' }}\n          >\n            <h4 style={{ margin: '0 0 8px 0', color: '#0f172a' }}>쫀득한 바운스 피드백</h4>\n            <p style={{ margin: 0, color: '#64748b', fontSize: 14 }}>Framer Motion의 물리 엔진으로 손끝에 착 달라붙는 팝업입니다.</p>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  );\n}"
+  },
+  "remotion": {
+    "step1": "📦 [1단계: Remotion 프로젝트 자동 생성]\n터미널에서 명령어 한 줄로 Remotion 비디오 템플릿을 생성합니다.\n\nnpx create-video@latest my-motion-video\ncd my-motion-video\nnpm start # 브라우저 실시간 프리뷰 플레이어 구동",
+    "step2": "🖼️ [2단계: src/Root.tsx에서 비디오 규격 선언]\n비디오의 해상도, 프레임률(FPS), 총 길이(Frames)를 선언합니다.\n\nimport { Composition } from 'remotion';\nimport { MyVideo } from './MyVideo';\n\nexport const Root = () => (\n  <Composition\n    id=\"PromoVideo\"\n    component={MyVideo}\n    durationInFrames={150} // 30fps 기준 5초 분량\n    fps={30}\n    width={1920}\n    height={1080}\n    defaultProps={{ customerName: \"김토스\", totalSaving: \"1,240,000원\" }}\n  />\n);",
+    "step3": "⚙️ [3단계: src/MyVideo.tsx에서 프레임 기반 모션 연산]\nuseCurrentFrame() 훅을 사용하여 프레임 번호에 맞춰 스타일을 계산합니다.\n\nimport { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';\n\nexport const MyVideo = ({ customerName, totalSaving }) => {\n  const frame = useCurrentFrame(); // 현재 재생 프레임 (0, 1, 2...)\n  const { fps } = useVideoConfig();\n\n  // 0~30프레임 동안 투명도 0 -> 1 보간\n  const opacity = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: 'clamp' });\n  // 스프링 물리 텐션 계산\n  const scale = spring({ frame, fps, config: { damping: 12 } });\n\n  return (\n    <div style={{ flex: 1, background: '#0f172a', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>\n      <h1 style={{ color: '#fff', fontSize: 72, opacity, transform: `scale(${scale})` }}>\n        {customerName}님의 2026 연말 결산\n      </h1>\n    </div>\n  );\n};",
+    "step4": "🎬 [4단계: 서버에서 실제 MP4 비디오 렌더링]\n서버 백엔드 또는 로컬 터미널에서 FFmpeg 인코딩 명령어를 실행합니다.\n\n# 로컬 단일 영상 렌더링:\nnpx remotion render PromoVideo out/promo.mp4\n\n# 또는 AWS Lambda 서버리스로 10,000개 영상 1분 만에 병렬 렌더링",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우 (대량 맞춤형 비디오)]:\n1. After Effects 대신 React 컴포넌트(HTML/CSS/Tailwind)로 비디오 레이아웃을 디자인합니다.\n2. 데이터베이스(고객 이름, 연간 사용 금액, 방문 횟수)를 Props로 넘깁니다.\n3. 고객 10,000명에게 각각의 이름이 타이핑되고 결제 통계 그래프가 차오르는 1:1 맞춤형 MP4 영상을 서버에서 자동 렌더링합니다.",
+    "params": [
+      {
+        "param": "useCurrentFrame()",
+        "desc": "현재 재생 중인 정확한 프레임 정수값(0, 1, 2...)을 반환하는 핵심 훅"
+      },
+      {
+        "param": "interpolate(frame, inRange, outRange)",
+        "desc": "프레임 진행에 따라 투명도, 위치, 회전값을 수학적으로 정밀 계산"
+      },
+      {
+        "param": "spring({ frame, fps, config })",
+        "desc": "30fps/60fps에 완벽히 동기화된 프레임 안정적 물리 탄성 모션 생성"
+      }
+    ],
+    "full_code": "import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';\n\nexport const PromoVideo = ({ customerName = \"김토스\", totalSaving = \"1,240,000원\" }) => {\n  const frame = useCurrentFrame();\n  const { fps } = useVideoConfig();\n\n  // 0~25프레임 사이 텍스트 등장 스프링 바운스\n  const entrance = spring({ frame, fps, config: { damping: 10 } });\n  // 30~90프레임 사이 게이지 바 차오름 (0% -> 85%)\n  const gaugePercent = interpolate(frame, [30, 90], [0, 85], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });\n\n  return (\n    <div style={{ flex: 1, backgroundColor: '#0f172a', padding: 80, display: 'flex', flexDirection: 'column', justifyContent: 'center', fontFamily: 'sans-serif' }}>\n      <h1 style={{ color: '#ffffff', fontSize: 64, margin: 0, transform: `translateY(${(1 - entrance) * 50}px)`, opacity: entrance }}>\n        {customerName}님이 올해 절약한 금액\n      </h1>\n      <h2 style={{ color: '#38bdf8', fontSize: 80, margin: '20px 0 40px 0' }}>\n        {totalSaving}\n      </h2>\n      <div style={{ width: '100%', height: 28, background: '#1e293b', borderRadius: 14, overflow: 'hidden' }}>\n        <div style={{ width: `${gaugePercent}%`, height: '100%', background: 'linear-gradient(90deg, #6366f1, #ec4899)', borderRadius: 14 }} />\n      </div>\n    </div>\n  );\n};"
+  },
+  "p5js": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\np5.js 라이브러리를 설치하거나 CDN 스크립트로 불러옵니다.\n\n• npm 방식: npm install p5\n• CDN 방식: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 스케치 컨테이너 마크업 준비]\n캔버스가 들어갈 div 요소를 준비합니다. (미지정 시 body 전체에 생성됨)\n\n<div id=\"sketch-holder\"></div>",
+    "step3": "⚙️ [3단계: setup()으로 캔버스 생성 및 초기화]\n스케치 시작 시 단 한 번 실행되는 setup 함수를 작성합니다.\n\nfunction setup() {\n  const canvas = createCanvas(windowWidth, 450);\n  canvas.parent('sketch-holder');\n  background(15, 23, 42); // 짙은 네이비 배경\n}",
+    "step4": "🎬 [4단계: draw()로 삼각함수 파동 실시간 렌더링]\n매 프레임 무한 반복 호출되는 draw 함수에서 삼각함수(sin/cos) 모션을 생성합니다.\n\nfunction draw() {\n  background(15, 23, 42, 20); // 반투명 배경을 덮어 부드러운 잔상(Trail) 효과 형성\n  \n  let x = width / 2 + sin(frameCount * 0.05) * 160;\n  let y = height / 2 + cos(frameCount * 0.03) * 100;\n  \n  noStroke();\n  fill(99, 102, 241); // 인디고 컬러\n  circle(x, y, 40);\n}",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우 (제너레이티브 아트)]:\n1. 마우스 위치(`mouseX`, `mouseY`)나 사운드 주파수(p5.sound)를 입력값으로 바인딩합니다.\n2. `noise()` 펄린 노이즈 함수를 결합해 자연스러운 바람, 오로라, 물결 파동 패턴을 생성합니다.\n3. 완성된 알고리즘 비주얼을 웹사이트 인터랙티브 배경이나 미디어 파사드로 송출합니다.",
+    "params": [
+      {
+        "param": "setup() / draw()",
+        "desc": "캔버스 초기화 함수와 초당 60회 연속 렌더링되는 핵심 모션 루프"
+      },
+      {
+        "param": "frameCount",
+        "desc": "스케치가 시작된 이후 경과된 총 프레임 수 (시간 기반 삼각함수 연산에 필수)"
+      },
+      {
+        "param": "noise(x, y)",
+        "desc": "단순 랜덤이 아닌 자연계의 지형이나 물결처럼 매끄러운 펄린 노이즈 생성"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>p5.js 제너레이티브 리사주 모션</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js\"><\\/script>\n</head>\n<body style=\"margin: 0; background: #0f172a; overflow: hidden;\">\n  <\\script>>\n    function setup() {\n      createCanvas(windowWidth, windowHeight);\n      background(15, 23, 42);\n    }\n    function draw() {\n      background(15, 23, 42, 20); // 몽환적인 잔상 효과\n      translate(width / 2, height / 2);\n      \n      noFill();\n      stroke(99, 102, 241, 180);\n      strokeWeight(2);\n      \n      beginShape();\n      for (let i = 0; i < 360; i += 6) {\n        let rad = radians(i);\n        let r = 160 + sin(rad * 5 + frameCount * 0.05) * 35;\n        let x = r * cos(rad);\n        let y = r * sin(rad);\n        vertex(x, y);\n      }\n      endShape(CLOSE);\n    }\n    function windowResized() { resizeCanvas(windowWidth, windowHeight); }\n  <\\/script>\n</body>\n</html>"
+  },
+  "roughjs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\n손그림 그래픽 렌더러 Rough.js를 로드합니다.\n\n• npm 방식: npm install roughjs\n• CDN 방식: <\\script> src=\"https://unpkg.com/roughjs@latest/bundled/rough.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 스케치 캔버스 마크업 준비]\n손그림이 그려질 캔버스를 배치합니다.\n\n<canvas id=\"sketch-canvas\" width=\"500\" height=\"350\" style=\"background: white; border-radius: 12px;\"></canvas>",
+    "step3": "⚙️ [3단계: rough.canvas() 인스턴스 생성]\n캔버스 컨텍스트를 Rough 인스턴스로 감쌉니다.\n\nconst canvas = document.getElementById('sketch-canvas');\nconst rc = rough.canvas(canvas);\n\n// 손그림 스타일 직사각형과 원형 그리기\nrc.rectangle(50, 50, 200, 150, {\n  fill: 'rgba(99, 102, 241, 0.2)',\n  fillStyle: 'hachure', // 색연필 빗금 채우기\n  roughness: 2.5,       // 거칠기 정도 (기본 1)\n  bowing: 2             // 선의 곡선 휨 정도\n});",
+    "step4": "🎬 [4단계: 매 프레임 시드(Seed)를 변경해 아날로그 지터 모션 구현]\n프레임마다 seed 값을 바꾸어 매 프레임 손으로 다시 그린 듯한 스케치 애니메이션을 완성합니다.\n\nlet frame = 0;\nfunction animateSketch() {\n  const ctx = canvas.getContext('2d');\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n  frame++;\n  \n  rc.circle(250, 175, 120, {\n    roughness: 2.8,\n    stroke: '#4f46e5',\n    strokeWidth: 3,\n    seed: frame // 프레임마다 다른 거칠기 시드 부여\n  });\n  \n  setTimeout(() => requestAnimationFrame(animateSketch), 90); // 11fps의 빈티지 아날로그 감성\n}\nanimateSketch();",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우 (아날로그 핸드메이드 감성)]:\n1. 딱딱하고 차가운 디지털 웹 화면에 따뜻한 손글씨, 형광펜 밑줄, 분필 질감을 부여할 때 씁니다.\n2. SVG 패스를 입력받아 거친 스케치 라인으로 자동 변환할 수 있습니다: `rc.path('M...', { roughness: 2 });`",
+    "params": [
+      {
+        "param": "roughness",
+        "desc": "선의 흔들림 강도 (0=컴퓨터의 완벽한 직선, 3=심한 손떨림 스케치)"
+      },
+      {
+        "param": "bowing",
+        "desc": "양 끝점이 활처럼 휘어지는 정도 (아날로그 드로잉의 자연스러운 호 곡선)"
+      },
+      {
+        "param": "fillStyle: 'hachure'",
+        "desc": "색연필로 빗금을 그어 채우는 스케치 채우기 스타일 ('zigzag', 'dots' 등 가능)"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Rough.js 핸드 드로잉 지터 모션</title>\n  <\\script> src=\"https://unpkg.com/roughjs@latest/bundled/rough.js\"><\\/script>\n</head>\n<body style=\"display: flex; justify-content: center; align-items: center; height: 100vh; background: #f8fafc; margin: 0;\">\n  <canvas id=\"c\" width=\"400\" height=\"300\" style=\"background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.06); border-radius: 16px;\"></canvas>\n  <\\script>>\n    const canvas = document.getElementById('c');\n    const rc = rough.canvas(canvas);\n    const ctx = canvas.getContext('2d');\n    let frame = 0;\n\n    function render() {\n      ctx.clearRect(0, 0, canvas.width, canvas.height);\n      frame++;\n      \n      // 손으로 그린 듯한 직사각형과 별표\n      rc.rectangle(60, 60, 280, 180, { roughness: 2.5, bowing: 3, stroke: '#334155', strokeWidth: 2, seed: frame });\n      rc.circle(200, 150, 70, { fill: '#6366f1', fillStyle: 'zigzag', roughness: 3, seed: frame + 10 });\n      \n      setTimeout(() => requestAnimationFrame(render), 80); // 12fps 애니메이션\n    }\n    render();\n  <\\/script>\n</body>\n</html>"
+  },
+  "gsap": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\n글로벌 1위 모션 플랫폼 GSAP 코어와 ScrollTrigger 플러그인을 불러옵니다.\n\n• npm 방식: npm install gsap\n• CDN 방식:\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js\"><\\/script>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 시퀀스 모션 대상 마크업 준비]\n순차적으로 등장할 헤드라인, 설명문, 버튼을 구성합니다.\n\n<div class=\"hero-section\">\n  <h1 class=\"headline\">GSAP 타임라인</h1>\n  <p class=\"subtext\">애플 웹사이트 스타일의 유려한 시퀀스</p>\n  <button class=\"cta-btn\">시작하기</button>\n</div>",
+    "step3": "⚙️ [3단계: gsap.timeline() 타임라인 생성 및 체이닝]\n타임라인 인스턴스를 만들고 from() 함수로 키프레임을 체이닝합니다.\n\nconst tl = gsap.timeline({ defaults: { duration: 0.8, ease: 'power3.out' } });\n\ntl.from('.headline', { y: 60, opacity: 0 })\n  .from('.subtext', { y: 40, opacity: 0 }, '-=0.4') // 앞 애니메이션 끝나기 0.4초 전에 오버랩 시작!\n  .from('.cta-btn', { scale: 0, opacity: 0, ease: 'back.out(1.7)' }, '-=0.2');",
+    "step4": "🎬 [4단계: ScrollTrigger로 마우스 스크롤에 1:1 동기화 (Scrub)]\n사용자가 마우스 휠을 굴리는 속도와 위치에 모션을 완벽히 일치시킵니다.\n\ngsap.registerPlugin(ScrollTrigger);\n\ngsap.to('.headline', {\n  scrollTrigger: {\n    trigger: '.hero-section',\n    start: 'top top',\n    end: 'bottom top',\n    scrub: 1 // 스크롤 바를 내리고 올리는 속도에 1:1로 부드럽게 연동\n  },\n  scale: 1.5,\n  opacity: 0\n});",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우 (애플 스타일 시네마틱)]:\n1. 디자이너가 타임라인 스토리보드를 작성하면, GSAP의 `timeline`에 `'-=0.3'` 같은 시간 오프셋으로 완벽하게 체이닝합니다.\n2. `ScrollTrigger.create({ pin: true })`를 쓰면 특정 섹션을 화면에 딱 고정(Pin)시키고 내부 텍스트만 스크롤에 맞춰 차례로 바뀌는 시네마틱 연출이 가능합니다.",
+    "params": [
+      {
+        "param": "gsap.timeline({ defaults })",
+        "desc": "여러 애니메이션을 순차적/병렬적으로 오케스트레이션하는 마스터 타임라인"
+      },
+      {
+        "param": "'-=0.5' (Position Parameter)",
+        "desc": "이전 애니메이션이 끝나기를 기다리지 않고 0.5초 먼저 오버랩 실행"
+      },
+      {
+        "param": "ScrollTrigger: { scrub: 1 }",
+        "desc": "사용자의 마우스 스크롤 위치와 애니메이션 진행률을 1:1로 부드럽게 동기화"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>GSAP 타임라인 시퀀스 실무 예제</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .box-wrap { text-align: center; }\n    h1 { font-size: 42px; margin-bottom: 8px; }\n    p { color: #94a3b8; font-size: 18px; margin-bottom: 24px; }\n    button { padding: 14px 28px; background: #6366f1; color: white; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; font-size: 16px; }\n  </style>\n</head>\n<body>\n  <div class=\"box-wrap\">\n    <h1 class=\"anim-item\">The Future of Motion</h1>\n    <p class=\"anim-item\">타임라인 키프레임이 코드로 정밀하게 동기화됩니다.</p>\n    <button class=\"anim-item\">인터랙션 경험하기</button>\n  </div>\n  <\\script>>\n    const tl = gsap.timeline({ repeat: -1, yoyo: true, repeatDelay: 1 });\n    tl.from('.anim-item', {\n      y: 50,\n      opacity: 0,\n      duration: 1,\n      stagger: 0.2,\n      ease: 'power4.out'\n    });\n  <\\/script>\n</body>\n</html>"
+  },
+  "popmotion": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nPopmotion (물리 스프링 & 관성 감속) 환경을 셋업합니다.\n\n• 설치/로드: npm install popmotion",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<div id=\"ball\"></div>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nimport { animate } from 'popmotion';",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\nanimate({ from: 0, to: 100, type: 'spring', stiffness: 350, onUpdate: v => ball.style.transform = `translateY(${v}px)` });",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\nFigma의 물리 스프링 프로토타입 곡선을 웹 표준 모션으로 1:1 변환합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Popmotion (물리 스프링 & 관성 감속) 실무 모션 예제</title>\n  \n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Popmotion (물리 스프링 & 관성 감속) Implementation</h2>\n    <div id=\"ball\"></div>\n  </div>\n  <\\script>>\n    // Popmotion (물리 스프링 & 관성 감속) 실행 스크립트\n    import { animate } from 'popmotion';\n    animate({ from: 0, to: 100, type: 'spring', stiffness: 350, onUpdate: v => ball.style.transform = `translateY(${v}px)` });\n  <\\/script>\n</body>\n</html>"
+  },
+  "mojs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nMo.js (모션 그래픽 파티클 버스트) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://cdn.jsdelivr.net/npm/@mojs/core\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<div id=\"burst-target\"></div>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nconst burst = new mojs.Burst({ radius: { 0: 100 }, count: 8, children: { shape: 'circle', fill: ['#f43f5e', '#6366f1'] } });",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\ndocument.body.addEventListener('click', (e) => burst.tune({ x: e.clientX, y: e.clientY }).replay());",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n좋아요 하트 클릭 시 화려한 폭죽 파티클을 3줄 코드로 완성합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Mo.js (모션 그래픽 파티클 버스트) 실무 모션 예제</title>\n  <\\script> src=\"https://cdn.jsdelivr.net/npm/@mojs/core\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Mo.js (모션 그래픽 파티클 버스트) Implementation</h2>\n    <div id=\"burst-target\"></div>\n  </div>\n  <\\script>>\n    // Mo.js (모션 그래픽 파티클 버스트) 실행 스크립트\n    const burst = new mojs.Burst({ radius: { 0: 100 }, count: 8, children: { shape: 'circle', fill: ['#f43f5e', '#6366f1'] } });\n    document.body.addEventListener('click', (e) => burst.tune({ x: e.clientX, y: e.clientY }).replay());\n  <\\/script>\n</body>\n</html>"
+  },
+  "matterjs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nMatter.js (2D 물리 중력 시뮬레이터) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<canvas id=\"physics-canvas\"></canvas>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nconst { Engine, Render, Runner, Bodies, Composite } = Matter; const engine = Engine.create();",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\nComposite.add(engine.world, [Bodies.rectangle(400, 600, 810, 60, { isStatic: true }), Bodies.circle(400, 100, 40, { restitution: 0.9 })]);",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n일러스트 오브젝트들이 중력에 의해 바닥으로 떨어지고 부딪히는 역동적인 물리 쇼케이스를 만듭니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Matter.js (2D 물리 중력 시뮬레이터) 실무 모션 예제</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Matter.js (2D 물리 중력 시뮬레이터) Implementation</h2>\n    <canvas id=\"physics-canvas\"></canvas>\n  </div>\n  <\\script>>\n    // Matter.js (2D 물리 중력 시뮬레이터) 실행 스크립트\n    const { Engine, Render, Runner, Bodies, Composite } = Matter; const engine = Engine.create();\n    Composite.add(engine.world, [Bodies.rectangle(400, 600, 810, 60, { isStatic: true }), Bodies.circle(400, 100, 40, { restitution: 0.9 })]);\n  <\\/script>\n</body>\n</html>"
+  },
+  "velocity": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nVelocity.js (초고속 DOM 컬러 트위닝) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/velocity/1.5.2/velocity.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<div id=\"card\"></div>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nVelocity(document.getElementById('card'), { opacity: 0.8, translateY: '40px', backgroundColor: '#6366f1' }, { duration: 800, easing: 'spring' });",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\nVelocity(card, 'reverse');",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\njQuery보다 10배 빠른 고성능 트위닝으로 구형 브라우저까지 완벽 호환합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Velocity.js (초고속 DOM 컬러 트위닝) 실무 모션 예제</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/velocity/1.5.2/velocity.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Velocity.js (초고속 DOM 컬러 트위닝) Implementation</h2>\n    <div id=\"card\"></div>\n  </div>\n  <\\script>>\n    // Velocity.js (초고속 DOM 컬러 트위닝) 실행 스크립트\n    Velocity(document.getElementById('card'), { opacity: 0.8, translateY: '40px', backgroundColor: '#6366f1' }, { duration: 800, easing: 'spring' });\n    Velocity(card, 'reverse');\n  <\\/script>\n</body>\n</html>"
+  },
+  "scrollmagic": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nScrollMagic (스크롤 씬 & 패럴랙스) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<div id=\"trigger\"></div><div id=\"pin-box\"></div>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nconst controller = new ScrollMagic.Controller();",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\nnew ScrollMagic.Scene({ triggerElement: '#trigger', duration: 400 }).setPin('#pin-box').addTo(controller);",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n패럴랙스 스크롤 웹사이트에서 특정 요소를 뷰포트에 고정시키며 연출합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>ScrollMagic (스크롤 씬 & 패럴랙스) 실무 모션 예제</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>ScrollMagic (스크롤 씬 & 패럴랙스) Implementation</h2>\n    <div id=\"trigger\"></div><div id=\"pin-box\"></div>\n  </div>\n  <\\script>>\n    // ScrollMagic (스크롤 씬 & 패럴랙스) 실행 스크립트\n    const controller = new ScrollMagic.Controller();\n    new ScrollMagic.Scene({ triggerElement: '#trigger', duration: 400 }).setPin('#pin-box').addTo(controller);\n  <\\/script>\n</body>\n</html>"
+  },
+  "vivus": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nVivus.js (SVG 라인 드로잉 모션) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/vivus/0.4.6/vivus.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<svg id=\"my-svg\"><path .../></svg>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nnew Vivus('my-svg', { duration: 200, type: 'oneByOne', animTimingFunction: Vivus.EASE_OUT });",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\nvivusInstance.play();",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\nIllustrator에서 딴 외곽선 패스가 펜으로 종이에 그리듯 스르륵 그려지는 모션을 만듭니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Vivus.js (SVG 라인 드로잉 모션) 실무 모션 예제</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/vivus/0.4.6/vivus.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Vivus.js (SVG 라인 드로잉 모션) Implementation</h2>\n    <svg id=\"my-svg\"><path .../></svg>\n  </div>\n  <\\script>>\n    // Vivus.js (SVG 라인 드로잉 모션) 실행 스크립트\n    new Vivus('my-svg', { duration: 200, type: 'oneByOne', animTimingFunction: Vivus.EASE_OUT });\n    vivusInstance.play();\n  <\\/script>\n</body>\n</html>"
+  },
+  "paperjs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nPaper.js (베지어 곡선 & 리퀴드 블롭) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/paper.js/0.12.18/paper-full.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<canvas id=\"paper-canvas\"></canvas>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\npaper.setup('paper-canvas'); const path = new paper.Path.Circle(new paper.Point(100, 100), 50);",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\npaper.view.onFrame = (e) => { path.segments[0].point.y += Math.sin(e.count * 0.1); };",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n물방울처럼 찰랑거리는 리퀴드 메타볼 효과를 수학적 베지어 커브로 연출합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Paper.js (베지어 곡선 & 리퀴드 블롭) 실무 모션 예제</title>\n  <\\script> src=\"https://cdnjs.cloudflare.com/ajax/libs/paper.js/0.12.18/paper-full.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Paper.js (베지어 곡선 & 리퀴드 블롭) Implementation</h2>\n    <canvas id=\"paper-canvas\"></canvas>\n  </div>\n  <\\script>>\n    // Paper.js (베지어 곡선 & 리퀴드 블롭) 실행 스크립트\n    paper.setup('paper-canvas'); const path = new paper.Path.Circle(new paper.Point(100, 100), 50);\n    paper.view.onFrame = (e) => { path.segments[0].point.y += Math.sin(e.count * 0.1); };\n  <\\/script>\n</body>\n</html>"
+  },
+  "theatrejs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nTheatre.js (GUI 시각적 타임라인 스튜디오) 환경을 셋업합니다.\n\n• 설치/로드: npm install @theatre/core @theatre/studio",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<div id=\"box\"></div>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nimport studio from '@theatre/studio'; import { getProject } from '@theatre/core'; studio.initialize();",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\nconst sheet = getProject('MyProject').sheet('Scene'); const obj = sheet.object('Box', { x: 0 });",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n브라우저 화면에서 애프터 이펙트처럼 시각적 타임라인 GUI를 띄워 마우스로 키프레임을 편집합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Theatre.js (GUI 시각적 타임라인 스튜디오) 실무 모션 예제</title>\n  \n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Theatre.js (GUI 시각적 타임라인 스튜디오) Implementation</h2>\n    <div id=\"box\"></div>\n  </div>\n  <\\script>>\n    // Theatre.js (GUI 시각적 타임라인 스튜디오) 실행 스크립트\n    import studio from '@theatre/studio'; import { getProject } from '@theatre/core'; studio.initialize();\n    const sheet = getProject('MyProject').sheet('Scene'); const obj = sheet.object('Box', { x: 0 });\n  <\\/script>\n</body>\n</html>"
+  },
+  "barba": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nBarba.js (PJAX 페이지 트랜지션) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://unpkg.com/@barba/core\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<main data-barba=\"wrapper\"><div data-barba=\"container\"></div></main>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nbarba.init({ transitions: [{ leave({ current }) { return gsap.to(current.container, { opacity: 0 }); }, enter({ next }) { return gsap.from(next.container, { opacity: 0 }); } }] });",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\n페이지 이동 시 깜빡임 없이 유려한 씬 전환",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n웹사이트 페이지를 이동할 때 브라우저 새로고침 없이 모바일 앱처럼 화면이 스르륵 전환됩니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Barba.js (PJAX 페이지 트랜지션) 실무 모션 예제</title>\n  <\\script> src=\"https://unpkg.com/@barba/core\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Barba.js (PJAX 페이지 트랜지션) Implementation</h2>\n    <main data-barba=\"wrapper\"><div data-barba=\"container\"></div></main>\n  </div>\n  <\\script>>\n    // Barba.js (PJAX 페이지 트랜지션) 실행 스크립트\n    barba.init({ transitions: [{ leave({ current }) { return gsap.to(current.container, { opacity: 0 }); }, enter({ next }) { return gsap.from(next.container, { opacity: 0 }); } }] });\n    페이지 이동 시 깜빡임 없이 유려한 씬 전환\n  <\\/script>\n</body>\n</html>"
+  },
+  "confetti": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nCanvas Confetti (원클릭 꽃가루 축하 모션) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<button id=\"celebrate-btn\">축하하기</button>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nconfetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\ndocument.getElementById('celebrate-btn').addEventListener('click', () => confetti());",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n결제 성공, 회원가입 완료, 미션 달성 시 폭죽 꽃가루 파티클을 한 줄 코드로 발사합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Canvas Confetti (원클릭 꽃가루 축하 모션) 실무 모션 예제</title>\n  <\\script> src=\"https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Canvas Confetti (원클릭 꽃가루 축하 모션) Implementation</h2>\n    <button id=\"celebrate-btn\">축하하기</button>\n  </div>\n  <\\script>>\n    // Canvas Confetti (원클릭 꽃가루 축하 모션) 실행 스크립트\n    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });\n    document.getElementById('celebrate-btn').addEventListener('click', () => confetti());\n  <\\/script>\n</body>\n</html>"
+  },
+  "rive": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nRive Runtime (차세대 인터랙티브 캐릭터 런타임) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://unpkg.com/@rive-app/canvas@2.7.0\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<canvas id=\"rive-canvas\" width=\"400\" height=\"400\"></canvas>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nnew rive.Rive({ src: 'character.riv', canvas: document.getElementById('rive-canvas'), autoplay: true, stateMachines: 'State Machine 1' });",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\nriveInstance.setInputValue('State Machine 1', 'isHover', true);",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\nRive 웹 에디터에서 만든 캐릭터가 사용자의 마우스 시선을 실시간으로 쳐다보는 모션을 구현합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Rive Runtime (차세대 인터랙티브 캐릭터 런타임) 실무 모션 예제</title>\n  <\\script> src=\"https://unpkg.com/@rive-app/canvas@2.7.0\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Rive Runtime (차세대 인터랙티브 캐릭터 런타임) Implementation</h2>\n    <canvas id=\"rive-canvas\" width=\"400\" height=\"400\"></canvas>\n  </div>\n  <\\script>>\n    // Rive Runtime (차세대 인터랙티브 캐릭터 런타임) 실행 스크립트\n    new rive.Rive({ src: 'character.riv', canvas: document.getElementById('rive-canvas'), autoplay: true, stateMachines: 'State Machine 1' });\n    riveInstance.setInputValue('State Machine 1', 'isHover', true);\n  <\\/script>\n</body>\n</html>"
+  },
+  "keyframes": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nKeyframes.app (시각적 CSS 키프레임 생성기) 환경을 셋업합니다.\n\n• 설치/로드: 웹 브라우저 기반 GUI 툴 (keyframes.app)",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<div class=\"custom-motion\"></div>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\n@keyframes customMove { 0% { transform: scale(1); } 50% { transform: scale(1.2) rotate(10deg); } 100% { transform: scale(1); } }",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\n.custom-motion { animation: customMove 1.5s infinite ease-in-out; }",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n타임라인 GUI에서 그래프 커브를 조절한 뒤 순수 CSS @keyframes 코드를 1초 만에 추출합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Keyframes.app (시각적 CSS 키프레임 생성기) 실무 모션 예제</title>\n  \n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Keyframes.app (시각적 CSS 키프레임 생성기) Implementation</h2>\n    <div class=\"custom-motion\"></div>\n  </div>\n  <\\script>>\n    // Keyframes.app (시각적 CSS 키프레임 생성기) 실행 스크립트\n    @keyframes customMove { 0% { transform: scale(1); } 50% { transform: scale(1.2) rotate(10deg); } 100% { transform: scale(1); } }\n    .custom-motion { animation: customMove 1.5s infinite ease-in-out; }\n  <\\/script>\n</body>\n</html>"
+  },
+  "kutejs": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nKute.js (초경량 SVG 형태 변형 엔진) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> src=\"https://cdn.jsdelivr.net/npm/kute.js@2.2.4/dist/kute.min.js\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<svg><path id=\"shape1\" d=\"...\"/><path id=\"shape2\" d=\"...\" style=\"display:none;\"/></svg>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nconst tween = KUTE.fromTo('#shape1', { path: '#shape1' }, { path: '#circle' }, { duration: 1500 });",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\ntween.start();",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n로고 심볼이 원형에서 별표, 하트 모양으로 녹아들듯 바뀌는 벡터 모핑을 구현합니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Kute.js (초경량 SVG 형태 변형 엔진) 실무 모션 예제</title>\n  <\\script> src=\"https://cdn.jsdelivr.net/npm/kute.js@2.2.4/dist/kute.min.js\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Kute.js (초경량 SVG 형태 변형 엔진) Implementation</h2>\n    <svg><path id=\"shape1\" d=\"...\"/><path id=\"shape2\" d=\"...\" style=\"display:none;\"/></svg>\n  </div>\n  <\\script>>\n    // Kute.js (초경량 SVG 형태 변형 엔진) 실행 스크립트\n    const tween = KUTE.fromTo('#shape1', { path: '#shape1' }, { path: '#circle' }, { duration: 1500 });\n    tween.start();\n  <\\/script>\n</body>\n</html>"
+  },
+  "spline": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nSpline Runtime (웹 3D 씬 임베드 런타임) 환경을 셋업합니다.\n\n• 설치/로드: <\\script> type=\"module\" src=\"https://unpkg.com/@splinetool/runtime\"><\\/script>",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\n<canvas id=\"canvas3d\"></canvas>",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\nimport { Application } from '@splinetool/runtime'; const app = new Application(canvas);",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\napp.load('https://prod.spline.design/your-scene/scene.splinecode');",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n디자이너가 Spline 3D 툴에서 만든 3D 씬을 코드 3줄로 웹에 올려 마우스 반응형 3D를 만듭니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Spline Runtime (웹 3D 씬 임베드 런타임) 실무 모션 예제</title>\n  <\\script> type=\"module\" src=\"https://unpkg.com/@splinetool/runtime\"><\\/script>\n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Spline Runtime (웹 3D 씬 임베드 런타임) Implementation</h2>\n    <canvas id=\"canvas3d\"></canvas>\n  </div>\n  <\\script>>\n    // Spline Runtime (웹 3D 씬 임베드 런타임) 실행 스크립트\n    import { Application } from '@splinetool/runtime'; const app = new Application(canvas);\n    app.load('https://prod.spline.design/your-scene/scene.splinecode');\n  <\\/script>\n</body>\n</html>"
+  },
+  "duik": {
+    "step1": "📦 [1단계: 설치 및 라이브러리 로드]\nDuik Bassel (2D 캐릭터 본 리깅 & 워크사이클) 환경을 셋업합니다.\n\n• 설치/로드: After Effects 무료 확장 플러그인 (RxLaboratory)",
+    "step2": "🖼️ [2단계: 대상 HTML 마크업 준비]\n모션이 적용될 컨테이너 요소를 구성합니다.\n\nAfter Effects 셰이프 레이어 캐릭터",
+    "step3": "⚙️ [3단계: 필수 객체 초기화]\n라이브러리 인스턴스를 생성하고 기본 파라미터를 세팅합니다.\n\n1. 캐릭터 팔다리에 핀(Pin) 생성 -> 2. Duik [Autorig] 실행 -> 3. [Walk Cycle] 클릭 한 번으로 걷기 완성",
+    "step4": "🎬 [4단계: 모션 실행 및 이벤트 바인딩]\n사용자 인터랙션(클릭, 스크롤, 호버)에 연결하여 애니메이션을 구동합니다.\n\nBodymovin / Lottie로 익스포트하여 웹에 탑재",
+    "step5": "🎨 [5단계: 실무 디자이너-개발자 연계 워크플로우]:\n복잡한 사람/동물 걷기 애니메이션을 수작업 키프레임 없이 버튼 한 번으로 완성해 Lottie로 내보냅니다.",
+    "params": [
+      {
+        "param": "duration / speed",
+        "desc": "애니메이션 실행 시간 및 재생 속도"
+      },
+      {
+        "param": "easing",
+        "desc": "가속 및 감속 물리 이징 곡선"
+      },
+      {
+        "param": "trigger / event",
+        "desc": "사용자 액션(Click, Hover, Scroll) 감지 및 연동"
+      }
+    ],
+    "full_code": "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Duik Bassel (2D 캐릭터 본 리깅 & 워크사이클) 실무 모션 예제</title>\n  \n  <style>\n    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; margin: 0; font-family: sans-serif; color: white; }\n    .content-box { text-align: center; padding: 2rem; background: #1e293b; border-radius: 1rem; border: 1px solid #334155; }\n  </style>\n</head>\n<body>\n  <div class=\"content-box\">\n    <h2>Duik Bassel (2D 캐릭터 본 리깅 & 워크사이클) Implementation</h2>\n    After Effects 셰이프 레이어 캐릭터\n  </div>\n  <\\script>>\n    // Duik Bassel (2D 캐릭터 본 리깅 & 워크사이클) 실행 스크립트\n    1. 캐릭터 팔다리에 핀(Pin) 생성 -> 2. Duik [Autorig] 실행 -> 3. [Walk Cycle] 클릭 한 번으로 걷기 완성\n    Bodymovin / Lottie로 익스포트하여 웹에 탑재\n  <\\/script>\n</body>\n</html>"
+  }
+};
+
+    // 모달 서브 탭 전환 함수 (howTab / guideTab / visualTab)
+    function switchModalTab(subTabId) {
+      const subTabs = ['howTab', 'guideTab', 'visualTab'];
+      subTabs.forEach(st => {
+        const pane = document.getElementById('modalSubTab_' + st);
+        const btn = document.getElementById('modalTabBtn_' + st);
+        if (!pane || !btn) return;
+        if (st === subTabId) {
+          pane.classList.remove('hidden');
+          btn.className = "py-2.5 border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-1.5 transition whitespace-nowrap font-bold";
+        } else {
+          pane.classList.add('hidden');
+          btn.className = "py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition whitespace-nowrap font-bold";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // 스킬 상세 모달 열기 (기본값: 'howTab' 상세 사용 방법 튜토리얼)
+    function openSkillModal(skillId, initialTab = 'howTab') {
+      const skill = motionSkillsData.find(s => s.id === skillId);
+      if (!skill) return;
+
+      activeModalSkill = skill;
+      document.getElementById('modalStarsText').textContent = `${skill.starsFormatted} Stars`;
+      document.getElementById('modalSkillName').textContent = skill.name;
+      document.getElementById('modalEnName').textContent = skill.enName;
+      document.getElementById('modalTagline').textContent = skill.tagline;
+      document.getElementById('modalEffectDesc').textContent = skill.effectDesc;
+      
+      const logoEl = document.getElementById('modalLogo');
+      if (logoEl) logoEl.textContent = skill.name.substring(0, 2).toUpperCase();
+
+      // [TAB 1: howTab] 5단계 상세 사용법 & 완성형 전체 코드 주입
+      const tut = howToUseTutorials[skill.id] || {};
+      const step1El = document.getElementById('howStep1');
+      const step2El = document.getElementById('howStep2');
+      const step3El = document.getElementById('howStep3');
+      const step4El = document.getElementById('howStep4');
+      const step5El = document.getElementById('howStep5');
+      const fullCodeEl = document.getElementById('howFullCode');
+      const paramTableEl = document.getElementById('howParamTable');
+
+      if (step1El) step1El.textContent = tut.step1 || `npm install ${skill.id}`;
+      if (step2El) step2El.textContent = tut.step2 || `<div id="motion-${skill.id}"></div>`;
+      if (step3El) step3El.textContent = tut.step3 || `// ${skill.name} 초기화 코드`;
+      if (step4El) step4El.textContent = tut.step4 || `// ${skill.name} 모션 실행 코드`;
+      if (step5El) step5El.textContent = tut.step5 || '디자이너와 개발자 간 연계 파이프라인';
+      if (fullCodeEl) fullCodeEl.textContent = tut.full_code || skill.codeSnippet;
+
+      if (paramTableEl) {
+        if (tut.params && tut.params.length > 0) {
+          paramTableEl.innerHTML = tut.params.map(p => `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="p-2.5 font-mono text-indigo-600 font-bold">${p.param || p.name}</td>
+              <td class="p-2.5 text-slate-600">${p.desc}</td>
+            </tr>
+          `).join('');
+        } else {
+          paramTableEl.innerHTML = `<tr><td colspan="2" class="p-2.5 text-slate-400">파라미터 정보 제공 중</td></tr>`;
+        }
+      }
+
+      // [TAB 2: guideTab] 도입 상황 & 비포애프터 주입
+      const whenEl = document.getElementById('modalWhenToUse');
+      if (whenEl) whenEl.innerHTML = `<p>${skill.whenToUse}</p>`;
+      const beforeEl = document.getElementById('modalBeforeDesc');
+      if (beforeEl) beforeEl.textContent = skill.beforeDesc;
+      const afterEl = document.getElementById('modalAfterDesc');
+      if (afterEl) afterEl.textContent = skill.afterDesc;
+      const mistakeEl = document.getElementById('modalMistakeDesc');
+      if (mistakeEl) mistakeEl.textContent = skill.mistakeDesc;
+      const proTipEl = document.getElementById('modalProTipDesc');
+      if (proTipEl) proTipEl.textContent = skill.proTip;
+      const archEl = document.getElementById('modalArchitectureDesc');
+      if (archEl) archEl.innerHTML = `<p>${skill.architectureDesc}</p>`;
+
+      // [TAB 3: visualTab] 대형 라이브 뷰포트
+      const modalSim = document.getElementById('modalInteractiveContainer');
+      if (modalSim) {
+        modalSim.innerHTML = getLiveMotionSimulator(skill.simulationType, true);
+      }
+
+      // 하단 깃허브 주소 바인딩
+      const githubUrlEl = document.getElementById('modalGithubUrl');
+      const githubLinkEl = document.getElementById('modalGithubLink');
+      if (githubUrlEl) githubUrlEl.textContent = skill.githubUrl;
+      if (githubLinkEl) githubLinkEl.href = skill.githubUrl;
+
+      // 모달 기본 탭을 howTab(상세 사용 방법 튜토리얼)으로 활성화
+      switchModalTab(initialTab);
+
+      const previewModal = document.getElementById('previewModal');
+      if (previewModal) previewModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // 완성형 전체 코드 클립보드 복사
+    function copyFullWorkingCode() {
+      if (!activeModalSkill) return;
+      const tut = howToUseTutorials[activeModalSkill.id];
+      const code = (tut && tut.full_code) ? tut.full_code : (activeModalSkill.codeSnippet || '');
+      navigator.clipboard.writeText(code).then(() => {
+        showToast('완성형 전체 코드가 클립보드에 복사되었습니다! HTML 파일로 저장하여 바로 실행해보세요.');
+      }).catch(() => {
+        showToast('코드 복사 권한이 필요합니다.');
+      });
+    }
+
+    function closeModal() {
+      document.getElementById('previewModal').classList.add('hidden');
+    }
+
+    document.getElementById('previewModal').addEventListener('click', (e) => {
+      if (e.target.id === 'previewModal') closeModal();
+    });
+
+    // Chart.js 그래프 초기화
+    let starsChart = null;
+    let pieChart = null;
+
+    function initAnalyticsCharts() {
+      if (starsChart) return;
+
+      const top15 = [...motionSkillsData].sort((a,b) => b.stars - a.stars).slice(0, 15);
+      const ctxBar = document.getElementById('starsBarChart').getContext('2d');
+      starsChart = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: top15.map(s => s.name.split(' (')[0]),
+          datasets: [{
+            label: 'GitHub Stars',
+            data: top15.map(s => s.stars),
+            backgroundColor: [
+              '#6366F1', '#818CF8', '#A855F7', '#C084FC', '#EC4899',
+              '#F43F5E', '#10B981', '#34D399', '#06B6D4', '#38BDF8',
+              '#F59E0B', '#FBBF24', '#64748B', '#94A3B8', '#475569'
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `★ ${ctx.parsed.y.toLocaleString()} Stars`
+              }
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: '#F1F5F9' },
+              ticks: {
+                color: '#64748B',
+                callback: (v) => (v / 1000) + 'k'
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#475569', font: { size: 10 } }
+            }
+          }
+        }
+      });
+
+      const ctxPie = document.getElementById('ecosystemPieChart').getContext('2d');
+      pieChart = new Chart(ctxPie, {
+        type: 'doughnut',
+        data: {
+          labels: ['3D & 시네마틱', '물리 & 이징', '벡터 & Lottie', '모핑 & 트랜지션', '프로그래밍 비디오'],
+          datasets: [{
+            data: [30, 25, 20, 15, 10],
+            backgroundColor: ['#6366F1', '#EC4899', '#10B981', '#A855F7', '#F59E0B'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      filterCards();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "2c303233-f90c-4640-8e9f-9d94533ca47c",
+  "revision": 1,
+  "name": "SBS아카데미 AIX학원 강남점",
+  "updatedAt": "2026-10-20T10:25:21.908378Z",
+  "academy": {
+    "name": "SBS아카데미 AIX학원 강남점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "20년 전통 SBS아카데미AIX학원. AI 디자인·모션·웹툰·인테리어 국비지원 교육, 70만 수강생이 선택한 취업 포트폴리오 과정. 무료 상담 1588-5530",
+    "phone": "02-530-8555",
+    "url": "http://www.sbsart.com/",
+    "address": "서울 서초구 서초동 1317-19 아라타워 5층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#232222",
+      "border": "#221155"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "3d920271-e34f-4fad-94eb-f5bd5a4bcaed",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "d236d41f-2443-4817-9355-2d7976480079",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미 AIX학원 강남점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-530-8555",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "39c1badf-a432-4d48-9488-ccb8d8db68a2",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미AIX학원 | AI 디자인·영상 국비지원 교육 | SBS아카데미AIX학원",
+            "body": "20년 전통 SBS아카데미AIX학원. AI 디자인·모션·웹툰·인테리어 국비지원 교육, 70만 수강생이 선택한 취업 포트폴리오 과정. 무료 상담 1588-5530",
+            "button": "입학 상담 신청",
+            "link": "02-530-8555",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "567e4a3b-b8b0-4174-a177-abc351767eb3",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미 AIX학원 강남점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "64d849a6-40cd-488c-bacd-ab6b1ac8675a",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "실시간 수강후기",
+            "body": "그림 초보인 저에게 맞춰서 친절하고 알기 쉽게 설명해 주셔서 좋았습니다.\n그림 초보인 저에게 맞춰서 친절하고 알기 쉽게 설명해 주셔서 좋았습니다.\n실무 위주 커리큘럼이라 포트폴리오가 자연스럽게 완성돼서 만족합니다.\n실무 위주 커리큘럼이라 포트폴리오가 자연스럽게 완성돼서 만족합니다.\n질문할 때마다 바로바로 피드백을 받아서 혼자 공부할 때보다 성장이 빨랐어요.",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e43a8c9c-20d1-4154-ad79-339cb3defdd4",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "af3245ea-9572-4f01-b76d-26888e840adb",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "605bf3e9-0d13-4d6f-8f5f-926528a9df43",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "CourseLine-up",
+            "body": "전화 상담: 02-530-8555\n위치: 서울 서초구 서초동 1317-19 아라타워 5층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-530-8555",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5cd3f6eb-e2d5-46f5-b294-5f503928cce1",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 SBS아카데미 AIX학원 강남점. All rights reserved.",
+            "body": "주소: 서울 서초구 서초동 1317-19 아라타워 5층 | 대표번호: 02-530-8555",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

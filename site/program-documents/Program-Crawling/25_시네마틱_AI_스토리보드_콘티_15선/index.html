@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 시네마틱 AI 스토리보드 & 콘티 제작 플랫폼 TOP 15 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FFF7ED',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#110D09] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#110D09]/85 backdrop-blur-xl border-b border-orange-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 to-orange-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-orange-500/25">
+          25
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">시네마틱 AI 스토리보드 & 콘티 플랫폼 15선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-400 inline-block mr-1 animate-ping"></span>Director's Cut 60FPS
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Boords, Storyboarder, Krea, Midjourney Pan/Zoom 기반 씬별 샷 리스트 자동화</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Storyboard Scene Director Simulator -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#1C140E] to-[#110D09] rounded-3xl p-6 border border-orange-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-orange-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span> 실시간 디렉터스 컷 씬 에디터
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">카메라 샷(ECU, MCU, Wide) & 조명 톤 매핑 시뮬레이터</h2>
+          <p class="text-xs text-slate-400 mt-1">시나리오 문장을 분석하여 렌즈 화각, 조명 앵글, 배우 동선 가이드를 60fps 애니메틱으로 렌더링합니다.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setShotType('wide')" id="shot_wide" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-600 text-white shadow">
+            🏔️ 익스트림 와이드 샷
+          </button>
+          <button onclick="setShotType('medium')" id="shot_medium" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🚶 미디엄 샷 (대화)
+          </button>
+          <button onclick="setShotType('close')" id="shot_close" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            👁️ 익스트림 클로즈업
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+        <!-- Storyboard Scene Canvas Frame -->
+        <div class="lg:col-span-2 relative h-72 sm:h-80 rounded-2xl bg-black border border-orange-900/50 overflow-hidden flex items-center justify-center">
+          <canvas id="storyCanvas" class="w-full h-full block"></canvas>
+          
+          <div class="absolute top-3 left-3 bg-black/80 px-3 py-1 rounded-lg border border-orange-500/30 text-[11px] font-mono text-orange-400">
+            SCENE #04 / SHOT #02 • 2.39:1 CINEMASCOPE
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 bg-black/70 backdrop-blur-sm p-2 rounded-xl border border-slate-800 text-xs flex justify-between items-center">
+            <span id="shotPromptDesc" class="text-slate-300 font-medium">카메라 렌즈: 24mm Anamorphic • 황혼 골든아워 측면 역광</span>
+            <span class="text-orange-400 font-mono font-bold">1/48s 180° SHUTTER</span>
+          </div>
+        </div>
+
+        <!-- Scene Shot List Spec -->
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-orange-900/40 flex flex-col justify-between text-xs space-y-3">
+          <div>
+            <div class="text-[11px] font-bold text-orange-400 uppercase tracking-wider mb-2">원클릭 AI 애니메틱 샷 리스트</div>
+            <div class="space-y-2">
+              <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800">
+                <div class="flex justify-between font-bold text-slate-200 text-xs">
+                  <span>Scene 01: 안개 속 사원</span>
+                  <span class="text-orange-400">00:03s</span>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1">드론 하강 틸트다운 샷, 50mm 렌즈 안개 볼륨 광선</p>
+              </div>
+              <div class="p-2.5 bg-slate-950 rounded-xl border border-orange-900/40 border-l-4 border-l-orange-500">
+                <div class="flex justify-between font-bold text-orange-300 text-xs">
+                  <span>Scene 02: 주인공의 결심</span>
+                  <span class="text-orange-400">00:05s</span>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1">배우 눈가 극단 클로즈업, 조리개 f/1.4 얕은 심도</p>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="exportAnimaticPDF()" class="w-full py-2.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white rounded-xl font-bold shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>디렉터스 스토리보드 PDF 규격 출력</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 Storyboard Tools Grid -->
+    <div id="storyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const STORY_TOOLS = [
+      { name: "Boords AI Storyboard", mode: "Cloud SaaS", export: "PDF, MP4, Web", rating: 4.9, tags: ["Animatic", "Voiceover Sync", "Industry Standard"], desc: "대본 입력 시 각 씬의 카메라 앵글 이미지와 성우 나레이션을 타임라인으로 자동 결합" },
+      { name: "Storyboarder (Wonder Unit)", mode: "Open Source", export: "FCPX, Premiere", rating: 4.8, tags: ["Free", "Photoshop Sync", "Shot Generator"], desc: "프리미어 및 파이널컷과 양방향 연동되는 전문 영화/드라마 콘티 오픈소스" },
+      { name: "Krea AI Realtime Canvas", mode: "Web Live", export: "4K Image, Video", rating: 4.9, tags: ["Realtime Gen", "Camera Rig", "Upscale"], desc: "캔버스 위에서 카메라 샷 구도를 브러시로 그리면 0.1초 만에 시네마틱 렌더링" },
+      { name: "Midjourney Pan & Zoom Suite", mode: "Discord/Web", export: "PNG Lossless", rating: 4.9, tags: ["Cinematic SOTA", "Consistent Seed", "V6.1"], desc: "동일한 캐릭터와 배경 시드를 유지하며 카메라만 줌아웃하거나 좌우 패닝하는 워크플로우" },
+      { name: "StudioBinder AI", mode: "Enterprise", export: "Production Pack", rating: 4.8, tags: ["Call Sheet", "Shot List", "Budgeting"], desc: "스토리보드와 실제 촬영 회차표(Call Sheet), 렌즈 대여 목록을 통합 관리" },
+      { name: "Canva AI Storyboard Creator", mode: "Freemium", export: "PDF, Slides", rating: 4.6, tags: ["Beginner", "Templates", "Collaboration"], desc: "팀원들과 실시간 댓글을 주고받으며 광고/유튜브 기획 콘티를 빠르게 협업" },
+      { name: "MakeStoryboard", mode: "Web", export: "PDF/Print", rating: 4.6, tags: ["Clean Layout", "Drawing Tool", "Client Pitch"], desc: "광고 에이전시 클라이언트 피칭용 깔끔한 종이 인쇄 규격 스토리보드 템플릿" },
+      { name: "StoryboardThat AI", mode: "Web EdTech", export: "PowerPoint", rating: 4.5, tags: ["Posing Character", "Education", "Comic"], desc: "배우 캐릭터의 팔다리 관절을 꺾어 원하는 연기 포즈를 지정하는 씬 빌더" },
+      { name: "Plot Storyboard Generator", mode: "Web", export: "PDF", rating: 4.5, tags: ["Indie Film", "Fast Notes", "Cloud"], desc: "독립 영화 감독을 위한 씬별 카메라 이동 화살표 및 배우 동선 마킹 툴" },
+      { name: "FrameForge 3D Studio", mode: "Desktop Pro", export: "Previs Cinema", rating: 4.8, tags: ["Optical Accuracy", "Real Lenses", "Crane/Dolly"], desc: "실제 할리우드 카메라 센서 크기와 렌즈 초점거리를 물리적으로 정확히 계산" },
+      { name: "Celtx Storyboard & Pre-pro", mode: "Cloud", export: "Script Sync", rating: 4.7, tags: ["All-in-One", "Screenplay", "Scheduling"], desc: "시나리오 대본의 지문과 대사 블록이 스토리보드 카드와 100% 자동 동기화" },
+      { name: "Toon Boom Storyboard Pro", mode: "Animation Pro", export: "Harmony, Avid", rating: 4.9, tags: ["Anime SOTA", "Vector Drawing", "Soundtrack"], desc: "디즈니, 지브리, 일본 애니메이션 스튜디오의 표준 2D/3D 애니메틱 저작 소프트웨어" },
+      { name: "ShotPro (Virtual Previs)", mode: "Mobile/iPad", export: "3D Video", rating: 4.7, tags: ["iPad Pencil", "AR Previs", "Lighting"], desc: "아이패드에서 손가락 터치로 카메라 크레인과 조명 리그를 실시간 세팅하는 3D 콘티" },
+      { name: "Milanote Storyboard Board", mode: "Visual Board", export: "Interactive Web", rating: 4.8, tags: ["Moodboard", "Creative Notes", "Freeform"], desc: "무드보드와 스토리보드 샷 리스트를 핀터레스트 스타일 캔버스에 자유롭게 배치" },
+      { name: "Previs Pro (iOS AR)", mode: "iOS App", export: "AR Export", rating: 4.6, tags: ["Location Scouting", "AR Camera", "Story"], desc: "실제 로케이션 현장에서 카메라를 비추면 가상 배우와 콘티 샷이 증강현실로 표시" }
+    ];
+
+    document.getElementById('storyGrid').innerHTML = STORY_TOOLS.map((t, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-orange-950/60 hover:border-orange-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-orange-400 bg-orange-950/60 px-2.5 py-0.5 rounded-lg border border-orange-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-amber-400">★ ${t.rating}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-orange-300 transition">${t.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${t.desc}</p>
+        </div>
+        <div>
+          <div class="grid grid-cols-2 gap-2 py-2 border-y border-orange-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <div><span class="text-slate-500 block text-[9px]">플랫폼</span>${t.mode}</div>
+            <div><span class="text-slate-500 block text-[9px]">익스포트</span>${t.export}</div>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${t.tags.map(tag => `<span class="text-[10px] bg-orange-950/60 text-orange-300 px-2 py-0.5 rounded border border-orange-800/40">${tag}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    function exportAnimaticPDF() {
+      alert("🎬 [스토리보드 PDF 출력 시뮬레이션]
+2.39:1 아나모픽 화면비 콘티 12개 씬 및 카메라 렌즈/조명 명세서가 PDF로 컴파일되었습니다.");
+    }
+
+    // ================= 60FPS Storyboard Dynamic Canvas =================
+    (function initStoryCanvas() {
+      const canvas = document.getElementById('storyCanvas');
+      const ctx = canvas.getContext('2d');
+      let shotMode = 'wide';
+      let time = 0;
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+        canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.setShotType = function(type) {
+        shotMode = type;
+        ['wide', 'medium', 'close'].forEach(s => {
+          const b = document.getElementById('shot_' + s);
+          if (b) b.className = (s === type) ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-600 text-white shadow' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+        });
+
+        const pDesc = document.getElementById('shotPromptDesc');
+        if (type === 'wide') pDesc.textContent = '카메라 렌즈: 24mm Anamorphic • 황혼 골든아워 측면 역광 (광활한 사막 지평선)';
+        else if (type === 'medium') pDesc.textContent = '카메라 렌즈: 50mm Prime • 키라이트 45도 측면 소프트박스 (대화 신체 언어)';
+        else pDesc.textContent = '카메라 렌즈: 85mm Macro • f/1.4 극단 얕은 심도 (배우 동공 반사광 클로즈업)';
+      };
+
+      function render() {
+        requestAnimationFrame(render);
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        time += 0.02;
+
+        // Cinematic Horizon Background
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#1c0e07');
+        grad.addColorStop(0.5, '#451a03');
+        grad.addColorStop(1, '#0c0a09');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+
+        if (shotMode === 'wide') {
+          // Wide landscape mountains & tiny character silhouette
+          ctx.fillStyle = '#291207';
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.7);
+          ctx.lineTo(w * 0.3, h * 0.5);
+          ctx.lineTo(w * 0.7, h * 0.65);
+          ctx.lineTo(w, h * 0.55);
+          ctx.lineTo(w, h);
+          ctx.lineTo(0, h);
+          ctx.fill();
+
+          // Tiny walking character silhouette
+          const charX = cx + Math.sin(time) * 40;
+          ctx.fillStyle = '#f97316';
+          ctx.fillRect(charX, h * 0.65 - 18, 4, 18);
+          ctx.beginPath();
+          ctx.arc(charX + 2, h * 0.65 - 22, 3, 0, Math.PI * 2);
+          ctx.fill();
+
+        } else if (shotMode === 'medium') {
+          // Waist-up medium silhouette
+          ctx.fillStyle = '#ea580c';
+          // Torso
+          ctx.fillRect(cx - 25, cy - 20, 50, 70);
+          // Head
+          ctx.beginPath();
+          ctx.arc(cx, cy - 45, 20, 0, Math.PI * 2);
+          ctx.fill();
+          // Subtle camera dolly breathing
+          ctx.strokeStyle = 'rgba(251, 146, 60, 0.4)';
+          ctx.strokeRect(cx - 45 + Math.sin(time) * 5, cy - 75, 90, 130);
+
+        } else {
+          // Extreme close-up of eye
+          ctx.strokeStyle = '#fdba74';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 90, 45, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Iris
+          const pupilMove = Math.sin(time * 2) * 15;
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.arc(cx + pupilMove, cy, 26, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pupil
+          ctx.fillStyle = '#000000';
+          ctx.beginPath();
+          ctx.arc(cx + pupilMove, cy, 14, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Reflection Catchlight
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(cx + pupilMove - 6, cy - 6, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Letterbox Anamorphic Bars
+        const barH = h * 0.12;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, w, barH);
+        ctx.fillRect(0, h - barH, w, barH);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

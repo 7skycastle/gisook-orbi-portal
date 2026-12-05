@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "2050c56d-f29a-47ab-b7f5-68c306632c23",
+  "revision": 1,
+  "name": "에픽아카데미",
+  "updatedAt": "2026-10-20T10:25:19.356093Z",
+  "academy": {
+    "name": "에픽아카데미",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "논술/수능/컨설팅 은 에픽아카데미",
+    "phone": "031-712-9911",
+    "url": "http://www.epic-academy.co.kr",
+    "address": "경기 성남시 분당구 정자동 15-1 폴라리스빌딩2 7층 703~705호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#dddddd",
+      "border": "#f7f7f7"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "ea4d819a-7449-4df4-8452-7c4361c9b07f",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "2c2b16af-1cd5-4b75-b9a6-c827b9cf6162",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에픽아카데미",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-712-9911",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ab3d47be-665c-4e3b-b3b8-6cf2b5545c18",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에픽 아카데미",
+            "body": "논술/수능/컨설팅 은 에픽아카데미",
+            "button": "입학 상담 신청",
+            "link": "031-712-9911",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2a8aa7d3-cc01-4660-8c69-8bba908d4240",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에픽소개에픽을 영상으로 만나보세요.more view +",
+            "body": "에픽을 영상으로 만나보세요.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "60e0ea23-1bf3-42fd-b89c-a2140eece5cc",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "공지사항more view +",
+            "body": "[분당에픽] 2026 8월 17일 제 4회 에픽 모의논술고사 실시 ㅣ 인문논술\r\n\r\n \r\n\r\n \r\n\r\n\r\n\r\n \r\n\r\n \r\n\r\n전국 유일무이 학원 자체 논술 모의고사\r\n\r\n★논술 적합도 테스트★\r\n\r\n​\r\n\r\n​\r\n\r\n1~3회차 모의논술 연속 전석 마감\r\n\r\n에픽 모의논술은 회차마다 조기 마감될 만큼 많은 학생들이 관심을 갖고 응시하고있습니다.\r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n응시 인원이 많을수록\r\n\r\n내 위치를 더욱 객관적으로 확인할 수 있고,\r\n\r\n실제 시험과 가장 유사한 환경에서 실전 경험을 쌓을 수 있습니다.\r\n\r\n​\r\n\r\n \r\n\r\n\r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n\r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n\r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n\r\n\r\n \r\n\r\n \r\n\r\n \r\n\r\n■ 쾌적한 강의 환경을 위해 현장 해설강의 정원제한있습니다.\r\n\r\n​\r\n\r\n■현장 해설강의는 조기 마감이 예상되오니 빠른 신청 바랍니다.\r\n\r\n- 초과 인원은 온라인 해설강의로 ",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9a0f9648-8dfe-44e0-bfc5-f95a522af1e1",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "390101b1-7597-44d0-b132-505999111669",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "대입 합격 =에픽",
+            "body": "EPICACADEMY\n논술 / 수능 / 컨설팅 을 한번에 관리할 수 있는 에픽만의 토탈케어로 학생들에게 가장 효율적인 솔류션을 지원하고, 최상의 결과를 도출해 냅니다.\n프로그램 소개",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4792ee2b-469d-4c66-a7c1-31171f9ce938",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "학원안내에픽 지점을 확인해보세요.",
+            "body": "전화 상담: 031-712-9911\n위치: 경기 성남시 분당구 정자동 15-1 폴라리스빌딩2 7층 703~705호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-712-9911",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "48b1dd3d-207a-4299-9ba1-db79531e2293",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 에픽아카데미. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 정자동 15-1 폴라리스빌딩2 7층 703~705호 | 대표번호: 031-712-9911",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

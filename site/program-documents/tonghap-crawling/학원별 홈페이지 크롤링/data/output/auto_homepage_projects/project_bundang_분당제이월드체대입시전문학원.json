@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "d6f844c8-f23d-4ffc-963a-0b187810cb2c",
+  "revision": 1,
+  "name": "분당제이월드 체대입시전문학원",
+  "updatedAt": "2026-10-20T09:52:15.965325Z",
+  "academy": {
+    "name": "분당제이월드 체대입시전문학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "분당제이월드 체대입시전문학원 공식 홈페이지입니다.",
+    "phone": "010-2427-3841",
+    "url": "http://jworldsports.co.kr/",
+    "address": "경기 성남시 분당구 정자동 46-3 신흥조합상가 지하1층, 3층 301, 302호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "65271222-ab4b-416f-87b0-a3d33079ba5a",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "bfecb245-8163-4809-afd4-6094fbbbc488",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "분당제이월드 체대입시전문학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "010-2427-3841",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e6aa3999-3dbe-49a9-8279-11d6b101962e",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "운동을 넘어,",
+            "body": "운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.\n운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.\n운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.",
+            "button": "입학 상담 신청",
+            "link": "010-2427-3841",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "07a67c60-dd7a-41f1-a37f-1ae025af7ff5",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "운동을 넘어,",
+            "body": "경기도 성남시 분당구 백현로 148 3층\njworld7043841@naver.com\n010-2427-3841",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2d559ea9-4639-4309-b792-715e7c78e4d4",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입시상담",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5a480ea1-d1f8-44c1-aac5-61cf1c31086f",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "099b52be-a020-432f-93b5-f9ff51acfe92",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0c34c5e2-0626-48b6-a18c-a64a81878794",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 010-2427-3841\n위치: 경기 성남시 분당구 정자동 46-3 신흥조합상가 지하1층, 3층 301, 302호",
+            "button": "전화 상담 연결",
+            "link": "tel:010-2427-3841",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ab105af2-6ceb-4daa-b3cd-b51a91526ba9",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 분당제이월드 체대입시전문학원. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 정자동 46-3 신흥조합상가 지하1층, 3층 301, 302호 | 대표번호: 010-2427-3841",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

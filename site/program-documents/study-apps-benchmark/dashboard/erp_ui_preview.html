@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>K-Study ERP 벤치마크 & 실무 화면 시뮬레이터</title>
+  
+  <!-- K-Study 폰트: Noto Sans KR 전 굵기 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* K-Study 핵심 CSS 변수 및 스타일 규칙 */
+    :root {
+      --primary: #3267FF;
+      --primary-soft: #EEF4FF;
+      --accent: #7C3AED;
+      --accent-soft: #F7F2FF;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFF;
+      --line: #E6ECF7;
+      --text-main: #101828;
+      --text-body: #334155;
+      --text-sub: #5C6B82;
+      --success: #047857;
+      --warning: #B45309;
+      --danger: #D4265A;
+      --info: #0369A1;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 50%, #F6F2FF 100%);
+      background-attachment: fixed;
+      color: #334155;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      min-height: 100vh;
+    }
+
+    /* K-Study 시그니처 카드 그림자 */
+    .k-card {
+      background: #FFFFFF;
+      border: 1px solid #E6ECF7;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(50, 103, 255, 0.06);
+    }
+
+    .k-card-sub {
+      background: #FFFFFF;
+      border: 1px solid #E6ECF7;
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(16, 24, 40, 0.03);
+    }
+
+    /* 커스텀 슬림 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* 이카운트 엑셀 그리드 스타일 */
+    .ecount-grid th {
+      background-color: #E9EEF4;
+      border: 1px solid #B8C4D1;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 6px;
+      text-align: center;
+    }
+    .ecount-grid td {
+      border: 1px solid #CBD5E1;
+      padding: 3px 6px;
+      font-size: 11px;
+      background-color: #FFFFFF;
+      color: #1E293B;
+    }
+    .ecount-grid tr:hover td {
+      background-color: #F8FAFC;
+    }
+
+    /* 뉴젠 윈도우 스타일 */
+    .win-bevel-out {
+      border-top: 2px solid #FFFFFF;
+      border-left: 2px solid #FFFFFF;
+      border-right: 2px solid #808080;
+      border-bottom: 2px solid #808080;
+    }
+    .win-bevel-in {
+      border-top: 1px solid #7F9DB9;
+      border-left: 1px solid #7F9DB9;
+      border-right: 1px solid #FFFFFF;
+      border-bottom: 1px solid #FFFFFF;
+    }
+
+    /* SAP Fiori 타일 */
+    .fiori-tile {
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      transition: all 0.2s ease;
+    }
+    .fiori-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="flex flex-col antialiased">
+
+  <!-- =========================================================================
+       1. K-Study 시그니처 상단 블러 헤더 (Sticky Blur Header)
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[#E6ECF7] px-4 sm:px-6 py-3.5 transition-all">
+    <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+      
+      <!-- 로고 및 서비스 타이틀 -->
+      <div class="flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-2xl bg-[#3267FF] text-white flex items-center justify-center font-black text-xl shadow-md shadow-[#3267FF]/25 shrink-0">
+          K
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-[#101828]">K-Study ERP 벤치마크 리포트</h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#047857]">
+              <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-[#12B981] animate-pulse"></span>
+              2026 Live Simulator
+            </span>
+          </div>
+          <p class="text-xs text-[#5C6B82] mt-0.5">국내외 6대 ERP 실제 인터페이스 구성 · UI/UX 디자인 시스템 · 실무 장단점 해부</p>
+        </div>
+      </div>
+
+      <!-- 상단 우측 액션 도구 -->
+      <div class="flex items-center gap-2">
+        <a href="global_erp_preview.html" class="px-3.5 py-1.5 rounded-xl bg-[#3267FF] hover:bg-[#2554db] text-white text-xs font-bold shadow-sm shadow-[#3267FF]/20 flex items-center gap-1.5 transition active:scale-95">
+          <span>🌍</span>
+          <span>해외 10개국 ERP 시뮬레이터</span>
+        </a>
+        <a href="ERP_COMPARISON_REPORT.md" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-[#EEF4FF] hover:bg-[#dbe7ff] text-[#3267FF] text-xs font-bold border border-[#3267FF]/20 flex items-center gap-1.5 transition active:scale-95">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>심층 분석 보고서</span>
+        </a>
+        <button id="toggleInfoBtn" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F8FAFF] text-[#101828] text-xs font-bold border border-[#E6ECF7] shadow-sm flex items-center gap-1.5 transition active:scale-95">
+          <i data-lucide="sidebar" class="w-3.5 h-3.5 text-[#7C3AED]"></i>
+          <span>분석 패널 토글</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. 메인 컨테이너 영역
+       ========================================================================= -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-6 space-y-6">
+
+    <!-- 상단 1열: K-Study 알약형(Pill) ERP 선택 세그먼트 컨트롤러 -->
+    <section class="k-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="text-[11px] font-extrabold text-[#7C3AED] uppercase tracking-wider block">Target Selection</span>
+        <h2 class="text-sm sm:text-base font-black text-[#101828]">시뮬레이션할 ERP 프로그램을 선택하세요</h2>
+      </div>
+
+      <!-- K-Study 시그니처 알약형 탭 버튼 바 -->
+      <div class="bg-[#F8FAFF] p-1.5 border border-[#E6ECF7] rounded-2xl flex items-center gap-1 overflow-x-auto" id="erpTabContainer">
+        <!-- JavaScript로 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 상단 2열: 메인 스크린 시뮬레이터 + 우측 심층 분석 패널 (2열 그리드) -->
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- =====================================================================
+           좌측/중앙: 실제 앱 화면 시뮬레이터 (Screen Canvas)
+           ===================================================================== -->
+      <section class="flex-1 w-full k-card overflow-hidden flex flex-col min-h-[760px] border border-[#E6ECF7]">
+        
+        <!-- 시뮬레이터 상단 가상 브라우저 헤더 바 -->
+        <div class="bg-[#F8FAFF] px-5 py-3 border-b border-[#E6ECF7] flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center space-x-2.5">
+            <div class="flex space-x-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#FF5A7A]/90 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-[#F59E0B]/90 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-[#12B981]/90 inline-block"></span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1 bg-white rounded-lg border border-[#E6ECF7] text-xs font-mono text-[#5C6B82] shadow-sm ml-2">
+              <i data-lucide="lock" class="w-3 h-3 text-[#12B981]"></i>
+              <span id="simAddressBar">https://app.ecount.com/kr/sale_entry</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#EEF4FF] text-[#3267FF] border border-[#3267FF]/20" id="simDesignTag">
+              Excel-Grid Adaptive UI
+            </span>
+            <span class="text-[11px] font-bold text-[#5C6B82]" id="simTierTag">
+              소·중소기업 표준
+            </span>
+          </div>
+        </div>
+
+        <!-- 시뮬레이터 실제 뷰포트 (ERP별 컴포넌트 주입) -->
+        <div class="flex-1 bg-white relative overflow-auto" id="simulatorViewport">
+          <!-- 동적 렌더링 -->
+        </div>
+
+        <!-- 시뮬레이터 하단 인터랙션 힌트 바 -->
+        <div class="bg-[#F8FAFF] border-t border-[#E6ECF7] px-5 py-2.5 text-xs flex flex-wrap items-center justify-between text-[#5C6B82]">
+          <div class="flex items-center gap-2 font-medium" id="simShortcutNotice">
+            <span class="text-[#3267FF] font-black">💡 실무 조작 단축키:</span>
+            <span class="text-[#101828]">Tab/Enter 연속 행 이동 | F8 전표 저장</span>
+          </div>
+          <div class="text-[11px] text-[#5C6B82]">
+            화면 내 버튼과 입력필드를 직접 클릭하여 실제 소프트웨어 작동 감각을 체험해보세요.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =====================================================================
+           우측: K-Study 심층 UI/UX 해부 및 장단점 분석 패널
+           ===================================================================== -->
+      <aside id="analysisPanel" class="w-full lg:w-[440px] k-card p-6 space-y-6 shrink-0 transition-all">
+        
+        <!-- 헤더 및 타겟 정보 -->
+        <div class="border-b border-[#E6ECF7] pb-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#3267FF] tracking-wider uppercase" id="panelVendor">더존비즈온</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F7F2FF] text-[#7C3AED] border border-[#7C3AED]/20" id="panelDeploy">클라우드 SaaS</span>
+          </div>
+          <h3 class="text-xl font-black text-[#101828]" id="panelName">더존 Amaranth 10</h3>
+          <p class="text-xs text-[#5C6B82] leading-relaxed" id="panelTagline">ERP, 그룹웨어, 문서관리가 완전히 융합된 차세대 올인원 비즈니스 플랫폼</p>
+        </div>
+
+        <!-- 6대 역량 지표 스코어 카드 -->
+        <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#101828] flex items-center gap-1.5">
+              <i data-lucide="bar-chart-2" class="w-4 h-4 text-[#3267FF]"></i>
+              UI/UX 6대 역량 지표
+            </span>
+            <span class="text-xs font-black text-[#3267FF]" id="panelAvgScore">평균 8.7점 / 10점</span>
+          </div>
+
+          <!-- 점수 바 목록 -->
+          <div class="space-y-2 text-xs" id="panelScoreList">
+            <!-- 동적 주입 -->
+          </div>
+        </div>
+
+        <!-- 인터페이스 구조 및 디자인 시스템 해부 -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-black text-[#101828] flex items-center gap-1.5">
+            <i data-lucide="layout-template" class="w-4 h-4 text-[#7C3AED]"></i>
+            인터페이스 &amp; 디자인 시스템 분석
+          </h4>
+          <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-2xl p-4 text-xs text-[#334155] leading-relaxed space-y-2" id="panelUiBreakdown">
+            <!-- 동적 주입 -->
+          </div>
+        </div>
+
+        <!-- 실무 장점 (Pros) -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-black text-[#047857] flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#12B981]"></i>
+            실무 현업 관점의 강점 (Pros)
+          </h4>
+          <ul class="space-y-1.5 text-xs text-[#334155]" id="panelProsList">
+            <!-- 동적 주입 -->
+          </ul>
+        </div>
+
+        <!-- 실무 주의점/한계 (Cons) -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-black text-[#D4265A] flex items-center gap-1.5">
+            <i data-lucide="alert-octagon" class="w-4 h-4 text-[#FF5A7A]"></i>
+            도입 시 주의점 및 한계 (Cons)
+          </h4>
+          <ul class="space-y-1.5 text-xs text-[#334155]" id="panelConsList">
+            <!-- 동적 주입 -->
+          </ul>
+        </div>
+
+        <!-- 추천 타겟 가이드 -->
+        <div class="bg-[#EEF4FF] border border-[#3267FF]/20 rounded-2xl p-4 space-y-1.5">
+          <span class="text-[11px] font-black text-[#3267FF] uppercase tracking-wider block">Best Recommendation</span>
+          <p class="text-xs text-[#101828] font-semibold leading-relaxed" id="panelBestFit"></p>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       3. 푸터
+       ========================================================================= -->
+  <footer class="max-w-[1600px] w-full mx-auto px-6 py-8 border-t border-[#E6ECF7] text-center text-xs text-[#5C6B82] space-y-1">
+    <p class="font-bold text-[#101828]">K-Study Design System Template | 6대 ERP 벤치마크 &amp; 실무 화면 시뮬레이터</p>
+    <p>Based on K-Study UI Architecture (Noto Sans KR, #3267FF, WCAG AA Verified)</p>
+  </footer>
+
+  <!-- =========================================================================
+       4. 데이터셋 및 인터랙션 스크립트
+       ========================================================================= -->
+  <script>
+    const erpData = [
+      {
+        id: "ecount",
+        name: "이카운트 ERP",
+        vendor: "(주)이카운트",
+        url: "https://login.ecount.com/sale_entry",
+        tier: "소기업 · 중소기업 표준",
+        deploy: "100% 클라우드 SaaS",
+        tagline: "스프레드시트 엑셀형 고밀도 그리드 & 초고속 키보드 타건 분개 ERP",
+        design_system: "Excel-Grid Adaptive UI",
+        shortcuts: "Tab/Enter로 연속 행 입력 | F8 전표 저장 | F4 거래처 검색",
+        scores: [
+          { label: "비주얼 세련미", val: 5.8, color: "bg-slate-400" },
+          { label: "데이터 입력 효율 (타건 속도)", val: 9.5, color: "bg-[#12B981]" },
+          { label: "초보자 학습 용이성", val: 6.2, color: "bg-[#F59E0B]" },
+          { label: "화면 셀프 커스터마이징", val: 8.8, color: "bg-[#3267FF]" },
+          { label: "모바일 터치 최적화", val: 7.0, color: "bg-[#7C3AED]" },
+          { label: "엔터프라이즈 확장성", val: 6.5, color: "bg-slate-400" }
+        ],
+        avg_score: "7.3",
+        ui_breakdown: `
+          <p>• <strong>레이아웃:</strong> 상단 파란색 GNB + 좌측 모듈 아코디언 트리 + 메인 엑셀 전표 그리드</p>
+          <p>• <strong>인터랙션:</strong> 마우스 클릭 없이 Tab, Enter, 화살표 방향키만으로 전표 수십 줄을 1분 만에 쳐내는 구조</p>
+          <p>• <strong>정보 밀도:</strong> 극도로 높음 (여백을 극소화하여 한 화면에 최대 수량의 데이터와 단가를 노출)</p>
+          <p>• <strong>화면 커스텀:</strong> 사용자가 필요 없는 필드는 숨기고 필수 컬럼은 직접 추가/배치 가능</p>
+        `,
+        pros: [
+          "압도적인 가성비: 사용자 수 제한 없는 월 4만원 정액제",
+          "초고속 연속 전표 입력: 엑셀과 동일한 Tab/Enter 타건감으로 숙련자 업무 속도 최상",
+          "엑셀 완벽 호환: 원클릭 엑셀 업로드 및 서식 그대로 다운로드",
+          "100% 웹 SaaS: 프로그램 설치 없이 크롬/엣지 브라우저에서 바로 사용"
+        ],
+        cons: [
+          "올드하고 투박한 인터페이스: 최근 유행하는 모던 SaaS 대비 시각적 매력 부족",
+          "비전공자 진입장벽: 회계 계정이나 재고 프로세스를 모르면 메뉴 찾기 난해",
+          "모바일 화면의 답답함: PC 그리드를 축소한 형태라 스마트폰 터치 입력 시 피로"
+        ],
+        best_fit: "5~100인 규모의 유통/제조/도소매 기업 중, 계정 추가 비용 없이 엑셀처럼 빠르게 재고·회계를 쳐내야 하는 실속형 기업에 최적입니다.",
+        renderScreen: function() {
+          return `
+            <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F4F6F9]">
+              <!-- 이카운트 상단 GNB -->
+              <div class="bg-[#1F497D] text-white px-3 py-1.5 flex items-center justify-between border-b border-[#163861]">
+                <div class="flex items-center space-x-4">
+                  <div class="font-black text-sm tracking-tight flex items-center gap-1.5">
+                    <span class="bg-amber-400 text-slate-900 text-[10px] font-black px-1.5 py-0.5 rounded">e</span>
+                    ECOUNT ERP
+                  </div>
+                  <nav class="flex space-x-1 text-[11px] font-bold">
+                    <a href="#" class="px-2.5 py-1 rounded bg-[#2E5D99] text-white">재고 I</a>
+                    <a href="#" class="px-2.5 py-1 rounded hover:bg-[#2E5D99] text-slate-200">재고 II</a>
+                    <a href="#" class="px-2.5 py-1 rounded hover:bg-[#2E5D99] text-slate-200">회계 I</a>
+                    <a href="#" class="px-2.5 py-1 rounded hover:bg-[#2E5D99] text-slate-200">원가관리</a>
+                    <a href="#" class="px-2.5 py-1 rounded hover:bg-[#2E5D99] text-slate-200">인사급여</a>
+                  </nav>
+                </div>
+                <div class="flex items-center space-x-2 text-[11px]">
+                  <span class="text-slate-300">홍길동 (관리자) | (주)한국테크</span>
+                  <button class="bg-[#163861] hover:bg-[#0F2847] px-2 py-0.5 rounded text-[10px] text-slate-200">로그아웃</button>
+                </div>
+              </div>
+
+              <!-- 서브 툴바 -->
+              <div class="bg-[#E9EEF4] px-3 py-1.5 border-b border-[#CBD5E1] flex items-center justify-between text-[11px]">
+                <div class="flex items-center space-x-2">
+                  <span class="font-bold text-slate-800 flex items-center gap-1">
+                    <span class="text-blue-600">■</span> 판매입력 (일반매출)
+                  </span>
+                  <span class="text-slate-400">|</span>
+                  <span class="text-slate-500 font-mono">전표일자: 2026-10-25</span>
+                </div>
+                <div class="flex items-center space-x-1">
+                  <button class="px-2.5 py-1 bg-blue-600 text-white rounded font-bold hover:bg-blue-700 shadow-sm" onclick="alert('전표가 정상 저장되었습니다. (F8)')">저장 (F8)</button>
+                  <button class="px-2.5 py-1 bg-white border border-slate-300 rounded hover:bg-slate-50 text-slate-700 font-medium">인쇄 (F7)</button>
+                  <button class="px-2.5 py-1 bg-emerald-600 text-white rounded hover:bg-emerald-700 font-medium">엑셀업로드</button>
+                  <button class="px-2.5 py-1 bg-slate-700 text-white rounded hover:bg-slate-800 font-medium" onclick="alert('[셀프 커스터마이징] 항목 순서 및 필수 여부 수정 창이 열립니다.')">양식설정</button>
+                </div>
+              </div>
+
+              <!-- 메인 바디: 좌측 메뉴 + 본문 엑셀 전표 그리드 -->
+              <div class="flex-1 flex overflow-hidden">
+                <!-- 좌측 아코디언 메뉴 -->
+                <div class="w-44 bg-white border-r border-slate-300 p-2 space-y-1 text-[11px] overflow-y-auto shrink-0">
+                  <div class="font-bold text-slate-700 pb-1 border-b border-slate-200">영업관리</div>
+                  <div class="pl-2 space-y-1">
+                    <div class="text-blue-700 font-bold bg-blue-50 px-1.5 py-1 rounded border-l-2 border-blue-600">▶ 판매입력</div>
+                    <div class="text-slate-600 hover:text-slate-900 px-1.5 py-0.5 cursor-pointer">▶ 판매현황/조회</div>
+                    <div class="text-slate-600 hover:text-slate-900 px-1.5 py-0.5 cursor-pointer">▶ 주문서입력</div>
+                  </div>
+                  <div class="font-bold text-slate-700 pt-2 pb-1 border-b border-slate-200">구매관리</div>
+                  <div class="pl-2 space-y-1 text-slate-600">
+                    <div class="hover:text-slate-900 px-1.5 py-0.5 cursor-pointer">▶ 구매입력</div>
+                    <div class="hover:text-slate-900 px-1.5 py-0.5 cursor-pointer">▶ 발주서입력</div>
+                  </div>
+                </div>
+
+                <!-- 우측 전표 입력 테이블 -->
+                <div class="flex-1 p-3 overflow-auto flex flex-col space-y-2 bg-[#F8FAFC]">
+                  <!-- 상단 마스터 폼 -->
+                  <div class="bg-white p-2.5 rounded border border-slate-300 grid grid-cols-4 gap-2 text-[11px]">
+                    <div class="flex items-center space-x-1">
+                      <span class="w-16 text-slate-500 font-bold text-right">일자:</span>
+                      <input type="date" value="2026-10-25" class="border border-slate-300 rounded px-1.5 py-0.5 text-xs flex-1">
+                    </div>
+                    <div class="flex items-center space-x-1">
+                      <span class="w-16 text-slate-500 font-bold text-right">거래처:</span>
+                      <div class="flex-1 flex">
+                        <input type="text" value="A0012 삼진정밀" class="border border-slate-300 rounded-l px-1.5 py-0.5 text-xs flex-1 bg-amber-50 font-bold text-slate-900">
+                        <button class="bg-slate-200 border-y border-r border-slate-300 px-1.5 text-[10px] rounded-r">🔍</button>
+                      </div>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                      <span class="w-16 text-slate-500 font-bold text-right">담당자:</span>
+                      <input type="text" value="김영희 대리" class="border border-slate-300 rounded px-1.5 py-0.5 text-xs flex-1">
+                    </div>
+                    <div class="flex items-center space-x-1">
+                      <span class="w-16 text-slate-500 font-bold text-right">출고창고:</span>
+                      <select class="border border-slate-300 rounded px-1.5 py-0.5 text-xs flex-1 font-medium">
+                        <option>01. 본사 1창고</option>
+                        <option>02. 경기 물류센터</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- 엑셀형 전표 상세 그리드 -->
+                  <div class="flex-1 bg-white border border-slate-300 rounded overflow-auto shadow-inner">
+                    <table class="w-full border-collapse ecount-grid">
+                      <thead>
+                        <tr>
+                          <th style="width: 35px;">No</th>
+                          <th style="width: 100px;">품목코드</th>
+                          <th>품목명(규격)</th>
+                          <th style="width: 70px;">수량</th>
+                          <th style="width: 90px;">단가</th>
+                          <th style="width: 100px;">공급가액</th>
+                          <th style="width: 90px;">부가세</th>
+                          <th>적요 (비고)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="text-center font-mono">1</td>
+                          <td><input type="text" value="PRD-0142" class="w-full border-none p-0.5 bg-transparent font-mono font-bold"></td>
+                          <td><input type="text" value="알루미늄 프레임 A-Type (500x300)" class="w-full border-none p-0.5 bg-transparent"></td>
+                          <td><input type="number" value="120" class="w-full border-none p-0.5 text-right font-mono font-bold"></td>
+                          <td><input type="number" value="15000" class="w-full border-none p-0.5 text-right font-mono"></td>
+                          <td class="text-right font-mono font-bold pr-1 text-slate-900">1,800,000</td>
+                          <td class="text-right font-mono pr-1 text-slate-600">180,000</td>
+                          <td><input type="text" value="10월 정기 납품 건" class="w-full border-none p-0.5"></td>
+                        </tr>
+                        <tr>
+                          <td class="text-center font-mono">2</td>
+                          <td><input type="text" value="PRD-0188" class="w-full border-none p-0.5 bg-transparent font-mono font-bold"></td>
+                          <td><input type="text" value="스테인리스 고정 브라켓 (SUS304)" class="w-full border-none p-0.5 bg-transparent"></td>
+                          <td><input type="number" value="350" class="w-full border-none p-0.5 text-right font-mono font-bold"></td>
+                          <td><input type="number" value="4200" class="w-full border-none p-0.5 text-right font-mono"></td>
+                          <td class="text-right font-mono font-bold pr-1 text-slate-900">1,470,000</td>
+                          <td class="text-right font-mono pr-1 text-slate-600">147,000</td>
+                          <td><input type="text" value="볼트 너트 세트 동봉" class="w-full border-none p-0.5"></td>
+                        </tr>
+                        <!-- 빈 입력 대기 행 -->
+                        <tr class="bg-blue-50/40">
+                          <td class="text-center font-mono text-blue-600 font-bold">+</td>
+                          <td><input type="text" placeholder="코드(F4)" class="w-full border border-blue-300 rounded p-0.5 bg-white font-mono focus:bg-yellow-50"></td>
+                          <td><input type="text" placeholder="품목 선택 대기" class="w-full border-none p-0.5 bg-transparent text-slate-400"></td>
+                          <td><input type="number" class="w-full border-none p-0.5 text-right font-mono"></td>
+                          <td><input type="number" class="w-full border-none p-0.5 text-right font-mono"></td>
+                          <td class="text-right font-mono text-slate-400 pr-1">0</td>
+                          <td class="text-right font-mono text-slate-400 pr-1">0</td>
+                          <td><input type="text" class="w-full border-none p-0.5"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- 하단 집계 바 -->
+                  <div class="bg-[#E2E8F0] p-2 rounded border border-slate-300 flex items-center justify-between font-mono text-xs font-bold text-slate-800">
+                    <div class="flex space-x-4">
+                      <span>총 수량: <span class="text-blue-700">470</span> 개</span>
+                      <span>공급가액: <span class="text-blue-700">3,270,000</span> 원</span>
+                      <span>부가세: <span class="text-blue-700">327,000</span> 원</span>
+                    </div>
+                    <div class="text-sm text-rose-700">
+                      합계금액: 3,597,000 원
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: "douzone",
+        name: "더존 Amaranth 10",
+        vendor: "(주)더존비즈온",
+        url: "https://amaranth10.douzone.com/portal/main",
+        tier: "중견기업 · 상장사 · 대기업",
+        deploy: "클라우드 SaaS / 하이브리드",
+        tagline: "ERP, 그룹웨어, 문서관리가 융합된 차세대 올인원 비즈니스 플랫폼",
+        design_system: "TANGO Design System (Tangram, Alive, Grid)",
+        shortcuts: "통합 검색(Ctrl+K) | ONE AI 자연어 질의 | 전표 내 결재선 즉시 호출",
+        scores: [
+          { label: "비주얼 세련미", val: 9.3, color: "bg-[#12B981]" },
+          { label: "데이터 입력 효율", val: 8.4, color: "bg-[#3267FF]" },
+          { label: "초보자 학습 용이성", val: 8.0, color: "bg-[#7C3AED]" },
+          { label: "화면 위젯 커스텀 (탱그램)", val: 8.5, color: "bg-[#F59E0B]" },
+          { label: "모바일/태블릿 동기화", val: 9.2, color: "bg-[#12B981]" },
+          { label: "엔터프라이즈 확장성", val: 9.0, color: "bg-[#12B981]" }
+        ],
+        avg_score: "8.7",
+        ui_breakdown: `
+          <p>• <strong>레이아웃:</strong> 상단 옴니서치(Omni-Search) + 사용자 맞춤형 포털 뷰(탱그램 위젯) + 우측 실시간 협업 패널</p>
+          <p>• <strong>융합 UX:</strong> ERP 회계 전표에서 별도 창 없이 곧바로 그룹웨어 전자결재선이 펼쳐지는 맥락 유지형(Contextual) 설계</p>
+          <p>• <strong>ONE AI:</strong> "이번 달 영업부 접대비 지출 현황 요약해줘" 같은 자연어 프롬프트가 대시보드 내 직접 통합</p>
+          <p>• <strong>디자인 톤:</strong> 플랫 디자인, 라운드 코너, 세련된 타이포그래피로 글로벌 SaaS(Slack, Notion) 수준의 높은 완성도</p>
+        `,
+        pros: [
+          "단절 없는 올인원: ERP, 결재, 메일, 메신저, 웹하드가 하나로 연결되어 시스템 간 이동 피로 전무",
+          "국내 세무·회계 기준 압도적 신뢰도: 세법 개정 및 국세청 전자신고 서식 즉각 자동 패치",
+          "사내 수용 저항 최소화: 미려한 UI로 신입 사원부터 임원까지 높은 사용 만족도",
+          "ONE AI 업무 생산성: 방대한 경영 지표를 차트와 인사이트 요약으로 자동 생성"
+        ],
+        cons: [
+          "비싼 도입 및 유지관리비: 소기업이 부담하기에는 라이선스 및 컨설팅 단가 높음",
+          "초기 관리자 설정의 방대함: 조직도, 결재 권한, ECM 보안 정책 등 세팅 파라미터 방대",
+          "단순 경리 업무에는 과스펙: 복잡한 기능이 많아 단순 장부 기장만 원할 땐 낭비"
+        ],
+        best_fit: "50~500인 이상 중견기업으로, ERP와 전자결재를 따로 쓰면서 결재와 전표가 겉도는 문제를 해결하고 전사 스마트워크 환경을 구축하려는 기업에 최적입니다.",
+        renderScreen: function() {
+          return `
+            <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F1F5F9]">
+              <!-- Amaranth 10 상단 네이비 옴니 헤더 -->
+              <div class="bg-[#0F172A] text-white px-4 py-2.5 flex items-center justify-between border-b border-slate-800 shadow-md">
+                <div class="flex items-center space-x-4">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 text-white font-black text-xs flex items-center justify-center">A</span>
+                    <span class="font-extrabold text-sm tracking-tight text-white">Amaranth <span class="text-emerald-400">10</span></span>
+                  </div>
+                  <div class="relative w-72">
+                    <input type="text" placeholder="전표, 결재문서, 직원 통합 검색... (Ctrl+K)" class="w-full bg-slate-800 text-slate-200 text-xs rounded-lg pl-8 pr-3 py-1.5 border border-slate-700 focus:outline-none focus:border-emerald-500">
+                    <span class="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-3 text-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-semibold border border-emerald-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    ONE AI 활성화됨
+                  </span>
+                  <div class="flex items-center gap-2 pl-2 border-l border-slate-700">
+                    <div class="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center text-slate-200 font-bold text-xs">박</div>
+                    <span class="text-slate-300 font-medium">박서준 팀장 (경영기획팀)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 앱 내비게이션 바 -->
+              <div class="bg-white px-4 py-1.5 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-slate-600">
+                <div class="flex space-x-6">
+                  <a href="#" class="text-emerald-600 border-b-2 border-emerald-600 pb-1.5 pt-0.5">나의 대시보드</a>
+                  <a href="#" class="hover:text-slate-900 pb-1.5 pt-0.5">ERP 회계/자금</a>
+                  <a href="#" class="hover:text-slate-900 pb-1.5 pt-0.5">인사/근태</a>
+                  <a href="#" class="hover:text-slate-900 pb-1.5 pt-0.5">전자결재</a>
+                  <a href="#" class="hover:text-slate-900 pb-1.5 pt-0.5">문서관리(ECM)</a>
+                </div>
+                <span class="text-[11px] text-slate-400 font-medium">포털 위젯 편집 (탱그램) ⚙️</span>
+              </div>
+
+              <!-- 메인 탱그램 포털 대시보드 -->
+              <div class="flex-1 p-4 grid grid-cols-12 gap-4 overflow-y-auto">
+                <div class="col-span-8 space-y-4">
+                  
+                  <!-- ONE AI 어시스턴트 카드 -->
+                  <div class="bg-gradient-to-r from-emerald-900/10 via-teal-900/5 to-white p-3.5 rounded-xl border border-emerald-200 shadow-sm flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm font-bold shadow-sm">
+                        ✨
+                      </div>
+                      <div>
+                        <div class="font-bold text-slate-900 text-xs">ONE AI 어시스턴트</div>
+                        <p class="text-[11px] text-slate-500">"이번 달 우리 부서 미집행 예산 현황과 상위 지출 항목을 요약해줘"</p>
+                      </div>
+                    </div>
+                    <button class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 shadow-sm" onclick="alert('ONE AI가 10월 원장을 분석하여 [예산 집행률 68.4%, 잔여 예산 1,420만원] 보고서를 생성했습니다.')">질의 실행</button>
+                  </div>
+
+                  <!-- 전자결재 대기 문서 -->
+                  <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                      <h3 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        결재 대기 문서 (2건)
+                      </h3>
+                      <span class="text-[11px] text-slate-400 cursor-pointer">더보기 &gt;</span>
+                    </div>
+
+                    <div class="divide-y divide-slate-100 text-xs">
+                      <div class="py-2.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-lg">
+                        <div class="flex items-center gap-3">
+                          <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-bold text-[10px]">ERP 지출결의</span>
+                          <div>
+                            <p class="font-semibold text-slate-800">[회계팀] 10월 개발부 소프트웨어 라이선스 비용 정산</p>
+                            <span class="text-[10px] text-slate-400">금액: 4,850,000원 | 증빙: 세금계산서 첨부</span>
+                          </div>
+                        </div>
+                        <button class="px-2.5 py-1 bg-emerald-600 text-white rounded font-bold hover:bg-emerald-700 text-[11px]" onclick="alert('[단절 없는 UX] 결재 모달 내에서 ERP 전표 분개 내역이 원클릭으로 열립니다.')">결재 승인</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 실시간 자금 현황 -->
+                  <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <h3 class="font-bold text-slate-900 text-xs">실시간 자금 일보 및 통장 잔고</h3>
+                      <span class="text-[11px] text-emerald-600 font-bold">스크래핑 완료</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                      <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        <span class="text-[10px] text-slate-500">당일 총 입금액</span>
+                        <p class="text-sm font-bold text-blue-600 mt-0.5">₩ 84,200,000</p>
+                      </div>
+                      <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        <span class="text-[10px] text-slate-500">당일 총 출금액</span>
+                        <p class="text-sm font-bold text-rose-600 mt-0.5">₩ 19,450,000</p>
+                      </div>
+                      <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        <span class="text-[10px] text-slate-500">주요 4대 은행 총 잔고</span>
+                        <p class="text-sm font-bold text-slate-900 mt-0.5">₩ 1,248,500,000</p>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="col-span-4 space-y-4">
+                  <!-- 일정 & 사내 알림 -->
+                  <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <h4 class="font-bold text-slate-900 text-xs">오늘의 팀 일정</h4>
+                    <ul class="text-[11px] text-slate-600 space-y-1.5 pt-1">
+                      <li class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                        14:00 4분기 경영실적 ERP 결산 회의
+                      </li>
+                      <li class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        16:30 주거래 은행 자금 담당자 미팅
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: "younglimwon",
+        name: "영림원 K-System Ace",
+        vendor: "(주)영림원소프트랩",
+        url: "https://ksystem.co.kr/ace/process_map",
+        tier: "제조업 특화 · 중견기업 · 상장사",
+        deploy: "구축형(On-Premise) / SystemEver",
+        tagline: "산업별 Best Practice와 시각화 프로세스 맵(Flowchart) 중심의 제조원가 결산 ERP",
+        design_system: "Process-Centric Flow System",
+        shortcuts: "프로세스 맵 노드 클릭 시 즉시 화면 이동 | 엑셀 복사/붙여넣기 양방향 지원",
+        scores: [
+          { label: "비주얼 세련미", val: 8.0, color: "bg-[#3267FF]" },
+          { label: "데이터 입력 효율", val: 8.7, color: "bg-[#12B981]" },
+          { label: "초보자 학습 용이성 (프로세스맵)", val: 7.5, color: "bg-[#F59E0B]" },
+          { label: "산업별 맞춤 커스터마이징", val: 9.2, color: "bg-[#12B981]" },
+          { label: "모바일 바코드/PDA 연계", val: 7.8, color: "bg-[#7C3AED]" },
+          { label: "제조/원가 엔터프라이즈 확장성", val: 9.4, color: "bg-[#12B981]" }
+        ],
+        avg_score: "8.4",
+        ui_breakdown: `
+          <p>• <strong>프로세스 맵(Flowchart):</strong> 견적부터 수주, MRP(자재소요량), 발주, 작업지시, 원가배부까지 업무 흐름이 다이어그램으로 시각화</p>
+          <p>• <strong>MDI 탭 환경:</strong> 여러 화면을 탭으로 열어놓고 동시에 데이터 대조 가능</p>
+          <p>• <strong>원가 중심 뷰:</strong> 단순 회계 분개를 넘어 제품 하나당 들어간 노무비, 기계경비, 간접비 배부 내역을 정밀하게 분해 표출</p>
+          <p>• <strong>감사 추적(K-SOX):</strong> 상장사 내부회계관리제도에 맞춰 필드 변경 이력 완벽 추적</p>
+        `,
+        pros: [
+          "제조업에 가장 특화된 프로세스: 제약, 화학, 식품, 자동차부품 표준 패키지 완비",
+          "정밀한 제조원가 분석: 원단위 손익 분석과 공장별 실시간 마진 계산 탁월",
+          "신입 담당자의 빠른 적응: 플로우차트를 보며 자기 업무의 전후 맥락을 직관적으로 이해",
+          "외부 회계감사 완벽 대응: 상장 심사 및 내부통제 규정에 최적화된 아키텍처"
+        ],
+        cons: [
+          "고액의 초기 구축비: 라이선스와 전문 컨설팅 수반으로 수천만~수억 원대 예산 소요",
+          "구축 기간 장기화: 기업 BPR(업무 재설계)과 현업 인터뷰로 최소 3~6개월 필요",
+          "소규모 유통/서비스업에는 과도: 복잡한 공정 관리가 없으면 필드가 지나치게 많아 번거로움"
+        ],
+        best_fit: "100~3,000인 규모의 제약/바이오, 정밀기계, 화학, 조립제조 기업 중 상장을 준비하거나 다단계 BOM과 정밀 원가 결산이 필요한 기업에 강력 추천합니다.",
+        renderScreen: function() {
+          return `
+            <div class="w-full h-full flex flex-col font-sans text-xs bg-[#EEF2F6]">
+              <!-- 상단 MDI 탭 바 -->
+              <div class="bg-[#1E293B] text-white px-3 py-1.5 flex items-center justify-between border-b border-slate-700">
+                <div class="flex items-center space-x-3">
+                  <span class="font-extrabold text-xs text-amber-400 tracking-wider">K-System Ace</span>
+                  <div class="flex space-x-1 text-[11px]">
+                    <div class="bg-amber-500 text-slate-900 font-bold px-3 py-1 rounded-t">📌 [영업/생산] 통합 프로세스 맵</div>
+                    <div class="bg-slate-700 text-slate-200 px-3 py-1 rounded-t cursor-pointer">수주등록 (SO-2026-104) ×</div>
+                  </div>
+                </div>
+                <span class="text-[11px] text-slate-300">영림원산업(주) [제조사업부]</span>
+              </div>
+
+              <!-- 인터랙티브 프로세스 맵 -->
+              <div class="flex-1 p-4 overflow-auto flex flex-col space-y-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-300 shadow-sm space-y-4">
+                  <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                    <span class="font-bold text-slate-800 text-xs">수주에서 제조원가 결산까지의 프로세스 맵</span>
+                    <span class="text-[10px] text-slate-400">단계별 노드를 클릭하여 트랜잭션 화면을 확인하세요</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 overflow-x-auto py-2">
+                    <div class="flex-1 min-w-[120px] p-3 rounded-xl bg-blue-50 border-2 border-blue-400 text-center cursor-pointer hover:shadow-md" onclick="alert('[수주등록] 화면으로 이동합니다.')">
+                      <span class="text-[10px] font-bold text-blue-600">01. 영업</span>
+                      <h4 class="font-bold text-slate-900 text-xs mt-0.5">견적/수주등록</h4>
+                    </div>
+                    <span class="text-slate-400 font-bold">➔</span>
+                    <div class="flex-1 min-w-[120px] p-3 rounded-xl bg-amber-50 border-2 border-amber-400 text-center cursor-pointer hover:shadow-md" onclick="alert('[BOM/MRP 전개] 자재소요량 화면이 열립니다.')">
+                      <span class="text-[10px] font-bold text-amber-600">02. 자재계획</span>
+                      <h4 class="font-bold text-slate-900 text-xs mt-0.5">BOM / MRP 전개</h4>
+                    </div>
+                    <span class="text-slate-400 font-bold">➔</span>
+                    <div class="flex-1 min-w-[120px] p-3 rounded-xl bg-slate-50 border border-slate-300 text-center cursor-pointer hover:shadow-md" onclick="alert('[작업지시] MES 화면이 열립니다.')">
+                      <span class="text-[10px] font-bold text-slate-500">03. 생산</span>
+                      <h4 class="font-bold text-slate-900 text-xs mt-0.5">작업지시/실적</h4>
+                    </div>
+                    <span class="text-slate-400 font-bold">➔</span>
+                    <div class="flex-1 min-w-[120px] p-3 rounded-xl bg-purple-50 border-2 border-purple-400 text-center cursor-pointer hover:shadow-md" onclick="alert('[제조원가 배부] 실제원가 결산표가 열립니다.')">
+                      <span class="text-[10px] font-bold text-purple-600">04. 원가결산</span>
+                      <h4 class="font-bold text-slate-900 text-xs mt-0.5">실제원가 배부</h4>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 하단 BOM 및 원가 테이블 -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-300 shadow-sm flex-1 space-y-2">
+                  <span class="font-bold text-slate-800 text-xs">제품 [고정밀 감속기 R-200] 다단계 BOM 및 단위당 제조원가</span>
+                  <div class="overflow-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-[11px] font-mono">
+                      <thead class="bg-slate-100 text-slate-700 font-bold">
+                        <tr><th class="p-2 text-left font-sans">레벨</th><th class="p-2 text-left">자재코드</th><th class="p-2 text-left font-sans">품목명</th><th class="p-2 text-right">표준원가</th><th class="p-2 text-right">실제배부원가</th><th class="p-2 text-center">차이</th></tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100">
+                        <tr class="bg-amber-50/40 font-bold">
+                          <td class="p-2 font-sans">0. 완제품</td><td class="p-2">PRD-G-200</td><td class="p-2 font-sans">고정밀 서보 감속기 R-200</td><td class="p-2 text-right">485,000</td><td class="p-2 text-right text-blue-700 font-bold">478,200</td><td class="p-2 text-center text-emerald-600">-1.4%</td>
+                        </tr>
+                        <tr>
+                          <td class="p-2 font-sans pl-4">.1 반제품</td><td class="p-2">SUB-GEAR-01</td><td class="p-2 font-sans">유성기어 세트</td><td class="p-2 text-right">75,000</td><td class="p-2 text-right">76,500</td><td class="p-2 text-center text-rose-500">+2.0%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: "newzen",
+        name: "뉴젠 K-ERP / 세무사랑Pro",
+        vendor: "(주)뉴젠솔루션",
+        url: "C:\\Newzen\\KERP\\Bin\\NewzenERP.exe (Client-Server)",
+        tier: "소기업 · 세무사무소 기장 연계",
+        deploy: "PC 설치형 (Client-Server)",
+        tagline: "한국세무사회 공식 기장 DB 100% 호환, 0ms 레이턴시 키패드 고속 분개 회계 ERP",
+        design_system: "Classic Windows Accounting UI",
+        shortcuts: "숫자 키패드로 계정코드 직타 | Space로 거래처 검색 | F12 조회",
+        scores: [
+          { label: "비주얼 세련미 (전통적 윈도우)", val: 5.2, color: "bg-slate-400" },
+          { label: "데이터 입력 효율 (넘버패드 타건)", val: 9.8, color: "bg-[#12B981]" },
+          { label: "초보자 학습 용이성 (자격시험 표준)", val: 8.8, color: "bg-[#3267FF]" },
+          { label: "화면 커스터마이징", val: 5.5, color: "bg-slate-400" },
+          { label: "모바일 원격 대응", val: 4.5, color: "bg-[#FF5A7A]" },
+          { label: "엔터프라이즈 확장성", val: 6.0, color: "bg-slate-400" }
+        ],
+        avg_score: "6.6",
+        ui_breakdown: `
+          <p>• <strong>클래식 윈도우 폼:</strong> 윈도우 탐색기 트리 + 상단 아이콘 툴바 + 로컬 C++ 컴포넌트로 로딩 딜레이 제로(0ms)</p>
+          <p>• <strong>키패드(NumPad) 타건 지향:</strong> 마우스를 전혀 잡지 않고 오른쪽 숫자 키패드만으로 계정코드, 거래처, 금액을 2초당 1줄씩 타건 분개</p>
+          <p>• <strong>창 분리(Drag & Drop):</strong> 장부 창을 밖으로 끌어내어 듀얼 모니터에 총계정원장과 일반전표를 띄워두고 대조 작업</p>
+        `,
+        pros: [
+          "세무사랑Pro와 데이터 100% 일치: 세무대리인과 동일한 DB를 써서 연말 결산 시 파일 변환 오류 제로",
+          "경리 채용 즉시 업무 투입: 전산세무회계/AT 자격시험 취득자라면 교육 0일 차에 바로 고속 타건 가능",
+          "초고속 제로 레이턴시: 웹 브라우저 새로고침이나 네트워크 렉 없이 누르는 즉시 반응",
+          "경제적인 영구 라이선스: 매달 나가는 구독료 부담 없이 실속 있는 패키지 구매 가능"
+        ],
+        cons: [
+          "2000년대 감성의 투박한 디자인: 젊은 직원이나 스타트업 종사자에게 심리적 거부감",
+          "원격/재택근무 제약: 로컬 PC 설치형이 기본이라 외부 접속 시 별도 원격 툴 필요",
+          "모바일 앱 부족: 스마트폰으로 외부에서 결재하거나 실시간 재고를 파악하기 어려움"
+        ],
+        best_fit: "5~50인 규모의 소기업으로, 세무사사무소에 기장을 맡기고 있으며 전산세무 자격증을 가진 경리 담당자가 하루 수백 건의 전표를 고속 타건해야 하는 기업에 가장 실속 있는 선택입니다.",
+        renderScreen: function() {
+          return `
+            <div class="w-full h-full flex flex-col bg-[#F0F0F0] text-xs border-2 border-[#7F9DB9] select-none font-sans">
+              <!-- 윈도우 타이틀 바 -->
+              <div class="bg-gradient-to-r from-[#0A246A] to-[#A6CAF0] text-white px-2 py-1 flex items-center justify-between font-bold text-[11px]">
+                <div class="flex items-center space-x-1.5">
+                  <span class="w-3.5 h-3.5 bg-yellow-400 text-slate-900 rounded text-[9px] flex items-center justify-center font-black">N</span>
+                  <span>뉴젠 K-ERP [세무사랑Pro 연동] - (주)동양상사 [2026기]</span>
+                </div>
+                <div class="flex space-x-1 text-[10px]">
+                  <button class="win-bevel-out bg-[#ECE9D8] text-black w-4 h-3.5 font-bold">_</button>
+                  <button class="win-bevel-out bg-[#ECE9D8] text-black w-4 h-3.5 font-bold">□</button>
+                  <button class="win-bevel-out bg-[#ECE9D8] text-rose-700 w-4 h-3.5 font-bold">×</button>
+                </div>
+              </div>
+
+              <!-- 상단 액션 툴바 -->
+              <div class="bg-[#F0F0F0] border-b border-[#808080] p-1 flex items-center space-x-1">
+                <button class="win-bevel-out bg-[#F0F0F0] px-2 py-0.5 text-[11px] font-bold">🔍 조회(F12)</button>
+                <button class="win-bevel-out bg-[#F0F0F0] px-2 py-0.5 text-[11px] font-bold" onclick="alert('신규 전표 행 추가')">➕ 추가(F3)</button>
+                <button class="win-bevel-out bg-amber-100 text-amber-900 px-2 py-0.5 text-[11px] font-bold" onclick="alert('세무사사무소 세무사랑Pro로 데이터 원클릭 전송 완료')">🚀 세무사랑 원클릭 전송</button>
+              </div>
+
+              <!-- 일반전표입력 테이블 -->
+              <div class="flex-1 flex bg-white overflow-hidden">
+                <div class="w-44 bg-[#F5F5F5] border-r border-[#808080] p-2 space-y-1 text-[11px]">
+                  <div class="font-bold text-black">📂 회계관리</div>
+                  <div class="pl-2 space-y-0.5">
+                    <div class="bg-[#0A246A] text-white px-1 font-bold">📄 일반전표입력</div>
+                    <div class="hover:bg-slate-200 px-1 cursor-pointer">📄 매입매출전표</div>
+                    <div class="hover:bg-slate-200 px-1 cursor-pointer">📊 총계정원장</div>
+                  </div>
+                </div>
+
+                <div class="flex-1 flex flex-col p-2 space-y-2">
+                  <div class="bg-[#F0F0F0] p-1 win-bevel-in text-[11px] flex justify-between">
+                    <span>전표일자: 10월 25일</span>
+                    <span class="text-blue-800 font-bold">[3.차변] [4.대변] [103.보통예금] [108.외상매출금]</span>
+                  </div>
+                  <div class="flex-1 border border-[#808080] overflow-auto">
+                    <table class="w-full border-collapse text-[11px] font-mono">
+                      <thead class="bg-[#ECE9D8] font-bold text-center">
+                        <tr><th class="border border-[#ACA899] py-1 w-10">번호</th><th class="border border-[#ACA899] py-1 w-12">구분</th><th class="border border-[#ACA899] py-1 w-16">계정</th><th class="border border-[#ACA899] py-1 text-left font-sans pl-1">계정과목</th><th class="border border-[#ACA899] py-1 text-left font-sans pl-1">거래처</th><th class="border border-[#ACA899] py-1 text-right pr-2">차변금액</th><th class="border border-[#ACA899] py-1 text-right pr-2">대변금액</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="border border-[#D4D0C8] text-center">1</td><td class="border border-[#D4D0C8] text-center text-blue-700 font-bold">3.차변</td><td class="border border-[#D4D0C8] text-center">103</td><td class="border border-[#D4D0C8] font-sans pl-1">보통예금</td><td class="border border-[#D4D0C8] font-sans pl-1">국민은행</td><td class="border border-[#D4D0C8] text-right pr-1 font-bold">5,500,000</td><td class="border border-[#D4D0C8] text-right pr-1 text-slate-300">0</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-[#D4D0C8] text-center">1</td><td class="border border-[#D4D0C8] text-center text-rose-700 font-bold">4.대변</td><td class="border border-[#D4D0C8] text-center">108</td><td class="border border-[#D4D0C8] font-sans pl-1">외상매출금</td><td class="border border-[#D4D0C8] font-sans pl-1">(주)세진상사</td><td class="border border-[#D4D0C8] text-right pr-1 text-slate-300">0</td><td class="border border-[#D4D0C8] text-right pr-1 font-bold">5,500,000</td>
+                        </tr>
+                        <tr class="bg-yellow-100 font-bold">
+                          <td class="border border-[#D4D0C8] text-center">2</td><td class="border border-[#D4D0C8] text-center text-blue-700">3.차변</td><td class="border border-[#D4D0C8] text-center bg-white">811</td><td class="border border-[#D4D0C8] font-sans pl-1">복리후생비</td><td class="border border-[#D4D0C8] font-sans pl-1">신한법인카드</td><td class="border border-[#D4D0C8] text-right pr-1 font-bold text-blue-900">48,000</td><td class="border border-[#D4D0C8] text-right pr-1 text-slate-300">0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="bg-[#ECE9D8] p-1 win-bevel-out flex justify-between font-mono font-bold text-[11px]">
+                    <span>차변: 5,548,000 | 대변: 5,500,000</span>
+                    <span class="text-rose-700">차액: 48,000원</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: "sap",
+        name: "SAP Business One",
+        vendor: "SAP SE (독일)",
+        url: "https://my-sap-b1.cloud.sap/fiori/launchpad",
+        tier: "글로벌 해외법인 · 수출입 기업",
+        deploy: "온프레미스 / SAP 클라우드",
+        tagline: "전 세계 170개국 표준, 다국어/다통화/IFRS 회계와 Fiori 런치패드 타일 UI",
+        design_system: "SAP Fiori Design System",
+        shortcuts: "Role-based Tile 클릭 | 글로벌 검색 | IFRS 다통화 환율 즉시 환산",
+        scores: [
+          { label: "비주얼 세련미 (Fiori)", val: 8.6, color: "bg-[#3267FF]" },
+          { label: "데이터 입력 효율 (엄격 검증)", val: 7.8, color: "bg-slate-400" },
+          { label: "초보자 학습 용이성 (학습곡선 높음)", val: 5.5, color: "bg-[#FF5A7A]" },
+          { label: "표준 프로세스 규격화", val: 7.0, color: "bg-[#F59E0B]" },
+          { label: "모바일 Fiori 웹 반응형", val: 8.5, color: "bg-[#12B981]" },
+          { label: "글로벌 다국적 엔터프라이즈", val: 10.0, color: "bg-[#7C3AED]" }
+        ],
+        avg_score: "7.9",
+        ui_breakdown: `
+          <p>• <strong>SAP Fiori Launchpad:</strong> 사용자 직무(영업 임원, CFO 등)에 맞추어 실시간 KPI가 타일로 배치된 모던 웹 홈 화면</p>
+          <p>• <strong>엄격한 무결성:</strong> 전표 한 번 확정 시 임의 수정 불가(반드시 역분개 승인 절차 수반)로 장부 신뢰도 최상</p>
+          <p>• <strong>글로벌 뷰:</strong> 단일 화면에서 원화(KRW), 달러(USD), 유로(EUR)를 실시간 환율 평가하여 동시 표기</p>
+        `,
+        pros: [
+          "글로벌 1위의 표준 통제력: 미국, 유럽, 베트남 등 해외 지사를 단일 ERP로 통합 관리",
+          "철저한 부정 방지 및 내부통제: 상장사 감사 및 글로벌 투자 유치 시 최고 등급 신뢰",
+          "상위 SAP 확장성: 기업 성장에 따라 SAP S/4HANA로의 이관 및 연계 수월"
+        ],
+        cons: [
+          "비싼 라이선스 및 유지비용: 국내 솔루션의 3~5배 이상 소요되는 고비용",
+          "한국 실무자의 높은 적응 저항: 유연한 한국식 마감 관행과 충돌하여 초기에 불만 속출",
+          "한국 세무 서식 추가 개발 필요: 국세청 홈택스 전자세금계산서는 별도 애드온 구매 필수"
+        ],
+        best_fit: "해외 지사를 운영하거나 외국계 한국지사, 수출입 비중이 높고 다국어/다통화 회계 및 엄격한 글로벌 내부통제 기준이 필수적인 중견기업에 최적입니다.",
+        renderScreen: function() {
+          return `
+            <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F4F7F9]">
+              <!-- SAP 상단 바 -->
+              <div class="bg-[#1C3553] text-white px-4 py-2 flex items-center justify-between shadow-md">
+                <div class="flex items-center space-x-3">
+                  <span class="font-black text-sm text-[#008FD3] bg-white px-1.5 py-0.5 rounded">SAP</span>
+                  <span class="font-semibold text-xs">Business One | Cloud (USD/KRW)</span>
+                </div>
+                <div class="flex items-center space-x-2 text-xs">
+                  <span class="bg-[#2A4D77] px-2 py-0.5 rounded text-[10px] font-bold">🌐 KO | EN | DE</span>
+                  <span class="text-slate-200">John Doe (Finance)</span>
+                </div>
+              </div>
+
+              <!-- Fiori 타일 그리드 -->
+              <div class="flex-1 p-6 overflow-y-auto space-y-4">
+                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">실시간 Fiori KPI 런치패드</h3>
+                <div class="grid grid-cols-4 gap-4">
+                  <div class="fiori-tile p-4 border-l-4 border-amber-500 cursor-pointer" onclick="alert('승인 대기 수주 주문서 오픈')">
+                    <span class="text-[11px] text-slate-500">미결 판매 주문</span>
+                    <div class="text-2xl font-black text-slate-900 mt-1 font-mono">14 <span class="text-xs font-normal">건</span></div>
+                    <p class="text-[10px] text-slate-400 mt-1">$ 420,500 USD</p>
+                  </div>
+                  <div class="fiori-tile p-4 border-l-4 border-rose-500 cursor-pointer" onclick="alert('안전재고 미달 품목 오픈')">
+                    <span class="text-[11px] text-slate-500">재고 부족 경고</span>
+                    <div class="text-2xl font-black text-rose-600 mt-1 font-mono">3 <span class="text-xs font-normal">품목</span></div>
+                    <p class="text-[10px] text-slate-400 mt-1">유럽 물류 허브 리오더</p>
+                  </div>
+                  <div class="fiori-tile p-4 border-l-4 border-emerald-500 cursor-pointer">
+                    <span class="text-[11px] text-slate-500">글로벌 일일 매출</span>
+                    <div class="text-xl font-black text-slate-900 mt-1 font-mono">₩ 184.5M</div>
+                    <p class="text-[10px] text-slate-400 mt-1">HANA 실시간 집계</p>
+                  </div>
+                  <div class="fiori-tile p-4 border-l-4 border-blue-500 cursor-pointer">
+                    <span class="text-[11px] text-slate-500">IFRS 결산 진척도</span>
+                    <div class="text-2xl font-black text-blue-600 mt-1 font-mono">92 %</div>
+                    <p class="text-[10px] text-slate-400 mt-1">감사 로그 통과</p>
+                  </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                  <div class="flex justify-between border-b pb-1 font-bold">
+                    <span>[A/R 인보이스] 글로벌 수출 매출 전표</span>
+                    <span class="text-emerald-700">상태: 승인완료 (Posted)</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-[11px]">
+                    <div>거래처: Siemens AG (독일)</div>
+                    <div>통화: EUR (€ 85,000.00)</div>
+                    <div>감사추적: Locked by SYSTEM</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: "odoo",
+        name: "Odoo ERP (오두)",
+        vendor: "Odoo S.A. (벨기에)",
+        url: "https://my-company.odoo.com/web#cids=1&action=crm",
+        tier: "스타트업 · 테크기업 · 글로벌 D2C",
+        deploy: "100% 클라우드 SaaS / 오픈소스",
+        tagline: "토스·노션을 닮은 최신 웹 SaaS, 칸반 보드 및 Odoo Studio 노코드 화면 커스텀",
+        design_system: "OWL (Odoo Web Library) Modern Responsive Web",
+        shortcuts: "드래그 앤 드롭 파이프라인 | 뷰 전환([칸반] [리스트]) | 인라인 Chatter",
+        scores: [
+          { label: "비주얼 세련미 (전 세계 1위)", val: 9.6, color: "bg-[#3267FF]" },
+          { label: "데이터 입력 효율 (칸반 중심)", val: 7.5, color: "bg-slate-400" },
+          { label: "초보자 학습 용이성 (직관적)", val: 9.4, color: "bg-[#12B981]" },
+          { label: "노코드 화면 커스텀 (스튜디오)", val: 9.7, color: "bg-[#7C3AED]" },
+          { label: "모바일 반응형 완성도", val: 9.8, color: "bg-[#3267FF]" },
+          { label: "엔터프라이즈 확장성", val: 7.5, color: "bg-slate-400" }
+        ],
+        avg_score: "8.9",
+        ui_breakdown: `
+          <p>• <strong>OWL 프레임워크:</strong> 최신 초경량 웹 프론트엔드로, ERP 특유의 무거움이 전혀 없고 노션이나 트렐로를 쓰는 듯한 매끄러운 반응성</p>
+          <p>• <strong>시각적 칸반(Kanban):</strong> 영업 기회, 입사 지원자, 제조 작업 지시를 드래그 앤 드롭으로 다음 단계로 넘기는 시각적 UX</p>
+          <p>• <strong>Odoo Studio:</strong> 마우스 클릭만으로 새 필드를 추가하고, 양식을 바꾸고, 자동화 알림을 만드는 완벽한 노코드 툴 내장</p>
+        `,
+        pros: [
+          "압도적인 아름다움과 사용 편의성: 시스템 도입 후 직원 교육이 거의 필요 없을 만큼 직관적",
+          "Odoo Studio의 자유도: 개발자 없이 기획자나 관리자가 화면을 마음대로 커스터마이징",
+          "올인원 앱 생태계: ERP + CRM + 온라인 쇼핑몰(자사몰) + POS까지 단일 시스템에서 일체화",
+          "투명한 가격 정책: 플랜 하나로 Odoo의 수십 가지 모든 공식 애플리케이션 무제한 사용"
+        ],
+        cons: [
+          "한국 세무 로컬라이징 추가 개발 필요: 국세청 전자세금계산서 연동 등 한국 고유 세법 모듈 구축 필수",
+          "대량 전표 타건 입력의 한계: 키보드 넘버패드로 수백 건의 분개를 빠르게 쳐내야 하는 업무에는 손이 많이 감",
+          "국내 공식 파트너의 수 부족: 더존이나 영림원에 비해 국내 기술지원 파트너 인프라가 상대적 협소"
+        ],
+        best_fit: "5~200인 규모의 스타트업, IT/테크 기업, D2C 이커머스 브랜드 중 아름다운 UI와 노코드 화면 커스터마이징, 그리고 CRM과 쇼핑몰이 연결된 모던 ERP를 찾는 기업에 최적입니다.",
+        renderScreen: function() {
+          return `
+            <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F8FAFC]">
+              <!-- Odoo 상단 바 -->
+              <div class="bg-[#714B67] text-white px-4 py-2 flex items-center justify-between shadow-sm">
+                <div class="flex items-center space-x-3">
+                  <span class="font-extrabold text-sm">Odoo | CRM &amp; 영업 파이프라인</span>
+                </div>
+                <div class="flex items-center space-x-2 text-xs">
+                  <button class="bg-[#008784] hover:bg-[#00706D] text-white font-bold px-2.5 py-1 rounded text-[11px] shadow-sm" onclick="alert('[Odoo Studio] 마우스 드래그앤드롭 화면 필드 편집기가 작동합니다.')">
+                    ⚡ Odoo Studio (노코드 편집)
+                  </button>
+                  <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 font-bold flex items-center justify-center text-[10px]">OD</span>
+                </div>
+              </div>
+
+              <!-- 뷰 스위처 -->
+              <div class="bg-white px-4 py-2 border-b border-slate-200 flex items-center justify-between">
+                <button class="px-3 py-1 bg-[#714B67] text-white font-bold rounded text-xs shadow-sm" onclick="alert('신규 영업 기회 생성')">+ 신규 생성</button>
+                <div class="flex items-center space-x-1 bg-slate-100 p-0.5 rounded border border-slate-200 text-xs">
+                  <span class="px-2 py-0.5 bg-white text-purple-900 rounded font-bold shadow-sm">▦ 칸반</span>
+                  <span class="px-2 py-0.5 text-slate-600">≡ 리스트</span>
+                  <span class="px-2 py-0.5 text-slate-600">⊞ 피벗</span>
+                </div>
+              </div>
+
+              <!-- 칸반 보드 -->
+              <div class="flex-1 p-4 overflow-x-auto flex space-x-4 bg-[#F1F5F9]">
+                <div class="w-64 bg-[#E2E8F0]/70 rounded-xl p-3 space-y-2">
+                  <div class="flex justify-between font-bold text-slate-700 text-xs">
+                    <span>1. 신규 접수 (New)</span>
+                    <span class="text-slate-500 font-mono">2건</span>
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:shadow-md" onclick="alert('CRM 상세 모달 오픈')">
+                    <span class="font-bold text-slate-900 text-xs block">토스 엔터프라이즈 도입 문의</span>
+                    <p class="text-[11px] text-slate-500">예상 매출: ₩ 25,000,000</p>
+                    <span class="text-[10px] text-emerald-600 font-bold">성공확률 70%</span>
+                  </div>
+                </div>
+
+                <div class="w-64 bg-[#E2E8F0]/70 rounded-xl p-3 space-y-2">
+                  <div class="flex justify-between font-bold text-slate-700 text-xs">
+                    <span>2. 제안서 제출 (Proposition)</span>
+                    <span class="text-slate-500 font-mono">1건</span>
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border-2 border-purple-400 shadow-sm space-y-1.5 cursor-pointer hover:shadow-md">
+                    <span class="font-bold text-purple-900 text-xs block">AI 스타트업 전사 자원관리 구축</span>
+                    <p class="text-[11px] text-slate-500">예상 매출: ₩ 120,000,000</p>
+                    <span class="text-[10px] text-purple-700 font-bold">💬 "어제 PT 완료, 긍정적"</span>
+                  </div>
+                </div>
+
+                <div class="w-64 bg-emerald-50 rounded-xl p-3 space-y-2 border border-emerald-200">
+                  <div class="flex justify-between font-bold text-emerald-800 text-xs">
+                    <span>3. 계약 체결 (Won) 🎉</span>
+                    <span class="text-emerald-600 font-mono">1건</span>
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-emerald-300 shadow-sm space-y-1">
+                    <span class="font-bold text-slate-900 text-xs block">(주)퓨처로보틱스 ERP 도입 계약</span>
+                    <p class="text-[11px] text-emerald-700 font-bold">₩ 65,000,000 확정</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+    ];
+
+    let currentIndex = 0;
+
+    // K-Study 알약형(Pill) 탭 렌더링
+    function renderTabs() {
+      const container = document.getElementById("erpTabContainer");
+      container.innerHTML = "";
+
+      erpData.forEach((item, index) => {
+        const btn = document.createElement("button");
+        const isActive = index === currentIndex;
+        
+        btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 whitespace-nowrap active:scale-95 ${
+          isActive 
+            ? "bg-white text-[#3267FF] shadow-sm border border-[#E6ECF7]" 
+            : "text-[#5C6B82] hover:text-[#101828]"
+        }`;
+        
+        btn.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${isActive ? 'bg-[#3267FF]' : 'bg-slate-300'}"></span>
+          <span>${item.name}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          currentIndex = index;
+          renderTabs();
+          updateSimulatorView();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    // 시뮬레이터 및 우측 패널 동기화 업데이트
+    function updateSimulatorView() {
+      const current = erpData[currentIndex];
+
+      // 상단 가상 브라우저 정보
+      document.getElementById("simAddressBar").innerText = current.url;
+      document.getElementById("simDesignTag").innerText = current.design_system;
+      document.getElementById("simTierTag").innerText = current.tier;
+      document.getElementById("simShortcutNotice").innerHTML = `
+        <span class="text-[#3267FF] font-black">💡 실무 조작 단축키:</span>
+        <span class="text-[#101828] font-bold">${current.shortcuts}</span>
+      `;
+
+      // 뷰포트에 실제 화면 주입
+      document.getElementById("simulatorViewport").innerHTML = current.renderScreen();
+
+      // 우측 패널 정보 업데이트
+      document.getElementById("panelVendor").innerText = current.vendor;
+      document.getElementById("panelDeploy").innerText = current.deploy;
+      document.getElementById("panelName").innerText = current.name;
+      document.getElementById("panelTagline").innerText = current.tagline;
+      document.getElementById("panelAvgScore").innerText = `평균 ${current.avg_score}점 / 10점`;
+
+      // 점수 바 렌더링
+      const scoreContainer = document.getElementById("panelScoreList");
+      scoreContainer.innerHTML = current.scores.map(s => `
+        <div class="space-y-1">
+          <div class="flex justify-between font-bold text-[11px]">
+            <span class="text-[#5C6B82]">${s.label}</span>
+            <span class="text-[#101828] font-mono">${s.val} / 10</span>
+          </div>
+          <div class="w-full bg-[#E6ECF7] rounded-full h-1.5 overflow-hidden">
+            <div class="${s.color} h-1.5 rounded-full" style="width: ${s.val * 10}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      // UI/UX 분석 내용
+      document.getElementById("panelUiBreakdown").innerHTML = current.ui_breakdown;
+
+      // 장점 리스트
+      document.getElementById("panelProsList").innerHTML = current.pros.map(p => `
+        <li class="flex items-start gap-1.5 font-medium">
+          <span class="text-[#12B981] font-bold">✓</span>
+          <span>${p}</span>
+        </li>
+      `).join("");
+
+      // 단점 리스트
+      document.getElementById("panelConsList").innerHTML = current.cons.map(c => `
+        <li class="flex items-start gap-1.5 font-medium">
+          <span class="text-[#FF5A7A] font-bold">⚠</span>
+          <span>${c}</span>
+        </li>
+      `).join("");
+
+      // 추천 대상
+      document.getElementById("panelBestFit").innerText = current.best_fit;
+
+      lucide.createIcons();
+    }
+
+    // 패널 토글 버튼 바인딩
+    document.getElementById("toggleInfoBtn").addEventListener("click", () => {
+      const panel = document.getElementById("analysisPanel");
+      panel.classList.toggle("hidden");
+    });
+
+    // 초기 로드
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTabs();
+      updateSimulatorView();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

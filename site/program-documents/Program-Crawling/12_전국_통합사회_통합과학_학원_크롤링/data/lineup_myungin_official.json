@@ -1,0 +1,772 @@
+[
+ {
+  "host": "bd.myunginedu.co.kr",
+  "branch": "분당 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://bd.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김진태"
+   },
+   {
+    "group": "과학탐구",
+    "name": "윤시원"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정성태"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최성현"
+   },
+   {
+    "group": "사회탐구",
+    "name": "변민재"
+   },
+   {
+    "group": "사회탐구",
+    "name": "윤여숙"
+   }
+  ]
+ },
+ {
+  "host": "bm.myunginedu.co.kr",
+  "branch": "백마 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://bm.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김민지"
+   },
+   {
+    "group": "과학탐구",
+    "name": "음상지"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강형종"
+   },
+   {
+    "group": "사회탐구",
+    "name": "윤민혁"
+   }
+  ]
+ },
+ {
+  "host": "bs.myunginedu.co.kr",
+  "branch": "센텀 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://bs.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "곽승훈"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김윤영"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김창옥"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강태홍"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   }
+  ]
+ },
+ {
+  "host": "ca.myunginedu.co.kr",
+  "branch": "천안 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://ca.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "석진호"
+   },
+   {
+    "group": "과학탐구",
+    "name": "신용환"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정영태"
+   },
+   {
+    "group": "사회탐구",
+    "name": "한세희"
+   }
+  ]
+ },
+ {
+  "host": "dc.myunginedu.co.kr",
+  "branch": "대치 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://dc.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "남궁원"
+   },
+   {
+    "group": "과학탐구",
+    "name": "류범상"
+   },
+   {
+    "group": "과학탐구",
+    "name": "민순영"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박창수"
+   },
+   {
+    "group": "과학탐구",
+    "name": "신민"
+   },
+   {
+    "group": "과학탐구",
+    "name": "안성진"
+   },
+   {
+    "group": "과학탐구",
+    "name": "유시훈"
+   },
+   {
+    "group": "과학탐구",
+    "name": "윤봉희"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이규철"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이상희"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정성태"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정영태"
+   },
+   {
+    "group": "과학탐구",
+    "name": "차연"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최형란"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김슬기"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박송미"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이지영"
+   },
+   {
+    "group": "사회탐구",
+    "name": "장지환"
+   },
+   {
+    "group": "사회탐구",
+    "name": "조연진"
+   },
+   {
+    "group": "사회탐구",
+    "name": "혁명"
+   }
+  ]
+ },
+ {
+  "host": "dj.myunginedu.co.kr",
+  "branch": "대전 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://dj.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김윤영"
+   }
+  ]
+ },
+ {
+  "host": "dt.myunginedu.co.kr",
+  "branch": "동탄 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://dt.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김진희"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정명성"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최진혁"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강용성"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   }
+  ]
+ },
+ {
+  "host": "dt2.myunginedu.co.kr",
+  "branch": "2동탄 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://dt2.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김진희"
+   },
+   {
+    "group": "과학탐구",
+    "name": "음상지"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이근영"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이용환"
+   }
+  ]
+ },
+ {
+  "host": "ep.myunginedu.co.kr",
+  "branch": "은평 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://ep.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김대영"
+   },
+   {
+    "group": "과학탐구",
+    "name": "주윤겸"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   },
+   {
+    "group": "사회탐구",
+    "name": "양호승"
+   }
+  ]
+ },
+ {
+  "host": "gd.myunginedu.co.kr",
+  "branch": "검단 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://gd.myunginedu.co.kr/branch/mentor.php",
+  "teachers": []
+ },
+ {
+  "host": "gp.myunginedu.co.kr",
+  "branch": "김포 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://gp.myunginedu.co.kr/branch/mentor.php",
+  "teachers": []
+ },
+ {
+  "host": "hg.myunginedu.co.kr",
+  "branch": "후곡 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://hg.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김균돈"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강형종"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김슬기"
+   }
+  ]
+ },
+ {
+  "host": "im.myunginedu.co.kr",
+  "branch": "이매 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://im.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "곽승훈"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김진희"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박승복"
+   },
+   {
+    "group": "과학탐구",
+    "name": "음상지"
+   },
+   {
+    "group": "사회탐구",
+    "name": "권지현"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   },
+   {
+    "group": "사회탐구",
+    "name": "양호승"
+   }
+  ]
+ },
+ {
+  "host": "jg.myunginedu.co.kr",
+  "branch": "중계 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://jg.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "인대식"
+   },
+   {
+    "group": "과학탐구",
+    "name": "주윤겸"
+   },
+   {
+    "group": "사회탐구",
+    "name": "권지현"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김윤희"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이한아"
+   }
+  ]
+ },
+ {
+  "host": "kd.myunginedu.co.kr",
+  "branch": "강동 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://kd.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "전지혜"
+   },
+   {
+    "group": "과학탐구",
+    "name": "한세린"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김윤희"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김인하"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박송미"
+   },
+   {
+    "group": "사회탐구",
+    "name": "양호승"
+   },
+   {
+    "group": "사회탐구",
+    "name": "윤민혁"
+   }
+  ]
+ },
+ {
+  "host": "mg.myunginedu.co.kr",
+  "branch": "미금 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://mg.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김진태"
+   },
+   {
+    "group": "과학탐구",
+    "name": "노현준"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   },
+   {
+    "group": "사회탐구",
+    "name": "정민호"
+   }
+  ]
+ },
+ {
+  "host": "mp.myunginedu.co.kr",
+  "branch": "마포 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://mp.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "박철"
+   },
+   {
+    "group": "과학탐구",
+    "name": "신민"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김슬기"
+   },
+   {
+    "group": "사회탐구",
+    "name": "배인영"
+   }
+  ]
+ },
+ {
+  "host": "sajik.myunginedu.co.kr",
+  "branch": "사직 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://sajik.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "곽승훈"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김윤영"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박선오"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박신"
+   },
+   {
+    "group": "과학탐구",
+    "name": "베테랑스"
+   },
+   {
+    "group": "과학탐구",
+    "name": "양진석"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이상용"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최선묵"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강태홍"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이한아"
+   }
+  ]
+ },
+ {
+  "host": "sb.myunginedu.co.kr",
+  "branch": "성북 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://sb.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김기현"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김대영"
+   },
+   {
+    "group": "과학탐구",
+    "name": "서형곤"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최지후"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김윤희"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   }
+  ]
+ },
+ {
+  "host": "sc.myunginedu.co.kr",
+  "branch": "서초 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://sc.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "류범상"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박준형"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이영민"
+   },
+   {
+    "group": "과학탐구",
+    "name": "조해리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김슬기"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김인하"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김준창"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이용환"
+   }
+  ]
+ },
+ {
+  "host": "se.myunginedu.co.kr",
+  "branch": "세종 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://se.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김세명"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김윤영"
+   },
+   {
+    "group": "과학탐구",
+    "name": "신용환"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   }
+  ]
+ },
+ {
+  "host": "sh.myunginedu.co.kr",
+  "branch": "북일고관 선생님",
+  "date": "2026-11-06",
+  "url": "https://sh.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김윤선"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정영태"
+   },
+   {
+    "group": "사회탐구",
+    "name": "한세희"
+   }
+  ]
+ },
+ {
+  "host": "sj.myunginedu.co.kr",
+  "branch": "수지 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://sj.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김건휘"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김진태"
+   },
+   {
+    "group": "과학탐구",
+    "name": "송원배"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강용성"
+   },
+   {
+    "group": "사회탐구",
+    "name": "윤민혁"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이용환"
+   }
+  ]
+ },
+ {
+  "host": "uj.myunginedu.co.kr",
+  "branch": "운정 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://uj.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김균돈"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김동혁"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김우성"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이해진"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   }
+  ]
+ },
+ {
+  "host": "ujb.myunginedu.co.kr",
+  "branch": "의정부 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://ujb.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "최진혁"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김범석"
+   },
+   {
+    "group": "사회탐구",
+    "name": "홍다해"
+   }
+  ]
+ },
+ {
+  "host": "yt.myunginedu.co.kr",
+  "branch": "영통 캠퍼스 선생님",
+  "date": "2026-11-06",
+  "url": "https://yt.myunginedu.co.kr/branch/mentor.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김대영"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김진태"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박승복"
+   },
+   {
+    "group": "과학탐구",
+    "name": "백지훈"
+   },
+   {
+    "group": "과학탐구",
+    "name": "양서현"
+   },
+   {
+    "group": "과학탐구",
+    "name": "음상지"
+   },
+   {
+    "group": "과학탐구",
+    "name": "장세완"
+   },
+   {
+    "group": "과학탐구",
+    "name": "탁원"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박영규"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이용환"
+   },
+   {
+    "group": "사회탐구",
+    "name": "임준수"
+   }
+  ]
+ }
+]

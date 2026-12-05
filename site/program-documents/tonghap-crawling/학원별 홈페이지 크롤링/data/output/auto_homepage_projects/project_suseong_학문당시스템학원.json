@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "c660e611-c897-4d98-9c72-dcdb4ef8a9bc",
+  "revision": 1,
+  "name": "학문당시스템학원",
+  "updatedAt": "2026-10-20T10:25:21.963425Z",
+  "academy": {
+    "name": "학문당시스템학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "입시전문학원, 국영수과사 전과목, 입시컨설팅, 대구수시·정시컨설팅",
+    "phone": "053-784-3327",
+    "url": "http://www.hakmundang.co.kr",
+    "address": "대구 수성구 범어동 205-5 재천빌딩 4-7, 10층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#007aff",
+      "border": "#005bbe"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "9434bfbf-1035-47c2-aa78-f955c57e6b91",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "b85238a9-380b-4abf-8b36-c59f2f282b32",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "학문당시스템학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "053-784-3327",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "82a79b7a-bf67-4ead-b26c-6e6ce12046c5",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "학문당",
+            "body": "입시전문학원, 국영수과사 전과목, 입시컨설팅, 대구수시·정시컨설팅",
+            "button": "입학 상담 신청",
+            "link": "053-784-3327",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "56ee3047-8efe-469a-8f50-1f9347bc4fcb",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "학문당시스템학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "bda714c5-2e3f-4cfd-a39d-ead8faa9d798",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c6b504b0-b80f-4b5f-8cef-c38cd5bbfec5",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "edf3eb2f-fc29-4a19-b905-ba7e5d9c45c3",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "153248f7-cf0d-423e-8895-d908f7549590",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 053-784-3327\n위치: 대구 수성구 범어동 205-5 재천빌딩 4-7, 10층",
+            "button": "전화 상담 연결",
+            "link": "tel:053-784-3327",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dfa895fb-8c06-4a6c-9579-bca4805a5641",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 학문당시스템학원. All rights reserved.",
+            "body": "주소: 대구 수성구 범어동 205-5 재천빌딩 4-7, 10층 | 대표번호: 053-784-3327",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "fintech_dom_01",
+    "name": "토스 (Toss / 비바리퍼블리카)",
+    "url": "https://toss.im",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#0064FF",
+      "#3182F6",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_dom_02",
+    "name": "카카오뱅크 (KakaoBank)",
+    "url": "https://www.kakaobank.com",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#FFE600",
+      "#333333",
+      "#FAFAFA"
+    ]
+  },
+  {
+    "id": "fintech_dom_03",
+    "name": "뱅크샐러드 (Banksalad)",
+    "url": "https://banksalad.com",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#00D09E",
+      "#111827",
+      "#F9FAFB"
+    ]
+  },
+  {
+    "id": "fintech_dom_04",
+    "name": "센트비 (SentBe)",
+    "url": "https://www.sentbe.com",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#1A56DB",
+      "#0E9F6E",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_dom_05",
+    "name": "두나무 (Dunamu)",
+    "url": "https://www.dunamu.com",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#004BE4",
+      "#111827",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_dom_06",
+    "name": "차이 (CHAI)",
+    "url": "https://chai.finance",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#FF4800",
+      "#1E1E1E",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_dom_07",
+    "name": "핀다 (Finda)",
+    "url": "https://www.finda.co.kr",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#20C997",
+      "#212529",
+      "#F8F9FA"
+    ]
+  },
+  {
+    "id": "fintech_dom_08",
+    "name": "보맵 (Bomapp)",
+    "url": "https://www.bomapp.co.kr",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#3B82F6",
+      "#10B981",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_dom_09",
+    "name": "에이트센스 (8percent)",
+    "url": "https://8percent.kr",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#1428A0",
+      "#FF6B00",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_dom_10",
+    "name": "파운트 (Fount)",
+    "url": "https://fount.co",
+    "category": "fintech",
+    "region": "domestic",
+    "colors": [
+      "#0052CC",
+      "#172B4D",
+      "#F4F5F7"
+    ]
+  },
+  {
+    "id": "fintech_glob_01",
+    "name": "Stripe",
+    "url": "https://stripe.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#635BFF",
+      "#00D4FF",
+      "#0A2540"
+    ]
+  },
+  {
+    "id": "fintech_glob_02",
+    "name": "Revolut",
+    "url": "https://www.revolut.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#191C1F",
+      "#FFFFFF",
+      "#0075EB"
+    ]
+  },
+  {
+    "id": "fintech_glob_03",
+    "name": "Wise",
+    "url": "https://wise.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#163300",
+      "#9FE870",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_glob_04",
+    "name": "Brex",
+    "url": "https://www.brex.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#F36637",
+      "#0B0C0E",
+      "#F9F9FB"
+    ]
+  },
+  {
+    "id": "fintech_glob_05",
+    "name": "Ramp",
+    "url": "https://ramp.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#202426",
+      "#E4FF54",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_glob_06",
+    "name": "Monzo",
+    "url": "https://monzo.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#FF365D",
+      "#14233C",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_glob_07",
+    "name": "Mercury",
+    "url": "https://mercury.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#1A1C20",
+      "#5468FF",
+      "#FAFAFC"
+    ]
+  },
+  {
+    "id": "fintech_glob_08",
+    "name": "Klarna",
+    "url": "https://www.klarna.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#FFA8CD",
+      "#111111",
+      "#F4F4F4"
+    ]
+  },
+  {
+    "id": "fintech_glob_09",
+    "name": "Robinhood",
+    "url": "https://robinhood.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#00C805",
+      "#000000",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "fintech_glob_10",
+    "name": "Square (Block)",
+    "url": "https://squareup.com",
+    "category": "fintech",
+    "region": "global",
+    "colors": [
+      "#000000",
+      "#2E70E8",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "saas_dom_01",
+    "name": "채널톡 (Channel.io)",
+    "url": "https://channel.io",
+    "category": "saas",
+    "region": "domestic",
+    "colors": [
+      "#5C3BFE",
+      "#1E1F24",
+      "#F7F8FA"
+    ]
+  },
+  {
+    "id": "saas_dom_02",
+    "name": "센드버드 (Sendbird)",
+    "url": "https://sendbird.com/ko",
+    "category": "saas",
+    "region": "domestic",
+    "colors": [
+      "#6210CC",
+      "#7322E2",
+      "#0B0C10"
+    ]
+  },
+  {
+    "id": "saas_dom_03",
+    "name": "플렉스 (flex)",
+    "url": "https://flex.team",
+    "category": "saas",
+    "region": "domestic",
+    "colors": [
+      "#3182F6",
+      "#191F28",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "saas_dom_04",
+    "name": "잔디 (JANDI / 토스랩)",
+    "url": "https://www.jandi.com",
+    "category": "saas",
+    "region": "domestic",
+    "colors": [
+      "#00C379",
+      "#20252D",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "saas_dom_05",
+    "name": "두들린 그리팅 (Greeting)",
+    "url": "https://www.greetinghr.com",
+    "category": "saas",
+    "region": "domestic",
+    "colors": [
+      "#2563EB",
+      "#1E293B",
+      "#F8FAFC"
+    ]
+  }
+]

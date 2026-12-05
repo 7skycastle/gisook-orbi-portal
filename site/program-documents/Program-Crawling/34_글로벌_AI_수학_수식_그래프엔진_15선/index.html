@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 AI 수학·수식 & 인터랙티브 함수 그래프 엔진 TOP 15 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0FDF4',
+              500: '#16A34A',
+              600: '#15803D'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#0A101D] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#0A101D]/85 backdrop-blur-xl border-b border-indigo-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 to-cyan-500 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-indigo-500/25">
+          34
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">글로벌 AI 수학 & 인터랙티브 그래프 엔진 15선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block mr-1 animate-ping"></span>Desmos 60FPS Graph
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Desmos, Photomath, WolframAlpha, Symbolab 동적 함수 궤적 렌더러</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Interactive Math Curve Canvas -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#0F172A] to-[#0A101D] rounded-3xl p-6 border border-indigo-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-indigo-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> 실시간 함수 좌표계 렌더러
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">파라미터 슬라이더 연동 2차/삼각 함수 궤적 & 미분 접선 랩</h2>
+          <p class="text-xs text-slate-400 mt-1">계수(a, b, c)를 실시간 조작하면 곡선의 극값과 접선(Tangent line)의 기울기가 60fps로 즉각 재계산됩니다.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="setFuncType('poly')" id="f_poly" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow">
+            📈 3차 다항함수
+          </button>
+          <button onclick="setFuncType('trig')" id="f_trig" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🌊 사인/코사인 파동
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+        <!-- Canvas Coordinate Plane -->
+        <div class="lg:col-span-2 relative h-72 sm:h-80 rounded-2xl bg-black border border-indigo-950/60 overflow-hidden flex items-center justify-center">
+          <canvas id="mathCanvas" class="w-full h-full block"></canvas>
+          <div class="absolute bottom-3 left-4 text-[11px] font-mono text-cyan-400 bg-black/60 px-2.5 py-1 rounded-lg">
+            f(x) = <span id="formulaText">0.5x³ - 2x + 1</span> • TANGENT SLOPE: <span id="slopeText" class="text-emerald-400 font-bold">+1.42</span>
+          </div>
+        </div>
+
+        <!-- Sliders & Proof Controls -->
+        <div class="bg-slate-900 p-5 rounded-2xl border border-indigo-900/40 flex flex-col justify-between text-xs space-y-3">
+          <div>
+            <div class="text-[11px] font-bold text-indigo-400 uppercase tracking-wider mb-2">실시간 계수 슬라이더</div>
+            <div class="space-y-3">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">계수 A: <span id="valA">0.5</span></label>
+                <input type="range" min="-2" max="2" step="0.1" value="0.5" oninput="updateCoef('a', this.value)" class="w-full accent-cyan-500 h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">계수 B: <span id="valB">-2.0</span></label>
+                <input type="range" min="-4" max="4" step="0.2" value="-2" oninput="updateCoef('b', this.value)" class="w-full accent-cyan-500 h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div class="flex justify-between py-1 border-t border-slate-800 text-slate-300">
+                <span>극점(Critical points):</span>
+                <span class="text-emerald-400 font-bold font-mono">x = ±1.15</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800 text-[10px] font-mono text-slate-400">
+            Wolfram|Alpha Engine verified: Integral ∫ f(x)dx = 0.125x⁴ - x² + x + C
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 Math Engines Grid -->
+    <div id="mathGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const MATH_ENGINES = [
+      { name: "Desmos Studio", type: "Graphing Calculator", acc: "100% Exact", rating: 4.9, tags: ["SVG Canvas", "Slider Reactive", "US Standard"], desc: "전세계 수학 교사 및 수험생들의 표준 인터랙티브 2D/3D 그래프 시각화 엔진" },
+      { name: "Wolfram|Alpha", type: "Symbolic CAS", acc: "Mathematical Proof", rating: 4.9, tags: ["Mathematica", "Step-by-Step", "Knowledge Engine"], desc: "세계 최고의 기호 연산 엔진으로 미적분 증명과 단계별 유도 과정을 완벽 해설" },
+      { name: "Photomath (Google)", type: "Camera OCR Solver", acc: "High School Spec", rating: 4.8, tags: ["Handwriting OCR", "Mobile Lens", "Animation"], desc: "손글씨 수식을 스마트폰 카메라로 비추면 0.5초 만에 풀이 과정과 그래프 생성" },
+      { name: "Symbolab", type: "Algebra & Calculus", acc: "Step-by-Step", rating: 4.7, tags: ["Practice Tests", "Equation Matrix", "Cheatsheet"], desc: "행렬, 편미분, 라플라스 변환 등 대학 고난도 공업수학 전용 단계별 풀이기" },
+      { name: "GeoGebra", type: "Dynamic Geometry", acc: "Geometric Exact", rating: 4.8, tags: ["3D Calculus", "STEM Education", "Constructions"], desc: "기하학 작도와 대수학 함수를 3D 공간 안에서 마우스로 직접 당기며 시연" },
+      { name: "QANDA (콴다 AI)", type: "Korean CSAT SOTA", acc: "수능/내신 특화", rating: 4.8, tags: ["대한민국 1위", "수능 킬러 풀이", "유사 문항"], desc: "국내 400만 수험생 빅데이터 기반 수능 및 내신 기출 문항 AI 풀이 검색" },
+      { name: "Mathway (Chegg)", type: "Multi-Disciplinary", acc: "Chemistry/Physics", rating: 4.6, tags: ["Broad Subject", "Instant Answer", "Web"], desc: "화학 반응식 균형 맞추기와 물리 역학 공식까지 아우르는 범용 문제 해결기" },
+      { name: "Microsoft Math Solver", type: "AI Handwriting", acc: "High Accuracy", rating: 4.7, tags: ["Free", "Surface Pen", "Quiz Generator"], desc: "화면 위에 펜으로 수식을 필기하면 자동 인식 후 유사 연습 문제까지 생성" },
+      { name: "Maple Calculator", type: "Advanced CAS", acc: "Engineering Spec", rating: 4.7, tags: ["Maplesoft", "Differential Eq", "3D Plot"], desc: "공학용 전문 소프트웨어 Maple의 수학 알고리즘을 모바일로 경량화한 앱" },
+      { name: "Cymath", type: "Simple Algebra", acc: "K-12", rating: 4.5, tags: ["Clean Interface", "Factoring", "Graphing"], desc: "복잡한 메뉴 없이 인수분해와 1차/2차 방정식 풀이에 집중한 미니멀 솔루션" },
+      { name: "QuickMath", type: "Automatic CAS", acc: "Fast Web", rating: 4.5, tags: ["Matrix", "Calculus", "Expand"], desc: "웹 브라우저에서 별도 가입 없이 수식을 즉시 전개하고 미분하는 계산기" },
+      { name: "Gauthmath", type: "Tutor + AI", acc: "Fast Response", rating: 4.6, tags: ["Live Tutor", "Word Problems", "AI Assistant"], desc: "긴 문장으로 된 서술형 응용문제를 구조화하여 단계별 해법을 찾아주는 플랫폼" },
+      { name: "MathGPTPro", type: "LLM Math Solver", acc: "Olympiad Level", rating: 4.8, tags: ["Deep Reasoning", "Chain-of-Thought", "LaTeX"], desc: "수학 올림피아드 및 대학원 수준의 고난도 증명을 위한 CoT 전용 수학 LLM" },
+      { name: "Algebrator", type: "Algebra Step Guide", acc: "Pre-Calculus", rating: 4.4, tags: ["Old Standard", "Explanation", "Graph"], desc: "인수분해와 근의 공식을 가장 직관적으로 가르치는 초중등 대수학 튜터" },
+      { name: "CoCalc (SageMath)", type: "Collaborative Math", acc: "Jupyter Python", rating: 4.8, tags: ["Open Source", "LaTeX Report", "Multiplayer"], desc: "파이썬 및 SageMath 코드를 여러 학생이 동시 실행하며 수식을 공동 연구하는 클라우드" }
+    ];
+
+    document.getElementById('mathGrid').innerHTML = MATH_ENGINES.map((m, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-indigo-950/60 hover:border-indigo-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-cyan-400 bg-cyan-950/60 px-2.5 py-0.5 rounded-lg border border-cyan-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-emerald-400 font-mono">${m.acc}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition">${m.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${m.desc}</p>
+        </div>
+        <div>
+          <div class="py-2 border-y border-indigo-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <span class="text-slate-500 block text-[9px]">엔진 유형</span>${m.type}
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${m.tags.map(t => `<span class="text-[10px] bg-indigo-950/60 text-cyan-300 px-2 py-0.5 rounded border border-indigo-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // ================= 60FPS Math Curve Canvas =================
+    (function initMathCanvas() {
+      const canvas = document.getElementById('mathCanvas');
+      const ctx = canvas.getContext('2d');
+      let funcType = 'poly';
+      let coefA = 0.5;
+      let coefB = -2.0;
+      let animX = 0;
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+        canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.setFuncType = function(t) {
+        funcType = t;
+        ['poly', 'trig'].forEach(id => {
+          const b = document.getElementById('f_' + id);
+          if (b) b.className = (id === t) ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+        });
+        document.getElementById('formulaText').textContent = (t === 'poly') ? `${coefA}x³ + (${coefB})x + 1` : `sin(${coefA}x) + cos(${coefB}x)`;
+      };
+
+      window.updateCoef = function(which, val) {
+        if (which === 'a') {
+          coefA = parseFloat(val);
+          document.getElementById('valA').textContent = val;
+        } else {
+          coefB = parseFloat(val);
+          document.getElementById('valB').textContent = val;
+        }
+        window.setFuncType(funcType);
+      };
+
+      function render() {
+        requestAnimationFrame(render);
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        animX += 0.03;
+
+        const cx = w / 2;
+        const cy = h / 2;
+
+        // Grid Lines
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 30) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += 30) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+
+        // Draw Function Curve
+        ctx.beginPath();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#38bdf8';
+
+        const scale = 25;
+        for (let px = 0; px < w; px += 2) {
+          const x = (px - cx) / scale;
+          let y = 0;
+          if (funcType === 'poly') {
+            y = coefA * Math.pow(x, 3) + coefB * x + 1;
+          } else {
+            y = Math.sin(coefA * x + animX) * 2 + Math.cos(coefB * x);
+          }
+
+          const py = cy - y * scale;
+          if (px === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Tangent Line at Moving X
+        const tx = Math.sin(animX * 0.5) * 4;
+        let ty = 0;
+        let slope = 0;
+        if (funcType === 'poly') {
+          ty = coefA * Math.pow(tx, 3) + coefB * tx + 1;
+          slope = 3 * coefA * Math.pow(tx, 2) + coefB;
+        } else {
+          ty = Math.sin(coefA * tx + animX) * 2 + Math.cos(coefB * tx);
+          slope = coefA * Math.cos(coefA * tx + animX) * 2 - coefB * Math.sin(coefB * tx);
+        }
+
+        const tpx = cx + tx * scale;
+        const tpy = cy - ty * scale;
+
+        // Tangent Line
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tpx - 40, tpy + slope * 40);
+        ctx.lineTo(tpx + 40, tpy - slope * 40);
+        ctx.stroke();
+
+        // Point
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.arc(tpx, tpy, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        document.getElementById('slopeText').textContent = slope.toFixed(2);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

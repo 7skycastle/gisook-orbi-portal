@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "90238c2a-5b7f-408b-a8a8-47236f070667",
+  "revision": 1,
+  "name": "에이닷영어학원 천안불당지점",
+  "updatedAt": "2026-10-20T10:25:21.627469Z",
+  "academy": {
+    "name": "에이닷영어학원 천안불당지점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "단 한 명의 학생을 위해 1:1로 맞춰진 커리큘럼과 맞춤관리로 전국 중/고등학교 완벽대비",
+    "phone": "041-576-5466",
+    "url": "https://www.adotenglish.com/",
+    "address": "충남 천안시 서북구 불당동 1537 퍼스트프라자 4층 407~408호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#ff8000",
+      "border": "#b7b7b7"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "9d140eb4-3a03-4d35-9416-37572083dac8",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "d82a555b-1fc3-4531-ae43-7dfac3c66d54",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에이닷영어학원 천안불당지점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "041-576-5466",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ec2a1cab-a763-4110-b7b3-d2e7ed081ca8",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에이닷 영어학원 - 내신부터 입시까지 1:1 맞춤형 커리큘럼 영어 전문 학원",
+            "body": "STEP 2\n어느 기간에 어떻게 보완할지 목표 설정",
+            "button": "입학 상담 신청",
+            "link": "041-576-5466",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "155fc49a-f851-472f-8cb4-034174fff3c0",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에이닷영어학원 천안불당지점 교육 철학 및 시스템",
+            "body": "STEP 1\n현재 실력과 점수를 바탕으로 취약점 탐색",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dfaa0f90-3593-4128-8568-928457fa25a1",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "어휘",
+            "body": "효율적인 단어 암기를 위한고단끝&단어 암기 앱\n어떤 문장도 해석 가능하게!Syntax 커리큘럼\n어떤 유형의 문제도 풀 수 있게!독해 커리큘럼\n내신 문법 기출 포인트 마스터!문법 커리큘럼\n고퀄리티 내신 강의와 내신 자료!내신 대비 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c33ee627-05a6-4cab-a8fa-92bd42711c3b",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7562df03-337d-4f65-a1d5-924cd6a70b6a",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "23946f15-389a-419b-8c06-37d415ec26a4",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 041-576-5466\n위치: 충남 천안시 서북구 불당동 1537 퍼스트프라자 4층 407~408호",
+            "button": "전화 상담 연결",
+            "link": "tel:041-576-5466",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "309e2332-1a72-4e39-ac3a-598b55342e44",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 에이닷영어학원 천안불당지점. All rights reserved.",
+            "body": "주소: 충남 천안시 서북구 불당동 1537 퍼스트프라자 4층 407~408호 | 대표번호: 041-576-5466",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

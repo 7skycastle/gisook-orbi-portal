@@ -1,0 +1,86 @@
+{
+  "url": "https://www.dugak.net",
+  "status": "success_full",
+  "academy_info": {
+    "name": "두각 본관",
+    "region": "daechi",
+    "address": "서울 강남구 대치동 940-1 1,3-4층 101호 일부",
+    "phone": "02-556-2700",
+    "brand": "두각"
+  },
+  "meta": {
+    "title": "두각",
+    "description": "대치동에서 단연 두각! 다름의 차이, 결과로 증명하다.",
+    "og_image": "https://www.dugak.net##.png",
+    "keywords": []
+  },
+  "gnb_menus": [
+    "로그아웃",
+    "대성학원 전체보기학원전체",
+    "로그인",
+    "회원가입"
+  ],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#202a60",
+      "border": "#1a237e"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "두각",
+      "body": "서울 강남구 도곡로 77길 3 1층\n사업자등록번호 296-88-01461 [대표이사 김대연]",
+      "items": []
+    },
+    "about": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "programs": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "hero",
+      "title": "",
+      "body": "서울 강남구 도곡로 77길 3 1층\n사업자등록번호 296-88-01461 [대표이사 김대연]",
+      "class_id": " footer-content"
+    }
+  ]
+}

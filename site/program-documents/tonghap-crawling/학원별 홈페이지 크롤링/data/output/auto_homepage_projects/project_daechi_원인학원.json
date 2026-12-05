@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "id": "4ba5a6d6-81e7-4970-bb91-4a93fc4a2e84",
+  "revision": 1,
+  "name": "원인학원",
+  "updatedAt": "2026-10-20T10:25:21.157677Z",
+  "academy": {
+    "name": "원인학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "원인학원 홈페이지",
+    "phone": "02-538-1144",
+    "url": "http://www.wonin.kr",
+    "address": "서울 강남구 대치동 936-33"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "887ec740-44ac-417a-96ed-1ba6d6ab555c",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "81ca6556-d8bb-4c38-a474-3f2c2d8ae10e",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "원인학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-538-1144",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a5f2b4ac-479b-4026-8f4c-8833c68810d2",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "원인학원",
+            "body": "원인학원 홈페이지",
+            "button": "입학 상담 신청",
+            "link": "02-538-1144",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "78b8e900-c38c-4efa-a0e7-61625c28d00c",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "팝업레이어 알림",
+            "body": "원인의 시간은 학생과 함께 갑니다.대한민국 교육 1번지 대치동에서학생 개인의 역량 강화를 위해 최선의 노력을 하고 있습니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "원인학원 오시는 길",
+                "body": "서울특별시 강남구 선릉로 310 3층(한티역 1번 출구 롯데백화점 뒷편)"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dbeac127-895d-4b27-92fa-d1faa80fb28d",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "수업 Flow",
+            "body": "원인스토리원인스토리연혁오시는길수업시스템수업시스템수업 FLOW선생님 소개2028년도 입시시간표고등부중등부학교별 내신고객센터공지사항질문과답변",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "Links",
+                "body": "원인스토리원인스토리연혁오시는길수업시스템수업시스템수업 FLOW선생님 소개2028년도 입시시간표고등부중등부학교별 내신고객센터공지사항질문과답변"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4e75dc0e-4c98-4d13-87bc-e6baaf48c204",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "이유있는 선택과목별 1타 강사",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "99433f91-4171-4de0-9e67-fc3286e00a5d",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ef1cf23c-5b0a-4f20-8e15-20fbcec7f38d",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-538-1144\n위치: 서울 강남구 대치동 936-33",
+            "button": "전화 상담 연결",
+            "link": "tel:02-538-1144",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "71c72596-c5c8-4080-acf8-3aa9fd7eae24",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 원인학원. All rights reserved.",
+            "body": "주소: 서울 강남구 대치동 936-33 | 대표번호: 02-538-1144",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

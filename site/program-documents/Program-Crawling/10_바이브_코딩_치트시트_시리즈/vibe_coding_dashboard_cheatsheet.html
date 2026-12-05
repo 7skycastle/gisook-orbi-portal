@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>바이브 코딩 데이터 시각화 & 대시보드 필수 용어 마스터 32 치트시트 | 시즌 5 완결판</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0284C7',           // 데이터/차트 특화 스카이블루
+            'primary-hover': '#0369A1',
+            'primary-soft': '#F0F9FF',
+            accent: '#6366F1',            // 인디고 퍼플 포인트
+            'accent-soft': '#EEF2FF',
+            'app-bg': '#F8FAFC',
+            surface: '#FFFFFF',
+            'surface-soft': '#F8FAFF',
+            line: '#E2E8F0',
+            'text-main': '#0F172A',
+            'text-body': '#334155',
+            'text-sub': '#64748B',
+            success: '#059669',
+            warning: '#D97706',
+            danger: '#E11D48',
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -4px rgba(2, 132, 199, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'card-hover': '0 20px 35px -4px rgba(2, 132, 199, 0.14), 0 6px 14px -2px rgba(15, 23, 42, 0.08)',
+            sticky: '0 12px 28px rgba(2, 132, 199, 0.09)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 40%, #F0F9FF 100%);
+      background-attachment: fixed;
+      font-family: 'Pretendard', sans-serif;
+      color: #0F172A;
+      min-height: 100vh;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    @keyframes barPulse {
+      0%, 100% { height: 35%; }
+      50% { height: 85%; }
+    }
+    .anim-bar-1 { animation: barPulse 2.4s infinite ease-in-out 0s; }
+    .anim-bar-2 { animation: barPulse 2.4s infinite ease-in-out 0.3s; }
+    .anim-bar-3 { animation: barPulse 2.4s infinite ease-in-out 0.6s; }
+
+    .card-highlight-active {
+      outline: 3px solid #0284C7 !important;
+      box-shadow: 0 0 30px rgba(2, 132, 199, 0.35) !important;
+      transform: translateY(-6px) scale(1.02);
+      transition: all 0.3s ease;
+    }
+    .term-card {
+      scroll-margin-top: 280px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (max-width: 1024px) {
+      .term-card { scroll-margin-top: 340px; }
+    }
+  </style>
+</head>
+<body class="selection:bg-primary-soft selection:text-primary">
+
+  <!-- 헤더 -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-line shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center justify-between w-full sm:w-auto">
+          <div class="flex items-center gap-3"><a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition mr-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>시즌 허브</a>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-black text-white text-base shadow-md shadow-primary/25">
+              📊
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg font-black tracking-tight text-text-main">
+                  바이브 코딩 데이터 시각화 & 대시보드 핵심 시각화 & 인터랙션 32선
+                </h1>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-soft text-primary font-bold border border-primary/20">
+                  시즌 5 완결판
+                </span>
+              </div>
+              <p class="text-xs text-text-sub hidden sm:block">AI에게 실무 수준의 B2B 통계 차트 & 어드민 대시보드 구현을 지시하는 치트시트</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <div class="relative w-full sm:w-72">
+            <select class="w-full bg-surface-soft border border-line rounded-xl px-3.5 py-2 text-xs font-bold text-primary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer shadow-sm transition" id="termSelectDropdown" onchange="onSelectTermFromDropdown(this.value)">
+              <option value="">⚡ 32가지 데이터 시각화 & 대시보드 용어 바로가기...</option>
+              <optgroup label="1부: 정밀 차트 & 고급 시각화 그래픽 (8선)">
+                <option value="1">1. Sparkline (스파크라인)</option>
+                <option value="2">2. Stacked Bar Chart (누적 막대 차트)</option>
+                <option value="3">3. Donut Chart with Center Metric (중앙 수치 도넛 차트)</option>
+                <option value="4">4. Heatmap Matrix / GitHub Grass (잔디 히트맵 매트릭스)</option>
+                <option value="5">5. Funnel Chart (전환 깔때기 차트)</option>
+                <option value="6">6. Radar / Spider Chart (방사형 거미줄 차트)</option>
+                <option value="7">7. Treemap (면적 비중 트리맵)</option>
+                <option value="8">8. Dual-axis Combo Chart (이중 축 혼합 차트)</option>
+              </optgroup>
+              <optgroup label="2부: 데이터 분포 & 관계 다이어그램 (8선)">
+                <option value="9">9. Scatter Plot & Bubble Chart (분산 산점도 차트)</option>
+                <option value="10">10. Box and Whisker Plot (상자 수염 다이어그램)</option>
+                <option value="11">11. Sankey Flow Diagram (산키 흐름 다이어그램)</option>
+                <option value="12">12. Cohort Retention Matrix (코호트 리텐션 매트릭스)</option>
+                <option value="13">13. Gauge / Speedometer Chart (게이지 계기판 차트)</option>
+                <option value="14">14. Waterfall Chart (폭포수 누적 차트)</option>
+                <option value="15">15. State Transition Flow (상태 전이 마르코프 다이어그램)</option>
+                <option value="16">16. Geographic Bubble Map (지리적 버블 맵)</option>
+              </optgroup>
+              <optgroup label="3부: KPI 메트릭 & 핵심 현황판 위젯 (8선)">
+                <option value="17">17. KPI Metric Card with Trend Badge (KPI 카드 & 트렌드 뱃지)</option>
+                <option value="18">18. Benchmark Target Line (목표 달성 기준선)</option>
+                <option value="19">19. Anomaly / Spike Alert Dot (이상치 급등 경고 점)</option>
+                <option value="20">20. Status Health Dots (시스템 상태 헬스 점)</option>
+                <option value="21">21. Real-time Activity Stream (실시간 활동 피드)</option>
+                <option value="22">22. Leaderboard Ranking Widget (순위 랭킹 리더보드)</option>
+                <option value="23">23. Progress Bar by Goal (목표 달성 진행 바)</option>
+                <option value="24">24. Mini Calendar Availability Widget (미니 캘린더 점유 위젯)</option>
+              </optgroup>
+              <optgroup label="4부: 데이터 조작, 필터링 & 인터랙티브 분석 (8선)">
+                <option value="25">25. Crosshair & Magnetic Hover Tooltip (동적 십자선 & 스마트 툴팁)</option>
+                <option value="26">26. Brush & Zoom Range Slider (기간 브러시 & 줌 슬라이더)</option>
+                <option value="27">27. Legend Toggle Filter (범례 온오프 토글 필터)</option>
+                <option value="28">28. Quick Time Range Presets (기간 프리셋 퀵 버튼 바)</option>
+                <option value="29">29. Drill-down Modal / Expand View (세부 분석 드릴다운 뷰)</option>
+                <option value="30">30. Data Density Controller (테이블 행 밀도 컨트롤러)</option>
+                <option value="31">31. Export to CSV / Excel / PNG (원클릭 데이터 내보내기)</option>
+                <option value="32">32. Accordion Grouped Rows Table (접힘 계층 아코디언 테이블)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="relative hidden md:block w-48">
+            <i class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-sub" data-lucide="search"></i>
+            <input class="w-full bg-surface-soft border border-line rounded-xl pl-9 pr-3 py-2 text-xs text-text-main placeholder-text-sub focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" id="searchInput" oninput="handleSearch(this.value)" placeholder="차트/대시보드 검색..." type="text"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 상세 브리핑 카드 -->
+  <aside class="sticky top-[65px] z-40 px-3 lg:px-8 py-2 transition-all duration-300" id="stickyDetailBar">
+    <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md border border-primary/25 rounded-2xl p-3.5 md:p-4 shadow-sticky relative overflow-hidden transition-all duration-200">
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-3 lg:gap-5">
+        <div class="space-y-1.5 flex-1 min-w-0 w-full">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-primary-soft text-primary border border-primary/20" id="detailBadgeCat">
+                1부: 핵심 차트 & 시각화 그래프
+              </span>
+              <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1" id="detailIdBadge">
+                <i class="w-3.5 h-3.5 text-primary" data-lucide="bar-chart-2"></i> 항목 #1
+              </span>
+            </div>
+            <button class="text-xs text-text-sub hover:text-primary font-bold flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-surface-soft border border-line transition" onclick="toggleBriefingHeight()">
+              <span id="toggleBriefingText">간략히 보기</span>
+              <i class="w-3.5 h-3.5 transition-transform duration-200" data-lucide="chevron-up" id="toggleBriefingIcon"></i>
+            </button>
+          </div>
+
+          <div class="flex items-baseline gap-2 flex-wrap pt-0.5">
+            <h2 class="text-lg md:text-xl font-black text-text-main" id="detailTitleKo">스파크라인</h2>
+            <span class="text-xs md:text-sm font-bold text-primary font-mono" id="detailTitleEn">(Sparkline)</span>
+          </div>
+
+          <p class="text-xs md:text-sm font-bold text-text-main leading-snug" id="detailSummary">
+            축이나 레이블 없이 테이블 행이나 카드 한구석에 쏙 들어가는 초소형 데이터 추세선
+          </p>
+
+          <div class="space-y-1.5 transition-all duration-200" id="briefingExpandableArea">
+            <p class="text-xs text-text-body leading-relaxed line-clamp-2 md:line-clamp-none" id="detailDescription">
+              에드워드 터프티(Edward Tufte) 교수가 창안한 '단어 크기의 강렬한 데이터 그래픽'입니다. 복잡한 X/Y축을 모두 제거하고 최근 7일간의 주가나 매출 흐름만을 작은 꺾은선으로 압축해 보여줍니다.
+            </p>
+            <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+              <span class="text-[11px] font-black text-text-sub flex items-center gap-1 shrink-0">
+                <i class="w-3 h-3 text-primary" data-lucide="layers"></i> 필수 요소:
+              </span>
+              <div class="flex flex-wrap gap-1" id="detailElementsContainer"></div>
+            </div>
+            <div class="bg-amber-50/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5 flex items-start gap-1.5">
+              <i class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" data-lucide="lightbulb"></i>
+              <div class="text-[11px] md:text-xs text-amber-900 leading-snug">
+                <span class="font-bold text-amber-950">바이브 코딩 팁: </span>
+                <span id="detailTipText">상승 추세면 초록색(#059669), 하락 추세면 빨간색(#E11D48)으로 선 색상이 동적으로 바뀌게 요청하세요.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-[380px] shrink-0 bg-surface-soft border border-line rounded-xl p-3 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-primary flex items-center gap-1">
+              <i class="w-3.5 h-3.5 text-accent" data-lucide="sparkles"></i> AI 실전 추천 프롬프트
+            </span>
+            <button class="text-[11px] font-bold text-primary hover:text-primary-hover flex items-center gap-1 px-2 py-0.5 rounded bg-primary-soft border border-primary/20 active:scale-95 transition" id="btnCopyPrompt" onclick="copyCurrentPrompt()">
+              <i class="w-3 h-3" data-lucide="copy"></i> 복사하기
+            </button>
+          </div>
+          <p class="text-xs font-mono text-text-body bg-white p-2.5 rounded-lg border border-line/80 leading-relaxed select-all" id="detailPromptBox">
+            "테이블의 각 종목 행마다 최근 7일간의 가격 흐름을 보여주는 미니 스파크라인(Sparkline) 차트를 넣고 상승 시 초록, 하락 시 빨강으로 칠해줘."
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 메인 배너 및 그리드 -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 space-y-8">
+    <section class="bg-white border border-line rounded-3xl p-6 sm:p-8 shadow-card relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-4xl space-y-3 relative z-10">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-primary-soft text-primary">
+            <i class="w-3.5 h-3.5 mr-1" data-lucide="pie-chart"></i> 바이브 코딩 시즌 5 특별판
+          </span>
+          <span class="text-xs text-text-sub">전문가 수준의 B2B 데이터 대시보드 & 통계 시각화</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-text-main leading-tight">
+          AI에게 대시보드를 부탁하는 황금 공식: <br class="hidden sm:block"/>
+          <span class="text-primary">[차트/위젯 형태]</span> + <span class="text-accent">[KPI 비교 지표]</span> + <span class="text-emerald-600">[인터랙티브 분석 옵션]</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-text-body leading-relaxed">
+          숫자만 나열된 지루한 어드민 페이지는 이제 그만! <strong>스파크라인, 깃허브 잔디 히트맵, 전환 깔때기(Funnel), KPI 트렌드 뱃지, 십자선 툴팁</strong>을 조합하여 한눈에 비즈니스 인사이트가 들어오는 전문가급 대시보드를 완성하세요.
+        </p>
+      </div>
+    </section>
+
+    <div class="space-y-10" id="cardSectionsContainer"></div>
+  </main>
+
+  <footer class="border-t border-line bg-white py-8 px-6 text-center text-xs text-text-sub mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>바이브 코딩 데이터 시각화 & 대시보드 마스터 32 치트시트 &copy; 2026</span>
+      <span class="text-primary font-bold">K-Study Design System</span>
+    </div>
+  </footer>
+
+  <script>
+  const dashboardTerms = [
+    {
+        "id": 1,
+        "part": "1부: 정밀 차트 & 고급 시각화 그래픽",
+        "ko": "스파크라인",
+        "en": "Sparkline",
+        "summary": "축이나 레이블 없이 테이블 행이나 카드 한구석에 쏙 들어가는 초소형 데이터 추세선",
+        "desc": "복잡한 X/Y축을 모두 제거하고 최근 7일간의 주가나 매출 흐름만을 작은 꺾은선으로 압축해 보여줍니다. 공간을 거의 차지하지 않으면서 데이터의 '방향성(상승/하락)'을 직관적으로 전달합니다.",
+        "elements": [
+            "초소형 꺾은선",
+            "축/라벨 생략",
+            "상승/하락 색상 반전",
+            "테이블 행 결합"
+        ],
+        "tip": "상승 추세면 초록색(#059669), 하락 추세면 빨간색(#E11D48)으로 선 색상이 동적으로 바뀌게 요청하세요.",
+        "prompt": "\"테이블의 각 종목 행마다 최근 7일간의 가격 흐름을 보여주는 미니 스파크라인(Sparkline) 차트를 넣고 상승 시 초록, 하락 시 빨강으로 칠해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden\">\n            <svg class=\"w-36 h-12 overflow-visible\" viewBox=\"0 0 120 40\">\n              <path d=\"M 0,28 Q 20,35 40,18 T 80,22 T 120,6\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n              <circle cx=\"120\" cy=\"6\" r=\"3.5\" fill=\"#0284C7\" class=\"animate-ping opacity-75\"/>\n              <circle cx=\"120\" cy=\"6\" r=\"3\" fill=\"#0284C7\"/>\n            </svg>\n            <div class=\"absolute bottom-1 right-2 text-[10px] font-mono font-bold text-success flex items-center gap-0.5\">\n              ▲ +18.4%\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 2,
+        "part": "1부: 정밀 차트 & 고급 시각화 그래픽",
+        "ko": "누적 막대 차트",
+        "en": "Stacked Bar Chart",
+        "summary": "전체 총량과 세부 하위 구성 항목의 비율을 단일 막대에 층층이 쌓아 보여주는 차트",
+        "desc": "여러 카테고리의 합계 크기를 비교함과 동시에, 각 막대 안에서 어떤 항목(예: 모바일/데스크톱/태블릿)이 얼마만큼 기여했는지 한눈에 파악할 수 있도록 세그먼트를 적층합니다.",
+        "elements": [
+            "적층 세그먼트",
+            "합계 & 비율 동시 파악",
+            "카테고리 범례",
+            "호버 하이라이트"
+        ],
+        "tip": "전체 막대 높이가 100%로 고정되는 '100% 누적 막대'와 절대값 합계가 표현되는 일반 '누적 막대' 중 목적에 맞게 선택하세요.",
+        "prompt": "\"월별 총 매출과 함께 [국내/해외/파트너] 비중이 층별로 쌓이는 누적 막대 차트(Stacked Bar Chart)를 반응형 SVG로 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-center gap-3 p-3\">\n            <div class=\"w-7 flex flex-col items-center gap-0.5\">\n              <div class=\"w-full h-4 bg-sky-300 rounded-t-sm\"></div>\n              <div class=\"w-full h-6 bg-primary\"></div>\n              <div class=\"w-full h-8 bg-indigo-600 rounded-b-sm\"></div>\n              <span class=\"text-[9px] font-mono text-text-sub mt-1\">1분기</span>\n            </div>\n            <div class=\"w-7 flex flex-col items-center gap-0.5\">\n              <div class=\"w-full h-6 bg-sky-300 rounded-t-sm\"></div>\n              <div class=\"w-full h-9 bg-primary\"></div>\n              <div class=\"w-full h-11 bg-indigo-600 rounded-b-sm\"></div>\n              <span class=\"text-[9px] font-mono text-text-sub mt-1\">2분기</span>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 3,
+        "part": "1부: 정밀 차트 & 고급 시각화 그래픽",
+        "ko": "중앙 수치 도넛 차트",
+        "en": "Donut Chart with Center Metric",
+        "summary": "원형 차트 중앙의 빈 공간에 핵심 총합이나 핵심 퍼센트 숫자를 굵게 배치한 차트",
+        "desc": "일반 파이 차트는 중심점이 빽빽해 읽기 어려운 반면, 도넛 차트는 비어있는 가운데 홀(Hole)에 전체 총합(예: 8,420건)이나 달성률(예: 78%)을 크게 띄워 가독성을 극대화합니다.",
+        "elements": [
+            "중앙 대형 숫자",
+            "원주 분할 링",
+            "호버 팽창 애니메이션",
+            "가독성 우수"
+        ],
+        "tip": "도넛 세그먼트는 최대 4~5개 이하로 제한해야 깔끔하며, 나머지 자잘한 항목은 '기타(Others)'로 묶으세요.",
+        "prompt": "\"중앙에 총 디바이스 수 1,420대가 굵게 적혀 있고 모바일 55%, 데스크톱 35%, 태블릿 10%로 나뉜 도넛 차트(Donut Chart with Center Metric)를 그려줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2 relative\">\n            <svg class=\"w-20 h-20 -rotate-90\" viewBox=\"0 0 36 36\">\n              <circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"none\" stroke=\"#E2E8F0\" stroke-width=\"4.5\"/>\n              <circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"4.5\" stroke-dasharray=\"62, 100\" stroke-linecap=\"round\"/>\n              <circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"none\" stroke=\"#6366F1\" stroke-width=\"4.5\" stroke-dasharray=\"24, 100\" stroke-dashoffset=\"-62\" stroke-linecap=\"round\"/>\n            </svg>\n            <div class=\"absolute inset-0 flex flex-col items-center justify-center pointer-events-none\">\n              <span class=\"text-xs font-black text-text-main\">74%</span>\n              <span class=\"text-[8px] font-bold text-text-sub\">달성</span>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 4,
+        "part": "1부: 정밀 차트 & 고급 시각화 그래픽",
+        "ko": "잔디 히트맵 매트릭스",
+        "en": "Heatmap Matrix / GitHub Grass",
+        "summary": "요일과 월별 격자 칸마다 활동 빈도나 수치 강도를 색상 농도로 시각화한 그리드",
+        "desc": "깃허브의 커밋 잔디처럼 365일 또는 특정 기간의 날짜별 빈도를 연한 색에서 짙은 색으로 표현하여 사용자 활동성, 서버 부하, 피크 시간대를 직관적으로 조망할 수 있습니다.",
+        "elements": [
+            "격자형 셀 매트릭스",
+            "값 기반 컬러 스케일",
+            "날짜/시간 축",
+            "마우스오버 툴팁"
+        ],
+        "tip": "색상 단계를 4~5단계(bg-sky-100 ~ bg-sky-700)로 체계화하고 데이터가 없는 날은 연회색(#F1F5F9)으로 렌더링하세요.",
+        "prompt": "\"최근 12주간의 일별 접속 로그를 깃허브 잔디 스타일의 히트맵 매트릭스(Heatmap Grid)로 보여주고 마우스 호버 시 정확한 이벤트 건수를 툴팁에 표시해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2\">\n            <div class=\"grid grid-rows-4 grid-flow-col gap-1\">\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-sky-100\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-primary\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-sky-200\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-primary/80\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-sky-100\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-sky-300\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-indigo-600\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-sky-200\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-primary\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-indigo-500\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-sky-100\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-sm bg-primary\"></div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 5,
+        "part": "1부: 정밀 차트 & 고급 시각화 그래픽",
+        "ko": "전환 깔때기 차트",
+        "en": "Funnel Chart",
+        "summary": "방문 → 상세조회 → 장바구니 → 결제완료 등 단계별 이탈율과 잔존율을 깔때기 모양으로 축소 표시",
+        "desc": "비즈니스 프로세스의 각 단계마다 사용자가 어디서 가장 많이 이탈하는지(Drop-off) 병목 지점을 진단하는 마케팅 & 프로덕트 분석의 필수 차트입니다.",
+        "elements": [
+            "단계별 너비 축소",
+            "각 단계 이탈률(Drop-off)",
+            "최종 전환율(CR)",
+            "단계별 수치"
+        ],
+        "tip": "각 단계 사이사이에 '이탈률 -32%' 같은 드롭오프 수치 뱃지를 작게 배치해주면 문제 지점을 즉각 식별할 수 있습니다.",
+        "prompt": "\"방문자 10만 -> 가입 3만 -> 유료결제 4천 명으로 이어지는 3단계 전환 퍼널 차트(Funnel Chart)와 단계별 이탈율 %를 가로형으로 깔끔하게 그려줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col justify-center items-center gap-1.5 p-3\">\n            <div class=\"w-40 h-4 bg-primary/20 rounded-sm flex items-center justify-between px-2 text-[9px] font-mono text-primary font-bold\">\n              <span>유입</span><span>100K (100%)</span>\n            </div>\n            <div class=\"w-28 h-4 bg-primary/50 rounded-sm flex items-center justify-between px-2 text-[9px] font-mono text-white font-bold\">\n              <span>가입</span><span>42K (42%)</span>\n            </div>\n            <div class=\"w-16 h-4 bg-primary rounded-sm flex items-center justify-between px-1.5 text-[9px] font-mono text-white font-bold\">\n              <span>결제</span><span>8.5K (8.5%)</span>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 6,
+        "part": "1부: 정밀 차트 & 고급 시각화 그래픽",
+        "ko": "방사형 거미줄 차트",
+        "en": "Radar / Spider Chart",
+        "summary": "중심점에서 방사형으로 뻗은 여러 축을 연결하여 다차원 역량과 지표 균형을 평가하는 차트",
+        "desc": "제품 성능, 직원 역량, 보안 점수 등 4~8개 이상의 다차원 지표를 한눈에 비교할 때 적합합니다. 지표가 균일하게 발달했는지, 특정 영역에 치우쳐 있는지 다각형의 형태와 면적으로 직관적 판단이 가능합니다.",
+        "elements": [
+            "방사형 다축",
+            "다각형 폴리곤 면적",
+            "다차원 동시 비교",
+            "오버레이 비교"
+        ],
+        "tip": "A안과 B안을 반투명한 두 개의 겹쳐진 폴리곤(오버레이)으로 렌더링하면 벤치마킹 비교에 최고의 가독성을 냅니다.",
+        "prompt": "\"안정성, 속도, 보안성, 비용효율, 확장성의 5개 축으로 두 솔루션의 점수를 겹쳐서 비교하는 레이더 차트(Radar Chart)를 SVG로 작성해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2 relative\">\n            <svg class=\"w-24 h-24\" viewBox=\"0 0 100 100\">\n              <polygon points=\"50,15 85,38 72,78 28,78 15,38\" fill=\"none\" stroke=\"#CBD5E1\" stroke-width=\"1\"/>\n              <polygon points=\"50,28 73,43 65,70 35,70 27,43\" fill=\"none\" stroke=\"#E2E8F0\" stroke-width=\"1\"/>\n              <polygon points=\"50,18 80,42 66,74 32,68 22,40\" fill=\"rgba(2,132,199,0.25)\" stroke=\"#0284C7\" stroke-width=\"2\"/>\n            </svg>\n          </div>\n        "
+    },
+    {
+        "id": 7,
+        "part": "1부: 정밀 차트 & 고급 시각화 그래픽",
+        "ko": "면적 비중 트리맵",
+        "en": "Treemap",
+        "summary": "전체 영역을 사각형 타일로 쪼개어 각 항목의 매출이나 비중을 면적 크기와 색상으로 표현",
+        "desc": "계층적 구조를 가진 방대한 데이터(예: 주식 시장 시가총액 지도, 카테고리별 매출 비중)를 직사각형의 면적 크기로 압축하여 한 화면에서 100개 이상의 종목 상황을 즉각 전달합니다.",
+        "elements": [
+            "면적 비례 사각형",
+            "타일 중첩",
+            "색상 강도(수익률)",
+            "공간 활용률 극대화"
+        ],
+        "tip": "면적은 '거래량'으로, 색상은 '등락률(초록/빨강)'로 이원화 매핑하면 핀테크 증권 맵의 감성을 그대로 재현할 수 있습니다.",
+        "prompt": "\"전체 클라우드 스토리지 사용량을 서비스별 크기 비중에 따라 사각형 면적으로 타일링하는 반응형 트리맵(Treemap)을 구현해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-2 flex gap-1\">\n            <div class=\"w-7/12 h-full bg-primary rounded-lg p-1.5 flex flex-col justify-between text-white\">\n              <span class=\"text-[9px] font-bold\">AWS S3</span>\n              <span class=\"text-[10px] font-mono font-black\">58%</span>\n            </div>\n            <div class=\"w-5/12 h-full flex flex-col gap-1\">\n              <div class=\"h-3/5 bg-indigo-500 rounded-lg p-1 flex items-center justify-between text-white px-1.5\">\n                <span class=\"text-[8px] font-bold\">DB</span>\n                <span class=\"text-[9px] font-mono font-bold\">28%</span>\n              </div>\n              <div class=\"h-2/5 bg-sky-300 rounded-lg p-1 flex items-center justify-between text-text-main px-1.5\">\n                <span class=\"text-[8px] font-bold\">CDN</span>\n                <span class=\"text-[9px] font-mono font-bold\">14%</span>\n              </div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 8,
+        "part": "1부: 정밀 차트 & 고급 시각화 그래픽",
+        "ko": "이중 축 혼합 차트",
+        "en": "Dual-axis Combo Chart",
+        "summary": "왼쪽 Y축에는 막대 차트(매출액), 오른쪽 Y축에는 꺾은선 차트(마진율 %)를 함께 배치한 복합 차트",
+        "desc": "단위가 완전히 다른 두 개의 지표(예: 금액과 백분율, 방문자 수와 이탈률)를 한 시계열 흐름 안에서 상관관계를 대조하기 위해 좌우에 서로 다른 스케일 축을 배치합니다.",
+        "elements": [
+            "좌/우 독립 Y축",
+            "막대 + 라인 혼합",
+            "단위 불일치 해결",
+            "상관관계 분석"
+        ],
+        "tip": "막대 차트의 색상과 왼쪽 축 색상, 꺾은선 차트 색상과 오른쪽 축 색상을 일치시켜 어느 축을 읽어야 할지 혼선을 방지하세요.",
+        "prompt": "\"좌측 Y축은 월별 매출액(막대 차트), 우측 Y축은 영업이익률 %(꺾은선 차트)을 동시에 보여주는 이중 축 콤보 차트(Dual-axis Combo Chart)를 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-center p-3 relative\">\n            <div class=\"flex items-end gap-3 h-16 w-32 justify-center\">\n              <div class=\"w-4 h-8 bg-sky-300 rounded-t-sm\"></div>\n              <div class=\"w-4 h-12 bg-sky-400 rounded-t-sm\"></div>\n              <div class=\"w-4 h-15 bg-primary rounded-t-sm\"></div>\n              <div class=\"w-4 h-10 bg-sky-400 rounded-t-sm\"></div>\n            </div>\n            <svg class=\"absolute inset-0 w-full h-full p-3 pointer-events-none\" viewBox=\"0 0 100 50\">\n              <polyline points=\"20,38 42,26 65,12 88,20\" fill=\"none\" stroke=\"#6366F1\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n              <circle cx=\"65\" cy=\"12\" r=\"3\" fill=\"#6366F1\"/>\n            </svg>\n          </div>\n        "
+    },
+    {
+        "id": 9,
+        "part": "2부: 데이터 분포 & 관계 다이어그램",
+        "ko": "분산 산점도 차트",
+        "en": "Scatter Plot & Bubble Chart",
+        "summary": "X축과 Y축 교차점에 점을 찍어 두 변수 간의 상관관계와 군집 패턴을 찾아내는 차트",
+        "desc": "가격 대비 평점, 광고비 대비 신규 유입 수 등 독립 변수와 종속 변수 사이의 양의 상관관계, 음의 상관관계, 이상치(Outlier) 군집을 점들의 분포로 확인합니다. 점 크기에 3번째 지표를 매핑하면 버블 차트가 됩니다.",
+        "elements": [
+            "X/Y 2차원 좌표",
+            "점 군집/상관관계",
+            "이상치 식별",
+            "점 크기(버블 확장)"
+        ],
+        "tip": "회귀선(Trendline)을 은은한 점선으로 깔아주면 데이터의 전반적 흐름을 사용자가 직관적으로 이해할 수 있습니다.",
+        "prompt": "\"마케팅 집행비(X축)와 신규 전환 수(Y축)의 상관관계를 보여주는 산점도(Scatter Plot)를 그리고, 점 호버 시 캠페인 이름이 뜨는 툴팁을 추가해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-3 relative flex items-center justify-center\">\n            <div class=\"w-36 h-16 border-b border-l border-slate-300 relative\">\n              <div class=\"w-2.5 h-2.5 rounded-full bg-primary absolute left-3 bottom-2\"></div>\n              <div class=\"w-3.5 h-3.5 rounded-full bg-primary/70 absolute left-8 bottom-5\"></div>\n              <div class=\"w-2 h-2 rounded-full bg-indigo-500 absolute left-14 bottom-7\"></div>\n              <div class=\"w-4 h-4 rounded-full bg-primary absolute left-20 bottom-10\"></div>\n              <div class=\"w-3 h-3 rounded-full bg-sky-400 absolute left-28 bottom-12\"></div>\n              <div class=\"w-2.5 h-2.5 rounded-full bg-rose-500 absolute left-12 bottom-12 animate-pulse\"></div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 10,
+        "part": "2부: 데이터 분포 & 관계 다이어그램",
+        "ko": "상자 수염 다이어그램",
+        "en": "Box and Whisker Plot",
+        "summary": "최댓값, 최솟값, 중앙값, 사분위수(IQR) 및 통계적 이상치를 상자와 수염 모양으로 집약",
+        "desc": "단순 평균값의 왜곡에 속지 않고, 데이터가 실제로 어디에 밀집되어 있는지와 극단적 이상치가 존재하는지를 통계적으로 엄밀하게 파악하기 위한 최고급 분석 차트입니다.",
+        "elements": [
+            "사분위수 상자",
+            "중앙값(Median) 선",
+            "수염(최대/최소)",
+            "이상치 점"
+        ],
+        "tip": "상자 중앙선은 '중앙값(Median)', 점선은 '평균값(Mean)'으로 표기해 데이터의 치우침(Skewness)을 한눈에 보게 하세요.",
+        "prompt": "\"서버 응답 지연 시간(Latency) 분포를 카테고리별로 상자 수염 그림(Box Plot)으로 시각화하여 p50, p95, 이상치 스파이크를 표현해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center gap-6 p-3\">\n            <div class=\"flex flex-col items-center\">\n              <div class=\"w-0.5 h-3 bg-slate-400\"></div>\n              <div class=\"w-6 h-10 border-2 border-primary bg-sky-100 rounded-sm relative flex items-center\">\n                <div class=\"w-full h-0.5 bg-primary\"></div>\n              </div>\n              <div class=\"w-0.5 h-3 bg-slate-400\"></div>\n              <span class=\"text-[9px] font-mono text-text-sub mt-1\">API-A</span>\n            </div>\n            <div class=\"flex flex-col items-center\">\n              <div class=\"w-0.5 h-2 bg-slate-400\"></div>\n              <div class=\"w-6 h-7 border-2 border-indigo-600 bg-indigo-100 rounded-sm relative flex items-center\">\n                <div class=\"w-full h-0.5 bg-indigo-600\"></div>\n              </div>\n              <div class=\"w-0.5 h-2 bg-slate-400\"></div>\n              <span class=\"text-[9px] font-mono text-text-sub mt-1\">API-B</span>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 11,
+        "part": "2부: 데이터 분포 & 관계 다이어그램",
+        "ko": "산키 흐름 다이어그램",
+        "en": "Sankey Flow Diagram",
+        "summary": "노드 사이를 연결하는 화살표 밴드의 두께로 에너지나 예산, 트래픽 유입량의 흐름을 시각화",
+        "desc": "방문자가 어떤 채널(검색, SNS, 직접)로 유입되어 어떤 페이지들로 이동하고 최종 이탈하거나 전환되는지 '양의 흐름'을 밴드 폭(두께)으로 역동적으로 추적합니다.",
+        "elements": [
+            "유량 비례 밴드 두께",
+            "노드 분기와 결합",
+            "다단계 트래픽 경로",
+            "자원 배분 추적"
+        ],
+        "tip": "입력단과 출력단의 합계 유량이 일치하도록 보존 법칙이 시각적으로 성립되게 구성하는 것이 산키 다이어그램의 핵심입니다.",
+        "prompt": "\"웹사이트 유입 경로(구글 50%, SNS 30%, 다이렉트 20%)가 메인페이지와 랜딩페이지를 거쳐 전환되는 과정을 산키 다이어그램(Sankey Diagram)으로 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3\">\n            <svg class=\"w-40 h-16\" viewBox=\"0 0 160 60\">\n              <rect x=\"5\" y=\"10\" width=\"10\" height=\"40\" fill=\"#0284C7\" rx=\"2\"/>\n              <rect x=\"145\" y=\"5\" width=\"10\" height=\"25\" fill=\"#6366F1\" rx=\"2\"/>\n              <rect x=\"145\" y=\"35\" width=\"10\" height=\"15\" fill=\"#38BDF8\" rx=\"2\"/>\n              <path d=\"M 15,18 C 80,18 80,12 145,12 L 145,28 C 80,28 80,34 15,34 Z\" fill=\"rgba(2,132,199,0.3)\"/>\n              <path d=\"M 15,36 C 80,36 80,40 145,40 L 145,48 C 80,48 80,46 15,46 Z\" fill=\"rgba(99,102,241,0.25)\"/>\n            </svg>\n          </div>\n        "
+    },
+    {
+        "id": 12,
+        "part": "2부: 데이터 분포 & 관계 다이어그램",
+        "ko": "코호트 리텐션 매트릭스",
+        "en": "Cohort Retention Matrix",
+        "summary": "가입 주차/월별 사용자 그룹(코호트)이 시간이 지남에 따라 얼마나 잔존하는지 색상 농도로 표시",
+        "desc": "SaaS 및 구독 비즈니스의 생명선인 리텐션을 분석하는 핵심 테이블입니다. 가입 시점별로 그룹을 묶고, 1주 뒤, 2주 뒤, 4주 뒤 재방문율을 퍼센트와 명도 단계로 비교합니다.",
+        "elements": [
+            "코호트 그룹화",
+            "경과 기간별 잔존율",
+            "퍼센트 컬러 코딩",
+            "이탈 변곡점 발견"
+        ],
+        "tip": "잔존율이 50% 이상이면 짙은 파랑, 20% 미만이면 연한 회색으로 그라데이션 조건을 주면 개선 여부를 즉각 알 수 있습니다.",
+        "prompt": "\"월별 신규 가입자들의 1~6개월 차 재방문 잔존율을 나타내는 SaaS 코호트 리텐션 매트릭스(Cohort Table)를 색상 강도와 함께 렌더링해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2\">\n            <div class=\"space-y-1 font-mono text-[8px]\">\n              <div class=\"flex gap-1\">\n                <span class=\"w-8 text-text-sub\">1월 가입</span>\n                <span class=\"w-6 py-0.5 text-center bg-primary text-white rounded\">100%</span>\n                <span class=\"w-6 py-0.5 text-center bg-sky-400 text-white rounded\">65%</span>\n                <span class=\"w-6 py-0.5 text-center bg-sky-200 text-text-main rounded\">42%</span>\n                <span class=\"w-6 py-0.5 text-center bg-sky-100 text-text-sub rounded\">28%</span>\n              </div>\n              <div class=\"flex gap-1\">\n                <span class=\"w-8 text-text-sub\">2월 가입</span>\n                <span class=\"w-6 py-0.5 text-center bg-primary text-white rounded\">100%</span>\n                <span class=\"w-6 py-0.5 text-center bg-sky-500 text-white rounded\">72%</span>\n                <span class=\"w-6 py-0.5 text-center bg-sky-300 text-white rounded\">51%</span>\n                <span class=\"w-6 py-0.5 text-center bg-slate-100 text-slate-400 rounded\">-</span>\n              </div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 13,
+        "part": "2부: 데이터 분포 & 관계 다이어그램",
+        "ko": "게이지 계기판 차트",
+        "en": "Gauge / Speedometer Chart",
+        "summary": "자동차 속도계처럼 안전(초록), 주의(노랑), 위험(빨강) 구간 위에서 현재 바늘 위치를 가리키는 위젯",
+        "desc": "목표 달성률이나 서버 CPU 사용량, 디스크 용량, 고객 만족도(NPS) 등 단 하나의 핵심 수치가 한계치에 얼마나 근접했는지 한눈에 경각심을 주는 시각화 도구입니다.",
+        "elements": [
+            "원호 구간 분할",
+            "지침 바늘 애니메이션",
+            "위험 임계선",
+            "중앙 현재 수치"
+        ],
+        "tip": "80% 이상은 위험(Danger Red), 60~80%는 주의(Amber), 그 이하는 정상(Emerald)으로 구간 배경색을 다채롭게 지정하세요.",
+        "prompt": "\"현재 CPU 사용률 78%를 자동차 계기판 모양의 게이지 차트(Gauge Chart)로 만들고, 80% 초과 시 빨간색 경고 상태가 되도록 애니메이션을 줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-2 relative\">\n            <svg class=\"w-24 h-14\" viewBox=\"0 0 100 55\">\n              <path d=\"M 15,50 A 35,35 0 0,1 85,50\" fill=\"none\" stroke=\"#E2E8F0\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n              <path d=\"M 15,50 A 35,35 0 0,1 70,22\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n            </svg>\n            <span class=\"text-xs font-black text-text-main -mt-3\">78.5%</span>\n            <span class=\"text-[8px] font-bold text-text-sub\">시스템 부하율</span>\n          </div>\n        "
+    },
+    {
+        "id": 14,
+        "part": "2부: 데이터 분포 & 관계 다이어그램",
+        "ko": "폭포수 누적 차트",
+        "en": "Waterfall Chart",
+        "summary": "시작 값에서 양수(증가)와 음수(감소) 요인들이 순차적으로 더해져 최종 잔액에 도달하는 과정을 계단형으로 표현",
+        "desc": "총 매출에서 원가 차감(-), 마케팅비 차감(-), 환율 이익(+) 등을 거쳐 최종 순이익이 어떻게 도출되었는지 재무 손익계산서(P&L)의 변동 요인을 한 편의 스토리처럼 분해합니다.",
+        "elements": [
+            "증가(초록)/감소(빨강) 막대",
+            "플로팅 공중 부양 막대",
+            "시작/종료 합계 기둥",
+            "누적 브릿지"
+        ],
+        "tip": "중간 변동 막대들은 바닥에서 시작하지 않고 이전 항목의 끝 값에서 공중에 떠 있는 플로팅 형태로 구현해야 폭포수 효과가 납니다.",
+        "prompt": "\"총 매출 $100K에서 운영비(-$30K), 마케팅(-$20K), 신규수익(+$15K)을 거쳐 최종 순익에 이르는 재무 폭포수 차트(Waterfall Chart)를 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-center gap-1.5 p-3\">\n            <div class=\"w-5 h-14 bg-slate-600 rounded-t-sm flex items-center justify-center text-[7px] text-white font-bold\">100</div>\n            <div class=\"w-5 h-6 bg-rose-500 rounded-sm mb-8 flex items-center justify-center text-[7px] text-white font-bold\">-30</div>\n            <div class=\"w-5 h-4 bg-rose-500 rounded-sm mb-4 flex items-center justify-center text-[7px] text-white font-bold\">-20</div>\n            <div class=\"w-5 h-4 bg-emerald-500 rounded-sm mb-4 flex items-center justify-center text-[7px] text-white font-bold\">+15</div>\n            <div class=\"w-5 h-10 bg-primary rounded-t-sm flex items-center justify-center text-[7px] text-white font-bold\">65</div>\n          </div>\n        "
+    },
+    {
+        "id": 15,
+        "part": "2부: 데이터 분포 & 관계 다이어그램",
+        "ko": "상태 전이 마르코프 다이어그램",
+        "en": "State Transition Flow",
+        "summary": "구독 상태(무료체험 → 유료구독 → 일시정지 → 탈퇴) 간의 이동 비율과 이탈률을 유향 그래프로 표시",
+        "desc": "유저의 라이프사이클이나 주문 상태(주문접수 → 결제완료 → 배송중 → 반품/완료)의 단계 간 전이 확률과 병목 루프를 시각적으로 추적하여 이탈을 방어합니다.",
+        "elements": [
+            "상태 노드 원형",
+            "방향성 전이 화살표",
+            "전이 확률 퍼센트",
+            "순환 루프"
+        ],
+        "tip": "각 화살표 선 위에 전이율(예: 18.4% 전환)을 배지 형태로 띄우고 두꺼운 선으로 주요 전이 경로를 강조하세요.",
+        "prompt": "\"체험판 -> 유료전환 -> 이탈 상태 간의 고객 이동 흐름을 원형 노드와 방향 화살표로 나타낸 상태 전이 다이어그램(State Flow)을 그려줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center gap-4 p-2 relative\">\n            <div class=\"w-8 h-8 rounded-full bg-sky-100 border border-primary text-primary flex items-center justify-center text-[9px] font-bold\">체험</div>\n            <i data-lucide=\"arrow-right\" class=\"w-4 h-4 text-slate-400\"></i>\n            <div class=\"w-8 h-8 rounded-full bg-emerald-100 border border-emerald-600 text-emerald-700 flex items-center justify-center text-[9px] font-bold\">유료</div>\n            <i data-lucide=\"arrow-right\" class=\"w-4 h-4 text-slate-400\"></i>\n            <div class=\"w-8 h-8 rounded-full bg-rose-100 border border-rose-500 text-rose-600 flex items-center justify-center text-[9px] font-bold\">이탈</div>\n          </div>\n        "
+    },
+    {
+        "id": 16,
+        "part": "2부: 데이터 분포 & 관계 다이어그램",
+        "ko": "지리적 버블 맵",
+        "en": "Geographic Bubble Map",
+        "summary": "지도 좌표 위에 지역별 매출이나 유저 밀집도를 원형 버블의 크기와 투명도로 중첩 투영",
+        "desc": "국가별, 도시별 오프라인 매장 매출이나 물류 센터 재고 현황을 지도 벡터 위에 원형으로 띄워 지리적 집중도와 소외 지역을 직관적으로 탐색합니다.",
+        "elements": [
+            "지도 배경 벡터",
+            "좌표 버블 오버레이",
+            "매출 비례 반경",
+            "지역명 호버"
+        ],
+        "tip": "SVG 지도 위에 동그라미 버블에 은은한 펄스(Pulse) 애니메이션을 주면 활발히 주문이 일어나는 핫스팟 느낌을 살릴 수 있습니다.",
+        "prompt": "\"한국 지도 SVG 위에 서울, 부산, 대구, 대전 거점의 주문 건수를 원형 버블 크기로 띄우는 인터랙티브 지리 맵(Geo Bubble Map)을 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2 relative overflow-hidden\">\n            <div class=\"w-32 h-20 border border-dashed border-slate-300 rounded-lg relative flex items-center justify-center\">\n              <span class=\"text-[8px] font-bold text-slate-300\">GEO MAP</span>\n              <div class=\"w-6 h-6 rounded-full bg-primary/40 border border-primary absolute top-2 left-6 flex items-center justify-center\">\n                <span class=\"text-[7px] font-bold text-white\">48K</span>\n              </div>\n              <div class=\"w-4 h-4 rounded-full bg-indigo-500/40 border border-indigo-600 absolute bottom-3 right-6\"></div>\n              <div class=\"w-3 h-3 rounded-full bg-sky-400/50 absolute top-5 right-10\"></div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 17,
+        "part": "3부: KPI 메트릭 & 핵심 현황판 위젯",
+        "ko": "KPI 카드 & 트렌드 뱃지",
+        "en": "KPI Metric Card with Trend Badge",
+        "summary": "대형 주요 지표 숫자와 전주/전월 대비 증감률(▲ +12.5%) 뱃지를 결합한 핵심 위젯",
+        "desc": "대시보드 상단 첫 화면에 배치되어 경영진이나 관리자가 회사의 핵심 실적(매출, 활성 유저, 전환율 등)을 3초 만에 훑어볼 수 있도록 굵은 타이포그래피와 증감 뱃지를 제공합니다.",
+        "elements": [
+            "대형 볼드 수치",
+            "전기 대비 증감률(%)",
+            "상승/하락 컬러 코딩",
+            "부연 설명 라벨"
+        ],
+        "tip": "수치가 상승했다고 무조건 초록색이 아닙니다. 서버 에러율이나 이탈율은 상승 시 빨간색(경고)이어야 하므로 비즈니스 맥락에 맞게 반전시키세요.",
+        "prompt": "\"상단에 월 매출 $128,450를 크게 띄우고 우측에 [전월 대비 ▲ 14.8%] 초록색 뱃지가 붙은 깔끔한 Tailwind KPI 카드 컴포넌트를 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-3 flex flex-col justify-between\">\n            <div class=\"flex items-center justify-between\">\n              <span class=\"text-[10px] font-bold text-text-sub\">월간 순매출(MRR)</span>\n              <span class=\"text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700\">▲ +14.2%</span>\n            </div>\n            <div>\n              <div class=\"text-xl font-black text-text-main font-mono\">$128,450</div>\n              <div class=\"text-[9px] text-text-sub mt-0.5\">전월 동기 대비 +$16,200 증가</div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 18,
+        "part": "3부: KPI 메트릭 & 핵심 현황판 위젯",
+        "ko": "목표 달성 기준선",
+        "en": "Benchmark Target Line",
+        "summary": "차트 배경에 이번 분기 목표선이나 SLA 임계치 기준선을 수평 점선으로 긋고 달성 여부 표시",
+        "desc": "단순히 수치만 보여주면 지금 잘하고 있는지 판단하기 어렵습니다. 목표치(Target)나 허용 임계치(Threshold)를 점선(Dashed Line)으로 고정 배치해 달성/미달을 즉시 비교합니다.",
+        "elements": [
+            "수평 점선(Dashed Line)",
+            "기준 라벨 뱃지",
+            "목표치 오버레이",
+            "도달 여부 컬러링"
+        ],
+        "tip": "선 오른쪽 끝에 [목표 9,000건] 같은 캡슐 뱃지를 붙여 차트 눈금을 일일이 대조하지 않아도 알 수 있게 하세요.",
+        "prompt": "\"막대 차트 뒤에 이번 달 목표치인 1,000건 위치에 수평 빨간 점선(Target Benchmark Line)을 긋고 [목표 1,000] 라벨을 우측에 달아줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-center p-3 relative\">\n            <div class=\"w-full absolute top-10 border-b-2 border-dashed border-rose-400 z-10 flex justify-end pr-2\">\n              <span class=\"text-[8px] font-mono font-bold px-1 rounded bg-rose-100 text-rose-700 -mt-2\">목표: 80건</span>\n            </div>\n            <div class=\"flex items-end gap-2 h-14 w-full justify-around z-0\">\n              <div class=\"w-4 h-8 bg-sky-200 rounded-t-sm\"></div>\n              <div class=\"w-4 h-11 bg-sky-300 rounded-t-sm\"></div>\n              <div class=\"w-4 h-14 bg-primary rounded-t-sm\"></div>\n              <div class=\"w-4 h-9 bg-sky-200 rounded-t-sm\"></div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 19,
+        "part": "3부: KPI 메트릭 & 핵심 현황판 위젯",
+        "ko": "이상치 급등 경고 점",
+        "en": "Anomaly / Spike Alert Dot",
+        "summary": "시계열 차트에서 평소 오차 범위를 벗어난 이상치(Spike) 데이터 포인트에 깜빡이는 펄스 점 표시",
+        "desc": "서버 트래픽 폭주, 결제 오류 급증, 비정상적 대량 주문 등 긴급 대응이 필요한 이상 징후를 머신러닝 또는 임계치 알고리즘으로 감지하여 차트 위에 빨간 펄스 링으로 하이라이트합니다.",
+        "elements": [
+            "펄스 애니메이션",
+            "이상치 자동 감지",
+            "경고 툴팁 트리거",
+            "위험 레벨 색상"
+        ],
+        "tip": "클릭 시 해당 시점의 서버 에러 로그나 사건 분석 모달이 바로 열리도록 인터랙션을 연결하세요.",
+        "prompt": "\"라인 차트의 이상 급등 지점(Spike)에 빨간색 펄스 링 애니메이션(Anomaly Alert Dot)을 띄우고 클릭 시 장애 분석 로그가 열리게 해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative\">\n            <svg class=\"w-40 h-12 overflow-visible\" viewBox=\"0 0 120 40\">\n              <path d=\"M 0,30 Q 30,28 50,30 L 70,5 L 90,32 L 120,30\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"2\"/>\n              <circle cx=\"70\" cy=\"5\" r=\"5\" fill=\"#E11D48\" class=\"animate-ping opacity-75\"/>\n              <circle cx=\"70\" cy=\"5\" r=\"4\" fill=\"#E11D48\"/>\n            </svg>\n            <div class=\"absolute top-1 right-2 text-[9px] font-mono font-black text-danger flex items-center gap-1\">\n              <span class=\"w-1.5 h-1.5 rounded-full bg-danger animate-pulse\"></span> 이상 감지: 402 Error\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 20,
+        "part": "3부: KPI 메트릭 & 핵심 현황판 위젯",
+        "ko": "시스템 상태 헬스 점",
+        "en": "Status Health Dots",
+        "summary": "정상(초록), 경고(노랑), 장애(빨강) 등의 인프라 및 API 가동 상태를 신호등 점으로 요약",
+        "desc": "여러 백엔드 마이크로서비스나 외부 연동 API(결제 모듈, SMS 발송기, 데이터베이스)의 생존 여부(Uptime)를 대시보드 구석에 직관적인 신호등 색상으로 상시 노출합니다.",
+        "elements": [
+            "신호등 컬러 코드",
+            "호버 시 지연시간(ms)",
+            "서비스 목록 매핑",
+            "가동률(Uptime %)"
+        ],
+        "tip": "점 옆에 초록색 은은한 글로우(Shadow-emerald) 효과를 주면 '실시간으로 살아 숨쉬는 서비스'의 느낌을 배가시킵니다.",
+        "prompt": "\"우측 상단에 결제 서버(초록), DB(초록), 메일발송(노랑) 상태를 점과 툴팁으로 보여주는 시스템 헬스 상태바(Status Health Dots)를 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-3 flex flex-col justify-center gap-2\">\n            <div class=\"flex items-center justify-between text-xs font-bold\">\n              <span class=\"flex items-center gap-1.5\"><span class=\"w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm\"></span> 메인 API 서버</span>\n              <span class=\"text-[10px] font-mono text-emerald-600 font-bold\">99.98% 정상</span>\n            </div>\n            <div class=\"flex items-center justify-between text-xs font-bold\">\n              <span class=\"flex items-center gap-1.5\"><span class=\"w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm animate-pulse\"></span> 결제 게이트웨이</span>\n              <span class=\"text-[10px] font-mono text-amber-600 font-bold\">응답 지연(380ms)</span>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 21,
+        "part": "3부: KPI 메트릭 & 핵심 현황판 위젯",
+        "ko": "실시간 활동 피드",
+        "en": "Real-time Activity Stream",
+        "summary": "새로운 결제, 회원가입, 시스템 로그가 발생할 때마다 상단에서 부드럽게 밀려 내려오는 실시간 피드",
+        "desc": "고정된 통계판에 생동감을 불어넣는 위젯으로, 최근 발생한 유저 액션 5~10건을 타임스탬프와 함께 타임라인 형태로 스트리밍하여 현업 운영자가 즉각 인지할 수 있게 돕습니다.",
+        "elements": [
+            "자동 스크롤 다운",
+            "상태 아이콘 뱃지",
+            "상대 시간(방금 전, 2분 전)",
+            "사용자 프로필 썸네일"
+        ],
+        "tip": "새 항목이 삽입될 때 위에서 아래로 미끄러져 들어오는 slide-down 트랜지션을 주면 신규 유입이 시각적으로 즉각 강조됩니다.",
+        "prompt": "\"새로운 주문과 결제 성공 내역이 실시간으로 위에서 미끄러져 추가되는 라이브 액티비티 피드(Real-time Activity Stream) 위젯을 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-2 flex flex-col justify-center gap-1.5 overflow-hidden\">\n            <div class=\"flex items-center justify-between text-[10px] bg-white p-1 rounded border border-line\">\n              <span class=\"flex items-center gap-1 font-bold text-text-main\"><span class=\"w-1.5 h-1.5 rounded-full bg-primary\"></span> #9401 신규 결제 완료</span>\n              <span class=\"text-text-sub font-mono text-[9px]\">방금 전</span>\n            </div>\n            <div class=\"flex items-center justify-between text-[10px] bg-white p-1 rounded border border-line opacity-75\">\n              <span class=\"flex items-center gap-1 font-bold text-text-main\"><span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span> User @민수 님 가입</span>\n              <span class=\"text-text-sub font-mono text-[9px]\">2분 전</span>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 22,
+        "part": "3부: KPI 메트릭 & 핵심 현황판 위젯",
+        "ko": "순위 랭킹 리더보드",
+        "en": "Leaderboard Ranking Widget",
+        "summary": "영업 사원별 실적이나 인기 상품 Top 5를 금/은/동 메달 뱃지와 함께 정렬해 놓은 위젯",
+        "desc": "팀원 간의 선의의 경쟁을 유도하거나, 가장 잘 팔리는 효자 상품과 최다 트래픽 페이지를 순위별로 요약하여 우선순위 의사결정을 돕는 위젯입니다.",
+        "elements": [
+            "순위 뱃지(1st, 2nd, 3rd)",
+            "비교 가로 막대",
+            "프로필/상품명",
+            "기여도 퍼센트"
+        ],
+        "tip": "1위~3위는 골드(#F59E0B), 실버(#94A3B8), 브론즈(#D97706) 뱃지를 달아 시각적 계층 구조를 선명하게 구분하세요.",
+        "prompt": "\"이번 주 매출 Top 4 영업 담당자의 이름과 달성 금액, 진행 막대를 순위별로 정렬한 리더보드 위젯(Leaderboard Widget)을 구현해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-2 flex flex-col justify-center gap-1.5\">\n            <div class=\"flex items-center justify-between text-[10px]\">\n              <div class=\"flex items-center gap-1.5\">\n                <span class=\"w-4 h-4 rounded-full bg-amber-400 text-white font-black text-[9px] flex items-center justify-center\">1</span>\n                <span class=\"font-bold text-text-main\">김수현 팀장</span>\n              </div>\n              <span class=\"font-mono font-bold text-primary\">$42,800</span>\n            </div>\n            <div class=\"w-full bg-line h-1.5 rounded-full overflow-hidden\">\n              <div class=\"bg-primary h-full rounded-full\" style=\"width: 85%;\"></div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 23,
+        "part": "3부: KPI 메트릭 & 핵심 현황판 위젯",
+        "ko": "목표 달성 진행 바",
+        "en": "Progress Bar by Goal",
+        "summary": "분기 목표치 대비 현재 달성 퍼센트를 단계별 색상 그라데이션 막대로 시각화",
+        "desc": "크라우드 펀딩의 달성률 바처럼 100% 목표선에 현재 얼마만큼 도달했는지(예: 74%)를 보여주고, 100%를 초과 달성하면 특별한 축하 글로우 효과를 부여합니다.",
+        "elements": [
+            "가로 진행 트랙",
+            "달성 퍼센트 숫자",
+            "목표치 초과 달성 모드",
+            "부드러운 채움 애니메이션"
+        ],
+        "tip": "막대 끝부분에 은은한 하이라이트 광원 효과를 넣으면 앞으로 전진하는 속도감을 부여할 수 있습니다.",
+        "prompt": "\"분기 목표 5천만 원 대비 현재 74% 달성 상황을 보여주는 가로형 프로그레스 바(Progress Bar by Goal) 컴포넌트를 Tailwind로 작성해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-3 flex flex-col justify-center gap-2\">\n            <div class=\"flex items-center justify-between text-xs font-bold\">\n              <span>연간 목표 달성률</span>\n              <span class=\"text-primary font-mono font-black\">74.2%</span>\n            </div>\n            <div class=\"w-full bg-slate-200 h-3 rounded-full overflow-hidden p-0.5\">\n              <div class=\"bg-gradient-to-r from-sky-400 to-primary h-full rounded-full transition-all duration-500\" style=\"width: 74%;\"></div>\n            </div>\n            <span class=\"text-[9px] text-text-sub font-mono\">목표 1억 원 중 7,420만 원 달성</span>\n          </div>\n        "
+    },
+    {
+        "id": 24,
+        "part": "3부: KPI 메트릭 & 핵심 현황판 위젯",
+        "ko": "미니 캘린더 점유 위젯",
+        "en": "Mini Calendar Availability Widget",
+        "summary": "작은 한 달 달력 격자 위에 회의실 예약, 휴가 일정, 주요 배포 D-day를 점 스티커로 표시",
+        "desc": "대시보드 사이드바나 하단에 콤팩트하게 상주하며 오늘의 날짜와 함께 이번 달 주요 이벤트가 언제 몰려있는지 날짜 셀 밑에 작은 색상 점(Dot)으로 알려줍니다.",
+        "elements": [
+            "콤팩트 월간 그리드",
+            "날짜별 이벤트 점(Dot)",
+            "오늘 날짜 하이라이트",
+            "클릭 시 일정 팝오버"
+        ],
+        "tip": "오늘 날짜에는 배경 원형 서클(bg-primary text-white)을 둘러 시선이 즉각 머물게 하세요.",
+        "prompt": "\"대시보드 사이드바에 들어갈 한 달 미니 캘린더 위젯(Mini Calendar)을 만들고, 일정이 있는 날짜 밑에는 작은 파란색 점을 찍어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-2 flex flex-col justify-center items-center\">\n            <div class=\"text-[10px] font-black text-text-main mb-1\">2026. 10</div>\n            <div class=\"grid grid-cols-7 gap-1 text-[8px] font-mono text-center\">\n              <span class=\"text-text-sub\">월</span><span class=\"text-text-sub\">화</span><span class=\"text-text-sub\">수</span><span class=\"text-text-sub\">목</span><span class=\"text-text-sub\">금</span><span class=\"text-rose-500\">토</span><span class=\"text-rose-500\">일</span>\n              <span>12</span><span>13</span><span class=\"w-4 h-4 rounded-full bg-primary text-white font-bold inline-flex items-center justify-center\">14</span><span>15</span><span class=\"relative\">16<span class=\"w-1 h-1 rounded-full bg-rose-500 absolute -bottom-0.5 left-1.5\"></span></span><span>17</span><span>18</span>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 25,
+        "part": "4부: 데이터 조작, 필터링 & 인터랙티브 분석",
+        "ko": "동적 십자선 & 스마트 툴팁",
+        "en": "Crosshair & Magnetic Hover Tooltip",
+        "summary": "마우스 커서를 움직일 때 X/Y축을 따라가는 정밀 십자선과 가장 가까운 지점에 달라붙는 자석 툴팁",
+        "desc": "방대한 데이터 라인 위에서 사용자가 마우스를 올렸을 때 정확히 어느 시점의 어떤 수치인지 혼동하지 않도록 수직 가이드선과 정밀 수치 팝오버 박스를 자석처럼 밀착시킵니다.",
+        "elements": [
+            "수직/수평 십자선 가이드",
+            "마그네틱 스냅",
+            "복합 다중 지표 요약",
+            "그림자 플로팅"
+        ],
+        "tip": "한 시점에 여러 라인이 겹쳐 있을 때는 툴팁 안에 모든 계열의 값(예: A서버, B서버, C서버)을 한 번에 리스트업해 비교할 수 있게 하세요.",
+        "prompt": "\"마우스 커서를 올리면 수직 점선 십자선(Crosshair)이 따라붙고 해당 날짜의 3가지 지표가 한 번에 정렬되어 뜨는 툴팁을 라인 차트에 추가해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative\">\n            <svg class=\"w-36 h-14\" viewBox=\"0 0 120 40\">\n              <path d=\"M 0,25 Q 30,10 60,22 T 120,8\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2\"/>\n              <line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"40\" stroke=\"#6366F1\" stroke-width=\"1.5\" stroke-dasharray=\"2,2\"/>\n              <circle cx=\"60\" cy=\"22\" r=\"3.5\" fill=\"#6366F1\"/>\n            </svg>\n            <div class=\"absolute top-1 left-24 bg-slate-900 text-white text-[8px] font-mono px-1.5 py-0.5 rounded shadow\">\n              10/24: 1,840건\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 26,
+        "part": "4부: 데이터 조작, 필터링 & 인터랙티브 분석",
+        "ko": "기간 브러시 & 줌 슬라이더",
+        "en": "Brush & Zoom Range Slider",
+        "summary": "메인 차트 하단에 전체 기간 미니맵을 두고 원하는 구간을 드래그해 확대/축소하는 컨트롤러",
+        "desc": "1년~3년 치의 방대한 시계열 데이터를 다룰 때, 하단의 축소판 네비게이터에서 특정 2주 구간만 핸들바로 좌우 드래그하여 상단 메인 차트를 초 단위로 확대 분석합니다.",
+        "elements": [
+            "하단 미니맵 내비게이터",
+            "좌/우 드래그 핸들바",
+            "줌인/줌아웃 인터랙션",
+            "구간 선택 영역 하이라이트"
+        ],
+        "tip": "드래그 시 상단 메인 차트가 끊김 없이 60fps로 리렌더링되도록 requestAnimationFrame 또는 debounce 처리를 요구하세요.",
+        "prompt": "\"하단에 전체 1년 데이터 미니맵을 두고, 사용자가 마우스로 드래그하여 특정 기간을 줌인(Zoom)할 수 있는 브러시 슬라이더(Brush Slider)를 구현해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col justify-center items-center gap-2 p-3\">\n            <div class=\"w-36 h-8 bg-white border border-line rounded flex items-center justify-center text-[9px] font-bold text-primary\">\n              확대된 상세 뷰 (10/12 ~ 10/18)\n            </div>\n            <div class=\"w-36 h-5 bg-slate-200 rounded relative flex items-center\">\n              <div class=\"absolute left-8 right-12 h-full bg-primary/30 border-x-2 border-primary flex justify-between items-center px-0.5\">\n                <span class=\"w-1 h-2 bg-primary rounded-full\"></span>\n                <span class=\"w-1 h-2 bg-primary rounded-full\"></span>\n              </div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 27,
+        "part": "4부: 데이터 조작, 필터링 & 인터랙티브 분석",
+        "ko": "범례 온오프 토글 필터",
+        "en": "Legend Toggle Filter",
+        "summary": "차트 상단 범례(Legend) 아이템을 클릭해 특정 데이터 계열을 켜고 끄는 인터랙션",
+        "desc": "선이 5~6개 이상 겹쳐서 난잡해진 차트에서 사용자가 보고 싶은 특정 항목(예: '서버 C')만 남기고 나머지를 숨기거나, 클릭한 선만 강조하고 나머지는 반투명하게 페이드아웃합니다.",
+        "elements": [
+            "클릭 가능한 범례 칩",
+            "계열 온/오프 상태",
+            "라인 페이드인/아웃",
+            "취소선 UI"
+        ],
+        "tip": "꺼진 범례는 텍스트에 취소선(line-through)과 회색 처리(opacity-40)를 주어 비활성화 상태임을 명확히 표시하세요.",
+        "prompt": "\"차트 상단의 범례 항목을 클릭하면 해당 그래프 라인이 부드럽게 토글 On/Off되는 대화형 범례 필터(Legend Toggle)를 작성해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center gap-2 p-2\">\n            <div class=\"flex items-center gap-2\">\n              <button class=\"flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-primary text-white\">\n                <span class=\"w-1.5 h-1.5 rounded-full bg-white\"></span> 매출액\n              </button>\n              <button class=\"flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-line text-text-sub line-through opacity-60\">\n                <span class=\"w-1.5 h-1.5 rounded-full bg-slate-400\"></span> 광고비\n              </button>\n            </div>\n            <svg class=\"w-32 h-8\" viewBox=\"0 0 100 25\">\n              <path d=\"M 0,20 Q 25,5 50,15 T 100,5\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2\"/>\n            </svg>\n          </div>\n        "
+    },
+    {
+        "id": 28,
+        "part": "4부: 데이터 조작, 필터링 & 인터랙티브 분석",
+        "ko": "기간 프리셋 퀵 버튼 바",
+        "en": "Quick Time Range Presets",
+        "summary": "[오늘] [최근 7일] [최근 30일] [이번 분기] [올해] 단축 버튼으로 날짜를 한 번에 전환",
+        "desc": "일일이 캘린더에서 시작일과 종료일을 픽업하지 않아도, 사용자가 가장 자주 찾는 조회 기간 단위들을 세그먼트 버튼 형태로 배치해 1초 만에 전체 대시보드를 리프레시합니다.",
+        "elements": [
+            "세그먼트 탭 버튼",
+            "활성 상태 하이라이트",
+            "전체 위젯 연동 리프레시",
+            "커스텀 캘린더 연계"
+        ],
+        "tip": "버튼 클릭 시 전체 대시보드 위젯에 은은한 스켈레톤 로더가 0.2초간 스쳐 지나가며 데이터 갱신 피드백을 제공하세요.",
+        "prompt": "\"[오늘 / 7일 / 30일 / 90일 / 1년] 세그먼트 버튼을 두고 클릭 시 전체 차트 데이터가 즉시 전환되는 기간 프리셋 바(Time Range Preset)를 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center gap-2 p-2\">\n            <div class=\"inline-flex p-1 bg-white rounded-lg border border-line shadow-sm\">\n              <button class=\"px-2 py-1 text-[9px] font-bold rounded-md text-text-sub hover:text-text-main\">오늘</button>\n              <button class=\"px-2 py-1 text-[9px] font-bold rounded-md bg-primary text-white shadow\">7일</button>\n              <button class=\"px-2 py-1 text-[9px] font-bold rounded-md text-text-sub hover:text-text-main\">30일</button>\n              <button class=\"px-2 py-1 text-[9px] font-bold rounded-md text-text-sub hover:text-text-main\">1년</button>\n            </div>\n            <span class=\"text-[9px] font-mono text-text-sub\">2026.10.17 ~ 2026.10.24 (7일간)</span>\n          </div>\n        "
+    },
+    {
+        "id": 29,
+        "part": "4부: 데이터 조작, 필터링 & 인터랙티브 분석",
+        "ko": "세부 분석 드릴다운 뷰",
+        "en": "Drill-down Modal / Expand View",
+        "summary": "특정 차트 막대나 영역을 클릭했을 때 하위 세부 데이터 모달이나 다음 계층 차트로 전환",
+        "desc": "예: '아시아 지역' 막대를 클릭하면 '한국/일본/중국/베트남' 세부 차트로 화면이 깊이 파고들며(Drill-down), 상단에는 [전체 > 아시아] 경로를 나타내는 빵부스러기(Breadcrumb)가 생성됩니다.",
+        "elements": [
+            "클릭 인터랙션 전환",
+            "계층적 드릴다운(Drill-down)",
+            "브레드크럼(경로 복귀)",
+            "원천 로그 테이블 팝업"
+        ],
+        "tip": "상위 뷰로 언제든 1클릭으로 되돌아갈 수 있도록 좌측 상단에 명확한 [← 상위 단계로 돌아가기] 버튼을 배치하세요.",
+        "prompt": "\"도넛 차트의 특정 카테고리를 클릭하면 해당 카테고리의 일별 세부 추세 차트로 화면이 확대 전환되는 드릴다운(Drill-down) 인터랙션을 구현해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center gap-1.5 p-2\">\n            <div class=\"flex items-center gap-1 text-[8px] font-bold text-text-sub self-start px-2\">\n              <span>전체 매출</span> <i data-lucide=\"chevron-right\" class=\"w-2.5 h-2.5\"></i> <span class=\"text-primary font-black\">모바일 사업부</span>\n            </div>\n            <div class=\"w-36 h-10 bg-white border border-line rounded flex items-center justify-around px-2\">\n              <div class=\"text-center\"><span class=\"block text-[8px] text-text-sub\">iOS</span><span class=\"text-[9px] font-bold text-text-main\">62%</span></div>\n              <div class=\"w-px h-5 bg-line\"></div>\n              <div class=\"text-center\"><span class=\"block text-[8px] text-text-sub\">Android</span><span class=\"text-[9px] font-bold text-text-main\">38%</span></div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 30,
+        "part": "4부: 데이터 조작, 필터링 & 인터랙티브 분석",
+        "ko": "테이블 행 밀도 컨트롤러",
+        "en": "Data Density Controller",
+        "summary": "[좁게] [보통] [넓게] 3단계 버튼으로 데이터 테이블의 패딩과 폰트 크기를 즉각 변경",
+        "desc": "한 화면에 최대한 많은 데이터를 빼곡하게 보고 싶어하는 전문 분석가(Narrow Density)와 시원시원한 터치 여백을 원하는 일반 사용자(Comfortable Density) 모두를 만족시키는 UX 장치입니다.",
+        "elements": [
+            "3단계 패딩 스위처",
+            "행 높이 동적 조절",
+            "사용자 설정 로컬 저장",
+            "헤더 툴바 탑재"
+        ],
+        "tip": "Tailwind에서는 테이블 부모 컨테이너에 class='density-compact' 또는 'density-relaxed'를 토글하고 CSS 변수로 py 간격을 제어하면 가볍습니다.",
+        "prompt": "\"데이터 테이블 우측 상단에 콤팩트(좁게) / 일반 / 여유있게(넓게) 3단계 행 밀도 조절 버튼(Data Density Controller)을 달아줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center gap-1.5 p-2\">\n            <div class=\"flex items-center gap-1 self-end px-2\">\n              <span class=\"text-[8px] font-bold text-text-sub\">밀도:</span>\n              <button class=\"px-1.5 py-0.5 rounded bg-primary text-white text-[8px] font-bold\">좁게</button>\n              <button class=\"px-1.5 py-0.5 rounded bg-line text-text-sub text-[8px] font-bold\">넓게</button>\n            </div>\n            <div class=\"w-36 border border-line rounded bg-white text-[8px] font-mono\">\n              <div class=\"px-2 py-0.5 border-b border-line bg-surface-soft font-bold\"># ID / Name</div>\n              <div class=\"px-2 py-0.5 border-b border-line\">01. Server Alpha</div>\n              <div class=\"px-2 py-0.5\">02. DB Master Node</div>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 31,
+        "part": "4부: 데이터 조작, 필터링 & 인터랙티브 분석",
+        "ko": "원클릭 데이터 내보내기",
+        "en": "Export to CSV / Excel / PNG",
+        "summary": "현재 필터링된 대시보드 테이블이나 차트를 CSV 파일 또는 고해상도 PNG 이미지로 즉시 다운로드",
+        "desc": "임원 보고서나 슬랙 공유, 엑셀 2차 분석을 위해 사용자가 가장 절실하게 요구하는 기능입니다. 클라이언트 사이드에서 즉시 Blob 객체를 생성하여 서버 부하 없이 1초 만에 내려받습니다.",
+        "elements": [
+            "CSV/XLSX 다운로드",
+            "SVG to PNG 캡처",
+            "클립보드 테이블 복사",
+            "진행 로딩 피드백"
+        ],
+        "tip": "html2canvas나 Blob 변환 라이브러리를 활용해 차트 시각화 이미지를 워터마크와 함께 깨끗하게 추출하도록 지시하세요.",
+        "prompt": "\"현재 화면의 필터링된 테이블 데이터를 [CSV 다운로드] 및 [엑셀 내보내기] 할 수 있는 우측 상단 드롭다운 버튼(Export Controller)을 만들어줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3\">\n            <div class=\"flex items-center gap-2\">\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-white border border-line shadow-sm hover:border-primary text-[10px] font-bold text-text-main flex items-center gap-1.5\">\n                <i data-lucide=\"download\" class=\"w-3 h-3 text-primary\"></i> CSV 내보내기\n              </button>\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-white border border-line shadow-sm hover:border-accent text-[10px] font-bold text-text-main flex items-center gap-1.5\">\n                <i data-lucide=\"image\" class=\"w-3 h-3 text-accent\"></i> PNG 캡처\n              </button>\n            </div>\n          </div>\n        "
+    },
+    {
+        "id": 32,
+        "part": "4부: 데이터 조작, 필터링 & 인터랙티브 분석",
+        "ko": "접힘 계층 아코디언 테이블",
+        "en": "Accordion Grouped Rows Table",
+        "summary": "부모 카테고리 행을 클릭하면 하위 상세 항목 행들이 아래로 아코디언처럼 부드럽게 펼쳐지는 테이블",
+        "desc": "회사 전체 실적 테이블에서 [영업본부]를 누르면 [영업1팀, 2팀, 3팀]이 펼쳐지고, 다시 팀을 누르면 [담당 사원 목록]이 계층적으로 펼쳐져 수천 줄의 테이블을 깔끔하게 요약합니다.",
+        "elements": [
+            "부모/자식 계층 행",
+            "화살표 회전 애니메이션",
+            "소계(Subtotal) 자동 집계",
+            "인덴트(들여쓰기) 표현"
+        ],
+        "tip": "부모 행에는 굵은 폰트와 연한 회색 배경을 주고, 자식 행은 pl-6 들여쓰기와 은은한 좌측 트리 라인을 그어 위계를 시각화하세요.",
+        "prompt": "\"부모 카테고리 행을 클릭하면 하위 상세 내역들이 슬라이드 다운으로 펼쳐지는 계층형 아코디언 테이블(Accordion Grouped Table)을 구현해줘.\"",
+        "animHtml": "\n          <div class=\"w-full h-24 bg-surface-soft rounded-xl border border-line p-2 flex flex-col justify-center\">\n            <div class=\"w-full border border-line rounded bg-white text-[8px] font-mono overflow-hidden\">\n              <div class=\"px-2 py-1 bg-sky-50 font-bold text-primary flex items-center justify-between\">\n                <span class=\"flex items-center gap-1\"><i data-lucide=\"chevron-down\" class=\"w-2.5 h-2.5\"></i> 클라우드 인프라 (3건)</span>\n                <span>$3,420</span>\n              </div>\n              <div class=\"px-4 py-0.5 border-t border-line text-text-sub flex justify-between bg-white\">\n                <span>└ AWS EC2 운영비</span><span>$2,100</span>\n              </div>\n              <div class=\"px-4 py-0.5 border-t border-line text-text-sub flex justify-between bg-white\">\n                <span>└ Cloudflare CDN</span><span>$420</span>\n              </div>\n            </div>\n          </div>\n        "
+    }
+];
+
+
+    function renderCards() {
+      const container = document.getElementById('cardSectionsContainer');
+      const parts = [
+        { name: "1부: 정밀 차트 & 고급 시각화 그래픽 (8가지)", range: [1, 8], color: "text-primary", bg: "bg-primary-soft", border: "border-primary/20", icon: "bar-chart-2" },
+        { name: "2부: 데이터 분포 & 관계 다이어그램 (8가지)", range: [9, 16], color: "text-purple-600", bg: "bg-purple-50", border: "border-purple-200", icon: "git-commit" },
+        { name: "3부: KPI 메트릭 & 핵심 현황판 위젯 (8가지)", range: [17, 24], color: "text-accent", bg: "bg-accent-soft", border: "border-accent/20", icon: "layout-grid" },
+        { name: "4부: 데이터 조작, 필터링 & 인터랙티브 분석 (8가지)", range: [25, 32], color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200", icon: "sliders" }
+      ];
+
+      let html = "";
+      parts.forEach(part => {
+        const termsInPart = dashboardTerms.filter(t => t.id >= part.range[0] && t.id <= part.range[1]);
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="p-1.5 rounded-xl ${part.bg} ${part.color} border ${part.border}">
+                <i data-lucide="${part.icon}" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-lg font-black text-text-main">${part.name}</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${termsInPart.map(term => `
+                <div class="term-card bg-white border border-line rounded-2xl p-4 shadow-card hover:shadow-card-hover hover:border-primary/40 cursor-pointer space-y-3 relative group" id="term-card-${term.id}" onclick="selectTerm(${term.id})">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1">
+                      <span class="w-5 h-5 rounded-md bg-surface-soft border border-line flex items-center justify-center text-[10px] font-black text-text-main">${term.id}</span>
+                      #${term.id}
+                    </span>
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${part.bg} ${part.color}">
+                      상세보기
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-black text-text-main group-hover:text-primary transition-colors flex items-center justify-between">
+                      ${term.ko}
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-text-sub opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </h4>
+                    <p class="text-[11px] font-mono text-text-sub truncate">${term.en}</p>
+                  </div>
+                  ${term.animHtml}
+                  <p class="text-xs text-text-body line-clamp-2 leading-relaxed">
+                    ${term.summary}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      });
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+
+    let currentSelectedId = 1;
+    function selectTerm(id, shouldScroll = false) {
+      const term = dashboardTerms.find(t => t.id === id);
+      if (!term) return;
+
+      currentSelectedId = id;
+      document.getElementById('detailBadgeCat').textContent = term.part;
+      document.getElementById('detailIdBadge').innerHTML = `<i class="w-3.5 h-3.5 text-primary" data-lucide="bar-chart-2"></i> 항목 #${term.id}`;
+      document.getElementById('detailTitleKo').textContent = term.ko;
+      document.getElementById('detailTitleEn').textContent = `(${term.en})`;
+      document.getElementById('detailSummary').textContent = term.summary;
+      document.getElementById('detailDescription').textContent = term.desc;
+      document.getElementById('detailTipText').textContent = term.tip;
+      document.getElementById('detailPromptBox').textContent = term.prompt;
+
+      const chipsContainer = document.getElementById('detailElementsContainer');
+      chipsContainer.innerHTML = term.elements.map(el => `
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-surface-soft border border-line text-text-main">
+          ${el}
+        </span>
+      `).join('');
+
+      document.getElementById('termSelectDropdown').value = id.toString();
+      document.querySelectorAll('.term-card').forEach(c => c.classList.remove('card-highlight-active'));
+      const activeCard = document.getElementById(`term-card-${id}`);
+      if (activeCard) {
+        activeCard.classList.add('card-highlight-active');
+        if (shouldScroll) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function onSelectTermFromDropdown(val) {
+      if (!val) return;
+      selectTerm(parseInt(val), true);
+    }
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      dashboardTerms.forEach(term => {
+        const card = document.getElementById(`term-card-${term.id}`);
+        if (!card) return;
+        const match = term.ko.toLowerCase().includes(q) || 
+                      term.en.toLowerCase().includes(q) || 
+                      term.summary.toLowerCase().includes(q) ||
+                      term.desc.toLowerCase().includes(q);
+        if (match || !q) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    let isBriefingExpanded = true;
+    function toggleBriefingHeight() {
+      const area = document.getElementById('briefingExpandableArea');
+      const text = document.getElementById('toggleBriefingText');
+      const icon = document.getElementById('toggleBriefingIcon');
+
+      isBriefingExpanded = !isBriefingExpanded;
+      if (isBriefingExpanded) {
+        area.classList.remove('hidden');
+        text.textContent = '간략히 보기';
+        icon.classList.remove('rotate-180');
+      } else {
+        area.classList.add('hidden');
+        text.textContent = '자세히 보기';
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    function copyCurrentPrompt() {
+      const promptText = document.getElementById('detailPromptBox').textContent.trim();
+      navigator.clipboard.writeText(promptText).then(() => {
+        const btn = document.getElementById('btnCopyPrompt');
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i class="w-3 h-3 text-emerald-600" data-lucide="check"></i> 복사 완료!`;
+        btn.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+          lucide.createIcons();
+        }, 2000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      selectTerm(1);
+    });
+  </script>
+</body>
+</html>

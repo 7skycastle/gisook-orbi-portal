@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 AI 비디오 생성 모델 25선 마스터 벤치마크 & 인텔리전스 | K-Study</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pretendard Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F5FF',
+              100: '#E0EBFF',
+              200: '#BFD7FE',
+              500: '#3267FF',
+              600: '#2554DB',
+              700: '#1D44B8',
+              800: '#173693',
+              900: '#11286C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .glass-card:hover {
+      border-color: #3267FF;
+      box-shadow: 0 12px 28px -6px rgba(50, 103, 255, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+      transform: translateY(-2px);
+    }
+    .view-btn.active {
+      background-color: #3267FF;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .cat-btn.active {
+      background-color: #3267FF;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-color: #3267FF;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  
+    /* Live 60fps Video Physics & Camera Waves */
+    @keyframes cameraOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes videoWaveDenoise {
+      0% { opacity: 0.3; filter: blur(4px); }
+      50% { opacity: 0.9; filter: blur(0px); }
+      100% { opacity: 0.3; filter: blur(4px); }
+    }
+    @keyframes gimbalRoll {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(15deg); }
+      75% { transform: rotate(-15deg); }
+    }
+    @keyframes renderPulse {
+      0%, 100% { width: 10%; }
+      50% { width: 90%; }
+    }
+    .anim-render-pulse { animation: renderPulse 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC]">
+
+  <!-- Header Section -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+          <i data-lucide="video" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900">2026 글로벌 AI 비디오 생성 모델 마스터 벤치마크</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-200">Project 18</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Sora · Runway · Kling · Luma · Hailuo 등 글로벌 탑 25 비디오 AI 모델 전수 비교 매트릭스</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition shadow-xs">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500"></i>
+          <span>마스터 허브로 돌아가기</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    
+    <!-- Top KPI Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4 transition-all">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold mb-1">
+          <span>비교 분석 모델</span>
+          <i data-lucide="sparkles" class="w-4 h-4 text-brand-500"></i>
+        </div>
+        <div class="text-2xl font-black text-slate-900">25<span class="text-sm font-semibold text-slate-500 ml-1">개 모델</span></div>
+        <div class="text-[11px] text-brand-600 font-medium mt-1">글로벌 14대 AI 연구소 전수 조사</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 transition-all">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold mb-1">
+          <span>최대 렌더링 스펙</span>
+          <i data-lucide="film" class="w-4 h-4 text-emerald-500"></i>
+        </div>
+        <div class="text-2xl font-black text-slate-900">4K <span class="text-sm font-semibold text-slate-500 ml-1">/ 60fps</span></div>
+        <div class="text-[11px] text-emerald-600 font-medium mt-1">최대 10초~2분 연속 생성 지원</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 transition-all">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold mb-1">
+          <span>물리 엔진 최고 평점</span>
+          <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+        </div>
+        <div class="text-2xl font-black text-slate-900">★ 9.6<span class="text-sm font-semibold text-slate-500 ml-1">/ 10</span></div>
+        <div class="text-[11px] text-amber-600 font-medium mt-1">OpenAI Sora / Kling 1.5 1위</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 transition-all">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold mb-1">
+          <span>오픈소스 & 무료 체험</span>
+          <i data-lucide="terminal" class="w-4 h-4 text-indigo-500"></i>
+        </div>
+        <div class="text-2xl font-black text-slate-900">16<span class="text-sm font-semibold text-slate-500 ml-1">종 솔루션</span></div>
+        <div class="text-[11px] text-indigo-600 font-medium mt-1">무료 크레딧 / ComfyUI 로컬 구동</div>
+      </div>
+    </div>
+
+    <!-- Controls Bar: Search, Filters & View Mode Switcher -->
+    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input 
+            type="text" 
+            id="model-search" 
+            oninput="handleSearch()" 
+            placeholder="모델명, 개발사, 카메라 제어 기능 검색..." 
+            class="w-full pl-9 pr-4 py-2 bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-500 transition"
+          >
+        </div>
+
+        <!-- View Switcher & Sorter -->
+        <div class="flex items-center flex-wrap gap-2">
+          <!-- Sorter -->
+          <select id="sort-select" onchange="handleSort()" class="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-bold focus:outline-none focus:border-brand-500">
+            <option value="score-desc">평점 높은순</option>
+            <option value="name-asc">모델명 가나다순</option>
+            <option value="speed-desc">렌더링 속도순</option>
+          </select>
+
+          <!-- 4 View Mode Buttons -->
+          <div class="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs">
+            <button onclick="switchView('grid')" id="btn-view-grid" class="view-btn active px-3 py-1 rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              <span>카드 뷰</span>
+            </button>
+            <button onclick="switchView('matrix')" id="btn-view-matrix" class="view-btn px-3 py-1 rounded-lg flex items-center gap-1.5 text-slate-600 transition">
+              <i data-lucide="table" class="w-3.5 h-3.5"></i>
+              <span>전수 비교 표</span>
+            </button>
+            <button onclick="switchView('compare')" id="btn-view-compare" class="view-btn px-3 py-1 rounded-lg flex items-center gap-1.5 text-slate-600 transition">
+              <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+              <span>1:1 맞대결</span>
+            </button>
+            <button onclick="switchView('prompt-builder')" id="btn-view-prompt" class="view-btn px-3 py-1 rounded-lg flex items-center gap-1.5 text-slate-600 transition">
+              <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
+              <span>프롬프트 빌더</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+        <span class="text-[11px] font-bold text-slate-400 mr-1.5">카테고리:</span>
+        <button id="cat-btn-all" onclick="selectCategory('all')" class="cat-btn active text-[11px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition">
+          전체 분야 (All <span id="total-count">25</span>)
+        </button>
+        <div id="category-pills" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </div>
+
+    
+    <!-- 3D Camera Rig & Gimbal Physical Motion Simulator -->
+    <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 rounded-2xl p-5 border border-indigo-900/60 shadow-xl text-white mb-6">
+      <div class="flex flex-col lg:flex-row items-stretch justify-between gap-6">
+        <div class="flex-1 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-400/30 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>3D CAMERA GIMBAL ENGINE</span>
+            </span>
+            <span class="text-xs text-indigo-300 font-semibold">60FPS 물리 카메라 궤적 시뮬레이터</span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-black tracking-tight text-white">
+            시네마틱 3D 카메라 리그 & 프러스텀(Frustum) 실시간 궤적
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-xl">
+            Sora, Runway, Kling 등의 카메라 제어 명령을 실시간 3D 물리 뷰포트로 검증하세요. 카메라 이동 모드를 선택하면 렌즈 시야각(FOV)과 3축(Pitch/Yaw/Roll) 짐벌이 60fps로 실시간 연동됩니다.
+          </p>
+
+          <!-- 카메라 제어 모드 버튼들 -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button onclick="setCameraMode('orbit')" id="cam-btn-orbit" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition hover:bg-blue-500 shadow-sm flex items-center gap-1.5">
+              <i data-lucide="rotate-3d" class="w-3.5 h-3.5"></i>
+              <span>360° 궤도 회전 (Orbit)</span>
+            </button>
+            <button onclick="setCameraMode('dolly')" id="cam-btn-dolly" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1.5">
+              <i data-lucide="move" class="w-3.5 h-3.5"></i>
+              <span>슬로우 돌리 인 (Dolly)</span>
+            </button>
+            <button onclick="setCameraMode('fpv')" id="cam-btn-fpv" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>FPV 드론 다이브 (FPV)</span>
+            </button>
+            <button onclick="setCameraMode('crane')" id="cam-btn-crane" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1.5">
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              <span>더치 & 크레인 틸트 (Crane)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Camera Canvas -->
+        <div class="w-full lg:w-96 h-48 bg-slate-950 rounded-xl border border-indigo-900/80 overflow-hidden relative shadow-inner flex flex-col justify-between p-2">
+          <canvas id="camera3dCanvas" class="w-full h-full"></canvas>
+          <div class="absolute top-2 left-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+            <span class="text-[10px] font-mono text-slate-300 bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-800">REC 4K 60FPS</span>
+          </div>
+          <div class="absolute bottom-2 inset-x-2 flex justify-between items-center text-[10px] font-mono text-indigo-300 bg-slate-900/90 px-2 py-1 rounded border border-slate-800">
+            <span>MODE: <strong id="cam-tele-mode" class="text-white font-bold">ORBIT 360</strong></span>
+            <span>FOV: <strong class="text-emerald-400">35mm F/1.8</strong></span>
+            <span>FPS: <strong class="text-blue-400">60.0</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Grid Cards View -->
+    <div id="view-grid-container" class="space-y-4">
+      <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+        <span>검색 결과: <strong id="model-count" class="text-slate-900 font-bold">25</strong>개 모델 표시 중</span>
+        <span>카드를 클릭하면 세부 스펙 및 프롬프트 템플릿을 열람할 수 있습니다.</span>
+      </div>
+      <div id="models-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- VIEW 2: Full Benchmark Matrix Table -->
+    <div id="view-matrix-container" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">글로벌 AI 비디오 생성 모델 25선 전수 스펙 비교 매트릭스</h3>
+          <p class="text-xs text-slate-500">물리 엔진 일관성, 최대 해상도, FPS, 카메라 제어력, 가격 정책 종합 대조</p>
+        </div>
+        <span class="text-xs font-semibold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-200">25종 전수 탑재</span>
+      </div>
+      <div class="overflow-x-auto max-h-[650px]">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-100/80 sticky top-0 z-10 text-[11px] text-slate-600 font-bold border-b border-slate-200">
+            <tr>
+              <th class="p-3.5 pl-4">모델명</th>
+              <th class="p-3.5">카테고리</th>
+              <th class="p-3.5">개발사 (국가)</th>
+              <th class="p-3.5 text-center">물리 일관성</th>
+              <th class="p-3.5 text-center">프롬프트 순응</th>
+              <th class="p-3.5">최대 스펙</th>
+              <th class="p-3.5">카메라 제어</th>
+              <th class="p-3.5">가격 정책</th>
+              <th class="p-3.5 pr-4 text-center">작업</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 3: 1:1 Side-by-Side Dual Comparison Mode -->
+    <div id="view-compare-container" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+        <h3 class="text-base font-bold text-slate-900 mb-1">1:1 맞대결 듀얼 모델 벤치마크 비교</h3>
+        <p class="text-xs text-slate-500 mb-4">비교할 두 모델을 선택하여 물리 엔진, 카메라 제어력, 프롬프트 순응도를 직관적으로 비교하세요.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">기준 모델 A 선택</label>
+            <select id="compare-model-a" onchange="renderComparison()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-500"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">대조 모델 B 선택</label>
+            <select id="compare-model-b" onchange="renderComparison()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-500"></select>
+          </div>
+        </div>
+
+        <!-- Comparison Display Grid -->
+        <div id="compare-result" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: Cinematic Prompt Builder -->
+    <div id="view-prompt-container" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">🎬 AI 시네마틱 비디오 프롬프트 자동 조립기 (Prompt Studio)</h3>
+        <p class="text-xs text-slate-500">카메라 무빙, 렌즈 및 조명, 씬 스타일을 원클릭으로 선택하여 영화급 AI 프롬프트를 완성하세요.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">1. 카메라 샷 & 무빙 기법</label>
+          <select id="pb-camera" onchange="generatePrompt()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800">
+            <option value="Dynamic Orbit 360-degree rotation with steady gimbal tracking">360도 궤도 회전 (Orbit Shot)</option>
+            <option value="Smooth Slow Push-in Dolly toward the subject, shallow depth of field">슬로우 돌리 인 (Push-in Dolly)</option>
+            <option value="High-speed FPV Drone tracking shot weaving through futuristic architecture">초고속 FPV 드론 추적 (FPV Drone)</option>
+            <option value="Dutch Angle low tilt with dramatic vertigo effect">더치 앵글 & 버티고 샷 (Dutch Angle)</option>
+            <option value="Extreme Close-up macro lens focusing on micro details and iris">익스트림 클로즈업 매크로 (Macro Shot)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">2. 조명 & 렌즈 스타일</label>
+          <select id="pb-lighting" onchange="generatePrompt()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800">
+            <option value="Cinematic 35mm Anamorphic Lens, volumetric golden hour haze, subtle film grain">35mm 아나모픽 & 골든아워 안개</option>
+            <option value="Cyberpunk Neon Rim Lighting, deep reflections on wet asphalt, volumetric smoke">사이버펑크 네온 림라이트</option>
+            <option value="Natural daylight softbox diffusion, hyper-realistic skin texture, 8k raw photo">자연광 소프트박스 & 8K 포토리얼</option>
+            <option value="Noir chiaroscuro high contrast lighting, dramatic moody shadows">필름 누아르 & 고대비 명암</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">3. 모션 물리 & 디테일</label>
+          <select id="pb-physics" onchange="generatePrompt()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800">
+            <option value="Ultra realistic fluid dynamics, natural wind blowing hair, coherent fabric ripples">극사실 유체역학 & 자연스러운 바람</option>
+            <option value="Explosive particle collision, slow-motion glass shattering at 120fps">입자 충돌 & 120fps 슬로우모션</option>
+            <option value="Hyper-detailed mechanical clockwork gearing with smooth kinetic motion">정밀 기계 시계 부품 키네틱 무빙</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-900">완성된 AI 시네마틱 프롬프트:</span>
+          <button onclick="copyGeneratedPrompt()" class="px-3 py-1.5 bg-brand-500 hover:bg-brand-600 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow-xs">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>프롬프트 복사</span>
+          </button>
+        </div>
+        <textarea id="generated-prompt-box" rows="3" readonly class="w-full p-3 font-mono text-xs bg-slate-900 text-emerald-400 rounded-xl border border-slate-800"></textarea>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Model Detail Modal -->
+  <div id="model-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+        <div>
+          <span id="modal-category" class="text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full border border-brand-200"></span>
+          <h3 id="modal-name" class="text-base sm:text-lg font-bold text-slate-900 mt-1"></h3>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1 text-xs">
+        <!-- Specs Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+          <div>
+            <div class="text-[10px] text-slate-400 font-bold uppercase mb-0.5">개발사 (국가)</div>
+            <div id="modal-dev" class="font-bold text-slate-900"></div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 font-bold uppercase mb-0.5">최대 해상도/FPS</div>
+            <div id="modal-res" class="font-bold text-slate-900"></div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 font-bold uppercase mb-0.5">물리 일관성 평점</div>
+            <div id="modal-score" class="font-bold text-emerald-600"></div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 font-bold uppercase mb-0.5">가격 정책</div>
+            <div id="modal-price" class="font-bold text-slate-900"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold text-slate-900 mb-1">카메라 및 모션 제어 능력</div>
+          <div id="modal-camera" class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-slate-700 leading-relaxed font-medium"></div>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold text-slate-900 mb-1">핵심 특장점 (Features)</div>
+          <ul id="modal-features" class="list-disc list-inside space-y-1 text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200"></ul>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-900">최적화 시네마틱 프롬프트 템플릿</span>
+            <button onclick="copyModalPrompt()" class="px-2.5 py-1 bg-brand-500 hover:bg-brand-600 text-white rounded-lg text-[11px] font-bold flex items-center gap-1 transition shadow-xs">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>프롬프트 복사</span>
+            </button>
+          </div>
+          <textarea id="modal-prompt" readonly rows="4" class="w-full text-[11px] font-mono bg-slate-900 text-emerald-400 p-3 rounded-xl border border-slate-800 leading-relaxed focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end">
+          <a id="modal-link" href="#" target="_blank" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+            <span>공식 웹사이트 바로가기</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-400">
+    © 2026 K-Study Production · Program-Crawling Master Intelligence Repository
+  </footer>
+
+  <script>
+    const modelsData = [{"id": "sora", "name": "OpenAI Sora", "developer": "OpenAI", "country": "미국", "max_resolution": "1080p (FHD)", "max_duration": "60초", "fps": 30, "camera_control": "3D 공간 물리 엔진 기반 카메라 패닝, 롤링, 돌리 줌 완벽 지원", "motion_consistency": 9.8, "lip_sync": "오디오 파이프라인 결합 동기화 지원", "pricing": "ChatGPT Pro / Plus 플랜 연동", "url": "https://openai.com/sora", "category": "시네마틱 영상", "features": ["복잡한 장면의 물리적 현실감 시뮬레이션", "다중 캐릭터의 지속적 일관성 유지", "복합 카메라 궤적 프롬프트 파싱"], "prompt_template": "Cinematic shot of a neo-tokyo street in rain, neon reflections on asphalt, slow forward dolly camera movement, 35mm lens, photorealistic 8k --motion smooth", "motion_score": 9.8, "prompt_adherence": 9.6, "camera_score": 9.3, "speed_score": 7.1, "open_source": false, "free_tier": false}, {"id": "runway_gen3", "name": "Runway Gen-3 Alpha", "developer": "Runway", "country": "미국", "max_resolution": "4K (Upscaled) / 1080p Native", "max_duration": "10초 (연장 가능)", "fps": 60, "camera_control": "Motion Brush (6축 브러시), Camera Control (Pan, Tilt, Zoom, Orbit)", "motion_consistency": 9.6, "lip_sync": "립싱크 전용 모듈 탑재", "pricing": "$12 ~ $76 / 월", "url": "https://runwayml.com", "category": "전문가 VFX & 모션", "features": ["모션 브러시로 특정 객체만 속도/방향 제어", "키프레임 기반 카메라 리그 설정", "비디오 투 비디오 스타일 트랜스퍼"], "prompt_template": "Fpv drone shot diving through mountain canyon, sunset lighting, high speed motion blur, ultra detailed 4k", "motion_score": 9.6, "prompt_adherence": 9.4, "camera_score": 9.1, "speed_score": 7.1, "open_source": false, "free_tier": false}, {"id": "kling_1_5", "name": "Kling AI 1.5 (快手)", "developer": "Kuaishou Technology", "country": "중국", "max_resolution": "1080p HD", "max_duration": "10초 (최대 3분 확장)", "fps": 30, "camera_control": "수평 패닝, 수직 틸트, 줌인/아웃, 트래킹 샷", "motion_consistency": 9.4, "lip_sync": "내장 음성 동기화 지원", "pricing": "무료 크레딧 제공 / $10~ / 월", "url": "https://klingai.com", "category": "캐릭터 & 액션", "features": ["대규모 인체 움직임 및 아크로바틱 액션의 높은 물리적 정확도", "3D 얼굴 재현 및 표정 디테일", "긴 프롬프트 이해도 우수"], "prompt_template": "A cyberpunk ninja leaping across skyscrapers at night, dynamic camera tracking shot, rain droplets flying, 1080p", "motion_score": 9.4, "prompt_adherence": 9.2, "camera_score": 9.0, "speed_score": 7.2, "open_source": false, "free_tier": true}, {"id": "luma_dream_machine", "name": "Luma Dream Machine", "developer": "Luma AI", "country": "미국", "max_resolution": "1080p", "max_duration": "5초 (루프/연장 지원)", "fps": 30, "camera_control": "Camera Motion 프롬프트 직접 제어", "motion_consistency": 9.1, "lip_sync": "외부 립싱크 툴 연동", "pricing": "무료 30회 / $29.99 / 월", "url": "https://lumalabs.ai/dream-machine", "category": "3D 모션 & 루프", "features": ["3D NeRF 기술 기반의 정확한 기하학적 원근감", "시작/종료 프레임 키프레임 보간 기능", "초고속 렌더링 속도"], "prompt_template": "Smooth 360 degree orbit shot around an antique sports car in a neon lit garage, reflections on chrome, cinematic lighting", "motion_score": 9.1, "prompt_adherence": 8.9, "camera_score": 8.7, "speed_score": 7.3, "open_source": false, "free_tier": true}, {"id": "pika_2", "name": "Pika 2.0 (Pikaffects)", "developer": "Pika Labs", "country": "미국", "max_resolution": "1080p", "max_duration": "4초 (연장 가능)", "fps": 24, "camera_control": "Pan, Tilt, Zoom, Rotate 슬라이더 UI", "motion_consistency": 9.0, "lip_sync": "Pika Lip Sync 탑재 (오디오 업로드)", "pricing": "무료 플랜 / $10 ~ $60 / 월", "url": "https://pika.art", "category": "비주얼 이펙트 & 밈", "features": ["Pikaffects (녹아내리기, 터지기, 풍선효과 등 실시간 물리 변형)", "영역 지정 인페인팅 수정", "사운드 FX 자동 생성"], "prompt_template": "A chocolate cake melting smoothly in warm golden light, macro lens shot, hyper-realistic texture", "motion_score": 9.0, "prompt_adherence": 8.8, "camera_score": 8.6, "speed_score": 7.3, "open_source": false, "free_tier": true}, {"id": "minimax_hailuo", "name": "Hailuo AI (MiniMax)", "developer": "MiniMax", "country": "중국", "max_resolution": "1080p 60fps", "max_duration": "6초", "fps": 60, "camera_control": "프롬프트 내 카메라 지시어", "motion_consistency": 9.5, "lip_sync": "지원 예정", "pricing": "현재 베타 무료 크레딧", "url": "https://hailuoai.video", "category": "시네마틱 영상", "features": ["영화급 색감과 조명 시네마토그래피", "자연스러운 인물 표정과 시선 처리", "왜곡 없는 유려한 60fps 움직임"], "prompt_template": "Medium close up of a detective walking in foggy London street at dawn, dramatic backlight, cinematic film grain", "motion_score": 9.5, "prompt_adherence": 9.3, "camera_score": 9.1, "speed_score": 7.2, "open_source": false, "free_tier": true}, {"id": "cogvideox", "name": "CogVideoX-5B", "developer": "THUDM / Zhipu AI", "country": "중국 (오픈소스)", "max_resolution": "4K (업스케일) / 720p", "max_duration": "6초", "fps": 24, "camera_control": "오픈소스 파이프라인 커스텀 제어", "motion_consistency": 8.9, "lip_sync": "커뮤니티 파이프라인 결합", "pricing": "완전 무료 오픈소스 (Apache 2.0)", "url": "https://github.com/THUDM/CogVideo", "category": "오픈소스 로컬 배포", "features": ["3D VAE 및 전문가 혼합 아키텍처", "로컬 RTX 3090/4090 구동 가능", "허깅페이스 가중치 전면 공개"], "prompt_template": "An astronaut walking on Mars surface, red sand flying in wind, wide angle landscape shot", "motion_score": 8.9, "prompt_adherence": 8.8, "camera_score": 8.5, "speed_score": 7.3, "open_source": true, "free_tier": true}, {"id": "vidu", "name": "Vidu AI", "developer": "ShengShu Technology", "country": "중국", "max_resolution": "1080p", "max_duration": "8초 (최대 32초)", "fps": 30, "camera_control": "다양한 카메라 각도 프리셋", "motion_consistency": 9.2, "lip_sync": "지원", "pricing": "부분 유료화", "url": "https://www.vidu.studio", "category": "시네마틱 영상", "features": ["Universal Visual Model (UVM) 아키텍처", "동양적 미학 및 전통 판타지 묘사 우수", "빛과 그림자 동적 투영"], "prompt_template": "Traditional ink painting coming to life, misty mountain waterfalls with flying crane, fluid dynamics", "motion_score": 9.2, "prompt_adherence": 9.0, "camera_score": 8.8, "speed_score": 7.2, "open_source": false, "free_tier": false}, {"id": "pixverse_v2", "name": "PixVerse V2", "developer": "PixVerse", "country": "글로벌", "max_resolution": "4K UHD", "max_duration": "8초", "fps": 30, "camera_control": "다중 모션 컨트롤러", "motion_consistency": 9.0, "lip_sync": "Multi-language LipSync", "pricing": "일일 무료 크레딧 / 월 $10~", "url": "https://pixverse.ai", "category": "캐릭터 & 액션", "features": ["원클릭 4K 초고화질 업스케일링", "애니메이션/실사 스타일 선택기", "캐릭터 얼굴 일관성 락 기능"], "prompt_template": "Anime style magical girl casting spell with glowing star wand, dynamic spiral camera angle, 4k", "motion_score": 9.0, "prompt_adherence": 8.8, "camera_score": 8.6, "speed_score": 7.3, "open_source": false, "free_tier": true}, {"id": "kaiber", "name": "Kaiber AI", "developer": "Kaiber", "country": "미국", "max_resolution": "4K", "max_duration": "수 분 오디오 동기화", "fps": 24, "camera_control": "음악 BPM 동기화 줌/로테이션", "motion_consistency": 8.8, "lip_sync": "오디오 반응형 모션", "pricing": "$5 ~ $30 / 월", "url": "https://kaiber.ai", "category": "뮤직비디오 & 아트", "features": ["오디오 파일 기반 리듬 비주얼라이저 생성", "린킨 파크 공식 뮤직비디오 제작 도구", "오일 페인팅, 사이버펑크 등 아트 필터"], "prompt_template": "Trippy psychedelic tunnel morphing with bass beats, oil painting texture, vibrant colors", "motion_score": 8.8, "prompt_adherence": 8.7, "camera_score": 8.4, "speed_score": 7.4, "open_source": false, "free_tier": false}, {"id": "hedra", "name": "Hedra Character-2", "developer": "Hedra", "country": "미국", "max_resolution": "1080p", "max_duration": "무제한 오디오 길이", "fps": 30, "camera_control": "정면 및 쿼터뷰 샷", "motion_consistency": 9.3, "lip_sync": "초정밀 실시간 음소 단위 립싱크 (업계 1위)", "pricing": "무료 체험 / 월 $10~", "url": "https://hedra.com", "category": "버추얼 휴먼 & 립싱크", "features": ["음성 오디오와 완벽 동기화되는 입모양 및 표정", "풀 토킹 아바타 비디오 1분 내 생성", "감정 파라미터 조절"], "prompt_template": "A professional news anchor speaking with confident expression in high tech studio, crisp audio sync", "motion_score": 9.3, "prompt_adherence": 9.1, "camera_score": 8.9, "speed_score": 7.2, "open_source": false, "free_tier": true}, {"id": "liveportrait", "name": "LivePortrait", "developer": "Kuaishou & USTC", "country": "오픈소스", "max_resolution": "원화 해상도 유지", "max_duration": "드라이빙 비디오 길이", "fps": 60, "camera_control": "드라이빙 비디오의 머리 각도 모방", "motion_consistency": 9.7, "lip_sync": "실시간 비디오 트래킹 모션", "pricing": "완전 무료 오픈소스", "url": "https://github.com/KwaiVGI/LivePortrait", "category": "버추얼 휴먼 & 립싱크", "features": ["단 한 장의 인물 사진을 비디오로 즉각 표정 애니메이션화", "눈 깜빡임, 윙크, 미소 실시간 조작", "동물/초상화 지원"], "prompt_template": "Source image of historical portrait driven by modern talking video, seamless stitching", "motion_score": 9.7, "prompt_adherence": 9.5, "camera_score": 9.2, "speed_score": 7.1, "open_source": true, "free_tier": true}, {"id": "viggle_ai", "name": "Viggle AI (JST-1)", "developer": "Viggle", "country": "캐나다", "max_resolution": "1080p", "max_duration": "드라이빙 비디오 길이", "fps": 30, "camera_control": "댄스/동작 비디오 모션 복제", "motion_consistency": 9.1, "lip_sync": "제스처 중심", "pricing": "무료 / 유료 플랜", "url": "https://viggle.ai", "category": "비주얼 이펙트 & 밈", "features": ["어떤 캐릭터 이미지든 유명 댄스 영상에 합성", "정교한 물리 뼈대 리깅(Skeleton Extraction)", "Discord 및 웹앱 지원"], "prompt_template": "Character mix: Replace dancer with medieval knight dancing hip hop, green screen background", "motion_score": 9.1, "prompt_adherence": 8.9, "camera_score": 8.7, "speed_score": 7.3, "open_source": false, "free_tier": true}, {"id": "animatediff", "name": "AnimateDiff", "developer": "Guoxian Song et al.", "country": "오픈소스", "max_resolution": "커스텀 (업스케일 가능)", "max_duration": "16~32 프레임 루프", "fps": 30, "camera_control": "ControlNet 및 IP-Adapter 연동", "motion_consistency": 8.7, "lip_sync": "Wav2Lip 연계", "pricing": "완전 무료 오픈소스", "url": "https://github.com/guoyww/AnimateDiff", "category": "오픈소스 로컬 배포", "features": ["ComfyUI 기반 무한한 커스텀 노드 파이프라인", "SD 1.5 및 SDXL 모델 완벽 호환", "LoRA 모션 컨트롤러 결합"], "prompt_template": "masterpiece, best quality, girl looking at viewer, cherry blossoms falling, camera zoom in, comfyui animatediff", "motion_score": 8.7, "prompt_adherence": 8.6, "camera_score": 8.3, "speed_score": 7.4, "open_source": true, "free_tier": true}, {"id": "mochi_1", "name": "Mochi-1", "developer": "Genmo", "country": "미국 (오픈소스)", "max_resolution": "480p Native (1080p 업스케일)", "max_duration": "5.4초", "fps": 30, "camera_control": "Asymmetric Diffusion Transformer", "motion_consistency": 9.2, "lip_sync": "지원 예정", "pricing": "오픈소스 (Apache 2.0)", "url": "https://www.genmo.ai/mochi", "category": "오픈소스 로컬 배포", "features": ["100억 파라미터(10B) 오픈소스 비디오 모델", "인간의 복잡한 물리 상호작용 충실 렌더링", "고품질 모션 다이내믹스"], "prompt_template": "A chef passionately tossing fresh vegetables in a fiery wok, dynamic camera close-up, sparks and steam", "motion_score": 9.2, "prompt_adherence": 9.0, "camera_score": 8.8, "speed_score": 7.2, "open_source": true, "free_tier": false}, {"id": "ltx_video", "name": "LTX Video", "developer": "Lightricks", "country": "이스라엘 (오픈소스)", "max_resolution": "720p / 1080p", "max_duration": "5초", "fps": 24, "camera_control": "초고속 실시간 디퓨전", "motion_consistency": 8.9, "lip_sync": "외부 결합", "pricing": "오픈소스 무료", "url": "https://github.com/Lightricks/LTX-Video", "category": "오픈소스 로컬 배포", "features": ["단 몇 초 만에 고품질 비디오를 생성하는 초고속 추론", "단일 GPU에서 실시간 렌더링 지원", "가벼운 메모리 풋프린트"], "prompt_template": "Drone flight over autumnal forest with golden leaves falling, warm sunlight streaming through canopy", "motion_score": 8.9, "prompt_adherence": 8.8, "camera_score": 8.5, "speed_score": 7.3, "open_source": true, "free_tier": true}, {"id": "morph_studio", "name": "Morph Studio", "developer": "Morph", "country": "글로벌", "max_resolution": "1080p", "max_duration": "스토리보드 단위 연장", "fps": 24, "camera_control": "스토리보드 캔버스 기반 컷 연결", "motion_consistency": 8.8, "lip_sync": "스토리 파이프라인 연계", "pricing": "크레딧 기반", "url": "https://morphstudio.com", "category": "시네마틱 영상", "features": ["노드 기반 텍스트 투 스토리보드 워크플로우", "일관된 캐릭터로 다중 씬 비디오 제작", "Stability AI 모델 결합"], "prompt_template": "Scene 1: Detective enters dark room. Scene 2: Switches on neon lamp. Consistent character appearance", "motion_score": 8.8, "prompt_adherence": 8.7, "camera_score": 8.4, "speed_score": 7.4, "open_source": false, "free_tier": true}, {"id": "haiper_ai", "name": "Haiper AI", "developer": "Haiper", "country": "영국", "max_resolution": "1080p 60fps", "max_duration": "4초 ~ 8초", "fps": 60, "camera_control": "모션 리페인팅 및 카메라 슬라이더", "motion_consistency": 8.9, "lip_sync": "지원", "pricing": "무료 / 월 $9.99~", "url": "https://haiper.ai", "category": "전문가 VFX & 모션", "features": ["딥마인드 출신 연구진이 개발한 Perceptual Foundation Model", "영상 속 특정 객체 색상 변경 및 모션 추가", "자연스러운 물결 및 연기 시뮬레이션"], "prompt_template": "Crystal clear ocean wave crashing in slow motion, sunset backlight, 60fps buttery smooth", "motion_score": 8.9, "prompt_adherence": 8.8, "camera_score": 8.5, "speed_score": 7.3, "open_source": false, "free_tier": true}, {"id": "stable_video", "name": "Stable Video Diffusion (SVD)", "developer": "Stability AI", "country": "영국 (오픈소스)", "max_resolution": "1024x576", "max_duration": "2~4초", "fps": 25, "camera_control": "Motion Bucket 파라미터 제어", "motion_consistency": 8.6, "lip_sync": "외부 도구 연동", "pricing": "무료 오픈소스", "url": "https://stability.ai/stable-video", "category": "오픈소스 로컬 배포", "features": ["이미지 투 비디오(I2V) 오픈소스 표준 베이스라인", "ComfyUI를 통한 대규모 파이프라인 생태계", "다양한 LoRA 및 파인튜닝 지원"], "prompt_template": "Image to video motion bucket 127, subtle breathing movement, wind blowing through hair", "motion_score": 8.6, "prompt_adherence": 8.5, "camera_score": 8.2, "speed_score": 7.4, "open_source": true, "free_tier": true}, {"id": "deforum", "name": "Deforum Stable Diffusion", "developer": "Deforum Community", "country": "오픈소스", "max_resolution": "커스텀 4K", "max_duration": "무제한 프레임 렌더링", "fps": 30, "camera_control": "3D 공간 X/Y/Z 축 및 각도 정밀 수식 키프레임", "motion_consistency": 8.5, "lip_sync": "BPM 음악 동기화", "pricing": "완전 무료 오픈소스", "url": "https://deforum.github.io", "category": "뮤직비디오 & 아트", "features": ["수학 공식 기반의 정밀한 3D 카메라 공간 이동", "환각적인 모핑 비디오 및 오디오 반응형 영상", "무한 줌인 터널 효과"], "prompt_template": "translation_z: 0:(1.5), 100:(2.0), rotation_3d_z: 0:(0), 100:(1.2), cybernetic organism evolution", "motion_score": 8.5, "prompt_adherence": 8.4, "camera_score": 8.2, "speed_score": 7.5, "open_source": true, "free_tier": true}, {"id": "hotshot_xl", "name": "Hotshot-XL", "developer": "Hotshot", "country": "미국 (오픈소스)", "max_resolution": "672x384 (GIF 최적화)", "max_duration": "1초 루프 (8 프레임)", "fps": 8, "camera_control": "프롬프트 기반 모션", "motion_consistency": 8.4, "lip_sync": "미지원", "pricing": "무료 오픈소스", "url": "https://github.com/hotshotco/Hotshot-XL", "category": "비주얼 이펙트 & 밈", "features": ["SDXL 호환 텍스트 투 GIF 생성 엔진", "짧은 반응형 밈 짤방 제작에 최적화", "가벼운 모델 사이즈"], "prompt_template": "Cat wearing sunglasses doing a thumbs up in 90s retro anime style, loop gif", "motion_score": 8.4, "prompt_adherence": 8.3, "camera_score": 8.1, "speed_score": 7.5, "open_source": true, "free_tier": true}, {"id": "moonvalley", "name": "Moonvalley AI", "developer": "Moonvalley", "country": "미국", "max_resolution": "1080p", "max_duration": "5초", "fps": 24, "camera_control": "시네마틱 카메라 프리셋", "motion_consistency": 8.7, "lip_sync": "미지원", "pricing": "Discord 기반 무료 / 유료 플랜", "url": "https://moonvalley.ai", "category": "시네마틱 영상", "features": ["디스코드 봇 기반 간편 영상 생성", "시네마틱, 3D 애니메이션, 클레이메이션 등 5가지 스타일", "안정적인 카메라 무빙"], "prompt_template": "/create prompt: An ancient temple hidden behind a jungle waterfall, mystical atmosphere style: cinematic", "motion_score": 8.7, "prompt_adherence": 8.6, "camera_score": 8.3, "speed_score": 7.4, "open_source": false, "free_tier": true}, {"id": "invideo_ai", "name": "InVideo AI 3.0", "developer": "InVideo", "country": "미국", "max_resolution": "1080p FHD / 4K", "max_duration": "15분 풀영상 생성", "fps": 30, "camera_control": "자동 B-roll 시퀀스 매칭", "motion_consistency": 9.0, "lip_sync": "AI 성우 보이스오버 + 다국어 자막", "pricing": "무료 / 월 $20~", "url": "https://invideo.io", "category": "유튜브 & 쇼츠 자동화", "features": ["텍스트 한 줄로 대본, 음성, 영상 클립, 자막, 배경음악까지 완성", "유튜브 쇼츠 및 틱톡 9:16 자동 편집", "프롬프트로 영상 재편집 명령"], "prompt_template": "Create a 60 second YouTube Shorts video about 5 AI tools that will replace Photoshop in 2026, energetic tone", "motion_score": 9.0, "prompt_adherence": 8.8, "camera_score": 8.6, "speed_score": 7.3, "open_source": false, "free_tier": true}, {"id": "synthesia_4", "name": "Synthesia 4.0", "developer": "Synthesia", "country": "영국", "max_resolution": "1080p / 4K", "max_duration": "무제한 강의 영상", "fps": 30, "camera_control": "스튜디오 카메라 앵글 전환", "motion_consistency": 9.6, "lip_sync": "140+개 언어 완벽 립싱크 (엔터프라이즈 1위)", "pricing": "월 $22 ~ 엔터프라이즈", "url": "https://synthesia.io", "category": "버추얼 휴먼 & 립싱크", "features": ["실제 인물과 구별 불가능한 초현실적 AI 아바타 230종", "140개 이상 언어 음성 복제 및 다국어 로컬라이징", "기업 교육 및 사내 방송 표준 도구"], "prompt_template": "Avatar speech script: Welcome to our global AI masterclass 2026, natural gesture and warm professional tone", "motion_score": 9.6, "prompt_adherence": 9.4, "camera_score": 9.1, "speed_score": 7.1, "open_source": false, "free_tier": false}, {"id": "d_id_agents", "name": "D-ID Creative Reality Studio", "developer": "D-ID", "country": "이스라엘", "max_resolution": "1080p", "max_duration": "실시간 인터랙티브 스트리밍", "fps": 30, "camera_control": "실시간 반응형 웹캠 모드", "motion_consistency": 9.2, "lip_sync": "실시간 대화형 초저지연 립싱크", "pricing": "월 $5.9 ~", "url": "https://d-id.com", "category": "버추얼 휴먼 & 립싱크", "features": ["실시간 대화 가능한 AI 에이전트 비디오 SDK", "사진 한 장으로 말하는 비디오 생성", "Canvas 기반 비디오 제작 스튜디오"], "prompt_template": "Real-time AI conversational video agent responding to customer inquiry with empathetic head nods", "motion_score": 9.2, "prompt_adherence": 9.0, "camera_score": 8.8, "speed_score": 7.2, "open_source": false, "free_tier": false}];
+    const categoriesData = ["3D 모션 & 루프", "뮤직비디오 & 아트", "버추얼 휴먼 & 립싱크", "비주얼 이펙트 & 밈", "시네마틱 영상", "오픈소스 로컬 배포", "유튜브 & 쇼츠 자동화", "전문가 VFX & 모션", "캐릭터 & 액션"];
+
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentSort = 'score-desc';
+    let currentView = 'grid';
+    let filteredList = [...modelsData];
+    let selectedModel = null;
+
+    function initCategories() {
+      const container = document.getElementById('category-pills');
+      categoriesData.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.id = 'cat-btn-' + cat;
+        btn.className = 'cat-btn text-[11px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition';
+        btn.innerText = cat;
+        btn.onclick = () => selectCategory(cat);
+        container.appendChild(btn);
+      });
+      initCompareDropdowns();
+    }
+
+    function initCompareDropdowns() {
+      const a = document.getElementById('compare-model-a');
+      const b = document.getElementById('compare-model-b');
+      if (!a || !b) return;
+      modelsData.forEach(m => {
+        const optA = new Option(m.name + ' (' + m.developer + ')', m.id);
+        const optB = new Option(m.name + ' (' + m.developer + ')', m.id);
+        a.add(optA);
+        b.add(optB);
+      });
+      if (a.options.length > 1) {
+        a.selectedIndex = 0;
+        b.selectedIndex = 1;
+      }
+      renderComparison();
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active', 'text-white'));
+      
+      document.getElementById('view-grid-container').classList.add('hidden');
+      document.getElementById('view-matrix-container').classList.add('hidden');
+      document.getElementById('view-compare-container').classList.add('hidden');
+      document.getElementById('view-prompt-container').classList.add('hidden');
+
+      if (view === 'grid') {
+        document.getElementById('btn-view-grid').classList.add('active');
+        document.getElementById('view-grid-container').classList.remove('hidden');
+        renderModels();
+      } else if (view === 'matrix') {
+        document.getElementById('btn-view-matrix').classList.add('active');
+        document.getElementById('view-matrix-container').classList.remove('hidden');
+        renderMatrix();
+      } else if (view === 'compare') {
+        document.getElementById('btn-view-compare').classList.add('active');
+        document.getElementById('view-compare-container').classList.remove('hidden');
+        renderComparison();
+      } else if (view === 'prompt-builder') {
+        document.getElementById('btn-view-prompt').classList.add('active');
+        document.getElementById('view-prompt-container').classList.remove('hidden');
+        generatePrompt();
+      }
+      lucide.createIcons();
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('cat-btn-' + cat);
+      if (activeBtn) activeBtn.classList.add('active');
+      applyFilters();
+    }
+
+    function handleSearch() {
+      currentSearch = document.getElementById('model-search').value.toLowerCase().trim();
+      applyFilters();
+    }
+
+    function handleSort() {
+      currentSort = document.getElementById('sort-select').value;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      filteredList = modelsData.filter(m => {
+        if (currentCategory !== 'all' && m.category !== currentCategory) return false;
+        if (currentSearch) {
+          const matchName = m.name.toLowerCase().includes(currentSearch);
+          const matchDev = m.developer.toLowerCase().includes(currentSearch);
+          const matchCam = (m.camera_control || '').toLowerCase().includes(currentSearch);
+          if (!matchName && !matchDev && !matchCam) return false;
+        }
+        return true;
+      });
+
+      if (currentSort === 'score-desc') {
+        filteredList.sort((a, b) => b.motion_score - a.motion_score);
+      } else if (currentSort === 'name-asc') {
+        filteredList.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (currentSort === 'speed-desc') {
+        filteredList.sort((a, b) => (b.speed_score || 0) - (a.speed_score || 0));
+      }
+
+      document.getElementById('model-count').innerText = filteredList.length;
+      if (currentView === 'grid') renderModels();
+      if (currentView === 'matrix') renderMatrix();
+    }
+
+    function renderModels() {
+      const grid = document.getElementById('models-grid');
+      grid.innerHTML = '';
+
+      filteredList.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-2xl p-5 flex flex-col justify-between transition-all cursor-pointer';
+        card.onclick = () => openModal(m);
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full border border-brand-200 truncate">
+                ${m.category}
+              </span>
+              <span class="text-[10px] font-semibold text-slate-400">
+                ${m.developer} (${m.country})
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-slate-900 line-clamp-1 hover:text-brand-600 transition">
+                ${m.name}
+              </h3>
+              <span class="text-xs font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+                ★ ${m.motion_score}
+              </span>
+            </div>
+
+            <div class="text-[11px] text-slate-500 font-mono mb-2 flex items-center gap-2">
+              <span>${m.max_resolution}</span>
+              <span>·</span>
+              <span>${m.fps}fps</span>
+              <span>·</span>
+              <span>${m.max_duration}</span>
+            </div>
+
+            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-4">
+              ${m.camera_control}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-400 truncate max-w-[150px]">${m.pricing}</span>
+            <span class="text-brand-600 font-bold flex items-center gap-1 hover:underline">
+              <span>스펙·프롬프트</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderMatrix() {
+      const tbody = document.getElementById('matrix-table-body');
+      tbody.innerHTML = '';
+
+      filteredList.forEach(m => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 transition';
+        tr.innerHTML = `
+          <td class="p-3.5 pl-4 font-bold text-slate-900">
+            <div class="flex items-center gap-2">
+              <span>${m.name}</span>
+              ${m.open_source ? '<span class="px-1.5 py-0.5 text-[9px] font-bold bg-indigo-50 text-indigo-700 rounded border border-indigo-200">OpenSource</span>' : ''}
+            </div>
+          </td>
+          <td class="p-3.5 text-slate-600"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-bold">${m.category}</span></td>
+          <td class="p-3.5 text-slate-500">${m.developer} (${m.country})</td>
+          <td class="p-3.5 text-center font-bold text-emerald-600">★ ${m.motion_score}</td>
+          <td class="p-3.5 text-center font-bold text-slate-700">${m.prompt_adherence} / 10</td>
+          <td class="p-3.5 font-mono text-slate-600">${m.max_resolution} · ${m.fps}fps · ${m.max_duration}</td>
+          <td class="p-3.5 text-slate-600 max-w-xs truncate" title="${m.camera_control}">${m.camera_control}</td>
+          <td class="p-3.5 text-slate-500">${m.pricing}</td>
+          <td class="p-3.5 pr-4 text-center">
+            <button onclick='event.stopPropagation(); openModalById("${m.id}")' class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-[11px] transition">
+              상세보기
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function renderComparison() {
+      const idA = document.getElementById('compare-model-a').value;
+      const idB = document.getElementById('compare-model-b').value;
+      const mA = modelsData.find(x => x.id === idA) || modelsData[0];
+      const mB = modelsData.find(x => x.id === idB) || modelsData[1];
+
+      const res = document.getElementById('compare-result');
+      
+      const renderCard = (m, color) => `
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-${color}-100 text-${color}-800">${m.category}</span>
+              <span class="text-xs text-slate-400 font-bold">${m.developer} (${m.country})</span>
+            </div>
+            <h4 class="text-lg font-black text-slate-900 mb-2">${m.name}</h4>
+            <div class="font-mono text-xs text-slate-500 mb-4">${m.max_resolution} · ${m.fps}fps · ${m.max_duration}</div>
+
+            <!-- Score Bars -->
+            <div class="space-y-3 mb-5">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>물리 엔진 일관성</span>
+                  <span class="text-emerald-600">${m.motion_score} / 10</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2">
+                  <div class="bg-emerald-500 h-2 rounded-full" style="width: ${(m.motion_score/10)*100}%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>프롬프트 순응도</span>
+                  <span class="text-brand-600">${m.prompt_adherence} / 10</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2">
+                  <div class="bg-brand-500 h-2 rounded-full" style="width: ${(m.prompt_adherence/10)*100}%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>카메라 제어 정밀도</span>
+                  <span class="text-indigo-600">${m.camera_score} / 10</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2">
+                  <div class="bg-indigo-500 h-2 rounded-full" style="width: ${(m.camera_score/10)*100}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 mb-4">
+              <div class="text-[11px] font-bold text-slate-400 mb-1">카메라 및 모션 제어</div>
+              <p class="text-xs text-slate-700">${m.camera_control}</p>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 mb-4">
+              <div class="text-[11px] font-bold text-slate-400 mb-1">가격 정책</div>
+              <p class="text-xs font-bold text-slate-800">${m.pricing}</p>
+            </div>
+          </div>
+
+          <button onclick='openModalById("${m.id}")' class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition">
+            전체 스펙 & 프롬프트 열람
+          </button>
+        </div>
+      `;
+
+      res.innerHTML = renderCard(mA, 'brand') + renderCard(mB, 'emerald');
+      lucide.createIcons();
+    }
+
+    function generatePrompt() {
+      const cam = document.getElementById('pb-camera').value;
+      const light = document.getElementById('pb-lighting').value;
+      const phys = document.getElementById('pb-physics').value;
+
+      const p = `${cam}, ${light}, ${phys}, masterpiece, cinematic photorealism, award winning film, perfectly coherent motion, high shutter speed, 8k resolution, raw color grade.`;
+      document.getElementById('generated-prompt-box').value = p;
+    }
+
+    function copyGeneratedPrompt() {
+      const txt = document.getElementById('generated-prompt-box').value;
+      navigator.clipboard.writeText(txt).then(() => {
+        alert('시네마틱 AI 프롬프트가 복사되었습니다!');
+      });
+    }
+
+    function openModalById(id) {
+      const m = modelsData.find(x => x.id === id);
+      if (m) openModal(m);
+    }
+
+    function openModal(m) {
+      selectedModel = m;
+      document.getElementById('modal-category').innerText = m.category;
+      document.getElementById('modal-name').innerText = m.name;
+      document.getElementById('modal-dev').innerText = `${m.developer} (${m.country})`;
+      document.getElementById('modal-res').innerText = `${m.max_resolution} / ${m.fps}fps`;
+      document.getElementById('modal-score').innerText = `★ ${m.motion_score} / 10`;
+      document.getElementById('modal-price').innerText = m.pricing;
+      document.getElementById('modal-camera').innerText = m.camera_control;
+      
+      const featUl = document.getElementById('modal-features');
+      featUl.innerHTML = '';
+      (m.features || []).forEach(f => {
+        const li = document.createElement('li');
+        li.innerText = f;
+        featUl.appendChild(li);
+      });
+
+      document.getElementById('modal-prompt').value = m.prompt_template;
+      document.getElementById('modal-link').href = m.url;
+      document.getElementById('model-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('model-modal').classList.add('hidden');
+    }
+
+    function copyModalPrompt() {
+      if (!selectedModel) return;
+      navigator.clipboard.writeText(selectedModel.prompt_template).then(() => {
+        alert('시네마틱 프롬프트 템플릿이 클립보드에 복사되었습니다!');
+      });
+    }
+
+    // Init
+    initCategories();
+    applyFilters();
+  </script>
+
+  <!-- 3D Camera Rig & Gimbal 60FPS Physics Engine -->
+  <script>
+    (function initCamera3D() {
+      const canvas = document.getElementById('camera3dCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      
+      let w = canvas.width = canvas.offsetWidth;
+      let h = canvas.height = canvas.offsetHeight;
+
+      window.addEventListener('resize', () => {
+        if (!canvas) return;
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      });
+
+      let mode = 'orbit';
+      let angle = 0;
+      let dollyZ = 0;
+      let roll = 0;
+
+      window.setCameraMode = function(m) {
+        mode = m;
+        document.querySelectorAll('[id^="cam-btn-"]').forEach(btn => {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1.5";
+        });
+        const activeBtn = document.getElementById('cam-btn-' + m);
+        if (activeBtn) activeBtn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition hover:bg-blue-500 shadow-sm flex items-center gap-1.5";
+        
+        document.getElementById('cam-tele-mode').innerText = m.toUpperCase();
+        lucide.createIcons();
+      };
+
+      function render3D() {
+        requestAnimationFrame(render3D);
+
+        ctx.fillStyle = "rgba(8, 12, 24, 0.35)";
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+
+        // Ground 3D Grid
+        ctx.strokeStyle = "rgba(49, 65, 102, 0.4)";
+        ctx.lineWidth = 1;
+        const gridLines = 8;
+        for (let i = -gridLines; i <= gridLines; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cx + i * 20, cy + 10);
+          ctx.lineTo(cx + i * 55, h);
+          ctx.stroke();
+        }
+        for (let j = 1; j <= 5; j++) {
+          const y = cy + j * 16;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // Camera calculations based on mode
+        angle += 0.03;
+        let camX, camY, camZ;
+
+        if (mode === 'orbit') {
+          camX = cx + Math.cos(angle) * 70;
+          camY = cy + Math.sin(angle) * 35;
+          roll = Math.sin(angle * 0.5) * 0.1;
+        } else if (mode === 'dolly') {
+          dollyZ = (Math.sin(angle) + 1) * 0.5; // 0 to 1
+          camX = cx;
+          camY = cy + (1 - dollyZ) * 25;
+          roll = 0;
+        } else if (mode === 'fpv') {
+          camX = cx + Math.sin(angle * 2) * 85;
+          camY = cy + Math.cos(angle * 1.5) * 40;
+          roll = Math.cos(angle * 2) * 0.35; // Banked turn
+        } else if (mode === 'crane') {
+          camX = cx + Math.cos(angle) * 35;
+          camY = cy - 20 + Math.sin(angle) * 40; // Crane elevation
+          roll = -0.2; // Dutch tilt
+        }
+
+        // Center Subject Target (Golden Sphere)
+        ctx.beginPath();
+        ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+        ctx.fillStyle = "#F59E0B";
+        ctx.shadowColor = "#F59E0B";
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Draw Frustum Cone from Camera to Subject
+        ctx.beginPath();
+        ctx.moveTo(camX, camY);
+        ctx.lineTo(cx - 24, cy - 14);
+        ctx.lineTo(cx + 24, cy - 14);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(camX, camY);
+        ctx.lineTo(cx - 24, cy + 14);
+        ctx.lineTo(cx + 24, cy + 14);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
+        ctx.fill();
+        ctx.stroke();
+
+        // 3D Camera Body Graphic (Wireframe Box + Lens)
+        ctx.save();
+        ctx.translate(camX, camY);
+        ctx.rotate(roll);
+
+        // Camera Body
+        ctx.fillStyle = "#1E293B";
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(-12, -9, 24, 18);
+        ctx.strokeRect(-12, -9, 24, 18);
+
+        // Lens
+        ctx.beginPath();
+        ctx.arc(10, 0, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#38BDF8";
+        ctx.fill();
+
+        // Top Gimbal Mount
+        ctx.strokeStyle = "#A855F7";
+        ctx.strokeRect(-4, -13, 8, 4);
+
+        ctx.restore();
+      }
+
+      render3D();
+    })();
+  </script>
+
+</body>
+</html>

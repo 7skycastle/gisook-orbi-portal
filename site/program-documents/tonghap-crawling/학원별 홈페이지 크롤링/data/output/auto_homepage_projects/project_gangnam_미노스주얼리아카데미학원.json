@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "71fc9244-a3f9-4a18-b5c9-28e3a4e9f1d5",
+  "revision": 1,
+  "name": "미노스주얼리 아카데미학원",
+  "updatedAt": "2026-10-20T10:25:21.779292Z",
+  "academy": {
+    "name": "미노스주얼리 아카데미학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "미노스주얼리 아카데미학원 공식 홈페이지입니다.",
+    "phone": "02-3474-3373",
+    "url": "https://blog.naver.com/minosslab",
+    "address": "서울 강남구 신사동 544-19 3-4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "4c78eeed-7999-42bb-827b-d196cf94ab59",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "b3354212-7eca-4a8f-a16a-1864d9c47704",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "미노스주얼리 아카데미학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-3474-3373",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "31cb6b69-ab97-4a4b-b1ee-783b29d8ae07",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "미노스주얼리디자인_금속공예_취업/유학/창업교육학원 : 네이버 블로그",
+            "body": "미노스주얼리 아카데미학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "02-3474-3373",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ec489a9c-7f35-4b5e-85d4-d03a7409d88e",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "미노스주얼리 아카데미학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e735d50f-bff8-4e64-b55d-172048fd4c0a",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f307fd9c-5c84-4215-a647-ac0b1898bcde",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8b50bda6-0314-4652-8f4c-86374c9fb000",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fc4bc236-bdda-4fe5-84e8-304f2f5ab7df",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-3474-3373\n위치: 서울 강남구 신사동 544-19 3-4층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-3474-3373",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f919fdc2-65b6-469e-8617-5452579600cb",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 미노스주얼리 아카데미학원. All rights reserved.",
+            "body": "주소: 서울 강남구 신사동 544-19 3-4층 | 대표번호: 02-3474-3373",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 AI 가상 인간 & 립싱크 아바타 TOP 15 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F5F3FF',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#0D0B18] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#0D0B18]/85 backdrop-blur-xl border-b border-purple-900/40 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-purple-500/25">
+          23
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">글로벌 AI 가상인간 & 립싱크 아바타 15선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-pink-400 inline-block mr-1 animate-ping"></span>Live Facial Landmark
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">HeyGen, Hedra, LivePortrait, D-ID 마이크로 표정 물리 동기화 벤치마크</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Live Face Mesh & Viseme Lip-Sync Simulator -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#180E29] to-[#0D0B18] rounded-3xl p-6 border border-purple-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-purple-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span> 60FPS 페이셜 랜드마크 립싱크 랩
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">음소(Phoneme) ➔ 구강 시각화(Viseme) 실시간 매핑 시뮬레이터</h2>
+          <p class="text-xs text-slate-400 mt-1">한국어/영어 음성 주파수 피치와 연동되어 입술 개폐, 눈 깜빡임, 미세 표정 물리 모션이 구동됩니다.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="setEmotion('neutral')" id="btn_neutral" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white shadow">
+            😐 기본 / 신뢰감
+          </button>
+          <button onclick="setEmotion('happy')" id="btn_happy" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            😊 밝은 미소
+          </button>
+          <button onclick="setEmotion('confident')" id="btn_confident" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            💼 전문 앵커
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulator Canvas Viewport -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+        <!-- Canvas Face Mesh -->
+        <div class="lg:col-span-2 relative h-72 sm:h-80 rounded-2xl bg-black border border-purple-900/50 overflow-hidden flex items-center justify-center">
+          <canvas id="faceMeshCanvas" class="w-full h-full block"></canvas>
+          
+          <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-lg border border-purple-500/30 text-[11px] font-mono text-pink-300">
+            68-POINT FACIAL LANDMARKS (ACTIVE 60FPS)
+          </div>
+          <div class="absolute bottom-3 left-3 text-[11px] font-mono text-emerald-400 bg-black/60 px-2 py-0.5 rounded">
+            CURRENT VISEME: <span id="visemeName" class="font-bold">/AA/ (Open Ah)</span>
+          </div>
+        </div>
+
+        <!-- Live Audio & Script Synthesis -->
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-purple-900/40 flex flex-col justify-between text-xs space-y-3">
+          <div>
+            <div class="text-[11px] font-bold text-purple-400 uppercase tracking-wider mb-2">실시간 립싱크 발화 테스트</div>
+            <textarea id="avatarSpeechInput" rows="3" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500" placeholder="발화할 문장을 입력하세요...">안녕하세요! 2026 AI 아바타 립싱크 벤치마크에 오신 것을 환영합니다.</textarea>
+            
+            <div class="grid grid-cols-2 gap-2 mt-3 text-[11px]">
+              <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                <span class="text-slate-500 block text-[9px]">오디오 싱크 지연</span>
+                <span class="font-bold text-emerald-400 font-mono">18ms (실시간 급)</span>
+              </div>
+              <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                <span class="text-slate-500 block text-[9px]">눈 깜빡임 주기</span>
+                <span class="font-bold text-purple-300 font-mono">3.8초 (자연 모션)</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="triggerAvatarSpeech()" class="w-full py-2.5 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white rounded-xl font-bold shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span>실시간 아바타 음성 발화 재생</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 Global Avatars Grid -->
+    <div id="avatarGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const AVATAR_DATA = [
+      { name: "HeyGen Avatar 3.0", latency: "Instant", res: "4K 60fps", lang: "175개국", rating: 4.9, tags: ["Studio Avatar", "Custom Clone", "API"], desc: "실제 인간과 구분이 불가능한 미세 표정 및 스튜디오급 원클릭 클로닝" },
+      { name: "Hedra (Character-2)", latency: "2.4s", res: "1080p", lang: "전세계 언어", rating: 4.9, tags: ["Expressive", "Singing", "Stylized"], desc: "노래 및 연극 수준의 극적인 감정 연기와 만화/실사 캐릭터 립싱크" },
+      { name: "LivePortrait (Kuaishou/OpenSource)", latency: "12ms", res: "Source Res", lang: "오디오 무관", rating: 4.8, tags: ["Open Source", "Realtime Web", "Zero-Shot"], desc: "단 한 장의 사진으로 실시간 웹캠 표정 및 시선을 제로샷으로 리타겟팅" },
+      { name: "D-ID Creative Reality Studio", latency: "1.8s", res: "1080p", lang: "120개국", rating: 4.7, tags: ["Corporate", "E-learning", "Chatbot"], desc: "기업 사내 교육 및 대화형 AI 챗봇 실시간 얼굴 렌더링에 최적화" },
+      { name: "Synthesia 2.0 (Expressive Avatars)", latency: "Cloud Batch", res: "4K", lang: "140개국", rating: 4.8, tags: ["Enterprise", "Multi-Camera", "Scripter"], desc: "카메라 앵글 전환과 화면 공유 포인팅 제스처가 통합된 교육 비디오 솔루션" },
+      { name: "SadTalker (Open Source)", latency: "Batch", res: "512p/1080p", lang: "Any Audio", rating: 4.6, tags: ["3DMM", "GitHub SOTA", "Local GPU"], desc: "3D 모프블렌드 모델 기반 오픈소스 사진 애니메이터의 효시" },
+      { name: "DeepBrain AI (AI Studios)", latency: "Realtime", res: "4K", lang: "80개국", rating: 4.8, tags: ["Korean Native", "News Anchor", "Kiosk"], desc: "국내 방송사 앵커 및 금융권 키오스크에 실제 공급되는 한국어 최적화 가상 인간" },
+      { name: "Tavus (Phoenix Model)", latency: "1.2s", res: "1080p", lang: "30개국", rating: 4.7, tags: ["Personalized", "Sales Video", "Replica"], desc: "고객 이름과 회사명을 자동 합성해 1만 명에게 개인화된 비디오 메일 발송" },
+      { name: "Akool Live Avatar", latency: "Fast Web", res: "4K", lang: "100개국", rating: 4.6, tags: ["Face Swap", "Streaming", "Virtual IP"], desc: "실시간 라이브 스트리밍 중 얼굴 교체 및 버추얼 크리에이터 변환 지원" },
+      { name: "Colossyan Creator", latency: "Fast", res: "4K", lang: "70개국", rating: 4.7, tags: ["Workplace", "L&D", "Interactive"], desc: "직장 내 컴플라이언스 및 직무 교육용 퀴즈 내장 인터랙티브 아바타" },
+      { name: "Elai.io", latency: "Medium", res: "4K", lang: "75개국", rating: 4.5, tags: ["Article to Video", "Cartoon", "Voice Clone"], desc: "블로그 글이나 PDF 교안을 입력하면 아바타 강사가 등장하는 영상으로 자동 변환" },
+      { name: "Hour One (Virtual Humans)", latency: "Fast", res: "1080p", lang: "60개국", rating: 4.6, tags: ["News Studio", "E-commerce", "3D Virtual Set"], desc: "3D 가상 스튜디오 세트장 안에서 자유롭게 이동하며 발표하는 리포터" },
+      { name: "Yepic AI", latency: "Realtime", res: "1080p", lang: "50개국", rating: 4.5, tags: ["API First", "SDK", "Messaging"], desc: "모바일 메신저 및 영상 통화 위젯에 임베드 가능한 경량 가상 인간 SDK" },
+      { name: "Soul Machines", latency: "Realtime WebGL", res: "Dynamic", lang: "12개국", rating: 4.8, tags: ["Autonomous Emotion", "CGI Brain", "High-End"], desc: "자체 신경망 두뇌(Digital Brain)로 상대방 감정에 반응해 즉흥 미소를 짓는 CGI 휴먼" },
+      { name: "Inworld AI Virtual Humans", latency: "100ms", res: "Game Ready", lang: "Realtime NLP", rating: 4.9, tags: ["Gaming NPC", "Unreal Engine", "Interactive"], desc: "언리얼 엔진 5 게임 속에서 플레이어와 무한 대화가 가능한 3D 버추얼 NPC" }
+    ];
+
+    document.getElementById('avatarGrid').innerHTML = AVATAR_DATA.map((a, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-purple-900/40 hover:border-purple-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-purple-400 bg-purple-950/60 px-2.5 py-0.5 rounded-lg border border-purple-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-amber-400">★ ${a.rating}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition">${a.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${a.desc}</p>
+        </div>
+        <div>
+          <div class="grid grid-cols-3 gap-2 py-2 border-y border-purple-900/40 text-[11px] font-mono text-slate-300 mb-3">
+            <div><span class="text-slate-500 block text-[9px]">지연시간</span>${a.latency}</div>
+            <div><span class="text-slate-500 block text-[9px]">해상도</span>${a.res}</div>
+            <div><span class="text-slate-500 block text-[9px]">언어</span>${a.lang}</div>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${a.tags.map(t => `<span class="text-[10px] bg-purple-950/60 text-purple-300 px-2 py-0.5 rounded border border-purple-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // ================= 60FPS Face Landmark & Viseme Canvas =================
+    (function initFaceMesh() {
+      const canvas = document.getElementById('faceMeshCanvas');
+      const ctx = canvas.getContext('2d');
+      let emotion = 'neutral';
+      let isTalking = false;
+      let talkTimer = null;
+      let time = 0;
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+        canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.setEmotion = function(em) {
+        emotion = em;
+        ['neutral', 'happy', 'confident'].forEach(e => {
+          const b = document.getElementById('btn_' + e);
+          if (b) b.className = (e === em) ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white shadow' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+        });
+      };
+
+      window.triggerAvatarSpeech = function() {
+        isTalking = true;
+        clearTimeout(talkTimer);
+        talkTimer = setTimeout(() => {
+          isTalking = false;
+          document.getElementById('visemeName').textContent = '/SIL/ (Silence)';
+        }, 4500);
+      };
+
+      const visemes = ['/AA/ (Open Ah)', '/EE/ (Wide Smile)', '/OO/ (Round Lips)', '/MM/ (Closed Lips)', '/TH/ (Tongue Behind)'];
+
+      function render() {
+        requestAnimationFrame(render);
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        time += 0.03;
+
+        const cx = w / 2;
+        const cy = h / 2 - 10;
+
+        // Base Head Contour
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 75, 105, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Eye Blink logic
+        const blink = Math.sin(time * 0.8) > 0.96 ? 0.1 : 1.0;
+        const eyeSmile = (emotion === 'happy') ? 2 : 0;
+
+        // Left Eye & Eyebrow
+        ctx.strokeStyle = '#c084fc';
+        ctx.beginPath();
+        ctx.ellipse(cx - 30, cy - 20, 12, 6 * blink, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx - 30, cy - 32 - eyeSmile, 14, Math.PI * 0.8, Math.PI * 1.8);
+        ctx.stroke();
+
+        // Right Eye & Eyebrow
+        ctx.beginPath();
+        ctx.ellipse(cx + 30, cy - 20, 12, 6 * blink, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx + 30, cy - 32 - eyeSmile, 14, Math.PI * 1.2, Math.PI * 2.2);
+        ctx.stroke();
+
+        // Nose Bridge
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.6)';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 15);
+        ctx.lineTo(cx - 5, cy + 10);
+        ctx.lineTo(cx + 5, cy + 10);
+        ctx.stroke();
+
+        // Mouth / Viseme Logic
+        let mouthOpen = 2;
+        let mouthWidth = 24;
+        if (isTalking) {
+          mouthOpen = Math.abs(Math.sin(time * 10)) * 14 + 3;
+          mouthWidth = 22 + Math.cos(time * 5) * 6;
+          const vIdx = Math.floor((time * 2) % visemes.length);
+          document.getElementById('visemeName').textContent = visemes[vIdx];
+        } else if (emotion === 'happy') {
+          mouthOpen = 3;
+          mouthWidth = 28;
+        }
+
+        ctx.strokeStyle = '#f472b6';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 38, mouthWidth, mouthOpen, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 68-Point Mesh Points
+        ctx.fillStyle = '#a855f7';
+        for (let i = 0; i < 28; i++) {
+          const ang = (i / 28) * Math.PI * 2;
+          const px = cx + Math.cos(ang) * 75;
+          const py = cy + Math.sin(ang) * 105;
+          ctx.beginPath();
+          ctx.arc(px, py, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

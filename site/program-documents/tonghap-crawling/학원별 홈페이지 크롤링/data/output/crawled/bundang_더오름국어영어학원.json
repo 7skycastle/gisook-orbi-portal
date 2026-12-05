@@ -1,0 +1,356 @@
+{
+  "url": "https://blog.naver.com/theoreum2018",
+  "status": "success_full",
+  "academy_info": {
+    "name": "더오름국어영어학원",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 수내동 28-5 4층",
+    "phone": "031-712-7179",
+    "brand": "더오름국어영어학원"
+  },
+  "meta": {
+    "title": "분당 더오름 영어 학원 : 네이버 블로그",
+    "description": "더오름 영어학원에서는 소수정예 수업을 진행합니다. 각자에 맞는 맞춤 강의! 지금 문의하세요!  \n031) 8039-7179 (친한친구) \n분당구 돌마로 361 동신코아 5층 더오름영어",
+    "og_image": "https://blogpfthumb-phinf.pstatic.net/MjAxOTEwMDVfMjgx/MDAxNTcwMjYzMTIwODk1.cH40Fh0iQ3zt5WtsSHE1M1vrCb0rm3dsC5rnutZ7JGkg.nYvRJwv0kgsPKgppxtavSkoI7mX0CdiLbCU2G41NALkg.JPEG.theoreum2018/KakaoTalk_20191005_171024460.jpg?type=f204_204",
+    "keywords": []
+  },
+  "gnb_menus": [],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#003344",
+      "border": "#333333"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "블로그 마켓 가입 완료",
+      "body": "내 상품 관리에서 배송비 설정 후상품 판매를 시작해보세요!\n블로그 마켓 가입 완료 레이어 닫기",
+      "items": []
+    },
+    "about": {
+      "title": "[수내동 더오름 영어] 2025학년도 대입전형 일정",
+      "body": "[분당 수내동 더오름 영어] 내정중 3학년 중간고사 내신 분석\n[분당 수내동 더오름 영어] 내정중 3학년 중간고사 내신 분석\ntheoreum2018・2025. 6. 20. 15:32\ntheoreum2018\n・2025. 6. 20. 15:32",
+      "items": [
+        {
+          "title": "[수내동 더오름 영어] 2025학년도 대입전형 일정",
+          "body": "theoreum2018・2024. 11. 29. 16:04\ntheoreum2018\n・2024. 11. 29. 16:04\n2024. 11. 29. 16:04\n본문 기타 기능"
+        }
+      ]
+    },
+    "programs": {
+      "title": "",
+      "body": "[더오름 영어] 2028 대학입시제도 개편 확정안\n[더오름 영어] 2028 대학입시제도 개편 확정안\ntheoreum2018・2024. 1. 19. 15:48\ntheoreum2018\n・2024. 1. 19. 15:48",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "상담전화 : 031-8039-7179,  010-5099-5631\n상담전화 : 031-8039-7179,  010-5099-5631\n학원위치 : 분당구 돌마로 361 동신코아 5층 더오름영어학원\n학원위치 : 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동 더오름 영어] 내정중 3학년 중간고사 내신 분석\n[분당 수내동 더오름 영어] 내정중 3학년 중간고사 내신 분석\ntheoreum2018・2025. 6. 20. 15:32\ntheoreum2018\n・2025. 6. 20. 15:32",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동 더오름 영어] 내정중 3학년 중간고사 내신 분석\n[분당 수내동 더오름 영어] 내정중 3학년 중간고사 내신 분석\ntheoreum2018・2025. 6. 20. 15:32\ntheoreum2018\n・2025. 6. 20. 15:32",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동 더오름 영어] 수내중 3학년 중간고사 내신 분석\n[분당 수내동 더오름 영어] 수내중 3학년 중간고사 내신 분석\ntheoreum2018・2025. 6. 20. 15:31\ntheoreum2018\n・2025. 6. 20. 15:31",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동 더오름 영어] 수내중 3학년 중간고사 내신 분석\n[분당 수내동 더오름 영어] 수내중 3학년 중간고사 내신 분석\ntheoreum2018・2025. 6. 20. 15:31\ntheoreum2018\n・2025. 6. 20. 15:31",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동 더오름 영어] 분당고1학년 중간고사 내신 분석\n[분당 수내동 더오름 영어] 분당고1학년 중간고사 내신 분석\ntheoreum2018・2025. 5. 7. 16:46\ntheoreum2018\n・2025. 5. 7. 16:46",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동 더오름 영어] 분당고1학년 중간고사 내신 분석\n[분당 수내동 더오름 영어] 분당고1학년 중간고사 내신 분석\ntheoreum2018・2025. 5. 7. 16:46\ntheoreum2018\n・2025. 5. 7. 16:46",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "[수내동 더오름 영어] 2025학년도 대입전형 일정",
+      "body": "theoreum2018・2024. 11. 29. 16:04\ntheoreum2018\n・2024. 11. 29. 16:04\n2024. 11. 29. 16:04\n본문 기타 기능",
+      "class_id": " se_sectionArea is-fill se_align-center"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "안녕하세요? 더오름 영어학원에서 2025학년도 대입전형 일정에 대해 안내해드립니다~모두 좋은 결과 있으시길 바랍니다! 감사합니다~",
+      "class_id": " se_sectionArea"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "[더오름 영어] 2028 대학입시제도 개편 확정안\n[더오름 영어] 2028 대학입시제도 개편 확정안\ntheoreum2018・2024. 1. 19. 15:48\ntheoreum2018\n・2024. 1. 19. 15:48",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "[더오름 영어] 2028 대학입시제도 개편 확정안\n[더오름 영어] 2028 대학입시제도 개편 확정안\ntheoreum2018・2024. 1. 19. 15:48\ntheoreum2018\n・2024. 1. 19. 15:48",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "2028 대학입시제도\n2028 대학입시제도\n개편 확정안\n개편 확정안",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "2028 대학입시제도\n2028 대학입시제도\n개편 확정안\n개편 확정안",
+      "class_id": " se-section se-section-quotation se-l-default"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "안녕하세요? 더오름 영어 학원입니다.\n안녕하세요? 더오름 영어 학원입니다.\n오늘은 2028년에 시행되는 대학입시제도 개편에 대해 알아보도록 하겠습니다.\n오늘은 2028년에 시행되는 대학입시제도 개편에 대해 알아보도록 하겠습니다.\n이번 대입제도 확정안이 발표되면서 현재 중2학생들에게 영향을 줄 것으로 보이는데요.",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "안녕하세요? 더오름 영어 학원입니다.\n안녕하세요? 더오름 영어 학원입니다.\n오늘은 2028년에 시행되는 대학입시제도 개편에 대해 알아보도록 하겠습니다.\n오늘은 2028년에 시행되는 대학입시제도 개편에 대해 알아보도록 하겠습니다.\n이번 대입제도 확정안이 발표되면서 현재 중2학생들에게 영향을 줄 것으로 보이는데요.",
+      "class_id": " se-section se-section-text se-l-default"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "위 표에서 알 수 있듯이 국어와 수학이 공통과목 + 선택과목에서 선택과목이 사라지고 공통과목으로 출제가 됩니다.\n위 표에서 알 수 있듯이 국어와 수학이 공통과목 + 선택과목에서 선택과목이 사라지고 공통과목으로 출제가 됩니다.\n따라서 국어는 화법과 언어, 독서와 작문, 문학으로 3개의 과목을 응시하게 되고, 수학은 대수, 미적분1, 확률과 통계로 3과목을 응시하게 됩니다.\n따라서 국어는 화법과 언어, 독서와 작문, 문학으로 3개의 과목을 응시하게 되고, 수학은 대수, 미적분1, 확률과 통계로 3과목을 응시하게 됩니다.\n탐구과목도 사회 9과목 (한국지리, 세계지리, 세계사, 동아시아사, 경제, 정치와 법, 사회문화, 생활과 윤리, 윤리와 사상)에서통합사회로, 과학 8과목 (물리1, 화학1, 생명과학1, 지구과학1, 물리2, 화학2, 생명과학2, 지구화학2)에서통합과학으로 응시하게 됩니다.",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "위 표에서 알 수 있듯이 국어와 수학이 공통과목 + 선택과목에서 선택과목이 사라지고 공통과목으로 출제가 됩니다.\n위 표에서 알 수 있듯이 국어와 수학이 공통과목 + 선택과목에서 선택과목이 사라지고 공통과목으로 출제가 됩니다.\n따라서 국어는 화법과 언어, 독서와 작문, 문학으로 3개의 과목을 응시하게 되고, 수학은 대수, 미적분1, 확률과 통계로 3과목을 응시하게 됩니다.\n따라서 국어는 화법과 언어, 독서와 작문, 문학으로 3개의 과목을 응시하게 되고, 수학은 대수, 미적분1, 확률과 통계로 3과목을 응시하게 됩니다.\n탐구과목도 사회 9과목 (한국지리, 세계지리, 세계사, 동아시아사, 경제, 정치와 법, 사회문화, 생활과 윤리, 윤리와 사상)에서통합사회로, 과학 8과목 (물리1, 화학1, 생명과학1, 지구과학1, 물리2, 화학2, 생명과학2, 지구화학2)에서통합과학으로 응시하게 됩니다.",
+      "class_id": " se-section se-section-text se-l-default"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "마지막으로 2028 개편에서 눈여겨 봐야 할점은내신 평가의 변화입니다. 기존 대부분의 학교에서는 객관식과 서술형 문제가 60%-40%, 70%-30%의 비중으로 출제가 되었다면 앞으로는 지식암기 위주 평가(5지선다형)는 가급적 지양하고 사고력·문제해결력을 평가할 수 있는 논·서술형 평가가 확대될 예정이라고 합니다.\n마지막으로 2028 개편에서 눈여겨 봐야 할점은\n내신 평가의 변화\n입니다. 기존 대부분의 학교에서는 객관식과 서술형 문제가 60%-40%, 70%-30%의 비중으로 출제가 되었다면 앞으로는 지식암기 위주 평가(5지선다형)는 가급적 지양하고 사고력·문제해결력을 평가할 수 있는 논·서술형 평가가 확대될 예정이라고 합니다.\n대학입시제도 개편이 있을때 마다 혼란스러운건 학생들과 학부모님들이겠지만 자신의 학업역량을 꾸준히 끌어올리고 열심히 공부해 나간다면 어떤 대입제도로 바뀌든지 잘 대처할 수 있을거라고 생각합니다.",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "마지막으로 2028 개편에서 눈여겨 봐야 할점은내신 평가의 변화입니다. 기존 대부분의 학교에서는 객관식과 서술형 문제가 60%-40%, 70%-30%의 비중으로 출제가 되었다면 앞으로는 지식암기 위주 평가(5지선다형)는 가급적 지양하고 사고력·문제해결력을 평가할 수 있는 논·서술형 평가가 확대될 예정이라고 합니다.\n마지막으로 2028 개편에서 눈여겨 봐야 할점은\n내신 평가의 변화\n입니다. 기존 대부분의 학교에서는 객관식과 서술형 문제가 60%-40%, 70%-30%의 비중으로 출제가 되었다면 앞으로는 지식암기 위주 평가(5지선다형)는 가급적 지양하고 사고력·문제해결력을 평가할 수 있는 논·서술형 평가가 확대될 예정이라고 합니다.\n대학입시제도 개편이 있을때 마다 혼란스러운건 학생들과 학부모님들이겠지만 자신의 학업역량을 꾸준히 끌어올리고 열심히 공부해 나간다면 어떤 대입제도로 바뀌든지 잘 대처할 수 있을거라고 생각합니다.",
+      "class_id": " se-section se-section-text se-l-default"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "경기도 성남시 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "경기도 성남시 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-section se-section-placesMap se-section-align-justify se-l-default"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "상담전화 : 031-8039-7179,  010-5099-5631\n상담전화 : 031-8039-7179,  010-5099-5631\n학원위치 : 분당구 돌마로 361 동신코아 5층 더오름영어학원\n학원위치 : 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "상담전화 : 031-8039-7179,  010-5099-5631\n상담전화 : 031-8039-7179,  010-5099-5631\n학원위치 : 분당구 돌마로 361 동신코아 5층 더오름영어학원\n학원위치 : 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-section se-section-text se-l-default"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동] 더오름 영어 학원\n[분당 수내동] 더오름 영어 학원\ntheoreum2018・2023. 9. 8. 20:43\ntheoreum2018\n・2023. 9. 8. 20:43",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동] 더오름 영어 학원\n[분당 수내동] 더오름 영어 학원\ntheoreum2018・2023. 9. 8. 20:43\ntheoreum2018\n・2023. 9. 8. 20:43",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "경기도 성남시 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "경기도 성남시 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-section se-section-placesMap se-section-align- se-l-default"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "[분당 수내동][더오름 영어] 매주 수업 피드백 카톡 전송!!!\n[분당 수내동][더오름 영어] 매주 수업 피드백 카톡 전송!!!\ntheoreum2018・2023. 2. 21. 15:53\ntheoreum2018\n・2023. 2. 21. 15:53",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "[분당 수내동][더오름 영어] 매주 수업 피드백 카톡 전송!!!\n[분당 수내동][더오름 영어] 매주 수업 피드백 카톡 전송!!!\ntheoreum2018・2023. 2. 21. 15:53\ntheoreum2018\n・2023. 2. 21. 15:53",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "경기도 성남시 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "경기도 성남시 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-section se-section-placesMap se-section-align- se-l-default"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동] 더오름 영어 모집요강\n[분당 수내동] 더오름 영어 모집요강\ntheoreum2018・2022. 12. 21. 18:54\ntheoreum2018\n・2022. 12. 21. 18:54",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동] 더오름 영어 모집요강\n[분당 수내동] 더오름 영어 모집요강\ntheoreum2018・2022. 12. 21. 18:54\ntheoreum2018\n・2022. 12. 21. 18:54",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "상담전화 031-8039-7179,      010-5099-5631\n상담전화 031-8039-7179,      010-5099-5631",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "상담전화 031-8039-7179,      010-5099-5631\n상담전화 031-8039-7179,      010-5099-5631",
+      "class_id": " se-section se-section-text se-l-default"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "경기도 성남시 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "경기도 성남시 분당구 돌마로 361 동신코아 5층 더오름영어학원",
+      "class_id": " se-section se-section-placesMap se-section-align- se-l-default"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "[공지][분당 수내동] 더오름 영어학원의 차별화된 수업방식\n[공지][분당 수내동] 더오름 영어학원의 차별화된 수업방식\ntheoreum2018・2022. 12. 13. 17:15\ntheoreum2018\n・2022. 12. 13. 17:15",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "[공지][분당 수내동] 더오름 영어학원의 차별화된 수업방식\n[공지][분당 수내동] 더오름 영어학원의 차별화된 수업방식\ntheoreum2018・2022. 12. 13. 17:15\ntheoreum2018\n・2022. 12. 13. 17:15",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동 더오름영어] 2023 대입전형 깔끔정리 (서울,수도권)\n[분당 수내동 더오름영어] 2023 대입전형 깔끔정리 (서울,수도권)\ntheoreum2018・2022. 12. 8. 18:51\ntheoreum2018\n・2022. 12. 8. 18:51",
+      "class_id": " se-component-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "[분당 수내동 더오름영어] 2023 대입전형 깔끔정리 (서울,수도권)\n[분당 수내동 더오름영어] 2023 대입전형 깔끔정리 (서울,수도권)\ntheoreum2018・2022. 12. 8. 18:51\ntheoreum2018\n・2022. 12. 8. 18:51",
+      "class_id": " se-section se-section-documentTitle se-l-default se-section-align-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "2009년 6월 30일 네이버 여행 서비스가 종료되었습니다.네이버 여행 서비스를 이용해 주신 여러분께 감사드리며,더 좋은 서비스로 보답할 수 있도록 노력하겠습니다.",
+      "class_id": " content3"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "네이버는 블로그를 통해 저작물이 무단으로 공유되는 것을 막기 위해,\n\t\t\t\t\t\t저작권을 침해하는 컨텐츠가 포함되어 있는 게시물의 경우 글보내기 기능을 제한하고 있습니다.\n상세한 안내를 받고 싶으신 경우 네이버 고객센터로 문의주시면 도움드리도록 하겠습니다.\n\t\t\t\t\t\t건강한 인터넷 환경을 만들어 나갈 수 있도록 고객님의 많은 관심과 협조를 부탁드립니다.",
+      "class_id": " content"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "네이버는 블로그를 통해 저작물이 무단으로 공유되는 것을 막기 위해,\n\t\t\t\t\t\t저작권을 침해하는 컨텐츠가 포함되어 있는 게시물의 경우 주제 분류 기능을 제한하고 있습니다.\n상세한 안내를 받고 싶으신 경우 네이버 고객센터로 문의주시면 도움드리도록 하겠습니다.\n\t\t\t\t\t\t건강한 인터넷 환경을 만들어 나갈 수 있도록 고객님의 많은 관심과 협조를 부탁드립니다.",
+      "class_id": " content"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "이용자 분들이 홍보성 도배, 스팸 게시물로 불편을 겪지 않도록다음과 같은 경우 해당 게시물 등록이 일시적으로 제한됩니다.\n특정 게시물 대량으로 등록되거나 해당 게시물에서 자주 사용하는문구가 포함된 경우\n특정 게시물이 과도하게 반복 작성되거나 해당 게시물에서 자주 사용하는문구가 포함된 경우\n스팸 게시물이 확대 생성되는 것을 방지하기 위하여 문구 및 사용 제한기간을상세하게 안내해 드리지 못하는 점 양해 부탁 드립니다. 모두가 행복한 인터넷문화를 만들기 위한 네이버의 노력이오니 회원님의 양해와 협조 부탁드립니다.\n더 궁금하신 사항은고객센터로 문의하시면 자세히 알려드리겠습니다.",
+      "class_id": " c_contents"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "이 글의 공감수도 함께 차감됩니다.",
+      "class_id": " content1"
+    },
+    {
+      "classified_type": "hero",
+      "title": "블로그 마켓 가입 완료",
+      "body": "내 상품 관리에서 배송비 설정 후상품 판매를 시작해보세요!\n블로그 마켓 가입 완료 레이어 닫기",
+      "class_id": " blog_market_bridge_set_delivery_content"
+    }
+  ]
+}

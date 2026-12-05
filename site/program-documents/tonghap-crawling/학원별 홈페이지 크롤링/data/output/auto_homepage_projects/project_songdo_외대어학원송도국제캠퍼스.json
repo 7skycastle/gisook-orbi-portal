@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "fd042333-78c4-4475-ada0-a937ef38cf01",
+  "revision": 1,
+  "name": "외대어학원 송도국제캠퍼스",
+  "updatedAt": "2026-10-20T10:25:21.898876Z",
+  "academy": {
+    "name": "외대어학원 송도국제캠퍼스",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "외대어학원 송도국제캠퍼스 공식 홈페이지입니다.",
+    "phone": "032-851-5156",
+    "url": "https://blog.naver.com/songdognb1",
+    "address": "인천 연수구 송도동 20-20 더제니스빌딩 905,906호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "8ea4f953-a127-416e-9829-ebc993e3df14",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "3ab9662f-e161-44b1-852e-b02b075be7ff",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "외대어학원 송도국제캠퍼스",
+            "body": "",
+            "button": "상담 문의",
+            "link": "032-851-5156",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "329a0b4d-8d53-49f0-a96c-7a8a00f37851",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "외대어학원 송도국제캠퍼스 홈페이지",
+            "body": "외대어학원 송도국제캠퍼스에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "032-851-5156",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b6bf2d09-6656-4cf4-b063-889a45db5f4f",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "외대어학원 송도국제캠퍼스 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8e2ac4e4-1964-499e-9ecf-62ffe7918e61",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c92e6ce1-428b-4436-b1a2-9cb1729ae2ce",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8e042b5d-cb8c-4497-a441-47d7a6e1d5ab",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e70758cc-b9dd-4190-a228-18b98241d245",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 032-851-5156\n위치: 인천 연수구 송도동 20-20 더제니스빌딩 905,906호",
+            "button": "전화 상담 연결",
+            "link": "tel:032-851-5156",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e1f8c46a-9fc1-4de9-ae79-4783e176c79e",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 외대어학원 송도국제캠퍼스. All rights reserved.",
+            "body": "주소: 인천 연수구 송도동 20-20 더제니스빌딩 905,906호 | 대표번호: 032-851-5156",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

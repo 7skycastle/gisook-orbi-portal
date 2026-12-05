@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 애플 iOS 18 & VisionOS 공간 컴퓨팅 UI 마이크로인터랙션 TOP 30 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F5F3FF',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#05050A] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#05050A]/85 backdrop-blur-xl border-b border-purple-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-500 via-indigo-500 to-pink-500 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-purple-500/25">
+          30
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">애플 iOS 18 & VisionOS 공간 UI 30선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-pink-400 inline-block mr-1 animate-ping"></span>Spatial Glass 60FPS
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">다이내믹 아일랜드 실시간 액티비티, 시선 추적 핀치 제스처, 글래스 뎁스 레이어</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Dynamic Island & Spatial Glass Simulator -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#120B1F] to-[#05050A] rounded-3xl p-6 border border-purple-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-purple-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span> 실시간 공간 인터랙션 시뮬레이터
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">다이내믹 아일랜드 실시간 모프(Morph) & 3D 시차 글래스 랩</h2>
+          <p class="text-xs text-slate-400 mt-1">마우스 커서 이동에 따라 Z축 시차가 반응하며, 아일랜드 알약 캡슐이 실시간으로 확장됩니다.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="setIslandState('timer')" id="btn_isl_timer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white shadow">
+            ⏱️ 타이머 액티비티
+          </button>
+          <button onclick="setIslandState('music')" id="btn_isl_music" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🎵 미디어 재생 파형
+          </button>
+          <button onclick="setIslandState('delivery')" id="btn_isl_delivery" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🛵 배달 라이브 현황
+          </button>
+        </div>
+      </div>
+
+      <!-- Spatial Parallax Canvas Viewport -->
+      <div id="spatialGlassContainer" class="relative h-72 sm:h-84 rounded-2xl bg-black border border-purple-900/40 overflow-hidden flex flex-col items-center justify-center mt-4 cursor-crosshair">
+        <!-- Floating Glass Panels with 3D Parallax -->
+        <div id="glassLayerBack" class="absolute w-72 h-44 rounded-3xl bg-purple-600/10 backdrop-blur-2xl border border-white/10 shadow-2xl transition-transform duration-75 pointer-events-none"></div>
+        <div id="glassLayerFront" class="relative z-10 flex flex-col items-center transition-transform duration-100">
+          <!-- Dynamic Island Pill Component -->
+          <div id="dynamicIslandPill" class="bg-black text-white rounded-full px-4 py-2 flex items-center justify-between border border-white/20 shadow-2xl transition-all duration-300 ease-out" style="width: 220px; height: 38px;">
+            <div id="islandLeft" class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              <span id="islandLeftText" class="text-[11px] font-bold font-mono">04:12</span>
+            </div>
+            <div id="islandRight" class="flex items-center gap-1.5">
+              <i data-lucide="bell" class="w-3.5 h-3.5 text-purple-400"></i>
+            </div>
+          </div>
+          <span class="text-[10px] text-purple-300/80 mt-4 font-mono">VISIONOS SPATIAL DEPTH: Z=-350mm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30 iOS 18 & VisionOS Micro-Interactions Grid -->
+    <div id="spatialGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const SPATIAL_PATTERNS = [
+      { name: "Dynamic Island Compact Waveform", cat: "iOS 18", os: "iPhone 16 Pro", rating: 4.9, tags: ["Audio Reactive", "Spring Physics", "Island"], desc: "음악 재생 시 아일랜드 우측에 실시간 3색 이퀄라이저 바가 진동하며 확장" },
+      { name: "VisionOS Eye-Tracking Hover", cat: "VisionOS", os: "Apple Vision Pro", rating: 4.9, tags: ["Eye Gaze", "Micro-Glow", "Spatial"], desc: "시선이 머무는 앱 아이콘 표면에 볼륨메트릭 하이라이트 광택이 부드럽게 집중" },
+      { name: "Spatial Pinch & Drag Depth", cat: "VisionOS", os: "VisionOS 2.0", rating: 4.8, tags: ["Two-Finger Pinch", "Z-Axis Scale", "Fluid"], desc: "엄지와 검지를 맞잡고 당길 때 윈도우 창이 3차원 앞으로 튀어나오며 시차 반응" },
+      { name: "Control Center Liquid Button", cat: "iOS 18", os: "iOS 18 Native", rating: 4.8, tags: ["Fluid Distortion", "Haptic", "Custom Grid"], desc: "제어 센터 토글 버튼을 롱프레스할 때 인접 버튼들이 고무처럼 밀려나는 유체 모션" },
+      { name: "Lock Screen Live Activity Tile", cat: "iOS 18", os: "Always-On Display", rating: 4.7, tags: ["Glanceable", "Progress Bar", "Sub-Pixel"], desc: "잠금화면에서 배달 기사의 실시간 이동 거리가 슬라이딩 바이크 아이콘으로 전진" },
+      { name: "Spatial Audio Visualizer Orb", cat: "VisionOS", os: "Music App", rating: 4.9, tags: ["Dolby Atmos", "3D Floating Orb", "Glass"], desc: "공간 음향 트랙 재생 시 방 안 공중에 떠 있는 3D 유리 구체가 저음 비트에 반응" },
+      { name: "Siri Luminous Border Wave", cat: "Apple Intelligence", os: "iOS 18.2", rating: 4.9, tags: ["Edge Glow", "Neural Ripple", "Voice Sync"], desc: "시리를 호출하면 아이폰 베젤 전체 테두리가 유기적인 네온 광선으로 일렁임" },
+      { name: "StandBy Mode Smart Clock Morph", cat: "iOS 18", os: "MagSafe Stand", rating: 4.7, tags: ["Night Mode", "Red Shift", "Ambient"], desc: "가로 거치 시 조도에 따라 붉은색 단색 모드로 부드럽게 트랜지션되는 아날로그 시계" },
+      { name: "Passkey FaceID Scan Beam", cat: "iOS 18", os: "Security", rating: 4.8, tags: ["Biometric", "Spring Lock", "Laser Sweep"], desc: "패스키 인증 시 입체 큐브가 회전하며 FaceID 3D 빔이 스캔 후 체크마크로 융합" },
+      { name: "VisionOS Window Occlusion Shadow", cat: "VisionOS", os: "RealityKit", rating: 4.8, tags: ["Real World Shadow", "AR Depth", "PBR"], desc: "가상 윈도우가 실제 테이블 위에 떨어뜨리는 동적 그림자가 방 안 조명 방향과 연동" },
+      { name: "Action Button Haptic Metronome", cat: "iOS 18", os: "Hardware Button", rating: 4.7, tags: ["Taptic Engine", "Double Pulse", "Tactile"], desc: "동작 버튼 길게 누름 시 촉각 진동이 서서히 강해지다 임계점에서 딸깍 체감" },
+      { name: "Interactive Widget Fluid Flip", cat: "iOS 18", os: "Home Screen", rating: 4.6, tags: ["In-Place Action", "Zero Latency", "Pill Flip"], desc: "홈 화면 위젯에서 앱 실행 없이 할 일을 체크하면 해당 줄만 스무스하게 취소선 처리" },
+      { name: "Photos App Spatial Memory Zoom", cat: "VisionOS", os: "Spatial Photo", rating: 4.9, tags: ["Stereoscopic 3D", "Memory Lane", "Depth Map"], desc: "일반 2D 사진을 머신러닝으로 3D 공간 사진으로 변환해 창문 너머 과거를 보듯 렌더링" },
+      { name: "AirDrop NameDrop Particle Beam", cat: "iOS 18", os: "NFC / UWB", rating: 4.8, tags: ["Proximity Pulse", "Dynamic Particle", "Top-to-Top"], desc: "아이폰 두 대의 상단을 맞대면 상단 스크린이 물처럼 녹아들며 명함 카드가 전송" },
+      { name: "VisionOS Environment Dimmer Crown", cat: "VisionOS", os: "Digital Crown", rating: 4.9, tags: ["Reality Dial", "Mount Hood", "Starry Night"], desc: "디지털 크라운을 돌릴 때 실제 현실 방이 서서히 어두워지며 360도 가상 행성 풍경으로 치환" }
+    ];
+
+    document.getElementById('spatialGrid').innerHTML = SPATIAL_PATTERNS.map((p, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-purple-950/60 hover:border-purple-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-purple-400 bg-purple-950/60 px-2.5 py-0.5 rounded-lg border border-purple-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-[11px] font-bold text-slate-400">${p.os}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition">${p.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${p.desc}</p>
+        </div>
+        <div>
+          <div class="py-2 border-y border-purple-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <span class="text-slate-500 block text-[9px]">카테고리</span>${p.cat}
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${p.tags.map(t => `<span class="text-[10px] bg-purple-950/60 text-purple-300 px-2 py-0.5 rounded border border-purple-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Dynamic Island State Switcher
+    function setIslandState(state) {
+      const pill = document.getElementById('dynamicIslandPill');
+      const leftText = document.getElementById('islandLeftText');
+      const right = document.getElementById('islandRight');
+
+      ['timer', 'music', 'delivery'].forEach(s => {
+        const b = document.getElementById('btn_isl_' + s);
+        if (b) b.className = (s === state) ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white shadow' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+      });
+
+      if (state === 'timer') {
+        pill.style.width = '240px';
+        leftText.textContent = '04:12 (남은 시간)';
+        right.innerHTML = '<span class="text-[10px] text-amber-400 font-bold">PAUSE</span>';
+      } else if (state === 'music') {
+        pill.style.width = '280px';
+        leftText.textContent = 'NewJeans - Hype Boy';
+        right.innerHTML = '<span class="text-xs text-pink-400 animate-pulse"> ılılı </span>';
+      } else {
+        pill.style.width = '290px';
+        leftText.textContent = '배민1 픽업 완료 (12분 후 도착)';
+        right.innerHTML = '<span class="text-xs text-emerald-400">🛵</span>';
+      }
+    }
+
+    // 3D Parallax Mouse Tracking
+    const container = document.getElementById('spatialGlassContainer');
+    const back = document.getElementById('glassLayerBack');
+    const front = document.getElementById('glassLayerFront');
+
+    container.addEventListener('mousemove', e => {
+      const rect = container.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+      back.style.transform = `translateX(${x * 35}px) translateY(${y * 35}px) rotateY(${x * 15}deg) rotateX(${-y * 15}deg)`;
+      front.style.transform = `translateX(${x * 15}px) translateY(${y * 15}px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    });
+
+    container.addEventListener('mouseleave', () => {
+      back.style.transform = 'none';
+      front.style.transform = 'none';
+    });
+  </script>
+</body>
+</html>

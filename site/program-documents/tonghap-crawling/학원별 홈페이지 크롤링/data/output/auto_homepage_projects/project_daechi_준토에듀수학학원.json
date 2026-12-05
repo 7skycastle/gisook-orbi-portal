@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "dc1b2d52-a61e-4c81-b9b7-4d7d233c7994",
+  "revision": 1,
+  "name": "준토에듀수학학원",
+  "updatedAt": "2026-10-20T10:25:21.165177Z",
+  "academy": {
+    "name": "준토에듀수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "준토에듀수학학원 공식 홈페이지입니다.",
+    "phone": "02-2135-1721",
+    "url": "https://blog.naver.com/juntoedu",
+    "address": "서울 강남구 대치동 923-31 2-3층 201,301호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "c4bae6a1-aaf2-4daf-92e8-3b78de937fff",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "650894a8-4880-4e2a-b8d9-eb3ab6d5c129",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "준토에듀수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-2135-1721",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "377cfc07-df24-4dd5-b7b4-4042df8c31a0",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "대치동 유일 중하위권 전문 수학, 준토에듀 : 네이버 블로그",
+            "body": "준토에듀수학학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "02-2135-1721",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "776f6ba1-c9fe-40d9-b78c-6f429cd0f19d",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "준토에듀수학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9701d637-eb70-4789-9ad7-8b9b739f9b80",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "41cbebaf-b0c3-4015-800c-c553ee7e50cb",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "546c6999-71a9-46e6-b0f5-f4000f7536fb",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2c465185-f430-4fd9-aa95-dd46cf389ff7",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-2135-1721\n위치: 서울 강남구 대치동 923-31 2-3층 201,301호",
+            "button": "전화 상담 연결",
+            "link": "tel:02-2135-1721",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b774a896-6ba7-4175-8edc-fe3474f8718e",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 준토에듀수학학원. All rights reserved.",
+            "body": "주소: 서울 강남구 대치동 923-31 2-3층 201,301호 | 대표번호: 02-2135-1721",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

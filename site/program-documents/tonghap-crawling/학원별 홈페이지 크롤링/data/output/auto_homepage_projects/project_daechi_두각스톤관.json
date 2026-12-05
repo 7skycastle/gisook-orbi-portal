@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "1082db30-a5f1-4c6d-ae10-9e9277c70a00",
+  "revision": 1,
+  "name": "두각 스톤관",
+  "updatedAt": "2026-10-20T09:51:25.265204Z",
+  "academy": {
+    "name": "두각 스톤관",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "대치동에서 단연 두각! 다름의 차이, 결과로 증명하다.",
+    "phone": "02-556-2700",
+    "url": "https://www.dugak.net",
+    "address": "서울 강남구 대치동 940-8 1층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#202a60",
+      "border": "#1a237e"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "ba512f7a-b1a3-4467-bf12-69bb2a80f26d",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "5ffaa00e-856f-4ce3-a3dc-19ec6c0e4631",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "두각 스톤관",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-556-2700",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "212d0ecc-5a17-495a-878a-972c6d99e864",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "두각",
+            "body": "서울 강남구 도곡로 77길 3 1층\n사업자등록번호 296-88-01461 [대표이사 김대연]",
+            "button": "입학 상담 신청",
+            "link": "02-556-2700",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "758eb526-370c-4e6b-8958-9eb6225eb278",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "두각 스톤관 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cdc8443d-0500-48c1-a53e-de4b1b8a9f03",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "683a0daa-0890-491f-a3d2-b062813fb3d4",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a8b7bfa3-f04d-4ade-aeaa-c9ea858bb85e",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "81cb1568-dc3c-476f-af1b-e849223b445f",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-556-2700\n위치: 서울 강남구 대치동 940-8 1층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-556-2700",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b7b6a9f6-91c4-44d8-a7ab-9542de306f6a",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 두각 스톤관. All rights reserved.",
+            "body": "주소: 서울 강남구 대치동 940-8 1층 | 대표번호: 02-556-2700",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>바이브 코딩 폼 & 입력 UX 필수 용어 24 치트시트 | 시즌 3 완결판</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard / Noto Sans KR 폰트 -->
+  <link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+  <!-- Lucide 아이콘 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3267FF',           // 메인 로열 블루
+            'primary-hover': '#2554DB',
+            'primary-soft': '#EEF4FF',     // 연한 블루 배경
+            accent: '#059669',            // 폼/입력 특화 에메랄드 그린
+            'accent-soft': '#ECFDF5',
+            'app-bg': '#F5F8FF',
+            surface: '#FFFFFF',           // 순백색 카드
+            'surface-soft': '#F8FAFF',     // 미니 그래픽 박스 배경
+            line: '#E2E8F0',              // 깔끔한 경계선
+            'text-main': '#0F172A',       // 딥 슬레이트 블랙
+            'text-body': '#334155',       // 본문 텍스트
+            'text-sub': '#64748B',        // 보조 텍스트
+            warning: '#D97706',
+            'warning-soft': '#FFFBEB',
+            danger: '#E11D48',
+            'danger-soft': '#FFF1F2',
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -4px rgba(50, 103, 255, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'card-hover': '0 20px 35px -4px rgba(50, 103, 255, 0.14), 0 6px 14px -2px rgba(15, 23, 42, 0.08)',
+            sticky: '0 12px 28px rgba(50, 103, 255, 0.09)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 40%, #F6F2FF 100%);
+      background-attachment: fixed;
+      font-family: 'Pretendard', sans-serif;
+      color: #0F172A;
+      min-height: 100vh;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* 라이브 미니 애니메이션 */
+    @keyframes animFloatingLabel {
+      0%, 25% { transform: translateY(0); font-size: 11px; color: #64748B; }
+      40%, 80% { transform: translateY(-16px); font-size: 9px; color: #3267FF; font-weight: 700; }
+      95%, 100% { transform: translateY(0); font-size: 11px; color: #64748B; }
+    }
+    .anim-float-label { animation: animFloatingLabel 3.8s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes animPasswordMeter {
+      0%, 20% { width: 25%; background-color: #E11D48; }
+      40%, 65% { width: 65%; background-color: #D97706; }
+      80%, 100% { width: 100%; background-color: #059669; }
+    }
+    .anim-pwd-meter { animation: animPasswordMeter 4s infinite ease-in-out; }
+
+    @keyframes animPulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.4; }
+    }
+    .anim-pulse-dot { animation: animPulseDot 1.8s infinite; }
+
+    @keyframes animDropzoneBorder {
+      0%, 100% { border-color: #CBD5E1; background-color: transparent; }
+      50% { border-color: #3267FF; background-color: rgba(50, 103, 255, 0.05); }
+    }
+    .anim-dropzone { animation: animDropzoneBorder 3s infinite ease-in-out; }
+
+    @keyframes animOtpBox {
+      0%, 15% { border-color: #3267FF; box-shadow: 0 0 0 2px rgba(50, 103, 255, 0.2); }
+      25%, 100% { border-color: #E2E8F0; box-shadow: none; }
+    }
+    .anim-otp-1 { animation: animOtpBox 4s infinite 0s; }
+    .anim-otp-2 { animation: animOtpBox 4s infinite 0.6s; }
+    .anim-otp-3 { animation: animOtpBox 4s infinite 1.2s; }
+    .anim-otp-4 { animation: animOtpBox 4s infinite 1.8s; }
+
+    .card-highlight-active {
+      outline: 3px solid #3267FF !important;
+      box-shadow: 0 0 30px rgba(50, 103, 255, 0.35) !important;
+      transform: translateY(-6px) scale(1.02);
+      transition: all 0.3s ease;
+    }
+    .term-card {
+      scroll-margin-top: 280px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (max-width: 1024px) {
+      .term-card {
+        scroll-margin-top: 340px;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-primary-soft selection:text-primary">
+
+  <!-- ======================================================== -->
+  <!-- 1. 고정 헤더                                              -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-line shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- 좌측 로고 및 타이틀 -->
+        <div class="flex items-center justify-between w-full sm:w-auto">
+          <div class="flex items-center gap-3"><a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition mr-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>시즌 허브</a>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-accent to-primary flex items-center justify-center font-black text-white text-base shadow-md shadow-accent/25">
+              F
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg font-black tracking-tight text-text-main">
+                  바이브 코딩 폼 & 입력 UX 필수 용어 24
+                </h1>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-accent-soft text-accent font-bold border border-accent/20">
+                  시즌 3 완결판
+                </span>
+              </div>
+              <p class="text-xs text-text-sub hidden sm:block">AI에게 폼 버그 없이 스마트 입력 & 피드백 시스템 구현을 요청하는 치트시트</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 드롭다운 및 검색 -->
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <div class="relative w-full sm:w-72">
+            <select class="w-full bg-surface-soft border border-line rounded-xl px-3.5 py-2 text-xs font-bold text-primary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer shadow-sm transition" id="termSelectDropdown" onchange="onSelectTermFromDropdown(this.value)">
+              <option value="">⚡ 24가지 폼 UX 용어 선택 바로가기...</option>
+              <optgroup label="1부: 스마트 입력 & 폼 컨트롤 (8가지)">
+                <option value="1">1. Floating Label (플로팅 라벨)</option>
+                <option value="2">2. Input Mask (인풋 마스크)</option>
+                <option value="3">3. Inline Validation (실시간 유효성 검사)</option>
+                <option value="4">4. Password Strength Meter (비밀번호 강도)</option>
+                <option value="5">5. Multi-step Stepper (단계별 위저드)</option>
+                <option value="6">6. OTP / PIN Code Input (인증번호 자동 포커스)</option>
+                <option value="7">7. Tag / Chip Input (태그 생성 칩)</option>
+                <option value="8">8. Dropzone File Upload (드래그앤드롭 업로드)</option>
+              </optgroup>
+              <optgroup label="2부: 데이터 탐색 & 필터링 (8가지)">
+                <option value="9">9. Combobox / Autocomplete (자동완성 콤보박스)</option>
+                <option value="10">10. Dual Range Slider (이중 범위 슬라이더)</option>
+                <option value="11">11. Faceted Search Filter (패싯 다중 필터)</option>
+                <option value="12">12. Date Range Picker (날짜 범위 선택기)</option>
+                <option value="13">13. Debounced Search (디바운스 실시간 검색)</option>
+                <option value="14">14. Virtualized List (가상 스크롤 리스트)</option>
+                <option value="15">15. Data Table Sorting (테이블 헤더 정렬)</option>
+                <option value="16">16. Bulk Action Toolbar (일괄 선택 액션 바)</option>
+              </optgroup>
+              <optgroup label="3부: 피드백 & 상태 전달 (8가지)">
+                <option value="17">17. Empty State (빈 화면 안내 뷰)</option>
+                <option value="18">18. Optimistic UI (낙관적 즉시 업데이트)</option>
+                <option value="19">19. Undo / Redo Toast (실행 취소 스낵바)</option>
+                <option value="20">20. Pull-to-Refresh (당겨서 새로고침)</option>
+                <option value="21">21. Progress Step Bar (단계별 진행률 바)</option>
+                <option value="22">22. Error Boundary Fallback (에러 복구 화면)</option>
+                <option value="23">23. Shimmer Placeholder (스켈레톤 펄스)</option>
+                <option value="24">24. Network Offline Banner (오프라인 감지 배너)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="relative hidden md:block w-48">
+            <i class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-sub" data-lucide="search"></i>
+            <input class="w-full bg-surface-soft border border-line rounded-xl pl-9 pr-3 py-2 text-xs text-text-main placeholder-text-sub focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" id="searchInput" oninput="handleSearch(this.value)" placeholder="폼 용어 검색..." type="text"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 2. 스크롤 고정 상세 브리핑 카드                          -->
+  <!-- ======================================================== -->
+  <aside class="sticky top-[65px] z-40 px-3 lg:px-8 py-2 transition-all duration-300" id="stickyDetailBar">
+    <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md border border-primary/25 rounded-2xl p-3.5 md:p-4 shadow-sticky relative overflow-hidden transition-all duration-200">
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-3 lg:gap-5">
+        <div class="space-y-1.5 flex-1 min-w-0 w-full">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-accent-soft text-accent border border-accent/20" id="detailBadgeCat">
+                1부: 스마트 입력 & 폼 컨트롤
+              </span>
+              <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1" id="detailIdBadge">
+                <i class="w-3.5 h-3.5 text-accent" data-lucide="check-square"></i> 항목 #1
+              </span>
+              <span class="hidden sm:inline-flex text-[11px] text-text-sub bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                ✨ 카드 클릭 시 상세 설명 및 프롬프트 실시간 동기화
+              </span>
+            </div>
+            <button class="text-xs text-text-sub hover:text-primary font-bold flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-surface-soft border border-line transition" onclick="toggleBriefingHeight()">
+              <span id="toggleBriefingText">간략히 보기</span>
+              <i class="w-3.5 h-3.5 transition-transform duration-200" data-lucide="chevron-up" id="toggleBriefingIcon"></i>
+            </button>
+          </div>
+
+          <div class="flex items-baseline gap-2 flex-wrap pt-0.5">
+            <h2 class="text-lg md:text-xl font-black text-text-main" id="detailTitleKo">
+              플로팅 라벨
+            </h2>
+            <span class="text-xs md:text-sm font-bold text-primary font-mono" id="detailTitleEn">
+              (Floating Label)
+            </span>
+          </div>
+
+          <p class="text-xs md:text-sm font-bold text-text-main leading-snug" id="detailSummary">
+            입력창 안에 있던 라벨이 타이핑을 시작하면 상단 모서리로 부드럽게 떠오르며 자리를 유지하는 입력 UX
+          </p>
+
+          <div class="space-y-1.5 transition-all duration-200" id="briefingExpandableArea">
+            <p class="text-xs text-text-body leading-relaxed line-clamp-2 md:line-clamp-none" id="detailDescription">
+              구글 머티리얼 디자인의 시그니처 폼 패턴입니다. 사용자가 값을 입력해도 플레이스홀더가 사라져 '내가 지금 무엇을 적고 있는지' 잊어버리는 문제를 방지하여 폼 작성 완료율과 가독성을 극대화합니다.
+            </p>
+            <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+              <span class="text-[11px] font-black text-text-sub flex items-center gap-1 shrink-0">
+                <i class="w-3 h-3 text-primary" data-lucide="layers"></i> 필수 요소:
+              </span>
+              <div class="flex flex-wrap gap-1" id="detailElementsContainer"></div>
+            </div>
+            <div class="bg-amber-50/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5 flex items-start gap-1.5">
+              <i class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" data-lucide="lightbulb"></i>
+              <div class="text-[11px] md:text-xs text-amber-900 leading-snug">
+                <span class="font-bold text-amber-950">바이브 코딩 팁: </span>
+                <span id="detailTipText">Tailwind에서는 peer-placeholder-shown 및 peer-focus 클래스를 조합하면 순수 CSS만으로 구현할 수 있습니다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-[380px] shrink-0 bg-surface-soft border border-line rounded-xl p-3 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-primary flex items-center gap-1">
+              <i class="w-3.5 h-3.5 text-accent" data-lucide="sparkles"></i> AI 실전 추천 프롬프트
+            </span>
+            <button class="text-[11px] font-bold text-primary hover:text-primary-hover flex items-center gap-1 px-2 py-0.5 rounded bg-primary-soft border border-primary/20 active:scale-95 transition" id="btnCopyPrompt" onclick="copyCurrentPrompt()">
+              <i class="w-3 h-3" data-lucide="copy"></i> 복사하기
+            </button>
+          </div>
+          <p class="text-xs font-mono text-text-body bg-white p-2.5 rounded-lg border border-line/80 leading-relaxed select-all" id="detailPromptBox">
+            "모든 인풋 필드에 값이 입력되거나 포커스될 때 라벨이 위로 스르륵 떠오르는 플로팅 라벨(Floating Label) 애니메이션을 적용해줘."
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- 3. 메인 배너 & 카드 그리드                                -->
+  <!-- ======================================================== -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 space-y-8">
+    <section class="bg-white border border-line rounded-3xl p-6 sm:p-8 shadow-card relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-gradient-to-br from-accent/10 to-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-4xl space-y-3 relative z-10">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-accent-soft text-accent">
+            <i class="w-3.5 h-3.5 mr-1" data-lucide="check-circle-2"></i> 바이브 코딩 시즌 3 특별판
+          </span>
+          <span class="text-xs text-text-sub">폼 작성 실패율 0%를 위한 입력 UX & 데이터 피드백</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-text-main leading-tight">
+          AI에게 폼과 피드백을 부탁하는 황금 공식: <br class="hidden sm:block"/>
+          <span class="text-primary">[입력 컨트롤 명칭]</span> + <span class="text-accent">[실시간 검증 조건]</span> + <span class="text-indigo-600">[즉각 피드백 방식]</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-text-body leading-relaxed">
+          AI로 웹앱을 제작할 때 가장 많은 사용자 이탈과 버그가 발생하는 지점이 바로 '회원가입, 결제, 필터 검색, 파일 업로드'입니다.
+          "그냥 인풋 만들어줘" 대신 <strong>인풋 마스크, 플로팅 라벨, 인라인 검증, 낙관적 업데이트</strong> 등 정확한 UX 용어를 사용하면 전문가 수준의 견고한 폼 시스템이 한 번에 완성됩니다.
+        </p>
+      </div>
+    </section>
+
+    <div class="space-y-10" id="cardSectionsContainer"></div>
+  </main>
+
+  <footer class="border-t border-line bg-white py-8 px-6 text-center text-xs text-text-sub mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>바이브 코딩 폼 & 입력 UX 24 치트시트 &copy; 2026</span>
+      <span class="text-primary font-bold">K-Study Design System</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- JavaScript 데이터 및 로직                                -->
+  <!-- ======================================================== -->
+  <script>
+    const formTerms = [
+      // 1부: 스마트 입력 & 폼 컨트롤 (8가지)
+      {
+        id: 1,
+        part: "1부: 스마트 입력 & 폼 컨트롤",
+        ko: "플로팅 라벨",
+        en: "Floating Label",
+        summary: "입력창 안에 있던 라벨이 타이핑을 시작하면 상단 모서리로 부드럽게 떠오르며 자리를 유지하는 입력 UX",
+        desc: "사용자가 값을 입력해도 플레이스홀더가 사라져 '내가 지금 무엇을 적고 있는지' 잊어버리는 문제를 방지하여 폼 작성 완료율과 가독성을 극대화합니다. 구글 머티리얼 디자인의 핵심 폼 패턴입니다.",
+        elements: ["라벨 위치 트랜지션", "peer-focus/peer-placeholder-shown", "작은 폰트 변환", "상단 보더 결합"],
+        tip: "Tailwind에서는 peer-placeholder-shown 및 peer-focus 클래스를 조합하면 자바스크립트 없이 순수 CSS만으로 완벽 구현됩니다.",
+        prompt: '"모든 인풋 필드에 값이 입력되거나 포커스될 때 라벨이 위로 스르륵 떠오르는 플로팅 라벨(Floating Label)을 적용해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-44 bg-white border border-primary/50 rounded-lg px-3 py-2 relative shadow-sm">
+              <span class="anim-float-label absolute left-3 top-2.5 text-xs text-text-sub pointer-events-none">이메일 주소</span>
+              <div class="text-xs font-mono text-text-main mt-1">user@vibe.dev</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        part: "1부: 스마트 입력 & 폼 컨트롤",
+        ko: "인풋 마스크",
+        en: "Input Mask (Auto-formatting)",
+        summary: "전화번호, 카드번호, 생년월일 입력 시 하이픈(-)이나 공백을 실시간으로 자동 포맷팅해 주는 기술",
+        desc: "사용자가 숫자만 연속해서 입력해도 자동으로 '010-1234-5678'이나 '1234 - 5678 - 9012' 형태로 정해진 서식 마스크를 씌워줍니다. 입력 오류를 사전에 90% 이상 차단합니다.",
+        elements: ["실시간 서식 변환", "정규식 패턴 매칭", "숫자 전용 키패드 유도", "커서 위치 보정"],
+        tip: "모바일에서 숫자 입력 폼을 만들 때는 반드시 inputMode='numeric' 속성을 함께 넣어달라고 AI에게 지시하세요.",
+        prompt: '"전화번호 입력창에 숫자를 치면 자동으로 010-0000-0000 형태로 하이픈이 삽입되는 인풋 마스크(Input Mask)를 적용해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-48 bg-white border border-line rounded-lg px-3 py-2 flex items-center gap-1.5 shadow-sm font-mono text-xs">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-text-sub"></i>
+              <span class="text-text-main font-bold">010</span>
+              <span class="text-primary font-black">-</span>
+              <span class="text-text-main font-bold">8921</span>
+              <span class="text-primary font-black">-</span>
+              <span class="text-text-sub">44**</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        part: "1부: 스마트 입력 & 폼 컨트롤",
+        ko: "인라인 실시간 유효성 검사",
+        en: "Inline Validation & Helper Text",
+        summary: "제출 버튼을 누르기 전에 입력하는 즉시 초록 체크나 빨간 에러 메시지를 띄워 피드백을 주는 방식",
+        desc: "폼 전체를 다 채우고 '전송'을 눌렀을 때 와르르 에러가 뜨면 사용자는 큰 좌절감을 느낍니다. 각 필드에서 포커스가 벗어나거나(Blur) 타이핑하는 즉시 통과 여부와 친절한 가이드 문구를 하단에 띄웁니다.",
+        elements: ["실시간 정규식 검증", "성공/오류 테두리 색상", "하단 헬퍼 텍스트", "포커스 아웃(Blur) 트리거"],
+        tip: "첫 타이핑 중에는 에러를 띄우지 말고, 포커스를 잃었을 때(onBlur)나 3글자 이상 입력했을 때만 검사해야 사용자가 짜증을 내지 않습니다.",
+        prompt: '"이메일과 비밀번호 입력창에 입력 즉시 유효성을 검사하여 테두리 색이 변하고 하단에 헬퍼 문구가 뜨는 인라인 유효성 검사를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <div class="w-44 bg-white border border-emerald-500 rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-sm">
+              <span class="text-xs font-mono text-text-main">hello@ai.com</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-500"></i>
+            </div>
+            <span class="text-[10px] text-emerald-600 font-bold mt-1">✓ 사용 가능한 이메일입니다</span>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        part: "1부: 스마트 입력 & 폼 컨트롤",
+        ko: "비밀번호 강도 측정기 & 눈 토글",
+        en: "Password Strength Meter & Eye Toggle",
+        summary: "비밀번호 보안 수준을 게이지 바로 실시간 시각화하고, 눈 아이콘으로 입력 내용을 확인하는 UX",
+        desc: "영문 대소문자, 숫자, 특수문자 조합을 분석하여 취약(빨강) ➔ 보통(주황) ➔ 강력(초록)의 단계별 프로그레스 바를 보여줍니다. 우측 눈 모양 버튼을 클릭하면 type='password'와 type='text'가 토글됩니다.",
+        elements: ["비밀번호 강도 게이지", "눈 아이콘 토글", "조합 조건 체크리스트", "보안 가이드"],
+        tip: "단순히 '길게 쓰세요' 대신 '영문 대문자 1개 포함', '특수문자 1개 포함' 같은 체크리스트 칩을 밑에 나열하면 유저가 훨씬 편해합니다.",
+        prompt: '"비밀번호 입력 시 실시간으로 강도를 3단계 색상 게이지로 보여주고, 눈 모양 아이콘을 누르면 비밀번호가 보이게 토글해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-44 bg-white border border-line rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-sm">
+              <span class="text-xs font-mono text-text-main">••••••••12#</span>
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-text-sub cursor-pointer"></i>
+            </div>
+            <div class="w-44 h-1 bg-slate-200 rounded-full mt-2 overflow-hidden">
+              <div class="anim-pwd-meter h-full rounded-full"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        part: "1부: 스마트 입력 & 폼 컨트롤",
+        ko: "다단계 폼 위저드",
+        en: "Multi-step Stepper / Form Wizard",
+        summary: "긴 폼을 한 번에 보여주지 않고 1단계, 2단계, 3단계로 쪼개어 단계별로 진행시키는 위저드 UX",
+        desc: "설문조사, 회원가입, 대출 신청 등 입력 항목이 10개가 넘을 때 한 페이지에 다 넣으면 이탈률이 급증합니다. [기본 정보 ➔ 상세 설정 ➔ 완료] 형태로 상단에 스텝 인디케이터를 두고 부드러운 슬라이드로 전환시킵니다.",
+        elements: ["스텝 번호 인디케이터", "이전/다음 네비게이션", "단계별 폼 상태 저장", "진행률 바"],
+        tip: "각 단계를 넘어갈 때 방금 작성한 항목들을 Zustand나 세션 스토리지에 보관하여 새로고침해도 날아가지 않게 요청하세요.",
+        prompt: '"회원가입 폼을 3단계 멀티스텝 위저드(Multi-step Stepper)로 만들고 상단에 현재 진행 단계 번호와 바를 표시해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-primary text-white text-[11px] font-black flex items-center justify-center shadow-md">1</div>
+              <div class="w-8 h-0.5 bg-primary"></div>
+              <div class="w-6 h-6 rounded-full bg-primary text-white text-[11px] font-black flex items-center justify-center shadow-md">2</div>
+              <div class="w-8 h-0.5 bg-slate-200"></div>
+              <div class="w-6 h-6 rounded-full bg-slate-200 text-text-sub text-[11px] font-bold flex items-center justify-center">3</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        part: "1부: 스마트 입력 & 폼 컨트롤",
+        ko: "OTP / PIN 인증번호 인풋",
+        en: "OTP / PIN Code Auto-focus Input",
+        summary: "한 칸에 한 자리씩 입력되며 번호를 치면 다음 칸으로 커서가 자동 이동하는 4~6자리 보안 입력창",
+        desc: "휴대폰 문자 인증이나 6자리 비밀번호 입력 시 사용하는 콤팩트한 개별 입력창입니다. 숫자를 1개 치면 다음 인풋으로 자동 포커스(Auto-focus)되며, 백스페이스를 누르면 이전 칸으로 되돌아갑니다. 클립보드 붙여넣기(Paste)도 한 번에 분할 입력됩니다.",
+        elements: ["자동 포커스 전진/후진", "클립보드 일괄 붙여넣기 파싱", "숫자 전용 마스크", "백스페이스 처리"],
+        tip: "onPaste 이벤트에서 6자리 숫자를 복사해 넣었을 때 자동으로 6개 칸에 쪼개져 들어가도록 코드를 요청하는 것이 핵심입니다.",
+        prompt: '"6자리 문자 인증번호 입력창을 구현하고, 숫자를 칠 때마다 다음 칸으로 자동 포커스 이동 및 일괄 붙여넣기 기능을 넣어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center gap-1.5 p-3 relative overflow-hidden">
+            <div class="anim-otp-1 w-7 h-9 rounded-lg bg-white border border-line flex items-center justify-center font-mono font-black text-xs text-text-main shadow-sm">3</div>
+            <div class="anim-otp-2 w-7 h-9 rounded-lg bg-white border border-line flex items-center justify-center font-mono font-black text-xs text-text-main shadow-sm">8</div>
+            <div class="anim-otp-3 w-7 h-9 rounded-lg bg-white border border-line flex items-center justify-center font-mono font-black text-xs text-text-main shadow-sm">9</div>
+            <div class="anim-otp-4 w-7 h-9 rounded-lg bg-white border border-line flex items-center justify-center font-mono font-black text-xs text-text-sub shadow-sm">|</div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        part: "1부: 스마트 입력 & 폼 컨트롤",
+        ko: "태그 / 칩 입력기",
+        en: "Tag / Chip Input (Token Field)",
+        summary: "엔터나 쉼표를 누르면 입력한 단어가 귀여운 뱃지(칩)로 변환되고 'x' 버튼으로 삭제하는 입력 컴포넌트",
+        desc: "블로그 키워드, 기술 스택, 수신자 이메일 목록 입력에 필수적입니다. 텍스트를 치고 스페이스바나 엔터를 치면 즉시 타원형 칩(Tag)으로 고정되며, 백스페이스를 두 번 누르면 직전 태그가 지워집니다.",
+        elements: ["엔터/쉼표 키 트리거", "개별 칩 삭제(x)", "중복 태그 방지", "배열(Array) 데이터 바인딩"],
+        tip: "중복 태그 방지와 앞뒤 공백 제거(trim) 로직을 필수로 추가해달라고 AI에게 명시하세요.",
+        prompt: '"단어를 입력하고 엔터를 누르면 타원형 칩(Tag Chip)으로 등록되고 x 버튼으로 삭제할 수 있는 태그 입력기를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-48 bg-white border border-line rounded-lg p-1.5 flex items-center gap-1 flex-wrap shadow-sm">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-soft text-primary text-[10px] font-bold">
+                #React <i data-lucide="x" class="w-2.5 h-2.5 cursor-pointer"></i>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-soft text-accent text-[10px] font-bold">
+                #AI <i data-lucide="x" class="w-2.5 h-2.5 cursor-pointer"></i>
+              </span>
+              <span class="text-[10px] text-text-sub font-mono">태그 입력...</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        part: "1부: 스마트 입력 & 폼 컨트롤",
+        ko: "드롭존 파일 업로드",
+        en: "Drag & Dropzone File Upload",
+        summary: "파일을 끌어다 놓으면 즉시 감지하여 썸네일 미리보기와 업로드 진행률을 보여주는 영역",
+        desc: "클릭해서 탐색기를 열 필요 없이, 바탕화면이나 폴더에서 파일(이미지/PDF)을 드래그해 놓으면 점선 테두리가 파랗게 반응하며 파일을 접수합니다. 용량 제한, 파일 확장자 필터링, 이미지 크롭 미리보기를 지원합니다.",
+        elements: ["드래그 오버 시각 피드백", "이미지 미리보기 썸네일", "파일 크기/확장자 검증", "업로드 프로그레스"],
+        tip: "드래그 시 브라우저가 파일을 새 탭으로 여는 기본 동작을 막기 위해 e.preventDefault() 처리를 꼭 요청하세요.",
+        prompt: '"파일을 끌어다 놓을 수 있는 드래그앤드롭 드롭존(Dropzone)을 만들고, 이미지 썸네일 미리보기와 파일 용량 검사를 넣어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="anim-dropzone w-48 h-16 rounded-xl border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center">
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-primary mb-1"></i>
+              <span class="text-[10px] font-bold text-text-main">파일을 여기에 끌어다 놓으세요</span>
+            </div>
+          </div>
+        `
+      },
+
+      // 2부: 데이터 탐색 & 필터링 (8가지)
+      {
+        id: 9,
+        part: "2부: 데이터 탐색 & 필터링",
+        ko: "자동완성 콤보박스",
+        en: "Combobox / Autocomplete",
+        summary: "인풋과 드롭다운이 결합되어 한 글자만 쳐도 추천 검색어 목록이 아래로 펼쳐지는 스마트 선택기",
+        desc: "수천 개의 국가, 도시, 주식 종목 중 하나를 골라야 할 때 스크롤만으로는 찾기 어렵습니다. 텍스트를 입력하면 일치하는 항목을 실시간 하이라이트해주고 키보드 방향키로 탐색하여 엔터로 선택합니다.",
+        elements: ["텍스트 검색 + 드롭다운 결합", "키보드 방향키 탐색", "일치 단어 볼드 하이라이트", "외부 클릭 닫힘"],
+        tip: "접근성을 고려하여 WAI-ARIA combobox 규격을 준수해달라고 하면 AI가 키보드 포커스 이동까지 완벽하게 짜줍니다.",
+        prompt: '"도시 이름을 검색하여 선택할 수 있는 자동완성 콤보박스(Combobox)를 만들고 키보드 위아래 화살표로 선택 가능하게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <div class="w-44 bg-white border border-primary rounded-t-lg px-2.5 py-1 text-xs font-mono text-text-main flex justify-between items-center shadow-sm">
+              <span>SEO</span><i data-lucide="chevron-down" class="w-3 h-3 text-primary"></i>
+            </div>
+            <div class="w-44 bg-white border border-t-0 border-line rounded-b-lg shadow-md text-[10px]">
+              <div class="px-2 py-1 bg-primary-soft text-primary font-bold">SEOUL (서울)</div>
+              <div class="px-2 py-0.5 text-text-sub">SEATTLE (시애틀)</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 10,
+        part: "2부: 데이터 탐색 & 필터링",
+        ko: "이중 범위 슬라이더",
+        en: "Dual-handle Range Slider",
+        summary: "최솟값과 최댓값 두 개의 동그라미 핸들을 좌우로 끌어서 가격/연령 범위를 설정하는 슬라이더",
+        desc: "쇼핑몰에서 '1만 원 ~ 5만 원 사이' 상품을 찾을 때 양쪽 끝 핸들을 조작하여 범위를 지정합니다. 두 핸들이 교차하지 않도록 최소 간격을 유지하며 실시간으로 양쪽 가격 라벨이 업데이트됩니다.",
+        elements: ["최소/최대 듀얼 핸들", "활성 구간 하이라이트 바", "실시간 수치 라벨", "터치 스와이프 지원"],
+        tip: "모바일 터치 환경에서 두 핸들이 겹쳤을 때 터치가 씹히지 않도록 Z-index 스왑 처리를 요청하세요.",
+        prompt: '"최소 가격과 최대 가격을 설정할 수 있는 듀얼 핸들 범위 슬라이더(Dual Range Slider)를 만들고 금액을 실시간 표시해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-3 relative overflow-hidden">
+            <div class="flex justify-between w-44 text-[10px] font-bold text-text-sub mb-2">
+              <span>₩20,000</span><span>₩80,000</span>
+            </div>
+            <div class="w-44 h-1.5 bg-slate-200 rounded-full relative flex items-center">
+              <div class="absolute left-8 right-10 h-full bg-primary rounded-full"></div>
+              <div class="absolute left-8 w-4 h-4 rounded-full bg-white border-2 border-primary shadow-md -translate-x-1/2"></div>
+              <div class="absolute right-10 w-4 h-4 rounded-full bg-white border-2 border-primary shadow-md translate-x-1/2"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 11,
+        part: "2부: 데이터 탐색 & 필터링",
+        ko: "패싯 다중 필터",
+        en: "Faceted Search & Filter Chips",
+        summary: "카테고리, 브랜드, 평점 등 여러 조건을 체크박스나 필터 칩으로 동시에 걸러내는 e커머스형 필터",
+        desc: "에어비앤비나 쿠팡처럼 '가격대 + 별점 4점 이상 + 무료배송' 등의 조건을 조합하여 실시간으로 데이터 목록을 축소합니다. 선택된 필터들은 상단에 '필터 칩' 형태로 모아 보여주고 원클릭으로 초기화합니다.",
+        elements: ["다중 조건 조합(AND/OR)", "선택된 필터 칩 목록", "전체 초기화 버튼", "검색 결과 개수 즉시 갱신"],
+        tip: "필터를 켤 때마다 URL 쿼리 파라미터(?brand=apple&price=under50)에 저장하도록 만들면 페이지를 공유할 수 있어 매우 유용합니다.",
+        prompt: '"카테고리와 가격, 배송 조건을 다중 선택할 수 있는 패싯 필터(Faceted Filter)와 상단 선택 필터 칩 목록을 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2 relative overflow-hidden">
+            <div class="flex items-center gap-1.5 flex-wrap justify-center">
+              <span class="px-2 py-1 rounded-lg bg-primary text-white text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                무료배송 <i data-lucide="x" class="w-3 h-3"></i>
+              </span>
+              <span class="px-2 py-1 rounded-lg bg-white border border-primary text-primary text-[10px] font-bold flex items-center gap-1">
+                ★ 4.5+ <i data-lucide="x" class="w-3 h-3"></i>
+              </span>
+              <span class="px-2 py-1 rounded-lg bg-white border border-line text-text-sub text-[10px] font-bold">
+                + 필터 더보기
+              </span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 12,
+        part: "2부: 데이터 탐색 & 필터링",
+        ko: "날짜 범위 선택기",
+        en: "Date Range Picker",
+        summary: "시작일과 종료일을 캘린더에서 한 번에 드래그하거나 클릭하여 기간을 지정하는 팝업",
+        desc: "호텔 예약, 항공권 예매, 통계 기간 조회에 필수적입니다. 시작 날짜를 누르고 종료 날짜를 누르면 그 사이의 모든 날짜에 부드러운 하이라이트 배경색이 칠해지며 '오늘', '최근 7일', '이번 달' 빠른 선택 프리셋 버튼을 제공합니다.",
+        elements: ["시작일/종료일 선택", "기간 하이라이트 밴드", "빠른 기간 프리셋 칩", "캘린더 팝오버"],
+        tip: "날짜 라이브러리는 무거운 moment.js 대신 가벼운 date-fns나 dayjs를 사용해달라고 AI에게 지정하세요.",
+        prompt: '"시작일과 종료일을 선택할 수 있는 날짜 범위 선택기(Date Range Picker)와 최근 7일/1개월 빠른 프리셋 버튼을 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2 relative overflow-hidden">
+            <div class="w-48 bg-white border border-line rounded-lg p-2 shadow-sm flex items-center justify-between text-[10px] font-bold">
+              <span class="text-primary bg-primary-soft px-1.5 py-0.5 rounded">10.25</span>
+              <span class="text-text-sub">➔</span>
+              <span class="text-primary bg-primary-soft px-1.5 py-0.5 rounded">10.31</span>
+              <span class="text-text-sub font-mono">(6박)</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 13,
+        part: "2부: 데이터 탐색 & 필터링",
+        ko: "디바운스 실시간 검색",
+        en: "Debounced Search",
+        summary: "타이핑할 때마다 서버를 호출하지 않고, 입력이 멈춘 후 0.3초 뒤에 딱 한 번 검색을 실행하는 최적화 기법",
+        desc: "한 글자 칠 때마다 API를 호출하면 서버 과부하와 깜빡임이 발생합니다. 디바운스(Debounce)는 키 입력이 완전히 끝날 때까지 타이머를 초기화하여 마지막 1번만 깔끔하게 검색 결과를 가져옵니다.",
+        elements: ["타이머 리셋(300ms)", "로딩 스피너 인디케이터", "불필요한 API 요청 방지", "검색 취소 토큰"],
+        tip: "검색창 우측에 X 지우기 버튼과 로딩 중일 때 도는 미니 스피너를 함께 붙여주면 완성도가 훨씬 높아집니다.",
+        prompt: '"검색창에 입력이 멈추고 300ms 뒤에만 검색 API가 호출되도록 디바운스(Debounce) 로직과 로딩 인디케이터를 적용해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-44 bg-white border border-line rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-sm">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-text-sub"></i>
+                <span class="text-xs font-mono text-text-main">Vibe Cod...</span>
+              </div>
+              <div class="w-3.5 h-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 14,
+        part: "2부: 데이터 탐색 & 필터링",
+        ko: "가상 스크롤 리스트",
+        en: "Virtualized List (Virtual Scrolling)",
+        summary: "데이터가 10,000개가 넘어도 화면에 보이는 10개만 브라우저에 그려 메모리 렉을 없애는 렌더링 최적화",
+        desc: "수만 개의 행을 한 번에 DOM에 그리면 브라우저가 버벅이고 멈춥니다. 가상화(Virtualization)는 현재 사용자의 뷰포트에 보이는 요소만 동적으로 그리고 나머지는 가상의 높이만 유지하여 10만 개의 데이터도 깃털처럼 가볍게 스크롤시킵니다.",
+        elements: ["보이는 영역만 렌더링", "컨테이너 높이 계산", "스크롤 오프셋 감지", "초고속 렌더링"],
+        tip: "React에서는 @tanstack/react-virtual 라이브러리를 사용해달라고 AI에게 요청하면 가장 안정적입니다.",
+        prompt: '"수천 건의 로그 목록을 렉 없이 스크롤할 수 있도록 보이는 영역만 렌더링하는 가상 스크롤(Virtualized List)을 적용해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col justify-center items-center p-2 relative overflow-hidden font-mono text-[10px]">
+            <div class="w-44 bg-white border border-line rounded p-1 mb-1 shadow-sm text-text-sub"># Row 1042: Active User</div>
+            <div class="w-44 bg-primary-soft text-primary font-bold border border-primary/30 rounded p-1 mb-1 shadow-sm"># Row 1043: [RENDERED]</div>
+            <div class="w-44 bg-white border border-line rounded p-1 shadow-sm text-text-sub"># Row 1044: Completed</div>
+          </div>
+        `
+      },
+      {
+        id: 15,
+        part: "2부: 데이터 탐색 & 필터링",
+        ko: "데이터 테이블 정렬 & 헤더 고정",
+        en: "Data Table Sorting & Sticky Header",
+        summary: "표의 열 제목(이름, 날짜, 금액)을 누르면 오름차순/내림차순으로 즉시 정렬되고 스크롤 시 헤더가 고정되는 표",
+        desc: "B2B 어드민과 대시보드의 심장입니다. 헤더를 클릭할 때마다 화살표 아이콘(▲/▼)이 바뀌며 정렬되고, 표를 아래로 길게 내려도 열 제목 줄이 상단에 딱 붙어(Sticky) 어떤 데이터인지 알기 쉽게 유지됩니다.",
+        elements: ["열별 정렬(Sort Asc/Desc)", "헤더 상단 고정(Sticky)", "줄무늬 배경(Zebra)", "호버 행 하이라이트"],
+        tip: "테이블 전체 가로 폭이 좁은 모바일에서는 가로 스크롤(overflow-x-auto)과 함께 첫 번째 열(이름)을 좌측에 고정(Sticky Column)해달라고 하세요.",
+        prompt: '"데이터 테이블의 열 제목을 클릭하면 오름차순/내림차순 정렬되고, 아래로 스크롤해도 헤더 줄이 상단에 고정되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line p-2 flex flex-col justify-center items-center relative overflow-hidden">
+            <div class="w-44 bg-slate-200 rounded-t p-1 flex justify-between text-[10px] font-bold text-text-main">
+              <span>이름</span><span class="text-primary flex items-center">금액 ▲</span>
+            </div>
+            <div class="w-44 bg-white border border-t-0 border-line p-1 text-[10px] flex justify-between">
+              <span>홍길동</span><span class="font-mono">₩50,000</span>
+            </div>
+            <div class="w-44 bg-slate-50 border border-t-0 border-line rounded-b p-1 text-[10px] flex justify-between">
+              <span>김철수</span><span class="font-mono">₩120,000</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 16,
+        part: "2부: 데이터 탐색 & 필터링",
+        ko: "일괄 선택 액션 툴바",
+        en: "Bulk Action Toolbar",
+        summary: "체크박스로 여러 항목을 선택하는 순간 상단에 불쑥 나타나 일괄 삭제/이동/다운로드를 돕는 바",
+        desc: "평소에는 숨겨져 있다가 테이블이나 카드 목록에서 체크박스를 1개 이상 체크하면 화면 상단에 플로팅 툴바가 스르륵 슬라이드되어 나타납니다. '3개 선택됨 [일괄 삭제] [상태 변경] [선택 해제]'를 제공합니다.",
+        elements: ["전체 선택/개별 선택", "선택 개수 카운터", "일괄 처리 액션 버튼", "스무스 등장 트랜지션"],
+        tip: "전체 선택 체크박스는 전체가 다 선택되지 않고 일부만 선택되었을 때 '가로선(-)' 모양(indeterminate 상태)이 되도록 요청하세요.",
+        prompt: '"체크박스로 항목을 선택하면 상단에 선택 개수와 일괄 삭제 버튼이 포함된 일괄 선택 액션 툴바(Bulk Action Bar)가 뜨게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-48 bg-slate-900 text-white rounded-xl px-3 py-1.5 flex items-center justify-between shadow-lg text-[10px] font-bold">
+              <span>3개 항목 선택됨</span>
+              <button class="px-2 py-0.5 rounded bg-rose-600 text-white hover:bg-rose-700">일괄 삭제</button>
+            </div>
+          </div>
+        `
+      },
+
+      // 3부: 피드백 & 상태 전달 (8가지)
+      {
+        id: 17,
+        part: "3부: 피드백 & 상태 전달",
+        ko: "빈 화면 안내 뷰",
+        en: "Empty State (Zero Data View)",
+        summary: "검색 결과가 없거나 데이터가 비어 있을 때 썰렁한 흰 화면 대신 친절한 일러스트와 행동 버튼을 띄우는 UX",
+        desc: "처음 가입했거나 필터 조건에 맞는 데이터가 0건일 때 '데이터 없음' 한 줄만 덩그러니 있으면 사용자는 고장 났다고 생각합니다. 귀여운 아이콘과 함께 '아직 등록된 프로젝트가 없습니다. 첫 프로젝트를 생성해보세요!' 같은 CTA 버튼을 배치합니다.",
+        elements: ["친근한 아이콘/일러스트", "명확한 상황 설명", "다음 행동 유도 CTA 버튼", "필터 초기화 버튼"],
+        tip: "단순 안내 텍스트뿐만 아니라, [새로 만들기] 또는 [검색어 초기화] 버튼을 반드시 함께 넣어야 사용자가 다음 길을 찾습니다.",
+        prompt: '"목록 데이터가 비어 있거나 검색 결과가 0건일 때 귀여운 아이콘과 첫 등록 CTA 버튼이 있는 빈 화면(Empty State)을 보여줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-2 relative overflow-hidden text-center">
+            <i data-lucide="inbox" class="w-5 h-5 text-text-sub mb-1"></i>
+            <span class="text-[10px] font-bold text-text-main">검색 결과가 없습니다</span>
+            <span class="text-[9px] text-primary underline mt-0.5 cursor-pointer">필터 전체 초기화</span>
+          </div>
+        `
+      },
+      {
+        id: 18,
+        part: "3부: 피드백 & 상태 전달",
+        ko: "낙관적 업데이트",
+        en: "Optimistic UI",
+        summary: "서버 응답을 기다리지 않고 좋아요 하트나 댓글을 화면에 0.01초 만에 먼저 반영하는 초고속 체감 UX",
+        desc: "인스타그램이나 트위터에서 '좋아요'를 누르면 서버가 저장하기도 전에 하트가 즉시 빨갛게 채워집니다. 서버 통신 시간을 유저에게 숨겨 앱이 빛의 속도로 반응한다고 느끼게 만들며, 만약 서버 오류 시 원래대로 롤백(Rollback)합니다.",
+        elements: ["즉각적인 UI 상태 반영", "백그라운드 비동기 통신", "실패 시 자동 롤백", "네이티브 앱급 체감 속도"],
+        tip: "React Query의 onMutate와 onError를 이용해 에러 발생 시 이전 캐시 데이터로 되돌리는 롤백 코드를 꼭 요청하세요.",
+        prompt: '"좋아요 버튼을 누르면 서버 응답을 기다리지 않고 화면에 즉시 빨간 하트가 반영되는 낙관적 업데이트(Optimistic UI)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="flex items-center gap-2 bg-white border border-line px-3 py-1.5 rounded-xl shadow-sm">
+              <i data-lucide="heart" class="w-4 h-4 text-rose-500 fill-rose-500 scale-110 transition-transform"></i>
+              <span class="text-xs font-bold text-rose-600">좋아요 +1 (즉시 반영)</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 19,
+        part: "3부: 피드백 & 상태 전달",
+        ko: "실행 취소 스낵바",
+        en: "Undo / Redo Toast Banner",
+        summary: "항목을 삭제했을 때 '정말 삭제하시겠습니까?' 귀찮게 묻지 않고 일단 지운 뒤 5초간 '실행 취소'를 주는 UX",
+        desc: "구글 지메일의 시그니처 패턴입니다. 삭제할 때마다 매번 확인 팝업을 띄우면 피로도가 심합니다. 즉시 삭제 처리하되 화면 하단에 '메일이 삭제되었습니다. [실행 취소]' 스낵바를 5초간 띄워 실수했을 때만 되살리게 합니다.",
+        elements: ["확인 팝업 생략", "일정 시간 카운트다운", "원클릭 복원(Undo)", "타이머 자동 만료"],
+        tip: "안전하면서도 유저의 작업 흐름을 끊지 않는 현대 웹 UX의 정석입니다.",
+        prompt: '"항목 삭제 시 확인 팝업 대신 하단에 5초 동안 머무는 [실행 취소(Undo)] 토스트 알림을 띄우고 취소 누르면 복구되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-48 bg-slate-900 text-white rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-lg text-[10px]">
+              <span>삭제 완료</span>
+              <button class="text-amber-400 font-bold hover:underline flex items-center gap-0.5">
+                <i data-lucide="rotate-ccw" class="w-2.5 h-2.5"></i> 실행취소
+              </button>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 20,
+        part: "3부: 피드백 & 상태 전달",
+        ko: "당겨서 새로고침",
+        en: "Pull-to-Refresh",
+        summary: "모바일 화면 최상단에서 손가락으로 아래로 쭈욱 잡아당기면 회전 스피너가 돌며 데이터를 갱신하는 모션",
+        desc: "트위터나 당근마켓처럼 화면을 아래로 당겼다 놓으면 최신 피드를 다시 불러옵니다. 당기는 거리에 따라 회전 화살표가 차오르고, 임계치를 넘기면 스피너로 바뀌며 새로운 데이터를 페치합니다.",
+        elements: ["터치 드래그 거리 감지", "탄성 저항감(Resistance)", "회전 스피너 전환", "비동기 데이터 리로드"],
+        tip: "PWA나 모바일 웹앱을 만들 때 터치 제스처로 새로고침할 수 있게 해달라고 요청하세요.",
+        prompt: '"모바일 뷰에서 화면 맨 위를 아래로 쓸어내리면 스피너가 돌며 데이터를 새로고침하는 풀투리프레시(Pull-to-Refresh)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <div class="w-6 h-6 rounded-full bg-white border border-line flex items-center justify-center shadow-md animate-bounce mb-1">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-primary"></i>
+            </div>
+            <span class="text-[9px] font-bold text-text-sub">놓으면 새로고침</span>
+          </div>
+        `
+      },
+      {
+        id: 21,
+        part: "3부: 피드백 & 상태 전달",
+        ko: "선형/원형 진행률 인디케이터",
+        en: "Progress Step Bar (Linear & Circular)",
+        summary: "업로드나 퀴즈 풀이 등 현재 작업의 달성도를 퍼센트와 함께 매끄러운 바/원형으로 보여주는 피드백",
+        desc: "사용자가 전체 여정 중 어디까지 왔는지 한눈에 보여주어 불안감을 해소합니다. 숫자가 바뀔 때 막대가 뚝뚝 끊기지 않고 부드러운 트랜지션(Transition width 0.3s)으로 차오릅니다.",
+        elements: ["퍼센트(%) 라벨", "부드러운 너비 트랜지션", "목표치 달성 색상 변화", "원형/선형 게이지"],
+        tip: "프로그레스 바 위에 '10개 중 7개 완료'처럼 정량적 텍스트를 함께 적어주면 유저가 끝이 언제인지 명확히 알 수 있습니다.",
+        prompt: '"파일 업로드나 단계 진행 시 부드러운 애니메이션으로 차오르는 선형 프로그레스 바(Progress Bar)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-3 relative overflow-hidden">
+            <div class="flex justify-between w-44 text-[10px] font-bold text-text-sub mb-1">
+              <span>진행률</span><span class="text-primary font-mono">75%</span>
+            </div>
+            <div class="w-44 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="w-3/4 h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-500"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 22,
+        part: "3부: 피드백 & 상태 전달",
+        ko: "에러 바운더리 복구 뷰",
+        en: "Error Boundary & Fallback UI",
+        summary: "특정 컴포넌트에서 에러가 터져도 전체 앱이 하얗게 뻗지 않고 해당 박스만 '다시 시도' 버튼을 띄우는 안전장치",
+        desc: "API 오류나 자바스크립트 버그가 발생했을 때 화면 전체가 흰색(White Screen of Death)으로 뻗는 치명적 사고를 막아줍니다. 오류가 난 영역만 예쁜 경고 박스로 감싸고 [새로고침 없이 이 컴포넌트만 다시 시도] 버튼을 줍니다.",
+        elements: ["React ErrorBoundary", "화면 흰색 뻗음 방지", "단일 컴포넌트 격리", "재시도(Retry) 액션"],
+        tip: "모든 프로덕션 앱의 필수 방어벽입니다. AI에게 'React Error Boundary로 메인 영역을 감싸달라'고 꼭 말하세요.",
+        prompt: '"데이터 페칭 실패 시 화면 전체가 뻗지 않고 해당 영역만 친절한 에러 문구와 [다시 시도] 버튼을 띄우는 에러 바운더리를 적용해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-2 relative overflow-hidden text-center">
+            <div class="w-44 bg-rose-50 border border-rose-200 rounded-lg p-2">
+              <span class="text-[10px] font-bold text-rose-700 block">데이터를 불러오지 못했습니다</span>
+              <button class="mt-1 px-2 py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold">다시 시도</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 23,
+        part: "3부: 피드백 & 상태 전달",
+        ko: "스켈레톤 펄스 플레이스홀더",
+        en: "Shimmer / Pulsing Placeholder",
+        summary: "데이터가 오는 동안 빈 회색 박스 위로 은은한 광택 빛이 지나가며 기대감을 주는 현대식 로딩",
+        desc: "빙글빙글 도는 스피너보다 체감 대기 시간을 30% 이상 단축시키는 현대 UI의 표준 로딩입니다. 실제 텍스트 줄, 프로필 원형, 썸네일 카드의 모양대로 연회색 박스를 배치하고 쉬머(Shimmer) 빛줄기를 무한 순환시킵니다.",
+        elements: ["실제 레이아웃 실루엣", "은은한 펄스/쉬머 애니메이션", "콘텐츠 자연스러운 크로스페이드", "체감 속도 단축"],
+        tip: "Tailwind CSS의 animate-pulse 클래스를 박스에 붙여주면 한 줄로 즉시 구현됩니다.",
+        prompt: '"카드 목록 로딩 중에 실제 카드 모양의 회색 뼈대가 은은하게 깜빡이는 스켈레톤 로딩(Skeleton UI)을 띄워줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-44 bg-white border border-line rounded-lg p-2 space-y-1.5 shadow-sm">
+              <div class="w-10 h-2 bg-slate-200 rounded animate-pulse"></div>
+              <div class="w-32 h-2.5 bg-slate-200 rounded animate-pulse"></div>
+              <div class="w-20 h-2 bg-slate-100 rounded animate-pulse"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 24,
+        part: "3부: 피드백 & 상태 전달",
+        ko: "오프라인 네트워크 배너",
+        en: "Network Offline Status Banner",
+        summary: "인터넷 연결이 끊기면 상단에 노란색/빨간색 경고 배너가 스르륵 내려와 연결 상태를 알리는 시스템 알림",
+        desc: "엘리베이터나 지하철에서 와이파이가 끊겼을 때 유저가 폼을 제출했다가 데이터가 날아가는 비극을 방지합니다. window.navigator.onLine 이벤트를 감지하여 인터넷이 끊기면 상단에 고정 배너를 띄우고, 재연결 시 초록색으로 바뀐 뒤 사라집니다.",
+        elements: ["온라인/오프라인 실시간 감지", "상단 스티키 슬라이드 배너", "자동 재연결 알림", "데이터 보존 가이드"],
+        tip: "오프라인 상태일 때는 결제나 제출 버튼을 비활성화(disabled)하여 실패 요청을 사전에 차단하세요.",
+        prompt: '"인터넷 연결이 끊기면 상단에 \'네트워크 연결이 끊겼습니다\' 배너가 내려오고 다시 연결되면 자동으로 사라지게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-48 bg-amber-500 text-white rounded-lg px-2.5 py-1.5 flex items-center justify-center gap-1.5 shadow-md text-[10px] font-bold">
+              <i data-lucide="wifi-off" class="w-3.5 h-3.5"></i>
+              <span>네트워크 오프라인 상태</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function renderCards() {
+      const container = document.getElementById('cardSectionsContainer');
+      const parts = [
+        { name: "1부: 스마트 입력 & 폼 컨트롤 (8가지)", range: [1, 8], color: "text-accent", bg: "bg-accent-soft", border: "border-accent/20", icon: "edit-3" },
+        { name: "2부: 데이터 탐색 & 필터링 (8가지)", range: [9, 16], color: "text-primary", bg: "bg-primary-soft", border: "border-primary/20", icon: "filter" },
+        { name: "3부: 피드백 & 상태 전달 (8가지)", range: [17, 24], color: "text-indigo-600", bg: "bg-indigo-50", border: "border-indigo-200", icon: "bell-ring" }
+      ];
+
+      let html = "";
+      parts.forEach(part => {
+        const termsInPart = formTerms.filter(t => t.id >= part.range[0] && t.id <= part.range[1]);
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="p-1.5 rounded-xl ${part.bg} ${part.color} border ${part.border}">
+                <i data-lucide="${part.icon}" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-lg font-black text-text-main">${part.name}</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${termsInPart.map(term => `
+                <div class="term-card bg-white border border-line rounded-2xl p-4 shadow-card hover:shadow-card-hover hover:border-primary/40 cursor-pointer space-y-3 relative group" id="term-card-${term.id}" onclick="selectTerm(${term.id})">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1">
+                      <span class="w-5 h-5 rounded-md bg-surface-soft border border-line flex items-center justify-center text-[10px] font-black text-text-main">${term.id}</span>
+                      #${term.id}
+                    </span>
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${part.bg} ${part.color}">
+                      상세보기
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-black text-text-main group-hover:text-primary transition-colors flex items-center justify-between">
+                      ${term.ko}
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-text-sub opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </h4>
+                    <p class="text-[11px] font-mono text-text-sub truncate">${term.en}</p>
+                  </div>
+                  ${term.animHtml}
+                  <p class="text-xs text-text-body line-clamp-2 leading-relaxed">
+                    ${term.summary}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      });
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    let currentSelectedId = 1;
+    function selectTerm(id, shouldScroll = false) {
+      const term = formTerms.find(t => t.id === id);
+      if (!term) return;
+
+      currentSelectedId = id;
+      document.getElementById('detailBadgeCat').textContent = term.part;
+      document.getElementById('detailIdBadge').innerHTML = `<i class="w-3.5 h-3.5 text-accent" data-lucide="check-square"></i> 항목 #${term.id}`;
+      document.getElementById('detailTitleKo').textContent = term.ko;
+      document.getElementById('detailTitleEn').textContent = `(${term.en})`;
+      document.getElementById('detailSummary').textContent = term.summary;
+      document.getElementById('detailDescription').textContent = term.desc;
+      document.getElementById('detailTipText').textContent = term.tip;
+      document.getElementById('detailPromptBox').textContent = term.prompt;
+
+      const chipsContainer = document.getElementById('detailElementsContainer');
+      chipsContainer.innerHTML = term.elements.map(el => `
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-surface-soft border border-line text-text-main">
+          ${el}
+        </span>
+      `).join('');
+
+      document.getElementById('termSelectDropdown').value = id.toString();
+      document.querySelectorAll('.term-card').forEach(c => c.classList.remove('card-highlight-active'));
+      const activeCard = document.getElementById(`term-card-${id}`);
+      if (activeCard) {
+        activeCard.classList.add('card-highlight-active');
+        if (shouldScroll) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function onSelectTermFromDropdown(val) {
+      if (!val) return;
+      selectTerm(parseInt(val), true);
+    }
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      formTerms.forEach(term => {
+        const card = document.getElementById(`term-card-${term.id}`);
+        if (!card) return;
+        const match = term.ko.toLowerCase().includes(q) || 
+                      term.en.toLowerCase().includes(q) || 
+                      term.summary.toLowerCase().includes(q) ||
+                      term.desc.toLowerCase().includes(q);
+        if (match || !q) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    let isBriefingExpanded = true;
+    function toggleBriefingHeight() {
+      const area = document.getElementById('briefingExpandableArea');
+      const text = document.getElementById('toggleBriefingText');
+      const icon = document.getElementById('toggleBriefingIcon');
+
+      isBriefingExpanded = !isBriefingExpanded;
+      if (isBriefingExpanded) {
+        area.classList.remove('hidden');
+        text.textContent = '간략히 보기';
+        icon.classList.remove('rotate-180');
+      } else {
+        area.classList.add('hidden');
+        text.textContent = '자세히 보기';
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    function copyCurrentPrompt() {
+      const promptText = document.getElementById('detailPromptBox').textContent.trim();
+      navigator.clipboard.writeText(promptText).then(() => {
+        const btn = document.getElementById('btnCopyPrompt');
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i class="w-3 h-3 text-emerald-600" data-lucide="check"></i> 복사 완료!`;
+        btn.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+          lucide.createIcons();
+        }, 2000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      selectTerm(1);
+    });
+  </script>
+</body>
+</html>

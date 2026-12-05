@@ -1,0 +1,792 @@
+{
+  "The Coding Sloth": {
+    "info": {
+      "name": "The Coding Sloth",
+      "url": "https://www.youtube.com/channel/UCxVPH8W2ayMey1-b0SY8rBQ/videos",
+      "country": "해외"
+    },
+    "videos": [
+      {
+        "id": "8AKLeCEXGp0",
+        "title": "Using My Programming Skills to become THE BEST FARMER",
+        "url": "https://www.youtube.com/watch?v=8AKLeCEXGp0",
+        "view_count": 369000,
+        "duration": 2015
+      },
+      {
+        "id": "szkVpJeb024",
+        "title": "AI Agents Are Finally Easy to Use",
+        "url": "https://www.youtube.com/watch?v=szkVpJeb024",
+        "view_count": 68000,
+        "duration": 784
+      },
+      {
+        "id": "YAsxyoTWFDA",
+        "title": "I Have Spent 1000+ Hours With Claude Code. This Is What I Learned",
+        "url": "https://www.youtube.com/watch?v=YAsxyoTWFDA",
+        "view_count": 1300000,
+        "duration": 1351
+      },
+      {
+        "id": "2ERbh7amtNQ",
+        "title": "Using My Programming Skills To DESTROY Duolingo",
+        "url": "https://www.youtube.com/watch?v=2ERbh7amtNQ",
+        "view_count": 81000,
+        "duration": 949
+      },
+      {
+        "id": "tjW_5ZAttGo",
+        "title": "5 Ways to Get Disgustingly Rich As A Programmer",
+        "url": "https://www.youtube.com/watch?v=tjW_5ZAttGo",
+        "view_count": 556000,
+        "duration": 902
+      },
+      {
+        "id": "91B_v-wOaws",
+        "title": "I Have Spent 500+ Hours Programming With AI. This Is what I learned",
+        "url": "https://www.youtube.com/watch?v=91B_v-wOaws",
+        "view_count": 818000,
+        "duration": 818
+      },
+      {
+        "id": "Fuzvl32N6sg",
+        "title": "The Smart Way To Program Projects",
+        "url": "https://www.youtube.com/watch?v=Fuzvl32N6sg",
+        "view_count": 40000,
+        "duration": 499
+      },
+      {
+        "id": "lD3Z3d9zEP8",
+        "title": "The Weirdest Programming Languages Ever Created",
+        "url": "https://www.youtube.com/watch?v=lD3Z3d9zEP8",
+        "view_count": 63000,
+        "duration": 789
+      },
+      {
+        "id": "-Nf3dvj0498",
+        "title": "The Database Tool Every Programmer Needs",
+        "url": "https://www.youtube.com/watch?v=-Nf3dvj0498",
+        "view_count": 20000,
+        "duration": 673
+      },
+      {
+        "id": "V1EeXcqnGec",
+        "title": "AI Makes Programming 100x More Fun",
+        "url": "https://www.youtube.com/watch?v=V1EeXcqnGec",
+        "view_count": 71000,
+        "duration": 686
+      }
+    ]
+  },
+  "Jack Roberts": {
+    "info": {
+      "name": "Jack Roberts",
+      "url": "https://www.youtube.com/channel/UCxVxcTULO9cFU6SB9qVaisQ/videos",
+      "country": "해외"
+    },
+    "videos": [
+      {
+        "id": "V7qaWI_1uPA",
+        "title": "I Tested Google’s “Claude Killer”… Here’s What Happened.",
+        "url": "https://www.youtube.com/watch?v=V7qaWI_1uPA",
+        "view_count": 22000,
+        "duration": 1614
+      },
+      {
+        "id": "UE9rL6S8Je0",
+        "title": "9 Free Repos So Good They Feel Illegal (Claude)",
+        "url": "https://www.youtube.com/watch?v=UE9rL6S8Je0",
+        "view_count": 50000,
+        "duration": 1850
+      },
+      {
+        "id": "XG_YFyGLsXE",
+        "title": "I Tested Astra 6.2 vs Fable 5.2 (Not Even Close)",
+        "url": "https://www.youtube.com/watch?v=XG_YFyGLsXE",
+        "view_count": 37000,
+        "duration": 1795
+      },
+      {
+        "id": "FbiOr73tRPk",
+        "title": "Uncensored AI Feels Illegal... Use it Whilst You Can",
+        "url": "https://www.youtube.com/watch?v=FbiOr73tRPk",
+        "view_count": 168000,
+        "duration": 1590
+      },
+      {
+        "id": "q6zgI-BQ5Uw",
+        "title": "Claude Fable 5.2 is Insane... These are the 9 HUGE Use Cases",
+        "url": "https://www.youtube.com/watch?v=q6zgI-BQ5Uw",
+        "view_count": 71000,
+        "duration": 1439
+      },
+      {
+        "id": "bfU8R9m5KHw",
+        "title": "I Tested Fable 5.2 vs Opus 5.5 on 7 Real Tasks",
+        "url": "https://www.youtube.com/watch?v=bfU8R9m5KHw",
+        "view_count": 41000,
+        "duration": 1640
+      },
+      {
+        "id": "7msvr1GuH5c",
+        "title": "Anthropic Just Dropped Claude Office 2.0 (Master it in 13 mins)",
+        "url": "https://www.youtube.com/watch?v=7msvr1GuH5c",
+        "view_count": 25000,
+        "duration": 831
+      },
+      {
+        "id": "bc7QaDmLmoA",
+        "title": "I Tested Uncensored AI... It Should Probably Be Illegal…",
+        "url": "https://www.youtube.com/watch?v=bc7QaDmLmoA",
+        "view_count": 564000,
+        "duration": 1363
+      },
+      {
+        "id": "7kbDosV5qaU",
+        "title": "Anthropic Just Shipped Claude Office (Master it in 24 Minutes)",
+        "url": "https://www.youtube.com/watch?v=7kbDosV5qaU",
+        "view_count": 109000,
+        "duration": 1493
+      },
+      {
+        "id": "xjSzEzVC3vc",
+        "title": "Learn 95% of Claude in Under 25 Minutes (2027 Guide)",
+        "url": "https://www.youtube.com/watch?v=xjSzEzVC3vc",
+        "view_count": 66000,
+        "duration": 1442
+      }
+    ]
+  },
+  "민둥이 | 쉽게 배우는 AI": {
+    "info": {
+      "name": "민둥이 | 쉽게 배우는 AI",
+      "url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g/videos",
+      "country": "국내"
+    },
+    "videos": [
+      {
+        "id": "ueufjTur43U",
+        "title": "How Anthropic Validates AI Code | A Complete Guide",
+        "url": "https://www.youtube.com/watch?v=ueufjTur43U",
+        "view_count": 197,
+        "duration": 550
+      },
+      {
+        "id": "Opwh_dZYJJU",
+        "title": "Build professional brand sites with just one Claude chat (prompt included) | Fable 5.2 + Higgsfield",
+        "url": "https://www.youtube.com/watch?v=Opwh_dZYJJU",
+        "view_count": 547,
+        "duration": 493
+      },
+      {
+        "id": "TkOaKEM47lk",
+        "title": "The Real Way to Use Claude Code, Revealed by Its Creator Boris (Top 0.1%)",
+        "url": "https://www.youtube.com/watch?v=TkOaKEM47lk",
+        "view_count": 8200,
+        "duration": 665
+      },
+      {
+        "id": "DAbSrEIjaAo",
+        "title": "[Anthropic Official Guide] Opus 5.5 vs. Fable 5.2: Prompt Differences?",
+        "url": "https://www.youtube.com/watch?v=DAbSrEIjaAo",
+        "view_count": 4500,
+        "duration": 412
+      },
+      {
+        "id": "rNljE2lttm8",
+        "title": "AI Video Creation Has Moved Beyond Prompts—Now It's All About 3D Nodes (Dreamina × Claude)",
+        "url": "https://www.youtube.com/watch?v=rNljE2lttm8",
+        "view_count": 3400,
+        "duration": 518
+      },
+      {
+        "id": "aaTzeVps2XE",
+        "title": "37% Fewer Tokens but Double the Processing Time? A Complete Guide to Claude Code Mode",
+        "url": "https://www.youtube.com/watch?v=aaTzeVps2XE",
+        "view_count": 15000,
+        "duration": 383
+      },
+      {
+        "id": "uNcBXroizb4",
+        "title": "Even drama production has been automated… How far can we go with just one page of a script? | Hig...",
+        "url": "https://www.youtube.com/watch?v=uNcBXroizb4",
+        "view_count": 1300,
+        "duration": 655
+      },
+      {
+        "id": "t-QoVgOVPuA",
+        "title": "The Ultimate Guide to Git and GitHub You Must Know If You Use Claude or ChatGPT",
+        "url": "https://www.youtube.com/watch?v=t-QoVgOVPuA",
+        "view_count": 4100,
+        "duration": 535
+      },
+      {
+        "id": "oG6fMWGr0Ms",
+        "title": "Anyone Can Be a Shorts YouTuber Just by Talking to Claude | Vaivecoding Higgsfield Shorts Studio",
+        "url": "https://www.youtube.com/watch?v=oG6fMWGr0Ms",
+        "view_count": 2200,
+        "duration": 519
+      },
+      {
+        "id": "wD_KuqThn1g",
+        "title": "Turning Claude into a Pro Hacker... Today’s Top 16 GitHub Trending Projects (11/18)",
+        "url": "https://www.youtube.com/watch?v=wD_KuqThn1g",
+        "view_count": 20000,
+        "duration": 592
+      }
+    ]
+  },
+  "AI LABS": {
+    "info": {
+      "name": "AI LABS",
+      "url": "https://www.youtube.com/channel/UCelfWQr9sXVMTvBzviPGlFw/videos",
+      "country": "해외"
+    },
+    "videos": [
+      {
+        "id": "eFog2ttK95g",
+        "title": "How To Make Claude Motion Graphics Better Than 90% Of People",
+        "url": "https://www.youtube.com/watch?v=eFog2ttK95g",
+        "view_count": 16000,
+        "duration": 654
+      },
+      {
+        "id": "M2obvRkNHXw",
+        "title": "NVIDIA Just Released Something To Fix Claude Skills",
+        "url": "https://www.youtube.com/watch?v=M2obvRkNHXw",
+        "view_count": 21000,
+        "duration": 771
+      },
+      {
+        "id": "JhZB3spnuIY",
+        "title": "Google's New Way Of Using Claude Code Is Insane",
+        "url": "https://www.youtube.com/watch?v=JhZB3spnuIY",
+        "view_count": 63000,
+        "duration": 827
+      },
+      {
+        "id": "EFGvVCpW9zc",
+        "title": "Team Anthropic Released Their Own Way Of Using Claude Code",
+        "url": "https://www.youtube.com/watch?v=EFGvVCpW9zc",
+        "view_count": 77000,
+        "duration": 962
+      },
+      {
+        "id": "-bv2xKQzZio",
+        "title": "Creator Of The Best Design Skill Just Unveiled His AI Design Workflow",
+        "url": "https://www.youtube.com/watch?v=-bv2xKQzZio",
+        "view_count": 202000,
+        "duration": 921
+      },
+      {
+        "id": "6gT2sGrYgHk",
+        "title": "This Finally Cut Claude Code's Token Usage In Half",
+        "url": "https://www.youtube.com/watch?v=6gT2sGrYgHk",
+        "view_count": 26000,
+        "duration": 786
+      },
+      {
+        "id": "of628n5754g",
+        "title": "Head Of Design At X's New Claude Skill Is Insane",
+        "url": "https://www.youtube.com/watch?v=of628n5754g",
+        "view_count": 101000,
+        "duration": 736
+      },
+      {
+        "id": "3DklR44DHnM",
+        "title": "Deepseek Just Released The Greatest Claude Code Workflow Ever",
+        "url": "https://www.youtube.com/watch?v=3DklR44DHnM",
+        "view_count": 86000,
+        "duration": 856
+      },
+      {
+        "id": "oTWUyW_bR-g",
+        "title": "Insane GitHub Repos To Actually 10x Claude Video Editing",
+        "url": "https://www.youtube.com/watch?v=oTWUyW_bR-g",
+        "view_count": 154000,
+        "duration": 897
+      },
+      {
+        "id": "S49gppZl8H0",
+        "title": "Anthropic Just Released A New System For Using Claude Code",
+        "url": "https://www.youtube.com/watch?v=S49gppZl8H0",
+        "view_count": 73000,
+        "duration": 959
+      }
+    ]
+  },
+  "Nate Herk | AI Automation": {
+    "info": {
+      "name": "Nate Herk | AI Automation",
+      "url": "https://www.youtube.com/channel/UC2ojq-nuP8ceeHqiroeKhBA/videos",
+      "country": "해외"
+    },
+    "videos": [
+      {
+        "id": "O_-QoxNBDX0",
+        "title": "Claude Artifacts Just Got a Huge Upgrade",
+        "url": "https://www.youtube.com/watch?v=O_-QoxNBDX0",
+        "view_count": 10000,
+        "duration": 631
+      },
+      {
+        "id": "80fV5H-Wc_4",
+        "title": "Claude Code Just Silently Released a Cheaper Mode",
+        "url": "https://www.youtube.com/watch?v=80fV5H-Wc_4",
+        "view_count": 52000,
+        "duration": 425
+      },
+      {
+        "id": "RFfaZMSWG6w",
+        "title": "Jensen is back",
+        "url": "https://www.youtube.com/watch?v=RFfaZMSWG6w",
+        "view_count": 16000,
+        "duration": 421
+      },
+      {
+        "id": "TqsT28sRag8",
+        "title": "I Paid Claude $1, $10, $100, and $1,000 to Build a Video Game",
+        "url": "https://www.youtube.com/watch?v=TqsT28sRag8",
+        "view_count": 27000,
+        "duration": 513
+      },
+      {
+        "id": "sVrmhD99BJk",
+        "title": "30 Grok Bot Use Cases That Feel Like Cheating Life",
+        "url": "https://www.youtube.com/watch?v=sVrmhD99BJk",
+        "view_count": 49000,
+        "duration": 834
+      },
+      {
+        "id": "0RF9ml43ups",
+        "title": "Anthropic Engineer Explains: How to Stop Hitting Claude's Token Limit",
+        "url": "https://www.youtube.com/watch?v=0RF9ml43ups",
+        "view_count": 67000,
+        "duration": 729
+      },
+      {
+        "id": "NLNoZrzXrvU",
+        "title": "Google Is BACK (Gemini 4 Neon Tested)",
+        "url": "https://www.youtube.com/watch?v=NLNoZrzXrvU",
+        "view_count": 117000,
+        "duration": 554
+      },
+      {
+        "id": "Xt_pAY0Mg4Q",
+        "title": "Anthropic's IPO Clearly Explained in 7 Minutes",
+        "url": "https://www.youtube.com/watch?v=Xt_pAY0Mg4Q",
+        "view_count": 49000,
+        "duration": 430
+      },
+      {
+        "id": "ypvVi0oITFw",
+        "title": "How I’d Become a Forward Deployed Engineer in 2027 (no code)",
+        "url": "https://www.youtube.com/watch?v=ypvVi0oITFw",
+        "view_count": 57000,
+        "duration": 835
+      },
+      {
+        "id": "aaTqimE1J9w",
+        "title": "Instead of Playing GTA 6, Build a Clipping Factory (Full Guide)",
+        "url": "https://www.youtube.com/watch?v=aaTqimE1J9w",
+        "view_count": 49000,
+        "duration": 748
+      }
+    ]
+  },
+  "Beau Johnson": {
+    "info": {
+      "name": "Beau Johnson",
+      "url": "https://www.youtube.com/channel/UCNJPXT4sJaQWB2ZzWM4_zPA/videos",
+      "country": "해외"
+    },
+    "videos": [
+      {
+        "id": "sbd1v6rbfFg",
+        "title": "Inkling 2 Mini Is Fast. But Is It Any Good?",
+        "url": "https://www.youtube.com/watch?v=sbd1v6rbfFg",
+        "view_count": 345,
+        "duration": 918
+      },
+      {
+        "id": "iBGmb6o5H6o",
+        "title": "5 Free Tools That Double-Check Claude Code (Tested)",
+        "url": "https://www.youtube.com/watch?v=iBGmb6o5H6o",
+        "view_count": 743,
+        "duration": 721
+      },
+      {
+        "id": "UjPktCrs0iA",
+        "title": "How to Use Grok Bot Without Burning Your Usage",
+        "url": "https://www.youtube.com/watch?v=UjPktCrs0iA",
+        "view_count": 1300,
+        "duration": 841
+      },
+      {
+        "id": "i98rwMoUkYg",
+        "title": "Neon Is INSANE vs. Opus 5.5",
+        "url": "https://www.youtube.com/watch?v=i98rwMoUkYg",
+        "view_count": 21000,
+        "duration": 1249
+      },
+      {
+        "id": "0E_b626WuwI",
+        "title": "8,700 Stars in One Week: The GitHub Repos Blowing Up",
+        "url": "https://www.youtube.com/watch?v=0E_b626WuwI",
+        "view_count": 99000,
+        "duration": 821
+      },
+      {
+        "id": "VB6GLAuDOWE",
+        "title": "Claude Code's New Rules: Stop Doing These 5 Things",
+        "url": "https://www.youtube.com/watch?v=VB6GLAuDOWE",
+        "view_count": 656,
+        "duration": 871
+      },
+      {
+        "id": "wTKY2R4ji1w",
+        "title": "25 INSANE AI Releases This Week",
+        "url": "https://www.youtube.com/watch?v=wTKY2R4ji1w",
+        "view_count": 666,
+        "duration": 1276
+      },
+      {
+        "id": "WWVznzqo9v0",
+        "title": "An 89¢ Model Beat GPT-6.2 Astra and Fable 5.2",
+        "url": "https://www.youtube.com/watch?v=WWVznzqo9v0",
+        "view_count": 2900,
+        "duration": 1134
+      },
+      {
+        "id": "YR_EL8UXHDA",
+        "title": "4 Outages in 5 Days: Is This a Cyber War?",
+        "url": "https://www.youtube.com/watch?v=YR_EL8UXHDA",
+        "view_count": 361,
+        "duration": 501
+      },
+      {
+        "id": "SBjznnpDIH0",
+        "title": "How to Build a Landing Page That Doesn't Look Like AI SLOP",
+        "url": "https://www.youtube.com/watch?v=SBjznnpDIH0",
+        "view_count": 529,
+        "duration": 1138
+      }
+    ]
+  },
+  "Solostack": {
+    "info": {
+      "name": "Solostack",
+      "url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ/videos",
+      "country": "해외"
+    },
+    "videos": [
+      {
+        "id": "Y_pcloevhMc",
+        "title": "Google A2UI 1.0 Explained: A Common UI Standard for AI Agents, Plus a Hands-On Build",
+        "url": "https://www.youtube.com/watch?v=Y_pcloevhMc",
+        "view_count": 8900,
+        "duration": 469
+      },
+      {
+        "id": "t9KiK9GHacQ",
+        "title": "7 AI & Tech News Stories Overshadowed by the Riemann Hypothesis and Anthropic's IPO (11/16~11/22)",
+        "url": "https://www.youtube.com/watch?v=t9KiK9GHacQ",
+        "view_count": 567,
+        "duration": 515
+      },
+      {
+        "id": "haGcrlWOLmQ",
+        "title": "Riemann Hypothesis Solved? An Anthropic Mathematician and Claude's Proof, Explained Simply",
+        "url": "https://www.youtube.com/watch?v=haGcrlWOLmQ",
+        "view_count": 57000,
+        "duration": 671
+      },
+      {
+        "id": "ZZx6ZX_NqR4",
+        "title": "7 Claude Code Habits That Used to Be Right | Lydia Hallie (Anthropic) Talk Summary",
+        "url": "https://www.youtube.com/watch?v=ZZx6ZX_NqR4",
+        "view_count": 6900,
+        "duration": 516
+      },
+      {
+        "id": "BGi4R-Ov_9E",
+        "title": "Where Your Subscription API Credits Work: Top 5 Everyday Apps (Claude, OpenAI Keys)",
+        "url": "https://www.youtube.com/watch?v=BGi4R-Ov_9E",
+        "view_count": 6900,
+        "duration": 256
+      },
+      {
+        "id": "Ibv1YHgjeZk",
+        "title": "Gemini 4 Neon vs Claude Opus 5.5 vs GPT-6.2 Sol: we gave them the same 4 coding-built 3D tasks",
+        "url": "https://www.youtube.com/watch?v=Ibv1YHgjeZk",
+        "view_count": 10000,
+        "duration": 342
+      },
+      {
+        "id": "z6EDNyCYkh0",
+        "title": "GitHub Trending Top 10 This Week: Must-Know Open Source for Developers (Nov, Week 3)",
+        "url": "https://www.youtube.com/watch?v=z6EDNyCYkh0",
+        "view_count": 9700,
+        "duration": 653
+      },
+      {
+        "id": "cmPD1YS6OFE",
+        "title": "AI Coding Tools by Category: Top 3 by GitHub Stars Gained in the Last 30 Days (November)",
+        "url": "https://www.youtube.com/watch?v=cmPD1YS6OFE",
+        "view_count": 14000,
+        "duration": 777
+      },
+      {
+        "id": "r7lbucwoPmA",
+        "title": "7 stories buried under the week's big AI news: GitHub repo attack, Microsoft 365 outage, AI glasses",
+        "url": "https://www.youtube.com/watch?v=r7lbucwoPmA",
+        "view_count": 726,
+        "duration": 435
+      },
+      {
+        "id": "rdz6ly1ZYnA",
+        "title": "What Is WebGPU? Your Browser Runs AI on Your Own GPU, Tested Against Native Apps",
+        "url": "https://www.youtube.com/watch?v=rdz6ly1ZYnA",
+        "view_count": 11000,
+        "duration": 408
+      }
+    ]
+  },
+  "Corey Ganim": {
+    "info": {
+      "name": "Corey Ganim",
+      "url": "https://www.youtube.com/channel/UCLoqOC7mh3K8esgadBCJvOQ/videos",
+      "country": "해외"
+    },
+    "videos": [
+      {
+        "id": "RwnxBvT8h5w",
+        "title": "Close your first $1,000 AI consulting client before christmas (full guide)",
+        "url": "https://www.youtube.com/watch?v=RwnxBvT8h5w",
+        "view_count": 1800,
+        "duration": 936
+      },
+      {
+        "id": "aK8Rs6Jc6x4",
+        "title": "Give me 14 minutes, I'll show you how to make $1,000/hour with AI",
+        "url": "https://www.youtube.com/watch?v=aK8Rs6Jc6x4",
+        "view_count": 2000,
+        "duration": 900
+      },
+      {
+        "id": "n9JL_LYY13M",
+        "title": "is astra 6.2 better than fable 5.2? (the raw reality)",
+        "url": "https://www.youtube.com/watch?v=n9JL_LYY13M",
+        "view_count": 861,
+        "duration": 1295
+      },
+      {
+        "id": "tkTu5kBspVY",
+        "title": "3 github repos that print $$$ before 2027",
+        "url": "https://www.youtube.com/watch?v=tkTu5kBspVY",
+        "view_count": 18000,
+        "duration": 801
+      },
+      {
+        "id": "lgecc4KuTB0",
+        "title": "make f*ck you money with claude fable 5.2 + free github repos",
+        "url": "https://www.youtube.com/watch?v=lgecc4KuTB0",
+        "view_count": 50000,
+        "duration": 1540
+      },
+      {
+        "id": "I0fRBMEYp-A",
+        "title": "His vibe coded app hit $55K MRR in 109 days (full breakdown)",
+        "url": "https://www.youtube.com/watch?v=I0fRBMEYp-A",
+        "view_count": null,
+        "duration": 2648
+      },
+      {
+        "id": "eHljw6IG0sE",
+        "title": "I investigated 8 GitHub repos that print money",
+        "url": "https://www.youtube.com/watch?v=eHljw6IG0sE",
+        "view_count": 27000,
+        "duration": 1405
+      },
+      {
+        "id": "JhUDD9i1X3o",
+        "title": "Making $15k/month from AI consulting as a college student (full breakdown)",
+        "url": "https://www.youtube.com/watch?v=JhUDD9i1X3o",
+        "view_count": 7400,
+        "duration": 2229
+      },
+      {
+        "id": "MGaM162-0H8",
+        "title": "8 free github repos that make f*ck you money",
+        "url": "https://www.youtube.com/watch?v=MGaM162-0H8",
+        "view_count": 125000,
+        "duration": 1436
+      },
+      {
+        "id": "qOcJcZ-if1I",
+        "title": "10 ways grok bot can make you money (my exact setup)",
+        "url": "https://www.youtube.com/watch?v=qOcJcZ-if1I",
+        "view_count": 9500,
+        "duration": 1229
+      }
+    ]
+  },
+  "혼잡스": {
+    "info": {
+      "name": "혼잡스",
+      "url": "https://www.youtube.com/channel/UCidyOPC0asenYpq_Mgbfa0w/videos",
+      "country": "국내"
+    },
+    "videos": [
+      {
+        "id": "mq6umNDlKCg",
+        "title": "From Claude Free to Ultra, things that change every time the limit goes up (the way work changes)",
+        "url": "https://www.youtube.com/watch?v=mq6umNDlKCg",
+        "view_count": 3500,
+        "duration": 661
+      },
+      {
+        "id": "UetIMmOQpUE",
+        "title": "I Tried 10 AI-Only Channels: Here Is My Tier List",
+        "url": "https://www.youtube.com/watch?v=UetIMmOQpUE",
+        "view_count": 13000,
+        "duration": 851
+      },
+      {
+        "id": "SZXxfViXs7c",
+        "title": "From Low to Max: What Changes as Claude’s Effort Level Increases",
+        "url": "https://www.youtube.com/watch?v=SZXxfViXs7c",
+        "view_count": 20000,
+        "duration": 575
+      },
+      {
+        "id": "drS-prINFYo",
+        "title": "AI Video Comparison Table (Drama Edition) | Same Script, Tested on 8 Models",
+        "url": "https://www.youtube.com/watch?v=drS-prINFYo",
+        "view_count": 5800,
+        "duration": 856
+      },
+      {
+        "id": "FXmf7Du3564",
+        "title": "The Ultimate Claude Guide: Master Everything with This One Map (Latest Edition)",
+        "url": "https://www.youtube.com/watch?v=FXmf7Du3564",
+        "view_count": 316000,
+        "duration": 658
+      },
+      {
+        "id": "IB_qimXBu1k",
+        "title": "Give me 8 minutes. I’ll make you want a Mac mini (Monitor and dock setup included)",
+        "url": "https://www.youtube.com/watch?v=IB_qimXBu1k",
+        "view_count": 43000,
+        "duration": 509
+      },
+      {
+        "id": "X94AAMNAcAU",
+        "title": "HTML Part 5 | Completion and the Limits of HTML — YouTube · Favicon · Search Preview → So, CSS (F...",
+        "url": "https://www.youtube.com/watch?v=X94AAMNAcAU",
+        "view_count": null,
+        "duration": 333
+      },
+      {
+        "id": "GCfjGrEgDIA",
+        "title": "The Era of Exams Is Over | 3 Ways to Prepare for the AI Future",
+        "url": "https://www.youtube.com/watch?v=GCfjGrEgDIA",
+        "view_count": 39000,
+        "duration": 493
+      },
+      {
+        "id": "fYGRzlBAQlo",
+        "title": "Tier List of Hit Sites Built with VIBE Coding | Site Built in Just 8 Hours Earns 54 Million Won P...",
+        "url": "https://www.youtube.com/watch?v=fYGRzlBAQlo",
+        "view_count": 16000,
+        "duration": 547
+      },
+      {
+        "id": "S_sV9YW_I_U",
+        "title": "How to Seize Opportunities in the AI Era? A Timeline of Human Innovation to Learn From the Past",
+        "url": "https://www.youtube.com/watch?v=S_sV9YW_I_U",
+        "view_count": 8100,
+        "duration": 490
+      }
+    ]
+  },
+  "문외인 Layperson": {
+    "info": {
+      "name": "문외인 Layperson",
+      "url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw/videos",
+      "country": "국내"
+    },
+    "videos": [
+      {
+        "id": "U8paQYAp5y4",
+        "title": "Top 8 GitHub Open Source! Can AI Really Control Blender With No Mouse, Just Commands? #깃허브트렌딩 #오픈소스",
+        "url": "https://www.youtube.com/watch?v=U8paQYAp5y4",
+        "view_count": 7500,
+        "duration": 560
+      },
+      {
+        "id": "FzQkOtwPCKY",
+        "title": "GPT-6.2 Astra, Gemini 4 Carbon Price Cut, Fable 5.2 Retakes | AI news TOP 10, GitHub Trending TOP 5",
+        "url": "https://www.youtube.com/watch?v=FzQkOtwPCKY",
+        "view_count": 2500,
+        "duration": 840
+      },
+      {
+        "id": "KsgaPZuKLLo",
+        "title": "Did Claude Prove the Riemann Hypothesis? | What Is the Riemann Hypothesis??",
+        "url": "https://www.youtube.com/watch?v=KsgaPZuKLLo",
+        "view_count": 7800,
+        "duration": 680
+      },
+      {
+        "id": "QBqOoDP46Hw",
+        "title": "Anthropic Released New Claude Code Rules | Changes You Must Follow #ai",
+        "url": "https://www.youtube.com/watch?v=QBqOoDP46Hw",
+        "view_count": 7700,
+        "duration": 722
+      },
+      {
+        "id": "t62lbTD8FzU",
+        "title": "An insane feature! Claude 2.5 Code Mode: hit by token bombs? Turn it on right now! #클로드코드 #CodeMode",
+        "url": "https://www.youtube.com/watch?v=t62lbTD8FzU",
+        "view_count": 12000,
+        "duration": 550
+      },
+      {
+        "id": "TaKY7_aTeyg",
+        "title": "Claude as a Bug Hunter: Top 8 Open Source Selected for GitHub Trending, 83 Bug Skills #개발자 #AI",
+        "url": "https://www.youtube.com/watch?v=TaKY7_aTeyg",
+        "view_count": 10000,
+        "duration": 559
+      },
+      {
+        "id": "NKthbtMk9FM",
+        "title": "Monster! Gemini 4 Neon: 2.5x Faster, 25% Cheaper 8 Days After Carbon? Day 1 3D Results #제미나이4네온 #AI",
+        "url": "https://www.youtube.com/watch?v=NKthbtMk9FM",
+        "view_count": 20000,
+        "duration": 618
+      },
+      {
+        "id": "9mngM958lx0",
+        "title": "The Viral REA-Video Guide: Can You Really Recreate Any YouTube Video Shot by Shot? #인공지능 #영상제작",
+        "url": "https://www.youtube.com/watch?v=9mngM958lx0",
+        "view_count": 29000,
+        "duration": 508
+      },
+      {
+        "id": "jvHCrI8P-w4",
+        "title": "Top 8 GitHub Trending Open Source: It finds & patches vulnerabilities, what do devs do? #오픈소스 #개발자",
+        "url": "https://www.youtube.com/watch?v=jvHCrI8P-w4",
+        "view_count": 30000,
+        "duration": 557
+      },
+      {
+        "id": "ZDEwE2_lJcU",
+        "title": "31 Ways Claude Changes Your Life | How Power Users Actually Use Claude",
+        "url": "https://www.youtube.com/watch?v=ZDEwE2_lJcU",
+        "view_count": 26000,
+        "duration": 756
+      }
+    ]
+  }
+}

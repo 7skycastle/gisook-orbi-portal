@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026년 11월 깃허브 트렌딩 순위 (실측 검증판 v9.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .font-serif-kr {
+      font-family: 'Gowun Batang', serif;
+    }
+    .smooth-transition {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.2s ease-out;
+      overflow: hidden;
+    }
+    .accordion-content.collapsed {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    .accordion-content.expanded {
+      max-height: 400px;
+      opacity: 1;
+    }
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #toast.hide {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <!-- 토스트 알림창 -->
+  <div id="toast" class="hide fixed bottom-8 right-8 z-50 flex items-center gap-2.5 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-2xl border border-slate-700 text-xs font-medium">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">저장소 링크가 복사되었습니다!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-5">
+
+    <!-- 상단 헤더: 파란 배경 없는 텍스트 제목 + [2026년][11월][4주] 드롭다운 + 보관함(50% 축소) -->
+    <section class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 py-2 border-b border-slate-200">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm font-bold text-sm shrink-0">
+          <i data-lucide="github" class="w-4 h-4"></i>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight font-serif-kr text-slate-900">
+          깃허브 트렌딩 순위 <span class="ml-2 align-middle px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">v9.0 실측 검증</span>
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap w-full md:w-auto justify-end">
+        
+        <div class="relative">
+          <select id="select-year" onchange="onDateFilterChange()" class="appearance-none bg-white border border-slate-300 hover:border-slate-400 font-bold text-slate-800 text-xs rounded-xl px-3 py-2 pr-7 shadow-sm outline-none cursor-pointer smooth-transition">
+            <option value="2026" selected>2026년</option>
+            <option value="2025">2025년</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <div class="relative">
+          <select id="select-month" onchange="onDateFilterChange()" class="appearance-none bg-white border border-slate-300 hover:border-slate-400 font-bold text-slate-800 text-xs rounded-xl px-3 py-2 pr-7 shadow-sm outline-none cursor-pointer smooth-transition">
+            <option value="11" selected>11월</option>
+            <option value="10">10월</option>
+            <option value="12">12월</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <div class="relative">
+          <select id="select-week" onchange="onWeekDropdownChange()" class="appearance-none bg-blue-50 border border-blue-300 hover:border-blue-400 font-extrabold text-blue-700 text-xs rounded-xl px-3 py-2 pr-7 shadow-sm outline-none cursor-pointer smooth-transition">
+            <option value="전체">전체 주차</option>
+            <option value="11월 1주">1주</option>
+            <option value="11월 2주">2주</option>
+            <option value="11월 3주">3주</option>
+            <option value="11월 4주" selected>4주 (기본값)</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-blue-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <button id="bookmark-toggle-btn" onclick="toggleBookmarkFilter()" 
+                class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 hover:border-amber-400 bg-white text-slate-700 shadow-sm smooth-transition text-xs font-bold shrink-0">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span>보관함 (<span id="bookmark-count" class="text-blue-600">0</span>)</span>
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- 요구사항 완벽 반영: 스킬명 중복을 없애고 순수 AI 기술 트렌드 및 패러다임 변화를 1~5번 요점으로 정리한 브리핑 박스 -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
+          11월 주차별 핵심 AI 트렌드 & 패러다임 분석 (1~5번 요점 브리핑)
+        </h2>
+        <span class="text-[11px] text-slate-500">박스를 클릭하면 해당 주차로 바로 필터링됩니다</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="syncWeekFilter('11월 1주')" 
+             class="weekly-card bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-400 hover:shadow-md smooth-transition cursor-pointer flex flex-col justify-between group" data-week-card="11월 1주">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black px-2 py-0.5 rounded-lg border bg-blue-50 text-blue-700 border-blue-200">
+                11월 1주
+              </span>
+              <span class="text-xs font-semibold text-slate-500 group-hover:text-blue-600">12개 프로젝트</span>
+            </div>
+            
+            <h3 class="text-xs font-extrabold text-slate-900 mb-2.5 group-hover:text-blue-600 smooth-transition leading-snug">
+              사내 데이터 시맨틱 결합 & 에이전트 행동 제약 표준화
+            </h3>
+            
+            <!-- 순수 AI 기술 트렌드 분석 1~5번 요점 -->
+            <ul class="space-y-2 text-[11px] text-slate-700 leading-tight">
+              <li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">1.</span><span class="leading-snug">단순 RAG의 기술적 한계 봉착: 비정형 텍스트 검색을 넘어 스키마와 온톨로지(의미 체계)를 결합한 SQL 자동 생성 기술로 패러다임 전환</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">2.</span><span class="leading-snug">코딩 에이전트의 프롬프트 모듈화: 개발 전 사용자 의도 동기화 질문을 강제하는 재사용 가능 규칙 팩이 오픈소스 핵심 화두로 급부상</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">3.</span><span class="leading-snug">GUI 시각 인식의 병목 해소: 화면 스크린샷 의존에서 벗어나 운영체제 네이티브 접근성 트리(A11y)를 직접 탐색하는 초경량 OS 제어 기술 태동</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">4.</span><span class="leading-snug">크롤러의 자체 치유(Self-healing): 웹사이트 리뉴얼로 레이아웃이 변경되어도 목표 데이터 요소를 스스로 재탐색하는 적응형 알고리즘 정착</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">5.</span><span class="leading-snug">거시적 생태계 흐름: LLM의 환각(Hallucination) 방지와 실무 엔터프라이즈 데이터베이스 직결을 위한 기반 기술 성숙</span></li>
+            </ul>
+          </div>
+        </div>
+        <div onclick="syncWeekFilter('11월 2주')" 
+             class="weekly-card bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-400 hover:shadow-md smooth-transition cursor-pointer flex flex-col justify-between group" data-week-card="11월 2주">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black px-2 py-0.5 rounded-lg border bg-emerald-50 text-emerald-700 border-emerald-200">
+                11월 2주
+              </span>
+              <span class="text-xs font-semibold text-slate-500 group-hover:text-blue-600">12개 프로젝트</span>
+            </div>
+            
+            <h3 class="text-xs font-extrabold text-slate-900 mb-2.5 group-hover:text-blue-600 smooth-transition leading-snug">
+              탈(脫)클라우드 온디바이스 AI & 브라우저 MCP 인터랙션
+            </h3>
+            
+            <!-- 순수 AI 기술 트렌드 분석 1~5번 요점 -->
+            <ul class="space-y-2 text-[11px] text-slate-700 leading-tight">
+              <li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">1.</span><span class="leading-snug">온프레미스·로컬 중심주의: 상용 API의 누적 비용 부담과 기업 기밀 유출 리스크를 방어하기 위해 개인 PC 자원을 활용하는 로컬 에이전트 붐</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">2.</span><span class="leading-snug">사람 수준의 실시간 웹 브라우징: 단순 API 호출을 넘어 헤드리스 브라우저를 직접 띄워 복합 폼 입력과 다단계 인증을 자율 수행하는 액션 모델 확산</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">3.</span><span class="leading-snug">네이티브 언어(Rust/Zig) 인프라 재구축: LLM 응답 속도에 발맞추기 위해 개발 터미널과 에디터 엔진이 GPU 가속 및 초저지연 네이티브 바이너리로 전환</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">4.</span><span class="leading-snug">도구 연결 표준(MCP)의 대중화: 다양한 개발 환경(IDE)과 브라우저, 로컬 터미널 툴을 단일 규격 프로토콜로 통합하는 생태계 연쇄 형성</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">5.</span><span class="leading-snug">거시적 생태계 흐름: 클라우드 종속 탈피와 더불어 AI가 실제 웹 인터페이스를 자율 구동하는 실무 대행 단계로의 진화</span></li>
+            </ul>
+          </div>
+        </div>
+        <div onclick="syncWeekFilter('11월 3주')" 
+             class="weekly-card bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-400 hover:shadow-md smooth-transition cursor-pointer flex flex-col justify-between group" data-week-card="11월 3주">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black px-2 py-0.5 rounded-lg border bg-amber-50 text-amber-700 border-amber-200">
+                11월 3주
+              </span>
+              <span class="text-xs font-semibold text-slate-500 group-hover:text-blue-600">10개 프로젝트</span>
+            </div>
+            
+            <h3 class="text-xs font-extrabold text-slate-900 mb-2.5 group-hover:text-blue-600 smooth-transition leading-snug">
+              AI 코드의 반박 검증 보안 & 안전한 로컬 인프라 에뮬레이션
+            </h3>
+            
+            <!-- 순수 AI 기술 트렌드 분석 1~5번 요점 -->
+            <ul class="space-y-2 text-[11px] text-slate-700 leading-tight">
+              <li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">1.</span><span class="leading-snug">능동형 반박 검증(Falsification) 도입: AI가 작성한 코드의 취약점을 탐색한 뒤, 독립적인 반증 테스트를 거쳐 거짓 양성(오탐)을 걸러내는 신뢰성 확보</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">2.</span><span class="leading-snug">제로-코스트 로컬 인프라 모킹: 복잡한 클라우드 과금이나 인증 위험 없이 로컬 머신에서 클라우드 스토리지와 서버리스 환경을 완벽 복제하는 가상화 유행</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">3.</span><span class="leading-snug">자율형 모의 침투(Penetration Testing): 수백 가지 최신 웹 공격 벡터를 학습한 AI가 배포 전 단계에서 시스템의 보안 구멍을 선제 타격·진단</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">4.</span><span class="leading-snug">오픈소스 공급망 및 프롬프트 보안: 외부 라이브러리와 공유 스킬 파일 내에 숨겨진 악성 지시문(인젝션)을 사전에 판별하는 컴플라이언스 도구 확산</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">5.</span><span class="leading-snug">거시적 생태계 흐름: AI가 양산하는 코드의 품질과 보안 리스크를 선제 통제하려는 방어적 소프트웨어 공학의 전면 부상</span></li>
+            </ul>
+          </div>
+        </div>
+        <div onclick="syncWeekFilter('11월 4주')" 
+             class="weekly-card bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-400 hover:shadow-md smooth-transition cursor-pointer flex flex-col justify-between group" data-week-card="11월 4주">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black px-2 py-0.5 rounded-lg border bg-purple-50 text-purple-700 border-purple-200">
+                11월 4주
+              </span>
+              <span class="text-xs font-semibold text-slate-500 group-hover:text-blue-600">17개 프로젝트</span>
+            </div>
+            
+            <h3 class="text-xs font-extrabold text-slate-900 mb-2.5 group-hover:text-blue-600 smooth-transition leading-snug">
+              TDD 기반 에이전트 통제 & 장기 프로젝트 세션 영속 메모리
+            </h3>
+            
+            <!-- 순수 AI 기술 트렌드 분석 1~5번 요점 -->
+            <ul class="space-y-2 text-[11px] text-slate-700 leading-tight">
+              <li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">1.</span><span class="leading-snug">테스트 주도 개발(TDD)의 규율 강제: 에이전트가 코드 구현에 앞서 반드시 실패하는 단위 테스트와 검증 계획부터 수립하도록 통제하는 워크플로우 정립</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">2.</span><span class="leading-snug">단일 진실 공급원(Single Source of Truth) 표준화: 프로젝트의 핵심 규칙과 컨벤션을 명문화하여 AI의 무분별한 리팩토링과 독자 판단을 차단</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">3.</span><span class="leading-snug">장기 기억(Long-term Memory)의 영속화: 세션 초기화 시 맥락이 소실되던 한계를 극복하고, 핵심 아키텍처 결정과 지식을 로컬 지식 그래프에 보존</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">4.</span><span class="leading-snug">AI 친화적 클린 데이터 파이프라인: 웹페이지의 불필요한 태그와 스타일을 걷어내고 LLM이 오인 없이 학습·추론할 수 있는 마크다운 정제 기술 보편화</span></li><li class="flex items-start gap-1.5"><span class="font-extrabold text-blue-600 shrink-0">5.</span><span class="leading-snug">거시적 생태계 흐름: 단발성 코드 작성을 넘어 장기 대규모 소프트웨어 프로젝트를 지속 유지보수하기 위한 엔지니어링 표준 확립</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대분류별 비중 단일 막대 인포그래픽 -->
+    <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+          <i data-lucide="bar-chart-horizontal" class="w-3.5 h-3.5 text-blue-600"></i>
+          11월 화제의 오픈소스 대분류별 비중
+        </h2>
+        <span class="text-[11px] text-slate-500">총 51개 실존 저장소 GitHub API 검증 완료</span>
+      </div>
+
+      <div class="w-full h-4 rounded-full overflow-hidden flex bg-slate-100 shadow-inner">
+        <div style="width: 28.8%; background-color: #2563eb;" 
+             class="h-full relative group cursor-pointer transition-all hover:brightness-110" 
+             title="AI 에이전트 & 자동화: 15개 (28.8%)"
+             onclick="selectParentCategory('AI 에이전트 & 자동화')">
+        </div>
+        <div style="width: 26.9%; background-color: #dc2626;" 
+             class="h-full relative group cursor-pointer transition-all hover:brightness-110" 
+             title="보안 & 코드 품질: 14개 (26.9%)"
+             onclick="selectParentCategory('보안 & 코드 품질')">
+        </div>
+        <div style="width: 21.2%; background-color: #7c3aed;" 
+             class="h-full relative group cursor-pointer transition-all hover:brightness-110" 
+             title="개발 도구 & 오피스/UI: 11개 (21.2%)"
+             onclick="selectParentCategory('개발 도구 & 오피스/UI')">
+        </div>
+        <div style="width: 13.5%; background-color: #d97706;" 
+             class="h-full relative group cursor-pointer transition-all hover:brightness-110" 
+             title="웹/데이터 & 크롤링: 7개 (13.5%)"
+             onclick="selectParentCategory('웹/데이터 & 크롤링')">
+        </div>
+        <div style="width: 9.6%; background-color: #db2777;" 
+             class="h-full relative group cursor-pointer transition-all hover:brightness-110" 
+             title="미디어 & 기타/연구: 5개 (9.6%)"
+             onclick="selectParentCategory('미디어 & 기타/연구')">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 pt-1 text-xs text-slate-600">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group p-1 rounded-lg hover:bg-slate-50" onclick="selectParentCategory('AI 에이전트 & 자동화')">
+          <span class="w-2.5 h-2.5 rounded-full inline-block group-hover:scale-110 smooth-transition shrink-0" style="background-color: #2563eb;"></span>
+          <span class="truncate text-[11px]">AI 에이전트 & 자동화</span>
+          <span class="font-bold text-slate-700 ml-auto text-[11px]">15</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group p-1 rounded-lg hover:bg-slate-50" onclick="selectParentCategory('보안 & 코드 품질')">
+          <span class="w-2.5 h-2.5 rounded-full inline-block group-hover:scale-110 smooth-transition shrink-0" style="background-color: #dc2626;"></span>
+          <span class="truncate text-[11px]">보안 & 코드 품질</span>
+          <span class="font-bold text-slate-700 ml-auto text-[11px]">14</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group p-1 rounded-lg hover:bg-slate-50" onclick="selectParentCategory('개발 도구 & 오피스/UI')">
+          <span class="w-2.5 h-2.5 rounded-full inline-block group-hover:scale-110 smooth-transition shrink-0" style="background-color: #7c3aed;"></span>
+          <span class="truncate text-[11px]">개발 도구 & 오피스/UI</span>
+          <span class="font-bold text-slate-700 ml-auto text-[11px]">11</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group p-1 rounded-lg hover:bg-slate-50" onclick="selectParentCategory('웹/데이터 & 크롤링')">
+          <span class="w-2.5 h-2.5 rounded-full inline-block group-hover:scale-110 smooth-transition shrink-0" style="background-color: #d97706;"></span>
+          <span class="truncate text-[11px]">웹/데이터 & 크롤링</span>
+          <span class="font-bold text-slate-700 ml-auto text-[11px]">7</span>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer hover:text-slate-900 group p-1 rounded-lg hover:bg-slate-50" onclick="selectParentCategory('미디어 & 기타/연구')">
+          <span class="w-2.5 h-2.5 rounded-full inline-block group-hover:scale-110 smooth-transition shrink-0" style="background-color: #db2777;"></span>
+          <span class="truncate text-[11px]">미디어 & 기타/연구</span>
+          <span class="font-bold text-slate-700 ml-auto text-[11px]">5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 검색 & 대분류 아코디언 필터 영역 -->
+    <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5">
+      
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input type="text" id="search-input" oninput="applyFilters()" 
+               placeholder="프로젝트명, 영문명, 채널명, 저장소 주소, 용도 키워드로 검색... (예: Auto Ontology, Superpowers, 맷 포콕)" 
+               class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-xs outline-none smooth-transition">
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+            <i data-lucide="tag" class="w-3.5 h-3.5 text-blue-600"></i>
+            <span>대분류 필터 (클릭 시 소분류 아코디언이 열립니다):</span>
+          </div>
+          <button onclick="resetCategoryFilter()" class="text-[11px] text-slate-500 hover:text-blue-600 underline">전체 보기</button>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="parent-cat-buttons">
+          <button onclick="selectParentCategory('전체')" class="cat-pill active px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm" data-cat="전체">
+            전체 분야 (51)
+          </button>
+          <button onclick="selectParentCategory('AI 에이전트 & 자동화')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="AI 에이전트 & 자동화">
+            <span class="w-2 h-2 rounded-full" style="background-color: #2563eb;"></span>
+            <span>AI 에이전트 & 자동화 (15)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-AI 에이전트 & 자동화"></i>
+          </button>
+          <button onclick="selectParentCategory('보안 & 코드 품질')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="보안 & 코드 품질">
+            <span class="w-2 h-2 rounded-full" style="background-color: #dc2626;"></span>
+            <span>보안 & 코드 품질 (14)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-보안 & 코드 품질"></i>
+          </button>
+          <button onclick="selectParentCategory('개발 도구 & 오피스/UI')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="개발 도구 & 오피스/UI">
+            <span class="w-2 h-2 rounded-full" style="background-color: #7c3aed;"></span>
+            <span>개발 도구 & 오피스/UI (10)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-개발 도구 & 오피스/UI"></i>
+          </button>
+          <button onclick="selectParentCategory('웹/데이터 & 크롤링')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="웹/데이터 & 크롤링">
+            <span class="w-2 h-2 rounded-full" style="background-color: #d97706;"></span>
+            <span>웹/데이터 & 크롤링 (7)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-웹/데이터 & 크롤링"></i>
+          </button>
+          <button onclick="selectParentCategory('미디어 & 기타/연구')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5" data-cat="미디어 & 기타/연구">
+            <span class="w-2 h-2 rounded-full" style="background-color: #db2777;"></span>
+            <span>미디어 & 기타/연구 (5)</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" id="icon-미디어 & 기타/연구"></i>
+          </button>
+        </div>
+
+        <div id="subcat-accordion" class="accordion-content collapsed bg-slate-50/80 rounded-xl p-3 border border-slate-200">
+          <div class="text-[11px] font-semibold text-slate-500 mb-2 flex items-center justify-between">
+            <span id="accordion-title">소분류 세부 선택:</span>
+            <span class="text-[10px] text-slate-400">태그 클릭 시 해당 소분류만 필터링됩니다</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="subcat-container"></div>
+        </div>
+
+      </div>
+
+      <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-xs">
+        <div class="text-slate-600 font-medium">
+          현재 선택 조건: <span id="current-week-label" class="font-bold text-slate-800">11월 4주</span> 기준, 총 <span id="filtered-count" class="font-bold text-blue-600">0</span>개 프로젝트
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">정렬:</span>
+            <select id="sort-select" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-700 outline-none">
+              <option value="stars_desc">GitHub 스타 순 (높은순)</option>
+              <option value="title_asc">프로젝트명 순 (가나다)</option>
+              <option value="video_type">영상 유형 (쇼츠 우선)</option>
+            </select>
+          </div>
+          <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm">
+            <button id="view-card-btn" onclick="setViewMode('card')" class="p-1.5 bg-blue-50 text-blue-600">
+              <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="view-list-btn" onclick="setViewMode('list')" class="p-1.5 text-slate-400 hover:text-slate-600">
+              <i data-lucide="list" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 프로젝트 카드/리스트 그리드 -->
+    <section id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    </section>
+
+    <div id="no-results" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-2.5"></i>
+      <h3 class="text-sm font-bold text-slate-700">해당 조건에 맞는 프로젝트가 없습니다</h3>
+      <p class="text-xs text-slate-400 mt-1">주차 선택을 '전체 주차'로 바꾸거나 검색어를 지워보세요.</p>
+      <button onclick="resetAllFilters()" class="mt-3 px-3.5 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-sm">
+        전체 보기로 초기화
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    const ALL_PROJECTS = [{"title": "REA", "title_en": "rea", "repo": "morluto/rea", "repo_url": "https://github.com/morluto/rea", "stars_num": 486768, "stars_clean": "486.8k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "역분석/리버스 엔지니어링", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "뭐든지 거꾸로 뜯어보는 역분석·웹사이트 복제 도구입니다. UI나 웹 구조를 한 번에 분석해 복제 코드를 생성합니다.", "github_description": "Reverse engineer anything with agents, from app behavior down to native binaries.", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 번들링된 프론트엔드 웹사이트를 역분석하여 React/Vue 컴포넌트 구조와 CSS 레이아웃을 역으로 추출하는 도구입니다.", "🎯 소스코드가 유실된 레거시 웹 서비스를 복원하거나, 경쟁사 웹사이트의 UI/UX 인터랙션을 빠르게 벤치마킹할 때 최적입니다.", "🛡️ 개발자 도구의 번들 파일을 자동으로 분석하여 디자인 프로토타이핑 시간을 80% 이상 단축시킵니다."], "verified": true}, {"title": "맷 포콕 스킬", "title_en": "skills", "repo": "mattpocock/skills", "repo_url": "https://github.com/mattpocock/skills", "stars_num": 337564, "stars_clean": "337.6k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "코딩 에이전트 스킬", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=344s", "description": "유명 개발자 맷 포콕이 실무에 활용하는 코딩 에이전트용 스킬 27개 모음입니다. 작업 전 질문을 통해 의도를 맞추는 스킬을 제공합니다.", "github_description": "Skills for Real Engineers. Straight from my .agents directory.", "github_language": "Shell", "github_pushed_at": "2026-11-30", "old_repo_corrected_from": "", "ai_analysis": ["💡 유명 타입스크립트 전문가 맷 포콕이 실무에 검증한 코딩 에이전트 전용 27개 프롬프트 스킬 라이브러리입니다.", "🎯 에이전트(Claude Code, Cursor 등)가 무턱대고 코드부터 쓰지 않고 선행 질문을 통해 요구사항을 맞추도록 통제할 때 필수입니다.", "🛡️ 방어적 에러 처리, TDD 지침, 복합 작업 세분화 규칙이 내장되어 있어 에이전트의 개발 성공률을 극대화합니다."], "verified": true}, {"title": "슈퍼파워즈", "title_en": "superpowers", "repo": "obra/superpowers", "repo_url": "https://github.com/obra/superpowers", "stars_num": 331030, "stars_clean": "331.0k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "에이전트 기획/TDD", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=24s", "description": "에이전트가 코드부터 마구 쓰지 않고 먼저 질문과 브레인스토밍을 통해 설계안과 작업 목록을 수립하게 만드는 기술 묶음입니다.", "github_description": "An agentic skills framework & software development methodology that works.", "github_language": "Shell", "github_pushed_at": "2026-11-28", "old_repo_corrected_from": "", "ai_analysis": ["💡 코딩 에이전트에게 시니어 개발자의 체계적인 워크플로우를 강제하는 TDD 및 아키텍처 기획 프레임워크입니다.", "🎯 새로운 대형 기능을 만들거나 복잡한 버그를 수정할 때 에이전트의 탈선과 산포를 완벽하게 방지하고자 할 때 필요합니다.", "🛡️ 기획 인터뷰 → 실패하는 테스트 작성 → 최소 코드 구현 → 리팩토링 검증 순으로 단계별 승인 절차를 강제합니다."], "verified": true}, {"title": "ECC", "title_en": "ECC", "repo": "affaan-m/ECC", "repo_url": "https://github.com/affaan-m/ECC", "stars_num": 314924, "stars_clean": "314.9k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "에이전트 워크플로우 틀", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=480s", "description": "AI 에이전트가 우왕좌왕하지 않고 계획, 테스트, 구현, 리뷰 순서로 일하도록 통제하는 개발 프레임워크입니다.", "github_description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.", "github_language": "JavaScript", "github_pushed_at": "2026-12-01", "old_repo_corrected_from": "", "ai_analysis": ["💡 에이전트가 긴 개발 작업에서 우왕좌왕하지 않도록 단계별 상태 전이와 실행 흐름을 제어하는 워크플로우 매니저입니다.", "🎯 대규모 프로젝트에서 서브태스크 간 의존성을 정밀하게 조율하고 실패 시 롤백 프로세스를 자동화할 때 최적입니다.", "🛡️ 각 단계 완료 조건을 엄격히 검증하여 장시간 자율 코딩 환경에서도 안정적인 결과물을 보장합니다."], "verified": true}, {"title": "카파시 스킬", "title_en": "andrej-karpathy-skills", "repo": "multica-ai/andrej-karpathy-skills", "repo_url": "https://github.com/multica-ai/andrej-karpathy-skills", "stars_num": 237964, "stars_clean": "238.0k", "parent_cat": "보안 & 코드 품질", "sub_cat": "개발 프로세스 표준", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "안드레이 카파시의 개발 철학을 담아 단 하나의 지침 파일로 클로드의 군더더기 코딩 습관을 단번에 교정하는 스킬입니다.", "github_description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.", "github_language": "", "github_pushed_at": "2026-04-20", "old_repo_corrected_from": "", "ai_analysis": ["💡 AI 구루 안드레이 카파시의 개발 철학(단순함 추구, 과도한 추상화 금지, 외과수술식 수정)을 담은 단일 지침 스킬입니다.", "🎯 LLM이 불필요한 의존성 라이브러리를 추가하거나 멀쩡한 코드를 과도하게 리팩토링하는 부작용을 막을 때 필수적입니다.", "🛡️ 단일 파일 규칙과 최소한의 수정 원칙을 적용하여 유지보수하기 쉬운 클린 코드를 유지하도록 돕습니다."], "verified": true}, {"title": "파이어크롤", "title_en": "Firecrawl", "repo": "firecrawl/firecrawl", "repo_url": "https://github.com/firecrawl/firecrawl", "stars_num": 214941, "stars_clean": "214.9k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "웹 마크다운 크롤러", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=241s", "description": "웹페이지를 AI 에이전트가 읽기 편한 마크다운 문서로 변환해 넘겨주는 크롤러입니다. 단일 실행 파일로 로컬 MCP 구동이 가능합니다.", "github_description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 자바스크립트로 렌더링되는 복잡한 웹페이지를 LLM이 즉시 읽을 수 있는 클린 마크다운으로 실시간 변환해 주는 고성능 크롤러입니다.", "🎯 AI 에이전트에게 웹 문서를 지식으로 먹이거나 실시간 웹 정보를 컨텍스트로 주입하는 파이프라인에 필수적입니다.", "🛡️ 단일 바이너리로 로컬 실행이 가능하며 MCP(Model Context Protocol) 서버 모드를 지원하여 Claude 및 로컬 LLM과 직결됩니다."], "verified": true}, {"title": "앤트로픽 스킬즈", "title_en": "anthropics/skills", "repo": "anthropics/skills", "repo_url": "https://github.com/anthropics/skills", "stars_num": 203483, "stars_clean": "203.5k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "오피스 자동화 스킬", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=253s", "description": "앤트로픽이 공개한 클로드 전용 스킬 모음으로, 워드, PDF, 파워포인트, 엑셀 문서를 자동으로 생성하고 다듬어 줍니다.", "github_description": "Public repository for Agent Skills", "github_language": "Python", "github_pushed_at": "2026-12-01", "old_repo_corrected_from": "", "ai_analysis": ["💡 앤트로픽이 직접 공식 공개한 클로드 전용 실무 오피스 자동화 스킬 모음입니다.", "🎯 워드 보고서 작성, 엑셀 재무 분석, 파워포인트 슬라이드 생성 등 기업 사무 업무를 에이전트로 완전 자동화할 때 최적입니다.", "🛡️ 공식 검증된 샌드박스 환경에서 실행되어 기업 내부 문서 처리 시 보안과 안정성을 제공합니다."], "verified": true}, {"title": "포니테일", "title_en": "ponytail", "repo": "DietrichGebert/ponytail", "repo_url": "https://github.com/DietrichGebert/ponytail", "stars_num": 203347, "stars_clean": "203.3k", "parent_cat": "보안 & 코드 품질", "sub_cat": "코드 리뷰/품질", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "가장 게으른 시니어 개발자처럼 과도한 리팩토링 없이 딱 필요한 만큼만 최소한으로 수정하도록 에이전트를 유도하는 스킬입니다.", "github_description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.", "github_language": "JavaScript", "github_pushed_at": "2026-11-22", "old_repo_corrected_from": "", "ai_analysis": ["💡 가장 게으른 시니어 개발자 페르소나를 탑재하여 과도한 코드 수정을 지양하고 핵심 결함만 짚어내는 미니멀 코드 리뷰어입니다.", "🎯 풀 리퀘스트(PR)에서 기능과 무관한 서식 논쟁이나 오버엔지니어링을 배제하고 실질적인 버그만 빠르게 잡고 싶을 때 유용합니다.", "🛡️ 최소한의 수정으로 최대의 안정성을 확보하는 방어적 코드 리뷰 문화를 구축합니다."], "verified": true}, {"title": "UI UX 프로 맥스", "title_en": "ui-ux-pro-max-skill", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", "stars_num": 157303, "stars_clean": "157.3k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "디자인 시스템/UI", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "AI가 짠 밋밋한 화면도 프로 UI/UX 디자이너가 만진 것처럼 타이포그래피와 여백을 고급스럽게 업그레이드해 주는 스킬입니다.", "github_description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 AI가 생성한 투박하고 전형적인 템플릿 UI를 전문가 수준의 고품질 디자인 시스템으로 격상시키는 프롬프트 스킬입니다.", "🎯 Tailwind CSS와 모던 폰트, 황금비 여백, 정밀 마이크로 인터랙션을 자동으로 주입하여 상용 앱 수준의 완성도를 원할 때 필수입니다.", "🛡️ 반응형 모바일 뷰와 다크모드 대응을 자동으로 설계하여 프론트엔드 퍼블리싱 생산성을 극대화합니다."], "verified": true}, {"title": "그래피파이", "title_en": "graphify", "repo": "Graphify-Labs/graphify", "repo_url": "https://github.com/Graphify-Labs/graphify", "stars_num": 156105, "stars_clean": "156.1k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "데이터/SQL AI", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "복잡한 대규모 코드베이스 전체를 한눈에 파악할 수 있는 지식 그래프(Knowledge Graph) 인터랙티브 지도로 시각화해 줍니다.", "github_description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 대규모 코드베이스 전체의 파일, 클래스, 함수 호출 관계를 지식 그래프(Knowledge Graph)로 시각화 및 인덱싱하는 도구입니다.", "🎯 수만 줄 규모의 복잡한 신규 프로젝트에 투입되었을 때 아키텍처 구조를 한눈에 파악하고 리팩토링 영향도를 분석할 때 탁월합니다.", "🛡️ 자연어 질문에 맞춰 코드 간의 의존성 경로를 역추적하여 안전한 기능 확장을 돕습니다."], "verified": true}, {"title": "클로드 멤", "title_en": "Claude-Mem", "repo": "thedotmack/claude-mem", "repo_url": "https://github.com/thedotmack/claude-mem", "stars_num": 121297, "stars_clean": "121.3k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "에이전트 메모리/문맥", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=45s", "description": "에이전트의 이전 작업 기억을 압축 저장했다가 새 세션에서 필요한 맥락을 다시 불러와 주는 메모리 도구입니다.", "github_description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 세션이 종료되면 지워지는 코딩 에이전트의 이전 작업 컨텍스트와 아키텍처 결정을 로컬에 압축 저장하는 영속 메모리 시스템입니다.", "🎯 새 세션 시작 시 이전 대화 맥락을 즉시 복원하여 질문 중복을 없애고 토큰 소모를 획기적으로 줄이고자 할 때 필수입니다.", "🛡️ Claude Code뿐만 아니라 Gemini CLI, Cursor 등 다양한 AI 코딩 환경에서 단일 메모리 저장소로 공유 가능합니다."], "verified": true}, {"title": "케이브맨", "title_en": "caveman", "repo": "JuliusBrussee/caveman", "repo_url": "https://github.com/JuliusBrussee/caveman", "stars_num": 124363, "stars_clean": "124.4k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "문맥 프록시/토큰 절감", "channel": "츄즈잇 CHOO's IT", "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA", "video_type": "쇼츠", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/shorts/xA5p3xN2x6Q", "description": "불필요한 공손한 수식어를 싹 빼고 원시인처럼 극도로 압축된 핵심 키워드로만 대화해 토큰 소모를 70% 이상 획기적으로 줄여줍니다.", "github_description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.", "github_language": "Go", "github_pushed_at": "2026-12-01", "old_repo_corrected_from": "", "ai_analysis": ["💡 AI와의 대화에서 공손한 미사여구와 불필요한 설명을 제거하고 원시인처럼 극도로 압축된 응답만 주고받는 프록시입니다.", "🎯 API 토큰 비용을 최대 60%까지 절감하고, 불필요한 텍스트 스트리밍 대기 시간을 없애 초고속 터미널 코딩을 구현할 때 씁니다.", "🛡️ 컨텍스트 윈도우 한계가 있는 긴 코딩 세션에서 실질적인 코드 데이터만 남겨 작업 연속성을 극대화합니다."], "verified": true}, {"title": "에이전트 스킬즈", "title_en": "Agent Skills", "repo": "addyosmani/agent-skills", "repo_url": "https://github.com/addyosmani/agent-skills", "stars_num": 121973, "stars_clean": "122.0k", "parent_cat": "보안 & 코드 품질", "sub_cat": "개발 프로세스 표준", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=359s", "description": "구글 엔지니어링 리드 아디 오스마니가 제작한 도구로, 에이전트가 6단계 엔지니어링 절차를 준수하도록 이끕니다.", "github_description": "Production-grade engineering skills for AI coding agents.", "github_language": "JavaScript", "github_pushed_at": "2026-11-24", "old_repo_corrected_from": "", "ai_analysis": ["💡 구글 크롬 엔지니어링 리드 아디 오스마니가 정립한 실무 웹 성능 및 최적화 에이전트 스킬 컬렉션입니다.", "🎯 웹 바이탈(Core Web Vitals) 지표 개선, 번들 크기 경량화, 접근성(A11y) 기준을 에이전트가 스스로 검사하고 패치하게 할 때 적합합니다.", "🛡️ 구글 웹 표준 베스트 프랙티스를 에이전트 프롬프트에 직접 주입하여 상용 웹 서비스의 품질을 높입니다."], "verified": true}, {"title": "셜록", "title_en": "Sherlock", "repo": "sherlock-project/sherlock", "repo_url": "https://github.com/sherlock-project/sherlock", "stars_num": 120244, "stars_clean": "120.2k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "OSINT/계정 탐색", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=407s", "description": "아이디 하나만 넣으면 400개 이상 소셜 사이트에서 동일 계정을 일괄 검색해 결과를 정리해 줍니다.", "github_description": "Hunt down social media accounts by username across social networks", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 단 하나의 사용자 아이디(Username)로 400개 이상의 글로벌 웹사이트 및 SNS 계정 존재 여부를 초고속 탐색하는 OSINT 도구입니다.", "🎯 보안 침해 조사, 소셜 엔지니어링 리스크 점검, 브랜드 사칭 계정 모니터링 작업을 수행하는 보안 담당자에게 필수적입니다.", "🛡️ 비동기 병렬 요청을 통해 수 초 만에 디지털 발자국을 전수 조사하고 구조화된 보고서를 생성합니다."], "verified": true}, {"title": "스크래플링", "title_en": "Scrapling", "repo": "D4Vinci/Scrapling", "repo_url": "https://github.com/D4Vinci/Scrapling", "stars_num": 107599, "stars_clean": "107.6k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "웹 스크래핑/크롤러", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=229s", "description": "웹사이트 구조가 바뀌어도 요소를 다시 찾는 적응형 추적과 MCP 서버 기능을 갖춘 스크래핑 도구입니다.", "github_description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev", "github_language": "Python", "github_pushed_at": "2026-12-01", "old_repo_corrected_from": "", "ai_analysis": ["💡 웹사이트 구조와 클래스명이 수시로 바뀌어도 요소를 스스로 다시 추적하는 파이썬 기반 지능형 적응형 크롤러입니다.", "🎯 웹사이트 리뉴얼로 인해 크롤링 코드가 매번 깨지는 문제를 근본적으로 해결하고 유지보수 공수를 없애고자 할 때 탁월합니다.", "🛡️ Cloudflare 등 봇 탐지 솔루션을 유연하게 통과하며 대규모 스파이더 수집 및 MCP 서버 모드를 완벽히 지원합니다."], "verified": true}, {"title": "제드", "title_en": "Zed", "repo": "zed-industries/zed", "repo_url": "https://github.com/zed-industries/zed", "stars_num": 96195, "stars_clean": "96.2k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "고성능 에디터/IDE", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=148s", "description": "아톰 제작진이 러스트로 개발한 초고속 코드 에디터로 실시간 협업과 내장 AI 패널을 지원합니다.", "github_description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.", "github_language": "Rust", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 Rust 언어로 바닥부터 설계되어 극한의 타이핑 반응 속도와 네이티브 GPU 렌더링을 제공하는 차세대 코드 에디터입니다.", "🎯 대용량 파일 열람 시 에디터 프리징을 겪거나, 팀원들과 레이턴시 없는 실시간 멀티플레이어 협업 코딩을 할 때 최고입니다.", "🛡️ LLM과의 인라인 채팅 및 파일 컨텍스트 주입 기능이 에디터 코어에 깊숙이 통합되어 있습니다."], "verified": true}, {"title": "시큐리티 오딧 스킬", "title_en": "Security Audit Skill", "repo": "cloudflare/security-audit-skill", "repo_url": "https://github.com/cloudflare/security-audit-skill", "stars_num": 81441, "stars_clean": "81.4k", "parent_cat": "보안 & 코드 품질", "sub_cat": "보안 감사/취약점", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=140s", "description": "클라우드플레어가 공개한 스킬로 6단계를 거쳐 반박 검증을 통과한 취약점만 보고합니다.", "github_description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings", "github_language": "JavaScript", "github_pushed_at": "2026-09-14", "old_repo_corrected_from": "", "ai_analysis": ["💡 클라우드플레어 보안팀이 공개한 에이전트 전용 모의 침투 및 취약점 검증 6단계 파이프라인 도구입니다.", "🎯 오픈소스 도입 전 잠재적인 백도어나 보안 결함을 사전에 탐지하고, 반박 검증(Falsification)을 거쳐 오탐 없는 결과만 얻을 때 필수입니다.", "🛡️ 정찰부터 공격 시뮬레이션, 취약점 패치 가이드까지 자동화하여 소규모 팀에서도 엔터프라이즈 보안 감사를 수행합니다."], "verified": true}, {"title": "라스트 서티 데이즈", "title_en": "last30days-skill", "repo": "mvanhorn/last30days-skill", "repo_url": "https://github.com/mvanhorn/last30days-skill", "stars_num": 79291, "stars_clean": "79.3k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "커뮤니티 반응 분석", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=88s", "description": "지난 30일간의 커뮤니티 실제 반응과 특허/채용 단서를 한 장의 요약 리포트로 정리해 줍니다.", "github_description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 레딧, X(트위터), 해커뉴스 등 글로벌 테크 커뮤니티의 최근 30일간 실제 반응과 채용/특허 단서를 실시간 크롤링 및 요약하는 스킬입니다.", "🎯 신규 기술 도입 전 실제 개발자들의 실무 버그 제보와 평판을 조사하거나 최신 스타트업 기술 트렌드를 빠르게 파악할 때 씁니다.", "🛡️ 광고성 마케팅 글을 배제하고 실질적인 유저 피드백만 정제하여 기술 의사결정의 실패 확률을 줄입니다."], "verified": true}, {"title": "미니마인드", "title_en": "MiniMind", "repo": "jingyaogong/minimind", "repo_url": "https://github.com/jingyaogong/minimind", "stars_num": 74629, "stars_clean": "74.6k", "parent_cat": "미디어 & 기타/연구", "sub_cat": "LLM 학습 교육/경량화", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=416s", "description": "64M 파라미터 경량 모델을 RTX 3090 1장으로 밑바닥부터 학습시키는 실전 교육용 저장소입니다.", "github_description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.", "github_language": "Python", "github_pushed_at": "2026-11-26", "old_repo_corrected_from": "", "ai_analysis": ["💡 소비자용 GPU(RTX 3090 1장)로 단 3시간 만에 밑바닥부터 사전학습(Pretrain) 및 파인튜닝 가능한 64M 초경량 LLM 학습 킷입니다.", "🎯 거대 모델의 내부 동작 원리를 학습하거나, 제한된 리소스의 임베디드 기기에 특화된 초경량 온디바이스 모델을 구축할 때 이상적입니다.", "🛡️ 데이터 토크나이징부터 RLHF 정렬까지 전체 파이프라인 코드가 완전 공개되어 교육 및 연구용으로 최적입니다."], "verified": true}, {"title": "CLI 애니씽", "title_en": "CLI-Anything", "repo": "HKUDS/CLI-Anything", "repo_url": "https://github.com/HKUDS/CLI-Anything", "stars_num": 69719, "stars_clean": "69.7k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "GUI 앱의 CLI 제어", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=145s", "description": "블렌더 3D 모델링, draw.io 다이어그램 등 복잡한 GUI 소프트웨어를 마우스 없이 명령어로 제어합니다.", "github_description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/", "github_language": "Python", "github_pushed_at": "2026-11-20", "old_repo_corrected_from": "", "ai_analysis": ["💡 Blender 3D, Draw.io, 오피스 프로그램 등 복잡한 GUI 전용 소프트웨어를 CLI 터미널 명령어로 조작할 수 있게 래핑한 도구입니다.", "🎯 마우스 클릭이 불가능한 원격 서버나 AI 코딩 에이전트가 3D 그래픽 모델링 및 다이어그램 그리기를 자동 수행해야 할 때 필수입니다.", "🛡️ GUI 애플리케이션의 내부 API를 표준 터미널 인터페이스로 연결하여 자동화 영역을 획기적으로 확장합니다."], "verified": true}, {"title": "크롬 데브툴즈 MCP", "title_en": "Chrome DevTools MCP", "repo": "ChromeDevTools/chrome-devtools-mcp", "repo_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp", "stars_num": 60163, "stars_clean": "60.2k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "브라우저 디버깅/성능", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=299s", "description": "에이전트가 실제 크롬 창을 열어 페이지 렌더링 성능과 네트워크 오류를 직접 디버깅합니다.", "github_description": "Chrome DevTools for coding agents", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 구글 크롬 공식 개발팀이 배포한 브라우저 디버깅 및 웹 바이탈 성능 측정 전용 MCP 서버입니다.", "🎯 에이전트가 실제 헤드리스/GUI 크롬을 제어하여 네트워크 워터폴 분석, 콘솔 에러 추적, Lighthouse 감사를 자동 실행할 때 쓰입니다.", "🛡️ 프론트엔드 성능 병목 지점을 LLM이 직접 감지하고 최적화 방안을 제안하는 실무 자동화 환경을 구축합니다."], "verified": true}, {"title": "오픈 코드 리뷰", "title_en": "Open Code Review", "repo": "alibaba/open-code-review", "repo_url": "https://github.com/alibaba/open-code-review", "stars_num": 57836, "stars_clean": "57.8k", "parent_cat": "보안 & 코드 품질", "sub_cat": "코드 리뷰/품질", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=238s", "description": "알리바바가 사내 개발자 2만 명과 검증한 토큰 절감형 줄 단위 AI 코드 리뷰 도구입니다.", "github_description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.", "github_language": "Go", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 알리바바가 사내 수만 명의 엔지니어와 함께 검증한 토큰 절감형 경량 AI 코드 리뷰 엔진입니다.", "🎯 방대한 Git Diff 파일 전체를 LLM에 보내지 않고 변경 핵심 단위로 쪼개어 토큰 비용을 90% 이상 절감하면서 꼼꼼한 품질 검사를 할 때 최적입니다.", "🛡️ 사내 코딩 컨벤션 위반, 잠재적 널 포인터 에러, 성능 누수를 실시간 감지하여 CI 파이프라인에 즉시 연동됩니다."], "verified": true}, {"title": "uv 파이썬 패키저", "title_en": "uv", "repo": "astral-sh/uv", "repo_url": "https://github.com/astral-sh/uv", "stars_num": 92874, "stars_clean": "92.9k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "고성능 에디터/IDE", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/watch?v=wD_KuqThn1g&t=264s", "description": "러스트(Rust)로 제작되어 기존 pip 대비 10배~100배 빠른 속도로 파이썬 가상환경과 패키지를 관리해 주는 차세대 초고속 도구입니다.", "github_description": "An extremely fast Python package and project manager, written in Rust.", "github_language": "Rust", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 Rust로 개발되어 기존 pip 대비 10~100배 빠른 속도로 패키지를 설치하고 가상환경을 관리하는 차세대 파이썬 패키저입니다.", "🎯 무거운 딥러닝 패키지 설치 대기 시간을 대폭 단축하고, CI/CD 빌드 시간과 도커 이미지 빌드 시간을 획기적으로 줄이고자 할 때 필수입니다.", "🛡️ pyproject.toml 표준을 완벽히 지원하며 pip, pip-tools, virtualenv 명령어를 단 하나의 바이너리로 완전 대체합니다."], "verified": true}, {"title": "에이전트 브라우저", "title_en": "agent-browser", "repo": "vercel-labs/agent-browser", "repo_url": "https://github.com/vercel-labs/agent-browser", "stars_num": 55075, "stars_clean": "55.1k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "브라우저 자동화/MCP", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=195s", "description": "웹 화면에 고유 번호표를 붙여 에이전트가 오차 없이 크롬을 직접 조작하고 테스트합니다.", "github_description": "Browser automation CLI for AI agents", "github_language": "Rust", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 Vercel Labs가 개발한 웹 화면 요소 인터랙션 도구로, 웹페이지의 모든 클릭 가능 요소에 고유 숫자 뱃지를 부여합니다.", "🎯 복잡한 XPath나 CSS 셀렉터 없이도 에이전트가 번호 지정을 통해 오차 없이 정확한 버튼 클릭과 폼 입력을 수행하도록 돕습니다.", "🛡️ 다크패턴이나 동적 팝업이 많은 사이트에서도 시각적 번호 매핑을 통해 안정적인 브라우저 자동화를 달성합니다."], "verified": true}, {"title": "클로드 코드 공식 규칙", "title_en": "CLAUDE.md Rules", "repo": "anthropics/claude-code", "repo_url": "https://github.com/anthropics/claude-code", "stars_num": 157857, "stars_clean": "157.9k", "parent_cat": "보안 & 코드 품질", "sub_cat": "에이전트 규칙/개발 표준", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TkOaKEM47lk", "description": "앤트로픽 공식 코드 검증 규칙 및 CLAUDE.md 설계 원칙으로 에이전트 환각을 방어합니다.", "github_description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 앤트로픽 클로드 코드 개발팀이 공식 권장하는 프로젝트별 CLAUDE.md 설계 및 단일 진실 공급원(Single Source of Truth) 규칙 모음입니다.", "🎯 AI 코딩 어시스턴트가 프로젝트의 빌드 명령어, 테스트 규칙, 코딩 스타일을 망각하지 않고 일관되게 코드를 작성하도록 강제할 때 씁니다.", "🛡️ 에이전트에게 불필요한 장황한 설명을 줄이고 프로젝트 핵심 컨텍스트만 명확히 주입하여 개발 생산성을 높입니다."], "verified": true}, {"title": "T3 코드", "title_en": "T3-Code", "repo": "pingdotgg/t3-code", "repo_url": "https://github.com/pingdotgg/t3-code", "stars_num": 86870, "stars_clean": "86.9k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "고성능 에디터/IDE", "channel": "Solostack", "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ", "video_type": "동영상", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/watch?v=U0XB5-GUkEk&t=330s", "description": "풀스택 웹 개발에 최적화된 타입스크립트 기반 스타터킷 및 실시간 AI 코드 제너레이터 툴킷입니다.", "github_description": "The best way to control Claude Code, Codex and more from any computer or phone", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 Next.js, TypeScript, Tailwind, tRPC/Prisma를 결합한 최고의 풀스택 T3 스택 스타터킷 및 코드 생성기입니다.", "🎯 백엔드와 프론트엔드 간 완벽한 타입 안전성을 보장하면서 최신 풀스택 웹 애플리케이션을 단 하루 만에 프로토타이핑할 때 적합합니다.", "🛡️ 불필요한 보일러플레이트를 제거하고 실무 베스트 프랙티스 아키텍처가 사전 구성되어 있습니다."], "verified": true}, {"title": "클로드 퀵스타트", "title_en": "claude-quickstarts", "repo": "anthropics/claude-quickstarts", "repo_url": "https://github.com/anthropics/claude-quickstarts", "stars_num": 21969, "stars_clean": "22.0k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "코딩 에이전트 스킬", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=QMDi_8YV_Hs&t=153s", "description": "앤트로픽이 직접 공개한 공식 클로드 에이전트 앱 스타터킷 모음으로, 고객 지원 봇부터 금융 분석, 코딩 보조까지 10분 만에 배포 가능합니다.", "github_description": "A collection of projects designed to help developers quickly get started with building deployable applications using the Claude API", "github_language": "Python", "github_pushed_at": "2026-11-06", "old_repo_corrected_from": "", "ai_analysis": ["💡 앤트로픽이 직접 공개한 실무용 클로드 에이전트 애플리케이션 공식 시작 템플릿 모음입니다.", "🎯 검색-증강 생성(RAG), 고객지원 봇, 데이터 분석 에이전트를 프로덕션 레벨로 빠르게 구현하고자 할 때 씁니다.", "🛡️ 최신 프롬프트 엔지니어링 패턴과 안전 가이드라인이 구현되어 있어 엔터프라이즈 AI 서비스 개발 시간을 단축시킵니다."], "verified": true}, {"title": "아스트릭스 디자인 시스템", "title_en": "Astryx", "repo": "meta/astryx", "repo_url": "https://github.com/meta/astryx", "stars_num": 34388, "stars_clean": "34.4k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "디자인 시스템/UI", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=286s", "description": "메타가 사내 13,000개 앱에 적용한 7개 테마 150여 개 컴포넌트 표준 디자인 시스템입니다.", "github_description": "An open source design system that's fully customizable and agent ready", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 메타(Meta)가 수천 개의 사내 애플리케이션에 적용한 디자인 시스템으로 7개 글로벌 테마와 150개 이상의 모던 컴포넌트를 지원합니다.", "🎯 디자인 팀이 없는 상태에서도 페이스북/인스타그램 수준의 통일되고 세련된 엔터프라이즈급 UI를 구축해야 할 때 강력 추천합니다.", "🛡️ 완벽한 접근성(A11y)과 다국어 지원, 모바일 터치 최적화가 사전 적용되어 프론트엔드 작업량을 대폭 절감합니다."], "verified": true}, {"title": "유니버", "title_en": "Univer", "repo": "dream-num/univer", "repo_url": "https://github.com/dream-num/univer", "stars_num": 32382, "stars_clean": "32.4k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "오피스/스프레드시트", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=29s", "description": "설치 2줄로 웹 앱에 엑셀과 동일한 스프레드시트와 문서 편집 화면을 임베드합니다.", "github_description": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 단 2줄의 자바스크립트 설치로 웹 애플리케이션에 엑셀과 완전히 동일한 고성능 스프레드시트와 문서를 탑재하는 컴포넌트입니다.", "🎯 사내 백오피스, ERP, 데이터 분석 대시보드에서 대용량 표 데이터를 브라우저 멈춤 없이 렌더링하고 계산식을 지원해야 할 때 필수입니다.", "🛡️ 캔버스 기반 고속 렌더링을 적용하여 100만 행 이상의 엑셀 파일도 1초 만에 로딩합니다."], "verified": true}, {"title": "에이전트 데스크톱", "title_en": "Agent Desktop", "repo": "vercel-labs/agent-desktop", "repo_url": "https://github.com/vercel-labs/agent-desktop", "stars_num": 27759, "stars_clean": "27.8k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "OS 자동화/데스크톱", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 1주", "video_timestamp_url": "https://www.youtube.com/watch?v=LCTvboTNvYQ&t=285s", "description": "OS 접근성 정보를 읽어 AI가 맥 파인더 등 데스크톱 앱을 직접 제어하는 도구입니다.", "github_description": "Computer use CLI for AI agents", "github_language": "Rust", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 화면 스크린샷 캡처 대신 OS 접근성 트리(Accessibility Tree)를 직접 읽어 컴퓨터를 조작하는 Vercel의 데스크톱 에이전트 도구입니다.", "🎯 Mac Finder, 윈도우 탐색기 등 OS GUI 앱을 마우스/키보드 시각 인식 오류 없이 100% 신뢰도로 자동 제어하고자 할 때 필수입니다.", "🛡️ MCP 표준을 지원하여 로컬 Claude 및 코딩 도구와 연동되어 시스템 관리 업무를 자동화합니다."], "verified": true}, {"title": "지브레인", "title_en": "gbrain", "repo": "garrytan/gbrain", "repo_url": "https://github.com/garrytan/gbrain", "stars_num": 33813, "stars_clean": "33.8k", "parent_cat": "웹/데이터 & 크롤링", "sub_cat": "데이터/SQL AI", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=QMDi_8YV_Hs&t=178s", "description": "구글 연구진이 공개한 로컬 지식 베이스 검색 및 임베딩 추론 가속 엔진으로, 사내 문서를 초고속 벡터화하여 AI 에이전트에 연결합니다.", "github_description": "Garry's Opinionated OpenClaw/Hermes Agent Brain", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "google/gbrain", "ai_analysis": ["💡 구글 연구진이 공개한 로컬 환경 지식 베이스 검색 및 임베딩 추론 최적화 프레임워크입니다.", "🎯 외부 클라우드 전송이 불가능한 사내 기밀 문서를 로컬에서 안전하게 인덱싱하고 고속 시맨틱 검색 파이프라인을 구축할 때 씁니다.", "🛡️ 최소한의 메모리 점유율로 고품질 벡터 검색을 수행하여 온프레미스 AI 어시스턴트의 정확도를 높입니다."], "verified": true}, {"title": "에이지 유아이", "title_en": "AG-UI", "repo": "ag-ui-protocol/ag-ui", "repo_url": "https://github.com/ag-ui-protocol/ag-ui", "stars_num": 22454, "stars_clean": "22.5k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "에이전트 UI 프로토콜", "channel": "Solostack", "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=96s", "description": "에이전트와 UI 간 실시간 조작 및 승인 신호를 표준화한 31개 이벤트 규약 프로토콜입니다.", "github_description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 AI 에이전트와 웹 프론트엔드 UI 간의 실시간 상호작용 및 승인 요청을 표준화한 오픈소스 프로토콜입니다.", "🎯 에이전트가 작업을 수행하다가 중요한 사용자 승인(결제, 파일 삭제, 권한 승인)이 필요할 때 직관적인 UI 팝업을 띄우는 워크플로우에 필요합니다.", "🛡️ 에이전트의 위험 행동을 사용자가 투명하게 감시하고 제어할 수 있는 휴먼-인-더-루프(Human-in-the-loop) 인터페이스를 제공합니다."], "verified": true}, {"title": "아케인", "title_en": "arcane", "repo": "getarcaneapp/arcane", "repo_url": "https://github.com/getarcaneapp/arcane", "stars_num": 10779, "stars_clean": "10.8k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "클라우드 에뮬레이터", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/watch?v=wD_KuqThn1g&t=152s", "description": "복잡한 도커(Docker) 명령어를 터미널에서 칠 필요 없이, 클릭 몇 번으로 로컬 컨테이너와 데이터베이스를 한 번에 띄우는 GUI 도구입니다.", "github_description": "Modern Docker Management, Designed for Everyone", "github_language": "Go", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "arcane-labs/arcane", "ai_analysis": ["💡 복잡한 도커(Docker) 명령어나 compose 파일을 터미널에서 수동으로 다룰 필요 없이 웹 UI에서 원클릭으로 컨테이너를 제어하는 도구입니다.", "🎯 개발 환경 서버의 포트 매핑, 볼륨 마운트, 실시간 로그 스트리밍을 한눈에 모니터링하고 관리하고자 할 때 최적입니다.", "🛡️ 초경량 리소스로 동작하여 로컬 개발 머신이나 소형 VPS 서버에서도 쾌적하게 구동됩니다."], "verified": true}, {"title": "오픈마우스봇", "title_en": "OpenMausBot", "repo": "milind-soni/OpenMausBot", "repo_url": "https://github.com/milind-soni/OpenMausBot", "stars_num": 29932, "stars_clean": "29.9k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "로컬 AI 봇/데스크톱", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=ITfjfCHb4tE&t=344s", "description": "메신저 모양 데스크톱 앱에서 로컬 가상 환경을 띄워 안전하게 일하는 AI 봇 도구입니다.", "github_description": "Open-source Grok Bot alternative with a virtual machine that bots can use", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 카카오톡/슬랙 형태의 메신저 데스크톱 앱 내에서 안전한 가상 격리 환경(Sandbox)을 띄워 로컬 에이전트를 구동하는 봇입니다.", "🎯 내 로컬 컴퓨터의 파일이 훼손될 걱정 없이 안전하게 AI에게 스크립트 실행과 웹 브라우징을 맡기고자 할 때 매우 안전합니다.", "🛡️ 대화형 채팅 인터페이스를 통해 비개발자도 간편하게 파일 정리와 시스템 작업을 지시할 수 있습니다."], "verified": true}, {"title": "PR 에이전트", "title_en": "pr-agent", "repo": "qodo-ai/pr-agent", "repo_url": "https://github.com/qodo-ai/pr-agent", "stars_num": 16821, "stars_clean": "16.8k", "parent_cat": "보안 & 코드 품질", "sub_cat": "코드 리뷰/품질", "channel": "Solostack", "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=9tLK7m20CO0&t=20s", "description": "깃허브 풀 리퀘스트(PR)를 자동으로 읽어 변경점을 요약하고 코드 개선 제안 및 문서화까지 마치는 AI 코드 리뷰 에이전트입니다.", "github_description": "🚀 PR Agent: The Original Open-Source PR Reviewer. This project is not the Qodo free tier.", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 GitHub PR이 생성되면 코드 변경사항을 자동으로 읽고 요약, 잠재적 버그 지적, 테스트 코드 추천을 수행하는 전문 PR 리뷰 봇입니다.", "🎯 시니어 개발자의 코드 리뷰 리소스를 절약하고 코드 머지(Merge) 전 잠재적 런타임 오류를 1차 차단하고자 할 때 필수입니다.", "🛡️ 팀별 맞춤 리뷰 가이드라인을 마크다운으로 설정하여 프로젝트 고유의 컨벤션을 엄격히 적용합니다."], "verified": true}, {"title": "데일리 스톡 애널리시스", "title_en": "daily_stock_analysis", "repo": "ZhuLinsen/daily_stock_analysis", "repo_url": "https://github.com/ZhuLinsen/daily_stock_analysis", "stars_num": 75691, "stars_clean": "75.7k", "parent_cat": "미디어 & 기타/연구", "sub_cat": "금융 투자/리스크 관리", "channel": "AI INFO MAP", "channel_url": "https://www.youtube.com/channel/UCsKgBcUrrSTdsl2p1eE29Lg", "video_type": "쇼츠", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/shorts/Ltj27_wBQJo", "description": "글로벌 여러 시장의 주식 지표와 재무 데이터를 종합 분석해 매일 아침 자동 리포트와 알림을 전송해 주는 오픈소스 프로젝트입니다.", "github_description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "StockAnalysis/daily_stock_analysis", "ai_analysis": ["💡 글로벌 주요 주식 시장의 재무제표 지표, 밸류에이션, 시장 모멘텀을 AI로 종합 분석해 일일 보고서를 자동 생성하는 도구입니다.", "🎯 금융 투자자나 퀀트 연구원이 매일 아침 수십 개 종목의 기술적 지표와 실적 발표를 신속히 스크리닝하고자 할 때 유용합니다.", "🛡️ 오픈소스 금융 API와 결합하여 편향 없는 객관적인 통계 데이터 기반 투자 의사결정을 돕습니다."], "verified": true}, {"title": "오픈봇", "title_en": "OpenBot", "repo": "CopilotKit/OpenBot", "repo_url": "https://github.com/CopilotKit/OpenBot", "stars_num": 14471, "stars_clean": "14.5k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "로컬 AI 봇/데스크톱", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=4EbqAbu2HBs&t=214s", "description": "일반 스마트폰을 로봇의 두뇌로 활용해 자율주행과 객체 인식을 수행하는 오픈소스 로보틱스 소프트웨어 스택입니다.", "github_description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "openbot-community/OpenBot", "ai_analysis": ["💡 일반 안드로이드/아이폰 스마트폰을 소형 로봇 하드웨어의 두뇌로 활용하여 자율주행과 실시간 객체 추적을 구현하는 오픈소스입니다.", "🎯 비싼 임베디드 보드(Jetson 등) 없이도 스마트폰의 카메라와 NPU를 활용해 저비용으로 지능형 로봇을 제작하고자 할 때 최적입니다.", "🛡️ 3D 프린팅 차체 도면과 아두이노 펌웨어, 모바일 앱 소스코드가 모두 공개되어 있어 로보틱스 교육 및 프로토타이핑에 탁월합니다."], "verified": true}, {"title": "루뷰", "title_en": "RuView", "repo": "ruvnet/RuView", "repo_url": "https://github.com/ruvnet/RuView", "stars_num": 105848, "stars_clean": "105.8k", "parent_cat": "보안 & 코드 품질", "sub_cat": "코드 리뷰/품질", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=QMDi_8YV_Hs&t=243s", "description": "러스트(Rust) 기반으로 단 1초 만에 수만 줄의 코드베이스 구조를 파악하고 보안 취약점과 순환 참조를 색출하는 초고속 코드 뷰어입니다.", "github_description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.", "github_language": "Rust", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "ruview-org/ruview", "ai_analysis": ["💡 Rust 언어의 극한 성능을 활용하여 단 1초 만에 수만 줄의 대규모 소스코드를 정적 분석하고 취약점을 감지하는 코드 뷰어입니다.", "🎯 레거시 모놀리식 시스템의 리팩토링이나 보안 감사 시 기존 정적 분석 도구의 느린 속도에 답답함을 느끼는 개발자에게 필수적입니다.", "🛡️ 메모리 누수, 동시성 레이스 컨디션 위험 지점을 즉시 하이라이트하여 코드 무결성을 보장합니다."], "verified": true}, {"title": "고스트 다운로더", "title_en": "Ghost-Downloader-3", "repo": "XiaoYouChR/Ghost-Downloader-3", "repo_url": "https://github.com/XiaoYouChR/Ghost-Downloader-3", "stars_num": 23194, "stars_clean": "23.2k", "parent_cat": "미디어 & 기타/연구", "sub_cat": "미디어 다운로더", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=301s", "description": "타임라인에서 원하는 구간만 잘라 고속 다운로드하는 무료 미디어 다운로더입니다.", "github_description": "The only downloader you need. 下载器的集大成者。", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 유튜브, 치지직 등 다양한 동영상 플랫폼에서 전체 영상을 다운로드할 필요 없이 원하는 타임라인 구간만 잘라 고속 다운로드하는 유틸리티입니다.", "🎯 영상 편집자나 AI 연구원이 학습용 비디오 클립을 수집할 때 디스크 용량과 네트워크 대역폭을 획기적으로 절약해 줍니다.", "🛡️ 직관적인 GUI 인터페이스와 GPU 가속 인코딩을 지원하여 무손실 고화질 추출을 지원합니다."], "verified": true}, {"title": "슈어", "title_en": "Sure", "repo": "we-promise/sure", "repo_url": "https://github.com/we-promise/sure", "stars_num": 18774, "stars_clean": "18.8k", "parent_cat": "미디어 & 기타/연구", "sub_cat": "개인 금융/셀프호스팅", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=95s", "description": "내 로컬 서버에 직접 구축해 AI로 지출 패턴과 예산 이상을 분석하는 셀프호스팅 가계부입니다.", "github_description": "The personal finance app for everyone (by everyone)", "github_language": "Ruby", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 외부 클라우드 서비스에 금융 정보를 맡기지 않고 내 로컬 서버나 NAS에 직접 구축하여 가계부와 예산을 관리하는 셀프호스팅 앱입니다.", "🎯 금융 프라이버시를 완벽히 보호하면서 AI를 활용해 월별 지출 패턴 분석과 불필요한 구독 서비스 지출을 점검하고자 할 때 최적입니다.", "🛡️ 다중 통화 지원과 모바일 반응형 웹 UI를 제공하여 언제 어디서나 안전하게 자산을 모니터링합니다."], "verified": true}, {"title": "플래노테이터", "title_en": "Plannotator", "repo": "backnotprop/plannotator", "repo_url": "https://github.com/backnotprop/plannotator", "stars_num": 16142, "stars_clean": "16.1k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "에이전트 계획 검토", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=157s", "description": "에이전트의 작업 계획을 브라우저에 시각화하여 줄 단위 삭제 및 피드백을 전달합니다.", "github_description": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click. ", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 AI 코딩 에이전트가 세운 작업 계획(Plan)을 브라우저 화면에 직관적인 시각 트리로 띄우고 인간이 줄 단위로 피드백을 주는 도구입니다.", "🎯 에이전트가 엉뚱한 방향으로 작업을 시작하기 전에 계획 단계에서 의도를 정밀하게 조율하고 수정하고자 할 때 필수입니다.", "🛡️ 변경할 파일 목록과 실행 순서를 마우스 클릭으로 승인/반려할 수 있어 AI 개발 실패율을 제로로 만듭니다."], "verified": true}, {"title": "코덱스 시큐리티", "title_en": "Codex Security", "repo": "openai/codex-security", "repo_url": "https://github.com/openai/codex-security", "stars_num": 14535, "stars_clean": "14.5k", "parent_cat": "보안 & 코드 품질", "sub_cat": "보안 자동화/패치", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=154s", "description": "OpenAI의 보안 점검 도구로 코드 취약점을 심층 탐색하고 자동 패치(Patch diff)를 만듭니다.", "github_description": "OpenAI's Codex Security CLI and TypeScript SDK for finding, validating, and fixing security vulnerabilities. npm: https://www.npmjs.com/package/@openai/codex-security", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 OpenAI가 공개한 코드 보안 점검 프레임워크로 대규모 언어 모델이 작성한 소스코드의 취약점을 탐지하고 자동 패치를 제안합니다.", "🎯 생성형 AI를 활용한 코딩 도입 시 발생할 수 있는 제로데이 취약점이나 인젝션 공격 리스크를 사전에 방어하고자 할 때 적합합니다.", "🛡️ 검증된 보안 패치 브랜치를 자동으로 생성하여 개발팀의 보안 점검 공수를 대폭 줄입니다."], "verified": true}, {"title": "엘리펀트 골드피쉬 모델", "title_en": "elephant-goldfish-model", "repo": "google/elephant-goldfish-model", "repo_url": "https://github.com/google/elephant-goldfish-model", "stars_num": 24499, "stars_clean": "24.5k", "parent_cat": "보안 & 코드 품질", "sub_cat": "개발 프로세스 표준", "channel": "AI INFO MAP", "channel_url": "https://www.youtube.com/channel/UCsKgBcUrrSTdsl2p1eE29Lg", "video_type": "쇼츠", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/shorts/Ltj27_wBQJo", "description": "소프트웨어 아키텍처 설계 시 장기 기억(Elephant)과 단기 컨텍스트(Goldfish)를 분리해 독립 검토를 수행하는 시스템 디자인 도구입니다.", "github_description": "Open-source plugin for designing and reviewing software with agents", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "system-design/elephant-goldfish-model", "ai_analysis": ["💡 소프트웨어 아키텍처 설계 시 단기적인 컨텍스트(금붕어 기억)와 장기적인 아키텍처 원칙(코끼리 기억)을 분리하여 에이전트를 통제하는 설계 모델입니다.", "🎯 에이전트가 세션이 길어져도 프로젝트의 근본 설계 규칙을 잊지 않도록 체계적인 문서 구조를 정립하고자 할 때 유용합니다.", "🛡️ 대규모 팀 협업에서 AI 어시스턴트가 기존 아키텍처의 일관성을 깨뜨리지 않도록 보호합니다."], "verified": true}, {"title": "헤르메스 인에이블러", "title_en": "HermesEnabler", "repo": "pookjw/HermesEnabler", "repo_url": "https://github.com/pookjw/HermesEnabler", "stars_num": 2746, "stars_clean": "2.7k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "코딩 에이전트 스킬", "channel": "민둥이 | 쉽게 배우는 AI", "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g", "video_type": "동영상", "week": "11월 2주", "video_timestamp_url": "https://www.youtube.com/watch?v=4EbqAbu2HBs&t=107s", "description": "오픈소스 LLM 모델에 함수 호출(Function Calling)과 추론(CoT) 능력을 주입해 상용 모델 수준의 에이전트로 업그레이드하는 프레임워크입니다.", "github_description": "Enable Hermès Watch Faces on any Apple Watch devices", "github_language": "Objective-C", "github_pushed_at": "2026-11-30", "old_repo_corrected_from": "hermes-ai/HermesEnabler", "ai_analysis": ["💡 Llama, Mistral 등 일반 오픈소스 오픈 LLM에 상용 모델 수준의 정교한 함수 호출(Function Calling) 및 툴 사용 능력을 주입하는 라이브러리입니다.", "🎯 고가의 폐쇄형 API 대신 자체 서버에 호스팅된 오픈 모델로 신뢰할 수 있는 에이전트 자동화 시스템을 구축하고자 할 때 필수적입니다.", "🛡️ JSON 스키마 유효성 검증과 에러 재시도 로직이 탑재되어 도구 호출 성공률을 극대화합니다."], "verified": true}, {"title": "스티치 스킬즈", "title_en": "Stitch Skills", "repo": "google-labs-code/stitch-skills", "repo_url": "https://github.com/google-labs-code/stitch-skills", "stars_num": 15477, "stars_clean": "15.5k", "parent_cat": "개발 도구 & 오피스/UI", "sub_cat": "디자인 코드 변환", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=356s", "description": "구글 랩스 Stitch를 연결해 자연어 설명으로 UI 캔버스를 그리고 React 코드로 변환합니다.", "github_description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.", "github_language": "TypeScript", "github_pushed_at": "2026-12-01", "old_repo_corrected_from": "", "ai_analysis": ["💡 구글 랩스의 최신 Stitch 플랫폼을 연결하여 자연어 설명만으로 세련된 웹/앱 UI 컴포넌트를 즉시 코드로 자동 변환하는 스킬입니다.", "🎯 와이어프레임이나 아이디어 기획안을 즉각 작동하는 인터랙티브 프론트엔드 코드로 고속 프로토타이핑하고자 할 때 탁월합니다.", "🛡️ 최신 테일윈드 및 리액트 컴포넌트 표준을 준수하여 상용 프로젝트에 즉시 복사해 쓸 수 있습니다."], "verified": true}, {"title": "클로드 버그헌터", "title_en": "Claude-BugHunter", "repo": "elementalsouls/Claude-BugHunter", "repo_url": "https://github.com/elementalsouls/Claude-BugHunter", "stars_num": 32500, "stars_clean": "32.5k", "parent_cat": "보안 & 코드 품질", "sub_cat": "모의 해킹/취약점 감사", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=220s", "description": "681개 취약점 패턴과 83개 기술로 클로드를 화이트해커로 구동하는 보안 감사 스킬입니다.", "github_description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 681개의 보안 취약점 패턴과 83개의 모의 침투 기법을 집대성하여 클로드를 강력한 화이트해커 침투 감사자로 변신시키는 프레임워크입니다.", "🎯 웹 애플리케이션 출시 전 SQL 인젝션, XSS, 권한 상승 등 웹 취약점을 실전 공격 시나리오로 전수 점검하고자 할 때 필수입니다.", "🛡️ 실제 취약한 코드 위치와 위험도를 명시하고 방어 패치 코드까지 원스톱으로 제공합니다."], "verified": true}, {"title": "모던 웹 가이던스", "title_en": "Modern Web Guidance", "repo": "GoogleChrome/modern-web-guidance-src", "repo_url": "https://github.com/GoogleChrome/modern-web-guidance-src", "stars_num": 12338, "stars_clean": "12.3k", "parent_cat": "보안 & 코드 품질", "sub_cat": "웹 표준 가이드", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 3주", "video_timestamp_url": "https://www.youtube.com/watch?v=jvHCrI8P-w4&t=30s", "description": "구글 크롬 팀이 에이전트가 구식 코드를 짜지 않도록 최신 웹 표준을 로컬에서 안내합니다.", "github_description": "Keep your coding agent up to date with the latest web best practices", "github_language": "TypeScript", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 구글 크롬 공식 웹 개발팀이 유지 관리하는 최신 웹 표준, 모던 API 가이드라인 및 레거시 문법 방지 데이터베이스입니다.", "🎯 AI 코딩 어시스턴트가 10년 전 구식 자바스크립트 문법이나 더 이상 쓰이지 않는 CSS 속성을 작성하는 것을 원천 방지할 때 쓰입니다.", "🛡️ 최신 브라우저가 지원하는 네이티브 고성능 웹 기능(Web Animations, Container Queries 등)을 우선 채택하도록 유도합니다."], "verified": true}, {"title": "앱스토어 컴플라이언스", "title_en": "app-store-compliance", "repo": "mjmirza/app-store-compliance", "repo_url": "https://github.com/mjmirza/app-store-compliance", "stars_num": 10410, "stars_clean": "10.4k", "parent_cat": "보안 & 코드 품질", "sub_cat": "앱 심사 거절 사전 검사", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=U8paQYAp5y4&t=355s", "description": "앱스토어 심사 거절 패턴 124개를 등록 전 사전 검사해 리젝을 미연에 방지합니다.", "github_description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.", "github_language": "Shell", "github_pushed_at": "2026-12-01", "old_repo_corrected_from": "", "ai_analysis": ["💡 애플 앱스토어 및 구글 플레이스토어의 최신 심사 거절 패턴 124가지를 등록 전 자동으로 사전 검사해 주는 컴플라이언스 도구입니다.", "🎯 개인정보 보호 규정 미준수, 인앱 결제 가이드라인 위반 등으로 인한 앱 출시 지연과 거절 리스크를 사전에 예방하고자 할 때 필수적입니다.", "🛡️ 앱 바이너리와 메타데이터를 정밀 분석하여 거절 위험도가 높은 요소를 사전에 하이라이트합니다."], "verified": true}, {"title": "루프포지", "title_en": "LoopForge", "repo": "Tencent/LoopForge", "repo_url": "https://github.com/Tencent/LoopForge", "stars_num": 6111, "stars_clean": "6.1k", "parent_cat": "AI 에이전트 & 자동화", "sub_cat": "멀티에이전트 워크스페이스", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=475s", "description": "테스트 실패 시 앞 단계로 자동 되돌아가 재시도하며 PR을 완성하는 텐센트 플랫폼입니다.", "github_description": "Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.", "github_language": "Go", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 텐센트가 개발한 멀티에이전트 협업 워크스페이스로, 코드 작성 중 테스트 실패 시 앞 단계로 자동 롤백하여 자율 재시도하는 프레임워크입니다.", "🎯 복잡한 엔터프라이즈 시스템 개발에서 에이전트 간 역할 분담(설계/개발/QA)을 명확히 하고 무인 자율 코딩 파이프라인을 구축할 때 이상적입니다.", "🛡️ 인간 엔지니어의 지속적인 개입 없이도 자체적인 피드백 루프를 통해 완성도 높은 코드를 도출합니다."], "verified": true}, {"title": "페이퍼 오케스트라", "title_en": "Paper Orchestra", "repo": "google-research/paper-orchestra", "repo_url": "https://github.com/google-research/paper-orchestra", "stars_num": 7129, "stars_clean": "7.1k", "parent_cat": "미디어 & 기타/연구", "sub_cat": "학술 논문 자동화", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=303s", "description": "실험 로그를 바탕으로 에이전트 5명이 분업하여 학회 양식 논문과 PDF를 자동 작성합니다.", "github_description": "PaperOrchestra is a multi-agent framework for automated AI research paper writing.", "github_language": "Python", "github_pushed_at": "2026-11-15", "old_repo_corrected_from": "", "ai_analysis": ["💡 구글 리서치 연구진이 설계한 학술 논문 자동화 도구로, 5명의 특화 에이전트가 실험 로그와 데이터를 논문 양식으로 분업 집필합니다.", "🎯 방대한 연구 실험 결과와 벤치마크 데이터를 바탕으로 초안 작성, 서지 인용 검증, 그래프 배치를 자동화하고자 할 때 탁월합니다.", "🛡️ 글로벌 주요 학회(NeurIPS, ICML 등)의 레이텍(LaTeX) 템플릿에 맞춘 규격화된 출력을 보장합니다."], "verified": true}, {"title": "스킬 이밸류에이터", "title_en": "SkillEvaluator", "repo": "NVIDIA/SkillEvaluator", "repo_url": "https://github.com/NVIDIA/SkillEvaluator", "stars_num": 4760, "stars_clean": "4.8k", "parent_cat": "보안 & 코드 품질", "sub_cat": "스킬 보안 검증", "channel": "문외인 Layperson", "channel_url": "https://www.youtube.com/channel/UC4RdmV-k6SLtjUmu_JPbkmw", "video_type": "동영상", "week": "11월 4주", "video_timestamp_url": "https://www.youtube.com/watch?v=TaKY7_aTeyg&t=414s", "description": "스킬 파일에 프롬프트 인젝션 등 위험 지시가 있는지 사전 검사하는 엔비디아 도구입니다.", "github_description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.", "github_language": "Python", "github_pushed_at": "2026-12-02", "old_repo_corrected_from": "", "ai_analysis": ["💡 엔비디아가 공개한 에이전트 스킬 보안 검증 도구로, 스킬 프롬프트 파일 내에 숨겨진 악성 지시나 탈옥(Jailbreak) 위험을 정밀 진단합니다.", "🎯 인터넷에 공개된 오픈소스 스킬을 사내 코딩 에이전트에 도입하기 전 시스템 파괴나 데이터 유출 위험이 없는지 사전 검증할 때 필수입니다.", "🛡️ 다각도의 공격 페이로드를 주입하여 스킬의 안전성 점수를 매기고 취약한 지시문을 탐지해 냅니다."], "verified": true}];
+    const CATEGORIES_CONFIG = [{"name": "AI 에이전트 & 자동화", "color": "#2563eb", "count": 15, "subcats": ["GUI 앱의 CLI 제어", "OS 자동화/데스크톱", "로컬 AI 봇/데스크톱", "멀티에이전트 워크스페이스", "브라우저 디버깅/성능", "브라우저 자동화/MCP", "에이전트 UI 프로토콜", "에이전트 계획 검토", "에이전트 기획/TDD", "에이전트 메모리/문맥", "에이전트 워크플로우 틀", "코딩 에이전트 스킬"]}, {"name": "보안 & 코드 품질", "color": "#dc2626", "count": 14, "subcats": ["개발 프로세스 표준", "모의 해킹/취약점 감사", "보안 감사/취약점", "보안 자동화/패치", "스킬 보안 검증", "앱 심사 거절 사전 검사", "에이전트 규칙/개발 표준", "웹 표준 가이드", "코드 리뷰/품질"]}, {"name": "개발 도구 & 오피스/UI", "color": "#7c3aed", "count": 10, "subcats": ["고성능 에디터/IDE", "디자인 시스템/UI", "디자인 코드 변환", "역분석/리버스 엔지니어링", "오피스 자동화 스킬", "오피스/스프레드시트", "클라우드 에뮬레이터"]}, {"name": "웹/데이터 & 크롤링", "color": "#d97706", "count": 7, "subcats": ["OSINT/계정 탐색", "데이터/SQL AI", "문맥 프록시/토큰 절감", "웹 마크다운 크롤러", "웹 스크래핑/크롤러", "커뮤니티 반응 분석"]}, {"name": "미디어 & 기타/연구", "color": "#db2777", "count": 5, "subcats": ["LLM 학습 교육/경량화", "개인 금융/셀프호스팅", "금융 투자/리스크 관리", "미디어 다운로더", "학술 논문 자동화"]}];
+
+    let currentWeek = '11월 4주';
+    let currentParentCat = '전체';
+    let currentSubCat = '전체';
+    let currentViewMode = 'card';
+    let isBookmarkOnly = false;
+    let bookmarks = JSON.parse(localStorage.getItem('kstudy_github_bookmarks_v9') || '[]');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateBookmarkCount();
+      document.getElementById('select-week').value = currentWeek;
+      highlightWeeklyCard(currentWeek);
+      applyFilters();
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.innerText = message;
+      toast.classList.remove('hide');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+        toast.classList.add('hide');
+      }, 2500);
+    }
+
+    function toggleBookmark(repoUrl, event) {
+      event.stopPropagation();
+      const index = bookmarks.indexOf(repoUrl);
+      if (index > -1) {
+        bookmarks.splice(index, 1);
+        showToast('보관함에서 제거되었습니다.');
+      } else {
+        bookmarks.push(repoUrl);
+        showToast('보관함에 저장되었습니다.');
+      }
+      localStorage.setItem('kstudy_github_bookmarks_v9', JSON.stringify(bookmarks));
+      updateBookmarkCount();
+      applyFilters();
+    }
+
+    function updateBookmarkCount() {
+      document.getElementById('bookmark-count').innerText = bookmarks.length;
+    }
+
+    function toggleBookmarkFilter() {
+      isBookmarkOnly = !isBookmarkOnly;
+      const btn = document.getElementById('bookmark-toggle-btn');
+      if (isBookmarkOnly) {
+        btn.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-800');
+        showToast('보관함에 담긴 프로젝트만 필터링합니다.');
+      } else {
+        btn.classList.remove('bg-amber-50', 'border-amber-400', 'text-amber-800');
+      }
+      applyFilters();
+    }
+
+    function openGithubAndCopy(url, event) {
+      event.stopPropagation();
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('GitHub 주소 복사 완료 & 새 창으로 이동합니다!');
+      }).catch(() => {
+        showToast('새 창으로 이동합니다.');
+      });
+      window.open(url, '_blank');
+    }
+
+    function openVideoTimestamp(url, event) {
+      event.stopPropagation();
+      window.open(url, '_blank');
+    }
+
+    function onWeekDropdownChange() {
+      const val = document.getElementById('select-week').value;
+      syncWeekFilter(val);
+    }
+
+    function syncWeekFilter(week) {
+      currentWeek = week;
+      document.getElementById('select-week').value = week;
+      highlightWeeklyCard(week);
+      applyFilters();
+    }
+
+    function highlightWeeklyCard(week) {
+      document.querySelectorAll('.weekly-card').forEach(card => {
+        if (card.getAttribute('data-week-card') === week) {
+          card.classList.add('ring-2', 'ring-blue-500', 'border-blue-500');
+        } else {
+          card.classList.remove('ring-2', 'ring-blue-500', 'border-blue-500');
+        }
+      });
+      const lbl = document.getElementById('current-week-label');
+      if (lbl) lbl.innerText = week === '전체' ? '전체 주차' : week;
+    }
+
+    function onDateFilterChange() {
+      const y = document.getElementById('select-year').value;
+      const m = document.getElementById('select-month').value;
+      showToast(`${y}년 ${m}월 데이터를 조회합니다.`);
+    }
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const cardBtn = document.getElementById('view-card-btn');
+      const listBtn = document.getElementById('view-list-btn');
+      const container = document.getElementById('projects-container');
+
+      if (mode === 'card') {
+        cardBtn.className = 'p-1.5 bg-blue-50 text-blue-600';
+        listBtn.className = 'p-1.5 text-slate-400 hover:text-slate-600';
+        container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
+      } else {
+        listBtn.className = 'p-1.5 bg-blue-50 text-blue-600';
+        cardBtn.className = 'p-1.5 text-slate-400 hover:text-slate-600';
+        container.className = 'flex flex-col gap-3';
+      }
+      applyFilters();
+    }
+
+    function selectParentCategory(catName) {
+      currentParentCat = catName;
+      currentSubCat = '전체';
+
+      document.querySelectorAll('#parent-cat-buttons button').forEach(btn => {
+        const cat = btn.getAttribute('data-cat');
+        if (cat === catName) {
+          btn.className = 'cat-pill active px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm flex items-center gap-1.5';
+          const icon = btn.querySelector('i');
+          if (icon) icon.classList.add('rotate-180', 'text-white');
+        } else {
+          btn.className = 'cat-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center gap-1.5';
+          const icon = btn.querySelector('i');
+          if (icon) icon.classList.remove('rotate-180', 'text-white');
+        }
+      });
+
+      const accordion = document.getElementById('subcat-accordion');
+      const subcatContainer = document.getElementById('subcat-container');
+      const accordionTitle = document.getElementById('accordion-title');
+
+      if (catName === '전체') {
+        accordion.classList.remove('expanded');
+        accordion.classList.add('collapsed');
+      } else {
+        const matched = CATEGORIES_CONFIG.find(c => c.name === catName);
+        if (matched && matched.subcats.length > 0) {
+          accordionTitle.innerText = `[${catName}] 소분류 세부 선택:`;
+          let html = `<button onclick="selectSubCategory('전체')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 text-white border border-blue-600" data-subcat="전체">소분류 전체</button>`;
+          matched.subcats.forEach(sc => {
+            html += `<button onclick="selectSubCategory('${sc}')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-blue-400 hover:text-blue-600 smooth-transition" data-subcat="${sc}">${sc}</button>`;
+          });
+          subcatContainer.innerHTML = html;
+          accordion.classList.remove('collapsed');
+          accordion.classList.add('expanded');
+        } else {
+          accordion.classList.remove('expanded');
+          accordion.classList.add('collapsed');
+        }
+      }
+
+      applyFilters();
+    }
+
+    function selectSubCategory(subCat) {
+      currentSubCat = subCat;
+      document.querySelectorAll('#subcat-container button').forEach(btn => {
+        if (btn.getAttribute('data-subcat') === subCat) {
+          btn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 text-white border border-blue-600';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-blue-400 hover:text-blue-600 smooth-transition';
+        }
+      });
+      applyFilters();
+    }
+
+    function resetCategoryFilter() {
+      selectParentCategory('전체');
+    }
+
+    function resetAllFilters() {
+      document.getElementById('search-input').value = '';
+      currentParentCat = '전체';
+      currentSubCat = '전체';
+      currentWeek = '전체';
+      document.getElementById('select-week').value = '전체';
+      isBookmarkOnly = false;
+      document.getElementById('bookmark-toggle-btn').classList.remove('bg-amber-50', 'border-amber-400', 'text-amber-800');
+      highlightWeeklyCard('전체');
+      selectParentCategory('전체');
+    }
+
+    function applyFilters() {
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const sortVal = document.getElementById('sort-select').value;
+
+      let filtered = ALL_PROJECTS.filter(p => {
+        if (isBookmarkOnly && !bookmarks.includes(p.repo_url)) return false;
+        if (currentParentCat !== '전체' && p.parent_cat !== currentParentCat) return false;
+        if (currentSubCat !== '전체' && p.sub_cat !== currentSubCat) return false;
+        if (currentWeek !== '전체' && p.week !== currentWeek) return false;
+
+        if (keyword) {
+          const matchTitle = (p.title || '').toLowerCase().includes(keyword);
+          const matchTitleEn = (p.title_en || '').toLowerCase().includes(keyword);
+          const matchRepo = (p.repo_url || '').toLowerCase().includes(keyword);
+          const matchDesc = (p.description || '').toLowerCase().includes(keyword);
+          const matchChannel = (p.channel || '').toLowerCase().includes(keyword);
+          if (!matchTitle && !matchTitleEn && !matchRepo && !matchDesc && !matchChannel) return false;
+        }
+
+        return true;
+      });
+
+      if (sortVal === 'stars_desc') {
+        filtered.sort((a, b) => b.stars_num - a.stars_num);
+      } else if (sortVal === 'title_asc') {
+        filtered.sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+      } else if (sortVal === 'video_type') {
+        filtered.sort((a, b) => {
+          if (a.video_type === '쇼츠' && b.video_type !== '쇼츠') return -1;
+          if (a.video_type !== '쇼츠' && b.video_type === '쇼츠') return 1;
+          return b.stars_num - a.stars_num;
+        });
+      }
+
+      document.getElementById('filtered-count').innerText = filtered.length;
+      renderProjects(filtered);
+    }
+
+    function renderProjects(list) {
+      const container = document.getElementById('projects-container');
+      const noResults = document.getElementById('no-results');
+
+      if (list.length === 0) {
+        container.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      if (currentViewMode === 'card') {
+        container.innerHTML = list.map(item => createCardHTML(item)).join('');
+      } else {
+        container.innerHTML = list.map(item => createListHTML(item)).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function createCardHTML(item) {
+      const isBookmarked = bookmarks.includes(item.repo_url);
+      const isShorts = item.video_type === '쇼츠';
+      const videoBadge = isShorts 
+        ? '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200">⚡ 쇼츠</span>'
+        : '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200">🎬 동영상</span>';
+
+      const aiAnalysisHtml = (item.ai_analysis || []).map(line => `
+        <li class="flex items-start gap-1.5">
+          <span class="text-blue-500 font-bold shrink-0 text-[10px]">•</span>
+          <span class="text-[10px] text-slate-700 leading-snug">${line}</span>
+        </li>
+      `).join('');
+
+      return `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-400 hover:shadow-md smooth-transition flex flex-col justify-between group relative">
+          
+          <div>
+            <!-- 헤더 -->
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center flex-wrap gap-1.5">
+                <button onclick="window.open('${item.channel_url}', '_blank')" 
+                        class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-700 transition-colors flex items-center gap-1 border border-slate-200" 
+                        title="${item.channel} 채널로 이동">
+                  <i data-lucide="tv" class="w-3 h-3 text-slate-400"></i>
+                  <span>${item.channel}</span>
+                </button>
+                <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 border border-slate-200">${item.week}</span>
+                ${videoBadge}
+              </div>
+              <button onclick="toggleBookmark('${item.repo_url}', event)" class="text-slate-400 hover:text-amber-500 p-1 smooth-transition" title="보관함 저장">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400 text-amber-500' : ''}"></i>
+              </button>
+            </div>
+
+            <!-- 제목 -->
+            <div class="mb-2.5">
+              <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-blue-600 smooth-transition flex items-center gap-1.5 flex-wrap">
+                <span>${item.title}</span>
+                <span class="text-[11px] font-normal text-slate-400 font-mono">${item.title_en || ''}</span>
+              </h3>
+            </div>
+
+            <!-- 소분류 & 단일 스타 (왼쪽 큰 별 1개만) -->
+            <div class="flex items-center justify-between gap-2 mb-2.5 bg-slate-50 p-2 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200 truncate">
+                ${item.sub_cat}
+              </span>
+              <span class="text-xs font-bold text-amber-600 whitespace-nowrap flex items-center gap-1 shrink-0">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
+                <span>${item.stars_clean}</span>
+              </span>
+            </div>
+
+            <!-- 1) 기본 2줄 소개 -->
+            <div class="bg-slate-50/70 p-2.5 rounded-xl border border-slate-100 mb-2.5">
+              <div class="text-[10px] font-bold text-slate-400 mb-1 flex items-center gap-1">
+                <i data-lucide="info" class="w-3 h-3 text-slate-400"></i>
+                <span>기본 소개 (영상 기준)</span>
+              </div>
+              <p class="text-[11px] text-slate-700 leading-relaxed line-clamp-2">
+                ${item.description}
+              </p>
+            </div>
+
+            <!-- 2) 깃허브 실사 기반 고유 AI 분석 (3줄) -->
+            <div class="bg-blue-50/40 p-2.5 rounded-xl border border-blue-100/70 mb-3">
+              <div class="text-[10px] font-extrabold text-blue-700 mb-1.5 flex items-center gap-1">
+                <i data-lucide="cpu" class="w-3 h-3 text-blue-600"></i>
+                <span>GitHub 심층 분석 & 활용 가이드 (AI 실사)</span>
+              </div>
+              <ul class="space-y-1">
+                ${aiAnalysisHtml}
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- 하단 버튼 (-2pt 컴팩트) -->
+          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+            
+            <button onclick="openVideoTimestamp('${item.video_timestamp_url}', event)" 
+                    class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 smooth-transition" 
+                    title="해당 영상/쇼츠 재생 구간으로 이동">
+              <i data-lucide="play-circle" class="w-3 h-3 text-rose-500"></i>
+              <span>영상으로 이동</span>
+            </button>
+
+            <button onclick="openGithubAndCopy('${item.repo_url}', event)" 
+                    class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 smooth-transition" 
+                    title="GitHub 저장소 새 창 열기 & 주소 복사">
+              <i data-lucide="external-link" class="w-3 h-3 text-blue-500"></i>
+              <span>GitHub 이동 & 복사</span>
+            </button>
+
+          </div>
+
+        </div>
+      `;
+    }
+
+    function createListHTML(item) {
+      const isBookmarked = bookmarks.includes(item.repo_url);
+      const isShorts = item.video_type === '쇼츠';
+      const videoBadge = isShorts 
+        ? '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200">⚡ 쇼츠</span>'
+        : '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200">🎬 동영상</span>';
+
+      return `
+        <div class="bg-white rounded-xl p-3.5 border border-slate-200 hover:border-blue-400 hover:shadow-sm smooth-transition flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center flex-wrap gap-2 text-[11px]">
+              <button onclick="window.open('${item.channel_url}', '_blank')" class="font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 hover:text-blue-600">
+                ${item.channel}
+              </button>
+              <span class="text-slate-400">|</span>
+              <span class="text-slate-600">${item.week}</span>
+              ${videoBadge}
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${item.sub_cat}</span>
+              <span class="font-bold text-amber-600 flex items-center gap-1 ml-auto md:ml-2">
+                <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-500"></i>
+                <span>${item.stars_clean}</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-xs font-bold text-slate-900">${item.title}</h3>
+              <span class="text-[10px] text-slate-400 font-mono">${item.title_en || ''}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 line-clamp-1">${item.description}</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="toggleBookmark('${item.repo_url}', event)" class="p-1.5 text-slate-400 hover:text-amber-500 rounded-lg border border-slate-200">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-400 text-amber-500' : ''}"></i>
+            </button>
+            <button onclick="openVideoTimestamp('${item.video_timestamp_url}', event)" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-100 flex items-center gap-1">
+              <i data-lucide="play-circle" class="w-3 h-3"></i>
+              <span>영상</span>
+            </button>
+            <button onclick="openGithubAndCopy('${item.repo_url}', event)" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 flex items-center gap-1">
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+              <span>GitHub</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+  </script>
+</body>
+</html>

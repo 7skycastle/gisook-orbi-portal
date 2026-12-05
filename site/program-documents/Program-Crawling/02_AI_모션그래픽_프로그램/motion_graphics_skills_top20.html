@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 모션그래픽 필수 핵심 스킬 Top 20 인텔리전스 가이드 & 대시보드</title>
+  
+  <!-- Pretendard 한글 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js & Lucide 아이콘 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4F46E5, #3730A3);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+    }
+    .mockup-window {
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .bezier-curve {
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      animation: drawCurve 2.5s infinite ease-in-out;
+    }
+    @keyframes drawCurve {
+      0% { stroke-dashoffset: 200; }
+      50% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -200; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- 1. 최상단 헤더 네비게이션 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
+          <i data-lucide="layers-3" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900">모션그래픽 필수 핵심 스킬 Top 20 벤치마크</h1>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">실무 디자이너 & 학습자 필독</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">그래프 에디터 이징, 셰이프 모핑, 캐릭터 리깅, 3D 카메라 리그, 익스프레션 코딩 완전 정복</p>
+        </div>
+      </div>
+      
+      <!-- 상단 액션 -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex flex-col text-right">
+          <span class="text-xs text-slate-400">실무 수요 및 인기 기준</span>
+          <span class="text-sm font-bold text-slate-800 flex items-center justify-end gap-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            글로벌 스튜디오 채용 100% 반영
+          </span>
+        </div>
+        <button onclick="switchTab('masteryTab')" class="px-3.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-600"></i>
+          <span>스킬 마스터 로드맵</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 상단 네비게이션 탭 -->
+  <nav class="sticky top-16 z-30 bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1">
+        <span class="text-[11px] font-bold text-slate-400 bg-slate-100 px-2 py-1.5 rounded-md whitespace-nowrap">분석 관점</span>
+        
+        <button onclick="switchTab('skillsRankTab')" id="tabBtn_skillsRankTab" class="tab-btn px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition bg-indigo-600 text-white shadow-xs whitespace-nowrap active">
+          <i data-lucide="trophy" class="w-4 h-4 text-amber-300"></i>
+          <span>Top 20 스킬 랭킹 & 탐색기</span>
+        </button>
+
+        <button onclick="switchTab('masteryTab')" id="tabBtn_masteryTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="compass" class="w-4 h-4 text-purple-500"></i>
+          <span>초보자→프로 6단계 테크트리</span>
+        </button>
+        
+        <button onclick="switchTab('radarTab')" id="tabBtn_radarTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="activity" class="w-4 h-4 text-indigo-500"></i>
+          <span>영역별 중요도 & 난이도 레이더</span>
+        </button>
+        
+        <button onclick="switchTab('toolsTab')" id="tabBtn_toolsTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="cpu" class="w-4 h-4 text-emerald-500"></i>
+          <span>필수 툴 & 플러그인 매핑</span>
+        </button>
+        
+        <button onclick="switchTab('matrixTab')" id="tabBtn_matrixTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="sliders" class="w-4 h-4 text-blue-500"></i>
+          <span>실무 활용 스펙트럼 매트릭스</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. 메인 콘텐츠 컨테이너 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- KPI 요약 인포박스 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+          <i data-lucide="zap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">압도적 중요도 1위 스킬</div>
+          <div class="text-sm font-bold text-slate-900">타이밍 & 이징 커브 조작</div>
+          <div class="text-[11px] text-indigo-600 font-semibold">속도 그래프(Speed Graph) 정복</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+          <i data-lucide="repeat" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">시선 분산 방지 핵심</div>
+          <div class="text-sm font-bold text-slate-900">심리스 트랜지션 & 모핑</div>
+          <div class="text-[11px] text-purple-600 font-semibold">컷 없는 연속적인 시각적 몰입</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <i data-lucide="terminal" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">작업 속도 5배 향상 스킬</div>
+          <div class="text-sm font-bold text-slate-900">익스프레션 & 코딩 자동화</div>
+          <div class="text-[11px] text-emerald-600 font-semibold">Wiggle / Loop / 슬라이더 리그</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="box" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">최고 몸값 테크닉</div>
+          <div class="text-sm font-bold text-slate-900">C4D / Blender 3D 모션</div>
+          <div class="text-[11px] text-amber-600 font-semibold">MoGraph 클로너 & 시뮬레이션</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: TOP 20 스킬 랭킹 & 탐색기 -->
+    <!-- ========================================== -->
+    <section id="skillsRankTab" class="space-y-6">
+      <!-- 필터 및 검색 컨트롤 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="searchInput" oninput="filterSkillCards()" placeholder="스킬명, 영문 키워드(Easing, Morphing, Rigging, Lottie, Tracking), 적용 분야 검색..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-slate-50/50">
+          </div>
+          
+          <!-- 카테고리 필터 칩 -->
+          <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 sm:pb-0">
+            <button onclick="setSkillCategory('all')" class="cat-chip active px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">전체 (20)</button>
+            <button onclick="setSkillCategory('core')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">코어 애니메이션</button>
+            <button onclick="setSkillCategory('technique')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">2D 툴 테크닉</button>
+            <button onclick="setSkillCategory('3d_vfx')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">3D & 시뮬레이션</button>
+            <button onclick="setSkillCategory('code_tech')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">익스프레션 & 웹 Lottie</button>
+            <button onclick="setSkillCategory('art_direct')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">아트 디렉팅 & 사운드</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20대 스킬 카드 그리드 컨테이너 -->
+      <div id="skillsCardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: 초보자부터 프로까지 6단계 마스터 테크트리 -->
+    <!-- ========================================== -->
+    <section id="masteryTab" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-indigo-900 via-slate-900 to-purple-900 text-white p-6 sm:p-8 rounded-3xl shadow-lg relative overflow-hidden">
+        <div class="max-w-3xl space-y-3 relative z-10">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+            <i data-lucide="milestone" class="w-3.5 h-3.5 text-amber-300"></i>
+            단계별 성장 로드맵
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">모션그래픽 디자이너가 거쳐야 할 6단계 마스터 테크트리</h2>
+          <p class="text-xs sm:text-sm text-indigo-200/90 leading-relaxed">
+            단순히 툴의 기능을 외우는 튜토리얼을 넘어, 움직임의 물리 법칙을 체화하고 복잡한 프로덕션 시스템을 주도하는 최고 수준의 모션 디렉터로 도약하는 체계적인 가이드라인입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- 단계 1 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+              LV 1
+            </div>
+            <h3 class="text-base font-bold text-slate-900">모션 12원칙 체화 & 이징(Easing)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>핵심 스킬: 속도 그래프 에디터, 스쿼시&스트레치, 안티시페이션</strong><br>
+              정지해 있던 물체가 서서히 가속하고 감속하는 자연의 물리 법칙을 이해하는 단계입니다. F9(Easy Ease)에 만족하지 않고 그래프 에디터의 베지어 핸들을 직접 당겨 텐션감 있는 커브를 설계할 수 있어야 합니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-blue-600 block mb-0.5">🎯 마스터 미션</span>
+            단순한 원 1개가 통통 튀며 무게감(쇠구슬 vs 고무공)을 시각적으로 표현하는 애니메이션 완성하기.
+          </div>
+        </div>
+
+        <!-- 단계 2 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">
+              LV 2
+            </div>
+            <h3 class="text-base font-bold text-slate-900">벡터 셰이프 & 심리스 트랜지션</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>핵심 스킬: Trim Paths, 리피터, 셰이프 패스 모핑, 매치 컷</strong><br>
+              Illustrator나 Figma에서 가져온 벡터 그래픽을 셰이프 레이어로 변환하고, 컷 전환 없이 자연스럽게 형태가 다른 사물로 변형되는 모핑 테크닉을 정복하여 시각적 리듬을 형성합니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-indigo-600 block mb-0.5">🎯 마스터 미션</span>
+            아이콘 5개가 화면 밖으로 사라지지 않고 그 자리에서 꼬리를 물며 연쇄 모핑되는 15초 루프 영상 제작.
+          </div>
+        </div>
+
+        <!-- 단계 3 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-sm">
+              LV 3
+            </div>
+            <h3 class="text-base font-bold text-slate-900">시네마틱 3D 카메라 & 공간 연출</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>핵심 스킬: 3D 널 리그, 패럴랙스(Parallax), 피사계 심도(DoF)</strong><br>
+              납작한 2D 평면을 Z축으로 깊이감 있게 배치하고 2노드 카메라(Position & Point of Interest)를 널 오브젝트에 페어런트하여 흔들림 없는 다이내믹한 시네마틱 샷을 연출합니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-purple-600 block mb-0.5">🎯 마스터 미션</span>
+            2D 일러스트 숲 풍경을 전경, 중경, 원경 5단계 레이어로 쪼개어 카메라가 뚫고 지나가는 3D 패럴랙스 구현.
+          </div>
+        </div>
+
+        <!-- 단계 4 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
+              LV 4
+            </div>
+            <h3 class="text-base font-bold text-slate-900">캐릭터 리깅 & 감정선 부여</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>핵심 스킬: Duik Bassel, Limber, RubberHose, IK/FK 걷기 사이클</strong><br>
+              단순한 도형을 넘어 인간이나 동물 캐릭터의 뼈대(Bones)를 심고, 관절을 역운동학(IK)으로 조종하여 자연스러운 보행 사이클과 감정 표현(기쁨, 절망, 분노)을 완성합니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-emerald-600 block mb-0.5">🎯 마스터 미션</span>
+            캐릭터가 걸어오다가 발을 헛디디며 넘어졌다가 다시 일어나는 10초 캐릭터 스토리텔링 씬 완성.
+          </div>
+        </div>
+
+        <!-- 단계 5 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">
+              LV 5
+            </div>
+            <h3 class="text-base font-bold text-slate-900">익스프레션 코딩 & 시뮬레이션 VFX</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>핵심 스킬: JavaScript 익스프레션, 파티클, 글리치, 질감 셰이딩</strong><br>
+              수작업 키프레임의 한계를 넘어 `wiggle()`, `loopOut()`, `valueAtTime()` 같은 수학적 코드로 수백 개의 레이어를 연동하고, Trapcode나 C4D 클로너로 입체적이고 방대한 비주얼을 구축합니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-amber-600 block mb-0.5">🎯 마스터 미션</span>
+            단 하나의 슬라이더 컨트롤러로 100개 도형의 회전 각도와 딜레이 타이밍이 일괄 조절되는 스마트 템플릿 제작.
+          </div>
+        </div>
+
+        <!-- 단계 6 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center font-bold text-sm">
+              LV 6
+            </div>
+            <h3 class="text-base font-bold text-slate-900">브랜드 모션 시스템 & 아트 디렉팅</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>핵심 스킬: 브랜드 모션 가이드라인, 사운드 디자인 믹싱, 스토리보드</strong><br>
+              개별 기법을 초월하여 기업의 브랜드 가치(애플의 절제미, 토스의 경쾌함)를 모션 듀레이션과 이징 곡선으로 정량화하고, 음악과 사운드 이펙트를 총괄 지휘하는 최고 단계입니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-pink-600 block mb-0.5">🎯 마스터 미션</span>
+            기업 브랜드를 위한 '모션 디자인 시스템 가이드북(속도값, 트랜지션 규약, 사운드 룰)' 완벽 수립.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 영역별 중요도 & 난이도 레이더 -->
+    <!-- ========================================== -->
+    <section id="radarTab" class="hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="activity" class="w-5 h-5 text-indigo-600"></i>
+            모션그래픽 5대 핵심 역량 평가 레이더 & 밸런스 분석
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">스튜디오 채용 시장에서 요구하는 분야별 학습 투자 가치와 난이도 비교</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <!-- 레이더 차트 -->
+          <div class="lg:col-span-5 bg-slate-50/80 p-4 rounded-xl border border-slate-200/80 flex flex-col items-center">
+            <h3 class="text-xs font-bold text-slate-700 mb-2">5대 영역별 실무 중요도 vs 학습 난이도</h3>
+            <div class="w-full max-w-[340px] aspect-square">
+              <canvas id="skillsRadarChart"></canvas>
+            </div>
+          </div>
+
+          <!-- 레이더 해석 -->
+          <div class="lg:col-span-7 space-y-3 text-xs">
+            <div class="p-4 bg-indigo-50/70 border border-indigo-100 rounded-xl">
+              <div class="font-bold text-indigo-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="gauge" class="w-4 h-4 text-indigo-600"></i>
+                1. 코어 타이밍 & 이징 (기초지만 평생 연마하는 기술)
+              </div>
+              <p class="text-indigo-800 leading-relaxed">
+                모든 모션그래픽의 90% 성패는 키프레임의 속도 곡선에서 갈립니다. 아무리 화려한 3D나 파티클을 얹어도 이징이 딱딱하면 아마추어 티를 벗을 수 없습니다. 난이도는 보통이지만 도달할 수 있는 숙련도의 상한선이 가장 높습니다.
+              </p>
+            </div>
+
+            <div class="p-4 bg-purple-50/70 border border-purple-100 rounded-xl">
+              <div class="font-bold text-purple-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="code" class="w-4 h-4 text-purple-600"></i>
+                2. 익스프레션 & 자동화 (시니어 디자이너의 분기점)
+              </div>
+              <p class="text-purple-800 leading-relaxed">
+                자바스크립트 기반의 익스프레션을 다룰 수 있는 디자이너는 템플릿의 생산성과 확장성에서 비개발 디자이너보다 3~5배 빠릅니다. 수백 개 자막의 크기를 텍스트 길이에 맞춰 자동 반응형 박스로 만드는 스킬이 대표적입니다.
+              </p>
+            </div>
+
+            <div class="p-4 bg-amber-50/70 border border-amber-100 rounded-xl">
+              <div class="font-bold text-amber-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="box" class="w-4 h-4 text-amber-600"></i>
+                3. 3D MoGraph & 물리 시뮬레이션 (최고 연봉을 견인하는 무기)
+              </div>
+              <p class="text-amber-800 leading-relaxed">
+                Cinema 4D(Redshift)와 Blender를 활용한 입체적 공간 조형과 유체, 천(Cloth), 파티클 시뮬레이션은 글로벌 광고 대행사와 테크 대기업(애플, 구글) 제품 발표 영상에서 가장 몸값이 비싼 하이엔드 영역입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20개 스킬 상세 가이드 카드 그리드 -->
+      <div id="skillsDetailGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: 필수 툴 & 플러그인 매핑 -->
+    <!-- ========================================== -->
+    <section id="toolsTab" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">모션그래픽 스킬별 실무 활용 빈도 지수 (100점 만점)</h3>
+              <p class="text-xs text-slate-500">글로벌 채용 공고 및 포트폴리오 심사 가중치 분석</p>
+            </div>
+          </div>
+          <div class="h-72">
+            <canvas id="skillsBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1">스킬별 필수 툴킷 & 플러그인 삼총사</h3>
+            <p class="text-xs text-slate-500 mb-4">프로들이 매일 켜두는 필수 소프트웨어 생태계</p>
+            
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="wrench" class="w-3.5 h-3.5 text-indigo-600"></i>
+                  키프레임 조작의 신: Flow & Motion 4
+                </span>
+                일일이 그래프 에디터를 열지 않고도 원하는 이징 곡선을 프리셋으로 1초 만에 키프레임에 적용해 작업 속도를 극대화합니다.
+              </div>
+
+              <div class="p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="bone" class="w-3.5 h-3.5 text-purple-600"></i>
+                  캐릭터 리깅의 표준: Duik Bassel & Limber
+                </span>
+                관절의 스트레치와 IK 셋업, 자동 눈 깜빡임과 걷기 루프를 수학적으로 계산해 주는 무료/유료 필수 스크립트입니다.
+              </div>
+
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="crosshair" class="w-3.5 h-3.5 text-emerald-600"></i>
+                  트래킹의 끝판왕: Mocha Pro & Lockdown
+                </span>
+                흔들리는 실사 비디오 속 평면이나 휘어지는 옷 주름 표면에 그래픽을 칼같이 밀착 부착시키는 평면 트래커입니다.
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>* 크롤링 벤치마크 기준일: 2026</span>
+            <span class="text-indigo-600 font-semibold">글로벌 20대 스킬셋 매핑</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 플러그인 매핑 테이블 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="table" class="w-4 h-4 text-indigo-600"></i>
+            스킬별 권장 소프트웨어 & 대표 플러그인 매핑표
+          </h3>
+          <span class="text-xs text-slate-400">가로 스크롤로 확인 가능합니다</span>
+        </div>
+        
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 whitespace-nowrap">순위 / 스킬명</th>
+                <th class="p-3.5 whitespace-nowrap">기본 호스트 프로그램</th>
+                <th class="p-3.5 whitespace-nowrap">생산성 극대화 추천 플러그인</th>
+                <th class="p-3.5 whitespace-nowrap">주요 산출물 포맷</th>
+                <th class="p-3.5 whitespace-nowrap">학습 소요 시간(추천)</th>
+                <th class="p-3.5 whitespace-nowrap text-center">미리보기 & 상세</th>
+              </tr>
+            </thead>
+            <tbody id="toolsTableBody" class="divide-y divide-slate-100">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: 실무 활용 스펙트럼 (매트릭스) -->
+    <!-- ========================================== -->
+    <section id="matrixTab" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
+              스킬별 산업 분야 적용 매트릭스
+            </h2>
+            <p class="text-xs text-slate-500">브랜드 필름, 광고 영상, UI/UX 인터랙션, 유튜브/숏폼, 방송 타이틀 적용 여부</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">● 필수 적용</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800">▲ 빈번 활용</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">✕ 선택 사항</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 whitespace-nowrap">스킬명</th>
+                <th class="p-3.5 whitespace-nowrap text-center">브랜드 광고/필름</th>
+                <th class="p-3.5 whitespace-nowrap text-center">UI/UX & 웹모션</th>
+                <th class="p-3.5 whitespace-nowrap text-center">유튜브 & 숏폼</th>
+                <th class="p-3.5 whitespace-nowrap text-center">방송/영화 타이틀</th>
+                <th class="p-3.5 whitespace-nowrap text-center">난이도</th>
+                <th class="p-3.5 whitespace-nowrap text-center">시장 수요</th>
+                <th class="p-3.5 whitespace-nowrap">핵심 키워드</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody" class="divide-y divide-slate-100">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 심층 분석 & 모의 화면 미리보기 팝업 모달 -->
+  <!-- ========================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-100">
+      
+      <!-- 모달 상단 헤더 -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50 via-indigo-50/20 to-white">
+        <div class="flex items-center gap-3">
+          <div id="modalLogo" class="w-11 h-11 rounded-2xl flex items-center justify-center text-white text-xs font-black shadow-md">
+            <!-- 로고 텍스트 -->
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modalRank" class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">1위</span>
+              <h3 id="modalName" class="text-lg sm:text-xl font-bold text-slate-900">타이밍 & 이징 커브 조작</h3>
+              <span id="modalEnName" class="text-xs text-slate-500 font-medium">Timing, Spacing & Easing Curves</span>
+            </div>
+            <p id="modalTagline" class="text-xs text-slate-500 mt-0.5">모든 모션그래픽의 알파이자 오메가, 움직임의 물리적 생명력</p>
+          </div>
+        </div>
+        
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 모달 서브 탭 -->
+      <div class="px-5 border-b border-slate-200 bg-slate-50/80 flex items-center gap-4 text-xs font-bold">
+        <button onclick="switchModalTab('visualTab')" id="modalTabBtn_visualTab" class="py-2.5 border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-1.5 transition">
+          <i data-lucide="monitor" class="w-4 h-4"></i>
+          <span>📐 모의 인터페이스 & 커브 시뮬레이션</span>
+        </button>
+        <button onclick="switchModalTab('masteryDetailTab')" id="modalTabBtn_masteryDetailTab" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>💡 핵심 원리 & 마스터 방법론</span>
+        </button>
+        <button onclick="switchModalTab('pitfallTab')" id="modalTabBtn_pitfallTab" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          <span>⚠️ 흔한 실수(Mistakes) vs 프로 팁(Pro Tip)</span>
+        </button>
+      </div>
+
+      <!-- 모달 스크롤 본문 -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 custom-scrollbar text-xs">
+        
+        <!-- SUB-TAB 1: 모의 인터페이스 미리보기 -->
+        <div id="modalSubTab_visualTab" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-indigo-600"></i>
+              스킬 적용 작업 화면 시뮬레이션
+            </span>
+            <span class="text-[11px] text-slate-400">After Effects 및 전문 도구 작업 환경</span>
+          </div>
+
+          <!-- 실제 목업 시뮬레이터 컨테이너 -->
+          <div id="modalMockupContainer" class="rounded-2xl overflow-hidden mockup-window bg-slate-900 border border-slate-700 text-slate-200">
+            <!-- JS 동적 주입 -->
+          </div>
+
+          <!-- 기획 포인트 하이라이트 박스 -->
+          <div class="p-3.5 bg-indigo-50/80 border border-indigo-200/80 rounded-2xl flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h5 class="font-bold text-indigo-950 text-xs mb-0.5">실무자 코어 인사이트 (Key Takeaway)</h5>
+              <p id="modalKeyTakeaway" class="text-indigo-800 leading-relaxed text-xs">
+                <!-- 팁 내용 -->
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: 핵심 원리 & 마스터 방법론 -->
+        <div id="modalSubTab_masteryDetailTab" class="hidden space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+            <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
+              <i data-lucide="compass" class="w-4 h-4 text-indigo-600"></i>
+              이론적 배경 및 동작 메커니즘
+            </h4>
+            <div id="modalSkillReview" class="text-slate-700 leading-relaxed space-y-2">
+              <!-- 스킬 원리 내용 -->
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/60">
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">스킬 카테고리</span>
+                <span id="modalCategory" class="font-bold text-slate-800">코어 애니메이션</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">학습 난이도</span>
+                <span id="modalDifficulty" class="font-bold text-amber-600">중급 (Lv.3)</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">실무 중요도</span>
+                <span id="modalImportance" class="font-bold text-indigo-600">100 / 100</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">권장 툴</span>
+                <span id="modalTools" class="font-bold text-slate-800">AE (Flow)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 마스터 커리큘럼 불릿 -->
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
+            <h5 class="font-bold text-slate-900 text-xs">스킬 마스터 체크리스트 (Mastery Steps)</h5>
+            <ul id="modalDetailedSteps" class="space-y-1.5 text-slate-700 list-disc list-inside">
+              <!-- 단계 목록 -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: 흔한 실수 vs 프로 팁 -->
+        <div id="modalSubTab_pitfallTab" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-2">
+              <h5 class="font-bold text-rose-900 flex items-center gap-1 text-xs">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600"></i>
+                초보자가 가장 많이 하는 실수 (Common Mistakes)
+              </h5>
+              <ul id="modalMistakesList" class="space-y-1.5 text-rose-800 list-disc list-inside">
+                <!-- 실수 리스트 -->
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-2">
+              <h5 class="font-bold text-emerald-900 flex items-center gap-1 text-xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                시니어의 실무 팁 & 노하우 (Pro Tips)
+              </h5>
+              <ul id="modalProTipsList" class="space-y-1.5 text-emerald-800 list-disc list-inside">
+                <!-- 팁 리스트 -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- 추천 레퍼런스 -->
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+            <span class="font-bold text-slate-900 text-xs">추천 레퍼런스 & 추천 스터디 채널:</span>
+            <p id="modalReference" class="text-slate-600 text-xs">School of Motion, Ben Marriott, Eyedesyn</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 모달 푸터 액션 -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+          닫기
+        </button>
+        <div class="text-xs text-slate-400">
+          모션그래픽 디자이너 필수 역량 인덱스 #2026
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <p class="font-medium text-slate-700">2026 모션그래픽 필수 핵심 스킬 Top 20 인텔리전스 가이드</p>
+        <p class="text-[11px] text-slate-400">글로벌 디자인 스튜디오 채용 기준과 실무 파이프라인 데이터베이스</p>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <span>프리미엄 K-Intelligence 대시보드</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: 데이터셋 및 대시보드 로직 -->
+  <!-- ========================================== -->
+  <script>
+    // 20대 모션그래픽 필수 핵심 스킬 전수 데이터셋
+    const motionSkills = [
+      {
+        id: "timing_easing",
+        rank: 1,
+        name: "타이밍 & 이징 커브 조작",
+        enName: "Timing, Spacing & Easing Curves",
+        category: "core",
+        categoryLabel: "코어 애니메이션",
+        tagline: "모든 모션그래픽의 90% 성패를 결정짓는 속도 그래프와 베지어 커브의 물리학",
+        importance: 100,
+        difficulty: "중급 (Lv.2)",
+        difficultyScore: 7.5,
+        primaryTools: "After Effects (Flow / Motion 4)",
+        plugins: "Flow, EaseCopy, Motion 4",
+        outputFormat: "MP4 / Lottie / ProRes",
+        studyHours: "2~3주 집중 훈련",
+        bgGradient: "from-indigo-600 to-blue-700",
+        logoText: "EASE",
+        keyTakeaway: "F9(기본 Easy Ease 33.3%)만 누르는 것을 즉시 멈추고, 그래프 에디터를 열어 피크 속도 지점(Impact Frame)을 70~85%까지 당겨 당돌하고 쫄깃한 스피드 텐션을 만드는 연습을 하세요.",
+        skillReview: "정지해 있던 사물이 움직이고 멈출 때 현실 세계의 관성, 무게감, 마찰력을 시각화하는 절대 원칙입니다. '스페이싱(Spacing: 프레임 간의 간격)'과 '타이밍(Timing: 동작에 걸리는 총 시간)'을 정복하지 못하면 아무리 화려한 이펙트를 얹어도 어색한 아마추어 영상을 벗어날 수 없습니다.",
+        features: [
+          "속도 그래프(Speed Graph)와 값 그래프(Value Graph)의 완벽한 구분 활용",
+          "Fast In / Slow Out (빠르게 등장해 쫀득하게 멈추는) 현대적 모션 커브 구현",
+          "디즈니 12대 원칙 중 Squash & Stretch, Anticipation, Follow Through의 수학적 반영",
+          "키프레임 간격 조절을 통한 무게감 차별화 (깃털 vs 쇠공)",
+          "Flow 플러그인을 활용한 커스텀 베지어 커브 프리셋 저장 및 공유"
+        ],
+        mistakes: [
+          "모든 키프레임에 단순히 F9만 걸어두어 모든 움직임이 밋밋하고 기계적으로 느껴짐",
+          "모션의 시작과 끝 프레임 길이를 너무 길게 잡아 영상 전체가 늘어지고 지루해짐",
+          "위치(Position)와 크기(Scale)의 이징 커브가 불일치하여 사물이 따로 노는 현상"
+        ],
+        proTips: [
+          "그래프 에디터 핸들을 80% 이상 강하게 당겨 빠른 폭발력(Snappy Motion)을 줄 때 모션의 현대적 세련미가 배가됩니다.",
+          "피사체가 멈추기 전 1~2프레임 정도 살짝 오버슛(Overshoot)했다가 되돌아오는 반동을 주면 생명력이 생깁니다."
+        ],
+        mockupType: "graph_editor",
+        matrix: { brand: "● 필수", ui: "● 필수", youtube: "● 필수", title: "● 필수", market: "최상" }
+      },
+      {
+        id: "seamless_morphing",
+        rank: 2,
+        name: "심리스 트랜지션 & 셰이프 모핑",
+        enName: "Seamless Transitions & Shape Morphing",
+        category: "technique",
+        categoryLabel: "2D 툴 테크닉",
+        tagline: "컷 전환 없이 눈을 뗄 수 없게 만드는 형태 변형과 매치 컷(Match Cut)의 미학",
+        importance: 98,
+        difficulty: "상급 (Lv.4)",
+        difficultyScore: 8.8,
+        primaryTools: "After Effects / Illustrator",
+        plugins: "Super Morphings, Ray Dynamic Texture",
+        outputFormat: "MP4 / ProRes 422",
+        studyHours: "3~4주 심화",
+        bgGradient: "from-purple-600 to-pink-600",
+        logoText: "MORPH",
+        keyTakeaway: "A 사물에서 B 사물로 바뀔 때 두 사물이 공통으로 가진 기하학적 요소(원, 직선, 회전축)를 찾아내어 시선이 끊기지 않게 연결하는 '시각적 매치 컷'을 설계하세요.",
+        skillReview: "모션그래픽이 단순 실사 영상과 차별화되는 가장 매혹적인 지점입니다. 사각 모니터가 커피잔으로 변하고, 커피잔이 돌아가는 시계로 변하는 등 카메라 컷 없이 시청자의 시선을 화면 안에 100% 가두어 두는 고난도 테크닉입니다.",
+        features: [
+          "Path 키프레임을 이용한 벡터 버텍스(Vertex) 1:1 매칭 변형",
+          "스케일과 회전을 이용한 마스크 트랜지션 (Zoom Through Transition)",
+          "사물의 공통 모션 벡터를 일치시키는 운동 매치 컷 (Match Cut)",
+          "트림 패스(Trim Paths)를 활용한 선에서 면으로의 자연스러운 전환",
+          "색상 반전을 활용한 전경과 배경의 반전 트랜지션"
+        ],
+        mistakes: [
+          "두 사물의 버텍스(점) 개수가 맞지 않아 변형 도중 패스가 꼬이고 뒤틀림",
+          "트랜지션이 일어나는 속도가 너무 느려서 변형 중간 단계의 못생긴 형태가 노출됨",
+          "화면의 초점(Focal Point)이 A에서 B로 이동할 때 시선 유도선이 단절됨"
+        ],
+        proTips: [
+          "모핑이 일어나는 순간(중간 2~4프레임)에 빠른 이동 스피드를 주거나 모션 블러를 얹어 어색한 변형 구간을 영리하게 가리세요.",
+          "First Vertex(첫 번째 점)의 위치를 두 도형 모두 상단 중앙으로 일치시키면 꼬임이 사라집니다."
+        ],
+        mockupType: "morph_view",
+        matrix: { brand: "● 필수", ui: "▲ 빈번", youtube: "● 필수", title: "● 필수", market: "최상" }
+      },
+      {
+        id: "kinetic_typography",
+        rank: 3,
+        name: "키네틱 타이포그래피 (타입 인 모션)",
+        enName: "Kinetic Typography & Type in Motion",
+        category: "technique",
+        categoryLabel: "2D 툴 테크닉",
+        tagline: "글자에 호흡과 목소리를 입히는 텍스트 애니메이터와 템포 디자인",
+        importance: 96,
+        difficulty: "중급 (Lv.2)",
+        difficultyScore: 7.0,
+        primaryTools: "After Effects",
+        plugins: "Mister Horse, TextEvo, TypeMonkey",
+        outputFormat: "MP4 / Lottie / WebM",
+        studyHours: "2주 정복",
+        bgGradient: "from-emerald-600 to-teal-700",
+        logoText: "TYPE",
+        keyTakeaway: "텍스트 전체를 한 번에 움직이지 말고, AE의 'Text Animator' 속 [Range Selector]와 [Wiggly Selector]를 써서 글자(Characters) 단위로 지연(Delay)을 주어 리드미컬하게 등장시키세요.",
+        skillReview: "메시지를 가장 직관적으로 전달하는 광고 및 숏폼의 핵심 스킬입니다. 텍스트가 단순히 나타나는 것을 넘어, 말하는 성우의 억양과 음절 박자에 정확히 일치하여 튀어나오고 흩어지는 감정적 표현력을 부여합니다.",
+        features: [
+          "After Effects 텍스트 애니메이터(Text Animator)의 다중 셀렉터 완벽 제어",
+          "자간(Tracking), 행간(Leading), 블러(Blur), 3D 글자 단위 회전 연출",
+          "나레이션 음성의 파형(Audio Waveform)과 밀리초 단위로 일치하는 싱크",
+          "오버랩 텍스트 및 대각선/원형 패스를 따라 흐르는 타이포 경로 애니메이션",
+          "스마트 자동 크기 조절 박스(SourceRectAtTime 익스프레션 연동)"
+        ],
+        mistakes: [
+          "화려한 모션에 치중한 나머지 글자의 본질인 '가독성(Readability)'을 해침",
+          "시청자가 글을 다 읽기도 전에 화면에서 사라져버리는 호흡 조절 실패",
+          "폰트의 성격(세리프 vs 산세리프)과 모션의 무드(경쾌함 vs 중후함)가 충돌함"
+        ],
+        proTips: [
+          "일반적인 인간의 읽기 속도는 초당 4~5단어입니다. 문장이 완성된 후 최소 0.8초는 정지 상태를 유지해 주어야 뇌에 각인됩니다.",
+          "강조하고 싶은 키워드 단 하나만 스케일을 1.2배 키우고 컬러를 바꿔 시선을 집중시키세요."
+        ],
+        mockupType: "typography_view",
+        matrix: { brand: "● 필수", ui: "● 필수", youtube: "● 필수", title: "● 필수", market: "최상" }
+      },
+      {
+        id: "vector_shapes",
+        rank: 4,
+        name: "벡터 셰이프 레이어 테크닉",
+        enName: "Vector Shape Layer Techniques",
+        category: "technique",
+        categoryLabel: "2D 툴 테크닉",
+        tagline: "트림 패스(Trim Paths), 리피터(Repeater), 윅글 패스로 만드는 화려한 그래픽 버스트",
+        importance: 95,
+        difficulty: "초중급 (Lv.2)",
+        difficultyScore: 6.5,
+        primaryTools: "After Effects / Illustrator",
+        plugins: "Overlord, BattleAxe 스위트",
+        outputFormat: "MP4 / Lottie / SVG",
+        studyHours: "2주 정복",
+        bgGradient: "from-blue-600 to-indigo-700",
+        logoText: "SHAPE",
+        keyTakeaway: "Illustrator와 After Effects를 실시간으로 잇는 'Overlord' 플러그인을 활용하여 벡터 레이어를 1초 만에 셰이프 레이어로 넘겨받고, Repeater로 화려한 폭죽(Burst) 효과를 구축하세요.",
+        skillReview: "모션그래픽 특유의 깔끔하고 현대적인 플랫(Flat) 디자인을 책임지는 기본기입니다. 선이 유기적으로 그려지는 트림 패스와 수십 개의 원이 회전하는 리피터 연출은 브랜드 로고 애니메이션과 인포그래픽의 필수 요소입니다.",
+        features: [
+          "Trim Paths를 이용한 네온 라인 드로잉 및 프로그레스 링 연출",
+          "Repeater(반복자)를 통한 만화경 효과, 나선형 입체 패턴 및 파티클 버스트",
+          "Wiggle Paths 및 ZigZag를 활용한 번개, 액체, 유기적 물결 표현",
+          "Merge Paths를 활용한 불리언(합집합/교집합) 마스크 애니메이션",
+          "Illustrator 벡터 파일의 무손실 확대(Continuously Rasterize) 파이프라인"
+        ],
+        mistakes: [
+          "일러스트레이터 파일을 그대로 올려놓고 셰이프 레이어로 변환하지 않아 트림 패스 기능을 못 씀",
+          "리피터의 Copies 수치를 과도하게 올려 뷰포트 렌더링 렉을 유발함",
+          "앵커 포인트(Anchor Point)가 오브젝트의 중심이 아닌 엉뚱한 곳에 가 있어 회전 시 축이 흔들림"
+        ],
+        proTips: [
+          "Pan Behind Tool(단축키 Y)을 누르고 Ctrl 키를 누른 채 더블 클릭하면 앵커 포인트가 정확히 레이어 한가운데로 스냅됩니다.",
+          "여러 개의 원을 시간차(Stagger)를 두고 폭발시키면 2D 애니메이션 특유의 풍성함이 살아납니다."
+        ],
+        mockupType: "shape_view",
+        matrix: { brand: "● 필수", ui: "● 필수", youtube: "● 필수", title: "▲ 빈번", market: "상" }
+      },
+      {
+        id: "camera_3d_rig",
+        rank: 5,
+        name: "3D 공간 연출 & 널(Null) 카메라 리그",
+        enName: "3D Space & Null Camera Rigging",
+        category: "3d_vfx",
+        categoryLabel: "3D & 시뮬레이션",
+        tagline: "납작한 2D 평면을 시네마틱 3D 깊이감으로 탈바꿈시키는 카메라 제어술",
+        importance: 94,
+        difficulty: "중상급 (Lv.3)",
+        difficultyScore: 7.8,
+        primaryTools: "After Effects",
+        plugins: "Sure Target 2, Handy Cam",
+        outputFormat: "MP4 / ProRes",
+        studyHours: "3주",
+        bgGradient: "from-amber-600 to-rose-600",
+        logoText: "3DCAM",
+        keyTakeaway: "카메라 레이어를 직접 움직이면 회전축이 꼬여 제어가 불가능해집니다. 항상 '3D Null Object'를 만들어 카메라를 페어런트(Parent)한 뒤, 널의 위치와 회전을 조작하는 리그를 만드세요.",
+        skillReview: "2D 평면 모션에 웅장한 공간감을 부여하는 테크닉입니다. Z축 깊이(Depth)를 활용해 전경(Foreground), 중경(Midground), 원경(Background)을 배치하고, 카메라를 이동시키면 가까운 물체는 빠르게, 먼 물체는 느리게 움직이는 패럴랙스(Parallax) 효과가 극대화됩니다.",
+        features: [
+          "2노드(Two-Node) 카메라의 Position과 Point of Interest 완벽 분리 조작",
+          "카메라-널(Null) 리그 시스템을 통한 짐벌 락(Gimbal Lock) 방지",
+          "패럴랙스(Parallax) 깊이감 연출 및 2.5D 사진 입체화(Projection Mapping)",
+          "피사계 심도(Depth of Field: DoF)와 조리개(Aperture)를 활용한 감성적 아웃포커스",
+          "3D 라이트(Spotlight, Point Light)와 그림자(Cast Shadows) 베이킹"
+        ],
+        mistakes: [
+          "카메라의 Point of Interest를 끄지 않아 회전할 때 원하지 않는 방향으로 시선이 꺾임",
+          "Z축 간격을 너무 촘촘하게 두어 3D 공간을 썼음에도 2D처럼 납작해 보임",
+          "피사계 심도의 블러 값을 너무 과하게 주어 주요 피사체까지 흐릿해지는 실수"
+        ],
+        proTips: [
+          "포커스 거리(Focus Distance)를 레이어에 쉽게 맞추려면, 카메라 옵션에서 'Link Focus Distance to Layer' 익스프레션을 활용하세요.",
+          "실제 카메라의 손떨림 느낌을 내려면 널 오브젝트에 아주 미세한 `wiggle(1, 10)`을 부여하세요."
+        ],
+        mockupType: "camera_view",
+        matrix: { brand: "● 필수", ui: "▲ 빈번", youtube: "● 필수", title: "● 필수", market: "최상" }
+      },
+      {
+        id: "expressions_coding",
+        rank: 6,
+        name: "AE 익스프레션 & 스크립팅 자동화",
+        enName: "After Effects Expressions & Automation",
+        category: "code_tech",
+        categoryLabel: "익스프레션 & 웹 Lottie",
+        tagline: "키프레임 노가다를 끝내는 자바스크립트 수식 코딩, 시니어 디자이너의 비밀 무기",
+        importance: 93,
+        difficulty: "상급 (Lv.4)",
+        difficultyScore: 8.5,
+        primaryTools: "After Effects (ExtendScript / JS)",
+        plugins: "KBar, ScriptUI, VS Code",
+        outputFormat: "AEP / MOGRT",
+        studyHours: "4주 심화",
+        bgGradient: "from-slate-800 to-indigo-900",
+        logoText: "CODE",
+        keyTakeaway: "`loopOut('cycle')`, `wiggle(5, 30)`, `valueAtTime()`의 3대 핵심 익스프레션만 외워도 키프레임 생성 작업을 70% 줄이고 무한 반복 루프를 만들 수 있습니다.",
+        skillReview: "모션그래픽에 수학과 프로그래밍을 결합하는 영역입니다. 수백 개의 레이어가 마우스 움직임을 따라 차례대로 따라오게 하거나, 텍스트 길이에 맞춰 배경 사각형이 자동으로 늘어나는 반응형 MOGRT(모션 그래픽 템플릿)를 구축할 수 있습니다.",
+        features: [
+          "Wiggle, LoopOut, ValueAtTime, Clamp, Linear 등 핵심 내장 함수 마스터",
+          "자막 길이에 실시간 반응하는 `sourceRectAtTime()` 스마트 박스 리그",
+          "슬라이더 컨트롤러(Slider Control)를 이용한 다중 레이어 일괄 파라미터 제어",
+          "인덱스(index) 연동을 통한 무한 계단식 레이어 지연(Stagger Animation)",
+          "프리미어 프로 편집자를 위한 모션 템플릿(MOGRT) 패키징"
+        ],
+        mistakes: [
+          "대소문자를 엄격히 구분하는 자바스크립트 문법(예: Loopout 대신 loopOut) 에러",
+          "너무 많은 복합 익스프레션을 무작정 걸어 실시간 램 프리뷰 속도가 저하됨",
+          "다른 레이어 이름을 참조할 때 레이어 이름이 바뀌면 익스프레션 링크가 깨지는 문제"
+        ],
+        proTips: [
+          "키프레임에 탄성 바운스를 자동으로 주는 'Inertial Bounce' 스크립트를 메모장에 저장해 두고 필요할 때마다 붙여넣으세요.",
+          "익스프레션 결과를 키프레임으로 확정하려면 'Convert Expression to Keyframes'를 실행하세요."
+        ],
+        mockupType: "expression_view",
+        matrix: { brand: "● 필수", ui: "● 필수", youtube: "● 필수", title: "▲ 빈번", market: "최상" }
+      },
+      {
+        id: "character_rigging",
+        rank: 7,
+        name: "캐릭터 리깅 & 보행 사이클",
+        enName: "Character Rigging & Walk Cycles",
+        category: "core",
+        categoryLabel: "코어 애니메이션",
+        tagline: "인체 해부학과 역운동학(IK) 뼈대로 만드는 생동감 넘치는 캐릭터 연기",
+        importance: 91,
+        difficulty: "최상급 (Lv.5)",
+        difficultyScore: 9.2,
+        primaryTools: "After Effects / Duik Bassel / Limber",
+        plugins: "Duik Angela, Limber, RubberHose 3, Joysticks 'n Sliders",
+        outputFormat: "MP4 / Lottie",
+        studyHours: "4~6주 심화",
+        bgGradient: "from-rose-600 to-red-700",
+        logoText: "RIG",
+        keyTakeaway: "골반(Hips/Root)을 모든 모션의 최상위 부모로 설정하고, 발목을 움직이면 무릎과 허벅지가 자동으로 꺾이는 'IK(Inverse Kinematics)' 시스템을 구축하세요.",
+        skillReview: "설명 영상(Explainer Video)과 브랜드 애니메이션의 꽃입니다. 일러스트 캐릭터의 관절을 쪼개어 가상 뼈대를 심고, 컨트롤러 하나로 걸어가거나 점프하고 표정을 짓게 만드는 고도의 테크닉입니다.",
+        features: [
+          "Duik Bassel 및 Limber를 활용한 2D 인체 관절 IK/FK 리그 셋업",
+          "자연스러운 걷기 사이클(Walk Cycle: Contact, Down, Pass, Up 포즈 4단계)",
+          "Joysticks 'n Sliders를 활용한 2D 얼굴 각도 360도 회전(Faux 3D Face)",
+          "몸통 회전에 따른 옷자락, 넥타이, 머리카락의 2차 모션(Secondary Motion)",
+          "손가락 및 발목 본(Bone) 정밀 컨트롤러 연동"
+        ],
+        mistakes: [
+          "발이 바닥을 딛고 있을 때 뒤로 밀리는 슬라이딩(Foot Sliding) 현상 발생",
+          "무릎이나 팔꿈치가 관절 반대 방향으로 꺾이는 역방향 조인트 에러",
+          "몸통은 가만히 있는데 팔다리만 붕붕 젓는 부자연스러운 보행 모션"
+        ],
+        proTips: [
+          "사람이 걸을 때 골반과 머리는 위아래로 포물선을 그리며 요동칩니다. Y축 높낮이 변화를 반드시 주어야 자연스럽습니다.",
+          "Limber 플러그인을 쓰면 뼈대 생성 없이도 셰이프 레이어만으로 늘어나는 고무줄 팔다리를 10초 만에 만들 수 있습니다."
+        ],
+        mockupType: "rigging_view",
+        matrix: { brand: "● 필수", ui: "▲ 빈번", youtube: "● 필수", title: "✕ 선택", market: "상" }
+      },
+      {
+        id: "c4d_mograph",
+        rank: 8,
+        name: "Cinema 4D MoGraph & 클로너",
+        enName: "Cinema 4D MoGraph & Cloner Systems",
+        category: "3d_vfx",
+        categoryLabel: "3D & 시뮬레이션",
+        tagline: "전 세계 모션그래픽 스튜디오의 상징, 수천 개의 3D 오브젝트를 지휘하는 필드와 이펙터",
+        importance: 92,
+        difficulty: "상급 (Lv.4)",
+        difficultyScore: 8.9,
+        primaryTools: "Cinema 4D / Redshift",
+        plugins: "Greyscalegorilla Plus, Redshift, Octane",
+        outputFormat: "ProRes / EXR 시퀀스",
+        studyHours: "6~8주",
+        bgGradient: "from-blue-700 to-cyan-600",
+        logoText: "C4D",
+        keyTakeaway: "클로너(Cloner)에 오브젝트를 넣고, 'Field(필드)'를 통과시켜 위치, 회전, 색상이 도미노처럼 연속으로 반응하는 절차적 모션을 구축하세요.",
+        skillReview: "2D 모션의 한계를 부수고 방송 타이틀, 나이키·애플 3D 광고, 웅장한 로고 인트로를 제작하는 글로벌 업계 1위 3D 모션그래픽 툴킷입니다. 키프레임을 일일이 찍지 않고 수학적 이펙터로 대규모 모션을 통제합니다.",
+        features: [
+          "Cloner와 Matrix를 활용한 기하학적 3D 배열 및 패턴 애니메이션",
+          "Fields(리니어, 구형, 박스 필드)를 이용한 파동형 모션 감쇠(Falloff)",
+          "Redshift / Octane GPU 렌더러를 통한 포토리얼리스틱 유리/금속 셰이딩",
+          "시뮬레이션 다이내믹스: 3D 오브젝트 충돌(Rigid Body), 천(Cloth), 풍선 연출",
+          "Cineware를 통한 After Effects 컴포지션 실시간 라이브 연동"
+        ],
+        mistakes: [
+          "조명(Lighting) 설정 없이 기본 앰비언트 라이트로만 렌더하여 3D 질감이 촌스러워짐",
+          "폴리곤 수가 너무 많은 고용량 CAD 모델을 클로너에 넣어 시스템이 다운됨",
+          "2D 타이밍 감각 없이 3D 카메라만 마구 돌려 멀미를 유발하는 연출"
+        ],
+        proTips: [
+          "3점 조명(Key, Fill, Rim)과 HDRI 환경 맵을 구축하고 카메라 초점 거리를 85mm 이상으로 좁히면 광고 수준의 깊이감이 생깁니다.",
+          "C4D의 볼륨 빌더(Volume Builder)를 쓰면 액체처럼 뭉쳐지는 메타볼 모션을 손쉽게 연출할 수 있습니다."
+        ],
+        mockupType: "c4d_view",
+        matrix: { brand: "● 필수", ui: "✕ 선택", youtube: "▲ 빈번", title: "● 필수", market: "최상" }
+      },
+      {
+        id: "lottie_web_motion",
+        rank: 9,
+        name: "인터랙티브 웹 모션 & Lottie (UI/UX)",
+        enName: "Interactive Web Motion & Lottie (UI/UX)",
+        category: "code_tech",
+        categoryLabel: "익스프레션 & 웹 Lottie",
+        tagline: "웹과 모바일 앱에 60fps로 살아 숨 쉬는 수 킬로바이트(KB) 초경량 JSON 벡터 애니메이션",
+        importance: 90,
+        difficulty: "중급 (Lv.3)",
+        difficultyScore: 7.2,
+        primaryTools: "After Effects / LottieFiles / Jitter",
+        plugins: "Bodymovin, LottieLab, Jitter Figma Plugin",
+        outputFormat: "Lottie JSON / dotLottie",
+        studyHours: "2주 정복",
+        bgGradient: "from-teal-500 to-emerald-600",
+        logoText: "LOTTIE",
+        keyTakeaway: "무거운 MP4 대신 Airbnb가 개발한 Bodymovin으로 벡터 애니메이션을 JSON 코드로 추출하세요. 그라디언트나 효과(Effect) 대신 순수 셰이프 레이어 패스만 써야 용량이 20KB 이하로 최적화됩니다.",
+        skillReview: "토스, 당근, 에어비앤비 등 탑 테크 기업들이 가장 갈망하는 모션 디자이너의 필수 스킬입니다. 온보딩 일러스트, 성공 체크마크, 로딩 인디케이터가 사용자의 터치와 스크롤에 반응하도록 프로그래밍 코드로 변환합니다.",
+        features: [
+          "Bodymovin 확장 프로그램을 이용한 After Effects to JSON 완벽 렌더링",
+          "LottieFiles 플랫폼을 통한 실시간 웹/iOS/안드로이드 프리뷰 및 색상 교체",
+          "마우스 호버(Hover), 스크롤 진행률, 클릭 인터랙션 트리거 연동 규약",
+          "지원되지 않는 AE 효과(Effect 플러그인, 3D 카메라 등) 배제 및 최적화 노하우",
+          "Figma 애니메이션을 Jitter를 통해 원클릭 Lottie로 내보내기"
+        ],
+        mistakes: [
+          "Lottie가 지원하지 않는 마스크 블렌드 모드나 서드파티 이펙트를 넣어 웹에서 렌더 오류 발생",
+          "불필요한 키프레임이 너무 많아 JSON 텍스트 파일 용량이 메가바이트(MB) 단위로 비대해짐",
+          "화면 배율(DPI)에 따른 반응형 스케일 설계를 고려하지 않는 실수"
+        ],
+        proTips: [
+          "모든 비트맵 이미지(PNG/JPG)를 지우고 순수 벡터 셰이프로만 작업하세요. 용량이 1/100로 줄어들고 화면을 아무리 확대해도 선명합니다.",
+          "최신 'dotLottie' 포맷을 사용하면 여러 애니메이션을 하나로 묶고 파일 크기를 추가로 80% 줄일 수 있습니다."
+        ],
+        mockupType: "lottie_view",
+        matrix: { brand: "▲ 빈번", ui: "● 필수", youtube: "✕ 선택", title: "✕ 선택", market: "최상" }
+      },
+      {
+        id: "sound_design_sync",
+        rank: 10,
+        name: "사운드 디자인 & 비주얼 오디오 싱크",
+        enName: "Sound Design & Audio-Visual Sync",
+        category: "art_direct",
+        categoryLabel: "아트 디렉팅 & 사운드",
+        tagline: "눈으로 보는 모션을 귀로 만지게 하는 폴리(Foley) 사운드와 비트 쾌감",
+        importance: 89,
+        difficulty: "중급 (Lv.2)",
+        difficultyScore: 6.8,
+        primaryTools: "Premiere Pro / After Effects / Audition",
+        plugins: "Soundly, Boom Library, Motion Bro SFX",
+        outputFormat: "WAV 48kHz / MP4",
+        studyHours: "2주 훈련",
+        bgGradient: "from-amber-500 to-orange-600",
+        logoText: "SFX",
+        keyTakeaway: "모션그래픽의 타격감은 1프레임 앞서 나오는 사운드에서 결정됩니다. 피사체가 화면에 부딪히기 딱 '1프레임 전'에 우퍼(Whoosh) 사운드를 배치해 청각적 기대를 유도하세요.",
+        skillReview: "모션그래픽 완성도의 절반은 사운드입니다. 아무리 훌륭한 비주얼도 소리가 없으면 맥이 빠집니다. 바람을 가르는 쉭(Whoosh), 부딪히는 쿵(Hit/Impact), 팝(Pop), 스위시(Swish) 사운드를 모션의 가속도에 100% 밀착 동기화합니다.",
+        features: [
+          "오디오 파형(L/R Waveform)의 트랜지언트(피크)를 키프레임 마커로 추출",
+          "동작의 3단계 사운드 레이어링: Whoosh(접근) + Impact(충돌) + Sweetener(잔향)",
+          "사운드 볼륨과 피치(Pitch)를 모션의 크기 및 속도와 연동",
+          "BGM의 드럼 킥과 스네어 박자에 맞춘 화면 컷 전환 오토메이션",
+          "고음질 로열티 프리 사운드 라이브러리 큐레이션 및 마스터링"
+        ],
+        mistakes: [
+          "모든 작은 움직임마다 효과음을 빽빽하게 넣어 소리가 뭉개지고 소음처럼 들림",
+          "배경음악(BGM)의 볼륨이 너무 커서 디테일한 모션 효과음이 다 묻혀버림",
+          "음악의 박자와 시각적 전환 타이밍이 반 박자씩 어긋나 불쾌감을 줌"
+        ],
+        proTips: [
+          "사운드 라이브러리 관리 툴인 'Soundly'를 띄워두고 필요한 사운드를 타임라인으로 바로 드래그 앤 드롭하는 워크플로우를 구축하세요.",
+          "강한 충격 씬에서는 배경음악을 0.2초간 완전히 음소거(Mute)하면 폭발음의 임팩트가 10배 커집니다."
+        ],
+        mockupType: "audio_view",
+        matrix: { brand: "● 필수", ui: "▲ 빈번", youtube: "● 필수", title: "● 필수", market: "상" }
+      },
+      {
+        id: "particles_vfx",
+        rank: 11,
+        name: "파티클 & 시뮬레이션 VFX",
+        enName: "Particles & Physical Simulation VFX",
+        category: "3d_vfx",
+        categoryLabel: "3D & 시뮬레이션",
+        tagline: "불, 연기, 먼지, 마법의 광채를 수만 개의 입자로 뿜어내는 공간 미장센",
+        importance: 87,
+        difficulty: "중상급 (Lv.3)",
+        difficultyScore: 8.0,
+        primaryTools: "After Effects / Trapcode",
+        plugins: "Trapcode Particular, Stardust, Superluminal Stardust",
+        outputFormat: "MP4 / ProRes",
+        studyHours: "3주",
+        bgGradient: "from-cyan-600 to-blue-800",
+        logoText: "VFX",
+        keyTakeaway: "파티클을 방출할 때 방출기(Emitter)의 속도뿐 아니라 중력(Gravity), 공기 저항(Air Resistance), 바람(Wind)을 살짝 섞어주어야 디지털 티가 나지 않고 자연스럽습니다.",
+        skillReview: "SF 영화 오프닝 타이틀이나 게임 시네마틱 트레일러의 분위기를 좌우하는 환경 효과입니다. 로고 주변으로 부유하는 미세한 먼지 입자부터 폭발하는 스파크, 유성 꼬리까지 화면의 밀도감을 채워줍니다.",
+        features: [
+          "Trapcode Particular의 3D 방출기(Point, Box, Grid, Light) 제어",
+          "물리 엔진 기반 중력, 바운스 충돌(Floor Bounce), 터뷸런스 노이즈",
+          "오브젝트 표면에서 파티클이 피어오르는 레이어 에미터(Layer Emitter)",
+          "생애 주기(Life)에 따른 투명도 및 크기 페이드아웃 커브 설계",
+          "Auxiliary 파티클을 이용한 입자 뒤로 이어지는 연기 꼬리(Streak) 연출"
+        ],
+        mistakes: [
+          "파티클 입자가 화면 경계선에서 갑자기 툭 꺼져버리는 부자연스러운 소멸",
+          "화면 전체를 파티클로 너무 도배하여 주요 텍스트나 로고가 가려짐",
+          "시스템 사양을 고려하지 않고 파티클 수를 수백만 개로 올려 프리뷰 불가 상태 초래"
+        ],
+        proTips: [
+          "빛나는 파티클에는 'Deep Glow' 플러그인을 얹어주면 현실의 아나모픽 렌즈 플레어 같은 몽환적인 빛 번짐을 얻을 수 있습니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "✕ 선택", youtube: "▲ 빈번", title: "● 필수", market: "상" }
+      },
+      {
+        id: "texture_grain",
+        rank: 12,
+        name: "질감 및 그레인 스타일링",
+        enName: "Textures, Grain & Halftone Shading",
+        category: "art_direct",
+        categoryLabel: "아트 디렉팅 & 사운드",
+        tagline: "차가운 디지털 벡터 그래픽에 아날로그 필름과 종이 질감의 온기를 더하는 비법",
+        importance: 88,
+        difficulty: "초중급 (Lv.2)",
+        difficultyScore: 6.2,
+        primaryTools: "After Effects / Photoshop",
+        plugins: "Ray Dynamic Texture, True Comp Duplicator",
+        outputFormat: "MP4 / ProRes",
+        studyHours: "1~2주",
+        bgGradient: "from-stone-600 to-slate-800",
+        logoText: "GRAIN",
+        keyTakeaway: "모든 요소에 같은 노이즈를 주지 말고, '그림자(Shadow) 영역'에만 마스크를 따서 그레인(Add Noise / Dissolve)을 블렌딩하면 고급스러운 수채화/스크린 프린트 느낌이 완성됩니다.",
+        skillReview: "현대 일러스트레이션 모션그래픽 트렌드의 핵심입니다. 너무 완벽하고 매끄러운 벡터 그래픽에 미세한 노이즈 그레인, 종이 질감(Paper Texture), 하프톤 도트 음영을 얹어 손으로 그린 듯한 아날로그 감성을 연출합니다.",
+        features: [
+          "알파 매트(Alpha Matte)를 이용한 특정 면 내부 텍스처 가두기",
+          "Dissolve 블렌딩 모드와 가우시안 블러를 결합한 레트로 분무기 음영",
+          "애니메이션 루프가 적용된 35mm 필름 그레인 오버레이",
+          "하프톤(Halftone) 도트 패턴을 이용한 만화책 스타일 셰이딩",
+          "Posterize Time(12fps)과 결합한 프레임 레이트 드롭 감성 연출"
+        ],
+        mistakes: [
+          "움직이지 않는 정지된 그레인 이미지를 얹어 마치 모니터에 먼지가 묻은 것처럼 보임",
+          "노이즈의 입자가 너무 굵어서 비디오 압축 시 심각한 깍두기 깨짐 현상 발생"
+        ],
+        proTips: [
+          "그레인 레이어에 `posterizeTime(8)`과 `wiggle(8, 100)`을 주면 스톱모션 애니메이션처럼 프레임마다 질감이 튀며 빈티지함이 살아납니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "▲ 빈번", youtube: "▲ 빈번", title: "● 필수", market: "상" }
+      },
+      {
+        id: "tracking_rotoscope",
+        rank: 13,
+        name: "모션 트래킹 & 로토스코핑",
+        enName: "Motion Tracking & Rotoscoping",
+        category: "technique",
+        categoryLabel: "2D 툴 테크닉",
+        tagline: "실사 영상의 움직임을 훔쳐 텍스트를 벽에 박아 넣고 피사체를 오려내는 VFX 기술",
+        importance: 86,
+        difficulty: "중상급 (Lv.3)",
+        difficultyScore: 7.9,
+        primaryTools: "After Effects / Mocha AE",
+        plugins: "Mocha Pro, Roto Brush 3, Lockdown",
+        outputFormat: "MP4 / ProRes Alpha",
+        studyHours: "3주",
+        bgGradient: "from-emerald-700 to-teal-900",
+        logoText: "TRACK",
+        keyTakeaway: "기본 포인트 트래커 대신 번들로 탑재된 'Mocha AE'의 평면 트래커(Planar Tracking)를 쓰세요. 카메라가 흔들리고 피사체가 회전해도 벽이나 도로 표면에 그래픽을 단단히 고정할 수 있습니다.",
+        skillReview: "실사 영상과 2D/3D 모션그래픽을 합성하는 실무 필수 영역입니다. 움직이는 자동차 옆면에 브랜드 타이포를 새겨 넣거나, 뛰어가는 사람 뒤로 거대한 텍스트를 통과시키는 시네마틱 합성을 가능케 합니다.",
+        features: [
+          "Mocha Planar Tracker를 이용한 원근 코너 핀(Corner Pin) 트래킹",
+          "Roto Brush 3 AI를 이용한 머리카락과 인체 실시간 자동 누끼(Rotoscoping)",
+          "3D Camera Tracker를 활용한 실사 공간 내 가상 3D 텍스트 고정",
+          "카메라 흔들림 제거(Warp Stabilizer) 및 반대로 흔들림 주입",
+          "Lockdown 플러그인을 활용한 휘어지는 의상 표면 텍스처 트래킹"
+        ],
+        mistakes: [
+          "트래킹 포인트를 잡을 때 명암 대비가 없는 흐릿한 영역을 선택해 트래커가 미끄러짐",
+          "로토스코핑 시 엣지(Edge)의 페더(Feather) 값을 전혀 주지 않아 인물이 종이인형처럼 잘려 나감"
+        ],
+        proTips: [
+          "트래킹을 걸기 전 영상의 대비(Contrast)를 임시로 극대화해 두면 트래커가 어두운 곳에서도 100% 포인트를 놓치지 않습니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "✕ 선택", youtube: "● 필수", title: "● 필수", market: "상" }
+      },
+      {
+        id: "frame_by_frame",
+        rank: 14,
+        name: "프레임 바이 프레임 셀 애니메이션",
+        enName: "Frame-by-Frame Cell Animation",
+        category: "core",
+        categoryLabel: "코어 애니메이션",
+        tagline: "한 땀 한 땀 손으로 그리는 스미어(Smear) 프레임과 폭발하는 에너지의 정점",
+        importance: 85,
+        difficulty: "최상급 (Lv.5)",
+        difficultyScore: 9.0,
+        primaryTools: "Photoshop / Procreate / Animate",
+        plugins: "Brush Pal, AnimDessin2",
+        outputFormat: "PNG 시퀀스 / GIF",
+        studyHours: "6주 이상",
+        bgGradient: "from-yellow-600 to-amber-700",
+        logoText: "CELL",
+        keyTakeaway: "초당 24프레임을 다 그리지 말고, 1초를 12프레임(On Twos: 2프레임 유지)으로 작업하세요. 작업 시간은 절반으로 줄어들면서 손그림 애니메이션 특유의 쫄깃한 리듬감이 극대화됩니다.",
+        skillReview: "나이키, 라이엇 게임즈 애니메이션에서 번개나 불꽃이 터질 때 쓰이는 장인 정신의 기술입니다. 빠른 동작 사이사이에 잔상을 늘려 그리는 '스미어 프레임(Smear Frame)'은 모션그래픽에 폭발적인 속도감을 부여합니다.",
+        features: [
+          "1초 12프레임(On Twos) 및 8프레임(On Threes) 타이밍 설계",
+          "스미어 프레임(Smear Frame)과 다중 잔상(Multi-limbs) 드로잉 노하우",
+          "유체(Water Splash), 연기(Smoke Puff), 불꽃(Lightning) 핸드 드로잉 FX",
+          "After Effects와 Photoshop 타임라인 간 PNG 시퀀스 연동 파이프라인",
+          "러프 스케치 → 타이업(Tie-down) → 클린업(Clean-up) 3단계 프로세스"
+        ],
+        mistakes: [
+          "동작의 궤적(Arc)을 지키지 않고 직선으로 이동하여 손그림 특유의 곡선미가 사라짐",
+          "그림 실력에만 집중하여 프레임 간의 볼륨(질량 유지)이 들쭉날쭉해짐"
+        ],
+        proTips: [
+          "단 3프레임짜리 스미어 잔상 하나만 키프레임 사이에 끼워 넣어도 칼을 휘두르는 속도감이 10배로 상승합니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "✕ 선택", youtube: "▲ 빈번", title: "● 필수", market: "중상" }
+      },
+      {
+        id: "color_lighting",
+        rank: 15,
+        name: "시네마틱 색채학 & 라이팅 연출",
+        enName: "Cinematic Color Theory & Lighting",
+        category: "art_direct",
+        categoryLabel: "아트 디렉팅 & 사운드",
+        tagline: "영상에 생명과 무드를 불어넣는 3점 조명과 감정적 컬러 하모니",
+        importance: 89,
+        difficulty: "중급 (Lv.2)",
+        difficultyScore: 7.0,
+        primaryTools: "After Effects / Photoshop / C4D",
+        plugins: "Magic Bullet Looks, Lumetri Color",
+        outputFormat: "MP4 / Rec.709",
+        studyHours: "2주",
+        bgGradient: "from-pink-600 to-rose-700",
+        logoText: "COLOR",
+        keyTakeaway: "빛과 그림자의 색온도 대비(따뜻한 주광 Key Light + 차가운 그림자 Ambient)를 활용하는 'Teal & Orange' 배색을 기본 적용하면 화면의 깊이감이 단번에 할리우드 영화 톤으로 격상됩니다.",
+        skillReview: "모션그래픽 디자이너가 그래픽 아티스트로 인정받기 위한 핵심 감각입니다. 색채의 보색 대비, 유사색 조화, 감정적 상징(Cyberpunk Neon, Pastel Minimal)을 계산하고 조명의 각도로 피사체의 윤곽을 조각합니다.",
+        features: [
+          "보색(Complementary) 및 삼분색(Triadic) 조화를 이용한 시선 집중 배색",
+          "키 라이트(Key), 필 라이트(Fill), 림 라이트(Rim/Backlight)의 3점 조명 원칙",
+          "빛의 산란(Volumetric Light)과 틴달 현상을 이용한 웅장한 신비감 연출",
+          "톤 커브(Tone Curves)와 LUT(Look Up Table)를 이용한 최종 색보정",
+          "다크 모드와 라이트 모드 컬러 팔레트의 명도비(Contrast Ratio) 최적화"
+        ],
+        mistakes: [
+          "채도가 100%인 원색을 너무 남발하여 보는 사람의 눈에 극심한 피로를 줌",
+          "조명이 너무 정면에서만 비추어 피사체의 입체감이 사라지고 납작해 보임"
+        ],
+        proTips: [
+          "피사체의 뒤통수와 어깨 라인을 살려주는 '림 라이트(Rim Light)'를 약간 강하게 쏘아주면 배경과 피사체가 환상적으로 분리됩니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "● 필수", youtube: "▲ 빈번", title: "● 필수", market: "상" }
+      },
+      {
+        id: "storyboarding_animatics",
+        rank: 16,
+        name: "스토리보딩 & 애니메틱스 기획",
+        enName: "Storyboarding & Animatic Timing",
+        category: "art_direct",
+        categoryLabel: "아트 디렉팅 & 사운드",
+        tagline: "키프레임을 찍기 전 영상의 전체 호흡과 성패를 결정하는 콘티의 설계도",
+        importance: 93,
+        difficulty: "중상급 (Lv.3)",
+        difficultyScore: 7.6,
+        primaryTools: "Photoshop / Illustrator / Premiere",
+        plugins: "Storyboarder, Boords",
+        outputFormat: "PDF 보드 / Animatic 비디오",
+        studyHours: "2~3주",
+        bgGradient: "from-violet-700 to-indigo-800",
+        logoText: "STORY",
+        keyTakeaway: "복잡한 애프터 이펙트 작업을 시작하기 전에, 정지 그림 콘티를 영상 타임라인에 올려 BGM과 함께 가편집해 보는 '애니메틱스(Animatics)' 과정을 반드시 거쳐 씬의 길이와 호흡을 확정하세요.",
+        skillReview: "실패 없는 클라이언트 프로젝트의 필수 관문입니다. 비싼 인건비와 렌더링 시간을 낭비하지 않도록, 스케치 단계에서 화면 구도와 카메라 워크, 씬 전환의 타이밍을 클라이언트와 100% 합의하는 기획 능력입니다.",
+        features: [
+          "씬(Scene)과 샷(Shot)의 시각적 분할 및 콘티 프레임 스케치",
+          "나레이션 녹음본에 콘티를 매칭하여 씬당 소요 시간을 검증하는 애니메틱스",
+          "화면 내 시선 이동 동선(Eye Flow)을 화살표와 카메라 표기법으로 명시",
+          "스타일프레임(Styleframe) 제작을 통한 최종 룩앤필 사전 합의",
+          "클라이언트 피드백을 선반영하여 후반 모션 수정 비용 80% 절감"
+        ],
+        mistakes: [
+          "콘티 없이 바로 AE를 켜서 작업하다가 중간에 스토리와 흐름이 엉켜 프로젝트가 엎어짐",
+          "글로만 된 기획서로 클라이언트와 소통하다가 최종 납품 단계에서 '생각했던 느낌이 아니다'라는 재작업 요구 직면"
+        ],
+        proTips: [
+          "스타일프레임은 가장 화려한 클라이맥스 씬 2개와 오프닝 씬 1개, 총 3장만 완벽히 그려서 보여주면 컨펌 승인율이 90% 이상으로 올라갑니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "▲ 빈번", youtube: "● 필수", title: "● 필수", market: "상" }
+      },
+      {
+        id: "ai_augmented_motion",
+        rank: 17,
+        name: "AI 모션 툴킷 & 프롬프트 연계",
+        enName: "AI-Augmented Motion Design",
+        category: "code_tech",
+        categoryLabel: "익스프레션 & 웹 Lottie",
+        tagline: "Runway, Luma, 모션 브러시를 결합해 제작 속도를 10배 폭발시키는 차세대 워크플로우",
+        importance: 86,
+        difficulty: "중급 (Lv.2)",
+        difficultyScore: 6.9,
+        primaryTools: "Runway Gen-3 / ComfyUI / Kling",
+        plugins: "Stable Diffusion, Topaz Video AI",
+        outputFormat: "MP4 / ProRes",
+        studyHours: "1~2주",
+        bgGradient: "from-fuchsia-600 to-purple-800",
+        logoText: "AI",
+        keyTakeaway: "AI 영상을 최종 결과물로 그대로 쓰지 말고, 모션그래픽의 '배경 에셋', '질감 소스', '카메라 무빙 레퍼런스'로 활용하고 After Effects에서 합성하여 완성도를 높이세요.",
+        skillReview: "2026년 모션 디자이너의 필수 신기술입니다. 텍스트나 정지 일러스트에서 모션 브러시로 액체를 흘려보내거나 연기를 피워 올리는 등, 수작업 3D 시뮬레이션으로 수일이 걸리던 작업을 AI로 10분 만에 초안을 생성해 파이프라인에 통합합니다.",
+        features: [
+          "Runway Gen-3 및 Kling 모션 브러시를 이용한 특정 피사체 움직임 통제",
+          "ComfyUI / AnimateDiff를 활용한 일관된 캐릭터 애니메이션 추출",
+          "Topaz Video AI를 활용한 720p 비디오의 무손실 4K 60fps 업스케일링",
+          "생성된 비디오에서 Mocha AE로 모션 벡터를 추출해 2D 타이포와 결합",
+          "프롬프트를 이용한 시네마틱 카메라 앵글 및 조명 프리비즈(Pre-viz)"
+        ],
+        mistakes: [
+          "AI가 만든 불안정한 결과물(손가락 뭉개짐, 형태 뒤틀림)을 그대로 납품해 퀄리티 저하",
+          "프롬프트에만 의존하여 모션의 시작과 끝을 정밀하게 제어하지 못하는 수동적 태도"
+        ],
+        proTips: [
+          "Photoshop의 Generative Fill로 배경을 확장하고, Runway에서 시작과 끝 프레임을 고정한 뒤 렌더링하면 완벽한 루프 비디오를 얻을 수 있습니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "▲ 빈번", ui: "✕ 선택", youtube: "● 필수", title: "▲ 빈번", market: "급상승" }
+      },
+      {
+        id: "visual_hierarchy",
+        rank: 18,
+        name: "시각적 계층 구조 & 시선 유도",
+        enName: "Visual Hierarchy & Eye Guidance",
+        category: "art_direct",
+        categoryLabel: "아트 디렉팅 & 사운드",
+        tagline: "복잡한 화면 속에서 시청자가 1초 만에 핵심 정보를 읽게 만드는 디렉팅",
+        importance: 91,
+        difficulty: "중상급 (Lv.3)",
+        difficultyScore: 7.7,
+        primaryTools: "After Effects / Figma",
+        plugins: "Grid / GuideGuide",
+        outputFormat: "전체 포맷",
+        studyHours: "2주",
+        bgGradient: "from-blue-600 to-slate-800",
+        logoText: "GUIDE",
+        keyTakeaway: "화면 내의 모든 사물이 동시에 움직이면 관객의 뇌는 혼란에 빠집니다. '가장 중요한 1개 요소'가 먼저 움직이고, 0.1초 뒤에 보조 요소가 움직이는 '시차(Stagger)'를 두세요.",
+        skillReview: "디자인 원론이 모션과 결합하는 정점입니다. 크기(Scale), 대비(Contrast), 위치, 그리고 움직임의 속도 차이를 이용해 시청자의 눈동자가 [제목] → [핵심 수치] → [CTA 버튼] 순서로 자연스럽게 흘러가도록 길을 닦아줍니다.",
+        features: [
+          "모션 딜레이(Motion Staggering)를 통한 시각적 정보 우선순위 확립",
+          "선행 동작(Leading Action)을 이용한 다음 씬 등장 위치 사전 예고",
+          "화면의 여백(Negative Space)을 확보하여 핵심 그래픽의 주목도 극대화",
+          "모바일 세로형(9:16)과 PC 가로형(16:9) 환경에 맞춘 시선 안전지대(Safe Zone) 준수",
+          "색상 채도 차이를 활용한 배경과 전경의 명확한 정보 분리"
+        ],
+        mistakes: [
+          "화면 좌측과 우측에서 동시에 큰 그래픽이 튀어나와 어디를 봐야 할지 모르게 만듦",
+          "모션그래픽의 안전 영역(Safe Area)을 벗어나 모바일 UI 버튼에 자막이 가려짐"
+        ],
+        proTips: [
+          "눈을 가늘게 뜨고 화면을 보았을 때(Squint Test), 가장 먼저 눈에 띄는 덩어리가 기획상 가장 중요한 메시지여야 합니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "● 필수", youtube: "● 필수", title: "▲ 빈번", market: "상" }
+      },
+      {
+        id: "brand_motion_system",
+        rank: 19,
+        name: "브랜드 모션 시스템 & 디자인 토큰",
+        enName: "Brand Motion Identity & Design Tokens",
+        category: "art_direct",
+        categoryLabel: "아트 디렉팅 & 사운드",
+        tagline: "기업의 아이덴티티를 0.3초의 움직임 감각으로 규정하는 엔터프라이즈 모션 가이드",
+        importance: 88,
+        difficulty: "상급 (Lv.4)",
+        difficultyScore: 8.2,
+        primaryTools: "Figma / After Effects / Notion",
+        plugins: "Design Tokens, Tokens Studio",
+        outputFormat: "Motion Guidelines Doc / CSS",
+        studyHours: "3주",
+        bgGradient: "from-emerald-600 to-indigo-800",
+        logoText: "BRAND",
+        keyTakeaway: "기업의 브랜드 성격을 모션 수치로 환산하세요. '토스 = 0.25초 탄성 바운스', '구글 = 0.3초 절제된 감속 감속', '애플 = 매끄러운 0.4초 큐빅 베지어'처럼 규약(Rule)을 만드세요.",
+        skillReview: "토스, 우버, 구글 같은 빅테크 기업에서 일하는 프로덕트 모션 디자이너의 최고 역량입니다. 수십 명의 디자이너와 개발자가 제각각 모션을 만들지 않도록 모션 듀레이션(100ms, 250ms, 400ms)과 이징 커브 토큰을 정형화합니다.",
+        features: [
+          "브랜드 키워드(활기찬, 신뢰감 있는, 럭셔리한)를 물리적 모션 특성으로 번역",
+          "모션 듀레이션 토큰(Short: 150ms, Medium: 300ms, Long: 500ms) 체계 수립",
+          "로고 시그니처 사운드 및 모션 엔딩 범퍼(Bumper) 규격화",
+          "개발자를 위한 CSS cubic-bezier 값 및 안드로이드/iOS 모션 코드 작성",
+          "디자인 시스템 내 모션 가이드북 문서화 및 전사 배포"
+        ],
+        mistakes: [
+          "브랜드의 톤앤매너는 진중한 금융 기업인데 모션은 아동용 애니메이션처럼 통통 튐",
+          "디자이너마다 쓰는 이징 값이 제각각이어서 브랜드 앱 전체의 통일성이 결여됨"
+        ],
+        proTips: [
+          "모든 모션 커브에 이름을 붙이세요(예: `Motion-Curve-Emphasized`, `Motion-Curve-Decelerate`). 개발자와 협업할 때 소통 시간이 1/5로 줄어듭니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "● 필수", youtube: "✕ 선택", title: "▲ 빈번", market: "최상" }
+      },
+      {
+        id: "render_optimization",
+        rank: 20,
+        name: "렌더 최적화 & 코덱 파이프라인",
+        enName: "Render Optimization & Codecs",
+        category: "technique",
+        categoryLabel: "2D 툴 테크닉",
+        tagline: "화질 손실 없이 용량을 1/10로 줄이고 알파 채널을 완벽 전송하는 프로덕션 마감술",
+        importance: 87,
+        difficulty: "초중급 (Lv.2)",
+        difficultyScore: 6.0,
+        primaryTools: "Adobe Media Encoder / Handbrake / AE",
+        plugins: "Anubis, RenderGarden, AfterCodecs",
+        outputFormat: "ProRes 4444 / H.264 / AV1",
+        studyHours: "1주 완벽 정복",
+        bgGradient: "from-slate-700 to-slate-950",
+        logoText: "CODEC",
+        keyTakeaway: "투명 배경을 보낼 때는 무거운 무압축 AVI 대신 'Apple ProRes 4444 (RGB + Alpha)'를 쓰고, 웹 배포용은 'AfterCodecs' 플러그인으로 H.264 압축률을 극대화하세요.",
+        skillReview: "모션그래픽 프로젝트의 마지막 관문이자 프로와 아마추어를 가르는 디테일입니다. 아무리 예쁜 영상을 만들어도 클라이언트의 납품 규격(방송국 10bit, 옥외 전광판 특수 해상도, 웹용 초경량 MP4)을 맞추지 못하면 사고가 발생합니다.",
+        features: [
+          "ProRes 4444 (투명 알파 채널 포함) 무손실 마스터 비디오 출력",
+          "웹 및 SNS 업로드 시 색빠짐 현상을 방지하는 sRGB / Rec.709 감마 설정",
+          "AfterCodecs를 이용한 초고속 H.264 / H.265 고화질 저용량 인코딩",
+          "RenderGarden을 활용한 다중 CPU 코어 분산 병렬 렌더링",
+          "대용량 프로젝트 파일 패키징(Collect Files) 및 종속 에셋 정리 노하우"
+        ],
+        mistakes: [
+          "퀵타임(QuickTime) 플레이어로 볼 때 색감이 물 빠진 것처럼 뿌옇게 변하는 감마 버그(Gamma Shift)",
+          "투명 배경을 뽑는다고 해놓고 Alpha 채널을 체크하지 않아 검은색 배경으로 렌더됨",
+          "인스타그램 릴스에 올렸을 때 메타 알고리즘 재인코딩으로 화질이 뭉개지는 비트레이트 설정 오류"
+        ],
+        proTips: [
+          "유튜브와 릴스에 올릴 때는 비트레이트를 VBR 2-Pass, Target 25~35Mbps 정도로 맞추면 재압축 시 깍두기 현상을 완벽히 방어할 수 있습니다."
+        ],
+        mockupType: "generic_motion",
+        matrix: { brand: "● 필수", ui: "● 필수", youtube: "● 필수", title: "● 필수", market: "기본" }
+      }
+    ];
+
+    // ==========================================
+    // 모의 화면 시뮬레이터 HTML 생성기
+    // ==========================================
+    function getSkillMockupHtml(type) {
+      switch(type) {
+        case 'graph_editor':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">After Effects - Speed Graph Editor Simulator</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-indigo-900/60 text-indigo-300 font-bold text-[10px]">Snappy Ease: 85% In / 20% Out</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-3 min-h-[280px] text-xs">
+              <!-- 그래프 에디터 시뮬레이션 SVG -->
+              <div class="relative w-full h-44 bg-slate-950 rounded-xl border border-slate-800 p-3 overflow-hidden flex items-end">
+                <!-- 배경 그리드 라인 -->
+                <div class="absolute inset-0 grid grid-cols-6 grid-rows-4 divide-x divide-y divide-slate-900/80 pointer-events-none">
+                  ${Array.from({length: 24}).map(() => `<span></span>`).join('')}
+                </div>
+                
+                <!-- 베지어 곡선 SVG -->
+                <svg class="w-full h-36 relative z-10 overflow-visible" viewBox="0 0 400 120">
+                  <!-- 보조 가이드선 -->
+                  <line x1="50" y1="110" x2="160" y2="10" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="3,3" />
+                  <line x1="160" y1="10" x2="350" y2="110" stroke="#EC4899" stroke-width="1.5" stroke-dasharray="3,3" />
+                  
+                  <!-- 속도 곡선 -->
+                  <path d="M 50 110 C 120 110, 140 10, 160 10 C 200 10, 280 110, 350 110" fill="none" stroke="#818CF8" stroke-width="3.5" class="bezier-curve" />
+                  
+                  <!-- 키프레임 포인트 & 핸들 -->
+                  <circle cx="50" cy="110" r="5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" />
+                  <circle cx="160" cy="10" r="6" fill="#F43F5E" />
+                  <circle cx="350" cy="110" r="5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" />
+                  
+                  <text x="165" y="20" fill="#F43F5E" font-size="10" font-weight="bold" font-family="monospace">Peak Speed: 1850 px/sec</text>
+                  <text x="50" y="125" fill="#94A3B8" font-size="9" font-family="monospace">Frame 0 (0s)</text>
+                  <text x="320" y="125" fill="#94A3B8" font-size="9" font-family="monospace">Frame 30 (1s)</text>
+                </svg>
+              </div>
+
+              <!-- 하단 제어 바 -->
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px]">
+                <div class="flex items-center gap-3">
+                  <span class="font-bold text-slate-300">Influence: In 85% / Out 20%</span>
+                  <span class="text-indigo-400 font-mono">Ease Type: Quintic Ease Out</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-[10px]">Flow Preset Applied</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'morph_view':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">Vector Shape Path Morphing View</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-purple-900/60 text-purple-300 font-bold text-[10px]">Match Vertex: 4 Points</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-3 min-h-[280px] text-xs">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center space-y-2">
+                  <span class="text-[10px] text-slate-400 font-mono">Frame 0: Square</span>
+                  <div class="w-16 h-16 rounded-lg bg-indigo-600 border-2 border-indigo-400 flex items-center justify-center font-bold text-white">A</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-purple-950/40 border border-purple-500 flex flex-col items-center justify-center space-y-2">
+                  <span class="text-[10px] text-purple-300 font-mono font-bold">Frame 15: Interpolation</span>
+                  <div class="w-16 h-16 rounded-3xl bg-gradient-to-tr from-indigo-500 to-pink-500 border-2 border-dashed border-white flex items-center justify-center font-bold text-white animate-pulse">~</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center space-y-2">
+                  <span class="text-[10px] text-slate-400 font-mono">Frame 30: Circle</span>
+                  <div class="w-16 h-16 rounded-full bg-pink-600 border-2 border-pink-400 flex items-center justify-center font-bold text-white">B</div>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+                <span>First Vertex: Top-Center (Locked)</span>
+                <span class="text-emerald-400 font-bold">No Path Tangling</span>
+              </div>
+            </div>
+          `;
+
+        case 'typography_view':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">Kinetic Text Animator Simulator</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300 font-bold text-[10px]">Stagger: 0.04s per Char</span>
+            </div>
+            
+            <div class="p-6 bg-slate-900 flex flex-col items-center justify-center space-y-4 min-h-[280px]">
+              <div class="text-center space-y-2">
+                <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">Character Range Selector</span>
+                <h2 class="text-3xl font-black text-white tracking-tight flex items-center justify-center gap-1">
+                  <span class="inline-block transform -translate-y-2 text-indigo-400">C</span>
+                  <span class="inline-block transform -translate-y-1 text-indigo-300">R</span>
+                  <span class="inline-block transform translate-y-0 text-white">E</span>
+                  <span class="inline-block transform translate-y-1 text-white">A</span>
+                  <span class="inline-block transform translate-y-0 text-white">T</span>
+                  <span class="inline-block transform -translate-y-1 text-pink-400">I</span>
+                  <span class="inline-block transform -translate-y-2 text-pink-500">V</span>
+                  <span class="inline-block transform translate-y-0 text-rose-500">E</span>
+                </h2>
+                <p class="text-xs text-slate-400">BPM 128 Audio Beat Synced Stagger Animation</p>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 w-full max-w-sm flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                <span>Start: 0% → End: 100%</span>
+                <span class="text-emerald-400">Ease High: +80% / Low: -60%</span>
+              </div>
+            </div>
+          `;
+
+        case 'camera_view':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">3D Camera Null Rig & Parallax Setup</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-amber-900/60 text-amber-300 font-bold text-[10px]">35mm Cinematic Lens</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-3 min-h-[280px] text-xs">
+              <div class="relative w-full h-40 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex items-center justify-center">
+                <!-- 3D 뎁스 레이어 시뮬레이션 -->
+                <div class="absolute w-56 h-28 rounded-lg border border-slate-800 bg-slate-900/30 transform -translate-y-4 scale-75 text-center text-[9px] text-slate-600 flex items-start justify-center pt-1">
+                  Background (Z: +1500)
+                </div>
+                <div class="absolute w-48 h-24 rounded-lg border border-indigo-500/40 bg-indigo-950/20 transform translate-y-0 scale-90 text-center text-[10px] text-indigo-400 flex items-start justify-center pt-1">
+                  Midground Hero (Z: 0)
+                </div>
+                <div class="absolute w-40 h-20 rounded-lg border border-amber-500/60 bg-amber-950/20 transform translate-y-6 scale-110 text-center text-[10px] text-amber-300 font-bold flex items-start justify-center pt-1 shadow-2xl">
+                  Foreground Frame (Z: -600)
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-[11px] text-slate-300">
+                <span>Rig: Master Null -> Camera Controller</span>
+                <span class="text-amber-400 font-mono">Depth of Field: ON (Aperture: 45px)</span>
+              </div>
+            </div>
+          `;
+
+        case 'expression_view':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">JavaScript Expression Editor</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 font-bold text-[10px]">Auto-Resize Smart Box</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-3 min-h-[280px] text-xs">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1">
+                <div class="text-slate-500">// 텍스트 길이에 맞춰 배경 박스가 자동 조절되는 핵심 수식</div>
+                <div><span class="text-pink-400">const</span> pad = <span class="text-amber-400">[60, 30]</span>;</div>
+                <div><span class="text-pink-400">const</span> s = <span class="text-indigo-400">thisComp</span>.<span class="text-indigo-300">layer</span>(<span class="text-emerald-400">"Title Text"</span>).<span class="text-indigo-300">sourceRectAtTime</span>();</div>
+                <div><span class="text-pink-400">const</span> w = s.<span class="text-blue-400">width</span> + pad[0];</div>
+                <div><span class="text-pink-400">const</span> h = s.<span class="text-blue-400">height</span> + pad[1];</div>
+                <div class="text-emerald-400 font-bold">[w, h];</div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-indigo-950/40 border border-indigo-500/50 flex items-center justify-between text-[11px] text-indigo-300">
+                <span>Result: Responsive MOGRT Ready</span>
+                <span class="text-emerald-400 font-bold">Zero Keyframes Needed</span>
+              </div>
+            </div>
+          `;
+
+        default:
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">Professional Motion Graphic Viewport</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">Studio Active</span>
+            </div>
+            
+            <div class="p-8 bg-slate-900 flex flex-col items-center justify-center space-y-3 min-h-[280px] text-center">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-600/30 text-indigo-400 flex items-center justify-center">
+                <i data-lucide="layers" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm">전문 모션그래픽 실무 파이프라인</h4>
+                <p class="text-xs text-slate-400 mt-1 max-w-md">
+                  상업 영상 및 프로덕션 환경에서 실시간 렌더링과 시선 유도를 최적화하는 하이엔드 테크닉입니다.
+                </p>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    // ==========================================
+    // 대시보드 인터랙션 로직
+    // ==========================================
+
+    function switchTab(tabId) {
+      const tabs = ['skillsRankTab', 'masteryTab', 'radarTab', 'toolsTab', 'matrixTab'];
+      tabs.forEach(t => {
+        const el = document.getElementById(t);
+        const btn = document.getElementById('tabBtn_' + t);
+        if (t === tabId) {
+          el.classList.remove('hidden');
+          btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+      
+      if (tabId === 'radarTab') initRadarChart();
+      if (tabId === 'toolsTab') initBarChart();
+      lucide.createIcons();
+    }
+
+    let currentSkillCat = 'all';
+
+    function renderSkillCards(list) {
+      const container = document.getElementById('skillsCardGrid');
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-400">
+            <i data-lucide="alert-circle" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+            <p class="font-bold text-slate-600">검색 조건에 맞는 모션그래픽 스킬이 없습니다.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden group";
+        
+        card.innerHTML = `
+          <div>
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">
+                    ${item.rank}
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                    ${item.categoryLabel}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1 text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                  <i data-lucide="flame" class="w-3.5 h-3.5 fill-indigo-500 text-indigo-500"></i>
+                  <span>중요도 ${item.importance}/100</span>
+                </div>
+              </div>
+
+              <!-- 로고 및 스킬명 -->
+              <div class="flex items-start gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${item.bgGradient} text-white font-black text-xs flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                  ${item.logoText}
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition">
+                    ${item.name}
+                  </h3>
+                  <p class="text-[11px] text-slate-400 font-mono">${item.enName}</p>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-600 mt-3 line-clamp-2 leading-relaxed">
+                ${item.tagline}
+              </p>
+            </div>
+
+            <!-- 코어 테이크어웨이 박스 -->
+            <div class="mx-5 mb-3 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[11px] text-indigo-900">
+              <span class="font-bold block mb-0.5 flex items-center gap-1">
+                <i data-lucide="sparkles" class="w-3 h-3 text-indigo-600"></i>
+                실무 핵심 팁 (Key Tip)
+              </span>
+              <p class="line-clamp-2 text-indigo-800 leading-snug">${item.keyTakeaway}</p>
+            </div>
+
+            <!-- 핵심 스펙 하이라이트 박스 -->
+            <div class="px-5 py-3 bg-slate-50/80 border-y border-slate-100 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">주요 사용 툴:</span>
+                <span class="font-semibold text-slate-800 text-right truncate max-w-[180px]">${item.primaryTools}</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">학습 난이도:</span>
+                <span class="font-bold text-indigo-600">${item.difficulty}</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">추천 플러그인:</span>
+                <span class="font-semibold text-slate-800 truncate max-w-[180px]">${item.plugins}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 카드 하단 버튼 액션 -->
+          <div class="p-4 pt-3 flex items-center gap-2">
+            <button onclick="openSkillModalById('${item.id}', 'visualTab')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition flex items-center justify-center gap-1.5 shadow-sm">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>스킬 심층 분석 & 커브 시뮬레이터</span>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function filterSkillCards() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      
+      const filtered = motionSkills.filter(skill => {
+        const matchesCategory = 
+          currentSkillCat === 'all' ? true :
+          skill.category === currentSkillCat;
+
+        const matchesQuery = !query || 
+          skill.name.toLowerCase().includes(query) ||
+          skill.enName.toLowerCase().includes(query) ||
+          skill.categoryLabel.toLowerCase().includes(query) ||
+          skill.tagline.toLowerCase().includes(query) ||
+          skill.keyTakeaway.toLowerCase().includes(query) ||
+          skill.primaryTools.toLowerCase().includes(query);
+
+        return matchesCategory && matchesQuery;
+      });
+
+      renderSkillCards(filtered);
+    }
+
+    function setSkillCategory(cat) {
+      currentSkillCat = cat;
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.classList.remove('active', 'bg-indigo-600', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      event.target.classList.add('active', 'bg-indigo-600', 'text-white');
+      event.target.classList.remove('bg-slate-100', 'text-slate-700');
+      filterSkillCards();
+    }
+
+    function renderDetailGrid() {
+      const container = document.getElementById('skillsDetailGrid');
+      container.innerHTML = '';
+
+      motionSkills.forEach(skill => {
+        const el = document.createElement('div');
+        el.className = "bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3";
+        el.innerHTML = `
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr ${skill.bgGradient} text-white font-bold text-xs flex items-center justify-center shrink-0">
+                ${skill.logoText}
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                  ${skill.name}
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">중요도 ${skill.importance}</span>
+                </h4>
+                <p class="text-xs text-slate-400 font-medium">${skill.enName}</p>
+              </div>
+            </div>
+            <button onclick="openSkillModalById('${skill.id}', 'visualTab')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              <span>상세 보기</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="p-3 bg-slate-50 rounded-xl text-slate-700 leading-relaxed">
+              <span class="font-bold text-slate-900 block mb-1">원리 및 개요:</span>
+              ${skill.skillReview}
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-indigo-900">
+              <span class="font-bold block text-[11px] mb-0.5">💡 실무 핵심 노하우</span>
+              <p class="text-[11px] text-indigo-800">${skill.keyTakeaway}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderToolsTable() {
+      const tbody = document.getElementById('toolsTableBody');
+      tbody.innerHTML = '';
+
+      motionSkills.forEach(skill => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50/80 transition";
+        
+        tr.innerHTML = `
+          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">${skill.rank}</span>
+            <span>${skill.name}</span>
+          </td>
+          <td class="p-3.5 text-slate-800 font-semibold whitespace-nowrap">${skill.primaryTools}</td>
+          <td class="p-3.5 text-indigo-600 font-medium whitespace-nowrap">${skill.plugins}</td>
+          <td class="p-3.5 text-slate-600 font-mono text-[11px] whitespace-nowrap">${skill.outputFormat}</td>
+          <td class="p-3.5 text-slate-700 whitespace-nowrap">${skill.studyHours}</td>
+          <td class="p-3.5 text-center whitespace-nowrap">
+            <button onclick="openSkillModalById('${skill.id}', 'visualTab')" class="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-700 font-bold transition inline-flex items-center gap-1">
+              <i data-lucide="eye" class="w-3 h-3"></i>
+              <span>커브 보기</span>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function renderMatrixTable() {
+      const tbody = document.getElementById('matrixTableBody');
+      tbody.innerHTML = '';
+
+      motionSkills.forEach(skill => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50/80 transition";
+        
+        tr.innerHTML = `
+          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">${skill.rank}</span>
+            <span>${skill.name}</span>
+          </td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${skill.matrix.brand}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${skill.matrix.ui}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${skill.matrix.youtube}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${skill.matrix.title}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-semibold text-slate-800">${skill.difficulty}</td>
+          <td class="p-3.5 text-center whitespace-nowrap text-indigo-600 font-bold">${skill.matrix.market}</td>
+          <td class="p-3.5 text-slate-600 whitespace-nowrap font-mono text-[11px]">${skill.enName.split(' ')[0]}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    // 모달 제어
+    function switchModalTab(subTabId) {
+      const subTabs = ['visualTab', 'masteryDetailTab', 'pitfallTab'];
+      subTabs.forEach(st => {
+        const pane = document.getElementById('modalSubTab_' + st);
+        const btn = document.getElementById('modalTabBtn_' + st);
+        if (st === subTabId) {
+          pane.classList.remove('hidden');
+          btn.classList.add('border-indigo-600', 'text-indigo-600');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+        } else {
+          pane.classList.add('hidden');
+          btn.classList.remove('border-indigo-600', 'text-indigo-600');
+          btn.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function openSkillModalById(skillId, initialSubTab = 'visualTab') {
+      const skill = motionSkills.find(s => s.id === skillId);
+      if (!skill) return;
+
+      document.getElementById('modalRank').textContent = `${skill.rank}위`;
+      document.getElementById('modalName').textContent = skill.name;
+      document.getElementById('modalEnName').textContent = skill.enName;
+      document.getElementById('modalTagline').textContent = skill.tagline;
+
+      const logo = document.getElementById('modalLogo');
+      logo.className = `w-11 h-11 rounded-2xl flex items-center justify-center text-white text-xs font-black shadow-md bg-gradient-to-tr ${skill.bgGradient}`;
+      logo.textContent = skill.logoText;
+
+      document.getElementById('modalMockupContainer').innerHTML = getSkillMockupHtml(skill.mockupType);
+      document.getElementById('modalKeyTakeaway').textContent = skill.keyTakeaway;
+
+      document.getElementById('modalSkillReview').innerHTML = `
+        <p class="font-medium text-slate-800">${skill.skillReview}</p>
+      `;
+
+      document.getElementById('modalCategory').textContent = skill.categoryLabel;
+      document.getElementById('modalDifficulty').textContent = skill.difficulty;
+      document.getElementById('modalImportance').textContent = `${skill.importance} / 100`;
+      document.getElementById('modalTools').textContent = skill.primaryTools.split('/')[0];
+
+      const featList = document.getElementById('modalDetailedSteps');
+      featList.innerHTML = skill.features.map(f => `<li>${f}</li>`).join('');
+
+      const mistakesList = document.getElementById('modalMistakesList');
+      mistakesList.innerHTML = skill.mistakes.map(m => `<li>${m}</li>`).join('');
+
+      const tipsList = document.getElementById('modalProTipsList');
+      tipsList.innerHTML = skill.proTips.map(t => `<li>${t}</li>`).join('');
+
+      switchModalTab(initialSubTab);
+      document.getElementById('detailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeModal();
+    });
+
+    let radarChartInstance = null;
+    function initRadarChart() {
+      if (radarChartInstance) return;
+      const ctx = document.getElementById('skillsRadarChart').getContext('2d');
+      
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: ['코어 애니메이션', '2D 툴 테크닉', '3D & 시뮬레이션', '익스프레션 & 코드', '아트 디렉팅 & 사운드'],
+          datasets: [
+            {
+              label: '실무 중요도 (채용 수요)',
+              data: [98, 94, 92, 89, 93],
+              borderColor: '#4F46E5',
+              backgroundColor: 'rgba(79, 70, 229, 0.25)',
+              borderWidth: 2,
+              pointBackgroundColor: '#4F46E5'
+            },
+            {
+              label: '학습 난이도 (시간 투자)',
+              data: [80, 75, 95, 88, 78],
+              borderColor: '#EC4899',
+              backgroundColor: 'rgba(236, 72, 153, 0.2)',
+              borderWidth: 2,
+              pointBackgroundColor: '#EC4899'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          scales: {
+            r: {
+              angleLines: { color: '#E2E8F0' },
+              grid: { color: '#E2E8F0' },
+              suggestedMin: 50,
+              suggestedMax: 100,
+              ticks: { display: false }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, font: { size: 10, family: 'Pretendard' } }
+            }
+          }
+        }
+      });
+    }
+
+    let barChartInstance = null;
+    function initBarChart() {
+      if (barChartInstance) return;
+      const ctx = document.getElementById('skillsBarChart').getContext('2d');
+      
+      const labels = motionSkills.map(s => s.name);
+      const scores = motionSkills.map(s => s.importance);
+
+      barChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '실무 중요도 지수 (100점 만점)',
+            data: scores,
+            backgroundColor: [
+              '#4F46E5', '#6366F1', '#818CF8', '#A5B4FC', '#C7D2FE',
+              '#7C3AED', '#8B5CF6', '#A78BFA', '#C4B5FD', '#EC4899',
+              '#F43F5E', '#FB7185', '#06B6D4', '#0EA5E9', '#3B82F6',
+              '#10B981', '#14B8A6', '#F59E0B', '#F97316', '#64748B'
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `중요도: ${context.parsed.y} / 100점`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: false,
+              min: 75,
+              max: 100,
+              ticks: {
+                callback: function(val) { return val + '점'; },
+                font: { size: 11, family: 'Pretendard' }
+              },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              ticks: {
+                font: { size: 9, family: 'Pretendard' },
+                maxRotation: 45,
+                minRotation: 25
+              },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSkillCards(motionSkills);
+      renderDetailGrid();
+      renderToolsTable();
+      renderMatrixTable();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

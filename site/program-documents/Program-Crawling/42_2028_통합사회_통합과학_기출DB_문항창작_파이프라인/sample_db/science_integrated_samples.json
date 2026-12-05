@@ -1,0 +1,163 @@
+[
+  {
+    "question_id": "2028_SCI_FUSION_001",
+    "meta": {
+      "subject": "통합과학 (물리+화학 융합)",
+      "curriculum_version": "2028개정",
+      "year": 2028,
+      "month": 11,
+      "organizer": "한국교육과정평가원",
+      "exam_type": "수능예시",
+      "grade": 3,
+      "question_no": 14,
+      "points": 3,
+      "answer": 4
+    },
+    "stem": "그림 (가)는 수소 연료 전지의 구조를 모식적으로 나타낸 것이고, (나)는 이 연료 전지에서 발생한 전류가 일정한 전압으로 연결된 저항 회로와 역학적 도르래 장치에 연결되어 질량 $m$인 물체를 일정한 속도로 들어 올리는 모습을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 중력 가속도는 $g$이고, 모든 마찰과 공기 저항 및 도르래의 질량은 무시한다.)",
+    "stimulus": {
+      "type": "compound",
+      "text": "[반응식]\n(-)극: 2H₂(g) → 4H⁺ + 4e⁻\n(+)극: O₂(g) + 4H⁺ + 4e⁻ → 2H₂O(l)\n전체 반응: 2H₂(g) + O₂(g) → 2H₂O(l)",
+      "tables": [
+        {
+          "columns": ["구분", "공급된 수소 기체 몰수", "물체 상승 높이", "소요 시간"],
+          "data": [
+            ["실험 I", "0.2 mol", "h", "t"],
+            ["실험 II", "0.4 mol", "2h", "t"]
+          ]
+        }
+      ],
+      "diagrams": [
+        {
+          "image_id": "IMG_SCI_FUSION_001_A",
+          "image_type": "circuit_fuelcell",
+          "file_path": "assets/diagrams/fuelcell_mechanics.svg",
+          "caption": "(가) 수소 연료 전지와 (나) 역학적 도르래 연결 장치",
+          "labels": ["(-)극 수소 유입", "(+)극 산소 유입", "전해질막", "직류 모터", "질량 m 물체"]
+        }
+      ]
+    },
+    "box_items": [
+      {
+        "code": "ㄱ",
+        "text": "(-)극에서 수소 기체는 산화된다.",
+        "truth_value": true
+      },
+      {
+        "code": "ㄴ",
+        "text": "실험 I에서 모터가 물체에 한 일의 양은 $mgh$이다.",
+        "truth_value": true
+      },
+      {
+        "code": "ㄷ",
+        "text": "연료 전지의 화학 에너지가 역학적 에너지로 전환되는 과정에서 생성물로 배출되는 물질은 온실기체인 이산화 탄소이다.",
+        "truth_value": false
+      }
+    ],
+    "choices": [
+      {"no": 1, "text": "ㄱ"},
+      {"no": 2, "text": "ㄷ"},
+      {"no": 3, "text": "ㄱ, ㄴ"},
+      {"no": 4, "text": "ㄱ, ㄴ"},
+      {"no": 5, "text": "ㄱ, ㄴ, ㄷ"}
+    ],
+    "solution": {
+      "explanation": "ㄱ. (-)극에서 수소는 전자를 잃고 수소 이온(H⁺)이 되므로 산화된다. (참)\nㄴ. 물체를 일정한 속도로 높이 h만큼 들어 올렸으므로 한 일의 양은 위치 에너지 증가량인 mgh이다. (참)\nㄷ. 수소 연료 전지의 최종 반응 생성물은 물(H₂O)뿐이며, 이산화 탄소는 배출되지 않는 친환경 발전이다. (거짓)",
+      "core_formula": ["산화·환원 전자 이동", "W = ΔEp = mgh", "2H₂ + O₂ → 2H₂O"],
+      "misconception_analysis": "ㄷ 선지에서 수소 연료 전지를 화석 연료 열기관과 혼동하여 이산화 탄소가 발생한다고 착각하기 쉬움."
+    },
+    "stats": {
+      "correct_rate": 62.5,
+      "difficulty": "Medium",
+      "choice_distribution": {"1": 8.2, "2": 5.1, "3": 12.0, "4": 62.5, "5": 12.2}
+    },
+    "taxonomy_2028": {
+      "target_subject": "통합과학",
+      "primary_domain": "변화와 다양성",
+      "secondary_domain": "환경과 에너지",
+      "achievement_standards": ["10통과03-01", "10통과04-04", "10통과02-01"],
+      "fusion_tags": ["산화환원_연료전지", "역학적일과에너지", "신재생에너지"],
+      "fusion_potential": "HIGH"
+    }
+  },
+  {
+    "question_id": "2028_SCI_FUSION_002",
+    "meta": {
+      "subject": "통합과학 (화학+생명 융합)",
+      "curriculum_version": "2028개정",
+      "year": 2028,
+      "month": 6,
+      "organizer": "한국교육과정평가원",
+      "exam_type": "모의평가예시",
+      "grade": 3,
+      "question_no": 18,
+      "points": 3,
+      "answer": 3
+    },
+    "stem": "그림은 소화 효소 X의 작용에 의한 물질 전환과, 반응 용액의 pH에 따른 효소 X의 활성도를 나타낸 것이다. 표는 37℃에서 pH를 달리한 세 시험관 A~C에 동일한 양의 기질과 효소 X를 넣고 일정 시간 후 생성물의 농도를 측정한 결과이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    "stimulus": {
+      "type": "compound",
+      "text": "효소 X는 펩신이며, 단백질을 펩톤으로 분해하는 생체 촉매이다.",
+      "tables": [
+        {
+          "columns": ["시험관", "초기 pH", "첨가 물질", "생성물 농도(상댓값)"],
+          "data": [
+            ["A", "2.0", "묽은 염산 소량", "100"],
+            ["B", "7.0", "증류수 소량", "12"],
+            ["C", "8.5", "묽은 수산화 나트륨 소량", "0"]
+          ]
+        }
+      ],
+      "diagrams": [
+        {
+          "image_id": "IMG_SCI_FUSION_002_A",
+          "image_type": "reaction_graph_enzyme",
+          "file_path": "assets/diagrams/enzyme_ph_curve.svg",
+          "caption": "pH에 따른 효소 X 활성도 곡선 및 활성화 에너지 비교 그래프",
+          "labels": ["최적 pH (2.0)", "변성 구간", "활성화 에너지 감소 효과"]
+        }
+      ]
+    },
+    "box_items": [
+      {
+        "code": "ㄱ",
+        "text": "효소 X는 화학 반응의 활성화 에너지를 낮추어 반응 속도를 증가시킨다.",
+        "truth_value": true
+      },
+      {
+        "code": "ㄴ",
+        "text": "시험관 C에서 생성물이 생성되지 않은 것은 효소 X의 주성분인 단백질의 입체 구조가 변성되었기 때문이다.",
+        "truth_value": true
+      },
+      {
+        "code": "ㄷ",
+        "text": "시험관 B에 묽은 염산을 추가로 가하여 중화시키면 반응 속도가 C보다 느려진다.",
+        "truth_value": false
+      }
+    ],
+    "choices": [
+      {"no": 1, "text": "ㄱ"},
+      {"no": 2, "text": "ㄷ"},
+      {"no": 3, "text": "ㄱ, ㄴ"},
+      {"no": 4, "text": "ㄴ, ㄷ"},
+      {"no": 5, "text": "ㄱ, ㄴ, ㄷ"}
+    ],
+    "solution": {
+      "explanation": "ㄱ. 효소는 활성화 에너지를 낮추는 생체 촉매이다. (참)\nㄴ. 펩신은 강염기(pH 8.5) 조건에서 단백질 입체 구조가 비가역적으로 변성되어 활성을 잃는다. (참)\nㄷ. 시험관 B(pH 7.0)에 염산을 가해 최적 pH 2.0에 근접시키면 효소 활성이 살아나 반응 속도가 빨라진다. (거짓)",
+      "core_formula": ["활성화 에너지(Ea)", "최적 pH와 단백질 변성"],
+      "misconception_analysis": "중화 반응이 일어나면 염과 물이 생성되어 효소가 파괴된다고 오해하기 쉬우나, pH 환경이 산성으로 바뀌어 펩신 활성도가 증가함."
+    },
+    "stats": {
+      "correct_rate": 54.1,
+      "difficulty": "High",
+      "choice_distribution": {"1": 10.5, "2": 4.2, "3": 54.1, "4": 18.2, "5": 13.0}
+    },
+    "taxonomy_2028": {
+      "target_subject": "통합과학",
+      "primary_domain": "시스템과 상호작용",
+      "secondary_domain": "변화와 다양성",
+      "achievement_standards": ["10통과02-04", "10통과03-02"],
+      "fusion_tags": ["생체촉매_효소", "산염기와_중화반응", "활성화에너지"],
+      "fusion_potential": "HIGH"
+    }
+  }
+]

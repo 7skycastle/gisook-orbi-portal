@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "b0e2ebc6-146e-4bba-9738-7479d6d29182",
+  "revision": 1,
+  "name": "시대인재 W관",
+  "updatedAt": "2026-10-20T09:51:25.365313Z",
+  "academy": {
+    "name": "시대인재 W관",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "2026 수능 전과목 만점자 배출. 대치, 목동, 반포, 분당, 대전 단과, 재수종합반, 시대인재북스",
+    "phone": "02-552-2373",
+    "url": "https://www.sdij.com/sdn/",
+    "address": "서울 강남구 대치동 913-16 소소한사람들 1-10층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "92f367cd-cfc0-40a0-825f-9ebcb1621c6a",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "88833a0a-2c79-49fd-8818-8f61c9ac8d8d",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "시대인재 W관",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-552-2373",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "56f78a8a-c4fe-4739-8d31-68d3aae9c3e4",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "시대인재",
+            "body": "2026 수능 전과목 만점자 배출. 대치, 목동, 반포, 분당, 대전 단과, 재수종합반, 시대인재북스",
+            "button": "입학 상담 신청",
+            "link": "02-552-2373",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b55f72cc-b33e-435c-8ca2-3c9ec39a2e97",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "시대인재 W관 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "734b63e1-da76-48b4-b2a7-5e5663753032",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e936f498-231a-4093-92f4-1ae0b0b2d7e8",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8bbfe921-7419-4ee2-a6d8-4f4424ea2dd4",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3de60380-f7fe-4983-8898-b4b4bfc2e765",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-552-2373\n위치: 서울 강남구 대치동 913-16 소소한사람들 1-10층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-552-2373",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4d7d331f-361e-441d-9652-2ad582d79ea2",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 시대인재 W관. All rights reserved.",
+            "body": "주소: 서울 강남구 대치동 913-16 소소한사람들 1-10층 | 대표번호: 02-552-2373",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

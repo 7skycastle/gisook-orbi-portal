@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "id": "874d4c3f-c787-4ed5-969d-23d4b4cf9ecc",
+  "revision": 1,
+  "name": "목동씨사이트학원",
+  "updatedAt": "2026-10-20T10:25:21.854350Z",
+  "academy": {
+    "name": "목동씨사이트학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "약술형 논술 전문학원 목동씨사이트는 16년째 한 분야(구 적성고사부터)만 연구, 강의합니다. 누적 합격자 1,700명! 약술형 논술은 3~7등급인 학생이 국수 2과목 대비로 인서울하는 기회의 전형이고, EBS 수특, 수완을 바탕으로 국어는 단답형, 수학은 서술형으로 출제되는 쉬운 약식 논술입니다. 제대로된 전문가인 목동씨사이트와 함께라면 합격 예감!",
+    "phone": "02-2693-1707",
+    "url": "http://www.mdsisite.co.kr/",
+    "address": "서울 양천구 신정동 1006-5 2-3층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#2b2083",
+      "border": "#f1f1f1"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "dae3270c-d171-4a12-911b-bda97f143bce",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "c3081cb0-3b31-46a4-8ee5-7cd8d837a96e",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "목동씨사이트학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-2693-1707",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2703739b-feb6-4f9e-a40b-6867ad59db73",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "메인메뉴",
+            "body": "학원소개학원소개오시는 길生생한 후기합격후기시험후기학원生생Live!축! 합격의 전당약술형논술대학약술형논술 대학분석약술형논술 모집요강약술형논술 기출문제약술형논술 입시결과설명회 안내설명회안내설명회신청하기개강 안내연간커리큘럼개강안내(현장강의)개강안내(실시간줌)씨사이트 Talk!공지사항씨사이트합격전략(칼럼)온라인상담실시간줌약술형논술 FAQ전체메뉴학원소개학원소개오시는 길生생한 후기합격후기시험후기학원生생Live!축! 합격의 전당약술형논술대학약술형논술 대학분석약술형논술 모집요강약술형논술 기출문제약술형논술 입시결과설명회 안내설명회안내설명회신청하기개강 안내연간커리큘럼개강안내(현장강의)개강안내(실시간줌)씨사이트 Talk!공지사항씨사이트합격전략(칼럼)온라인상담실시간줌약술형논술 FAQ",
+            "button": "입학 상담 신청",
+            "link": "02-2693-1707",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e4831914-c6ed-4014-8bfe-3f194a00e7d7",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "팝업레이어 알림",
+            "body": "24시간 동안 다시 열람하지 않습니다.닫기",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "전체메뉴",
+                "body": "학원소개학원소개오시는 길生생한 후기합격후기시험후기학원生생Live!축! 합격의 전당약술형논술대학약술형논술 대학분석약술형논술 모집요강약술형논술 기출문제약술형논술 입시결과설명회 안내설명회안내설명회신청하기개강 안내연간커리큘럼개강안내(현장강의)개강안내(실시간줌)씨사이트 Talk!공지사항씨사이트합격전략(칼럼)온라인상담실시간줌약술형논술 FAQ"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9dd34053-3e98-4d3d-810e-9b3c50d05760",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "93691abe-3c30-49dd-bd96-344265e326a7",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c2b74078-3947-462b-8d63-c5aa7a2cbbca",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1a5c9fd9-0328-4dac-83f3-ed62e4aa6d4d",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-2693-1707\n위치: 서울 양천구 신정동 1006-5 2-3층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-2693-1707",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "358393e0-d2d6-41f8-a58a-fbbab4d8f7a1",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 목동씨사이트학원. All rights reserved.",
+            "body": "주소: 서울 양천구 신정동 1006-5 2-3층 | 대표번호: 02-2693-1707",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

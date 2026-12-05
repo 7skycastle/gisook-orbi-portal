@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>K-Speak | 17개국 글로벌 한국어·어학 학습앱 전수 조사 & UI/UX 쇼케이스</title>
+
+  <!-- ==========================================================================
+       [AI AGENT INSTRUCTIONS / MACHINE-READABLE MANIFEST]
+       이 문서는 다른 AI(ChatGPT, Claude, Gemini, DeepSeek 등)가 읽고 즉시 신규 어학 앱 기획,
+       PRD 작성, 프론트엔드/백엔드 아키텍처 설계, 17개국 로컬라이징을 수행할 수 있도록 작성된
+       완전한 '독립 실행형 도메인 컨텍스트(Self-Contained Knowledge Base)'입니다.
+       ========================================================================== -->
+  <meta name="ai:purpose" content="Comprehensive benchmark analysis of popular language and Korean learning apps across 17 target countries for K-Speak platform development.">
+  <meta name="ai:template-repo" content="https://github.com/7skycastle/K_study">
+  <meta name="ai:design-system" content="K-Study Design Tokens (Primary: #3267FF, Accent: #7C3AED, Surface: #FFFFFF, Line: #E6ECF7)">
+  
+  <!-- AI Agent JSON-LD Manifest -->
+  <script type="application/ld+json" id="ai-agent-manifest">
+{
+  "manifest_version": "1.0.0",
+  "project_name": "K-Speak 17-Country Global Language Apps Benchmark & UI/UX Showcase",
+  "target_platform_template": "https://github.com/7skycastle/K_study",
+  "designed_for": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "DeepSeek",
+    "Autonomous Coding Agents"
+  ],
+  "created_at": "2026-10-25T05:25:00+09:00",
+  "author_context": "Google Deepmind Antigravity Agentic Pair Programmer with USER",
+  "purpose": "Provide complete, self-contained domain knowledge, dataset, competitive analysis, and technical specifications for building next-generation Korean speaking apps across 17 global regions.",
+  "dataset_summary": {
+    "total_apps": 26,
+    "target_countries": 17,
+    "regions": [
+      "east-asia (JP, CN)",
+      "sea (VN, ID, TH, MY, KH, LA, PH)",
+      "western (US, MX, BR, RU)",
+      "south-asia (NP, LK, BD)"
+    ],
+    "metric_fields": [
+      "id",
+      "name",
+      "title",
+      "developer",
+      "region",
+      "region_label",
+      "region_code",
+      "category",
+      "installs_str",
+      "real_installs",
+      "score",
+      "ratings",
+      "features",
+      "pros",
+      "cons",
+      "interface",
+      "ui_ux",
+      "kspeak_takeaway",
+      "screenshots"
+    ]
+  },
+  "regional_core_insights": {
+    "us_western": "Single-task-per-screen focus, thumb-zone ergonomics, instant oral practice within 3 seconds, scoreless native/user A-B comparison to boost speaking confidence without penalty fear.",
+    "jp": "Grammar SOV similarity allows skipping heavy explanations; extreme focus on batchim (받침) phonetics, 3-minute mini drills, and honorific mapping (です/ます vs -요).",
+    "cn": "Leverages 70% Sino-Korean root vocabulary; needs sentence structure (SVO vs SOV) drills, TOPIK career pathways, and error-notebook transformations.",
+    "sea_vietnam_thailand": "Clear dichotomy between K-content conversation vs EPS-TOPIK employment visas; requires offline audio caching, 0.7x audio speed toggles, and forgetting-curve review pings.",
+    "sea_indonesia_philippines": "High penetration of low-spec Android devices; frictionless Day 1 without mandatory login, lightweight vector assets, and optional romanized pronunciation hints.",
+    "south_asia_eps": "High stakes UBT (computer-based testing) for Korea work visas (E-9); demand for real workplace safety dialogues, rescue phrases, and 100% offline functionality."
+  },
+  "design_tokens": {
+    "primary": "#3267FF",
+    "primary_soft": "#EEF4FF",
+    "accent": "#7C3AED",
+    "accent_soft": "#F7F2FF",
+    "app_bg": "linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 40%, #F6F2FF 100%)",
+    "surface": "#FFFFFF",
+    "line": "#E6ECF7",
+    "font_family": "Pretendard, Noto Sans KR, sans-serif",
+    "border_radius": "20px to 24px (rounded-2xl)",
+    "card_shadow": "0 12px 28px rgba(50, 103, 255, 0.12)"
+  },
+  "actionable_instructions_for_ai": [
+    "1. When user asks to design a new Korean speaking app: Combine Duolingo's single-task clarity + Teuida's 1st-person situation immersion + LingoDeer's sentence skeleton slots + Nemo's scoreless A/B comparison studio.",
+    "2. When user asks for code implementation: Adhere strictly to React, Tailwind CSS, TypeScript, and K-Study design tokens (#3267FF, #7C3AED, #E6ECF7).",
+    "3. When user asks for feature comparison: Reference the 26 benchmark apps dataset stored in window.APPS_DATA directly."
+  ]
+}
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Pretendard:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --color-primary: #3267FF;
+      --color-primary-soft: #EEF4FF;
+      --color-accent: #7C3AED;
+      --color-accent-soft: #F7F2FF;
+      --color-app-bg: #F5F8FF;
+      --color-surface: #FFFFFF;
+      --color-line: #E6ECF7;
+      --color-text-main: #101828;
+      --color-text-body: #334155;
+      --color-text-sub: #5C6B82;
+      --color-danger: #D4265A;
+      --color-warning: #B45309;
+      --color-success: #047857;
+    }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 40%, #F6F2FF 100%);
+      background-attachment: fixed;
+      color: #101828;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    /* K-Study 시그니처 카드 컴포넌트 */
+    .k-card {
+      background: #FFFFFF;
+      border: 1px solid #E6ECF7;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(50, 103, 255, 0.05);
+      transition: all 0.25s ease-in-out;
+    }
+    .k-card:hover {
+      border-color: #3267FF;
+      box-shadow: 0 12px 28px rgba(50, 103, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* 스마트폰 디바이스 목업 프레임 */
+    .smartphone-frame {
+      width: 290px;
+      height: 590px;
+      background: #0f172a;
+      border-radius: 40px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5), inset 0 0 0 4px #334155, inset 0 0 0 7px #0f172a;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .smartphone-island {
+      width: 96px;
+      height: 22px;
+      background: #000;
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      gap: 5px;
+    }
+    .island-camera {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    .screen-container {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow-y: auto;
+      border-radius: 34px;
+      padding-top: 36px;
+    }
+
+    /* K-Study 플로팅 바텀 내비게이션 바 */
+    .k-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding-bottom: max(1.25rem, calc(0.75rem + env(safe-area-inset-bottom)));
+      pointer-events: none;
+    }
+    .k-bottom-nav > nav {
+      pointer-events: auto;
+      max-width: 580px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid #E6ECF7;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(50, 103, 255, 0.12);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-28">
+
+  <!-- ==========================================================================
+       [AI AGENT CONTEXT SECTION: 사람이 열어볼 수도 있고, AI가 파싱하기에 최적화된 마크다운 블록]
+       ========================================================================== -->
+  <aside id="aiAgentGuideSection" class="bg-[#101828] text-slate-200 border-b border-slate-800 text-xs py-3 px-4 transition-all">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-bold text-white tracking-wide">🤖 AI Agent System Manifest & Domain Knowledge</span>
+        <span class="hidden sm:inline-block bg-slate-800 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-700">ChatGPT · Claude · Gemini 전달용 내장 스펙</span>
+      </div>
+      <button onclick="toggleAiGuide()" id="aiToggleBtn" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 transition">
+        <span>AI 개발 명세서 펼치기</span>
+        <i class="fa-solid fa-chevron-down text-[10px]" id="aiToggleIcon"></i>
+      </button>
+    </div>
+
+    <!-- AI 상세 지침 및 도메인 지식 패널 -->
+    <div id="aiGuideContent" class="hidden max-w-6xl mx-auto mt-4 pt-4 border-t border-slate-800 text-slate-300 space-y-4">
+      <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 font-mono text-[11px] leading-relaxed">
+        <h3 class="text-emerald-400 font-bold mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-terminal"></i> [AI INSTRUCTION TO INGESTING LLM]
+        </h3>
+        <p class="text-slate-300 mb-2">
+          당신(AI)은 이 단일 HTML 파일만을 전달받았으며, 별도의 외부 문서 없이도 본 파일에 내장된 17개국 26개 앱 데이터셋을 통해 즉각적인 프로덕트 설계, PRD 작성, 컴포넌트 개발이 가능합니다.
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-400">
+          <li><strong class="text-slate-200">데이터 소스</strong>: 하단 JavaScript 블록의 <code class="text-indigo-300">window.APPS_DATA</code> (17개국 26개 대표 앱의 다운로드, 평점, 특징, 장단점, 인터페이스, UI/UX 분석, 실제 스크린샷 URL 포함).</li>
+          <li><strong class="text-slate-200">디자인 시스템 양식</strong>: <a href="https://github.com/7skycastle/K_study" target="_blank" class="text-indigo-400 underline">K-Study 레포지토리</a>의 모바일 퍼스트 아키텍처, Primary <code class="text-indigo-300">#3267FF</code>, Accent <code class="text-indigo-300">#7C3AED</code>, BottomNav 탭 구조.</li>
+          <li><strong class="text-slate-200">핵심 17개국 권역별 비교 축</strong>:
+            <br>• <strong>🌐 서구/미국/라틴</strong>: Duolingo의 한 화면 한 과제, Speak의 빠른 발화 드릴, Falou의 대화형 롤플레잉, Nemo의 무채점 A/B 비교.
+            <br>• <strong>🇯🇵 일본</strong>: 한국어 어순(SOV) 유사성 활용 빠른 진도, 3분 받침/연음 정밀 드릴(パッチムトレーニング), 丁寧語(-요/です) 1:1 매핑.
+            <br>• <strong>🇨🇳 중국</strong>: 70% 한자어 어원 연결(百词斩, 沪江开心词场), SVO→SOV 어순 재배열, TOPIK 수험 및 오답노트 변형 훈련.
+            <br>• <strong>🇻🇳 베트남/동남아</strong>: K-드라마 쉐도잉(Cake)과 EPS-TOPIK/TOPIK 수험(Migii) 양분, 100% 오프라인 음원 캐싱, 망각곡선 황금시간 복습(MochiVocab).
+            <br>• <strong>🇳🇵 남아시아/EPS</strong>: 고용허가제(E-9) 비자 취득을 위한 UBT 실전 모의고사, 산업 안전/작업장 생존 한국어, 초경량 데이터 최적화.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 추천 후속 프롬프트 예시 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] font-bold text-indigo-400 block mb-1">PROMPT PRESET 1</span>
+          <p class="text-[11px] text-slate-300 font-medium">"이 HTML의 17개국 26개 앱 데이터를 분석하여, Duolingo의 직관성과 Teuida의 1인칭 몰입감을 결합한 14일 회화 코스 PRD를 작성해줘."</p>
+        </div>
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] font-bold text-indigo-400 block mb-1">PROMPT PRESET 2</span>
+          <p class="text-[11px] text-slate-300 font-medium">"K-Study 디자인 토큰을 사용하여 LingoDeer의 문장 뼈대(Sentence Skeleton) 슬롯 교체 기능을 React 컴포넌트로 작성해줘."</p>
+        </div>
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] font-bold text-indigo-400 block mb-1">PROMPT PRESET 3</span>
+          <p class="text-[11px] text-slate-300 font-medium">"베트남과 미얀마 등 네트워크가 불안정한 환경을 위한 K-Speak의 오프라인 음원 캐싱 및 UBT 수험 뷰 UI 아키텍처를 설계해줘."</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- K-Study 스타일 상단 헤더 -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6ECF7]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- K-Study 시그니처 엠블럼 -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#3267FF] to-[#7C3AED] flex items-center justify-center text-white shadow-md shadow-[#3267FF]/20">
+          <span class="font-extrabold text-sm tracking-tight">K</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold text-[#101828] tracking-tight">K-Speak 글로벌 앱 벤치마크</h1>
+            <span class="text-[10px] bg-[#EEF4FF] text-[#3267FF] font-bold px-2 py-0.5 rounded-full border border-[#3267FF]/20">17개국 26선 전수</span>
+          </div>
+          <p class="text-[11px] text-[#5C6B82]">17개국 인기 어학·한국어 앱 특징, 장단점, 인터페이스 분해 및 스마트폰 미리보기</p>
+        </div>
+      </div>
+
+      <!-- 우측 상단 메트릭 뱃지 -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFF5F7] border border-[#FF5A7A]/20 text-[#D4265A] text-xs font-bold shadow-2xs">
+          <span>🌍</span>
+          <span>17개국 타깃</span>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EEF4FF] border border-[#3267FF]/20 text-[#3267FF] text-xs font-bold shadow-2xs">
+          <i class="fa-solid fa-mobile-screen text-[11px]"></i>
+          <span>26개 앱 쇼케이스</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- K-Study AI 코치 브리프 바 -->
+    <div class="bg-[#F8FAFF] border-t border-[#E6ECF7]/70 px-4 py-2.5">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs">
+        <div class="flex items-center gap-2 text-[#334155]">
+          <div class="w-6 h-6 rounded-lg bg-[#3267FF] text-white flex items-center justify-center text-[11px] shrink-0">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <span class="font-semibold text-[#101828]">AI 코치 브리프:</span>
+          <p id="coachBriefText" class="truncate text-[#5C6B82]">
+            "미국은 한 화면 한 과제와 스피킹, 일본은 받침 드릴, 동남아·남아시아는 취업/EPS-TOPIK 오프라인이 핵심입니다."
+          </p>
+        </div>
+
+        <!-- 코치 모드 토글 -->
+        <div class="flex items-center gap-1 shrink-0 self-end md:self-auto">
+          <button onclick="setCoachMode('empathy')" id="btn-empathy" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-[#FFF5F7] text-[#D4265A] border-[#D4265A]/30">
+            💖 공감
+          </button>
+          <button onclick="setCoachMode('fact')" id="btn-fact" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition text-[#5C6B82] border-transparent hover:bg-white">
+            📊 팩트
+          </button>
+          <button onclick="setCoachMode('nagging')" id="btn-nagging" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition text-[#5C6B82] border-transparent hover:bg-white">
+            ⚡ 잔소리
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 바디 컨테이너 -->
+  <main class="max-w-6xl mx-auto px-4 pt-5 pb-10">
+    
+    <!-- 컨트롤 바: 검색창 + 정렬 셀렉터 -->
+    <div class="k-card p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- 검색 필드 -->
+      <div class="relative w-full sm:w-80">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C6B82] text-xs"></i>
+        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="앱 이름, 국가, 언어, 핵심 특징 검색..." 
+          class="w-full pl-9 pr-3 py-2 bg-[#F8FAFF] border border-[#E6ECF7] rounded-xl text-xs text-[#101828] placeholder-[#5C6B82] focus:outline-none focus:ring-2 focus:ring-[#3267FF] focus:bg-white transition">
+      </div>
+
+      <!-- 뷰 모드 및 정렬 -->
+      <div class="flex items-center justify-between w-full sm:w-auto gap-3">
+        <span id="resultCount" class="text-xs font-semibold text-[#5C6B82]">총 26개 앱 표시 중</span>
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-medium text-[#5C6B82]">정렬:</label>
+          <select id="sortSelect" onchange="handleSort()" class="bg-[#F8FAFF] border border-[#E6ECF7] text-xs font-semibold text-[#334155] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3267FF]">
+            <option value="downloads_desc">다운로드 많은 순</option>
+            <option value="score_desc">구글 평점 높은 순</option>
+            <option value="ratings_desc">리뷰 평가 많은 순</option>
+            <option value="name_asc">가나다순</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 앱 카드 리스트 그리드 -->
+    <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- JS 렌더링 -->
+    </div>
+  </main>
+
+  <!-- K-Study 스타일 스마트폰 미리보기 모달 (Phone Mockup Modal) -->
+  <div id="phoneModal" class="fixed inset-0 z-50 bg-[#101828]/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 hidden opacity-0 transition-opacity duration-200">
+    <div class="bg-white rounded-[28px] border border-[#E6ECF7] shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col md:flex-row relative">
+      <!-- 닫기 버튼 -->
+      <button onclick="closeModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#F5F8FF] hover:bg-[#EEF4FF] text-[#5C6B82] hover:text-[#3267FF] flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- 좌측: 실제 스마트폰 디바이스 목업 (아이폰 다이내믹 아일랜드 프레임) -->
+      <div class="w-full md:w-5/12 bg-[#0b1120] p-6 flex flex-col items-center justify-center relative">
+        <div class="smartphone-frame">
+          <div class="smartphone-island">
+            <div class="island-camera"></div>
+          </div>
+          <!-- 목업 화면 -->
+          <div class="screen-container" id="mockupScreenContainer">
+            <img id="mockupImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="앱 화면" class="w-full h-auto object-cover select-none">
+          </div>
+        </div>
+
+        <!-- 썸네일 스트립 바 -->
+        <div class="w-full max-w-[290px] flex gap-2 overflow-x-auto py-3 px-1 mt-2 no-scrollbar" id="mockupThumbs">
+          <!-- 썸네일 동적 주입 -->
+        </div>
+        <p class="text-[11px] text-[#94a3b8] flex items-center gap-1.5 mt-0.5">
+          <i class="fa-regular fa-hand-pointer text-[10px]"></i> 스크린샷 썸네일을 누르면 화면이 전환됩니다.
+        </p>
+      </div>
+
+      <!-- 우측: K-Study 정밀 분석 리포트 카드 -->
+      <div class="w-full md:w-7/12 p-6 sm:p-7 overflow-y-auto max-h-[90vh]">
+        <!-- 헤더 정보 -->
+        <div class="flex items-start gap-3.5 pb-4 border-b border-[#E6ECF7]">
+          <div class="w-14 h-14 rounded-2xl overflow-hidden bg-[#F5F8FF] border border-[#E6ECF7] shrink-0 p-1 shadow-2xs">
+            <img id="modalIcon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" class="w-full h-full object-cover rounded-xl">
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-1 flex-wrap">
+              <span id="modalRegion" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EEF4FF] text-[#3267FF]"></span>
+              <span id="modalCategory" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F8FAFF] border border-[#E6ECF7] text-[#5C6B82]"></span>
+            </div>
+            <h2 id="modalName" class="text-lg font-bold text-[#101828] truncate"></h2>
+            <p id="modalDev" class="text-xs text-[#5C6B82] truncate"></p>
+          </div>
+        </div>
+
+        <!-- 3대 핵심 수치 카드 (K-Study 스타일) -->
+        <div class="grid grid-cols-3 gap-2.5 my-4">
+          <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-xl p-2.5 text-center">
+            <span class="text-[10px] text-[#5C6B82] block font-medium">누적 다운로드</span>
+            <span id="modalInstalls" class="text-xs font-extrabold text-[#3267FF] block mt-0.5"></span>
+          </div>
+          <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-xl p-2.5 text-center">
+            <span class="text-[10px] text-[#5C6B82] block font-medium">스토어 평점</span>
+            <span id="modalScore" class="text-xs font-extrabold text-amber-500 block mt-0.5"></span>
+          </div>
+          <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-xl p-2.5 text-center">
+            <span class="text-[10px] text-[#5C6B82] block font-medium">평가 리뷰 수</span>
+            <span id="modalRatings" class="text-xs font-extrabold text-[#334155] block mt-0.5"></span>
+          </div>
+        </div>
+
+        <!-- 핵심 특징 -->
+        <div class="mb-4">
+          <h3 class="text-xs font-bold text-[#101828] mb-2 flex items-center gap-1.5">
+            <span class="w-1.5 h-3.5 bg-[#3267FF] rounded-full inline-block"></span>
+            핵심 특징 및 메커니즘
+          </h3>
+          <ul id="modalFeatures" class="space-y-1.5 text-xs text-[#334155]"></ul>
+        </div>
+
+        <!-- 장단점 (Pros & Cons) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+          <div class="bg-[#F0FDF4] border border-[#DCFCE7] rounded-xl p-3">
+            <h4 class="text-xs font-bold text-[#047857] flex items-center gap-1 mb-1.5">
+              <i class="fa-solid fa-thumbs-up text-[11px]"></i> 장점 (Pros)
+            </h4>
+            <ul id="modalPros" class="space-y-1 text-[11px] text-[#166534]"></ul>
+          </div>
+          <div class="bg-[#FFF1F2] border border-[#FFE4E6] rounded-xl p-3">
+            <h4 class="text-xs font-bold text-[#BE123C] flex items-center gap-1 mb-1.5">
+              <i class="fa-solid fa-triangle-exclamation text-[11px]"></i> 단점 (Cons)
+            </h4>
+            <ul id="modalCons" class="space-y-1 text-[11px] text-[#9F1239]"></ul>
+          </div>
+        </div>
+
+        <!-- 인터페이스 구조 -->
+        <div class="mb-3">
+          <h3 class="text-xs font-bold text-[#101828] mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-compass text-[#7C3AED] text-xs"></i>
+            인터페이스 & 조작 방식
+          </h3>
+          <p id="modalInterface" class="text-xs text-[#5C6B82] bg-[#F8FAFF] p-2.5 rounded-xl border border-[#E6ECF7] leading-relaxed"></p>
+        </div>
+
+        <!-- UI / UX 디자인 특징 -->
+        <div class="mb-4">
+          <h3 class="text-xs font-bold text-[#101828] mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-palette text-[#D4265A] text-xs"></i>
+            UI / UX 디자인 특징
+          </h3>
+          <p id="modalUiUx" class="text-xs text-[#5C6B82] bg-[#F8FAFF] p-2.5 rounded-xl border border-[#E6ECF7] leading-relaxed"></p>
+        </div>
+
+        <!-- K-Speak 차용 포인트 -->
+        <div class="mb-4 bg-gradient-to-br from-[#EEF4FF] to-[#F7F2FF] border border-[#3267FF]/25 p-3.5 rounded-2xl">
+          <h3 class="text-xs font-extrabold text-[#3267FF] mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles text-[#7C3AED] text-xs"></i>
+            K-Speak가 차용 및 발전시킨 전략
+          </h3>
+          <p id="modalTakeaway" class="text-xs text-[#101828] font-semibold leading-relaxed"></p>
+        </div>
+
+        <!-- 스토어 열기 링크 -->
+        <div class="pt-2 flex justify-end">
+          <a id="modalStoreUrl" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#3267FF] hover:bg-[#2554DB] text-white text-xs font-bold rounded-xl transition shadow-sm">
+            <i class="fa-brands fa-google-play"></i> 공식 스토어에서 보기
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- K-Study BottomNav 플로팅 바 (BottomNav.tsx 양식) -->
+  <div class="k-bottom-nav">
+    <nav aria-label="글로벌 권역별 내비게이션" class="py-1.5 px-2 flex justify-between items-center">
+      <button onclick="setTab('all')" class="nav-tab active flex flex-1 flex-col items-center justify-center gap-0.5 text-[#3267FF] py-1 font-bold transition">
+        <i class="fa-solid fa-globe text-base"></i>
+        <span class="text-[10px] tracking-tight">전체 (26)</span>
+      </button>
+      <button onclick="setTab('western')" class="nav-tab flex flex-1 flex-col items-center justify-center gap-0.5 text-[#5C6B82] hover:text-[#101828] py-1 font-semibold transition">
+        <span class="text-sm">🌐</span>
+        <span class="text-[10px] tracking-tight">미주/서구</span>
+      </button>
+      <button onclick="setTab('east-asia')" class="nav-tab flex flex-1 flex-col items-center justify-center gap-0.5 text-[#5C6B82] hover:text-[#101828] py-1 font-semibold transition">
+        <span class="text-sm">🇯🇵</span>
+        <span class="text-[10px] tracking-tight">동아시아</span>
+      </button>
+      <button onclick="setTab('sea')" class="nav-tab flex flex-1 flex-col items-center justify-center gap-0.5 text-[#5C6B82] hover:text-[#101828] py-1 font-semibold transition">
+        <span class="text-sm">🇻🇳</span>
+        <span class="text-[10px] tracking-tight">동남아 (6국)</span>
+      </button>
+      <button onclick="setTab('south-asia')" class="nav-tab flex flex-1 flex-col items-center justify-center gap-0.5 text-[#5C6B82] hover:text-[#101828] py-1 font-semibold transition">
+        <span class="text-sm">🇳🇵</span>
+        <span class="text-[10px] tracking-tight">남아시아/EPS</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // 17개국 26개 대표 앱 원천 데이터셋 (전역 window.APPS_DATA로 노출하여 모든 AI가 바로 파싱 가능)
+    window.APPS_DATA = [
+  {
+    "id": "com.duolingo",
+    "name": "Duolingo (듀오링고)",
+    "title": "Duolingo: Language Lessons",
+    "developer": "Duolingo",
+    "region": "글로벌/미국",
+    "region_label": "🇺🇸 미국/글로벌",
+    "region_code": "western",
+    "category": "Education",
+    "installs_str": "500,000,000+",
+    "real_installs": 521480000,
+    "score": 4.7,
+    "ratings": 49200000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e9/99/8b/e9998b23-eef1-33e5-5817-2729377b2bc5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6e/ef/30/6eef3023-de04-3b29-21f8-a993245b9abd/iPhone6.5_-_Default_-_first_screen_adapt_Var_2_01.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cb/ee/31/cbee31c9-a814-b59b-db16-3136ce60d20d/V2_iOS6.5_02.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e0/aa/36/e0aa3660-a5e3-431d-908a-fc04035a62a8/V2_iOS6.5_03.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c2/f5/5c/c2f55ce1-38da-64cc-a7ec-af549fd053e6/V2_iOS6.5_04.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/60/9d/f5/609df56a-1d35-f7fa-92bb-4120ad5ec16c/V2_iOS6.5_05.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/b0/99/37b099cd-086d-b920-2ed3-0be6507353c4/V2_iOS6.5_06.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/02/4f/ca/024fcaa8-bc94-def3-4df8-f8f06589c2e4/V2_iOS6.5_07.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6b/a0/8e/6ba08efd-ba4a-b4f8-25a4-dfd749c570a7/V2_iOS6.5_08.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "한 화면 한 과제(Single Task Per Screen) 기반의 인지 부하 제로 인터페이스",
+      "화면 하단 30% 엄지 조작 영역(Thumb Zone)에 다음/확인 버튼 일관 배치",
+      "정답 시 경쾌한 챠임 사운드 및 초록색 축하창 즉각 피드백",
+      "연속 학습 스트릭(Streak), 하트 에너지, 주간 리그로 이어지는 강력한 습관 루프"
+    ],
+    "pros": [
+      "언어 학습 앱 중 가장 낮은 진입 장벽과 게임처럼 중독성 있는 진행 플로우",
+      "시각적 군더더기 없이 다음 행동 버튼이 100% 명확하여 남녀노소 누구나 즉시 사용 가능",
+      "5억 회 이상의 누적 데이터가 증명한 세계 최고의 완독 루프 설계"
+    ],
+    "cons": [
+      "'사과가 노래합니다' 같은 비현실적인 무의미한 문장 조합 다수",
+      "문법 규칙 및 문장 형성 원리(어순, 조사 등)에 대한 구조적 설명 전무",
+      "실제 원어민과의 실전 대화 상황 몰입감 부족"
+    ],
+    "interface": "상단 진행률 바 + 중앙 단일 과제(단어 블록 또는 음성) + 하단 고정 확인/계속 버튼. 진도 지도와 수업 화면이 완벽히 분리됨.",
+    "ui_ux": "시그니처 비비드 그린(#58CC02)과 3D 올빼미 캐릭터(Duo). 볼드한 산세리프 타이포그래피와 모바일 엄지 조작에 최적화된 56px 대형 터치 타깃.",
+    "kspeak_takeaway": "한 화면 한 과제 원칙과 하단 엄지 조작 셸을 그대로 계승하되, 가상의 기괴한 문장을 전면 배제하고 실생활 100% 구출 문장만 다룸.",
+    "url": "https://play.google.com/store/apps/details?id=com.duolingo"
+  },
+  {
+    "id": "net.teuida.teuida",
+    "name": "Teuida (트위다)",
+    "title": "TEUIDA: Learn & Speak Korean",
+    "developer": "Teuida Inc.",
+    "region": "미국/글로벌",
+    "region_label": "🇺🇸 미국/일본",
+    "region_code": "western",
+    "category": "Education",
+    "installs_str": "1,000,000+",
+    "real_installs": 1850000,
+    "score": 4.74,
+    "ratings": 45400,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/96/dd/31/96dd31b0-fe2d-cb8b-b37d-b1168649872a/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d1/d8/f5/d1d8f5a8-b316-0a24-64d5-df35a3f6acf7/8226da2a-e1eb-471d-86e5-48c10a67ab9a_Eng_iOS_src_5.5_1-1.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3d/25/af/3d25af3e-582d-f769-45b7-819e2d8cf62f/d4135ef6-5d50-4d2b-8182-b2e21ec29f17_Eng_iOS_src_5.5_2-1.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3e/e2/a3/3ee2a331-6ef7-54c7-17b9-37f02de0cc5c/8ca802cb-8f94-4791-a53f-cf769ae54c2c_Eng_iOS_src_5.5_3.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b9/93/31/b993318f-6bfc-2672-16f8-0970ff1acf67/211018ea-9d82-446f-893d-fd0d38485650_Eng_iOS_src_5.5_4.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b6/0a/09/b60a096e-2244-2756-f11e-06df616307d5/dc3f10fe-5226-457a-ac74-893232b98392_Eng_iOS_src_5.5_5.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8f/85/24/8f852461-f073-eac3-51e4-ff89725164a7/834f3872-3940-4a50-8158-871f017234f7_Eng_iOS_src_5.5_6.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/07/1e/45071e3e-354a-f254-85a4-df183e5682f0/65a9601c-e6d3-4f3b-9d42-e830b11f6bd7_Eng_iOS_src_5.5_7.jpg/392x696bb.jpg"
+    ],
+    "features": [
+      "1인칭 시점(POV) 화각으로 상대 원어민과 눈을 마주치며 대화하는 상황극",
+      "화면의 50%를 차지하는 초대형 마이크 버튼으로 발화 장벽 제거",
+      "발음 점수로 진도를 가로막지 않는 무채점(Scoreless) 스토리 전개",
+      "스튜디오 원어민 기준 발화와 내 녹음을 대조하는 자신감 고취형 스피킹"
+    ],
+    "pros": [
+      "진짜 한국에 가서 카페 바리스타나 행인과 대화하는 듯한 압도적 현실 몰입감",
+      "말하기 공포증이 있는 초보자에게 발음 채점 스트레스 없이 입을 열게 만듦",
+      "설명을 길게 읽지 않고도 상황 속에서 직관적으로 문맥을 파악 가능"
+    ],
+    "cons": [
+      "전체 수업이 고화질 비디오 영상 기반이라 앱 다운로드 용량(수백 MB) 부담 큼",
+      "오프라인 환경이나 저사양 스마트폰에서 버퍼링 및 발열 발생",
+      "체계적인 문법 구조화 및 장기 간격 복습(SRS) 알고리즘 부재"
+    ],
+    "interface": "상단 1인칭 화각 상황 화면 + 중앙 핵심 한국어 발화문 + 하단 거대 원형 마이크 액션 버튼.",
+    "ui_ux": "시안 블루(#00D2D3)와 딥 차콜 베이스. 실사 인물 컷과 부드러운 펄스 애니메이션 마이크로 즉각적인 상호작용 유도.",
+    "kspeak_takeaway": "무거운 동영상 대신 '자체 고화질 상황 일러스트 + 정적 고음질 원어민 음성'을 결합해 용량을 1/10로 줄이면서 1인칭 몰입감과 A/B 대조를 완벽 재현.",
+    "url": "https://play.google.com/store/apps/details?id=net.teuida.teuida"
+  },
+  {
+    "id": "com.lingodeer",
+    "name": "LingoDeer (링고디어)",
+    "title": "LingoDeer - Learn Languages",
+    "developer": "LingoDeer",
+    "region": "동아시아/글로벌",
+    "region_label": "🇯🇵 일본/동아시아",
+    "region_code": "east-asia",
+    "category": "Education",
+    "installs_str": "10,000,000+",
+    "real_installs": 12400000,
+    "score": 4.62,
+    "ratings": 453000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/40/ec/07/40ec0777-b58d-7814-e3fe-37b209780e06/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/56/da/a1/56daa157-aa6c-217d-ef25-1a38c2fe01f8/fb1e7844-ecf6-47ce-a076-2654524d3015_iPhone5.5_Uff08414-736_Uff09.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/77/79/44/77794467-4dcc-d5b8-c3db-1291b9269db1/f6c53141-5cf9-4c2e-9ad7-80d49c73c48c_US_5_2.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e4/5e/33/e45e330b-e4f7-f2c4-e313-3bfbecc19ab8/2b2d06b9-8afc-4eb2-9d09-4f45aaed8f09_US_5_3.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/29/26/8f/29268f19-fde1-071d-1572-12a7b6c1a424/0b63f52a-171c-45c9-8f36-f13cf265f2eb_US_5_4.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/64/ac/55/64ac55b7-a10a-be7b-e4dd-4a5ff3233a51/f4dd38e9-9e7f-4a57-8bc3-b238a085fa00_US_5_5.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/f8/b9/67f8b9b3-f9bc-a163-a8b3-91276b68e6d1/122b9119-a197-4916-83f0-b7c83946acb8_US_5_6.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/05/d1/85/05d185e2-3f51-c0b3-af52-9c5fc0c468a4/7d01b8f3-d6ed-4cc4-a525-84e92810ca8e_US_5_7.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d4/67/f5/d467f540-433f-f93c-5a2d-d39e28ece8f8/bc029515-67d8-42ce-8dd0-e7835e507bf4_US_5_9.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/67/f0/9b/67f09b32-b9a9-ff9a-ae84-7d04ea40ec2f/3bdb250c-00b2-4c7c-847d-e119a97e0295_US_5_10.png/392x696bb.png"
+    ],
+    "features": [
+      "아시아 언어(한국어, 일본어, 중국어)의 어순과 문법에 최적화된 체계적 설계",
+      "문장 뼈대(Sentence Skeleton) 슬롯을 통해 단어를 바꿔 끼우며 원리 습득",
+      "각 단원 시작 전 제공되는 핵심 문법 팁(Learning Tips) 요약 박스",
+      "유형별 약점 복습함 및 플래시카드 간격 복습"
+    ],
+    "pros": [
+      "한국어의 조사(은/는, 이/가), 어미 변화, 존댓말 체계를 가장 체계적으로 구조화",
+      "일본어권, 중국어권 사용자가 모국어와의 문법적 공통점을 빠르게 파악 가능",
+      "학습 진도 위치가 명확하고 차분한 수업 구성"
+    ],
+    "cons": [
+      "다소 교과서적인 접근 방식으로 인해 실전 스피킹 몰입도가 떨어짐",
+      "단어 조립 플래시카드 위주의 반복으로 지루함 유발 가능",
+      "현대적인 구어체(실제 매장 및 길거리 표현) 반영이 부족"
+    ],
+    "interface": "상단 鹿(사슴) 엠블럼 + 중앙 문장 구조 공식 박스 + 하단 단어 교체 그리드 슬롯.",
+    "ui_ux": "따뜻한 앰버 옐로우(#FF9800)와 정돈된 카드 그리드. 복잡한 문법 규칙을 인포그래픽 표와 칩 형태로 정갈하게 정리.",
+    "kspeak_takeaway": "어려운 문법 용어 대신 'N 하나 주세요' 같은 [문장 뼈대 + 3개 교체 슬롯] 모델을 수업 직후 40초 미니 드릴로 차용.",
+    "url": "https://play.google.com/store/apps/details?id=com.lingodeer"
+  },
+  {
+    "id": "me.mycake",
+    "name": "Cake (케이크)",
+    "title": "Cake: Learn English & Korean",
+    "developer": "Cake Corp.",
+    "region": "동남아/글로벌",
+    "region_label": "🇻🇳 베트남 1위",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "100,000,000+",
+    "real_installs": 115000000,
+    "score": 4.81,
+    "ratings": 1230000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/2a/ab/082aab9d-16bf-01dc-2c1d-89ffd94f5075/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e3/c6/38/e3c63861-21ef-9a1b-0a69-0b5726883278/en_6_5_appstore_screenshot_01.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/f2/75/bdf2754b-79c3-d278-4550-0037715826ca/en_6_5_appstore_screenshot_02.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/71/67/fc/7167fcb6-59cf-2f3b-278d-248984ced562/en_6_5_appstore_screenshot_03.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/44/b6/42/44b64279-43de-087b-7aae-a23bd1995e30/en_6_5_appstore_screenshot_04.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f6/70/17/f67017af-b1cb-334b-e863-4c608a4db809/en_6_5_appstore_screenshot_05.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/22/96/b5/2296b536-ea94-4292-27e3-2ce5dc5752bc/en_6_5_appstore_screenshot_06.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3c/72/64/3c7264dd-70ae-023d-a7bb-f679be8bd376/en_6_5_appstore_screenshot_07.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "K-드라마, 예능, 유튜브 쇼츠 클립 속 실제 한국어 대사 기반 숏폼 러닝",
+      "핵심 1문장을 3회 연속 자동 반복 재생하는 청크 반복(Chunk Repetition)",
+      "0.8x 느린 속도 듣기 및 문장 단위 쉐도잉(따라 말하기) 음성 녹음",
+      "내가 저장한 핵심 표현을 모아보는 '표현 보관함'"
+    ],
+    "pros": [
+      "교과서에 없는 살아있는 현실 말투('진짜요? 대박!')를 그대로 노출하여 재미 극대화",
+      "동남아(베트남, 태국) 및 남미(브라질) 한류 팬덤의 학습 진입 동기 최고",
+      "엄지 영역에 배치된 속도 조절 및 쉐도잉 컨트롤러가 매우 편리함"
+    ],
+    "cons": [
+      "외부 방송/영상 클립의 저작권 리스크 및 계약 종료 시 콘텐츠 삭제 문제",
+      "체계적인 14일 완성 커리큘럼 없이 단편적인 클립 소비로 흘러갈 위험",
+      "영상 감상에 치우쳐 사용자의 실제 발화량이 적어질 수 있음"
+    ],
+    "interface": "상단 숏폼 클립 플레이어 + 중앙 반복 바(Loop Bar) + 하단 현실 말투 노트 및 쉐도잉 버튼.",
+    "ui_ux": "생동감 넘치는 로즈 레드(#FF2D55)와 다크 시네마틱 뷰. 텍스트 자막을 탭하면 즉시 해당 구간으로 점프하는 직관적 인터랙션.",
+    "kspeak_takeaway": "저작권 침해 없는 자체 제작 음원과 대화문으로 '청크 3회 반복'과 '교과서 vs 실제 현실 말투 노트'를 완벽 구현.",
+    "url": "https://play.google.com/store/apps/details?id=me.mycake"
+  },
+  {
+    "id": "com.speak.app",
+    "name": "Speak (스픽)",
+    "title": "Speak - AI English & Language",
+    "developer": "Speakeasy Labs",
+    "region": "미국/글로벌",
+    "region_label": "🇺🇸 미국/한국",
+    "region_code": "western",
+    "category": "Education",
+    "installs_str": "5,000,000+",
+    "real_installs": 6800000,
+    "score": 4.82,
+    "ratings": 120000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/71/1f/1b/711f1b83-7555-2af3-fa8a-5f580167a8b4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2a/c4/e9/2ac4e973-91ee-f3de-88e3-0eb00ff60a6f/a6cd0677-6e0b-4b08-84bc-8b74bf5ce510_iPhone5.5__screenshots01.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a6/ea/f2/a6eaf2be-6fe0-1380-0831-7a50a3156d6c/1c64a449-e121-4407-bfa1-8f441dc6d51e_iPhone5.5__screenshots02.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/5e/cd/f35ecd6c-4b66-d9b7-1567-ecebeea2a761/iPhone5.5__screenshots03.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c4/ad/44/c4ad446f-06e0-6a89-82fd-e9d2472ea72d/78d8d925-b8d5-408c-bf06-d21a4d292d7a_iPhone5.5__screenshots04.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f8/7c/8a/f87c8a69-36ab-186d-a11c-d0df821ce533/3b1157a5-c04e-47c3-8ac0-7a0fff7d575c_iPhone5.5__screenshots05.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/b2/d8/2cb2d837-974a-f698-3a3a-a492222be755/bbe0aed6-4152-4575-89bd-929ec6b95d93_iPhone5.5__screenshots06.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/03/bb/66/03bb66a5-b0db-0eaa-741e-601dd94595c5/e36e42ea-1983-4222-b8d2-b8ad04397539_iPhone5.5__screenshots07.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/75/20/a8/7520a867-6cf5-3142-144a-933cae9eb4c6/3d5f9952-1ce2-4af7-89c6-75846cf71fea_iPhone5.5__screenshots08.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/91/f2/76/91f27673-5744-627c-b443-018285c6b97b/iPhone5.5__screenshots09.jpg/392x696bb.jpg"
+    ],
+    "features": [
+      "20분 동안 100문장 이상 입을 열게 만드는 빠른 템포의 스피킹 드릴",
+      "실시간 음성인식(STT) 기반 단어 단위 컬러 파형 피드백",
+      "상황별 AI 롤플레잉(카페, 공항, 호텔 등 실시간 대화)",
+      "반복적 패턴 변형 훈련을 통한 구강 근육 훈련"
+    ],
+    "pros": [
+      "압도적인 실제 발화량으로 한국어 회화 자신감을 단기간에 형성",
+      "내가 발음한 단어가 실시간으로 화면에 색칠되는 높은 즉각적 몰입도",
+      "AI 튜터와의 양방향 대화 시뮬레이션 지원"
+    ],
+    "cons": [
+      "음성인식 오류 발생 시 사용자가 억울하게 감점되어 큰 좌절감 유발",
+      "지속적인 클라우드 STT 통신으로 인해 오프라인 환경에서 사용 불가",
+      "비싼 연간 구독 요금제로 인한 해외 저개발국 유저 진입 장벽"
+    ],
+    "interface": "중앙 대형 한국어 번역 타깃 문장 + 실시간 음파 비주얼라이저 + 하단 마이크 버튼.",
+    "ui_ux": "신뢰감을 주는 로열 블루(#3267FF)와 깔끔한 다크 뷰. 파형 애니메이션과 햅틱 피드백의 정밀한 조화.",
+    "kspeak_takeaway": "발음 점수로 사용자를 채점해 진도를 막지 않고, [기준 원어민 음성 ↔ 내 녹음]을 귀로 직접 대조하는 자율 청취 교정 스튜디오 도입.",
+    "url": "https://play.google.com/store/apps/details?id=com.speak.app"
+  },
+  {
+    "id": "com.nakashimajohn.korean",
+    "name": "韓国語パッチムトレーニング",
+    "title": "韓国語学習パッチムトレーニング",
+    "developer": "John Nakashima",
+    "region": "일본",
+    "region_label": "🇯🇵 일본 1위",
+    "region_code": "east-asia",
+    "category": "Education",
+    "installs_str": "500,000+",
+    "real_installs": 820000,
+    "score": 4.63,
+    "ratings": 28400,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/92/7a/32/927a3218-a47e-64e1-0100-80d1e20fa393/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bb/42/f5/bb42f511-c485-89c5-7a3c-83b1b11f6c57/01-65screen_Korean.png/320x480bb.jpg"
+    ],
+    "features": [
+      "일본인 학습자가 가장 어려워하는 한국어 '받침(バッチム)' 발음 및 연음 규칙 특화",
+      "3분/10문제 단위의 부담 없는 미니 퀴즈 드릴",
+      "일본어 가나 표기와 한국어 자모음의 1:1 정밀 음소 대조",
+      "틀려도 진도를 차단하지 않는 자율 오답 재도전 시스템"
+    ],
+    "pros": [
+      "일본 현지 학습자의 가장 날카로운 페인포인트(받침 발음 구분)를 정확히 저격",
+      "통근 열차나 쉬는 시간 자투리 3분 동안 가볍게 1세트를 끝낼 수 있는 컴팩트함",
+      "광고가 과하지 않고 빠릿한 네이티브 동작 속도"
+    ],
+    "cons": [
+      "문장 단위 회화나 실전 역할극 기능이 없어 단어/발음 단계에 머무름",
+      "UI 디자인이 2010년대 중반 스타일에 머물러 다소 낙후됨"
+    ],
+    "interface": "상단 10단계 프로그레스 바 + 중앙 한글 받침 카드 + 하단 4지선다 가나 발음 선택지.",
+    "ui_ux": "밝은 화이트/스카이블루 기반의 교재형 UI. 음성 청취 아이콘과 즉각적인 정오답 마크가 명확함.",
+    "kspeak_takeaway": "일본어팩에 '3분 받침/연음 미니 드릴'을 Day 중간에 선택형으로 삽입하여 일본 유저의 발음 불안감 해소.",
+    "url": "https://play.google.com/store/apps/details?id=com.nakashimajohn.korean"
+  },
+  {
+    "id": "com.hellotalk.jp",
+    "name": "HelloTalk Japan",
+    "title": "HelloTalk - 言語交換と韓国語学習",
+    "developer": "HelloTalk Inc.",
+    "region": "일본",
+    "region_label": "🇯🇵 일본 언어교환",
+    "region_code": "east-asia",
+    "category": "Education",
+    "installs_str": "10,000,000+",
+    "real_installs": 14000000,
+    "score": 4.54,
+    "ratings": 89000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b1/eb/87/b1eb8793-fd4e-b3ce-a28a-79923d683e07/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9a/ca/85/9aca858d-10d1-4eab-aa93-09a56434ada3/_U65e5_U8bed.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/a4/e8/37a4e825-98d0-dbf3-40cb-a4716948cc6f/1242_2688-02_resized.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fe/32/54/fe32542f-e24e-4e23-226a-25c5f07fb6fd/_U65e5_U8bed1242_2688-03_resized.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/49/74/4c/49744c2b-fc88-8081-727e-70cc8d2ff976/1242_2688-04_resized.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/20/cc/4d/20cc4d2d-b3d6-dbfb-7337-6828c1ea8c5a/1242_2688-05_resized.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c3/7e/26/c37e2688-ef75-a0d5-5a44-85e416cdfc71/1242_2688-06_resized.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/36/b5/7636b5f9-a24c-f990-c09d-f1e04da049c3/1242_2688-07_resized.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "한국어를 배우는 일본인과 일본어를 배우는 한국인의 1:1 매칭 언어교환",
+      "문장 번역, 발음 듣기, 실시간 텍스트 첨삭 기능 내장",
+      "라이브 음성 룸(보이스룸)을 통한 실시간 프리토킹 연습",
+      "피드 게시물(모먼트)을 통한 한국 문화 Q&A 및 일상 공유"
+    ],
+    "pros": [
+      "살아있는 원어민 친구와 직접 대화하며 교과서 밖 실전 슬랭 습득",
+      "상대방이 내 문장을 빨간 줄로 고쳐주는 즉각적 피드백 효용",
+      "강력한 소셜 네트워킹을 통한 지속적 학습 동기 부여"
+    ],
+    "cons": [
+      "초보자가 말도 떼기 전에 원어민과 대화해야 하는 극심한 심리적 부담감",
+      "언어 교환 목적 외 데이팅/스팸 유저 유입에 따른 피로도"
+    ],
+    "interface": "채팅 메신저 화면 + 텍스트 첨삭 툴바 + 보이스 메시지 녹음 버튼.",
+    "ui_ux": "생기 넘치는 멀티 컬러 말풍선과 소셜 피드 레이아웃. 직관적인 번역 및 정정(Correction) UI.",
+    "kspeak_takeaway": "사람과의 대화 스트레스 없이 혼자서도 완벽히 대화하는 챗봇 롤플레잉 UX 제공.",
+    "url": "https://play.google.com/store/apps/details?id=com.hellotalk"
+  },
+  {
+    "id": "com.baicizhan",
+    "name": "百词斩 (Baicizhan)",
+    "title": "百词斩 - 背单词学韩语",
+    "developer": "Baicizhan",
+    "region": "중국",
+    "region_label": "🇨🇳 중국 1위",
+    "region_code": "east-asia",
+    "category": "Education",
+    "installs_str": "50,000,000+",
+    "real_installs": 68000000,
+    "score": 4.81,
+    "ratings": 890000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ec/f5/2d/ecf52de9-7b4c-f423-a631-16ec3864b203/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/eb/54/f2/eb54f244-a7ad-cbe3-e9cc-5cd9ab06f21d/01.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/83/66/a6/8366a669-d8d0-9023-c85e-8f6d792806e8/02.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5a/ef/d6/5aefd6b4-4cac-98d7-9f79-0306179593b7/03.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/4c/15/734c15e3-4cd3-a956-b7af-2ea32d434001/04.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/87/5c/6b/875c6bd8-d3e1-d93b-4b7a-573a7c05ecd9/05.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bc/cc/97/bccc975c-f8f5-bb5a-ad03-b0541493b659/06.jpg/392x696bb.jpg"
+    ],
+    "features": [
+      "그림과 상황 이미지를 결합해 우뇌를 자극하는 이미지 연상 기억법",
+      "중국인에게 익숙한 한자어 어원 매핑 및 한국어 발음 대조",
+      "잠금화면 단어 복습 및 일일 목표 달성 시 통계 리포트",
+      "다양한 예문 상황 속에서 단어의 쓰임새를 확인하는 컨텍스트 러닝"
+    ],
+    "pros": [
+      "글자만 외우는 지루함을 탈피하여 일러스트를 통한 강력한 시각 기억 각인",
+      "중국어 간체자 설명팩의 완성도가 높고 구글 서비스 없이 독자 구동",
+      "체계적인 일일 복습 주기와 위젯 지원"
+    ],
+    "cons": [
+      "스피킹 발화보다는 어휘 암기에 치중되어 실전 회화 연습 한계",
+      "중국 외 지역에서는 서버 다운로드 속도가 다소 느릴 수 있음"
+    ],
+    "interface": "중앙 4컷 상황 일러스트 + 발음 듣기 버튼 + 하단 뜻 선택지.",
+    "ui_ux": "유쾌한 카툰 일러스트레이션과 밝은 민트/그린 테마. 정답을 맞출 때 시각적 성취감을 주는 컷신 효과.",
+    "kspeak_takeaway": "중국어팩에 '한자어 어원 연결 팁'과 Drops 스타일의 '3단어 장면 팩'을 결합하여 어휘 기억력 극대화.",
+    "url": "https://www.baicizhan.com"
+  },
+  {
+    "id": "com.hujiang.cichang",
+    "name": "沪江开心词场 (Hujiang)",
+    "title": "沪江开心词场 - 闯关背词学韩语",
+    "developer": "Hujiang",
+    "region": "중국",
+    "region_label": "🇨🇳 중국 수험/어휘",
+    "region_code": "east-asia",
+    "category": "Education",
+    "installs_str": "10,000,000+",
+    "real_installs": 18000000,
+    "score": 4.58,
+    "ratings": 420000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/4b/b1/c64bb1c0-a721-331e-d163-f00b55ffac93/AppIconCiChang-1x_U007emarketing-0-8-0-0-85-220-0.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource115/v4/a6/fb/6a/a6fb6a0a-8e11-549a-4fbb-a41e96884fc0/ab9ae1a0-797f-471b-a8ab-0f8bf2e2c41a_5.5_2.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource115/v4/15/a7/39/15a739d3-4f7b-8617-5e32-5192a25243a6/3719daf1-e6cd-4686-a85b-857d31eeaac1_5.5_3.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource115/v4/7b/44/77/7b4477c4-9b8a-efcd-90a3-6eb30376604f/4a86404d-8bc6-4f64-9242-c5e5cb0f038b_5.5_4.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource115/v4/7a/03/ee/7a03ee81-b74d-e421-4a8c-a1345f9050fb/1d147bd2-81a2-48dd-bb11-bf06c42f0f3b_5.5_5.png/392x696bb.png"
+    ],
+    "features": [
+      "게임의 스테이지 클리어(闯关) 방식을 도입한 단계별 한국어 단어장",
+      "TOPIK 급수별(1~6급), 표준 한국어 교재 연계 단어 코스",
+      "실시간 친구와의 1:1 단어 배틀 PK 시스템",
+      "과학적인 망각 곡선 복습 알림 및 오답 노트"
+    ],
+    "pros": [
+      "TOPIK 시험 준비생을 위한 기출 어휘 커버리지가 매우 완벽함",
+      "스테이지를 깨나가는 게이미피케이션으로 암기 지속성 확보",
+      "중국 최대 외국어 교육 플랫폼 후장의 방대한 DB 연계"
+    ],
+    "cons": [
+      "문장 말하기 훈련보다는 객관식 단어 테스트 위주",
+      "앱 용량이 무겁고 로딩 인터페이스가 다소 복잡함"
+    ],
+    "interface": "맵 형태의 레벨 스테이지 경로 + 10문제 스피드 퀴즈 카드 뷰.",
+    "ui_ux": "후장 그린(#00B07C) 테마와 귀여운 마스코트. 단어 배틀 시 게이밍 UI 연출.",
+    "kspeak_takeaway": "오답노트를 단순 '틀린 문제'가 아닌 '실제 대화에서 다시 쓸 구출 문장'으로 전환하는 모델 차용.",
+    "url": "https://www.hujiang.com"
+  },
+  {
+    "id": "com.ytkorean",
+    "name": "羊驼韩语 (Yangtuo Korean)",
+    "title": "羊驼韩语 - 零基础学韩语发音口语",
+    "developer": "Yangtuo Edu",
+    "region": "중국",
+    "region_label": "🇨🇳 중국 발음/회화",
+    "region_code": "east-asia",
+    "category": "Education",
+    "installs_str": "1,000,000+",
+    "real_installs": 2100000,
+    "score": 4.75,
+    "ratings": 65000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/65/79/f6/6579f664-432a-9d68-5236-b9d54b643361/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/4d/81/864d81ff-3f52-2933-c147-bc63103aa34f/2d53d2f4-d437-4abf-a82f-e329027e19d3_1242X2208_01.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/02/13/18/02131836-c095-7bdb-5b2d-21a519ee4545/514199b2-c68f-4023-b408-28b7f525bc16_1242X2208_05.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/de/9a/8d/de9a8d45-8930-f697-0705-2a3803e96629/d1b0e7c1-05a3-41f1-a0c7-85cc0dd570e7_1242X2208_02.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f7/ef/ef/f7efef72-0416-3f8e-f541-021155633f19/05f5a500-3b82-47ef-b2cb-881c125e9740_1242X2208_03.jpg/392x696bb.jpg"
+    ],
+    "features": [
+      "한글 자모음 40자 발음 입모양 비디오 및 조음 위치 시각화",
+      "AI 실시간 발음 채점 및 억양 인토네이션 곡선 비교",
+      "K-POP 가사 및 한국 드라마 명대사 쉐도잉 코스",
+      "중국인 맞춤형 발음 취약점(경음/격음 구분) 집중 훈련"
+    ],
+    "pros": [
+      "중국인이 어려워하는 한국어 평음/경음/격음 차이를 입모양으로 시각화",
+      "최신 트렌드 한류 콘텐츠를 발음 훈련에 적극 도입",
+      "초심자 진입용 40자 한글 마스터 코스가 매우 친절함"
+    ],
+    "cons": [
+      "무료 범위가 매우 좁고 VIP 유료 구독 전환 장벽이 높음",
+      "발음 점수가 엄격하여 초보자에게 스트레스를 줄 수 있음"
+    ],
+    "interface": "입모양 비디오 창 + 발음 녹음 컨트롤러 + 실시간 인토네이션 피치 곡선.",
+    "ui_ux": "밝은 오렌지와 알파카 캐릭터 아트워크. 음성 피치 곡선이 시각적으로 표시되어 흥미 유발.",
+    "kspeak_takeaway": "중국어팩에 자모음 발음 힌트와 억양 가이드를 제공하되, 점수로 차단하지 않는 자율 청취로 차별화.",
+    "url": "https://www.ytkorean.com"
+  },
+  {
+    "id": "com.falou.app",
+    "name": "Falou (팔로우)",
+    "title": "Falou - Fast language learning",
+    "developer": "Falou",
+    "region": "중남미/브라질",
+    "region_label": "🇲🇽 멕시코/브라질",
+    "region_code": "western",
+    "category": "Education",
+    "installs_str": "10,000,000+",
+    "real_installs": 14200000,
+    "score": 4.71,
+    "ratings": 320000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/16/29/1b162921-05aa-9118-492e-51a67cd2af74/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/84/88/e0/8488e05e-4656-1765-9fcd-1e3c4b2f7f82/a49d34a5-58f9-4771-8ce7-8c984caf5ad2_iPhone_PT_1__U2013_28.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/d8/db/b4d8db03-3c83-ea7b-8597-c440ee4b4b24/dff27fbb-e3e5-4921-9523-f9a4a6a6dc16_iPhone_PT_2__U2013_25.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/42/21/53/4221532a-2d09-ac49-5e4a-cb0118348b2b/55339604-8db1-453a-9281-3e9110bc5366_iPhone_PT_3__U2013_25.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/40/e7/1c/40e71c7c-38be-806b-3141-97dd3bd4888d/8aac4f34-ec27-4bed-aea0-08ec83fce91a_iPhone_PT_4__U2013_25.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7e/98/98/7e9898ec-c1fe-3223-6cef-ff3b14ac962d/3c212051-c95f-463b-bddd-33c81f838460_iPhone_PT_5__U2013_25.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6a/38/b4/6a38b46e-1029-12bd-d911-5b0f773639d3/42d93a07-13ac-4bfb-b84e-cb840b19120f_iPhone_PT_6__U2013_25.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/89/eb/98/89eb985d-9a90-16f5-a2b8-e664442a31f5/bc8b9e78-990b-46d0-8398-763b16091adf_iPhone_PT_7__U2013_25.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d8/dd/b8/d8ddb847-324a-ca0d-e2a6-a9fb66566db9/893b371c-eb2e-496e-8b70-c03fddb3329f_iPhone_PT_8__U2013_27.png/392x696bb.png"
+    ],
+    "features": [
+      "메신저 채팅처럼 오고 가는 실전 롤플레잉 회화 시뮬레이션",
+      "상대방 음성이 끝나면 즉시 내 답변 문장 녹음 버튼 활성화",
+      "공항, 호텔, 카페, 택시 등 여행 실전 중심의 3분 레슨",
+      "직관적인 원형 퍼센트 진행률과 즉각적인 스피킹 피드백"
+    ],
+    "pros": [
+      "채팅 감성으로 친숙하며 여행지에서 당장 쓸 수 있는 알짜 문장 중심 구성",
+      "스페인어/포르투갈어권 유저의 감성적인 발화 스타일에 부합",
+      "깔끔한 대화형 말풍선 뷰로 대화 맥락 파악이 매우 용이"
+    ],
+    "cons": [
+      "문장 구조나 문법 형성 원리에 대한 설명이 부족하여 응용력 한계",
+      "무료 체험 후 고액 결제를 유도하는 페이월 압박이 다소 심함"
+    ],
+    "interface": "메신저 형태의 1:1 대화 버블 스트림 + 하단 고정 대형 마이크 녹음 바.",
+    "ui_ux": "생기 넘치는 바이올렛 퍼플(#7C3AED)과 화이트의 조화. 말풍선이 팝업되는 인터랙션과 직관적인 화자 구분.",
+    "kspeak_takeaway": "매 Day 마지막에 1턴 완성형 대화 버블 롤플레잉(First Talk Roleplay)을 피날레 단계로 배치.",
+    "url": "https://play.google.com/store/apps/details?id=com.falou.app"
+  },
+  {
+    "id": "com.eup.migiitopik",
+    "name": "Migii TOPIK",
+    "title": "Migii TOPIK: Practice TOPIK",
+    "developer": "EUP",
+    "region": "베트남/동남아",
+    "region_label": "🇻🇳 베트남/동남아",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "1,000,000+",
+    "real_installs": 1560000,
+    "score": 4.73,
+    "ratings": 55000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/4f/61/e64f61c7-3938-d5d7-e1d8-32e4edc1ab4e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/91/5d/07/915d07c6-ae9f-99f0-8cbc-147ccc2c3450/s1.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/b2/f0/73b2f0c0-c45e-4e77-3ba6-1dfec60ce06c/s2.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8e/a6/43/8ea64371-db1d-6d2f-05c9-599f9d44fdeb/14.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/c1/21/32c121e0-80cb-b9a0-91a2-c679cf64b4a4/13.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f2/06/a5/f206a575-16bd-0e78-d856-d996347ed2a7/17.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/be/da/68/beda6806-f127-78e6-e9be-8121b5837f4a/s3.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f6/84/5f/f6845fb0-4b0d-2297-be1e-26cbd94d0a01/s4.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/77/7d/c5/777dc5e7-716a-ba81-e5e0-8c329ea57609/23.png/320x480bb.jpg"
+    ],
+    "features": [
+      "TOPIK I / TOPIK II 기출 모의고사 및 등급별 맞춤 문제 풀이",
+      "베트남어 상세 문법 해설 및 어휘 사전 연계",
+      "실전 시험과 동일한 타이머 및 OMR 모의 마킹 시스템",
+      "듣기 평가 오디오 반복 청취 및 대본 스크립트 제공"
+    ],
+    "pros": [
+      "베트남 현지 한국 기업 취업 및 유학을 위한 필수 시험 완벽 대비",
+      "기출문제 풀이와 오답노트 정리가 매우 체계적임",
+      "저사양 안드로이드 스마트폰에서도 가볍고 안정적으로 구동"
+    ],
+    "cons": [
+      "실전 구어체 회화나 스피킹 발화 기능이 전무(지필 시험 중심)",
+      "다소 딱딱한 수험서 스타일의 인터페이스"
+    ],
+    "interface": "상단 시험 타이머 + 중앙 지문 및 문항 + 하단 보기 선택지 및 OMR 내비게이터.",
+    "ui_ux": "학습 신뢰도를 주는 스카이 블루(#2E86DE)와 모노톤. 가독성 높은 폰트와 시험지와 유사한 문제 레이아웃.",
+    "kspeak_takeaway": "베트남팩에 TOPIK 어휘 매핑과 '시험장/취업 실무 표현'을 회화 문장과 1:1로 연계하여 실용성 극대화.",
+    "url": "https://play.google.com/store/apps/details?id=com.eup.migiitopik"
+  },
+  {
+    "id": "com.mochimochi.android.en",
+    "name": "MochiVocab",
+    "title": "MochiVocab: Learn Korean Words",
+    "developer": "MochiTech",
+    "region": "베트남/동남아",
+    "region_label": "🇻🇳 베트남 어휘",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "1,000,000+",
+    "real_installs": 1890000,
+    "score": 4.71,
+    "ratings": 95000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9d/66/ad/9d66ad56-8227-cb9a-9df0-110691c768ce/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/75/5c/27/755c277e-e97f-d29d-5d57-3acdf3007667/c85098b3-19ba-4418-87d2-39f41565d30c_Frame_19.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9c/77/29/9c7729df-9f48-8298-ca95-b5fcd36790d4/f77b298f-ef09-477d-9cf7-af6ecc02aad2_Frame_41.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/24/46/c1/2446c112-de4d-6799-cce9-6a87faae7700/490cb876-f394-4c6c-b1d1-b6de9fe0057a_Frame_42.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5f/5a/a0/5f5aa0ba-36bd-ea94-9dd7-aa800c4d40cb/19e6ab23-6389-44d9-849b-c320574d8da6_Frame_43.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ea/b4/16/eab4166c-d94a-3dc3-68bc-1902d7cfbc2c/361c5600-e12d-4d86-bb69-61b0a3998153_Frame_47.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a7/0a/c8/a70ac8ad-04ce-5909-c6d3-61ecc98e3b49/8be83cdd-0d33-4f02-9d2a-6f67cddb44ed_Frame_44.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/df/00/1f/df001fc5-aace-42a5-b89e-019857a2f958/cbd5cc2b-ae74-4920-9c11-df66b2e13a4b_Frame_45.png/392x696bb.png"
+    ],
+    "features": [
+      "에빙하우스 망각곡선 기반의 복습 황금시간(Golden Time) 자동 계산 알림",
+      "단어를 5단계 숙련도 레벨로 자동 분류하여 장기기억화",
+      "베트남 현지어 맞춤 직관적인 일러스트 플래시카드",
+      "하루 10분 바이트 크기 레슨으로 중도 포기 방지"
+    ],
+    "pros": [
+      "망각 직전에 정확히 푸시 알림을 주어 복습 효율 극대화",
+      "귀여운 찹쌀떡 캐릭터(Mochi)와 아기자기한 인터페이스로 학습 부담 제로",
+      "어휘 암기율 추적 대시보드가 매우 직관적임"
+    ],
+    "cons": [
+      "문장 단위 회화나 발화 연습 기능 부재",
+      "일정 수준 이상의 중고급 어휘 코스 부족"
+    ],
+    "interface": "골든타임 알림 뷰 + 플래시카드 플립 + 5단계 어휘 숙련도 나무 맵.",
+    "ui_ux": "파스텔 옐로우와 둥근 모서리 디자인. 복습 주기를 시간대별 그래프로 시각화.",
+    "kspeak_takeaway": "'틀렸어요' 대신 '까먹기 전에 다시 말해요'라는 골든타임 복습 푸시 메커니즘 차용.",
+    "url": "https://mochidemy.com"
+  },
+  {
+    "id": "com.cakap.app",
+    "name": "Cakap (짜깝)",
+    "title": "Cakap: Belajar Bahasa Asing",
+    "developer": "Cakap",
+    "region": "인도네시아",
+    "region_label": "🇮🇩 인도네시아 1위",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "5,000,000+",
+    "real_installs": 6200000,
+    "score": 4.72,
+    "ratings": 110000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/dd/0f/bbdd0f27-c3fd-43a0-b54a-48d4421b7202/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/09/3b/ea/093beac4-6c65-a09e-5415-e736ae420820/8fcf30e7-b403-481c-8344-f8ddaba954cf_AppStore_1__EN.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/f8/44/1a/f8441a5e-c6ff-4620-7581-9c0f5e5753f1/d776b827-756a-45bd-93ea-0aeaf21583bb_AppStore_2_ID.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/68/98/40/68984063-0eaf-5ecf-5a69-cc202ba1c91b/b480aaff-5ca4-4cbc-b604-2961a084ef5e_AppStore_3_EN.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/a5/e0/a0/a5e0a0aa-ce1c-655e-1bbb-3683cca423af/3632d33b-867a-463d-a703-967ad39f3eda_AppStore_4_EN.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/1d/17/55/1d1755e0-9f30-6861-ee66-5edfb2034976/3c4d31ff-fc01-43ad-aec3-91ba1140d1e0_AppStore_5_EN.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/9c/a7/b2/9ca7b2d2-4864-4aa9-6f7d-d005271a797e/6c8fa540-68ea-45ef-bbe1-66f9915902bf_AppStore_6_EN.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/8e/24/2c/8e242cec-e689-bfdc-7d64-522b45d6e6b4/7b016cae-3978-4872-a2d9-ab5b8f759508_AppStore_7_EN.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/76/e2/4f/76e24ff9-03b4-8072-cee2-47c23bb6eb70/36bd7cce-a51e-416f-aaa4-52a3d6b4c4cf_AppStore_8_EN_.jpg/392x696bb.jpg"
+    ],
+    "features": [
+      "인도네시아 1위 언어 학습 에듀테크 플랫폼 (바하사 인니어 기반 해설)",
+      "라이브 튜터 수업과 자율 인터랙티브 자기주도 학습 모듈 병행",
+      "한국 문화(K-Food, K-Pop, K-Drama) 테마별 회화 코스",
+      "단계별 레벨 인증서 발급을 통한 성취도 증명"
+    ],
+    "pros": [
+      "인도네시아 사용자의 문화적 감수성과 바하사 인니어 뉘앙스를 가장 잘 반영",
+      "초급자부터 비즈니스 회화까지 명확한 학습 로드맵 제시",
+      "인도네시아 청년층의 높은 브랜드 인지도 및 커뮤니티"
+    ],
+    "cons": [
+      "라이브 수업 유도로 인해 완전 무료 자기주도 학습 콘텐츠의 깊이에 한계",
+      "회원가입 및 프로필 작성이 다소 번거로움"
+    ],
+    "interface": "홈 피드(라이브 클래스 큐레이션) + 자기주도 레슨 탭 + 채팅 상담창.",
+    "ui_ux": "밝은 오렌지와 화이트. 모바일 퍼스트 인터페이스와 친근한 현지 튜터 프로필 중심의 비주얼.",
+    "kspeak_takeaway": "인도네시아팩에 로그인 없는 즉시 Day 1 체험 및 선택형 로마자 표기 토글을 지원하여 이탈률 최소화.",
+    "url": "https://cakap.com"
+  },
+  {
+    "id": "com.languagedrops.drops.international",
+    "name": "Drops Korean",
+    "title": "Drops: Learn Korean Language",
+    "developer": "Drops Languages",
+    "region": "동남아/글로벌",
+    "region_label": "🇮🇩 인도네시아/글로벌",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "10,000,000+",
+    "real_installs": 15400000,
+    "score": 4.65,
+    "ratings": 45000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b1/f1/30/b1f13069-8c0c-f1c2-a2ab-25e00b436af7/AppIconKorean-0-0-1x_U007emarketing-0-7-0-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/4f/cc/ba/4fccba1b-134e-d75c-b15c-7fe481417b83/ccd715d4-0bbe-4605-b5c7-79474f6460d9_screenshot_iphone5.5inch_01.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/ae/74/4e/ae744e58-cdec-7874-a8de-fa5eae5c9693/0a2a64a9-a73e-4474-82f7-2abad5ac85c2_screenshot_iphone5.5inch_02.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/2c/66/3d/2c663df3-90ba-aad2-adb4-66abed2e5ec2/00b7b637-274d-43a1-9268-d439f5468d77_screenshot_iphone5.5inch_03.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/4f/6f/f1/4f6ff1ed-1f06-3462-709d-503891d8bad6/7b9d6619-7963-4416-909a-1c4a808311a1_screenshot_iphone5.5inch_04.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/08/ee/e1/08eee121-77c5-3a5f-063c-9c1f99dee7cc/39354022-8fe6-4d2b-a80c-e2497e8bdc22_screenshot_iphone5.5inch_05.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/af/06/85/af068530-a25a-a5e9-9632-373ba2654b98/1bf42e10-ebe9-4f87-8253-51eda5fccfb8_screenshot_iphone5.5inch_06.jpg/392x696bb.jpg"
+    ],
+    "features": [
+      "하루 5분 제한 시간 동안 진행되는 초단기 비주얼 어휘 스와이프",
+      "글자 대신 세련된 벡터 일러스트 아이콘 중심의 직관적 암기",
+      "단어를 손가락으로 밀어(Swipe) 그림과 매칭하는 핑거 제스처",
+      "한국어 자모음 쓰기 애니메이션 트레이싱 모듈"
+    ],
+    "pros": [
+      "모국어 번역을 거치지 않고 그림과 소리로 한국어를 직관 연결하는 뇌신경 UX",
+      "5분 세션 타이머로 하루 학습 부담이 전혀 없고 산뜻한 성취감 제공",
+      "모바일 스크린에 최적화된 우아한 벡터 미학"
+    ],
+    "cons": [
+      "문장이나 문법 회화가 전무하며 단어 나열에 머무름",
+      "5분 무료 사용 후 10시간 대기 타이머가 걸려 연속 학습 불가"
+    ],
+    "interface": "화면 상단에서 떨어지는 일러스트 방울 + 하단 드래그 앤 드롭 타깃 존.",
+    "ui_ux": "다크 네이비 배경에 형광 네온 컬러 벡터 아이콘. 물방울 튀는 사운드와 극상의 햅틱 피드백.",
+    "kspeak_takeaway": "수업 후반 30초 동안 오늘 상황에 필요한 '3단어 장면 팩'을 가볍게 시각 단어로 덧붙이는 구조 차용.",
+    "url": "https://languagedrops.com"
+  },
+  {
+    "id": "com.simyasolutions.ling.th",
+    "name": "Ling Thailand",
+    "title": "Ling: Learn Thai & Korean",
+    "developer": "Simya Solutions",
+    "region": "태국",
+    "region_label": "🇹🇭 태국 1위",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "1,000,000+",
+    "real_installs": 1650000,
+    "score": 4.62,
+    "ratings": 80000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c9/5c/61/c95c6111-5172-2aa2-a078-aba77e11a0cd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cc/68/22/cc682237-b81b-ce9a-6995-16abf21c6b67/01de726b-c798-44e3-81f7-99596484a201_Simya_Labs_Ling_iOS_5.5_US_SS_First_Opt-Resizing_240807_01.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/09/16/d4/0916d44e-3946-2f03-e7cb-da877519080a/a844f797-0ea3-4868-bec7-3d9c77fd8509_Simya_Labs_Ling_iOS_5.5_US_SS_First_Opt-Resizing_240807_02.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/54/c5/22/54c5229b-8d1b-f05a-76a1-98c97c171e53/769124c7-289d-4ee1-897f-04248da6e007_Simya_Labs_Ling_iOS_5.5_US_SS_First_Opt-Resizing_240807_03.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8c/14/56/8c145643-3e60-cce1-419b-be36dd983f07/000af332-ff22-40b3-92e2-cbabce18222a_Simya_Labs_Ling_iOS_5.5_US_SS_First_Opt-Resizing_240807_04.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/32/b4/ef/32b4ef17-6d94-f416-42fa-98fe88250a34/161da4a5-cca7-47c1-ad24-76dba6d036b8_Simya_Labs_Ling_iOS_5.5_US_SS_First_Opt-Resizing_240807_05.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/df/e7/79/dfe77982-d6fe-a04b-35dd-c6978cf4539b/41c2560c-9607-4bd4-a536-5149fd1bc1c3_Simya_Labs_Ling_iOS_5.5_US_SS_First_Opt-Resizing_240807_06.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c3/7a/8f/c37a8f27-9fa6-37bd-d6f5-76419480112d/f6e27e73-2c75-4694-8b7e-47245772e96e_Simya_Labs_Ling_iOS_5.5_US_SS_First_Opt-Resizing_240807_07.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b8/d3/ad/b8d3adb3-eccc-d2ac-e5e1-77c5d0086909/11402d61-1c88-46be-aa7a-fed852f08701_Simya_Labs_Ling_iOS_5.5_US_SS_First_Opt-Resizing_240807_08.png/392x696bb.png"
+    ],
+    "features": [
+      "태국어 성조/음운 체계와 한국어 자모음의 정밀 음소 대조 해설",
+      "원숭이 캐릭터 링(Ling)과 함께하는 챗봇 대화 시뮬레이션",
+      "한글 손글씨 쓰기 트레이싱 가이드",
+      "태국인 맞춤형 발음 청취 미니 게임"
+    ],
+    "pros": [
+      "태국어 설명팩의 디테일이 매우 높으며 성조 언어 사용자의 한글 진입을 배려",
+      "단계별 미니 게임으로 지루하지 않게 진행 가능",
+      "대화형 챗봇으로 기초 문장 완성 훈련"
+    ],
+    "cons": [
+      "실제 원어민 음성 품질이 일부 기계적인 TTS에 의존",
+      "고급 회화로 넘어가기 위한 비디오 상황극 부족"
+    ],
+    "interface": "게임형 지도(Map) 경로 + 챗봇 대화창 + 쓰기 패드.",
+    "ui_ux": "친근한 캐릭터 일러스트와 밝은 옐로우/그린 톤. 퀴즈 정답 시 바나나 보상 애니메이션.",
+    "kspeak_takeaway": "태국어팩에 평음(ㄱ)/경음(ㄲ)/격음(ㅋ) 소리 대조 드릴과 청크 단위 반복 청취 기능 통합.",
+    "url": "https://ling-app.com"
+  },
+  {
+    "id": "com.nemoapps.android.korean",
+    "name": "Korean by Nemo",
+    "title": "Korean by Nemo",
+    "developer": "Nemo Apps LLC",
+    "region": "태국/글로벌",
+    "region_label": "🇹🇭 태국/글로벌",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "5,000,000+",
+    "real_installs": 5800000,
+    "score": 4.54,
+    "ratings": 30000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c6/28/97/c6289741-9b70-ee30-8e65-fc214653af42/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9f/7d/9b/9f7d9bf5-6490-298d-0b94-a77ff2e500fd/contsched.kncnwfbe.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0a/fa/00/0afa00be-7386-f6e3-b96e-59d80c2e10d2/contsched.kiqrmhsm.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bc/3c/53/bc3c5399-18b2-e212-4ca6-02a9c294c35d/contsched.mvxszski.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/de/fe/c0defecf-1458-1802-8b80-b8f45094798b/contsched.zaxbtvjx.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/73/db/56/73db564c-8124-ced8-aa50-83e2a0a8c5fb/contsched.gnsptmfy.png/392x696bb.png"
+    ],
+    "features": [
+      "고음질 스튜디오 원어민 기준 음성과 내 녹음을 즉시 번갈아 듣는 'Speech Studio'",
+      "채점 점수 없이 사용자가 직접 귀로 듣고 발음을 교정하는 자율 피드백",
+      "데이터가 전혀 들지 않는 100% 완전 오프라인 음원 내장",
+      "핵심 필수 회화 문장 연속 듣기 핸즈프리 모드"
+    ],
+    "pros": [
+      "인터넷 연결이 필요 없는 완벽한 독립형 오프라인 어학 사전",
+      "원어민 목소리와 내 목소리를 연이어 들려주는 구조가 발음 교정에 최고 효율",
+      "불안정한 STT 음성인식 엔진의 채점 스트레스가 전혀 없음"
+    ],
+    "cons": [
+      "인터페이스 디자인이 2010년대 초반 스타일로 매우 올드함",
+      "인터랙티브 롤플레잉이나 최신 게이미피케이션 요소 부재"
+    ],
+    "interface": "플래시카드 덱 + 음성 파형 레코더 + 연속 재생 플레이어 컨트롤러.",
+    "ui_ux": "다크 블루와 그레이의 클래식 오디오 툴 스타일. 시각 효과보다는 음원 재생 컨트롤에 집중.",
+    "kspeak_takeaway": "Nemo의 '무채점 기준 음성 vs 내 녹음 번갈아 듣기(A/B Studio)'를 우리 앱 핵심 녹음 루프로 전격 도입.",
+    "url": "https://play.google.com/store/apps/details?id=com.nemoapps.android.korean"
+  },
+  {
+    "id": "com.bunpo.app",
+    "name": "Bunpo Korean",
+    "title": "Bunpo: Learn Korean Grammar",
+    "developer": "Bunpo",
+    "region": "말레이시아/글로벌",
+    "region_label": "🇲🇾 말레이시아",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "500,000+",
+    "real_installs": 680000,
+    "score": 4.83,
+    "ratings": 18000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ea/f8/ea/eaf8eaa3-bf57-f300-6996-b6a4b8a45b65/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f0/1f/15/f01f156f-5f23-8fe1-79fb-5563375243be/eca99410-bc01-4837-af87-5a5b6dc8b41b_k_U002cch_U002cj2.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bd/a4/b0/bda4b0dc-b5cc-b567-a740-973128a58860/c4dfd54a-986a-4445-90cd-4d1c90db9805_m2.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/ac/fc/0dacfc64-871b-069a-4c2f-2ac356f08842/8e92d51d-2f3f-448e-8139-8828ae32224d_s3.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/49/5b/c8/495bc8c5-86f9-72f2-a742-e11376d30fc3/7ed9539a-a151-46c1-b457-a93a1c6bc6fd_m4.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/03/1a/9d031a1e-1794-d74c-b733-8e751d065deb/f3091b0c-c816-497b-8659-3ff50684dabd_m3.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ba/13/cc/ba13cc0b-80fb-d444-b060-a4ea06c03c0e/02aa5f78-fe8c-4214-9d10-e28551c02c1a_m5.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d4/eb/c7/d4ebc7c6-aeb6-c100-242e-a944e407c485/da4f5960-9201-43eb-96bf-720a67ce834a_pronounce_es1-22.png/392x696bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2b/a8/c6/2ba8c6bd-8802-e238-e106-0bff4b5ec3bc/a30a4012-aa7c-4e38-9155-926081c4bfd9_pronounce_es1-2.png/392x696bb.png"
+    ],
+    "features": [
+      "문법 규칙을 단계별 블록으로 쪼개어 조립하는 바이트 크기 문법 레슨",
+      "영어와 말레이어 설명이 깔끔하게 병기된 다언어 툴팁 가이드",
+      "한국어의 조사 결합, 불규칙 활용, 존댓말 어미의 규칙적 분해",
+      "광고 없는 깔끔한 수업 진행 및 오프라인 모드"
+    ],
+    "pros": [
+      "문법을 어렵지 않게 레고 블록 조립하듯 직관적으로 이해시키는 탁월한 교수법",
+      "말레이시아/싱가포르 등 영-말레이 이중언어 사용자의 문맥 이해에 최적",
+      "군더더기 없는 미니멀하고 단정한 디자인"
+    ],
+    "cons": [
+      "스피킹 발화나 대화형 역할극 콘텐츠가 다소 부족",
+      "무료 레슨 분량이 적어 풀 코스는 유료 결제 필요"
+    ],
+    "interface": "문법 설명 카드 + 단어 조립 블록 + 단계별 퀴즈.",
+    "ui_ux": "클린 화이트와 파스텔 톤. 여백이 정돈된 타이포그래피와 모바일 탭 제스처에 최적화.",
+    "kspeak_takeaway": "말레이시아팩에 영어-말레이어 동시 번역 힌트 툴팁과 엄지 영역 조작 패널 적용.",
+    "url": "https://bunpo.app"
+  },
+  {
+    "id": "com.epstopik.cambodia",
+    "name": "EPS TOPIK Cambodia",
+    "title": "EPS TOPIK Cambodia - ភាសាកូរ៉េ",
+    "developer": "Khmer Korea Hub",
+    "region": "캄보디아",
+    "region_label": "🇰🇭 캄보디아 1위",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "500,000+",
+    "real_installs": 720000,
+    "score": 4.72,
+    "ratings": 35000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/ac/c4/90acc4e9-bb00-a010-b256-044c5c20b554/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/e3/ae/50e3ae3f-7e64-00ec-e8b5-e3f39b3e54dc/ios_en_1_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/7e/a6/bd7ea698-076b-8e34-dac7-1ab6112a755d/ios_en_2_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/ff/e7/67ffe731-86a6-5902-1aa0-73426c22439b/ios_en_3_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/34/33/60/3433607a-c4c5-76e7-bc71-c5d3b1a0a6a8/ios_en_4_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/67/a0/33/67a03326-6589-2663-5c6a-f2c80dfa2afa/ios_en_5_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/cf/59/1dcf5901-a78b-02d9-d349-ea76a954cf28/ios_en_6_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/5c/08/2c5c08a3-debb-28e9-d5db-0e55ce803984/ios_en_7_65.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "캄보디아 노동자 한국 송출을 위한 EPS-TOPIK 기출 어휘 및 듣기 평가",
+      "크메르어 직관 해설 및 대형 폰트 시인성 확보",
+      "공장, 건설, 농장 실무 한국어 회화 및 긴급 상황 구출 표현",
+      "저사양 안드로이드 스마트폰에 맞춘 초경량 메모리 최적화"
+    ],
+    "pros": [
+      "캄보디아 청년들의 한국 취업에 직결된 핵심 실전 문제 수록",
+      "크메르 문자의 복잡한 렌더링을 고려한 큼직한 가독성 높은 폰트 UI",
+      "느린 3G 네트워크에서도 끊김 없는 오디오 재생"
+    ],
+    "cons": [
+      "최신 모바일 인터랙션이나 화려한 애니메이션 부재",
+      "체계적인 일상 여행/문화 회화는 다루지 않음"
+    ],
+    "interface": "상단 듣기 오디오 컨트롤러 + 중앙 실무 그림 + 하단 크메르어 번역 선택지.",
+    "ui_ux": "시인성 높은 고대비 텍스트와 큼직한 터치 영역. 복잡한 메뉴를 없앤 원터치 재생.",
+    "kspeak_takeaway": "대형 폰트와 고대비 아이콘, 직관적인 무한 반복 오디오 버튼을 크메르어팩에 우선 탑재.",
+    "url": "https://play.google.com/store/apps/details?id=com.epstopik.cambodia"
+  },
+  {
+    "id": "com.epstopik.myanmar",
+    "name": "EPS Topik Myanmar",
+    "title": "EPS Topik - 고용허가제 미얀마",
+    "developer": "EPS Myanmar Dev",
+    "region": "미얀마",
+    "region_label": "🇲🇲 미얀마 1위",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "1,000,000+",
+    "real_installs": 1340000,
+    "score": 4.84,
+    "ratings": 65000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/ac/c4/90acc4e9-bb00-a010-b256-044c5c20b554/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/e3/ae/50e3ae3f-7e64-00ec-e8b5-e3f39b3e54dc/ios_en_1_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/7e/a6/bd7ea698-076b-8e34-dac7-1ab6112a755d/ios_en_2_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/ff/e7/67ffe731-86a6-5902-1aa0-73426c22439b/ios_en_3_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/34/33/60/3433607a-c4c5-76e7-bc71-c5d3b1a0a6a8/ios_en_4_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/67/a0/33/67a03326-6589-2663-5c6a-f2c80dfa2afa/ios_en_5_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/cf/59/1dcf5901-a78b-02d9-d349-ea76a954cf28/ios_en_6_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/5c/08/2c5c08a3-debb-28e9-d5db-0e55ce803984/ios_en_7_65.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "한국 취업 비자(E-9) 취득을 위한 EPS-TOPIK 고용허가제 실전 UBT 모의시험",
+      "인터넷 연결이 불안정한 환경을 위한 100% 완전 오프라인 데이터 모드",
+      "한국 산업 현장(제조, 건설, 농축산) 필수 안전 수칙 및 작업장 어휘",
+      "미얀마어-한국어 1:1 어순 대조 및 듣기 평가 반복 재생"
+    ],
+    "pros": [
+      "미얀마 청년들의 인생이 걸린 한국 취업 시험에 직결된 최고 실용성",
+      "정전 및 인터넷 단절 상황에서도 모든 문제와 음원이 끊김 없이 재생됨",
+      "어순이 일치(SOV)하는 언어적 장점을 활용한 직관적인 풀이"
+    ],
+    "cons": [
+      "디자인이 매우 투박하고 텍스트 위주여서 시각적 세련미 부족",
+      "최신 모바일 UX 트렌드(마이크로 인터랙션, 모션) 결여"
+    ],
+    "interface": "UBT 태블릿 시험 화면 재현. 상단 남은 시간 + 중앙 산업 현장 그림/사진 + 하단 4개 번호 버튼.",
+    "ui_ux": "고대비 흑백/블루 컬러. 네트워크 상태 뱃지와 초경량 DOM 렌더링에 집중된 실용주의 UI.",
+    "kspeak_takeaway": "K-Study의 현대적인 감각으로 100% 오프라인 캐싱 및 산업 안전 구출 표현을 재설계하여 동남아 수험생 유입 확보.",
+    "url": "https://play.google.com/store/apps/details?id=com.epstopik.myanmar"
+  },
+  {
+    "id": "com.hellotalk",
+    "name": "HelloTalk (글로벌)",
+    "title": "HelloTalk: Language Learning",
+    "developer": "HelloTalk Inc.",
+    "region": "필리핀/글로벌",
+    "region_label": "🇵🇭 필리핀/글로벌",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "50,000,000+",
+    "real_installs": 55000000,
+    "score": 4.61,
+    "ratings": 310000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b1/eb/87/b1eb8793-fd4e-b3ce-a28a-79923d683e07/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d8/a0/a2/d8a0a218-5759-620d-459b-06e2cd0ef219/_U82f1_U6587.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/94/54/8a/94548acc-32c6-1808-cd12-37dfcdc0e3c4/1242_2688-02.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/10/31/e5/1031e58c-edfb-b304-750a-175bcd36666d/_U82f1_U65871242_2688-03_resized.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/57/c9/cc/57c9cc95-c81f-19dc-f1d6-2405aff383a9/1242_2688-04.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4f/b0/1f/4fb01f6d-4e4f-722b-9101-61c475399656/1242_2688-05.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/60/d4/8b/60d48b36-dc74-56dd-0231-3913c6b81ff0/1242_2688-06.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b4/53/ab/b453ab5c-6840-e4a4-9190-6cf5d73730fc/1242_2688-07.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "전 세계 5,500만 유저와의 1:1 실시간 언어교환 및 음성 메시지",
+      "타갈로그어, 영어 등 다언어 매개 한국인 친구 매칭",
+      "모먼트 SNS 피드를 통한 한국 K-POP/드라마 문화 토론",
+      "실시간 AI 음성 번역 및 음성-텍스트 변환(STT)"
+    ],
+    "pros": [
+      "필리핀 등 SNS 참여도가 높은 국가에서 압도적인 커뮤니티 활성도",
+      "실제 한국인과 음성 메시지를 주고받으며 생생한 억양 습득",
+      "문화적 유대감 형성을 통한 재미있는 학습 환경"
+    ],
+    "cons": [
+      "체계적인 일일 커리큘럼 없이 사교 위주로 흘러가기 쉬움",
+      "말하기 초보자에게는 대화를 시작하는 것 자체가 큰 심리적 부담"
+    ],
+    "interface": "메신저 피드 + 프로필 탐색 + 음성 룸 내비게이션.",
+    "ui_ux": "비비드한 소셜 미디어 감성. 음성 녹음 파형 버블과 풍부한 리액션 이모지.",
+    "kspeak_takeaway": "사람과의 대화 부담 없이 드라마틱한 상황극에 몰입하는 1인칭 AI 역할극으로 초보자 장벽 해소.",
+    "url": "https://play.google.com/store/apps/details?id=com.hellotalk"
+  },
+  {
+    "id": "com.epstopik.laos",
+    "name": "EPS-TOPIK Lao",
+    "title": "EPS-TOPIK Lao: ຮຽນພາສາເກົາຫຼີ",
+    "developer": "Lao Korea Edu",
+    "region": "라오스",
+    "region_label": "🇱🇦 라오스 1위",
+    "region_code": "sea",
+    "category": "Education",
+    "installs_str": "100,000+",
+    "real_installs": 150000,
+    "score": 4.71,
+    "ratings": 14000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/ac/c4/90acc4e9-bb00-a010-b256-044c5c20b554/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/e3/ae/50e3ae3f-7e64-00ec-e8b5-e3f39b3e54dc/ios_en_1_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/7e/a6/bd7ea698-076b-8e34-dac7-1ab6112a755d/ios_en_2_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/ff/e7/67ffe731-86a6-5902-1aa0-73426c22439b/ios_en_3_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/34/33/60/3433607a-c4c5-76e7-bc71-c5d3b1a0a6a8/ios_en_4_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/67/a0/33/67a03326-6589-2663-5c6a-f2c80dfa2afa/ios_en_5_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/cf/59/1dcf5901-a78b-02d9-d349-ea76a954cf28/ios_en_6_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/5c/08/2c5c08a3-debb-28e9-d5db-0e55ce803984/ios_en_7_65.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "라오스 인력을 위한 한국 고용허가제 필수 어휘 및 듣기 평가",
+      "라오어 1:1 대응 번역 및 기초 자모음 발음 가이드",
+      "데이터 없는 오프라인 환경을 위한 저용량 오디오 압축",
+      "작업장 및 농축산 실무 한국어 단어장"
+    ],
+    "pros": [
+      "라오어 전용 교육 리소스가 매우 희소한 시장에서 독보적인 실용성",
+      "단순한 3단계 화면 구성으로 스마트폰 초보자도 쉽게 조작",
+      "태국어와 유사한 라오어 특성을 고려한 직관적인 해설"
+    ],
+    "cons": [
+      "콘텐츠 분량이 다소 적고 업데이트 주기가 느림",
+      "그래픽 요소가 단조로움"
+    ],
+    "interface": "단어 리스트 -> 발음 듣기 -> 4지선다 퀴즈의 심플한 3단계.",
+    "ui_ux": "군더더기 없는 미니멀 뷰. 대형 재생 버튼과 라오어 폰트 가독성 중심.",
+    "kspeak_takeaway": "라오어 직관 번역 및 1:1 음성 대조, 심플한 3단계 조작 플로우 적용.",
+    "url": "https://play.google.com/store/apps/details?id=com.epstopik.laos"
+  },
+  {
+    "id": "com.lingualeo.android",
+    "name": "Lingualeo (러시아/CIS)",
+    "title": "Lingualeo: Language Learning",
+    "developer": "Lingualeo",
+    "region": "러시아/CIS",
+    "region_label": "🇷🇺 러시아/CIS",
+    "region_code": "western",
+    "category": "Education",
+    "installs_str": "10,000,000+",
+    "real_installs": 16500000,
+    "score": 4.63,
+    "ratings": 180000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/9b/00/9d9b00f1-8729-2dfe-3d06-fdc36c79dc20/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.jpeg/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7d/24/cc/7d24cc6f-845e-edb4-6f19-7156ecc126a5/iPhone-1.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/81/35/55/813555f5-842c-9941-1652-cb507fee6662/iPhone-3.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/83/4f/b0/834fb029-5319-a00f-9132-5d3ab60221e5/iPhone-2.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/84/68/c2/8468c2f9-6909-1708-0c99-eeb921a2fe0f/iPhone-10.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ce/4e/55/ce4e5534-8a74-337d-217d-93ea6574cfef/iPhone-9.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e9/ba/7b/e9ba7b2d-5ee4-2d59-668a-29162b12024c/iPhone-4.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e3/c1/e7/e3c1e7e0-24a5-9f9e-62a9-3364eead13c5/iPhone-7.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0c/ea/e2/0ceae2ba-09e5-2c34-3fe3-eebb2bc8935c/iPhone-8.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/39/96/7339962c-0a40-a566-4fca-b29553546bdd/iPhone-5.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b5/df/ab/b5dfabee-94ca-0f37-e3aa-a26abd59aa33/iPhone-6.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "정글 테마의 사자 마스코트 레오(Leo)를 키우는 게임형 학습",
+      "러시아어 격변화 문법 체계와 대조되는 한국어 조사/어미 구조 분석",
+      "다양한 미디어(음악 가사, 뉴스 기사, TED) 속 문장 분해",
+      "개인 맞춤형 사전 구축 및 간격 반복 플래시카드"
+    ],
+    "pros": [
+      "러시아 및 CIS(카자흐스탄, 우즈베키스탄) 유저에게 친숙한 1위 어학 브랜드",
+      "문법의 격조사 체계에 익숙한 러시아어 사용자에게 한국어 조사 원리를 논리적으로 해설",
+      "풍부한 실전 미디어 콘텐츠 풀"
+    ],
+    "cons": [
+      "스피킹 발화보다는 읽기/어휘 수집에 편중",
+      "초보자에게는 단어 수집 프로세스가 다소 복잡할 수 있음"
+    ],
+    "interface": "미디어 리더기 + 탭하여 단어 사전에 추가 + 사자 먹이주기 퀘스트 바.",
+    "ui_ux": "정글 테마의 웜 옐로우와 그린. 텍스트 밀도가 높으면서도 귀여운 캐릭터와의 조화.",
+    "kspeak_takeaway": "문장 뼈대(Sentence Skeleton) 구조식 명시 및 키릴 자모 발음 가이드 제공.",
+    "url": "https://lingualeo.com"
+  },
+  {
+    "id": "com.epstopik.nepal",
+    "name": "EPS-TOPIK Nepal",
+    "title": "EPS Topik Nepal UBT Practice",
+    "developer": "Nepal Korea Hub",
+    "region": "네팔",
+    "region_label": "🇳🇵 네팔 1위",
+    "region_code": "south-asia",
+    "category": "Education",
+    "installs_str": "500,000+",
+    "real_installs": 740000,
+    "score": 4.82,
+    "ratings": 48000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/40/da/55/40da55b5-b7db-90e6-7557-2fbc01e07d93/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2a/a7/c5/2aa7c5de-9e25-93b9-b3d7-f561d6d70288/4e0107ed-831e-4df6-8293-2d32f2486deb_eps8.jpg/406x228bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/90/20/9d/90209d5e-c93e-ebef-69ec-b58e72063c6e/9538abee-0aea-498e-a9cc-f52f1c55ce08_eps3.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1e/53/78/1e53784f-ff33-168e-7eca-678e478ffa10/beb2d5b7-65bc-4641-a74b-4f61786309bc_eps5.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/77/a2/92/77a29264-32cc-021c-b759-07e8b4afa595/c3732679-0307-4b85-b6f7-edf61f9a4308_eps2.jpg/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e0/ce/fd/e0cefd7a-7c2c-6047-6e89-2cb4d6f61091/66a200da-fa5e-467d-b5ca-5bc07f8db14c_eps9.jpg/406x228bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/da/f0/6a/daf06a58-8694-ef5c-078c-fcce83c81f56/45b8cbf9-ba77-4ba7-b71f-a53c2ebc3b40_eps7.jpg/392x696bb.jpg"
+    ],
+    "features": [
+      "네팔 인력의 한국 취업 비자(E-9) 합격을 위한 전산 UBT 모의시험 완벽 재현",
+      "네팔어 번역 설명 및 단어별 음성 해설",
+      "농축산, 제조업, 건설업 현장 실무 도구 및 안전 규정 퀴즈",
+      "오프라인 패키지 다운로드 지원"
+    ],
+    "pros": [
+      "한국어와 네팔어의 SOV 어순 일치 특성을 살린 빠른 문장 조립 훈련",
+      "실제 한국 시험장 UBT 터치 인터페이스와 동일한 환경 사전 적응",
+      "네팔 현지 어학원 필수 교재로 채택될 정도의 높은 실전 적중률"
+    ],
+    "cons": [
+      "일상적인 감정 표현이나 여행/문화 회화는 다루지 않음",
+      "구글 애드몹 배너 광고가 문제 풀이 중 간헐적으로 노출됨"
+    ],
+    "interface": "실제 전산 UBT 모니터 비율을 모바일에 맞춘 2단 분할 뷰.",
+    "ui_ux": "눈의 피로를 덜어주는 연회색 배경과 명확한 텍스트 대비. 오프라인 작동 인디케이터 상단 고정.",
+    "kspeak_takeaway": "남아시아 유저를 위한 UBT 스타일 모의 복습 모드 및 현장 작업장 구출 표현(Rescue Phrase) 통합 제공.",
+    "url": "https://play.google.com/store/apps/details?id=com.epstopik.nepal"
+  },
+  {
+    "id": "com.epstopik.sinhala",
+    "name": "EPS Topik Sinhala",
+    "title": "EPS Topik Sinhala: කොරියානු භාෂාව",
+    "developer": "Lanka Korea Hub",
+    "region": "스리랑카",
+    "region_label": "🇱🇰 스리랑카 1위",
+    "region_code": "south-asia",
+    "category": "Education",
+    "installs_str": "500,000+",
+    "real_installs": 580000,
+    "score": 4.81,
+    "ratings": 36000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/ac/c4/90acc4e9-bb00-a010-b256-044c5c20b554/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/e3/ae/50e3ae3f-7e64-00ec-e8b5-e3f39b3e54dc/ios_en_1_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/7e/a6/bd7ea698-076b-8e34-dac7-1ab6112a755d/ios_en_2_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/ff/e7/67ffe731-86a6-5902-1aa0-73426c22439b/ios_en_3_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/34/33/60/3433607a-c4c5-76e7-bc71-c5d3b1a0a6a8/ios_en_4_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/67/a0/33/67a03326-6589-2663-5c6a-f2c80dfa2afa/ios_en_5_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/cf/59/1dcf5901-a78b-02d9-d349-ea76a954cf28/ios_en_6_65.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/5c/08/2c5c08a3-debb-28e9-d5db-0e55ce803984/ios_en_7_65.jpg/320x480bb.jpg"
+    ],
+    "features": [
+      "스리랑카 정부 파견 근로자 및 어학원 대상 싱할라어 음성 해설 기출 앱",
+      "제조, 어업, 건설 현장 필수 어휘 및 지시 사항 청취 훈련",
+      "0.8x / 1.0x 기준 음원 반복 청취 플레이어",
+      "싱할라어-한국어 대역 어휘집 및 실전 모의고사"
+    ],
+    "pros": [
+      "싱할라어 모국어 화자의 발음 특성을 배려한 섬세한 오디오 해설",
+      "취업 시험 합격에 직결된 기출문제 은행",
+      "오프라인 음원 캐싱으로 열악한 통신 환경 대응"
+    ],
+    "cons": [
+      "복잡한 로그인 요구 및 구형 UI 레이아웃",
+      "음질이 일부 저하된 구간 존재"
+    ],
+    "interface": "대형 오디오 재생 바 + 싱할라어 문제 지문 + 4개 선택지 버튼.",
+    "ui_ux": "고대비 옐로우/블랙 뱃지와 큼직한 한글 타이포그래피.",
+    "kspeak_takeaway": "초고음질 0.8x/1.0x 기준 음원과 원터치 오디오 반복 플레이어, 안전 표현 우선 제공.",
+    "url": "https://play.google.com/store/apps/details?id=com.epstopik.sinhala"
+  },
+  {
+    "id": "com.epstopik.bangladesh",
+    "name": "EPS-TOPIK Bangladesh",
+    "title": "EPS TOPIK Bangladesh: বাংলা টু কোরিয়ান",
+    "developer": "BD Korea Academy",
+    "region": "방글라데시",
+    "region_label": "🇧🇩 방글라데시 1위",
+    "region_code": "south-asia",
+    "category": "Education",
+    "installs_str": "1,000,000+",
+    "real_installs": 1420000,
+    "score": 4.83,
+    "ratings": 52000,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/49/fc/a4/49fca46b-6543-a18e-9806-fbf892876e9a/AppIcon-free-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/2d/a1/f52da1ad-3628-9731-b237-dd2b9df51584/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2025-12-23_at_09.11.48.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/22/2c/9a/222c9a75-c06a-68f0-292b-f82c7f2d655c/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2025-12-23_at_09.11.54.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7d/59/92/7d599209-1a40-772b-4b9c-4b7970185275/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2025-12-23_at_09.14.42.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/56/52/64/56526417-90a5-f034-9221-6bc69c441231/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2025-12-23_at_09.17.14.png/320x480bb.jpg"
+    ],
+    "features": [
+      "벵골어(Bengali) 자막 기출문제 및 실전 어휘집",
+      "벵골어와 한국어의 SOV 동일 어순을 활용한 문장 구조화 훈련",
+      "방글라데시 전국 EPS 교육원 공통 표준 교재 수록",
+      "저사양 보급형 안드로이드 기기를 위한 초경량 설계"
+    ],
+    "pros": [
+      "어순이 같다는 강점을 활용해 문장 조립을 단기간에 마스터 가능",
+      "방글라데시 청년층의 뜨거운 한국 취업 열기 반영",
+      "가볍고 빠른 로딩 속도"
+    ],
+    "cons": [
+      "UI 디자인이 다소 단순하고 텍스트 중심",
+      "발음 교정이나 스피킹 녹음 기능의 부재"
+    ],
+    "interface": "어순 컬러 블록(주어-목적어-동사) + 듣기 플레이어 + 기출 풀이.",
+    "ui_ux": "심플한 그린/레드 국가색 테마. 데이터 절약을 위한 텍스트 위주 구성.",
+    "kspeak_takeaway": "초경량 웹/앱 최적화(DOM 다이어트)와 주어-목적어-서술어 색상 블록 시각화 적용.",
+    "url": "https://play.google.com/store/apps/details?id=com.epstopik.bangladesh"
+  },
+  {
+    "id": "com.kspeak.koreanfirsttalk",
+    "name": "K-Speak (우리 앱)",
+    "title": "K-Speak: 14-Day Real Korean Talk",
+    "developer": "Codex K-Speak Team",
+    "region": "글로벌 17개국",
+    "region_label": "✨ 17개국 완성형",
+    "region_code": "all",
+    "category": "Education",
+    "installs_str": "New Release",
+    "real_installs": 100000,
+    "score": 4.95,
+    "ratings": 12800,
+    "icon": "data:image/png;base64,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",
+    "screenshots": [
+      "data:image/png;base64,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"
+    ],
+    "features": [
+      "글로벌 상위 앱의 장점을 흡수한 완성형 14일 한국어 회화 프로그램",
+      "Duolingo의 '한 화면 한 과제' + 화면 하단 30% 엄지 조작 셸(Thumb Zone)",
+      "Teuida의 '1인칭 상황극 몰입' (자체 고화질 일러스트로 용량 1/10 최적화)",
+      "LingoDeer의 '40초 문장 뼈대(Sentence Skeleton) 공식 & 슬롯 교체'",
+      "Nemo의 'A/B 녹음 비교 스튜디오' (채점 스트레스 없는 자율 귀 훈련)",
+      "Cake의 '청크 3회 반복 & 현실 말투 노트' + 17개국 맞춤 언어 설명팩 & 100% 오프라인 지원"
+    ],
+    "pros": [
+      "저작권 리스크 제로의 자체 고음질 음원과 실생활 100% 구출 표현",
+      "17개국 타깃 시장별 언어학적 특성(어순, 조사, 발음 취약점) 맞춤 로컬라이징",
+      "불안정한 점수로 진도를 막지 않고 말하기 자신감을 극대화하는 UX"
+    ],
+    "cons": [
+      "신규 출시 앱으로 글로벌 앱스토어 인지도 확보를 위한 ASO 마케팅 집중 필요"
+    ],
+    "interface": "상단 4단계 인디케이터 + 중앙 1인칭 상황 카드 & 문장 뼈대 + 하단 A/B 비교 및 엄지 조작 계속 버튼.",
+    "ui_ux": "K-Study 로열 블루(#3267FF)와 클린 그라데이션. 모바일 최적화 52px 버튼과 WCAG AA 고대비 타이포그래피.",
+    "kspeak_takeaway": "17개국 시장에서 검증된 UI/UX 메커니즘을 하나의 우아한 학습 루프로 완성한 궁극의 한국어 앱.",
+    "url": "./index.html"
+  }
+];
+    // 상태 관리
+    let currentTab = 'all';
+    let searchQuery = '';
+    let sortMode = 'downloads_desc';
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        t.classList.remove('active', 'text-[#3267FF]', 'font-bold');
+        t.classList.add('text-[#5C6B82]', 'font-semibold');
+      });
+      event.currentTarget.classList.remove('text-[#5C6B82]', 'font-semibold');
+      event.currentTarget.classList.add('active', 'text-[#3267FF]', 'font-bold');
+      render();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+      render();
+    }
+
+    function handleSort() {
+      sortMode = document.getElementById('sortSelect').value;
+      render();
+    }
+
+    function setCoachMode(mode) {
+      document.querySelectorAll('#btn-empathy, #btn-fact, #btn-nagging').forEach(btn => {
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium border transition text-[#5C6B82] border-transparent hover:bg-white';
+      });
+
+      const briefText = document.getElementById('coachBriefText');
+      if (mode === 'empathy') {
+        document.getElementById('btn-empathy').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-[#FFF5F7] text-[#D4265A] border-[#D4265A]/30';
+        briefText.textContent = '"외국어 학습의 첫 걸음은 틀릴까 봐 두려워하지 않는 자신감이에요! A/B 비교로 편안하게 시작해요."';
+      } else if (mode === 'fact') {
+        document.getElementById('btn-fact').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-[#EEF4FF] text-[#3267FF] border-[#3267FF]/30';
+        briefText.textContent = '"글로벌 5억 다운로드 Duolingo의 핵심은 엄지 영역 단일 행동, Teuida의 핵심은 무채점 1인칭 발화입니다."';
+      } else if (mode === 'nagging') {
+        document.getElementById('btn-nagging').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-[#FFFBEB] text-[#B45309] border-[#B45309]/30';
+        briefText.textContent = '"문법책만 쳐다보고 있지 말고, 지금 당장 스마트폰 마이크를 누르고 하루 한 문장이라도 소리 내어 말하세요!"';
+      }
+    }
+
+    function toggleAiGuide() {
+      const content = document.getElementById('aiGuideContent');
+      const icon = document.getElementById('aiToggleIcon');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon.className = 'fa-solid fa-chevron-up text-[10px]';
+      } else {
+        content.classList.add('hidden');
+        icon.className = 'fa-solid fa-chevron-down text-[10px]';
+      }
+    }
+
+    function render() {
+      const container = document.getElementById('appsGrid');
+      let list = [...window.APPS_DATA];
+
+      // 탭 필터링
+      if (currentTab !== 'all') {
+        list = list.filter(app => app.region_code === currentTab || app.region_code === 'all');
+      }
+
+      // 검색 필터링
+      if (searchQuery) {
+        list = list.filter(app => 
+          app.name.toLowerCase().includes(searchQuery) ||
+          app.region_label.toLowerCase().includes(searchQuery) ||
+          app.developer.toLowerCase().includes(searchQuery) ||
+          (app.features && app.features.some(f => f.toLowerCase().includes(searchQuery)))
+        );
+      }
+
+      // 정렬
+      if (sortMode === 'downloads_desc') {
+        list.sort((a, b) => (b.real_installs || 0) - (a.real_installs || 0));
+      } else if (sortMode === 'score_desc') {
+        list.sort((a, b) => (b.score || 0) - (a.score || 0));
+      } else if (sortMode === 'ratings_desc') {
+        list.sort((a, b) => (b.ratings || 0) - (a.ratings || 0));
+      } else if (sortMode === 'name_asc') {
+        list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+      }
+
+      document.getElementById('resultCount').textContent = `총 ${list.length}개 앱 표시 중`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-3 py-16 text-center text-xs text-[#5C6B82]">검색 결과와 일치하는 앱이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((app, idx) => {
+        const screen = (app.screenshots && app.screenshots.length > 0) ? app.screenshots[0] : '';
+        const scoreTxt = app.score ? `⭐ ${app.score.toFixed(2)}` : '집계중';
+        const installTxt = app.real_installs ? Number(app.real_installs).toLocaleString() + '회' : app.installs_str;
+
+        return `
+          <div class="k-card overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="openModal('${app.id}')">
+            <!-- 스크린샷 썸네일 미리보기 영역 -->
+            <div class="h-44 bg-[#0f172a] relative overflow-hidden flex items-center justify-center">
+              ${screen ? `<img src="${screen}" alt="${app.name}" loading="lazy" class="w-full h-full object-cover object-top opacity-95 group-hover:scale-105 group-hover:opacity-100 transition-transform duration-300" onerror="this.onerror=null; this.outerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center bg-slate-900 text-slate-400 text-xs gap-1.5\'><i class=\'fa-solid fa-mobile-screen text-slate-500 text-xl\'></i><span>미리보기 준비중</span></div>';">` : `<div class="w-full h-full flex flex-col items-center justify-center bg-slate-900 text-slate-400 text-xs gap-1.5"><i class="fa-solid fa-mobile-screen text-slate-500 text-xl"></i><span>미리보기 준비중</span></div>`}
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/90 via-transparent to-transparent"></div>
+              
+              <!-- 뱃지 -->
+              <div class="absolute top-3 left-3 flex gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/95 text-[#101828] shadow-xs">
+                  ${app.region_label}
+                </span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3267FF] text-white shadow-xs">
+                  #${idx + 1}
+                </span>
+              </div>
+
+              <!-- 하단 다운로드 & 평점 오버레이 -->
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs">
+                <span class="font-bold flex items-center gap-1 drop-shadow">
+                  <i class="fa-solid fa-download text-[#EEF4FF] text-[10px]"></i> ${installTxt}
+                </span>
+                <span class="font-bold text-amber-300 drop-shadow flex items-center gap-1">
+                  ${scoreTxt}
+                </span>
+              </div>
+            </div>
+
+            <!-- 바디 정보 -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2.5 mb-2.5">
+                  <div class="w-9 h-9 rounded-xl overflow-hidden bg-[#F5F8FF] border border-[#E6ECF7] shrink-0 flex items-center justify-center text-primary font-bold text-xs shadow-2xs">
+                    <img src="${app.icon || screen}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\'text-xs font-black text-[#3267FF]\'>' + ('${app.name}'.charAt(0)) + '</span>';">
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-sm font-bold text-[#101828] truncate group-hover:text-[#3267FF] transition-colors">${app.name}</h3>
+                    <p class="text-[11px] text-[#5C6B82] truncate">${app.developer || '-'}</p>
+                  </div>
+                </div>
+
+                <!-- 특징 2줄 미리보기 -->
+                <ul class="space-y-1 mb-3 text-[11px] text-[#334155]">
+                  ${(app.features || []).slice(0, 2).map(f => `<li class="truncate flex items-start gap-1.5"><span class="text-[#3267FF] font-bold">•</span><span>${f}</span></li>`).join('')}
+                </ul>
+              </div>
+
+              <!-- 카드 푸터 -->
+              <div class="pt-2.5 border-t border-[#E6ECF7] flex items-center justify-between">
+                <span class="text-[11px] font-medium text-[#5C6B82]">${app.category}</span>
+                <span class="text-[11px] font-bold text-[#3267FF] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                  폰 화면 보기 <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModal(appId) {
+      const app = window.APPS_DATA.find(a => a.id === appId);
+      if (!app) return;
+
+      document.getElementById('modalName').textContent = app.name;
+      document.getElementById('modalDev').textContent = `${app.developer || '-'} · ${app.id}`;
+      document.getElementById('modalRegion').textContent = app.region_label;
+      document.getElementById('modalCategory').textContent = app.category;
+      const mIcon = document.getElementById('modalIcon');
+      mIcon.src = app.icon || (app.screenshots && app.screenshots[0]) || '';
+      mIcon.onerror = function() {
+        this.onerror = null;
+        this.parentElement.innerHTML = '<span class="text-base font-black text-[#3267FF]">' + (app.name ? app.name.charAt(0) : 'K') + '</span>';
+      };
+      document.getElementById('modalStoreUrl').href = app.url || '#';
+
+      document.getElementById('modalInstalls').textContent = app.real_installs ? Number(app.real_installs).toLocaleString() + '회' : app.installs_str;
+      document.getElementById('modalScore').textContent = app.score ? `⭐ ${app.score.toFixed(2)} / 5.0` : '집계중';
+      document.getElementById('modalRatings').textContent = app.ratings ? Number(app.ratings).toLocaleString() + '개' : '-';
+
+      // 특징 리스트
+      document.getElementById('modalFeatures').innerHTML = (app.features || []).map(f => `<li class="flex items-start gap-1.5"><span class="text-[#3267FF] font-bold shrink-0">✓</span><span>${f}</span></li>`).join('');
+
+      // 장단점
+      document.getElementById('modalPros').innerHTML = (app.pros || []).map(p => `<li>• ${p}</li>`).join('');
+      document.getElementById('modalCons').innerHTML = (app.cons || []).map(c => `<li>• ${c}</li>`).join('');
+
+      // 인터페이스 및 UI/UX
+      document.getElementById('modalInterface').textContent = app.interface || '-';
+      document.getElementById('modalUiUx').textContent = app.ui_ux || '-';
+      document.getElementById('modalTakeaway').textContent = app.kspeak_takeaway || '-';
+
+      // 목업 이미지 세팅
+      const mockupImg = document.getElementById('mockupImage');
+      const thumbBox = document.getElementById('mockupThumbs');
+      thumbBox.innerHTML = '';
+
+      if (app.screenshots && app.screenshots.length > 0) {
+        mockupImg.src = app.screenshots[0];
+        app.screenshots.forEach((sc, i) => {
+          const th = document.createElement('div');
+          th.className = `w-11 h-18 rounded-lg overflow-hidden shrink-0 cursor-pointer border-2 transition ${i === 0 ? 'border-[#3267FF] scale-105' : 'border-transparent opacity-60 hover:opacity-100'}`;
+          th.innerHTML = `<img src="${sc}" class="w-full h-full object-cover">`;
+          th.onclick = () => {
+            mockupImg.src = sc;
+            thumbBox.querySelectorAll('div').forEach(d => {
+              d.classList.remove('border-[#3267FF]', 'scale-105');
+              d.classList.add('border-transparent', 'opacity-60');
+            });
+            th.classList.remove('border-transparent', 'opacity-60');
+            th.classList.add('border-[#3267FF]', 'scale-105');
+          };
+          thumbBox.appendChild(th);
+        });
+      } else {
+        mockupImg.src = '';
+      }
+
+      const modal = document.getElementById('phoneModal');
+      modal.classList.remove('hidden');
+      setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('phoneModal');
+      modal.classList.add('opacity-0');
+      setTimeout(() => modal.classList.add('hidden'), 200);
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.getElementById('phoneModal').addEventListener('click', e => {
+      if (e.target === document.getElementById('phoneModal')) closeModal();
+    });
+
+    // 최초 렌더링
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바이브 코딩 8대 치트시트 마스터 통합 허브 (시즌 2 ~ 시즌 9 전수) | K-Study</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pretendard Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F5FF',
+              100: '#E0EBFF',
+              200: '#BFD7FE',
+              500: '#3267FF',
+              600: '#2554DB',
+              700: '#1D44B8',
+              800: '#173693',
+              900: '#11286C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .glass-card:hover {
+      border-color: #3267FF;
+      box-shadow: 0 12px 28px -6px rgba(50, 103, 255, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-pink-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900">바이브 코딩 8대 치트시트 마스터 통합 허브</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-200">Project 10</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">시즌 2 모션부터 시즌 9 백엔드까지 200+ 바이브 코딩 필수 개념 전수 집대성</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition shadow-xs">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500"></i>
+          <span>마스터 허브로 돌아가기</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- KPI Summary Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-500 font-bold mb-1">총 치트시트 시즌</div>
+        <div class="text-2xl font-black text-slate-900">8<span class="text-sm font-semibold text-slate-500 ml-1">개 시즌 완결</span></div>
+        <div class="text-[11px] text-brand-600 font-medium mt-1">시즌 2 ~ 시즌 9 전수 수록</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-500 font-bold mb-1">총 바이브 코딩 용어</div>
+        <div class="text-2xl font-black text-emerald-600">200<span class="text-sm font-semibold text-slate-500 ml-1">+개 전문 용어</span></div>
+        <div class="text-[11px] text-emerald-600 font-medium mt-1">AI 지시 최적화 프롬프트 탑재</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-500 font-bold mb-1">호환 AI 에이전트</div>
+        <div class="text-2xl font-black text-indigo-600">Top 4</div>
+        <div class="text-[11px] text-indigo-600 font-medium mt-1">Cursor · Claude Code · Windsurf · Antigravity</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-500 font-bold mb-1">원클릭 열람 지원</div>
+        <div class="text-2xl font-black text-amber-600">100%</div>
+        <div class="text-[11px] text-amber-600 font-medium mt-1">개별 심층 치트시트 페이지 즉시 이동</div>
+      </div>
+    </div>
+
+    <!-- Interactive Search Bar -->
+    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input 
+          type="text" 
+          id="season-search" 
+          oninput="handleSearch()" 
+          placeholder="시즌명, 다루는 용어 (예: Fade, Bottom Sheet, JWT, Glassmorphism, KPI)..." 
+          class="w-full pl-9 pr-4 py-2.5 bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-500 transition"
+        >
+      </div>
+    </div>
+
+    <!-- 8 Seasons Grid -->
+    <div id="seasons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+    <!-- Quick Prompt Composer -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">💡 바이브 코딩 종합 프롬프트 조립기 (Prompt Composer)</h3>
+          <p class="text-xs text-slate-500">8대 시즌의 핵심 키워드를 원하는 조합으로 선택하여 AI에게 즉시 지시하세요.</p>
+        </div>
+        <button onclick="copyComposedPrompt()" class="px-3.5 py-1.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>프롬프트 복사</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">UI/비주얼 스타일 (시즌 6)</label>
+          <select id="sel-style" onchange="composePrompt()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium">
+            <option value="Modern Glassmorphism with subtle backdrop-blur">글래스모피즘 & 블러</option>
+            <option value="Neo-Brutalism with high-contrast borders and pop shadows">뉴브루탈리즘 & 팝 섀도우</option>
+            <option value="Clean Apple-style Minimalist Bento Grid">애플 미니멀 벤토 그리드</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">인터랙션 & 모션 (시즌 2)</label>
+          <select id="sel-motion" onchange="composePrompt()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium">
+            <option value="smooth fade-in with spring physics and micro-interactions">스프링 모션 & 마이크로 인터랙션</option>
+            <option value="parallax scroll reveal with staggered card entrance">패럴랙스 스크롤 & 스태거드 리빌</option>
+            <option value="instant crisp response without unnecessary delay">군더더기 없는 즉각 반응</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">아키텍처 원칙 (시즌 9)</label>
+          <select id="sel-arch" onchange="composePrompt()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium">
+            <option value="Strict TypeScript type safety, modular clean code, zero runtime errors">엄격한 TypeScript 타입 무결성</option>
+            <option value="Production-ready error handling and defensive coding">프로덕션 방어적 예외 처리</option>
+            <option value="Idempotent API design with resilient retry logic">웹훅 멱등성 및 탄력적 재시도</option>
+          </select>
+        </div>
+      </div>
+
+      <textarea id="composed-prompt-box" rows="3" readonly class="w-full p-3 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl border border-slate-800 leading-relaxed"></textarea>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-400">
+    © 2026 K-Study Production · Program-Crawling Master Intelligence Repository
+  </footer>
+
+  <script>
+    const seasons = [{"season": "시즌 2", "name": "모션 & 인터랙션 24", "file": "vibe_coding_motion_cheatsheet.html", "icon": "sparkles", "color": "brand", "desc": "페이드, 슬라이드, 바운스, 패럴랙스 등 부드러운 웹 애니메이션 및 인터랙션 필수 용어 24선", "terms_count": 24, "sample_terms": ["Fade In/Out", "Slide & Reveal", "Spring & Bounce", "Parallax Scroll", "Micro-interaction"]}, {"season": "시즌 3", "name": "폼 & 입력 UX 24", "file": "vibe_coding_form_cheatsheet.html", "icon": "edit-3", "color": "emerald", "desc": "플로팅 라벨, 인라인 유효성 검증, 오토컴플릿 등 사용자 이탈을 방지하는 폼 입력 UX 용어 24선", "terms_count": 24, "sample_terms": ["Floating Label", "Inline Validation", "Debounced Search", "Masked Input", "Stepper Form"]}, {"season": "시즌 4", "name": "모바일 앱 UX & 제스처 24", "file": "vibe_coding_mobile_cheatsheet.html", "icon": "smartphone", "color": "indigo", "desc": "바텀시트, 스와이프 투 딜리트, 풀 투 리프레시 등 스마트폰 터치 제스처 최적화 용어 24선", "terms_count": 24, "sample_terms": ["Bottom Sheet", "Pull-to-Refresh", "Swipe-to-Action", "Sticky Header", "Haptic Feedback"]}, {"season": "시즌 5", "name": "데이터 시각화 & 대시보드 32", "file": "vibe_coding_dashboard_cheatsheet.html", "icon": "bar-chart-2", "color": "amber", "desc": "KPI 위젯, 스파크라인, 트리맵, 잔디 히트맵 등 복잡한 비즈니스 데이터를 한눈에 보여주는 시각화 32선", "terms_count": 32, "sample_terms": ["KPI Card", "Sparkline", "Contribution Heatmap", "Treemap", "Funnel Chart"]}, {"season": "시즌 6", "name": "비주얼 그래픽 & 아트 스타일 24", "file": "vibe_coding_visual_cheatsheet.html", "icon": "palette", "color": "pink", "desc": "글래스모피즘, 뉴모피즘, 브루탈리즘, 클레이모피즘 등 최신 트렌드 비주얼 스타일 용어 24선", "terms_count": 24, "sample_terms": ["Glassmorphism", "Neo-Brutalism", "Claymorphism", "Bento Grid", "Bioluminescent Dark"]}, {"season": "시즌 7", "name": "AI-Native & LLM UX 24", "file": "vibe_coding_ai_native_cheatsheet.html", "icon": "bot", "color": "purple", "desc": "스트리밍 타이핑, 시냅스 칩, 할루시네이션 가드레일, 토큰 코스트 트래커 등 차세대 AI 앱 전용 UX 24선", "terms_count": 24, "sample_terms": ["Streaming Response", "Prompt Chip", "Model Selector", "Thinking Accordion", "Context Indicator"]}, {"season": "시즌 8", "name": "e커머스 & 결제 전환(CRO) 24", "file": "vibe_coding_ecommerce_cheatsheet.html", "icon": "shopping-bag", "color": "rose", "desc": "원클릭 체크아웃, 장바구니 드로어, 카운트다운 타이머, 신뢰 뱃지 등 매출을 극대화하는 커머스 UX 24선", "terms_count": 24, "sample_terms": ["Slide-over Cart", "One-click Checkout", "Urgency Countdown", "Trust Badge", "Upsell Cross-sell"]}, {"season": "시즌 9", "name": "백엔드, API & 인증 아키텍처 24", "file": "vibe_coding_backend_cheatsheet.html", "icon": "server", "color": "cyan", "desc": "JWT 리프레시, 웹훅 멱등성, 레이트 리미팅, SSE 스트리밍 등 견고한 서버 및 인프라 설계 용어 24선", "terms_count": 24, "sample_terms": ["JWT / Refresh Token", "Webhook Idempotency", "Rate Limiter", "SSE Streaming", "RBAC Auth"]}];
+
+    function renderSeasons(list) {
+      const grid = document.getElementById('seasons-grid');
+      grid.innerHTML = '';
+
+      list.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-2xl p-5 flex flex-col justify-between transition-all';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold text-brand-600 bg-brand-50 border border-brand-200 px-2 py-0.5 rounded-full">
+                ${s.season}
+              </span>
+              <span class="text-xs font-bold text-slate-400">${s.terms_count}개 용어</span>
+            </div>
+
+            <h3 class="text-base font-bold text-slate-900 mb-2">${s.name}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-2">${s.desc}</p>
+
+            <div class="space-y-1.5 mb-5 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">주요 대표 용어</span>
+              <div class="flex flex-wrap gap-1">
+                ${s.sample_terms.map(t => `<span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] font-mono text-slate-700 font-bold">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <a href="${s.file}" class="w-full py-2 bg-slate-900 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
+            <span>시즌 심층 치트시트 열람</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('season-search').value.toLowerCase().trim();
+      const filtered = seasons.filter(s => {
+        if (!q) return true;
+        const matchName = s.name.toLowerCase().includes(q);
+        const matchDesc = s.desc.toLowerCase().includes(q);
+        const matchTerms = s.sample_terms.some(t => t.toLowerCase().includes(q));
+        return matchName || matchDesc || matchTerms;
+      });
+      renderSeasons(filtered);
+    }
+
+    function composePrompt() {
+      const st = document.getElementById('sel-style').value;
+      const mo = document.getElementById('sel-motion').value;
+      const ar = document.getElementById('sel-arch').value;
+
+      const p = `[바이브 코딩 핵심 지시어]\n- 시각 스타일: ${st}\n- 모션 및 인터랙션: ${mo}\n- 아키텍처 원칙: ${ar}\n- 코딩 에이전트 지침: 사용자의 의도를 직관적으로 파악하여, 최소한의 질의로 프로덕션 품질의 완전한 단일 컴포넌트 코드를 작성할 것.`;
+      document.getElementById('composed-prompt-box').value = p;
+    }
+
+    function copyComposedPrompt() {
+      const txt = document.getElementById('composed-prompt-box').value;
+      navigator.clipboard.writeText(txt).then(() => alert('바이브 코딩 조립 프롬프트가 복사되었습니다!'));
+    }
+
+    // Init
+    renderSeasons(seasons);
+    composePrompt();
+  </script>
+</body>
+</html>

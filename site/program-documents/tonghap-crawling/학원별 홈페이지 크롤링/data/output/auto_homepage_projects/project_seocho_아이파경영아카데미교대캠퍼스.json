@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "ca934b9f-b63e-4739-b1f3-5b0361e041b3",
+  "revision": 1,
+  "name": "아이파경영아카데미 교대캠퍼스",
+  "updatedAt": "2026-10-20T10:25:21.895877Z",
+  "academy": {
+    "name": "아이파경영아카데미 교대캠퍼스",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "오프라인실무교육, 온라인실무교육, 기업외부출강, 경영컨설팅,고숙련무료교육",
+    "phone": "02-522-8277",
+    "url": "http://www.aifabiz.co.kr",
+    "address": "서울 서초구 서초동 1637-1 5층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#777777",
+      "border": "#7c7c7c"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "1cec6c31-8dfc-409f-91f2-aa92a23d214c",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "1c93e2b4-36ee-45a1-ad4f-44c02690152f",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "아이파경영아카데미 교대캠퍼스",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-522-8277",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e2777106-2cce-4349-b960-7959a6d4d8fd",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "AIFA 아이파비즈",
+            "body": "오프라인실무교육, 온라인실무교육, 기업외부출강, 경영컨설팅,고숙련무료교육",
+            "button": "입학 상담 신청",
+            "link": "02-522-8277",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "75603d60-6648-4d48-8f68-17863f733d35",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "아이파경영아카데미 교대캠퍼스 교육 철학 및 시스템",
+            "body": "기업맞춤교육\nE-AIFA",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "800eaee6-87b9-4629-a2ce-a4e158fd6a6d",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "56016cd1-2501-430d-8711-3077c728d32a",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f13ec5f8-8830-49bd-9ca0-6a601df55c56",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e518375a-be6a-4aa9-8941-4b543003df22",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-522-8277\n위치: 서울 서초구 서초동 1637-1 5층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-522-8277",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "469f23a4-d418-462f-9b4a-0cbbb8a27554",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 아이파경영아카데미 교대캠퍼스. All rights reserved.",
+            "body": "주소: 서울 서초구 서초동 1637-1 5층 | 대표번호: 02-522-8277",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

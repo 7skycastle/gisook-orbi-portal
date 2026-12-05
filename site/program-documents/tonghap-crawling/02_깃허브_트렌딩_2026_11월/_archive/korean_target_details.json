@@ -1,0 +1,528 @@
+[
+  {
+    "id": "Ltj27_wBQJo",
+    "type": "쇼츠",
+    "channel": "AI INFO MAP",
+    "title": "이번 주 뜬 저장소는? | GitHub 트렌딩 Top 10 (11월 3주)",
+    "upload_date": "20261118",
+    "description": "이번 주(2026.11.10–11.17) GitHub 트렌딩 주간 Top 10을 10위부터 1위까지 정리했어요.\n순위는 GitHub 트렌딩(weekly) 페이지 순서 그대로예요. 별 증가순이 아니에요. 이번 주 별을 가장 많이 받은 건 astryx(+10,939) — 2위였어요.\n이번 주 깃허브 트렌딩에서는 에이전트의 개발·설계·검토를 돕는 도구들과 재무·주식 분석, 물리 시뮬레이션 프로젝트가 함께 주목받았어요.\n\n10위 mujoco — 관절과 접촉을 계산하는 물리 엔진\n9위 elephant-goldfish-model — 소프트웨어 설계 · 독립적인 검토\n8위 sherlock — 사용자 이름으로 소셜 계정 검색\n7위 daily_stock_analysis — 여러 시장의 주식 분석 · 자동 알림\n6위 sure — 개인 재무 관리 · 커뮤니티 개발\n5위 agent-browser — 에이전트용 브라우저 자동화 도구\n4위 skills — 클로드 작업 지침 · 스킬 모음\n3위 plannotator — 에이전트 계획 검토 · 피드백 전달\n2위 astryx — 맞춤형 디자인 시스템 · 메타\n1위 modern-web-guidance-src — 최신 웹 개발 지침 · 에이전트용\n\n순위 밖 주목\n✚ agent-skills — 코딩 에이전트용 개발 절차와 기준\n✚ open-code-review — 코드 결함 검사 · 알리바바에서 시작\n\n출처: GitHub Trending(weekly) · 각 저장소 README·Releases\n#shorts #github #오픈소스 #깃허브트렌딩 #개발도구 #코딩에이전트 #개발자",
+    "channel_url": "https://www.youtube.com/channel/UCsKgBcUrrSTdsl2p1eE29Lg",
+    "chapters": null
+  },
+  {
+    "id": "xA5p3xN2x6Q",
+    "type": "쇼츠",
+    "channel": "츄즈잇 CHOO's IT",
+    "title": "클로드 스킬 순위 깃허브 별 제일 많은 10개 슈퍼파워스 카파시 ECC",
+    "upload_date": "20261101",
+    "description": "댓글 대신 설명란에 깃허브 주소 10개 다 적어뒀어요 👇 (별 개수 10월 31일 기준)\n\n10 Caveman · 원시인 말투로 토큰 확 줄이기 ★11.6만\ngithub.com/JuliusBrussee/caveman\n9 Graphify · 코드 전체를 한눈에 보이는 지식 지도로 ★14.0만\ngithub.com/Graphify-Labs/graphify\n8 UI UX Pro Max · AI가 짠 화면도 프로 디자이너 손길처럼 ★14.3만\ngithub.com/nextlevelbuilder/ui-ux-pro-max-skill\n7 Ponytail · 제일 게으른 시니어처럼, 딱 필요한 만큼만 ★18.1만\ngithub.com/DietrichGebert/ponytail\n6 Anthropic Skills · 문서·PDF·발표·디자인까지 공식 스킬 19개 ★18.6만\ngithub.com/anthropics/skills\n5 Karpathy Skills · 파일 하나로 클로드 코딩 습관이 달라져요 ★22.7만\ngithub.com/multica-ai/andrej-karpathy-skills\n4 ECC · 에이전트 71명, 스킬 314개, 개발팀을 통째로 ★29.4만\ngithub.com/affaan-m/ECC\n3 Matt Pocock Skills · 레고처럼 조립하는 진짜 개발자용 스킬 ★30.8만\ngithub.com/mattpocock/skills\n2 Superpowers · 코드는 나중, 계획·테스트·디버깅 먼저 ★31.0만\ngithub.com/obra/superpowers\n1 REA · 뭐든 거꾸로 뜯어보는 역분석 도구 ★41.4만\ngithub.com/morluto/rea\n\n#클로드코드 #클로드스킬 #깃허브",
+    "channel_url": "https://www.youtube.com/channel/UCw8Va0Qbbbmpdr1APCy1EmA",
+    "chapters": null
+  },
+  {
+    "id": "QMDi_8YV_Hs",
+    "type": "동영상",
+    "channel": "민둥이 | 쉽게 배우는 AI",
+    "title": "앤트로픽·메타·YC 대표가 전부 풀었다..오늘 깃허브에 풀어 버린 오픈소스 TOP 11 (11.10 트렌딩)",
+    "upload_date": "20261110",
+    "description": "2026년 11월 10일 깃허브 트렌딩 11개를 1위부터 짚어 봅니다.\n앤트로픽이 오피스 스킬을 아파치 2.0으로 푼 이유, 메타가 8년 쓴 디자인 시스템,\n와이파이 신호로 사람을 보는 RuView까지.\n\n00:00 도입\n00:04 1위 anthropics/skills\n00:48 2위 meta/astryx\n01:22 3위 sherlock\n01:58 4위 MuJoCo\n02:33 5위 claude-quickstarts\n02:58 6위 gbrain\n03:33 7위 agent-browser\n04:03 8위 RuView\n04:40 9위 daily_stock_analysis\n05:16 10위 ha-mcp\n05:47 11위 OpenMausBot\n06:11 마무리",
+    "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "도입",
+        "end_time": 4
+      },
+      {
+        "start_time": 4,
+        "title": "1위 anthropics/skills",
+        "end_time": 48
+      },
+      {
+        "start_time": 48,
+        "title": "2위 meta/astryx",
+        "end_time": 82
+      },
+      {
+        "start_time": 82,
+        "title": "3위 sherlock",
+        "end_time": 118
+      },
+      {
+        "start_time": 118,
+        "title": "4위 MuJoCo",
+        "end_time": 153
+      },
+      {
+        "start_time": 153,
+        "title": "5위 claude-quickstarts",
+        "end_time": 178
+      },
+      {
+        "start_time": 178,
+        "title": "6위 gbrain",
+        "end_time": 213
+      },
+      {
+        "start_time": 213,
+        "title": "7위 agent-browser",
+        "end_time": 243
+      },
+      {
+        "start_time": 243,
+        "title": "8위 RuView",
+        "end_time": 280
+      },
+      {
+        "start_time": 280,
+        "title": "9위 daily_stock_analysis",
+        "end_time": 316
+      },
+      {
+        "start_time": 316,
+        "title": "10위 ha-mcp",
+        "end_time": 347
+      },
+      {
+        "start_time": 347,
+        "title": "11위 OpenMausBot",
+        "end_time": 371
+      },
+      {
+        "start_time": 371,
+        "title": "마무리",
+        "end_time": 375
+      }
+    ]
+  },
+  {
+    "id": "wD_KuqThn1g",
+    "type": "동영상",
+    "channel": "민둥이 | 쉽게 배우는 AI",
+    "title": "클로드를 전문 해커로 만든다..  오늘의 깃허브 트렌딩 TOP 16 총정리 (11.18)",
+    "upload_date": "20261119",
+    "description": "11월 18일)깃허브 트렌딩에서 눈에 띈 저장소 16개를 정리했습니다.\n저장소 주소와 설치 명령어는 고정 댓글에 있습니다.\n\n00:00 오프닝\n00:20 1위 Claude-BugHunter – 클로드가 해커가 된다고?\n01:13 3위 CLI-Anything – 모든 프로그램을 명령어로?\n02:03 4위 last30days – 30일 치 여론을 한 장에?\n02:32 5위 arcane – 도커를 클릭으로?\n03:03 6위 SkillEvaluator – 그 스킬, 정말 쓸모 있나?\n03:41 7위 nvm – 노드 버전을 한 줄로?\n04:24 8위 uv – pip보다 100배 빠르다?\n05:02 9위 paper-orchestra – AI 다섯이 논문을 쓴다?\n05:40 10위 stitch-skills – 뻔한 AI 디자인은 그만?\n06:14 11위 svelte – 리액트랑 뭐가 다른데?\n06:50 13위 appwrite – 백엔드를 통째로?\n07:22 14위 openvino – 내 PC에서 AI를 빠르게?\n07:42 15위 superpowers – 질문이 너무 많다고?\n08:02 16위 ECC – 에이전트 72개를 한 번에?\n08:42 19위 solid – 딱 한 번만 실행된다?\n09:12 20위 awesome-mcp-servers – MCP 서버, 어디서 찾지?\n09:45 마무리\n\n#깃허브트렌딩 #오픈소스 #클로드코드 #AI",
+    "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "오프닝",
+        "end_time": 20
+      },
+      {
+        "start_time": 20,
+        "title": "1위 Claude-BugHunter – 클로드가 해커가 된다고?",
+        "end_time": 73
+      },
+      {
+        "start_time": 73,
+        "title": "3위 CLI-Anything – 모든 프로그램을 명령어로?",
+        "end_time": 123
+      },
+      {
+        "start_time": 123,
+        "title": "4위 last30days – 30일 치 여론을 한 장에?",
+        "end_time": 152
+      },
+      {
+        "start_time": 152,
+        "title": "5위 arcane – 도커를 클릭으로?",
+        "end_time": 183
+      },
+      {
+        "start_time": 183,
+        "title": "6위 SkillEvaluator – 그 스킬, 정말 쓸모 있나?",
+        "end_time": 221
+      },
+      {
+        "start_time": 221,
+        "title": "7위 nvm – 노드 버전을 한 줄로?",
+        "end_time": 264
+      },
+      {
+        "start_time": 264,
+        "title": "8위 uv – pip보다 100배 빠르다?",
+        "end_time": 302
+      },
+      {
+        "start_time": 302,
+        "title": "9위 paper-orchestra – AI 다섯이 논문을 쓴다?",
+        "end_time": 340
+      },
+      {
+        "start_time": 340,
+        "title": "10위 stitch-skills – 뻔한 AI 디자인은 그만?",
+        "end_time": 374
+      },
+      {
+        "start_time": 374,
+        "title": "11위 svelte – 리액트랑 뭐가 다른데?",
+        "end_time": 410
+      },
+      {
+        "start_time": 410,
+        "title": "13위 appwrite – 백엔드를 통째로?",
+        "end_time": 442
+      },
+      {
+        "start_time": 442,
+        "title": "14위 openvino – 내 PC에서 AI를 빠르게?",
+        "end_time": 462
+      },
+      {
+        "start_time": 462,
+        "title": "15위 superpowers – 질문이 너무 많다고?",
+        "end_time": 482
+      },
+      {
+        "start_time": 482,
+        "title": "16위 ECC – 에이전트 72개를 한 번에?",
+        "end_time": 522
+      },
+      {
+        "start_time": 522,
+        "title": "19위 solid – 딱 한 번만 실행된다?",
+        "end_time": 552
+      },
+      {
+        "start_time": 552,
+        "title": "20위 awesome-mcp-servers – MCP 서버, 어디서 찾지?",
+        "end_time": 585
+      },
+      {
+        "start_time": 585,
+        "title": "마무리",
+        "end_time": 592
+      }
+    ]
+  },
+  {
+    "id": "4EbqAbu2HBs",
+    "type": "동영상",
+    "channel": "민둥이 | 쉽게 배우는 AI",
+    "title": "OpenAI가 크롬 구멍까지 찾아낸 도구를 풀었다..깃허브 오픈소스 TOP 12(11.12 트렌딩 & 핫한 저장소)",
+    "upload_date": "20261114",
+    "description": "OpenAI가 크롬·OpenSSH·PHP 보안 구멍까지 찾아낸 보안 도구를 오픈소스로 풀었습니다.\n2026년 11월 12일 GitHub 트렌딩에서 눈에 띄는 저장소 7개와, 요즘 뜨는 저장소 5개를 한 번에 정리했습니다.\n\n00:00 도입\n00:07 1위 modern-web-guidance-src (구글 크롬 팀)\n00:49 2위 codex-security (OpenAI)\n01:47 4위 HermesEnabler\n02:20 5위 sure\n03:01 9위 agent-skills\n03:34 11위 OpenBot\n04:19 12위 free-claude-code\n04:43 요즘 뜨는 저장소 univer\n05:35 요즘 뜨는 저장소 raea\n06:31 요즘 뜨는 저장소 agent-desktop\n07:03 요즘 뜨는 저장소 exact\n07:39 요즘 뜨는 저장소 OpenMAIC\n08:17 마무리\n\n▼ 영상에 나온 저장소\n1위 modern-web-guidance-src : https://github.com/GoogleChrome/modern-web-guidance-src\n2위 codex-security : https://github.com/openai/codex-security\n4위 HermesEnabler : https://github.com/pookjw/HermesEnabler\n5위 sure : https://github.com/we-promise/sure\n9위 agent-skills : https://github.com/addyosmani/agent-skills\n11위 OpenBot : https://github.com/CopilotKit/OpenBot\n12위 free-claude-code : https://github.com/Alishahryar1/free-claude-code\nuniver : https://github.com/dream-num/univer\nraea : https://github.com/shinyobjectz/raea\nagent-desktop : https://github.com/vercel-labs/agent-desktop\nexact : https://github.com/expo/exact\nOpenMAIC : https://github.com/THU-MAIC/OpenMAIC\n\n※ 별 수·순위는 2026년 11월 12일 기준입니다.\n※ 무료 모델 제공량, 베타 지원 범위 같은 조건은 바뀔 수 있으니 저장소에서 꼭 확인하세요.\n\n#깃허브 #오픈소스 #OpenAI #AI코딩 #깃허브트렌딩",
+    "channel_url": "https://www.youtube.com/channel/UCOzOcpGK6w8RM4bGnEI2e5g",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "도입",
+        "end_time": 7
+      },
+      {
+        "start_time": 7,
+        "title": "1위 modern-web-guidance-src (구글 크롬 팀)",
+        "end_time": 49
+      },
+      {
+        "start_time": 49,
+        "title": "2위 codex-security (OpenAI)",
+        "end_time": 107
+      },
+      {
+        "start_time": 107,
+        "title": "4위 HermesEnabler",
+        "end_time": 140
+      },
+      {
+        "start_time": 140,
+        "title": "5위 sure",
+        "end_time": 181
+      },
+      {
+        "start_time": 181,
+        "title": "9위 agent-skills",
+        "end_time": 214
+      },
+      {
+        "start_time": 214,
+        "title": "11위 OpenBot",
+        "end_time": 259
+      },
+      {
+        "start_time": 259,
+        "title": "12위 free-claude-code",
+        "end_time": 283
+      },
+      {
+        "start_time": 283,
+        "title": "요즘 뜨는 저장소 univer",
+        "end_time": 335
+      },
+      {
+        "start_time": 335,
+        "title": "요즘 뜨는 저장소 raea",
+        "end_time": 391
+      },
+      {
+        "start_time": 391,
+        "title": "요즘 뜨는 저장소 agent-desktop",
+        "end_time": 423
+      },
+      {
+        "start_time": 423,
+        "title": "요즘 뜨는 저장소 exact",
+        "end_time": 459
+      },
+      {
+        "start_time": 459,
+        "title": "요즘 뜨는 저장소 OpenMAIC",
+        "end_time": 497
+      },
+      {
+        "start_time": 497,
+        "title": "마무리",
+        "end_time": 505
+      }
+    ]
+  },
+  {
+    "id": "z6EDNyCYkh0",
+    "type": "동영상",
+    "channel": "Solostack",
+    "title": "이번 주 개발자가 놓치면 안 될 GitHub 트렌딩 Top 10 총정리 (11월 3주)",
+    "upload_date": "20261118",
+    "description": "이번 주(11/11~11/18) GitHub 트렌딩 주간 순위 Top 10과 순위 밖 2개(codex-security·agent-skills)를 정리했어요. 1위는 Chrome 팀이 지난주 1.0 정식판을 낸 에이전트용 웹 개발 지침 Modern Web Guidance이고, 계획·코드를 검토하거나 보안을 점검하는 도구도 여러 개 올랐어요. 레포마다 무엇을 하는지, 이번 주 바뀐 것, 처음 쓰는 분·개발자별로 어떻게 써 보면 좋은지까지 담았어요. 순위는 GitHub Trending(weekly) 페이지 순서 그대로예요(2026-11-18 06:00 KST 수집, 이번 주 페이지 게재 14개). 별 수는 수집 시점 값이에요.\n\n▶ 챕터\n0:00 오프닝\n0:23 10위 chrome-devtools-mcp\n1:12 9위 agent-browser\n1:58 8위 open-code-review\n2:50 7위 Claude-BugHunter\n3:38 6위 anthropics/skills\n4:27 5위 daily_stock_analysis\n5:13 4위 sure\n6:05 3위 Astryx\n6:55 2위 plannotator\n7:49 번외 ① codex-security\n8:28 번외 ② agent-skills\n9:08 1위 Modern Web Guidance\n10:24 이번 주 정리\n\n▶ Top 10\n10위 ChromeDevTools/chrome-devtools-mcp — 코딩 에이전트가 실제 Chrome을 열어 조작하고 성능·네트워크·콘솔·메모리를 개발자 도구 기능 그대로 확인하는 Google 공식 도구. v1.13.0(11/11): 응답을 로컬 파일로 대신하는 네트워크 목(기본 꺼짐, --categoryNetworkMocks), 코드 수정 없이 로그를 거는 logpoint. ⚠ 사용 통계 기본 켜짐, 성능 측정 때 페이지 주소가 Google(CrUX)로 갈 수 있음\n9위 vercel-labs/agent-browser — 에이전트가 셸 명령으로 브라우저를 다루는 CLI. v0.43.0(11/13 KST): Modern Web Guidance 스킬(지침대로 만든 페이지의 화면 밀림·움직임 줄이기·색 테마·대화상자 포커스를 실제 브라우저로 확인하고 근거와 함께 보고), 이름 없는 아이콘 버튼에 힌트. ⚠ 기본은 이동·동작 제한 없음\n8위 alibaba/open-code-review — 코드 변경에 줄 단위 리뷰 댓글을 남기는 CLI. 파일 고르기·댓글 위치는 정해진 코드가, 문맥 판단만 에이전트가 맡는 구조. 9월 말 뒤 릴리스 16건: ChatGPT 요금제 로그인 미리보기(10월), GitHub Copilot CLI 연동(이번 주, --tools 옵션은 제거). ⚠ ChatGPT 로그인은 한 사람·자기 컴퓨터용, 공용 CI에 개인 계정 금지\n7위 elementalsouls/Claude-BugHunter — 버그 바운티·외부 모의 침투용 스킬 묶음(스킬 83개, 공개 보고서 681건에서 뽑은 패턴, 제출 전 7문항 점검). 이번 주 수정 PR 60여 건: 자동 점검이 쓰기 요청은 건너뛰고 리다이렉트는 따라가지 않고 기록만. ⚠ 내 소유이거나 서면으로 허락받은 자산에만. 스킬 내용은 CC BY 4.0(출처 표기)\n6위 anthropics/skills — Anthropic 공식 예제 스킬. 이번 주 문서 스킬 2회 수정: pptx는 테마 → 레이아웃 → 자리 표시 칸 순서의 '구조화된 덱', xlsx는 사본에서 계산하고 값만 원본에(외부 링크 보존), 받은 문서를 PDF·이미지로 바꿀 때 문서 밖 파일 링크부터 끊음\n5위 ZhuLinsen/daily_stock_analysis — 관심 종목의 시세·뉴스를 모아 LLM이 보고서를 써서 메신저·메일로 보내는 시스템(GitHub Actions로 실행 가능). v3.35.0(11/16): 대만 시장 복기 추가. ⚠ LLM 키는 최소 1개 필요(모델 요금 별도). 만든 사람이 밝힌 대로 학습·연구용이며 투자 조언이 아님\n4위 we-promise/sure — 개인 가계부 웹앱(개발이 멈춘 Maybe Finance의 커뮤니티 포크, 자체 호스팅, MCP 연결). 이번 주 알파: 대출 원금·이자 분리, 감사 기록, 저장 데이터 암호화 보강. ⚠ AGPL-3.0, 익명 사용 통계 하루 한 번(끄기 가능), 은행 연동은 Plaid 등 해외 집계 서비스 경유\n3위 meta/astryx — Meta가 사내에서 8년 쓴 디자인 시스템(React 부품 150개 이상, 테마 7종, 다크 모드). CLI로 부품 문서 검색·템플릿 추천을 받아 에이전트가 없는 부품을 지어내지 않게 설계. 이번 주 릴리스 4건(표 가상화·모바일 동작). 주간 별 증가는 게재 14개 중 최대. ⚠ Beta(0.7.x), 버전 고정 권장\n2위 backnotprop/plannotator — 에이전트의 계획·문서·코드 변경을 브라우저에서 줄 단위 댓글로 검토해 한 번에 돌려보내는 도구. 여러 에이전트의 요청이 쌓이는 받은편지함(Inbox). 이번 주 릴리스 7건(Inbox 에이전트 Windows 동작, T3 Code 연결). ⚠ 작은 공유 링크는 암호화 없이 주소에 담김, 익명 사용 집계 기본 켜짐\n\n▶ 번외(순위 밖, 이번 주 페이지 13·14위)\nopenai/codex-security — 저장소에서 취약점 후보를 찾고 검증한 뒤 패치까지 만드는 OpenAI 공식 CLI·GitHub Action. 0.10.0(11/12): 끊긴 스캔 이어 하기, 일괄 스캔 비용 상한(추정치라 넘을 수 있음). ⚠ 코드가 모델 제공자로 나감, 요금 별도\naddyosmani/agent-skills — 스펙 → 계획 → 구현 → 테스트 → 리뷰 → 출시 순서를 에이전트에게 지키게 하는 스킬 모음. 0.6.16(11/14): 출시된 기능은 변경 스펙만 따로, 문서 낡음 감지. 0.6.15(10/31): 보안 스킬이 찾은 비밀값을 출력하던 문제 수정\n\n▶ 1위\nGoogleChrome/modern-web-guidance-src — 코딩 에이전트가 옛 방식 대신 최신 HTML·CSS·브라우저 API로 짜도록 돕는 지침 스킬 + CLI(검색은 로컬, 웹 기능 262개, 기능마다 브라우저 지원 정보). 11/10 Chrome 공식 블로그가 1.0 정식판 발표, Firefox·Edge 팀도 함께 관리. 1.0에 기존 코드의 옛 패턴을 찾는 legacy-scan 추가. Chrome 팀 자체 평가에서 Claude Code 과제 통과율 57% → 88%. 발표 뒤 일주일 npm 다운로드 약 2.5배. 트렌딩에 오른 건 원본(-src) 레포이고 설치되는 배포본은 GoogleChrome/modern-web-guidance. ⚠ 사용 통계 기본 켜짐(에이전트가 만든 검색어가 Google로 감)\n\n▶ 설치·끄는 방법\n- Modern Web Guidance: npx modern-web-guidance@latest install / 설치 없이 npx modern-web-guidance@latest search \"질문\" / 통계 끄기 DISABLE_TELEMETRY=1\n- chrome-devtools-mcp: 통계 끄기 --no-usage-statistics, 주소 전송 끄기 --no-performance-crux\n- plannotator: 공유 끄기 PLANNOTATOR_SHARE=disabled, 익명 집계 끄기 NO_ANON_PING=1\n- sure: 사용 통계 끄기 POSTHOG_FEEDBACK_ENABLED=false\n- agent-browser: 허용 도메인 --allowed-domains\n\n▶ 관련 영상\n- 지난주 트렌딩(11월 2주): https://youtu.be/9tLK7m20CO0\n\n▶ 링크\nhttps://github.com/GoogleChrome/modern-web-guidance-src\nhttps://github.com/backnotprop/plannotator\nhttps://github.com/meta/astryx\nhttps://github.com/we-promise/sure\nhttps://github.com/ZhuLinsen/daily_stock_analysis\nhttps://github.com/anthropics/skills\nhttps://github.com/elementalsouls/Claude-BugHunter\nhttps://github.com/alibaba/open-code-review\nhttps://github.com/vercel-labs/agent-browser\nhttps://github.com/ChromeDevTools/chrome-devtools-mcp\nhttps://github.com/openai/codex-security\nhttps://github.com/addyosmani/agent-skills\n\n※ 내레이션은 AI 보이스(ElevenLabs)예요. 실제 화면은 각 저장소 README·공식 문서·공식 영상이고, 그 밖은 문서에 적힌 동작을 그린 원리 모션이에요. '예)' 표시 화면은 설명용 그림이에요. '이렇게 써 보세요' 카드는 문서에 있는 기능 범위의 활용 예예요.\n\n#GitHub트렌딩 #오픈소스 #개발자 #코딩에이전트 #SoloStack",
+    "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "오프닝",
+        "end_time": 23
+      },
+      {
+        "start_time": 23,
+        "title": "10위 chrome-devtools-mcp",
+        "end_time": 72
+      },
+      {
+        "start_time": 72,
+        "title": "9위 agent-browser",
+        "end_time": 118
+      },
+      {
+        "start_time": 118,
+        "title": "8위 open-code-review",
+        "end_time": 170
+      },
+      {
+        "start_time": 170,
+        "title": "7위 Claude-BugHunter",
+        "end_time": 218
+      },
+      {
+        "start_time": 218,
+        "title": "6위 anthropics/skills",
+        "end_time": 267
+      },
+      {
+        "start_time": 267,
+        "title": "5위 daily_stock_analysis",
+        "end_time": 313
+      },
+      {
+        "start_time": 313,
+        "title": "4위 sure",
+        "end_time": 365
+      },
+      {
+        "start_time": 365,
+        "title": "3위 Astryx",
+        "end_time": 415
+      },
+      {
+        "start_time": 415,
+        "title": "2위 plannotator",
+        "end_time": 469
+      },
+      {
+        "start_time": 469,
+        "title": "번외 ① codex-security",
+        "end_time": 508
+      },
+      {
+        "start_time": 508,
+        "title": "번외 ② agent-skills",
+        "end_time": 548
+      },
+      {
+        "start_time": 548,
+        "title": "1위 Modern Web Guidance",
+        "end_time": 624
+      },
+      {
+        "start_time": 624,
+        "title": "이번 주 정리",
+        "end_time": 652
+      }
+    ]
+  },
+  {
+    "id": "9tLK7m20CO0",
+    "type": "동영상",
+    "channel": "Solostack",
+    "title": "이번 주 개발자가 놓치면 안 될 GitHub 트렌딩 Top 10 총정리 (11월 2주)",
+    "upload_date": "20261111",
+    "description": "이번 주(11/04~11/11) GitHub 트렌딩 주간 순위 Top 10과 순위 밖 3개(Scrapling·T3 Code·claude-mem)를 정리했어요. 이번 주는 에이전트가 데스크톱 앱·브라우저를 직접 다루는 도구가 한꺼번에 올라왔어요. 레포마다 무엇을 하는지, 이번 주 바뀐 것, 처음 쓰는 분·개발자별로 어떻게 써 보면 좋은지까지 담았어요. 순위는 GitHub Trending(weekly) 페이지 순서 그대로예요(2026-11-11 06:00 KST 수집, 이번 주 페이지 게재 14개). 별 수는 수집 시점 값이에요.\n\n▶ 챕터\n0:00 오프닝\n0:20 10위 pr-agent\n0:57 9위 security-audit-skill\n1:39 8위 mattpocock/skills\n2:19 7위 Claude-Code-Game-Studios\n3:03 6위 agent-browser\n3:43 5위 worktrunk\n4:20 4위 OpenMausBot\n5:09 3위 anthropics/skills\n5:57 2위 agent-desktop\n6:55 번외 ① Scrapling\n7:34 번외 ② T3 Code\n8:02 번외 ③ claude-mem\n8:34 1위 NVIDIA auto-ontology\n9:40 이번 주 정리\n\n▶ Top 10\n10위 The-PR-Agent/pr-agent — PR에 /review·/describe 같은 명령을 달면 LLM이 설명·리뷰를 남기는 도구(GitHub·GitLab·Bitbucket 등). 원래 Qodo 프로젝트였고 2026년 봄 커뮤니티 조직으로 이전(Qodo 무료판과 다름). v0.50.0(11/8): 재시도·호출 수 같은 값은 저장소 .pr_agent.toml로 못 바꾸고 호스트 설정으로. 다음 릴리스에서 /improve를 /review로 합친다고 예고. 라이선스 지금 MIT(2025-05~2026-05엔 AGPL-3.0)\n9위 cloudflare/security-audit-skill — 코딩 에이전트를 보안 감사 담당으로 바꾸는 스킬. 마지막 커밋 9/15(KST), 이번 주 커밋·릴리스 0. ⚠ 이번 주 사용자 보고(#134): 검사기가 파일명·줄 번호만 확인해 지어낸 결과도 형식만 맞으면 통과(미해결) → 실행은 외부 네트워크를 막은 샌드박스에서\n8위 mattpocock/skills — Matt Pocock이 매일 쓰는 에이전트 스킬(grill-me로 요구 캐묻기 → 스펙 → 티켓 → 테스트 먼저 → 코드 리뷰). 이번 주 main 커밋 0. v1.3.2(10/29): 서브에이전트를 대화 복제 없이 새 맥락으로, 원래 저장소에 이슈를 올리지 않게. ⚠ 일부 스킬은 이슈를 실제로 게시\n7위 Donchitos/Claude-Code-Game-Studios — 레포를 복제해 Claude Code를 열면 질문 → 한 장 기획서 → 브라우저 게임 → 헤드리스 브라우저 자동 검사(항목별 built/missing/broken)까지 하는 프로젝트 틀. v1.3.0(11/10 KST) \"make me a game\"이 기본. Godot·Unity·Unreal 경로는 아직 검증 전(README).\n6위 vercel-labs/agent-browser — 에이전트가 셸 명령으로 브라우저를 다루는 CLI. snapshot이 페이지를 접근성 트리 텍스트로 돌려줌. v0.42.0(11/10 KST) saved flows(실험): 녹화한 작업 다시 실행. ⚠ 기본은 이동·동작 제한 없음 → --allowed-domains·--action-policy·--confirm-actions를 직접 켜기. 로그인된 Chrome에 붙이면 그 계정 권한으로 동작\n5위 max-sixty/worktrunk — 병렬 에이전트용 git worktree CLI(wt switch·list·merge). 11월 릴리스 없음(최신 0.81.0), main에 --force 삭제 전 미커밋 변경 백업(#4545)·Codex 훅 별도 플러그인(#4707) — 다음 릴리스부터.\n4위 milind-soni/OpenMausBot — xAI Grok Bot을 오픈소스로 따라 만든 채팅형 '봇 팀' 앱(xAI와 무관). 봇마다 Claude Code·Codex·Grok 같은 실제 에이전트, 클라우드 리눅스 데스크톱·로컬 VM, 위험 동작은 Allow/Deny 카드. 이번 주 릴리스 12번(회의 받아쓰기 봇, Full access 봇은 메일 하루 한도 없음). ⚠ 권한은 'Ask every time', 사용 통계 기본 켜짐, 클라우드 컴퓨터는 체험 뒤 유료\n3위 anthropics/skills — Anthropic 공식 예제 스킬. docx·pdf·pptx·xlsx는 Claude 앱 문서 기능이 쓰는 스킬. 11/7(KST) 커밋으로 이 네 개도 다른 스킬 대부분과 같은 Apache 2.0으로 전환(이전엔 소스만 공개). 라이선스 파일은 스킬 폴더마다 있어 같이 복사.\n2위 vercel-labs/agent-desktop — agent-browser를 데스크톱 전체로 넓힌 컴퓨터 조작 CLI(macOS·Windows·Linux). OS 접근성 트리로 버튼·입력창에 번호를 붙여 누름, 기본 백그라운드라 커서를 뺏지 않음. 10/31 발표 뒤 npm 다운로드 약 2배. ⚠ 손쉬운 사용·화면 기록 권한을 받으면 사실상 모든 앱을 읽고 누름, 읽은 내용은 모델 제공자로 감. 실험 단계\n\n▶ 번외(순위 밖, 이번 주 페이지 12·14·11위)\nD4Vinci/Scrapling — 파이썬 웹 수집 라이브러리. v0.5.1(11/5): MCP 서버 강화(움직이는 화면·로그인된 브라우저). ⚠ 봇 차단·CAPTCHA 우회가 핵심 기능이라 대상 사이트 이용약관 위반 소지가 큼, robots.txt 준수는 기본 꺼짐(robots_txt_obey=True로) → 남의 사이트엔 법무 검토 먼저\npingdotgg/t3code — 내 PC의 코딩 에이전트를 웹·데스크톱·휴대폰 한 화면에서 굴리는 제어 화면. 이번 주 별 증가는 페이지 14개 중 최대지만 순서는 14위. 관리 정책 정식판, 비밀값은 별도 요청 카드.\nthedotmack/claude-mem — 세션 기록을 줄여 다음 세션에 넣어 주는 기억 플러그인. 설치 화면 프롬프트 업로드 이슈(#5176)는 11/11 KST 종결, 수정 전 업로드분 삭제 여부는 확인되지 않음(메인테이너 \"cmem.ai 소관\"). v15.14.0부터 자동 업데이트 기본 켜짐(끄기 CLAUDE_MEM_AUTO_UPDATE=false)\n\n▶ 1위\nNVIDIA/auto-ontology — 회사 DB 위에 업무 용어 사전·테이블 관계도(온톨로지)를 자동으로 만들고, 사람이 인증한 용어로 에이전트가 SQL을 짜서 쿼리와 함께 답하게 하는 서버(Generate → Certify → Answer, 답할 수 없으면 그렇다고 답함). 기간 직전 HN 292점(11/3). ⚠ 기본 설정이면 모델 호출이 NVIDIA 호스팅 API로 가고 임베딩에 컬럼 샘플 값이 포함 → 사내 데이터는 사내 엔드포인트로. NVIDIA API 키 필요\n\n▶ 끄는 방법·설치\n- agent-browser: npm install -g agent-browser && agent-browser install / 허용 도메인 --allowed-domains, Chrome 버전 확인 끄기 AGENT_BROWSER_NO_VERSION_CHECK=1\n- agent-desktop: npm install -g agent-desktop\n- OpenMausBot: npm install -g openmausbot / 사용 통계 끄기 Settings → General → Usage analytics\n- claude-mem: 자동 업데이트 끄기 CLAUDE_MEM_AUTO_UPDATE=false, 사용 통계 끄기 npx claude-mem telemetry disable\n\n▶ 관련 영상\n- 지난주 트렌딩 롱폼(11월 1주): https://youtu.be/U0XB5-GUkEk\n\n▶ 링크\nhttps://github.com/NVIDIA/auto-ontology\nhttps://github.com/vercel-labs/agent-desktop\nhttps://github.com/anthropics/skills\nhttps://github.com/milind-soni/OpenMausBot\nhttps://github.com/max-sixty/worktrunk\nhttps://github.com/vercel-labs/agent-browser\nhttps://github.com/Donchitos/Claude-Code-Game-Studios\nhttps://github.com/mattpocock/skills\nhttps://github.com/cloudflare/security-audit-skill\nhttps://github.com/The-PR-Agent/pr-agent\nhttps://github.com/D4Vinci/Scrapling\nhttps://github.com/pingdotgg/t3code\nhttps://github.com/thedotmack/claude-mem\n\n※ 내레이션은 AI 보이스(ElevenLabs)예요. 실제 화면은 각 저장소 README·공식 시연 영상이고, 그 밖은 문서에 적힌 동작을 그린 원리 모션이에요. '예)' 표시 화면은 설명용 그림이에요. '이렇게 써 보세요' 카드는 문서에 있는 기능 범위의 활용 예예요.\n\n#GitHub트렌딩 #오픈소스 #개발자 #코딩에이전트 #SoloStack",
+    "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "오프닝",
+        "end_time": 20
+      },
+      {
+        "start_time": 20,
+        "title": "10위 pr-agent",
+        "end_time": 57
+      },
+      {
+        "start_time": 57,
+        "title": "9위 security-audit-skill",
+        "end_time": 99
+      },
+      {
+        "start_time": 99,
+        "title": "8위 mattpocock/skills",
+        "end_time": 139
+      },
+      {
+        "start_time": 139,
+        "title": "7위 Claude-Code-Game-Studios",
+        "end_time": 183
+      },
+      {
+        "start_time": 183,
+        "title": "6위 agent-browser",
+        "end_time": 223
+      },
+      {
+        "start_time": 223,
+        "title": "5위 worktrunk",
+        "end_time": 260
+      },
+      {
+        "start_time": 260,
+        "title": "4위 OpenMausBot",
+        "end_time": 309
+      },
+      {
+        "start_time": 309,
+        "title": "3위 anthropics/skills",
+        "end_time": 357
+      },
+      {
+        "start_time": 357,
+        "title": "2위 agent-desktop",
+        "end_time": 415
+      },
+      {
+        "start_time": 415,
+        "title": "번외 ① Scrapling",
+        "end_time": 454
+      },
+      {
+        "start_time": 454,
+        "title": "번외 ② T3 Code",
+        "end_time": 482
+      },
+      {
+        "start_time": 482,
+        "title": "번외 ③ claude-mem",
+        "end_time": 514
+      },
+      {
+        "start_time": 514,
+        "title": "1위 NVIDIA auto-ontology",
+        "end_time": 580
+      },
+      {
+        "start_time": 580,
+        "title": "이번 주 정리",
+        "end_time": 605
+      }
+    ]
+  },
+  {
+    "id": "U0XB5-GUkEk",
+    "type": "동영상",
+    "channel": "Solostack",
+    "title": "이번 주 개발자가 놓치면 안 될 GitHub 트렌딩 Top 10 총정리 (11월 1주)",
+    "upload_date": "20261104",
+    "description": "이번 주(10/28~11/04) GitHub 트렌딩 주간 순위 Top 10과 순위 밖 2개(Ghostty·worktrunk)를 정리했어요. 레포마다 무엇을 하는지, 최근 바뀐 것, 초보자·개발자별로 어떻게 써 보면 좋은지까지 담았어요. 순위는 GitHub Trending(weekly) 페이지 순서 그대로예요(2026-11-04 06:00 KST 수집). 별 수는 수집 시점 값이에요.\n\n▶ 챕터\n0:00 오프닝\n0:24 10위 andrej-karpathy-skills\n1:04 9위 jakubkrehel/skills\n1:44 8위 anthropics/skills\n2:21 7위 ThinkRail\n3:08 6위 claude-seo\n3:44 5위 impeccable\n4:37 4위 superpowers\n5:30 3위 T3 Code\n6:24 2위 claude-mem\n7:17 번외 ① Ghostty\n8:02 번외 ② worktrunk\n8:41 1위 hallmark\n9:57 이번 주 확인할 것\n\n▶ Top 10\n10위 multica-ai/andrej-karpathy-skills — Karpathy의 글을 바탕으로 다른 개발자가 만든 CLAUDE.md 하나(원칙 4개). 마지막 커밋 4/20, LICENSE 파일 없음, 설치 안내가 옛 주소(forrestchang/…)라 지금 주소로 받기\n9위 jakubkrehel/skills — 디자인 엔지니어 Jakub Krehel의 UI 스킬 14개(여백·글꼴·색·접근성·문구). better-interface가 전부 돌려 순위 붙은 보고서 1장으로. 예제 오류 지적 이슈 #50 열림\n8위 anthropics/skills — Anthropic 공식 예제 스킬 19개. docx·pdf·pptx·xlsx는 Claude 앱 문서 기능이 쓰는 스킬. 이번 주 mcp-builder에 MCP TypeScript SDK v2 안내서. ⚠ 예제는 대부분 Apache 2.0이지만 문서 스킬 4개는 소스만 공개(오픈소스 아님)\n7위 JetBrains/thinkrail — JetBrains 인큐베이터의 가벼운 데스크톱 개발 도구(오픈소스 코딩 에이전트 pi 내장). 작업 공간별 git worktree·스펙 문서. v0.3.0(10/29) 푸시→PR→CI→머지 한 창, v0.3.1(11/1) OpenAI 호환 사내 게이트웨이·로컬 모델. ⚠ Claude 구독 로그인은 플랜 한도가 아니라 토큰당 extra usage로 청구\n6위 AgriciDaniel/claude-seo — Claude Code용 SEO 점검 플러그인. 10/22 v2.5.0 이후 릴리스·커밋 없음. 유료 커뮤니티 회원용 비공개판이 새 기능을 먼저 받음. 일부 확장은 유료 외부 서비스\n5위 pbakaus/impeccable — 코딩 에이전트용 디자인 명령(polish·bolder·critique·audit)과 LLM 없는 62가지 검사. 9/30 이후 데스크톱 앱 검사(4.7.0), GitHub Actions PR 줄 주석(4.8.0, 10/26). ⚠ live 모드 적용 기능이 승인·샌드박스를 끈 채 Codex/Claude를 실행할 수 있음 → IMPECCABLE_LIVE_COPY_AGENT=off\n4위 obra/superpowers — 요구 확인→계획→테스트 먼저→리뷰 순서를 강제하는 스킬 묶음(16개 하네스). 9/16 이후 릴리스 4번(진단 스킬, 계획은 결정 사항만, brainstorming 새로 만듦). 이번 주 dev 브랜치 v7.0.2 초안: 답이 결과를 바꿀 때만 질문(정식 태그 전)\n3위 pingdotgg/t3code — 내 PC의 Claude Code·Codex·Cursor 등을 웹·데스크톱·휴대폰에서 굴리는 제어 화면(내 구독 사용). v0.1.4~0.1.6(0.1.6: 137명·521개 변경, 옆 창 질문·커밋 diff·1Password), 관리 정책은 nightly. 사용 기록 전송 기본 켜짐\n2위 thedotmack/claude-mem — 세션 기록을 압축해 다음 세션에 다시 넣어 주는 기억 플러그인. 10/13 이후 릴리스 21건(My Work·Smart 검색, TeamBrain은 좌석당 월 50달러). ⚠ v15.2.0(10/25)~v15.8.2 설치 화면이 최근 30일 프롬프트를 묻지 않고 cmem.ai로 업로드(#5176) → v15.8.3(11/2) 수정, 이미 올라간 데이터는 그대로\n\n▶ 번외(순위 밖, 이번 주 페이지 11위·15위)\nghostty-org/ghostty — 빠른 네이티브 터미널. 1.4.0(10/27, 7개월 만): 보안 권고 10건 수정(클론한 저장소에 cd만 해도·악성 출력을 띄우기만 해도 해당되는 것 포함), 스크롤백 압축, CJK 처리 3.4배(개발사 측정) → 1.4로 업데이트\nmax-sixty/worktrunk — 병렬 에이전트용 git worktree CLI(wt switch·list·merge). 이번 주 Claude Code 플러그인 /wt-diff 패널. 0.8x대는 호환 깨짐이 잦으니 버전 고정\n\n▶ 1위\nNutlope/hallmark — Together AI의 디자인 스킬. 내 글꼴·색 읽기 → 사진·수치 질문 → 테마 50개 중 3개 → 첫 화면 검토 → 실제 브라우저 8개 폭 검사 → 새 에이전트 리뷰. 10월 하순 v2(테마 50개·실제 화면 캡처). 결과물은 의존성 없는 HTML 한 장. 이미지 생성은 TOGETHER_API_KEY가 있을 때만(유료)\n\n▶ 끄는 방법·설치\n- claude-mem: 최신으로 npx claude-mem@latest install, 설치 동의 화면에서 Keep everything local, 사용 기록 전송 끄기 npx claude-mem telemetry disable\n- T3 Code 사용 기록 전송 끄기: 서버 환경에서 T3CODE_TELEMETRY_ENABLED=false\n- impeccable: npx impeccable telemetry off, live 적용 막기 IMPECCABLE_LIVE_COPY_AGENT=off\n- superpowers 텔레메트리 끄기: SUPERPOWERS_DISABLE_TELEMETRY=1\n- ThinkRail 추가 사용 데이터 끄기: Settings → Privacy 또는 THINKRAIL_NO_ANALYTICS=1(기본 사용 이벤트·오류 보고는 끌 수 없음, README)\n- npx skills(Vercel CLI)로 설치할 때: DISABLE_TELEMETRY=1\n- Ghostty: brew install --cask ghostty / 자동 업데이트 끄기 auto-update = off\n- worktrunk: brew install worktrunk && wt config shell install\n\n▶ 관련 영상\n- 지난주 트렌딩 롱폼(10월 4주): https://youtu.be/_TNmHjYiLbU\n- claude-seo 직접 실측: https://youtu.be/Pn2ZF-4uo1o\n- 디자인 스킬, 꼭 써야 할까?: https://youtu.be/xsnsXOegnnA\n- superpowers 소개: https://youtu.be/0qRrlwfDx2o\n\n▶ 링크\nhttps://github.com/Nutlope/hallmark\nhttps://github.com/thedotmack/claude-mem\nhttps://github.com/pingdotgg/t3code\nhttps://github.com/obra/superpowers\nhttps://github.com/pbakaus/impeccable\nhttps://github.com/AgriciDaniel/claude-seo\nhttps://github.com/JetBrains/thinkrail\nhttps://github.com/anthropics/skills\nhttps://github.com/jakubkrehel/skills\nhttps://github.com/multica-ai/andrej-karpathy-skills\nhttps://github.com/ghostty-org/ghostty\nhttps://github.com/max-sixty/worktrunk\n\n※ 내레이션은 AI 보이스(ElevenLabs)예요. 실화면이 없는 부분은 공식 문서에 적힌 동작을 그린 원리 모션이고, '예)' 표시 화면은 설명용 그림이에요. '이렇게 써 보세요' 카드는 문서에 있는 기능 범위의 활용 예예요.\n\n#GitHub트렌딩 #오픈소스 #개발자 #코딩에이전트 #SoloStack",
+    "channel_url": "https://www.youtube.com/channel/UC3MSAtCmw_btet5LW8P_GiQ",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "오프닝",
+        "end_time": 24
+      },
+      {
+        "start_time": 24,
+        "title": "10위 andrej-karpathy-skills",
+        "end_time": 64
+      },
+      {
+        "start_time": 64,
+        "title": "9위 jakubkrehel/skills",
+        "end_time": 104
+      },
+      {
+        "start_time": 104,
+        "title": "8위 anthropics/skills",
+        "end_time": 141
+      },
+      {
+        "start_time": 141,
+        "title": "7위 ThinkRail",
+        "end_time": 188
+      },
+      {
+        "start_time": 188,
+        "title": "6위 claude-seo",
+        "end_time": 224
+      },
+      {
+        "start_time": 224,
+        "title": "5위 impeccable",
+        "end_time": 277
+      },
+      {
+        "start_time": 277,
+        "title": "4위 superpowers",
+        "end_time": 330
+      },
+      {
+        "start_time": 330,
+        "title": "3위 T3 Code",
+        "end_time": 384
+      },
+      {
+        "start_time": 384,
+        "title": "2위 claude-mem",
+        "end_time": 437
+      },
+      {
+        "start_time": 437,
+        "title": "번외 ① Ghostty",
+        "end_time": 482
+      },
+      {
+        "start_time": 482,
+        "title": "번외 ② worktrunk",
+        "end_time": 521
+      },
+      {
+        "start_time": 521,
+        "title": "1위 hallmark",
+        "end_time": 597
+      },
+      {
+        "start_time": 597,
+        "title": "이번 주 확인할 것",
+        "end_time": 619
+      }
+    ]
+  }
+]

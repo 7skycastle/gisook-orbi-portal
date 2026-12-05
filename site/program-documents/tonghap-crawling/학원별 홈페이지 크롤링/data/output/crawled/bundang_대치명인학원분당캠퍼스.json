@@ -1,0 +1,274 @@
+{
+  "url": "https://bd.myunginedu.co.kr",
+  "status": "success_full",
+  "academy_info": {
+    "name": "대치명인학원 분당캠퍼스",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 정자동 8-3 월드프라자 5층",
+    "phone": "031-714-8070",
+    "brand": "명인학원"
+  },
+  "meta": {
+    "title": "분당 캠퍼스 메인",
+    "description": "",
+    "og_image": "",
+    "keywords": []
+  },
+  "gnb_menus": [],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "분당 캠퍼스 메인",
+      "body": "",
+      "items": []
+    },
+    "about": {
+      "title": "휴대폰번호",
+      "body": "( - 없이 숫자만 )",
+      "items": [
+        {
+          "title": "개인정보 수집 및 활동 동의 (필수)",
+          "body": "동의"
+        },
+        {
+          "title": "대치명인학원 직영점",
+          "body": "강동직영점대전직영점대치직영점동탄직영점2동탄직영점마포직영점미금직영점백마직영점분당직영점북일고관사직직영점서초직영점성북직영점세종직영점센텀직영점수지직영점영통직영점운정직영점은평직영점이매직영점의정부직영점중계직영점천안직영점후곡직영점"
+        },
+        {
+          "title": "학원안내",
+          "body": "학원 소개오시는 길"
+        },
+        {
+          "title": "설명회",
+          "body": "오프라인 설명회"
+        },
+        {
+          "title": "온라인설명회",
+          "body": "자세히보기"
+        },
+        {
+          "title": "오프라인설명회",
+          "body": "자세히보기"
+        }
+      ]
+    },
+    "programs": {
+      "title": "입시 정보 알림 신청",
+      "body": "개인정보 수집 및 활동 동의 (필수)동의목적 : 학원 강좌 및 설명회 외 정보 제공 등 서비스, 고객관리수집항목 : 이름, 핸드폰번호, 학교, 학년, 계열보유기간 : 제출 시점부터 3년간 보유",
+      "items": [
+        {
+          "title": "단과전문&재수종합학원",
+          "body": "대전스카이대치스카이동탄스카이마포스카이이매스카이천안스카이광교스카이엠플러스후곡엠플러스대전엠플러스천안훈련도감 대치Mi-Nk 수학과학명인그리트재종"
+        },
+        {
+          "title": "입시컨설팅",
+          "body": "명인입시컨설팅mi고입컨설팅"
+        },
+        {
+          "title": "시간표",
+          "body": "2027년 고32027년 고22027년 고1중등특강/논술"
+        },
+        {
+          "title": "커뮤니티",
+          "body": "캠퍼스 뉴스강좌소개입시정보"
+        },
+        {
+          "title": "2027고3 시간표",
+          "body": "수강신청 바로가기"
+        },
+        {
+          "title": "2027고2 시간표",
+          "body": "수강신청 바로가기"
+        },
+        {
+          "title": "2027고1 시간표",
+          "body": "수강신청 바로가기"
+        },
+        {
+          "title": "2027중등 시간표",
+          "body": "수강신청 바로가기"
+        },
+        {
+          "title": "입시정보",
+          "body": "자세히보기"
+        }
+      ]
+    },
+    "teachers": {
+      "title": "명인선생님",
+      "body": "국어영어수학과탐사탐/한국사논술제2외국어",
+      "items": [
+        {
+          "title": "명인선생님",
+          "body": "자세히보기"
+        }
+      ]
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "programs",
+      "title": "입시 정보 알림 신청",
+      "body": "개인정보 수집 및 활동 동의 (필수)동의목적 : 학원 강좌 및 설명회 외 정보 제공 등 서비스, 고객관리수집항목 : 이름, 핸드폰번호, 학교, 학년, 계열보유기간 : 제출 시점부터 3년간 보유",
+      "class_id": "rq_title "
+    },
+    {
+      "classified_type": "about",
+      "title": "휴대폰번호",
+      "body": "( - 없이 숫자만 )",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "개인정보 수집 및 활동 동의 (필수)",
+      "body": "동의",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "대치명인학원 전체보기",
+      "body": "",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "MYUNGIN EDUCATION",
+      "body": "",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "대치명인학원 직영점",
+      "body": "강동직영점대전직영점대치직영점동탄직영점2동탄직영점마포직영점미금직영점백마직영점분당직영점북일고관사직직영점서초직영점성북직영점세종직영점센텀직영점수지직영점영통직영점운정직영점은평직영점이매직영점의정부직영점중계직영점천안직영점후곡직영점",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "단과전문&재수종합학원",
+      "body": "대전스카이대치스카이동탄스카이마포스카이이매스카이천안스카이광교스카이엠플러스후곡엠플러스대전엠플러스천안훈련도감 대치Mi-Nk 수학과학명인그리트재종",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "입시컨설팅",
+      "body": "명인입시컨설팅mi고입컨설팅",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "학원안내",
+      "body": "학원 소개오시는 길",
+      "class_id": " "
+    },
+    {
+      "classified_type": "teachers",
+      "title": "명인선생님",
+      "body": "국어영어수학과탐사탐/한국사논술제2외국어",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "시간표",
+      "body": "2027년 고32027년 고22027년 고1중등특강/논술",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "설명회",
+      "body": "오프라인 설명회",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "커뮤니티",
+      "body": "캠퍼스 뉴스강좌소개입시정보",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "2027고3 시간표",
+      "body": "수강신청 바로가기",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "2027고2 시간표",
+      "body": "수강신청 바로가기",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "2027고1 시간표",
+      "body": "수강신청 바로가기",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "2027중등 시간표",
+      "body": "수강신청 바로가기",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "온라인설명회",
+      "body": "자세히보기",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "오프라인설명회",
+      "body": "자세히보기",
+      "class_id": " "
+    },
+    {
+      "classified_type": "teachers",
+      "title": "명인선생님",
+      "body": "자세히보기",
+      "class_id": " "
+    },
+    {
+      "classified_type": "programs",
+      "title": "입시정보",
+      "body": "자세히보기",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "031) 714-8070오시는 길",
+      "class_id": " ft_logo"
+    }
+  ]
+}

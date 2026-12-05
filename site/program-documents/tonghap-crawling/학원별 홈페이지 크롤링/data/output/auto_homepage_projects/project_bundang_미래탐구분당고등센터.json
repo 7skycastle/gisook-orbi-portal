@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "2552ac99-e4f0-4fe5-be83-1d6e1b290e36",
+  "revision": 1,
+  "name": "미래탐구 분당고등센터",
+  "updatedAt": "2026-10-20T09:52:15.351133Z",
+  "academy": {
+    "name": "미래탐구 분당고등센터",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "미래탐구 분당고등센터 공식 홈페이지입니다.",
+    "phone": "031-711-1222",
+    "url": "https://bdh.mirae-academy.co.kr/",
+    "address": "경기 성남시 분당구 수내동 22-3 다운타운빌딩 3층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#38af71",
+      "border": "#ff9800"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "fc0e3b85-d808-43cd-a814-d50f75427e48",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "57115fc4-5395-4c3f-8138-b1755a89d8ea",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "미래탐구 분당고등센터",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-711-1222",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e0b8c942-ffbf-4fbb-a670-4456b5e610e6",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "분당센터서울대치성북중계목동마포동작광진서대문경기/인천분당동탄미사송도의왕수원영통부경부산·경남대구달서전북전주미래탐구 브랜드 사이트",
+            "body": "미래탐구 분당고등센터에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "031-711-1222",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6f6292d7-68c9-416a-afee-7e457075a31c",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "초중센터",
+            "body": "이용 제한 시간이 만료되었습니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "63b14480-7fe0-40dd-aff4-0760bb14e3d1",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "고등센터",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1d25bcf5-4371-460d-b003-a1c0973abc23",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "26a2dc6e-5e1e-41f0-a538-71d806e8cd22",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "acd97a6f-c848-418d-af89-13ba775a006b",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-711-1222\n위치: 경기 성남시 분당구 수내동 22-3 다운타운빌딩 3층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-711-1222",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "927794fb-89a6-4520-a6b5-d578f359faef",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 미래탐구 분당고등센터. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 수내동 22-3 다운타운빌딩 3층 | 대표번호: 031-711-1222",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

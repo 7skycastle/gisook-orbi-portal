@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "9e23e849-a3b8-4694-961a-9470da7ad0a6",
+  "revision": 1,
+  "name": "와와학습코칭센터 사직점",
+  "updatedAt": "2026-10-20T10:25:19.326078Z",
+  "academy": {
+    "name": "와와학습코칭센터 사직점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "와와학습코칭센터 사직점 공식 홈페이지입니다.",
+    "phone": "051-914-0015",
+    "url": "http://www.wawacenter.com/wawa/",
+    "address": "부산 동래구 사직동 1017 사직쌍용예가아파트상가 222동 311호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#999999",
+      "border": "#cc0001"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "93983e9d-996a-42ac-a0f3-4eed0defaf78",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "37212bcc-c1f1-44d7-bcda-405f9dc333b6",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "와와학습코칭센터 사직점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "051-914-0015",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "233977ce-5bb1-4c4a-a85e-4ad5f51e55e6",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "와와학습코칭센터 사직점 홈페이지",
+            "body": "와와학습코칭센터 사직점에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "051-914-0015",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6638cb96-89bc-4dad-8e8c-bb2b5302b6bb",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "와와학습코칭센터 사직점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2a323892-f9ed-41b5-be65-df28eb716ca5",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "bff252dd-f9f9-47eb-b9b6-81738f72b704",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0c5ca241-4327-4d00-97a6-ee7467610739",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "eebfaf01-5af8-42f5-997d-ae3047e27e2c",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 051-914-0015\n위치: 부산 동래구 사직동 1017 사직쌍용예가아파트상가 222동 311호",
+            "button": "전화 상담 연결",
+            "link": "tel:051-914-0015",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "67ea3fa3-8b05-4da2-b39f-277b861bcd92",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 와와학습코칭센터 사직점. All rights reserved.",
+            "body": "주소: 부산 동래구 사직동 1017 사직쌍용예가아파트상가 222동 311호 | 대표번호: 051-914-0015",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

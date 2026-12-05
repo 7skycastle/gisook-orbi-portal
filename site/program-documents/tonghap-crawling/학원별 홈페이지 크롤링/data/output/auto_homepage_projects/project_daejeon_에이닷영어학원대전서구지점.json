@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "f211d884-05ff-4689-9bb5-0e750f83cdb8",
+  "revision": 1,
+  "name": "에이닷영어학원 대전서구지점",
+  "updatedAt": "2026-10-20T10:25:21.663694Z",
+  "academy": {
+    "name": "에이닷영어학원 대전서구지점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "단 한 명의 학생을 위해 1:1로 맞춰진 커리큘럼과 맞춤관리로 전국 중/고등학교 완벽대비",
+    "phone": "042-485-5466",
+    "url": "http://www.adotenglish.com",
+    "address": "대전 서구 둔산동 1452 아베스빌딩 7층 701, 702호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#ff8000",
+      "border": "#b7b7b7"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "7caa8441-a683-4271-8692-9a645ca1e697",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "4778c5fe-044f-4f79-a254-5411f1fb0a85",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에이닷영어학원 대전서구지점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "042-485-5466",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4c1fe626-e293-413c-8eb9-0f33e6c2f505",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에이닷 영어학원 - 내신부터 입시까지 1:1 맞춤형 커리큘럼 영어 전문 학원",
+            "body": "STEP 2\n어느 기간에 어떻게 보완할지 목표 설정",
+            "button": "입학 상담 신청",
+            "link": "042-485-5466",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d77391ef-466f-409d-976d-6b9a37c85458",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에이닷영어학원 대전서구지점 교육 철학 및 시스템",
+            "body": "STEP 1\n현재 실력과 점수를 바탕으로 취약점 탐색",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "28d5e061-3f2d-4529-8552-59b387f55f87",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "어휘",
+            "body": "효율적인 단어 암기를 위한고단끝&단어 암기 앱\n어떤 문장도 해석 가능하게!Syntax 커리큘럼\n어떤 유형의 문제도 풀 수 있게!독해 커리큘럼\n내신 문법 기출 포인트 마스터!문법 커리큘럼\n고퀄리티 내신 강의와 내신 자료!내신 대비 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5e6c22c8-28b9-4c1d-b1de-0d7c1773310a",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8584a728-d345-4274-87f6-ad52ee990233",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0cac3e4e-b4ca-48bb-beeb-1f0239d6f69d",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 042-485-5466\n위치: 대전 서구 둔산동 1452 아베스빌딩 7층 701, 702호",
+            "button": "전화 상담 연결",
+            "link": "tel:042-485-5466",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "731ecfa9-21d6-47f2-8d87-29aa8c8cf25a",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 에이닷영어학원 대전서구지점. All rights reserved.",
+            "body": "주소: 대전 서구 둔산동 1452 아베스빌딩 7층 701, 702호 | 대표번호: 042-485-5466",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

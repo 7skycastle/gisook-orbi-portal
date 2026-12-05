@@ -1,0 +1,237 @@
+{
+  "url": "https://russeldc.megastudy.net/",
+  "status": "success_full",
+  "academy_info": {
+    "name": "메가스터디 러셀 대치학원",
+    "region": "daechi",
+    "address": "서울 강남구 대치동 507-1 풍림빌딩 6층 608~614호",
+    "phone": "02-2138-1010",
+    "brand": "메가스터디"
+  },
+  "meta": {
+    "title": "러셀 대치",
+    "description": "",
+    "og_image": "https://russeldata.megastudy.net/campus/images/opengraph.jpg",
+    "keywords": []
+  },
+  "gnb_menus": [
+    "2026 입시 결과",
+    "위치안내",
+    "11월 기말고사 대비 강좌N",
+    "12월 기말고사 대비 강좌N",
+    "원장 인사말",
+    "전체",
+    "2027 수능 적중 문항N",
+    "영어",
+    "온라인 상담",
+    "MY",
+    "전국 대단위 실전 모의고사",
+    "자주 묻는 질문",
+    "수학 아이젠",
+    "2028 N수 우선선발반N",
+    "메가패스 특별 지원N"
+  ],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#999999",
+      "border": "#333333"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "러셀 대치",
+      "body": "",
+      "items": []
+    },
+    "about": {
+      "title": "학습콘텐츠",
+      "body": "원장 인사말원장 인사말\n공지사항공지사항\n입시설명회·공개특강입시설명회·공개특강\n자주 묻는 질문자주 묻는 질문\n온라인 상담온라인 상담",
+      "items": []
+    },
+    "programs": {
+      "title": "공지사항",
+      "body": "바른공부 자습전용관 안내바른공부 자습전용관 안내\n2026 입시 결과2026 입시 결과\n재원생 전용 콘텐츠\n학습 콘텐츠 한눈에 보기학습 콘텐츠 한눈에 보기\n2027 수능 적중 문항N2027 수능 적중 문항N",
+      "items": [
+        {
+          "title": "공지사항",
+          "body": "[현 고2] 2027 러셀 대치 학습전략 설명회 (12/11 19시)2026. 11. 27(금)\n[현 고2] 2027 러셀 대치 학습전략 설명회 (12/11 19시)\n2026. 11. 27(금)\n[러셀대치] 1월 단과 및 바자관 등록 안내2026. 11. 16(월)\n[러셀대치] 1월 단과 및 바자관 등록 안내"
+        },
+        {
+          "title": "설명회·공개특강",
+          "body": "2027 러셀 대치 학습전략 설명회 : 현 고2\n정시지원전략 설명회"
+        }
+      ]
+    },
+    "teachers": {
+      "title": "선생님",
+      "body": "관리프로그램\n관리프로그램\n김연호N신규\n관리프로그램\n관리프로그램",
+      "items": [
+        {
+          "title": "스튜디오 러셀",
+          "body": "슬기로운 러셀인의 시간최현주 선생님\n2026. 10. 15(목)\n슬기로운 러셀인의 시간김희창 선생님\n2026. 10. 01(목)\n슬기로운 러셀인의 시간장미리 선생님"
+        }
+      ]
+    },
+    "results": {
+      "title": "성공수기",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "원장 인사말원장 인사말\n공지사항공지사항\n입시설명회·공개특강입시설명회·공개특강\n자주 묻는 질문자주 묻는 질문\n온라인 상담온라인 상담",
+      "class_id": " full-menu-accordion-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "바른공부 자습전용관 안내바른공부 자습전용관 안내\n2026 입시 결과2026 입시 결과\n재원생 전용 콘텐츠\n학습 콘텐츠 한눈에 보기학습 콘텐츠 한눈에 보기\n2027 수능 적중 문항N2027 수능 적중 문항N",
+      "class_id": " full-menu-accordion-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "2028 N수 우선선발반N2028 N수 우선선발반N\n2027년 고3·고2·고1\n2027 윈터스쿨2027 윈터스쿨",
+      "class_id": " full-menu-accordion-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "2027년 고3·N수\n1월 정규·특강 단과N1월 정규·특강 단과N\n윈터특강N윈터특강N\n2027년 고1·고2\n윈터특강N윈터특강N",
+      "class_id": " full-menu-accordion-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "선생님 커리큘럼선생님 커리큘럼\n한국사한국사\n사회탐구사회탐구\n과학탐구과학탐구",
+      "class_id": " full-menu-accordion-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "러셀 기숙학원\n수준별·남녀·수업시스템 특화전문관\n최상위권 전문관\n최상위권 전문관\n최상위권 전문관",
+      "class_id": " academy-section"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "러셀 기숙학원\n수준별·남녀·수업시스템 특화전문관",
+      "class_id": " section-head"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "최상위권 수준별 맞춤 단과·바른공부 자습전용관·재수종합반·내신전문관\n러셀 강남단과·바자관\n러셀 강남단과·바자관\n단과·바자관\n단과·바자관",
+      "class_id": " academy-section"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "최상위권 수준별 맞춤 단과·바른공부 자습전용관·재수종합반·내신전문관",
+      "class_id": " section-head"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "수원 메가스터디학원\n수원 메가스터디학원\n수원 메가스터디학원\n수원 메가스터디학원",
+      "class_id": " academy-section is-fixed"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "OMEGA&전대실모2027수능 적중 문항\n러셀 대치학원학원 문자 알리미서비스 등록\n현 고22028 첫 수능학부모 입시교실\n재원생 무료 제공2027 정시합격예측 서비스",
+      "class_id": " right-ss-banner swiper"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "전 학년 마감\n고3·고2·고1\n변화하는 입시,\r\n시작이 결과를 정합니다\n01. 02(토) 개강\n최상위권 수준별 맞춤 단과\r\n& 메가스터디 수능 강사진",
+      "class_id": " swiper-container all-main-banner"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "N수 성공전략 통합 설명회\n메가스터디 강사학교 설명회\n윈터스쿨 만족도 조사",
+      "class_id": " ss-banner-wrap ss-banner-temp"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "N수 성공전략 통합 설명회\n메가스터디 강사학교 설명회\n윈터스쿨 만족도 조사",
+      "class_id": " ss-banner"
+    },
+    {
+      "classified_type": "teachers",
+      "title": "선생님",
+      "body": "관리프로그램\n관리프로그램\n김연호N신규\n관리프로그램\n관리프로그램",
+      "class_id": " main-teacher-wrap main-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "관리프로그램\n관리프로그램\n김연호N신규\n관리프로그램\n관리프로그램",
+      "class_id": " main-teacher"
+    },
+    {
+      "classified_type": "programs",
+      "title": "공지사항",
+      "body": "[현 고2] 2027 러셀 대치 학습전략 설명회 (12/11 19시)2026. 11. 27(금)\n[현 고2] 2027 러셀 대치 학습전략 설명회 (12/11 19시)\n2026. 11. 27(금)\n[러셀대치] 1월 단과 및 바자관 등록 안내2026. 11. 16(월)\n[러셀대치] 1월 단과 및 바자관 등록 안내",
+      "class_id": " main-notice-wrap main-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "설명회·공개특강",
+      "body": "2027 러셀 대치 학습전략 설명회 : 현 고2\n정시지원전략 설명회",
+      "class_id": " main-slecture-wrap main-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "학습콘텐츠",
+      "body": "",
+      "class_id": " main-lcontent-wrap"
+    },
+    {
+      "classified_type": "results",
+      "title": "성공수기",
+      "body": "",
+      "class_id": " main-review-wrap main-content"
+    },
+    {
+      "classified_type": "teachers",
+      "title": "스튜디오 러셀",
+      "body": "슬기로운 러셀인의 시간최현주 선생님\n2026. 10. 15(목)\n슬기로운 러셀인의 시간김희창 선생님\n2026. 10. 01(목)\n슬기로운 러셀인의 시간장미리 선생님",
+      "class_id": " main-studio-wrap main-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "성적분석리포트 · 해설강의\n자세히 보기",
+      "class_id": "bottom_fix_CD0001 bottom-fixed-banner"
+    }
+  ]
+}

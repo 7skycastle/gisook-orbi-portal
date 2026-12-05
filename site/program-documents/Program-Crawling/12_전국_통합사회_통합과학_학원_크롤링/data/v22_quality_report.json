@@ -1,0 +1,63 @@
+{
+ "total": 11354,
+ "dropped": {
+  "비입시·비중고등 필터": 2723
+ },
+ "matched_both": 137,
+ "gangmom_only": 9432,
+ "neis_only": 1785,
+ "with_gangmom_description": 46,
+ "with_manage_excerpt": 24,
+ "with_capacity_neis": 1922,
+ "with_lineup": 18,
+ "with_phone": 1144,
+ "with_hours": 45,
+ "with_tuition": 31,
+ "with_official_url": 1922,
+ "unique_card1_text": 73,
+ "unique_card2_text": 2830,
+ "top_duplicate_card1": [
+  [
+   "학원 · 고1·고2·고3 통과+통사 개설",
+   4304
+  ],
+  [
+   "학원 · 고1·고2·고3 통합사회 개설",
+   2085
+  ],
+  [
+   "학원 · 고1·고2·고3 통합과학 개설",
+   1988
+  ],
+  [
+   "교육청 등록 학원 · 통합과학 개설",
+   1171
+  ],
+  [
+   "교습소 · 고1·고2·고3 통과+통사 개설",
+   725
+  ]
+ ],
+ "top_duplicate_card2": [
+  [
+   "교육청 인가정원 25명(동시 9명)",
+   121
+  ],
+  [
+   "강남엄마 조회 200회",
+   80
+  ],
+  [
+   "강남엄마 조회 195회",
+   79
+  ],
+  [
+   "강남엄마 조회 188회",
+   77
+  ],
+  [
+   "강남엄마 조회 194회",
+   76
+  ]
+ ]
+}

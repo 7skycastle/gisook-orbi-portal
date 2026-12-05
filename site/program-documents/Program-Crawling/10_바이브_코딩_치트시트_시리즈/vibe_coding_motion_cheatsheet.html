@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>바이브 코딩 모션 & 인터랙션 필수 용어 24 치트시트 | 시즌 2 완결판</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard / Noto Sans KR 폰트 -->
+  <link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+  <!-- Lucide 아이콘 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3267FF',           // 메인 로열 블루
+            'primary-hover': '#2554DB',
+            'primary-soft': '#EEF4FF',     // 연한 블루 배경
+            accent: '#7C3AED',            // 포인트 퍼플
+            'accent-soft': '#F7F2FF',      // 포인트 소프트 배경
+            'app-bg': '#F5F8FF',
+            surface: '#FFFFFF',           // 순백색 카드
+            'surface-soft': '#F8FAFF',     // 미니 그래픽 박스 배경
+            line: '#E2E8F0',              // 깔끔한 경계선
+            'text-main': '#0F172A',       // 딥 슬레이트 블랙
+            'text-body': '#334155',       // 본문 텍스트
+            'text-sub': '#64748B',        // 보조 텍스트
+            success: '#059669',
+            'success-soft': '#ECFDF5',
+            warning: '#D97706',
+            'warning-soft': '#FFFBEB',
+            danger: '#E11D48',
+            'danger-soft': '#FFF1F2',
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -4px rgba(50, 103, 255, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'card-hover': '0 20px 35px -4px rgba(50, 103, 255, 0.14), 0 6px 14px -2px rgba(15, 23, 42, 0.08)',
+            sticky: '0 12px 28px rgba(50, 103, 255, 0.09)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 40%, #F6F2FF 100%);
+      background-attachment: fixed;
+      font-family: 'Pretendard', sans-serif;
+      color: #0F172A;
+      min-height: 100vh;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* =================================================== */
+    /* 24개 라이브 루프 모션 애니메이션 CSS               */
+    /* =================================================== */
+
+    /* 1. Fade */
+    @keyframes animFadeLoop {
+      0%, 15% { opacity: 0; transform: scale(0.96); }
+      35%, 75% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.96); }
+    }
+    .anim-fade { animation: animFadeLoop 3.2s infinite ease-in-out; }
+
+    /* 2. Slide */
+    @keyframes animSlideLoop {
+      0%, 15% { transform: translateY(40px); opacity: 0; }
+      35%, 75% { transform: translateY(0); opacity: 1; }
+      90%, 100% { transform: translateY(-40px); opacity: 0; }
+    }
+    .anim-slide { animation: animSlideLoop 3.6s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* 3. Scale */
+    @keyframes animScalePop {
+      0%, 20% { transform: scale(0); opacity: 0; }
+      40% { transform: scale(1.22); opacity: 1; }
+      50% { transform: scale(0.95); }
+      60%, 80% { transform: scale(1); opacity: 1; }
+      95%, 100% { transform: scale(0); opacity: 0; }
+    }
+    .anim-scale-pop { animation: animScalePop 3.4s infinite cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    /* 4. Easing */
+    @keyframes animLinearBar {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(110px); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes animEaseOutBar {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(110px); }
+      100% { transform: translateX(0); }
+    }
+    .anim-linear { animation: animLinearBar 2.6s infinite linear; }
+    .anim-ease-out { animation: animEaseOutBar 2.6s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* 5. Spring */
+    @keyframes animSpringOvershoot {
+      0%, 15% { transform: translateY(35px) scaleY(0.7); opacity: 0; }
+      35% { transform: translateY(-12px) scaleY(1.15); opacity: 1; }
+      48% { transform: translateY(6px) scaleY(0.95); }
+      60% { transform: translateY(-2px) scaleY(1.02); }
+      70%, 85% { transform: translateY(0) scaleY(1); opacity: 1; }
+      95%, 100% { transform: translateY(35px); opacity: 0; }
+    }
+    .anim-spring { animation: animSpringOvershoot 3.8s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+    /* 6. Bounce */
+    @keyframes animBounceFloor {
+      0%, 15% { transform: translateY(-40px); animation-timing-function: ease-in; opacity: 0; }
+      25% { transform: translateY(0); animation-timing-function: ease-out; opacity: 1; }
+      40% { transform: translateY(-22px); animation-timing-function: ease-in; }
+      55% { transform: translateY(0); animation-timing-function: ease-out; }
+      68% { transform: translateY(-8px); animation-timing-function: ease-in; }
+      78%, 88% { transform: translateY(0); }
+      98%, 100% { transform: translateY(-40px); opacity: 0; }
+    }
+    .anim-bounce { animation: animBounceFloor 3.5s infinite; }
+
+    /* 7. Duration · Delay */
+    @keyframes animStaggerCard {
+      0%, 20% { transform: translateY(20px); opacity: 0; }
+      35%, 80% { transform: translateY(0); opacity: 1; }
+      95%, 100% { transform: translateY(20px); opacity: 0; }
+    }
+    .anim-delay-1 { animation: animStaggerCard 3.6s infinite ease-out 0s; }
+    .anim-delay-2 { animation: animStaggerCard 3.6s infinite ease-out 0.18s; }
+    .anim-delay-3 { animation: animStaggerCard 3.6s infinite ease-out 0.36s; }
+
+    /* 8. Loop */
+    @keyframes animPulseRing {
+      0% { transform: scale(0.85); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.2; }
+      100% { transform: scale(0.85); opacity: 1; }
+    }
+    .anim-loop-pulse { animation: animPulseRing 2.2s infinite ease-in-out; }
+
+    /* 9. Typewriter */
+    @keyframes animTypewriterCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .anim-caret { animation: animTypewriterCaret 0.8s infinite; }
+
+    /* 11. Split Text */
+    @keyframes animSplitChar {
+      0%, 15% { transform: translateY(110%); opacity: 0; }
+      35%, 80% { transform: translateY(0); opacity: 1; }
+      95%, 100% { transform: translateY(-110%); opacity: 0; }
+    }
+    .anim-split-1 { animation: animSplitChar 4s infinite cubic-bezier(0.16, 1, 0.3, 1) 0s; }
+    .anim-split-2 { animation: animSplitChar 4s infinite cubic-bezier(0.16, 1, 0.3, 1) 0.1s; }
+    .anim-split-3 { animation: animSplitChar 4s infinite cubic-bezier(0.16, 1, 0.3, 1) 0.2s; }
+    .anim-split-4 { animation: animSplitChar 4s infinite cubic-bezier(0.16, 1, 0.3, 1) 0.3s; }
+    .anim-split-5 { animation: animSplitChar 4s infinite cubic-bezier(0.16, 1, 0.3, 1) 0.4s; }
+
+    /* 13. Line Drawing */
+    @keyframes animSvgDraw {
+      0%, 15% { stroke-dashoffset: 240; opacity: 0; }
+      20% { opacity: 1; }
+      60%, 80% { stroke-dashoffset: 0; opacity: 1; }
+      95%, 100% { stroke-dashoffset: 240; opacity: 0; }
+    }
+    .anim-line-draw {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: animSvgDraw 4s infinite ease-in-out;
+    }
+
+    /* 14. Morphing */
+    @keyframes animMorphBarTop {
+      0%, 25% { transform: translateY(-7px) rotate(0deg); }
+      45%, 75% { transform: translateY(0) rotate(45deg); }
+      95%, 100% { transform: translateY(-7px) rotate(0deg); }
+    }
+    @keyframes animMorphBarMid {
+      0%, 25% { opacity: 1; transform: scaleX(1); }
+      45%, 75% { opacity: 0; transform: scaleX(0); }
+      95%, 100% { opacity: 1; transform: scaleX(1); }
+    }
+    @keyframes animMorphBarBot {
+      0%, 25% { transform: translateY(7px) rotate(0deg); }
+      45%, 75% { transform: translateY(0) rotate(-45deg); }
+      95%, 100% { transform: translateY(7px) rotate(0deg); }
+    }
+    .anim-morph-top { animation: animMorphBarTop 3.6s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+    .anim-morph-mid { animation: animMorphBarMid 3.6s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+    .anim-morph-bot { animation: animMorphBarBot 3.6s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* 15. Marquee */
+    @keyframes animMarqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .anim-marquee-track {
+      display: flex;
+      width: 200%;
+      animation: animMarqueeScroll 7s infinite linear;
+    }
+    .anim-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 16. Motion Path */
+    @keyframes animMotionFly {
+      0% { transform: translate(10px, 35px) scale(0.8); opacity: 0; }
+      15% { opacity: 1; }
+      50% { transform: translate(65px, -8px) scale(1.1) rotate(15deg); }
+      80%, 90% { transform: translate(120px, 30px) scale(0.6) rotate(35deg); opacity: 1; }
+      100% { transform: translate(130px, 35px) scale(0); opacity: 0; }
+    }
+    .anim-flight { animation: animMotionFly 3.8s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+
+    /* 17. Page Transition */
+    @keyframes animPageOld {
+      0%, 25% { transform: translateX(0); opacity: 1; }
+      40%, 80% { transform: translateX(-100%); opacity: 0.3; }
+      95%, 100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes animPageNew {
+      0%, 25% { transform: translateX(100%); opacity: 0; }
+      40%, 80% { transform: translateX(0); opacity: 1; }
+      95%, 100% { transform: translateX(100%); opacity: 0; }
+    }
+    .anim-page-old { animation: animPageOld 4.5s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+    .anim-page-new { animation: animPageNew 4.5s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* 18. Shared Element */
+    @keyframes animSharedHero {
+      0%, 25% { width: 44px; height: 32px; border-radius: 8px; transform: translate(15px, 15px); }
+      45%, 80% { width: 140px; height: 75px; border-radius: 14px; transform: translate(0, 0); }
+      95%, 100% { width: 44px; height: 32px; border-radius: 8px; transform: translate(15px, 15px); }
+    }
+    .anim-shared-box { animation: animSharedHero 4.5s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* 19. Pin & Scrollytelling */
+    @keyframes animPinSlide {
+      0%, 25% { opacity: 1; transform: scale(1); }
+      33%, 58% { opacity: 0; transform: scale(0.9); }
+      66%, 91% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes animPinSlide2 {
+      0%, 25% { opacity: 0; transform: scale(0.9); }
+      33%, 58% { opacity: 1; transform: scale(1); }
+      66%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+    @keyframes animPinSlide3 {
+      0%, 58% { opacity: 0; transform: scale(0.9); }
+      66%, 91% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.9); }
+    }
+    .anim-pin-1 { animation: animPinSlide 6s infinite ease-in-out; }
+    .anim-pin-2 { animation: animPinSlide2 6s infinite ease-in-out; }
+    .anim-pin-3 { animation: animPinSlide3 6s infinite ease-in-out; }
+
+    /* 20. Horizontal Scroll */
+    @keyframes animHScrollTrack {
+      0%, 20% { transform: translateX(0); }
+      35%, 55% { transform: translateX(-48px); }
+      70%, 90% { transform: translateX(-96px); }
+      100% { transform: translateX(0); }
+    }
+    .anim-h-scroll { animation: animHScrollTrack 5s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+
+    /* 21. Magnetic Button */
+    @keyframes animCursorMagnet {
+      0%, 15% { transform: translate(0, 0); }
+      35%, 65% { transform: translate(18px, 10px); }
+      85%, 100% { transform: translate(0, 0); }
+    }
+    @keyframes animBtnAttract {
+      0%, 15% { transform: translate(0, 0); box-shadow: 0 2px 4px rgba(50, 103, 255, 0.1); }
+      35%, 65% { transform: translate(12px, 6px); box-shadow: 0 10px 20px rgba(50, 103, 255, 0.3); }
+      85%, 100% { transform: translate(0, 0); box-shadow: 0 2px 4px rgba(50, 103, 255, 0.1); }
+    }
+    .anim-magnet-cursor { animation: animCursorMagnet 3.6s infinite ease-in-out; }
+    .anim-magnet-btn { animation: animBtnAttract 3.6s infinite ease-in-out; }
+
+    /* 22. Custom Cursor */
+    @keyframes animCursorTrail {
+      0%, 100% { transform: translate(20px, 15px); }
+      25% { transform: translate(95px, 25px); }
+      50% { transform: translate(110px, 48px); }
+      75% { transform: translate(35px, 50px); }
+    }
+    @keyframes animCursorDot {
+      0%, 100% { transform: translate(20px, 15px); }
+      25% { transform: translate(95px, 25px); }
+      50% { transform: translate(110px, 48px); }
+      75% { transform: translate(35px, 50px); }
+    }
+    .anim-cursor-ring { animation: animCursorTrail 4.5s infinite ease-out; }
+    .anim-cursor-dot { animation: animCursorDot 4.5s infinite linear; }
+
+    /* 23. 3D Tilt */
+    @keyframes anim3DTiltLoop {
+      0%, 100% { transform: perspective(300px) rotateX(0deg) rotateY(0deg); }
+      25% { transform: perspective(300px) rotateX(12deg) rotateY(-14deg); }
+      50% { transform: perspective(300px) rotateX(-10deg) rotateY(15deg); }
+      75% { transform: perspective(300px) rotateX(14deg) rotateY(12deg); }
+    }
+    .anim-tilt-card { animation: anim3DTiltLoop 5s infinite ease-in-out; transform-style: preserve-3d; }
+
+    /* 24. Confetti Fall */
+    @keyframes animConfettiFloat {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(65px) rotate(420deg); opacity: 0; }
+    }
+    .anim-confetti-1 { animation: animConfettiFloat 2.6s infinite linear 0s; }
+    .anim-confetti-2 { animation: animConfettiFloat 2.4s infinite linear 0.4s; }
+    .anim-confetti-3 { animation: animConfettiFloat 2.8s infinite linear 0.8s; }
+    .anim-confetti-4 { animation: animConfettiFloat 2.5s infinite linear 1.2s; }
+
+    /* 카드 하이라이트 효과 */
+    .card-highlight-active {
+      outline: 3px solid #3267FF !important;
+      box-shadow: 0 0 30px rgba(50, 103, 255, 0.35) !important;
+      transform: translateY(-6px) scale(1.02);
+      transition: all 0.3s ease;
+    }
+    .term-card {
+      scroll-margin-top: 280px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (max-width: 1024px) {
+      .term-card {
+        scroll-margin-top: 340px;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-primary-soft selection:text-primary">
+
+  <!-- ======================================================== -->
+  <!-- 1. 고정 헤더 (K-Study 화이트 & 블루 네비게이션)            -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-line shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- 좌측: 브랜드 로고 및 타이틀 -->
+        <div class="flex items-center justify-between w-full sm:w-auto">
+          <div class="flex items-center gap-3"><a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition mr-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>시즌 허브</a>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-black text-white text-base shadow-md shadow-primary/25">
+              M
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg font-black tracking-tight text-text-main">
+                  바이브 코딩 모션 필수 용어 24
+                </h1>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-accent-soft text-accent font-bold border border-accent/20">
+                  시즌 2 완결판
+                </span>
+              </div>
+              <p class="text-xs text-text-sub hidden sm:block">유튜브 '코드깎는노인' 2탄 실시간 라이브 인터랙티브 치트시트</p>
+            </div>
+          </div>
+          <a class="sm:hidden text-xs flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200" href="https://youtu.be/r7iS0Gw3Jq4" rel="noopener noreferrer" target="_blank">
+            <i class="w-3.5 h-3.5" data-lucide="play-circle"></i> 원본
+          </a>
+        </div>
+
+        <!-- 우측: 24가지 모션 용어 드롭다운 & 실시간 검색 & 유튜브 링크 -->
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <div class="relative w-full sm:w-72">
+            <select class="w-full bg-surface-soft border border-line rounded-xl px-3.5 py-2 text-xs font-bold text-primary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer shadow-sm transition" id="termSelectDropdown" onchange="onSelectTermFromDropdown(this.value)">
+              <option value="">⚡ 24가지 모션 용어 선택 바로가기...</option>
+              <optgroup label="1부: 움직임의 기본 (8가지)">
+                <option value="1">1. Fade (페이드)</option>
+                <option value="2">2. Slide (슬라이드)</option>
+                <option value="3">3. Scale (스케일 / 팝)</option>
+                <option value="4">4. Easing (이징 / 가감속)</option>
+                <option value="5">5. Spring (스프링 / 탄성)</option>
+                <option value="6">6. Bounce (바운스 / 바닥 튕김)</option>
+                <option value="7">7. Duration · Delay (듀레이션 & 딜레이)</option>
+                <option value="8">8. Loop (루프 / 무한 반복)</option>
+              </optgroup>
+              <optgroup label="2부: 글자와 그림 (8가지)">
+                <option value="9">9. Typewriter (타자기 효과)</option>
+                <option value="10">10. Text Scramble (텍스트 스크램블)</option>
+                <option value="11">11. Split Text (스플릿 텍스트)</option>
+                <option value="12">12. Count-up (카운트업)</option>
+                <option value="13">13. Line Drawing (라인 드로잉)</option>
+                <option value="14">14. Morphing (모핑 / 형태 변형)</option>
+                <option value="15">15. Marquee (마키 / 롤링 배너)</option>
+                <option value="16">16. Motion Path (모션 패스 / 곡선 비행)</option>
+              </optgroup>
+              <optgroup label="3부: 화면과 마우스 (8가지)">
+                <option value="17">17. Page Transition (페이지 트랜지션)</option>
+                <option value="18">18. Shared Element Transition (공유 요소)</option>
+                <option value="19">19. Pin · Scrollytelling (핀 & 스크롤리텔링)</option>
+                <option value="20">20. Horizontal Scroll (가로 스크롤)</option>
+                <option value="21">21. Magnetic Button (마그네틱 버튼)</option>
+                <option value="22">22. Custom Cursor (커스텀 커서)</option>
+                <option value="23">23. 3D Tilt (3D 틸트)</option>
+                <option value="24">24. Confetti (콘페티 / 축하 꽃가루)</option>
+              </optgroup>
+            </select>
+          </div>
+          <!-- 실시간 검색창 -->
+          <div class="relative hidden md:block w-48">
+            <i class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-sub" data-lucide="search"></i>
+            <input class="w-full bg-surface-soft border border-line rounded-xl pl-9 pr-3 py-2 text-xs text-text-main placeholder-text-sub focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" id="searchInput" oninput="handleSearch(this.value)" placeholder="모션 용어 검색..." type="text"/>
+          </div>
+          <!-- 원본 영상 링크 -->
+          <a class="hidden sm:flex text-xs items-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 font-bold transition shrink-0" href="https://youtu.be/r7iS0Gw3Jq4" rel="noopener noreferrer" target="_blank">
+            <i class="w-4 h-4" data-lucide="play-circle"></i> 원본 2탄 영상
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 2. 스크롤해도 항상 고정되는 [상세 브리핑 & 프롬프트 복사 카드] -->
+  <!-- ======================================================== -->
+  <aside class="sticky top-[65px] z-40 px-3 lg:px-8 py-2 transition-all duration-300" id="stickyDetailBar">
+    <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md border border-primary/25 rounded-2xl p-3.5 md:p-4 shadow-sticky relative overflow-hidden transition-all duration-200" id="briefingCardContainer">
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-3 lg:gap-5">
+        <!-- 왼쪽 상세 정보 -->
+        <div class="space-y-1.5 flex-1 min-w-0 w-full">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-primary-soft text-primary border border-primary/20" id="detailBadgeCat">
+                1부: 움직임의 기본
+              </span>
+              <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1" id="detailTimestamp">
+                <i class="w-3.5 h-3.5 text-red-500" data-lucide="clock"></i> 영상 01:32
+              </span>
+              <a class="text-xs text-red-600 hover:underline font-bold flex items-center gap-1" href="https://youtu.be/r7iS0Gw3Jq4?t=92" id="detailVideoLink" target="_blank">
+                [해당 구간 재생 <i class="w-3 h-3" data-lucide="external-link"></i>]
+              </a>
+              <span class="hidden sm:inline-flex text-[11px] text-text-sub bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                ✨ 아래 카드를 클릭하면 내용이 즉시 바뀝니다
+              </span>
+            </div>
+            <!-- 접기/펼치기 버튼 -->
+            <button class="text-xs text-text-sub hover:text-primary font-bold flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-surface-soft border border-line transition" id="btnToggleBriefing" onclick="toggleBriefingHeight()">
+              <span id="toggleBriefingText">간략히 보기</span>
+              <i class="w-3.5 h-3.5 transition-transform duration-200" data-lucide="chevron-up" id="toggleBriefingIcon"></i>
+            </button>
+          </div>
+
+          <!-- 용어 한글 및 영문명 -->
+          <div class="flex items-baseline gap-2 flex-wrap pt-0.5">
+            <h2 class="text-lg md:text-xl font-black text-text-main" id="detailTitleKo">
+              페이드
+            </h2>
+            <span class="text-xs md:text-sm font-bold text-primary font-mono" id="detailTitleEn">
+              (Fade In / Fade Out)
+            </span>
+          </div>
+
+          <!-- [1] 핵심 역할 한 줄 요약 -->
+          <p class="text-xs md:text-sm font-bold text-text-main leading-snug" id="detailSummary">
+            투명했던 요소가 스르륵 진해지며 나타나거나 사라지는 가장 기본적이고 튀지 않는 움직임
+          </p>
+
+          <!-- 펼침 상세 영역 -->
+          <div class="space-y-1.5 transition-all duration-200" id="briefingExpandableArea">
+            <p class="text-xs text-text-body leading-relaxed line-clamp-2 md:line-clamp-none" id="detailDescription">
+              불투명도(Opacity)를 0에서 1로(Fade In), 또는 1에서 0으로(Fade Out) 부드럽게 전환하는 효과입니다. 어디에 써도 자연스럽고 눈에 피로를 주지 않아 모달 배경, 툴팁, 탭 전환 등에 필수적으로 쓰입니다.
+            </p>
+            <!-- 필수 구성 요소 칩 -->
+            <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+              <span class="text-[11px] font-black text-text-sub flex items-center gap-1 shrink-0">
+                <i class="w-3 h-3 text-primary" data-lucide="layers"></i> 필수 요소:
+              </span>
+              <div class="flex flex-wrap gap-1" id="detailElementsContainer">
+                <!-- JS로 칩 주입 -->
+              </div>
+            </div>
+            <!-- 바이브 코딩 팁 -->
+            <div class="bg-amber-50/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5 flex items-start gap-1.5">
+              <i class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" data-lucide="lightbulb"></i>
+              <div class="text-[11px] md:text-xs text-amber-900 leading-snug">
+                <span class="font-bold text-amber-950">바이브 코딩 팁: </span>
+                <span id="detailTipText">모든 움직임의 기본! 슬라이드나 스케일과 결합해서 쓰면 훨씬 자연스럽습니다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 오른쪽 AI 추천 프롬프트 박스 -->
+        <div class="w-full lg:w-[380px] shrink-0 bg-surface-soft border border-line rounded-xl p-3 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-primary flex items-center gap-1">
+              <i class="w-3.5 h-3.5 text-accent" data-lucide="sparkles"></i> AI 실전 추천 프롬프트
+            </span>
+            <button class="text-[11px] font-bold text-primary hover:text-primary-hover flex items-center gap-1 px-2 py-0.5 rounded bg-primary-soft border border-primary/20 active:scale-95 transition" id="btnCopyPrompt" onclick="copyCurrentPrompt()">
+              <i class="w-3 h-3" data-lucide="copy"></i> 복사하기
+            </button>
+          </div>
+          <p class="text-xs font-mono text-text-body bg-white p-2.5 rounded-lg border border-line/80 leading-relaxed select-all" id="detailPromptBox">
+            "모달이 열릴 때는 뒤 배경이 0.2초 동안 페이드인되고, 닫힐 때는 페이드아웃되게 해줘."
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- 3. 메인 배너 (영상 11:53 황금 공식 & 인트로)             -->
+  <!-- ======================================================== -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 space-y-8">
+    <section class="bg-white border border-line rounded-3xl p-6 sm:p-8 shadow-card relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-4xl space-y-3 relative z-10">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-primary-soft text-primary">
+            <i class="w-3.5 h-3.5 mr-1" data-lucide="sparkles"></i> 영상 11분 53초 핵심 요약
+          </span>
+          <span class="text-xs text-text-sub">"이 뿅은 뭐라고 하지?" 싶을 때 바로 찾는 치트시트</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-text-main leading-tight">
+          AI에게 움직임을 부탁하는 황금 공식: <br class="hidden sm:block"/>
+          <span class="text-primary">[효과 이름]</span> + <span class="text-accent">[속도/이징]</span> + <span class="text-emerald-600">[시작 조건]</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-text-body leading-relaxed">
+          어려운 용어를 많이 쓸 필요 없습니다. "스프링으로(효과) 0.4초 동안 약하게 출렁이며(속도), 카드가 화면에 들어올 때(조건) 시작해줘"처럼 정확한 이름과 조건을 주면 AI가 원하는 인터랙션을 완벽하게 구현합니다.
+          <span class="font-bold text-rose-600">★ 꿀팁: 한 화면의 주인공 움직임은 딱 하나면 충분하며, 모션 감소 설정(@media prefers-reduced-motion)도 함께 챙겨주세요!</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 24개 모션 카드 그리드 컨테이너 (JS 렌더링) -->
+    <div class="space-y-10" id="cardSectionsContainer">
+      <!-- 1부, 2부, 3부 섹션이 동적으로 주입됨 -->
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-line bg-white py-8 px-6 text-center text-xs text-text-sub mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>바이브 코딩 모션 & 인터랙션 24 치트시트 &copy; 2026</span>
+      <div class="flex items-center gap-3">
+        <a class="text-primary font-bold hover:underline flex items-center gap-1" href="https://youtu.be/r7iS0Gw3Jq4" target="_blank">
+          <i class="w-3.5 h-3.5" data-lucide="youtube"></i> 유튜브 '코드깎는노인' 2탄 영상 보기
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- JavaScript 데이터 및 인터랙션 로직                       -->
+  <!-- ======================================================== -->
+  <script>
+    // 24가지 모션 데이터 전체 정의
+    const motionTerms = [
+      // 1부 움직임의 기본 (8가지)
+      {
+        id: 1,
+        part: "1부: 움직임의 기본",
+        ko: "페이드",
+        en: "Fade (Fade In / Fade Out)",
+        timestamp: "01:32",
+        videoSec: 92,
+        summary: "투명했던 요소가 스르륵 진해지며 나타나거나 사라지는 가장 기본적이고 튀지 않는 움직임",
+        desc: "불투명도(Opacity)를 0에서 1로(Fade In), 또는 1에서 0으로(Fade Out) 부드럽게 전환하는 효과입니다. 어디에 써도 자연스럽고 눈에 피로를 주지 않아 모달 배경, 툴팁, 탭 전환 등에 필수적으로 쓰입니다.",
+        elements: ["Opacity 0 ➔ 1", "Fade In/Out", "배경 딤(Dim)", "0.2s 듀레이션"],
+        tip: "모든 움직임의 기본! 슬라이드나 스케일과 결합해서 쓰면 어색함이 사라집니다.",
+        prompt: '"모달이 열릴 때는 뒤 배경이 0.2초 동안 페이드인되고, 닫힐 때는 페이드아웃되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="anim-fade px-5 py-2.5 rounded-xl bg-primary text-white font-black text-xs shadow-md shadow-primary/30 flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-4 h-4"></i> Fade In / Out
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        part: "1부: 움직임의 기본",
+        ko: "슬라이드",
+        en: "Slide (Slide In / Slide Out)",
+        timestamp: "01:59",
+        videoSec: 119,
+        summary: "화면 밖에서 슉 미끄러져 들어오고 나가는 방향성 중심의 모션",
+        desc: "위치 좌표(Transform Translate)를 이동시켜 화면 밖에서 안으로 미끄러져 들어오는 효과입니다. '방향(위/아래/좌/우)'을 명확히 말하는 것이 핵심이며, 실제로는 페이드와 섞어 아래에서 살짝 올라오며 나타나는 조합을 가장 많이 씁니다.",
+        elements: ["방향(위/아래/좌/우)", "Translate Y/X", "페이드 결합", "알림 배너/드로어"],
+        tip: "단순히 슬라이드만 주면 딱딱합니다. 짧은 거리(20px)만 이동시키며 Fade와 섞는 것이 요즘 트렌드입니다.",
+        prompt: '"알림 배너가 화면 위쪽에서 슬라이드 다운으로 내려오고, 3초 뒤에 다시 올라가게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="anim-slide px-4 py-2 rounded-xl bg-accent text-white font-bold text-xs shadow-md flex items-center gap-1.5">
+              <i data-lucide="arrow-down" class="w-4 h-4"></i> Slide Down
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        part: "1부: 움직임의 기본",
+        ko: "스케일",
+        en: "Scale (Scale Pop / Zoom)",
+        timestamp: "02:23",
+        videoSec: 143,
+        summary: "작게 시작해서 뿅 하고 커지며 나타나거나 톡 튀어나오는 크기 변형 모션",
+        desc: "요소의 크기(Scale)를 조절하는 모션입니다. 살짝 1보다 크게 커졌다가(예: 1.18배) 제자리(1.0배)로 착 돌아오면 톡 튀어나오는 경쾌한 느낌이 나며, 이를 '팝(Pop) 효과'라고도 부릅니다. 장바구니 뱃지, 좋아요 하트, 버튼 클릭에 제격입니다.",
+        elements: ["Scale 0 ➔ 1", "Overshoot (1.18 ➔ 1)", "Transform Origin", "뱃지/아이콘 강조"],
+        tip: "크기가 커질 때 기준점(transform-origin)을 중앙에 둘지, 모서리에 둘지 지정하면 더욱 정교해집니다.",
+        prompt: '"장바구니에 상품을 담으면 숫자 뱃지가 스케일 팝(Scale Pop) 효과로 톡 튀어나오게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="anim-scale-pop w-12 h-12 rounded-full bg-rose-500 text-white font-black text-sm flex items-center justify-center shadow-lg shadow-rose-500/30">
+              +1
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        part: "1부: 움직임의 기본",
+        ko: "이징",
+        en: "Easing (Ease-out / Cubic-bezier)",
+        timestamp: "02:42",
+        videoSec: 162,
+        summary: "일정한 속도가 아니라 빠르게 출발하거나 천천히 멈추는 가속도/감속도 조절 방식",
+        desc: "같은 거리를 같은 시간 동안 움직여도 느낌을 180도 바꾸는 속도 변화 곡선입니다. 처음부터 끝까지 같은 속도(Linear)는 기계 같고 어색합니다. UI에서는 끝에서 부드럽게 멈추는 '이즈 아웃(Ease-out)'을 기본으로 써야 시선이 편안합니다.",
+        elements: ["Ease-out(감속 추천)", "Ease-in(가속)", "Linear(등속)", "Cubic-bezier 곡선"],
+        tip: "특별한 이유가 없다면 들어오는 UI는 무조건 ease-out! 나가는 UI는 빠르게 사라지는 ease-in을 쓰세요.",
+        prompt: '"모든 카드 등장 애니메이션은 0.4초 동안 부드럽게 멈추는 이즈 아웃(ease-out)으로 맞춰줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line p-3 flex flex-col justify-around relative">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono text-text-sub w-14">Linear</span>
+              <div class="w-5 h-5 rounded-md bg-slate-400 anim-linear"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono text-primary font-bold w-14">Ease-out</span>
+              <div class="w-5 h-5 rounded-md bg-primary anim-ease-out"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        part: "1부: 움직임의 기본",
+        ko: "스프링",
+        en: "Spring Physics (Overshoot & Settle)",
+        timestamp: "03:14",
+        videoSec: 194,
+        summary: "목표 지점을 살짝 지나쳤다가 띠용~ 하고 되돌아와 자리를 잡는 현실적인 탄성 모션",
+        desc: "용수철의 물리 법칙을 흉내 낸 움직임입니다. 목표 위치나 크기를 살짝 초과(Overshoot)했다가 되돌아오며 자리잡습니다. 딱딱한 선형 애니메이션과 달리 손에 닿는 듯 쫀득하고 자연스러운 느낌을 줍니다.",
+        elements: ["탄성 계수(Stiffness)", "감쇠(Damping)", "Overshoot 튕김", "물리 기반 모션"],
+        tip: "과하면 멀미가 납니다! 출렁거림(Bounciness)은 1~2회 안에서 0.3~0.5초 이내로 정돈되게 약하게 주세요.",
+        prompt: '"토글 스위치를 켤 때 손잡이가 목표 지점을 살짝 지나쳤다가 부드럽게 되돌아오는 스프링 효과를 줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="anim-spring px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md flex items-center gap-1.5">
+              <i data-lucide="activity" class="w-4 h-4"></i> Spring Elastic
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        part: "1부: 움직임의 기본",
+        ko: "바운스",
+        en: "Bounce (Floor Collision)",
+        timestamp: "03:37",
+        videoSec: 217,
+        summary: "공이 바닥에 떨어져 통통통 튀다가 멈추는 경쾌하고 발랄한 충돌 모션",
+        desc: "스프링이 목표를 지나쳤다 돌아오는 탄성이라면, 바운스는 바닥이나 벽에 부딪혀 튕겨 나오는 충돌입니다. 중력을 받아 떨어졌다가 통통 튀어 멈춥니다. 경고 창 흔들림, 다운로드 완료 아이콘, 캐릭터 움직임 등 눈길을 확 끌어야 할 때 씁니다.",
+        elements: ["중력 가속도", "바닥 충돌", "반발 계수", "주목도 극대화"],
+        tip: "진지한 비즈니스 툴에서는 남발하면 장난스러워 보일 수 있으니 알림 뱃지나 특별한 성공 이벤트에만 포인트로 쓰세요.",
+        prompt: '"다운로드가 완료되면 체크 아이콘이 위에서 뚝 떨어지며 바닥에서 2번 통통 바운스되고 멈추게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-center pb-2 relative overflow-hidden">
+            <div class="anim-bounce w-9 h-9 rounded-full bg-amber-500 text-white font-black text-xs flex items-center justify-center shadow-md">
+              <i data-lucide="check" class="w-5 h-5"></i>
+            </div>
+            <div class="absolute bottom-1 w-24 h-1 bg-slate-300 rounded-full"></div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        part: "1부: 움직임의 기본",
+        ko: "듀레이션 · 딜레이",
+        en: "Duration · Delay (Timing & Stagger)",
+        timestamp: "03:59",
+        videoSec: 239,
+        summary: "애니메이션의 실행 지속 시간(Duration)과 시작 대기 시간(Delay)의 황금 박자",
+        desc: '"빠르게 해줘", "천천히 해줘" 대신 초(s) 단위로 정확히 말해야 합니다. UI 모션의 정석은 0.2초~0.4초(200~400ms)입니다. 딜레이(Delay)는 여러 요소가 순차적으로 등장할 때 0.05~0.1초씩 시차를 주는 스태거(Stagger)에 필수적입니다.',
+        elements: ["0.2s~0.3s (마이크로)", "0.4s (화면 전환)", "0.05s 시차 딜레이", "초 단위 명시"],
+        tip: "0.5초를 넘어가면 사용자는 '로딩이 느리다', '답답하다'고 느낍니다. 0.3초 내외가 가장 쾌적합니다.",
+        prompt: '"카드 3개가 한 번에 나오지 말고, 0.4초 듀레이션으로 0.1초 딜레이씩 시차를 두고 순서대로 등장하게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center gap-2 relative overflow-hidden">
+            <div class="anim-delay-1 px-2.5 py-3 rounded-lg bg-white border border-line text-[10px] font-bold text-text-main shadow-sm">Card 1</div>
+            <div class="anim-delay-2 px-2.5 py-3 rounded-lg bg-white border border-line text-[10px] font-bold text-text-main shadow-sm">Card 2</div>
+            <div class="anim-delay-3 px-2.5 py-3 rounded-lg bg-white border border-line text-[10px] font-bold text-text-main shadow-sm">Card 3</div>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        part: "1부: 움직임의 기본",
+        ko: "루프",
+        en: "Loop (Infinite Repeat)",
+        timestamp: "04:30",
+        videoSec: 270,
+        summary: "멈추지 않고 끝없이 부드럽게 반복되는 배경 및 인디케이터 모션",
+        desc: "사용자의 인터랙션 없이도 계속해서 움직이는 애니메이션입니다. 끊김 없이 시작과 끝이 매끄럽게 이어져야(Seamless) 합니다. 펄스(깜빡임), 은은한 부유(Floating), 로딩 스피너, 배경 그라디언트 흐름 등에 쓰입니다.",
+        elements: ["Infinite Repeat", "Alternate (왕복)", "Seamless 이음새 없음", "시선 집중"],
+        tip: "루프가 화면에 3개 이상이면 시선이 산만해집니다. 화면 전체에서 '주인공' 요소 딱 하나에만 적용하세요.",
+        prompt: '"신규 기능 안내 뱃지가 2초 주기로 천천히 커졌다 작아지는 펄스(Pulse) 루프 애니메이션을 돌려줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="relative flex items-center justify-center">
+              <div class="anim-loop-pulse absolute w-12 h-12 rounded-full bg-emerald-400/40"></div>
+              <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md relative z-10">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 2부 글자와 그림 (8가지)
+      {
+        id: 9,
+        part: "2부: 글자와 그림",
+        ko: "타자기 효과",
+        en: "Typewriter Effect",
+        timestamp: "04:52",
+        videoSec: 292,
+        summary: "글자가 한 글자씩 타닥타닥 타이핑되듯 나타나며 커서가 깜빡이는 효과",
+        desc: "타자기를 치듯 글자가 순차적으로 찍히며, 끝에 깜빡이는 커서(|)가 따라붙습니다. 랜딩페이지 메인 헤드라인에서 서비스를 직관적으로 설명하거나, AI 챗봇이 답변을 실시간으로 작성하는 느낌을 줄 때 가장 널리 쓰입니다.",
+        elements: ["1글자씩 노출", "깜빡이는 캐럿 커서(|)", "타이핑 속도(ms)", "단어 교체 루프"],
+        tip: "타이핑이 너무 느리면 방문자가 글을 다 안 읽고 이탈합니다. 전체 문장이 1.5~2초 내에 완성되도록 속도를 조절하세요.",
+        prompt: '"히어로 섹션 헤드라인 문구가 타자기 치듯 1글자씩 0.05초 간격으로 써지고 커서가 깜빡이게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center px-4 relative overflow-hidden">
+            <div class="font-mono text-xs font-bold text-text-main flex items-center">
+              <span id="demoTypewriterText">바이브 코딩 모션</span>
+              <span class="anim-caret ml-0.5 text-primary font-black">|</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 10,
+        part: "2부: 글자와 그림",
+        ko: "텍스트 스크램블",
+        en: "Text Scramble (Hacker Decrypt)",
+        timestamp: "05:16",
+        videoSec: 316,
+        summary: "무작위 기호와 문자들이 차르륵 섞이다가 하나씩 암호 풀리듯 완성되는 미래지향적 모션",
+        desc: "SF 영화의 해킹 장면이나 암호 해독기처럼, 랜덤한 특수문자(@#$%&*)가 마구 바뀌다가 왼쪽부터 한 글자씩 실제 단어로 고정되는 효과입니다. 테크, 개발자 도구, 웹3 감성의 브랜드에서 강렬한 인상을 남깁니다.",
+        elements: ["랜덤 글자 치환", "순차적 복원", "디코딩 러닝타임", "모노스페이스 폰트"],
+        tip: "가독성이 순간적으로 떨어지므로 긴 본문에는 절대 쓰지 말고, 짧고 굵은 헤드라인이나 브랜드 로고에만 쓰세요.",
+        prompt: '"메인 타이틀에 마우스를 올리면 글자들이 0.8초 동안 무작위 문자로 차르륵 스크램블되다가 단어가 복원되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center px-4 relative overflow-hidden">
+            <div class="font-mono text-xs font-black text-primary bg-primary-soft px-3 py-1.5 rounded-lg border border-primary/20" id="demoScrambleText">
+              $#&gt; ANTIGRAVITY
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 11,
+        part: "2부: 글자와 그림",
+        ko: "스플릿 텍스트",
+        en: "Split Text Reveal (Line/Word)",
+        timestamp: "05:32",
+        videoSec: 332,
+        summary: "문장을 글자나 단어 단위로 쪼개어 아래에서 위로 차르르 솟아오르게 하는 고급 텍스트 모션",
+        desc: "텍스트를 글자(Character), 단어(Word) 단위의 개별 요소로 분리한 뒤, 넘치는 영역을 숨긴 채(overflow: hidden) 마스크 아래에서 위로 차르륵 올려보냅니다. 애플, 나이키 등 글로벌 브랜드 랜딩페이지의 고급스러운 분위기를 연출하는 핵심 기법입니다.",
+        elements: ["단어/글자 쪼개기", "Overflow Hidden 마스크", "Stagger 시차 상승", "럭셔리 타이포"],
+        tip: "통째로 페이드인되는 밋밋한 텍스트를 단숨에 럭셔리한 웹사이트처럼 보이게 만드는 마법의 단어입니다!",
+        prompt: '"메인 제목을 단어 단위로 쪼개서(Split Text), 마스크 아래에서 위로 0.1초 시차를 두고 스르륵 올라오게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center gap-1 overflow-hidden">
+            <span class="overflow-hidden inline-block"><span class="inline-block text-xs font-black text-text-main anim-split-1">미래를</span></span>
+            <span class="overflow-hidden inline-block"><span class="inline-block text-xs font-black text-primary anim-split-2">바꾸는</span></span>
+            <span class="overflow-hidden inline-block"><span class="inline-block text-xs font-black text-accent anim-split-3">코드의</span></span>
+            <span class="overflow-hidden inline-block"><span class="inline-block text-xs font-black text-text-main anim-split-4">움직임</span></span>
+          </div>
+        `
+      },
+      {
+        id: 12,
+        part: "2부: 글자와 그림",
+        ko: "카운트업",
+        en: "Count-up Animation",
+        timestamp: "05:51",
+        videoSec: 351,
+        summary: "0에서 시작해 목표 숫자까지 차르륵 빠르게 올라가며 멈추는 통계 숫자 모션",
+        desc: "누적 사용자 수, 총 거래액, 평점 등 신뢰도를 주는 주요 수치 데이터를 0부터 목표값까지 역동적으로 올라가게 만드는 효과입니다. 끝으로 갈수록 속도가 부드럽게 감속(Ease-out)되어야 전문적인 금융/SaaS 대시보드 느낌이 납니다.",
+        elements: ["시작값 ➔ 목표값", "Ease-out 감속", "숫자 포맷(콤마/%)", "스크롤 트리거"],
+        tip: "페이지 열리자마자 보이지도 않는 곳에서 카운트업이 끝나면 안 됩니다! 반드시 화면에 들어올 때 시작하게 하세요.",
+        prompt: '"통계 섹션의 숫자(99.9%, 150,000명)가 스크롤되어 화면에 보일 때 2초 동안 0에서 차르륵 카운트업되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center relative overflow-hidden">
+            <span class="text-[10px] font-bold text-text-sub">만족도 지수</span>
+            <span class="text-xl font-black text-primary font-mono" id="demoCountupNumber">99.8%</span>
+          </div>
+        `
+      },
+      {
+        id: 13,
+        part: "2부: 글자와 그림",
+        ko: "라인 드로잉",
+        en: "Line Drawing (SVG Stroke)",
+        timestamp: "06:11",
+        videoSec: 371,
+        summary: "보이지 않던 선이나 아이콘 테두리가 보이지 않는 펜으로 그리듯 쓱쓱 그려지는 효과",
+        desc: "SVG 벡터 경로의 stroke-dasharray와 stroke-dashoffset 속성을 제어하여, 투명했던 선이 손으로 직접 그리는 것처럼 점진적으로 이어지며 완성되는 모션입니다. 로고 시그니처, 서명, 꺾은선 차트에 탁월합니다.",
+        elements: ["SVG Vector Path", "Stroke Dashoffset", "선 그리기 애니메이션", "차트/로고 완성"],
+        tip: "비트맵 이미지(PNG/JPG)는 안 됩니다! 반드시 일러스트레이터나 피그마에서 추출한 SVG 벡터 코드여야 가능합니다.",
+        prompt: '"로고 아이콘과 꺾은선 차트가 화면에 나타날 때 펜으로 그리듯 1.2초 동안 라인 드로잉(Line Drawing)되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <svg class="w-32 h-14" viewBox="0 0 120 50">
+              <path class="anim-line-draw" fill="none" stroke="#3267FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M 10,40 L 35,20 L 60,32 L 85,12 L 110,25" />
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 14,
+        part: "2부: 글자와 그림",
+        ko: "모핑",
+        en: "Shape Morphing (SVG Path Morph)",
+        timestamp: "06:28",
+        videoSec: 388,
+        summary: "하나의 모양이나 아이콘이 끊김 없이 다른 모양으로 스르륵 형태를 바꾸는 변신 효과",
+        desc: "끊어지거나 교체되는 느낌 없이, 원래 도형의 점들이 부드럽게 이동하여 완전히 새로운 도형으로 변신하는 모션입니다. 가장 대표적인 예가 모바일 메뉴의 삼선(햄버거) 버튼이 누르면 'X' 닫기 버튼으로 교차 변신하는 모션입니다.",
+        elements: ["SVG Path Interpolation", "동일 제어점", "자연스러운 변형", "버튼 상태 전이"],
+        tip: "단순 회전보다 앱의 완성도가 훨씬 높아 보이며, 유저에게 현재 상태의 변화를 직관적으로 전달합니다.",
+        prompt: '"햄버거 메뉴 아이콘을 클릭하면 세 줄이 회전하면서 스르륵 \'X\' 닫기 아이콘으로 모핑(Morphing)되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="w-8 h-8 flex flex-col justify-center items-center relative">
+              <div class="anim-morph-top w-6 h-0.5 bg-text-main rounded-full absolute"></div>
+              <div class="anim-morph-mid w-6 h-0.5 bg-text-main rounded-full absolute"></div>
+              <div class="anim-morph-bot w-6 h-0.5 bg-text-main rounded-full absolute"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 15,
+        part: "2부: 글자와 그림",
+        ko: "마키",
+        en: "Marquee (Infinite Ticker)",
+        timestamp: "06:48",
+        videoSec: 408,
+        summary: "브랜드 로고나 텍스트 문구가 띠처럼 옆으로 끝없이 줄줄 흘러가는 무한 티커",
+        desc: "전광판 티커처럼 콘텐츠가 한쪽 방향(주로 좌측)으로 멈춤 없이 무한히 횡스크롤되는 효과입니다. 주요 파트너사/고객사 로고 나열, 공지사항 롤링에 필수적으로 쓰입니다. 마우스를 올리면 멈추는(Pause on hover) 센스가 중요합니다.",
+        elements: ["무한 횡이동", "Seamless Loop", "Pause on hover", "파트너 로고 티커"],
+        tip: "흘러가는 속도가 너무 빠르면 로고를 인지할 수 없습니다. 30~45초 동안 한 바퀴를 돌 정도로 느긋하게 흐르게 하세요.",
+        prompt: '"고객사 로고 10개가 좌측으로 끊김 없이 천천히 흘러가는 무한 마키(Marquee)를 만들고, 호버하면 멈추게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center overflow-hidden relative">
+            <div class="anim-marquee-track flex items-center gap-4 text-[11px] font-black text-text-sub whitespace-nowrap">
+              <span class="px-3 py-1 bg-white rounded-lg border border-line">GOOGLE</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-line">ANTHROPIC</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-line">OPENAI</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-line">ANTIGRAVITY</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-line">GOOGLE</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-line">ANTHROPIC</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-line">OPENAI</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-line">ANTIGRAVITY</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 16,
+        part: "2부: 글자와 그림",
+        ko: "모션 패스",
+        en: "Motion Path (Curve Flight)",
+        timestamp: "07:08",
+        videoSec: 428,
+        summary: "직선이 아니라 미리 그려둔 부드러운 곡선 길을 따라 슝 날아가는 궤적 모션",
+        desc: "단순한 가로/세로 직선 이동이 아니라, 곡선(Bezier Path)을 따라 요소가 날아가는 애니메이션입니다. 쇼핑몰에서 상품을 '장바구니 담기' 눌렀을 때 상품 썸네일이 포물선을 그리며 우측 상단 장바구니 아이콘 속으로 쏙 들어가는 효과가 대표적입니다.",
+        elements: ["곡선 궤적(Offset-path)", "Auto-rotate 회전", "포물선 비행", "장바구니 쏙"],
+        tip: "어디로 상품이 들어갔는지 사용자가 시각적으로 직관적으로 이해하게 만드는 인터랙션 UX의 정수입니다.",
+        prompt: '"구매하기를 누르면 상품 이미지가 부드러운 곡선 모션 패스(Motion Path)를 그리며 장바구니 아이콘으로 날아가게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-between px-5 relative overflow-hidden">
+            <div class="w-7 h-7 rounded-lg bg-slate-200 border border-slate-300 flex items-center justify-center text-[10px]">상품</div>
+            <div class="anim-flight absolute w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[9px] font-bold shadow-md">
+              <i data-lucide="package" class="w-3 h-3"></i>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center border border-primary/20">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            </div>
+          </div>
+        `
+      },
+
+      // 3부 화면과 마우스 (8가지)
+      {
+        id: 17,
+        part: "3부: 화면과 마우스",
+        ko: "페이지 트랜지션",
+        en: "Page Transition (View Transitions)",
+        timestamp: "07:25",
+        videoSec: 445,
+        summary: "웹페이지가 이동할 때 흰 화면 깜빡임 없이 다음 화면이 스르륵 이어지는 전체 화면 전환",
+        desc: "링크를 누르면 웹페이지 전체가 하얗게 새로고침되는 대신, 모바일 앱처럼 이전 화면이 옆으로 밀려나거나 다음 화면이 페이드되며 매끄럽게 연결되는 효과입니다. 최신 웹의 View Transitions API나 프레임워크 라우터 모션으로 구현합니다.",
+        elements: ["새로고침 깜빡임 제거", "View Transitions API", "Swipe/Fade 전환", "SPA 네이티브 앱 경험"],
+        tip: "웹사이트가 웹이 아니라 '네이티브 앱'처럼 느껴지게 만드는 1등 공신입니다. 전환 시간은 0.3초를 넘기지 마세요.",
+        prompt: '"메뉴 이동 시 화면이 깜빡이지 않고, 다음 페이지가 오른쪽에서 왼쪽으로 0.3초 동안 스르륵 전환되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line relative overflow-hidden flex items-center justify-center">
+            <div class="anim-page-old absolute w-32 h-16 bg-white border border-line rounded-lg p-2 text-[10px] font-bold shadow-sm flex items-center justify-center text-text-sub">
+              Page A (Old)
+            </div>
+            <div class="anim-page-new absolute w-32 h-16 bg-primary text-white rounded-lg p-2 text-[10px] font-bold shadow-md flex items-center justify-center">
+              Page B (New)
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 18,
+        part: "3부: 화면과 마우스",
+        ko: "공유 요소 트랜지션",
+        en: "Shared Element Transition (Hero Motion)",
+        timestamp: "07:54",
+        videoSec: 474,
+        summary: "목록의 작은 카드를 클릭하면 그 카드가 쭉 커지며 상세 페이지의 메인 화면으로 변신하는 기법",
+        desc: "목록 화면의 작은 카드(또는 썸네일)를 누르면, 그 요소가 사라지지 않고 부드럽게 전체 화면 크기로 커지면서 상세 페이지로 연속해서 이어지는 마법 같은 전환입니다. 애플 앱스토어의 '오늘의 앱' 카드 클릭 인터랙션이 가장 유명합니다.",
+        elements: ["공유 ID 매핑", "위치 & 크기 모핑", "시각적 연속성", "앱스토어 스타일"],
+        tip: "사용자가 방금 누른 대상이 무엇인지 맥락(Context)을 잃지 않게 도와주는 최고의 모션 UX입니다.",
+        prompt: '"포트폴리오 카드 클릭 시 카드가 부드럽게 화면 전체로 커지며 상세 모달로 확장되는 공유 요소 트랜지션을 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line p-2 flex items-center justify-center relative overflow-hidden">
+            <div class="anim-shared-box bg-gradient-to-tr from-primary to-accent text-white flex items-center justify-center text-[10px] font-bold shadow-lg">
+              Card Expansion
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 19,
+        part: "3부: 화면과 마우스",
+        ko: "핀 · 스크롤리텔링",
+        en: "Pinning & Scrollytelling",
+        timestamp: "08:21",
+        videoSec: 501,
+        summary: "스크롤을 내려도 화면은 자리에 딱 붙잡혀 있고(Pin), 스크롤에 맞춰 내부 콘텐츠가 영화처럼 전개되는 기법",
+        desc: "스크롤을 계속 내리는데도 특정 섹션이 화면에 자석처럼 고정(Pin)된 채, 스크롤 진행률에 따라 제품이 360도 회전하거나, 분해 조립되거나, 설명 텍스트가 순차적으로 교체되는 고급 스토리텔링 기법입니다. 애플 제품 소개 페이지의 시그니처입니다.",
+        elements: ["화면 고정(Pinning)", "스크롤 연동(Scrub)", "스토리 전개", "GSAP ScrollTrigger"],
+        tip: "단순 스크롤을 몰입도 높은 디지털 전시회로 탈바꿈시킵니다. 스크롤 길이를 너무 길게 잡으면 피로감을 줄 수 있습니다.",
+        prompt: '"제품 소개 섹션은 스크롤할 때 화면에 고정(Pin)되고, 스크롤을 내릴 때마다 3가지 특징이 차례로 교체되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="anim-pin-1 absolute px-4 py-2 bg-white border border-line rounded-xl font-bold text-xs text-primary shadow-sm">1. 초경량 알루미늄</div>
+            <div class="anim-pin-2 absolute px-4 py-2 bg-white border border-line rounded-xl font-bold text-xs text-accent shadow-sm">2. M3 프로 칩셋</div>
+            <div class="anim-pin-3 absolute px-4 py-2 bg-white border border-line rounded-xl font-bold text-xs text-emerald-600 shadow-sm">3. 하루 종일 지속되는 배터리</div>
+          </div>
+        `
+      },
+      {
+        id: 20,
+        part: "3부: 화면과 마우스",
+        ko: "가로 스크롤",
+        en: "Horizontal Scroll on Wheel",
+        timestamp: "08:44",
+        videoSec: 524,
+        summary: "마우스 휠은 아래로 굴리는데 화면 콘텐츠는 옆으로 스르륵 지나가는 갤러리식 스크롤",
+        desc: "사용자가 일반 마우스 휠을 아래(세로)로 스크롤할 때, 브라우저가 이를 감지하여 카드 컨테이너를 가로(오른쪽)로 미끄러뜨리는 인터랙션입니다. 가로로 긴 갤러리, 타임라인, 포트폴리오 작업물들을 영화 필름처럼 펼쳐 보여줄 때 압도적인 주목도를 자랑합니다.",
+        elements: ["세로 휠 ➔ 가로 이동 변환", "가로 카드 트랙", "모바일 세로 롤백", "진행률 인디케이터"],
+        tip: "모바일 화면에서는 가로 휠 인터랙션이 오히려 터치 오류를 일으킬 수 있으므로, 반드시 모바일에서는 세로 스크롤로 해제하세요.",
+        prompt: '"갤러리 섹션에서 마우스 휠을 내리면 화면이 가로로 스크롤되게 하고, 모바일에서는 일반 세로 목록으로 보여줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center overflow-hidden px-3 relative">
+            <div class="anim-h-scroll flex items-center gap-2">
+              <div class="w-16 h-16 rounded-xl bg-white border border-line flex items-center justify-center text-[10px] font-bold shadow-sm shrink-0">Item 1</div>
+              <div class="w-16 h-16 rounded-xl bg-white border border-line flex items-center justify-center text-[10px] font-bold shadow-sm shrink-0">Item 2</div>
+              <div class="w-16 h-16 rounded-xl bg-white border border-line flex items-center justify-center text-[10px] font-bold shadow-sm shrink-0">Item 3</div>
+              <div class="w-16 h-16 rounded-xl bg-white border border-line flex items-center justify-center text-[10px] font-bold shadow-sm shrink-0">Item 4</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 21,
+        part: "3부: 화면과 마우스",
+        ko: "마그네틱 버튼",
+        en: "Magnetic Button (Cursor Magnet)",
+        timestamp: "09:05",
+        videoSec: 545,
+        summary: "마우스 커서가 버튼 근처로 다가가면 버튼이 자석에 끌리듯 커서 쪽으로 착 당겨지는 효과",
+        desc: "마우스 포인터의 좌표와 버튼 중심 사이의 거리를 계산하여, 커서가 일정 반경(예: 80px) 안으로 들어오면 버튼이 자석처럼 커서 쪽으로 살짝 빨려 들어오며 따라붙는 효과입니다. 클릭 가능한 메인 행동(CTA) 버튼에 생동감과 손맛을 극대화합니다.",
+        elements: ["마우스 거리 감지", "자석 당김(Lerp)", "커서 탈출 시 원위치", "CTA 클릭률 극대화"],
+        tip: "너무 멀리 끌려오면 버튼을 클릭하기 힘들어집니다! 끌려오는 최대 반경을 15~20px 이내로 제한하세요.",
+        prompt: '"헤더의 메인 문의하기 버튼에 마우스 커서가 다가가면 자석에 끌리듯 20px 범위 내에서 살짝 따라오게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="anim-magnet-cursor absolute w-4 h-4 rounded-full border-2 border-primary z-20 pointer-events-none"></div>
+            <div class="anim-magnet-btn px-4 py-2 rounded-xl bg-primary text-white font-bold text-xs shadow-md">
+              Magnetic CTA
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 22,
+        part: "3부: 화면과 마우스",
+        ko: "커스텀 커서",
+        en: "Custom Cursor & Follower",
+        timestamp: "09:24",
+        videoSec: 564,
+        summary: "밋밋한 기본 화살표 대신 원형 도트나 링이 마우스를 쫀득하게 따라다니며 반응하는 포인터",
+        desc: "기본 OS 화살표 커서를 숨기거나 작은 점으로 대체하고, 그 뒤를 부드러운 탄성(Lerp)을 가진 링이나 원형 팔로워가 쫄랑쫄랑 따라다니게 만듭니다. 링크나 이미지에 올리면 커서가 크게 커지거나 텍스트로 모핑됩니다.",
+        elements: ["기본 커서 숨김", "탄성 지연 추적", "요소 호버 시 확대", "터치 기기 해제"],
+        tip: "모바일/태블릿 등 터치스크린 기기에서는 마우스가 없으므로 pointer: fine 미디어 쿼리로 반드시 데스크톱에서만 작동하게 해야 합니다.",
+        prompt: '"마우스를 부드럽게 따라다니는 원형 커스텀 커서를 만들고, 클릭 가능한 링크에 올리면 커서가 2배로 커지게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="anim-cursor-ring absolute w-8 h-8 rounded-full border border-primary/60 bg-primary/10 pointer-events-none"></div>
+            <div class="anim-cursor-dot absolute w-2 h-2 rounded-full bg-primary pointer-events-none"></div>
+            <span class="text-xs text-text-sub font-mono">Cursor Follower Area</span>
+          </div>
+        `
+      },
+      {
+        id: 23,
+        part: "3부: 화면과 마우스",
+        ko: "3D 틸트",
+        en: "3D Tilt (Perspective Hover)",
+        timestamp: "09:46",
+        videoSec: 586,
+        summary: "카드 위에서 마우스를 움직이면 카드가 마우스 위치에 맞춰 3차원 입체로 갸우뚱 기울어지는 효과",
+        desc: "3D 원근감(perspective)을 부여한 상태에서, 마우스가 카드의 중심에서 어느 방향에 있는지를 계산하여 rotateX와 rotateY를 실시간 적용합니다. 여기에 빛이 반사되는 듯한 글레어(Glare) 효과를 얹으면 실물 카드를 손에 쥐고 기울이는 듯한 느낌을 줍니다.",
+        elements: ["Perspective 원근감", "RotateX/Y 실시간 계산", "반사 글레어(Glare)", "3D 카드 복원"],
+        tip: "각도가 너무 크면 글씨가 왜곡되어 읽기 힘듭니다. 최대 회전각을 10~15도 이내로 얌전하게 조절하세요.",
+        prompt: '"요금제 카드에 마우스를 올리고 움직이면 카드가 그 방향으로 3D 입체로 기울어지고 빛이 반사되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2 relative overflow-hidden">
+            <div class="anim-tilt-card w-36 h-16 rounded-xl bg-gradient-to-br from-white to-slate-100 border border-line shadow-card flex items-center justify-center text-xs font-black text-text-main">
+              3D Tilt Card ✨
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 24,
+        part: "3부: 화면과 마우스",
+        ko: "콘페티",
+        en: "Confetti (Particle Burst)",
+        timestamp: "10:07",
+        videoSec: 607,
+        summary: "가입 완료나 결제 성공 시 형형색색의 색종이와 별 조각들이 화면 가득 빵 터지는 축하 효과",
+        desc: "회원가입, 첫 결제, 미션 완료, 레벨업 등 유저의 중대한 목표 달성 순간에 기쁨과 성취감을 주기 위해 화면 중심이나 좌우에서 색종이 파티클을 폭죽처럼 쏘아 올립니다. Canvas 기반으로 가볍게 렌더링되며 2~3초 후 자연스럽게 사라집니다.",
+        elements: ["Canvas 파티클", "중력/회전 물리", "형형색색 팔레트", "축하 트리거 이벤트"],
+        tip: "아무 때나 쓰면 피로합니다! 서비스 전체에서 '진짜 축하할 결정적 1~2개 순간'에만 아껴서 터뜨리세요.",
+        prompt: '"결제 성공 모달이 뜰 때 화면 좌우에서 형형색색의 축하 꽃가루(Confetti)가 빵 터지며 쏟아지게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center relative overflow-hidden cursor-pointer" onclick="fireLiveConfetti()">
+            <div class="anim-confetti-1 absolute left-6 w-2 h-2 rounded bg-rose-500"></div>
+            <div class="anim-confetti-2 absolute left-14 w-2 h-3 rounded bg-amber-400"></div>
+            <div class="anim-confetti-3 absolute right-12 w-2.5 h-2 rounded bg-primary"></div>
+            <div class="anim-confetti-4 absolute right-6 w-2 h-2.5 rounded bg-emerald-500"></div>
+            <button class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-black text-xs shadow-md active:scale-95 transition flex items-center gap-1">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 터뜨려보기!
+            </button>
+          </div>
+        `
+      }
+    ];
+
+    // 카드 그리드 렌더링
+    function renderCards() {
+      const container = document.getElementById('cardSectionsContainer');
+      const parts = [
+        { name: "1부: 움직임의 기본 (8가지)", range: [1, 8], color: "text-primary", bg: "bg-primary-soft", border: "border-primary/20", icon: "activity" },
+        { name: "2부: 글자와 그림 (8가지)", range: [9, 16], color: "text-accent", bg: "bg-accent-soft", border: "border-accent/20", icon: "type" },
+        { name: "3부: 화면과 마우스 (8가지)", range: [17, 24], color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200", icon: "mouse-pointer-click" }
+      ];
+
+      let html = "";
+      parts.forEach(part => {
+        const termsInPart = motionTerms.filter(t => t.id >= part.range[0] && t.id <= part.range[1]);
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="p-1.5 rounded-xl ${part.bg} ${part.color} border ${part.border}">
+                <i data-lucide="${part.icon}" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-lg font-black text-text-main">${part.name}</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${termsInPart.map(term => `
+                <div class="term-card bg-white border border-line rounded-2xl p-4 shadow-card hover:shadow-card-hover hover:border-primary/40 cursor-pointer space-y-3 relative group" id="term-card-${term.id}" onclick="selectTerm(${term.id})">
+                  <!-- 카드 상단 라인 -->
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1">
+                      <span class="w-5 h-5 rounded-md bg-surface-soft border border-line flex items-center justify-center text-[10px] font-black text-text-main">${term.id}</span>
+                      ${term.timestamp}
+                    </span>
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${part.bg} ${part.color}">
+                      상세보기
+                    </span>
+                  </div>
+
+                  <!-- 타이틀 -->
+                  <div>
+                    <h4 class="text-base font-black text-text-main group-hover:text-primary transition-colors flex items-center justify-between">
+                      ${term.ko}
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-text-sub opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </h4>
+                    <p class="text-[11px] font-mono text-text-sub truncate">${term.en}</p>
+                  </div>
+
+                  <!-- 라이브 모션 그래픽 박스 -->
+                  ${term.animHtml}
+
+                  <!-- 한 줄 요약 -->
+                  <p class="text-xs text-text-body line-clamp-2 leading-relaxed">
+                    ${term.summary}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    // 선택된 용어로 상단 고정 브리핑 동기화
+    let currentSelectedId = 1;
+
+    function selectTerm(id, shouldScroll = false) {
+      const term = motionTerms.find(t => t.id === id);
+      if (!term) return;
+
+      currentSelectedId = id;
+
+      // 브리핑 내용 변경
+      document.getElementById('detailBadgeCat').textContent = term.part;
+      document.getElementById('detailTimestamp').innerHTML = `<i class="w-3.5 h-3.5 text-red-500" data-lucide="clock"></i> 영상 ${term.timestamp}`;
+      document.getElementById('detailVideoLink').href = `https://youtu.be/r7iS0Gw3Jq4?t=${term.videoSec}`;
+      document.getElementById('detailTitleKo').textContent = term.ko;
+      document.getElementById('detailTitleEn').textContent = `(${term.en})`;
+      document.getElementById('detailSummary').textContent = term.summary;
+      document.getElementById('detailDescription').textContent = term.desc;
+      document.getElementById('detailTipText').textContent = term.tip;
+      document.getElementById('detailPromptBox').textContent = term.prompt;
+
+      // 필수 요소 칩 렌더링
+      const chipsContainer = document.getElementById('detailElementsContainer');
+      chipsContainer.innerHTML = term.elements.map(el => `
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-surface-soft border border-line text-text-main">
+          ${el}
+        </span>
+      `).join('');
+
+      // 드롭다운 셀렉터 동기화
+      document.getElementById('termSelectDropdown').value = id.toString();
+
+      // 카드 하이라이트
+      document.querySelectorAll('.term-card').forEach(c => c.classList.remove('card-highlight-active'));
+      const activeCard = document.getElementById(`term-card-${id}`);
+      if (activeCard) {
+        activeCard.classList.add('card-highlight-active');
+        if (shouldScroll) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      lucide.createIcons();
+    }
+
+    function onSelectTermFromDropdown(val) {
+      if (!val) return;
+      selectTerm(parseInt(val), true);
+    }
+
+    // 검색 핸들러
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      motionTerms.forEach(term => {
+        const card = document.getElementById(`term-card-${term.id}`);
+        if (!card) return;
+        const match = term.ko.toLowerCase().includes(q) || 
+                      term.en.toLowerCase().includes(q) || 
+                      term.summary.toLowerCase().includes(q) ||
+                      term.desc.toLowerCase().includes(q);
+        if (match || !q) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 브리핑 높이 토글 (간략히 보기 / 자세히 보기)
+    let isBriefingExpanded = true;
+    function toggleBriefingHeight() {
+      const area = document.getElementById('briefingExpandableArea');
+      const text = document.getElementById('toggleBriefingText');
+      const icon = document.getElementById('toggleBriefingIcon');
+
+      isBriefingExpanded = !isBriefingExpanded;
+      if (isBriefingExpanded) {
+        area.classList.remove('hidden');
+        text.textContent = '간략히 보기';
+        icon.classList.remove('rotate-180');
+      } else {
+        area.classList.add('hidden');
+        text.textContent = '자세히 보기';
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    // 프롬프트 원클릭 복사
+    function copyCurrentPrompt() {
+      const promptText = document.getElementById('detailPromptBox').textContent.trim();
+      navigator.clipboard.writeText(promptText).then(() => {
+        const btn = document.getElementById('btnCopyPrompt');
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i class="w-3 h-3 text-emerald-600" data-lucide="check"></i> 복사 완료!`;
+        btn.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+          lucide.createIcons();
+        }, 2000);
+      });
+    }
+
+    // 인터랙티브 라이브 데모 스크립트 (타자기, 카운트업, 콘페티)
+    function runLiveMiniDemos() {
+      // 9. Typewriter Loop
+      const words = ["바이브 코딩 모션", "자연스러운 움직임", "생동감 넘치는 웹", "AI 프롬프트 완성"];
+      let wordIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+      const el = document.getElementById('demoTypewriterText');
+
+      function typeLoop() {
+        if (!el) return;
+        const currentWord = words[wordIdx];
+        if (isDeleting) {
+          charIdx--;
+          el.textContent = currentWord.substring(0, charIdx);
+        } else {
+          charIdx++;
+          el.textContent = currentWord.substring(0, charIdx);
+        }
+
+        let speed = isDeleting ? 40 : 90;
+        if (!isDeleting && charIdx === currentWord.length) {
+          speed = 1400; // pause at end
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          wordIdx = (wordIdx + 1) % words.length;
+          speed = 400;
+        }
+        setTimeout(typeLoop, speed);
+      }
+      typeLoop();
+
+      // 10. Text Scramble Loop
+      const scrambleEl = document.getElementById('demoScrambleText');
+      const targetWords = ["ANTIGRAVITY", "VIBE_MOTION", "CODE_MAKER", "AI_PROMPT"];
+      let sIdx = 0;
+      const chars = "!<>-_\\/[]{}—=+*^?#________";
+      
+      function scrambleStep() {
+        if (!scrambleEl) return;
+        const word = targetWords[sIdx];
+        let iteration = 0;
+        const interval = setInterval(() => {
+          scrambleEl.textContent = word
+            .split("")
+            .map((letter, index) => {
+              if (index < iteration) {
+                return word[index];
+              }
+              return chars[Math.floor(Math.random() * chars.length)];
+            })
+            .join("");
+
+          if (iteration >= word.length) {
+            clearInterval(interval);
+            setTimeout(() => {
+              sIdx = (sIdx + 1) % targetWords.length;
+              scrambleStep();
+            }, 2000);
+          }
+          iteration += 1 / 3;
+        }, 30);
+      }
+      scrambleStep();
+
+      // 12. Count-up Loop
+      const countEl = document.getElementById('demoCountupNumber');
+      function countLoop() {
+        if (!countEl) return;
+        let start = 0;
+        const target = 99.8;
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function updateCount(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // ease-out
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = (eased * target).toFixed(1);
+          countEl.textContent = `${current}%`;
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            setTimeout(countLoop, 2500);
+          }
+        }
+        requestAnimationFrame(updateCount);
+      }
+      countLoop();
+    }
+
+    // 24. Live Confetti 트리거
+    function fireLiveConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      }
+    }
+
+    // 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      selectTerm(1);
+      runLiveMiniDemos();
+    });
+  </script>
+</body>
+</html>

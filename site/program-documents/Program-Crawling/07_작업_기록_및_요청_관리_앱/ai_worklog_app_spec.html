@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 작업 기록지 & 외부 요청 관리 앱 (AI-DevWorklog) | K-Study</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pretendard Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F5FF',
+              100: '#E0EBFF',
+              200: '#BFD7FE',
+              500: '#3267FF',
+              600: '#2554DB',
+              700: '#1D44B8',
+              800: '#173693',
+              900: '#11286C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .glass-card:hover {
+      border-color: #3267FF;
+      box-shadow: 0 12px 28px -6px rgba(50, 103, 255, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    }
+    .nav-tab.active {
+      background-color: #3267FF;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(50, 103, 255, 0.25);
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+          <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900">AI 작업 기록지 & 외부 요청 관리 앱 (AI-DevWorklog)</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-200">Project 07</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">카카오톡·슬랙 요청 인테이크 ➔ 3대 AI 코딩 에이전트 자동 연동 ➔ 작업 일지 & 고객 회신 자동화</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition shadow-xs">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500"></i>
+          <span>마스터 허브로 돌아가기</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- KPI Summary Bar -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-500 font-bold mb-1">인입된 요청 티켓</div>
+        <div class="text-2xl font-black text-slate-900" id="kpi-total-tickets">14<span class="text-sm font-semibold text-slate-500 ml-1">건</span></div>
+        <div class="text-[11px] text-brand-600 font-medium mt-1">카톡 8건 · 슬랙 4건 · 메일 2건</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-500 font-bold mb-1">AI 자동 해결 완료</div>
+        <div class="text-2xl font-black text-emerald-600" id="kpi-done-tickets">11<span class="text-sm font-semibold text-slate-500 ml-1">건</span></div>
+        <div class="text-[11px] text-emerald-600 font-medium mt-1">평균 해결 시간: 14분 30초</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-500 font-bold mb-1">연동 에이전트</div>
+        <div class="text-2xl font-black text-indigo-600">3<span class="text-sm font-semibold text-slate-500 ml-1">대 엔진</span></div>
+        <div class="text-[11px] text-indigo-600 font-medium mt-1">Claude Code · Codex · Antigravity</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-500 font-bold mb-1">고객 회신 소요 시간 단축</div>
+        <div class="text-2xl font-black text-amber-600">85% <span class="text-sm font-semibold text-slate-500">절감</span></div>
+        <div class="text-[11px] text-amber-600 font-medium mt-1">원클릭 알림톡 회신문 생성</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white p-1.5 border border-slate-200/80 rounded-2xl flex flex-wrap items-center gap-1.5 shadow-xs">
+      <button onclick="switchTab('simulator')" id="btn-tab-simulator" class="nav-tab active px-4 py-2 text-xs rounded-xl flex items-center gap-2 transition">
+        <i data-lucide="play-circle" class="w-4 h-4"></i>
+        <span>🚀 라이브 앱 시뮬레이터 (Live Interactive)</span>
+      </button>
+      <button onclick="switchTab('overview')" id="btn-tab-overview" class="nav-tab px-4 py-2 text-xs text-slate-600 rounded-xl flex items-center gap-2 transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>개요 및 워크플로우</span>
+      </button>
+      <button onclick="switchTab('ai-sync')" id="btn-tab-ai-sync" class="nav-tab px-4 py-2 text-xs text-slate-600 rounded-xl flex items-center gap-2 transition">
+        <i data-lucide="cpu" class="w-4 h-4"></i>
+        <span>3대 AI 연동 아키텍처</span>
+      </button>
+      <button onclick="switchTab('market')" id="btn-tab-market" class="nav-tab px-4 py-2 text-xs text-slate-600 rounded-xl flex items-center gap-2 transition">
+        <i data-lucide="search" class="w-4 h-4"></i>
+        <span>국내외 솔루션 벤치마킹</span>
+      </button>
+      <button onclick="switchTab('tech-spec')" id="btn-tab-tech-spec" class="nav-tab px-4 py-2 text-xs text-slate-600 rounded-xl flex items-center gap-2 transition">
+        <i data-lucide="code-2" class="w-4 h-4"></i>
+        <span>기술 스택 & 데이터 스키마</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: Live Interactive App Simulator -->
+    <div id="tab-simulator" class="space-y-6">
+
+      <!-- Section 1: Fast Intake Parser -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center text-xs font-black">1</span>
+              <span>외부 요청 원클릭 인테이크 파서 (Fast Paste Parser)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">카카오톡 대화, 슬랙 멘션, 이메일 요청문을 붙여넣으면 AI가 요청자·우선순위·작업범위를 즉시 구조화합니다.</p>
+          </div>
+          
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400 font-bold">예시 프리셋:</span>
+            <button onclick="loadSamplePreset('kakao')" class="px-2.5 py-1 text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 rounded-lg hover:bg-amber-100 transition">
+              카카오톡 긴급 오류
+            </button>
+            <button onclick="loadSamplePreset('slack')" class="px-2.5 py-1 text-[11px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition">
+              슬랙 신규 기능 요청
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-2">
+            <textarea id="raw-message-input" rows="4" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-500 font-sans" placeholder="외부 요청 메시지를 여기에 붙여넣으세요..."></textarea>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">자연어 문맥에서 작업명, 우선순위, 대상 파일을 자동 추론합니다.</span>
+              <button onclick="parseAndCreateTicket()" class="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-brand-500/20">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>AI 자동 파싱 & 티켓 발행</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Parsed Ticket Preview -->
+          <div id="parsed-preview-box" class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs space-y-2">
+            <div class="text-[11px] font-bold text-slate-400 uppercase">파싱된 티켓 미리보기</div>
+            <div class="font-bold text-slate-900" id="prev-title">대기 중...</div>
+            <div class="flex items-center gap-2 text-slate-500">
+              <span>요청자: <strong id="prev-requester" class="text-slate-700">-</strong></span>
+              <span>·</span>
+              <span>우선순위: <span id="prev-priority" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">-</span></span>
+            </div>
+            <div class="text-[11px] text-slate-600" id="prev-desc">상단에서 예시를 선택하거나 텍스트를 입력하고 파싱 버튼을 누르세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Multi-AI Dispatcher & Execution Simulator -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-black">2</span>
+              <span>멀티 AI 에이전트 작업 실행 & 실시간 Git Diff 추적</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">선택한 AI 에이전트(Claude Code / Codex / Antigravity)가 로컬 작업 공간에서 변경한 파일과 로그를 자동 합성합니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+          <!-- Control Panel -->
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">수행할 AI 에이전트</label>
+              <select id="agent-select" class="w-full p-2 bg-white border border-slate-200 rounded-lg font-bold text-slate-800">
+                <option value="claude">Claude Code (Anthropic)</option>
+                <option value="antigravity">Antigravity Agent (Google)</option>
+                <option value="codex">OpenAI Codex Agent</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">대상 작업 티켓</label>
+              <select id="ticket-select" class="w-full p-2 bg-white border border-slate-200 rounded-lg text-slate-800 font-medium">
+                <option value="tk-01">[긴급] 토스페이 웹훅 결제 승인 실패 버그 수정</option>
+                <option value="tk-02">[개선] 회원 관리 테이블 정렬 및 엑셀 다운로드</option>
+                <option value="tk-03">[신규] AI 시네마틱 프롬프트 클립보드 복사 모듈</option>
+              </select>
+            </div>
+
+            <button onclick="simulateExecution()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/20">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>에이전트 실행 시뮬레이션</span>
+            </button>
+          </div>
+
+          <!-- Execution Terminal & Git Diff Viewer -->
+          <div class="lg:col-span-3 space-y-2">
+            <div class="flex items-center justify-between text-xs px-1">
+              <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="terminal" class="w-3.5 h-3.5 text-slate-500"></i>
+                <span>에이전트 실행 터미널 & Git 변경 사항</span>
+              </span>
+              <span id="exec-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Execution Ready
+              </span>
+            </div>
+            
+            <pre id="exec-terminal-box" class="w-full h-44 p-3.5 bg-slate-900 text-emerald-400 font-mono text-[11px] rounded-xl overflow-y-auto leading-relaxed border border-slate-800">$ claude "toss webhook payment status sync fix --test"
+[AI-DevWorklog] Hook caught file changes:
++ src/api/payments/webhook.ts (+42 lines, -6 lines)
++ src/services/toss_service.py (+18 lines)
+✓ All 14 unit tests passed in 1.42s
+✓ Git commit created: feat(payment): fix toss webhook idempotency logic</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Interactive Kanban Board -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-black">3</span>
+              <span>작업 상태 실시간 칸반 보드 (Live Kanban Tracker)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">상태 버튼을 클릭하여 작업 흐름을 전진시키고, 완료된 작업은 원클릭 고객 회신문을 생성합니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kanban-columns">
+          <!-- Col 1: 접수됨 -->
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 px-1">
+              <span>📥 접수됨 (Inbox)</span>
+              <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px]" id="count-inbox">1</span>
+            </div>
+            <div id="col-inbox" class="space-y-2"></div>
+          </div>
+
+          <!-- Col 2: AI 작업 중 -->
+          <div class="bg-indigo-50/50 rounded-xl p-3 border border-indigo-100 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-bold text-indigo-900 px-1">
+              <span>⚡ AI 작업 중 (In Progress)</span>
+              <span class="w-5 h-5 rounded-full bg-indigo-200 text-indigo-700 flex items-center justify-center text-[10px]" id="count-progress">1</span>
+            </div>
+            <div id="col-progress" class="space-y-2"></div>
+          </div>
+
+          <!-- Col 3: 검토 대기 -->
+          <div class="bg-amber-50/50 rounded-xl p-3 border border-amber-100 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-bold text-amber-900 px-1">
+              <span>👀 검토 대기 (Review)</span>
+              <span class="w-5 h-5 rounded-full bg-amber-200 text-amber-700 flex items-center justify-center text-[10px]" id="count-review">1</span>
+            </div>
+            <div id="col-review" class="space-y-2"></div>
+          </div>
+
+          <!-- Col 4: 완료 및 회신 -->
+          <div class="bg-emerald-50/50 rounded-xl p-3 border border-emerald-100 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-bold text-emerald-900 px-1">
+              <span>✅ 완료 & 회신 (Done)</span>
+              <span class="w-5 h-5 rounded-full bg-emerald-200 text-emerald-700 flex items-center justify-center text-[10px]" id="count-done">2</span>
+            </div>
+            <div id="col-done" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Client Delivery Report & AlertTalk Generator -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center text-xs font-black">4</span>
+              <span>원클릭 고객 회신용 완료 리포트 (Client Delivery Generator)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">완료된 작업의 변경점, 테스트 결과, 배포 링크를 카카오톡 알림톡/이메일 규격으로 즉시 합성합니다.</p>
+          </div>
+          <button onclick="copyClientReport()" class="px-3.5 py-1.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>고객 회신문 클립보드 복사</span>
+          </button>
+        </div>
+
+        <textarea id="client-report-box" rows="6" readonly class="w-full p-4 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl border border-slate-800 leading-relaxed"></textarea>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: PRD Overview -->
+    <div id="tab-overview" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">프로젝트 핵심 정의 및 배경</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          현대적인 소프트웨어 개발 및 외주/유지보수 실무에서는 카카오톡, 슬랙, 이메일 등 다양한 비공식 채널로 긴급 요청이 인입됩니다.
+          개발자는 Claude Code, Codex, Antigravity 등의 최신 AI 에이전트를 사용하여 문제를 해결하지만, 어떤 파일이 어떻게 수정되었는지 기록하고
+          고객에게 알기 쉽게 보고서를 작성하는 과정에서 막대한 시간이 낭비됩니다.
+          <strong>AI-DevWorklog</strong>는 이 과정을 원클릭으로 통합 자동화하는 전용 생산성 도구입니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 3: AI Sync Architecture -->
+    <div id="tab-ai-sync" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">3대 AI 코딩 에이전트 연동 메커니즘</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">1. Claude Code CLI</div>
+            <p class="text-slate-600 leading-relaxed">터미널 실행 시 발생하는 Git diff 및 표준 출력을 파일 시스템 워처가 감지하여 작업 일지에 자동 추가합니다.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">2. Google Antigravity</div>
+            <p class="text-slate-600 leading-relaxed">Subagent 및 Task 이벤트를 브레인 로그 디렉터리로부터 실시간 읽어와 실행 상태를 동기화합니다.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">3. OpenAI Codex</div>
+            <p class="text-slate-600 leading-relaxed">코드 변경 사항의 커밋 메시지와 테스트 통과 여부를 훅(Hook)으로 수신하여 승인 큐에 등록합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Market Benchmarking -->
+    <div id="tab-market" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">국내·해외 유사 솔루션 벤치마킹</h3>
+        <p class="text-xs text-slate-600">Linear, Jira, Notion 등의 기존 도구는 개발자가 수작업으로 티켓을 생성하고 회신문을 작성해야 하지만, AI-DevWorklog는 AI 에이전트의 로컬 실행 기록을 직접 읽어 회신문까지 100% 자동 생성합니다.</p>
+      </div>
+    </div>
+
+    <!-- TAB 5: Tech Spec & Data Schema -->
+    <div id="tab-tech-spec" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">기술 스택 & 데이터 스키마</h3>
+        <pre class="p-4 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl overflow-x-auto leading-relaxed">model WorklogTicket {
+  id          String   @id @default(cuid())
+  source      String   // "KAKAO" | "SLACK" | "EMAIL"
+  rawMessage  String
+  title       String
+  priority    String   // "CRITICAL" | "HIGH" | "NORMAL"
+  requester   String
+  agentUsed   String   // "CLAUDE_CODE" | "ANTIGRAVITY" | "CODEX"
+  status      String   // "INBOX" | "IN_PROGRESS" | "REVIEW" | "DONE"
+  gitDiff     String?
+  clientNote  String?
+  createdAt   DateTime @default(now())
+}</pre>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-400">
+    © 2026 AI-DevWorklog Production · Program-Crawling Master Intelligence Repository
+  </footer>
+
+  <script>
+    // Initial Kanban Data
+    let kanbanData = [
+      {
+        id: "tk-01",
+        title: "토스페이 웹훅 결제 승인 실패 버그 수정",
+        source: "카카오톡",
+        requester: "홍길동 이사 (경영기획)",
+        priority: "긴급",
+        priorityClass: "bg-rose-50 text-rose-700 border-rose-200",
+        agent: "Claude Code",
+        status: "done",
+        diff: "+42 lines, -6 lines (toss_service.py)",
+        date: "오늘 14:10"
+      },
+      {
+        id: "tk-02",
+        title: "회원 관리 테이블 시군구 정렬 및 엑셀 다운로드",
+        source: "슬랙",
+        requester: "이민우 팀장 (운영팀)",
+        priority: "높음",
+        priorityClass: "bg-amber-50 text-amber-700 border-amber-200",
+        agent: "Antigravity",
+        status: "review",
+        diff: "+68 lines, -4 lines (admin/users.tsx)",
+        date: "오늘 13:30"
+      },
+      {
+        id: "tk-03",
+        title: "AI 시네마틱 프롬프트 클립보드 복사 모듈",
+        source: "이메일",
+        requester: "박서현 디렉터",
+        priority: "보통",
+        priorityClass: "bg-slate-100 text-slate-700 border-slate-200",
+        agent: "Codex",
+        status: "progress",
+        diff: "작업 진행 중 (50%)",
+        date: "오늘 11:20"
+      },
+      {
+        id: "tk-04",
+        title: "모바일 뷰포트 하단 바텀시트 터치 제스처 개선",
+        source: "슬랙",
+        requester: "강민재 디자이너",
+        priority: "보통",
+        priorityClass: "bg-slate-100 text-slate-700 border-slate-200",
+        agent: "Claude Code",
+        status: "inbox",
+        diff: "대기 중",
+        date: "오늘 10:45"
+      },
+      {
+        id: "tk-05",
+        title: "2028 의대 모집요강 PDF 자동 파싱 파이프라인",
+        source: "카카오톡",
+        requester: "원장단 직속 보고",
+        priority: "긴급",
+        priorityClass: "bg-rose-50 text-rose-700 border-rose-200",
+        agent: "Antigravity",
+        status: "done",
+        diff: "+140 lines (crawlers/medical_pdf.py)",
+        date: "오늘 09:15"
+      }
+    ];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active', 'text-white'));
+      ['simulator', 'overview', 'ai-sync', 'market', 'tech-spec'].forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.classList.add('hidden');
+      });
+
+      const btn = document.getElementById('btn-tab-' + tabId);
+      const target = document.getElementById('tab-' + tabId);
+      if (btn) btn.classList.add('active');
+      if (target) target.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function loadSamplePreset(type) {
+      const input = document.getElementById('raw-message-input');
+      if (type === 'kakao') {
+        input.value = "[카카오톡 - 홍길동 이사님]\n방금 고객사에서 결제 완료 후 대시보드로 리다이렉트 안 되고 에러 창 뜬다고 급하게 연락왔습니다!! 토스페이 웹훅 승인 응답 처리 로직 확인해서 오늘 오후 3시 전까지 무조건 배포 부탁드립니다.";
+      } else {
+        input.value = "[슬랙 - #dev-requests]\n@channel 다음 주 월요일 원장단 보고 때 쓸 수 있도록, 전국 2,300개 학원 목록에서 시군구별 가나다순/학원수순 정렬 기능이랑 엑셀 내보내기 버튼 추가 가능할까요?";
+      }
+    }
+
+    function parseAndCreateTicket() {
+      const text = document.getElementById('raw-message-input').value.trim();
+      if (!text) {
+        alert('메시지를 입력하거나 예시 프리셋을 선택하세요.');
+        return;
+      }
+
+      const isUrgent = text.includes('급') || text.includes('긴급') || text.includes('에러') || text.includes('안 되고');
+      const requester = text.includes('이사') ? '홍길동 이사 (경영기획)' : '이민우 팀장 (운영팀)';
+      const title = isUrgent ? '[긴급 조치] 결제 웹훅 응답 처리 및 리다이렉트 무결성 패치' : '[기능 추가] 학원 목록 시군구 정렬 & 엑셀 내보내기';
+
+      document.getElementById('prev-title').innerText = title;
+      document.getElementById('prev-requester').innerText = requester;
+      document.getElementById('prev-priority').innerText = isUrgent ? '긴급 (P1)' : '보통 (P3)';
+      document.getElementById('prev-priority').className = isUrgent ? 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800' : 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-800';
+      document.getElementById('prev-desc').innerText = 'AI가 성공적으로 파싱하여 티켓을 발급했습니다. 칸반 보드 [접수됨]에 등록되었습니다.';
+
+      // Add to kanban
+      const newTicket = {
+        id: 'tk-' + (kanbanData.length + 1).toString().padStart(2, '0'),
+        title: title,
+        source: text.includes('카카오톡') ? '카카오톡' : '슬랙',
+        requester: requester,
+        priority: isUrgent ? '긴급' : '보통',
+        priorityClass: isUrgent ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-100 text-slate-700 border-slate-200',
+        agent: 'Claude Code',
+        status: 'inbox',
+        diff: '작업 대기 중',
+        date: '방금 전'
+      };
+
+      kanbanData.unshift(newTicket);
+      renderKanban();
+      alert('신규 티켓이 성공적으로 등록되었습니다!');
+    }
+
+    function simulateExecution() {
+      const agent = document.getElementById('agent-select').value;
+      const term = document.getElementById('exec-terminal-box');
+      const statusBadge = document.getElementById('exec-status-badge');
+
+      statusBadge.innerText = 'Agent Running...';
+      statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 animate-pulse';
+
+      term.innerText = `$ ${agent} execute task ...\n[Sync] Analyzing local repository structure...\n[Git] Staging modified files...`;
+
+      setTimeout(() => {
+        term.innerText = `$ ${agent} --run-pipeline\n✓ Verified 4 changed files in git working tree\n+ src/services/webhook_handler.ts (+35 lines)\n+ tests/webhook.test.ts (+24 lines)\n✓ 100% test assertions passed\n✓ Local build completed: 0 errors, 0 warnings\n[AI-DevWorklog] Worklog synthesized and attached to Ticket!`;
+        statusBadge.innerText = 'Execution Complete ✓';
+        statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        updateClientReport();
+      }, 700);
+    }
+
+    function moveTicket(id, nextStatus) {
+      const item = kanbanData.find(x => x.id === id);
+      if (item) {
+        item.status = nextStatus;
+        renderKanban();
+        updateClientReport();
+      }
+    }
+
+    function renderKanban() {
+      ['inbox', 'progress', 'review', 'done'].forEach(st => {
+        const col = document.getElementById('col-' + st);
+        col.innerHTML = '';
+        const items = kanbanData.filter(x => x.status === st);
+        document.getElementById('count-' + st).innerText = items.length;
+
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'bg-white p-3 rounded-xl border border-slate-200 shadow-xs space-y-2 text-xs transition hover:border-brand-500';
+
+          let nextBtnHtml = '';
+          if (st === 'inbox') {
+            nextBtnHtml = `<button onclick="moveTicket('${item.id}', 'progress')" class="text-[10px] px-2 py-1 bg-indigo-50 text-indigo-700 rounded-md font-bold hover:bg-indigo-100">AI 작업 시작 ➔</button>`;
+          } else if (st === 'progress') {
+            nextBtnHtml = `<button onclick="moveTicket('${item.id}', 'review')" class="text-[10px] px-2 py-1 bg-amber-50 text-amber-700 rounded-md font-bold hover:bg-amber-100">검토 요청 ➔</button>`;
+          } else if (st === 'review') {
+            nextBtnHtml = `<button onclick="moveTicket('${item.id}', 'done')" class="text-[10px] px-2 py-1 bg-emerald-50 text-emerald-700 rounded-md font-bold hover:bg-emerald-100">승인 및 회신 ➔</button>`;
+          } else {
+            nextBtnHtml = `<span class="text-[10px] text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="check" class="w-3 h-3"></i>회신 완료</span>`;
+          }
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${item.priorityClass}">${item.priority}</span>
+              <span class="text-[10px] text-slate-400 font-mono">${item.source}</span>
+            </div>
+            <div class="font-bold text-slate-900 leading-snug">${item.title}</div>
+            <div class="text-[11px] text-slate-500">${item.requester}</div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[10px] font-mono text-slate-400">${item.diff}</span>
+              ${nextBtnHtml}
+            </div>
+          `;
+          col.appendChild(card);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function updateClientReport() {
+      const doneItems = kanbanData.filter(x => x.status === 'done');
+      const latest = doneItems[0] || kanbanData[0];
+
+      const report = `[K-Study AI-DevWorklog 작업 완료 알림]
+--------------------------------------------------
+■ 요청자: ${latest.requester}
+■ 작업명: ${latest.title}
+■ 처리 상태: 정상 배포 및 검증 완료 (100% Passed)
+■ 사용 AI 에이전트: ${latest.agent} (Local Hook Sync)
+■ 변경 및 반영 내역:
+  - ${latest.diff}
+  - 무결성 단위 테스트 및 E2E 통과
+■ 실시간 확인 URL:
+  https://kstudy.internal/dev-portal/tickets/${latest.id}
+--------------------------------------------------
+요청하신 사항이 완벽히 반영되었습니다. 추가 문의 사항은 편하게 말씀해 주세요. 감사합니다.`;
+
+      document.getElementById('client-report-box').value = report;
+    }
+
+    function copyClientReport() {
+      const txt = document.getElementById('client-report-box').value;
+      navigator.clipboard.writeText(txt).then(() => alert('고객 회신용 리포트가 복사되었습니다! 카카오톡이나 이메일에 즉시 붙여넣을 수 있습니다.'));
+    }
+
+    // Init
+    loadSamplePreset('kakao');
+    renderKanban();
+    updateClientReport();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 대입 시험(SAT·ACT·IB·수능) AI 킬러문항 분석기 TOP 15 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FEF2F2',
+              500: '#EF4444',
+              600: '#DC2626',
+              700: '#B91C1C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#120809] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#120809]/85 backdrop-blur-xl border-b border-rose-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-600 to-amber-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-rose-500/25">
+          36
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">글로벌 대입 시험 AI 킬러문항 분석기 15선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 inline-block mr-1 animate-ping"></span>CSAT & SAT Killer AI
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">수능 국어/수학 킬러, 디지털 SAT, IB 디플로마 오답 매력도 함정 분석기</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Killer Question Trap Heatmap Simulator -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#1F0C0F] to-[#120809] rounded-3xl p-6 border border-rose-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-rose-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span> 실시간 오답 매력도(Distractor) 진단기
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">상위 1% 변별 킬러문항 개념 연계도 & 시간 배분 스톱워치</h2>
+          <p class="text-xs text-slate-400 mt-1">출제 위원의 매력적인 오답 함정 설계 논리와 풀이 소요 시간(평균 3분 40초)을 시각화합니다.</p>
+        </div>
+
+        <button onclick="startKillerTimer()" id="btnTimer" class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5">
+          <i data-lucide="play" class="w-3.5 h-3.5"></i>
+          <span>실전 풀이 타이머 시작 (03:40 제한)</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+        <!-- Distractor Heatmap Bar Frame -->
+        <div class="lg:col-span-2 p-5 bg-slate-900/90 rounded-2xl border border-slate-800 space-y-4">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold text-rose-400 font-mono">2026 수능 수학 22번 (정답률 8.4%)</span>
+            <span id="killerTimerDisplay" class="font-mono text-emerald-400 font-bold">⏱️ 00:00 / 03:40</span>
+          </div>
+
+          <!-- Heatmap Choices -->
+          <div class="space-y-2">
+            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+              <span class="text-slate-300">①번 선택 비율 (오답 함정 A)</span>
+              <div class="flex items-center gap-2">
+                <div class="w-36 h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-500" style="width: 32%;"></div>
+                </div>
+                <span class="font-mono font-bold text-amber-400 w-10 text-right">32.1%</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-slate-950 rounded-xl border border-emerald-500/40 border-l-4 border-l-emerald-500 flex justify-between items-center text-xs">
+              <span class="text-emerald-300 font-bold">②번 정답 선택 비율 (극값 조건 해석)</span>
+              <div class="flex items-center gap-2">
+                <div class="w-36 h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500" style="width: 8.4%;"></div>
+                </div>
+                <span class="font-mono font-bold text-emerald-400 w-10 text-right">8.4%</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+              <span class="text-slate-300">③번 선택 비율 (오답 함정 B)</span>
+              <div class="flex items-center gap-2">
+                <div class="w-36 h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-500" style="width: 24.5%;"></div>
+                </div>
+                <span class="font-mono font-bold text-amber-400 w-10 text-right">24.5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concept Knowledge Tree -->
+        <div class="bg-slate-950 p-5 rounded-2xl border border-rose-900/40 flex flex-col justify-between text-xs space-y-3">
+          <div>
+            <div class="text-[11px] font-bold text-rose-400 uppercase tracking-wider mb-2">필수 연계 개념 트리 (Graph)</div>
+            <div class="space-y-1.5 text-slate-300">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span>수학II: 삼차함수 비율 관계 (1:2)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                <span>미적분: 합성함수의 미분가능성</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span>수학I: 수열의 귀납적 정의 역추적</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-2.5 bg-slate-900 rounded-xl border border-slate-800 text-[10px] text-slate-400">
+            AI 진단: 1번 오답자는 도함수의 부호 변화 조건을 간과하여 함정에 빠짐
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 Global Exam Analytics Platforms -->
+    <div id="examGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const EXAM_PLATFORMS = [
+      { name: "College Board Digital SAT Suite", exam: "SAT / PSAT", acc: "Official Adaptive", rating: 4.9, tags: ["Bluebook", "Section Adaptive", "Item Response"], desc: "문항 반응 이론(IRT) 기반 수험생 실력에 맞춰 다음 모듈 난이도가 변하는 디지털 시험 체계" },
+      { name: "EBSi 수능 킬러문항 AI 진단", exam: "대한민국 수능", acc: "EBS 50% 연계", rating: 4.9, tags: ["오답률 Top 5", "등급컷 예측", "해설 강의"], desc: "매년 6월/9월 모의평가 및 수능 시험 당일 실시간 킬러문항 오답률과 변별력 심층 분석" },
+      { name: "Khan Academy Official SAT", exam: "Digital SAT", acc: "100% Free", rating: 4.8, tags: ["Skill Level 1~4", "Personalized", "Mastery"], desc: "칼리지보드 공식 파트너십을 통한 개인 취약점 개념 보완 및 정밀 진단 시스템" },
+      { name: "UWorld College Prep", exam: "SAT / ACT / MCAT", acc: "High-End QBank", rating: 4.9, tags: ["Doctor Level", "Vivid Diagrams", "Trap Reason"], desc: "미국 최고의 시험 대비 문제 은행으로 모든 오답 선지가 왜 틀렸는지 완벽 다이어그램 해설" },
+      { name: "K-Study 오르비 빅데이터 포털", exam: "의대/메디컬 N수", acc: "1.3만건 입시표본", rating: 4.8, tags: ["백분위 분석", "정시 합격선", "시대인재/강대"], desc: "전국 최상위권 의대 지망생들의 표본 점수와 킬러문항 적중률을 교차 검증" },
+      { name: "Megastudy 스마트 러닝 AI", exam: "고등 내신/수능", acc: "Big Data 1위", rating: 4.9, tags: ["메가패스", "오답노트 자동화", "풀이 시간"], desc: "수험생 100만 명의 문항별 체류 시간과 취약 단원 알고리즘 분석" },
+      { name: "Kaplan AI Test Prep", exam: "GRE / GMAT / MCAT", acc: "Adaptive Engine", rating: 4.7, tags: ["Predictive Score", "On-Demand", "Strategy"], desc: "모의고사 1회 풀이로 실제 시험 환산 점수를 98% 정확도로 예측하는 AI 엔진" },
+      { name: "The Princeton Review AI", exam: "SAT / AP Exams", acc: "Score Guarantee", rating: 4.7, tags: ["AP 5점 전략", "Pacing Drill", "Cram Course"], desc: "문항당 60초 페이싱(Pacing) 훈련과 킬러 문항 스킵 전략을 훈련하는 시스템" },
+      { name: "Knovva Academy (IB DP AI)", exam: "IB Diploma", acc: "Criterion Matched", rating: 4.8, tags: ["TOK Essay", "EE Assessment", "Global 7pt"], desc: "국제 바칼로레아(IB) 서술형 에세이 및 킬러 논술 과제를 루브릭 규격으로 채점" },
+      { name: "Magoosh Adaptive Prep", exam: "GRE / SAT / IELTS", acc: "Micro-Lesson", rating: 4.6, tags: ["Affordable", "Video Solution", "Study Schedules"], desc: "모든 킬러 문항마다 1분 핵심 비디오 해설이 연결되어 막힘없는 자율 학습 보장" },
+      { name: "Etoos A-Check", exam: "수능/학평", acc: "AI 맞춤 문항", rating: 4.6, tags: ["유사 킬러 추천", "성적 추이", "대치동 라인"], desc: "틀린 문제의 오답 메커니즘과 일치하는 쌍둥이 문항을 무제한 생성해 약점 극복" },
+      { name: "Testbook AI Exam Engine", exam: "Indian IIT-JEE / UPSC", acc: "Extreme Scale", rating: 4.8, tags: ["World Toughest", "100M Questions", "Per-Second"], desc: "세계에서 가장 경쟁이 치열한 인도 공대(IIT) 입시 킬러 문항 초 단위 풀이 시간 분석" },
+      { name: "Albert.io (AP Practice)", exam: "AP / SAT / ACT", acc: "In-depth Tags", rating: 4.7, tags: ["Immediate Feedback", "School License", "Standards"], desc: "AP 미국사, 미적분, 물리학의 킬러 복수 정답 선지를 논리적으로 해부" },
+      { name: "Riiid (SANTA AI)", exam: "TOEIC / SAT", acc: "Transformer IRT", rating: 4.7, tags: ["EdTech AI Core", "Score Boost", "Patented"], desc: "트랜스포머 기반 딥러닝으로 단 20문항 풀이만으로 토익 및 대입 점수를 즉각 예측" },
+      { name: "Paper Video (Cambridge/Oxford)", exam: "A-Levels / GCSE", acc: "Exam Board Match", rating: 4.8, tags: ["Step by Step", "Past Papers", "UK Elite"], desc: "영국 옥스퍼드/케임브리지 입시를 위한 과거 20개년 킬러 기출 문제 전수 비디오 데이터셋" }
+    ];
+
+    document.getElementById('examGrid').innerHTML = EXAM_PLATFORMS.map((e, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-rose-950/60 hover:border-rose-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-rose-400 bg-rose-950/60 px-2.5 py-0.5 rounded-lg border border-rose-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-amber-400">★ ${e.rating}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-rose-300 transition">${e.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${e.desc}</p>
+        </div>
+        <div>
+          <div class="py-2 border-y border-rose-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <span class="text-slate-500 block text-[9px]">시험 타겟</span>${e.exam}
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${e.tags.map(t => `<span class="text-[10px] bg-rose-950/60 text-rose-300 px-2 py-0.5 rounded border border-rose-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    let timerInterval = null;
+    let timerSec = 0;
+    function startKillerTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerSec = 0;
+      timerInterval = setInterval(() => {
+        timerSec++;
+        const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+        const s = String(timerSec % 60).padStart(2, '0');
+        document.getElementById('killerTimerDisplay').textContent = `⏱️ ${m}:${s} / 03:40`;
+        if (timerSec >= 220) {
+          clearInterval(timerInterval);
+          document.getElementById('killerTimerDisplay').textContent = `⚠️ 시간 초과! (03:40)`;
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

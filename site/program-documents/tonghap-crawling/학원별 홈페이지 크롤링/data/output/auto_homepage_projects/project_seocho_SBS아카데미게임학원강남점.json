@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "847a4b2a-cac0-4937-b959-faeaf7a1b980",
+  "revision": 1,
+  "name": "SBS아카데미게임학원 강남점",
+  "updatedAt": "2026-10-20T10:25:21.911377Z",
+  "academy": {
+    "name": "SBS아카데미게임학원 강남점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "강남게임학원, 게임아카데미, 게임원화, 게임기획, 게임그래픽, 게임프로그래밍, 웹툰, 유튜브크리에이터, 이모티콘제작, 1인게임개발",
+    "phone": "02-539-8555",
+    "url": "https://gangnam.sbsgameacademy.com",
+    "address": "서울 서초구 서초동 1309-8 KI타워 8~9층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#08cee8",
+      "border": "#222222"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "d59fbf38-d2b4-4025-bde3-ea9658597657",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "7b1acaaf-47fa-44db-b678-4336706dab0c",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미게임학원 강남점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-539-8555",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e7a2a219-eeef-42a8-a3e0-a3da0beea381",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미게임학원",
+            "body": "강남게임학원, 게임아카데미, 게임원화, 게임기획, 게임그래픽, 게임프로그래밍, 웹툰, 유튜브크리에이터, 이모티콘제작, 1인게임개발",
+            "button": "입학 상담 신청",
+            "link": "02-539-8555",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4b48df93-a82c-4693-b3ce-45f98e48d24f",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "프로젝트",
+            "body": "Team Project\n게임개발 및 각종 이력에 필요한 필수 요소로 구성된SBS아카데미게임학원의 시그니처\nGAME JAM48시간 동안 기획부터 개발까지 2박 3일 직접 게임을 만드는 창작 축제!\nGAME JAM48시간 동안 기획부터 개발까지 2박 3일 직접 게임을 만드는 창작 축제!\nGAME JAM",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2564a8a4-1a14-49dd-bf85-37aa9e756177",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "02-539-8555",
+            "body": "수강료조회최대 40% 할인\n국비지원조회\n맞춤과정찾기\n방학특강조회\n국비지원조회",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "40a2f95a-e140-43c8-a9dd-75c3a7d81d82",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6b7333c7-7a5f-483b-a8ec-9bf1ebdb39a3",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0a5d4358-e8bd-4464-9c90-ba1f2acb417a",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-539-8555\n위치: 서울 서초구 서초동 1309-8 KI타워 8~9층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-539-8555",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c9bc5572-00ce-42c2-a76f-0ec428d61a8a",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 SBS아카데미게임학원 강남점. All rights reserved.",
+            "body": "주소: 서울 서초구 서초동 1309-8 KI타워 8~9층 | 대표번호: 02-539-8555",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

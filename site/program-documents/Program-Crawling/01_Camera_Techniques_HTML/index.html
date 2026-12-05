@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시네마틱 카메라 기법 44선 인터랙티브 모션 마스터 가이드 | K-Study</title>
+
+  <!-- Pretendard 한글 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#EEF4FF',
+              100: '#D9E6FF',
+              500: '#3267FF',
+              600: '#2552D4',
+              700: '#1D40AA',
+            },
+            accent: {
+              50: '#F7F2FF',
+              100: '#EBDDFF',
+              500: '#7C3AED',
+              600: '#6D28D9',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background: linear-gradient(180deg, #F5F8FF 0%, #FAFCFF 40%, #F6F2FF 100%);
+      color: #101828;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid #E6ECF7;
+      box-shadow: 0 10px 30px rgba(50, 103, 255, 0.05);
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #E6ECF7;
+    }
+    .tab-active {
+      background: #3267FF !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 14px rgba(50, 103, 255, 0.35);
+    }
+    .toast-msg {
+      animation: fadeInOut 2.2s forwards;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(16px); }
+      15% { opacity: 1; transform: translateY(0); }
+      85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-16px); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- 1. 블러 글래스모피즘 헤더 네비게이션 -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#3267FF] to-[#7C3AED] text-white flex items-center justify-center font-black text-lg shadow-md shadow-brand-500/25">
+          <i data-lucide="video" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-slate-900 leading-tight">시네마틱 카메라 기법 44선 모션 마스터 가이드</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">
+              <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+              전 기법 60fps 실시간 모션 프리뷰
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">자체 제작 3D 그리드 & 피규어 모션 엔진 · 원본 영상 3종 · AI 프롬프트 스튜디오</p>
+        </div>
+      </div>
+
+      <!-- 상단 액션 바 -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <div class="relative hidden md:block">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-slate-400"></i>
+          <input type="text" id="globalSearchInput" placeholder="기법명, 키워드, 영화 검색..." 
+                 class="w-60 pl-9 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all">
+        </div>
+        <button onclick="scrollToMasterPlayer()" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-brand-50 text-brand-600 hover:bg-brand-100 border border-brand-200 transition-all flex items-center gap-1.5">
+          <i data-lucide="play-circle" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">원본 영상 3종 플레이어</span>
+        </button>
+        <button onclick="switchView('prompt-studio')" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-accent-50 text-accent-600 hover:bg-accent-100 border border-accent-200 transition-all flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>AI 프롬프트 스튜디오</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 히어로 배너 섹션 -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 w-full">
+    <div class="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-[#101828] via-[#1E293B] to-[#0F172A] p-6 sm:p-10 text-white shadow-xl">
+      <!-- 배경 장식 글로우 -->
+      <div class="absolute -right-20 -top-20 w-96 h-96 bg-[#3267FF]/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute right-60 -bottom-20 w-80 h-80 bg-[#7C3AED]/20 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10 max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-white/10 backdrop-blur-md border border-white/15 text-blue-200">
+          <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-blue-400"></i>
+          촬영 감독 & 차세대 AI 크리에이터를 위한 시네마틱 레퍼런스
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+          화면을 지배하는 연출의 미학,<br class="hidden sm:inline">
+          <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+            44가지 카메라 기법 실시간 모션 인터랙티브 가이드
+          </span>
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+          단순한 비디오 잘라붙이기나 정적 이미지가 아닌, <strong>원본 영상의 미학(오렌지 피규어, 3D 원근 그리드, 뷰파인더 HUD)을 100% 동일한 비주얼 톤으로 자체 재창조한 60fps 실시간 모션 시뮬레이터</strong>를 제공합니다. 카메라 움직임, 연출·시간, 트랜지션뿐만 아니라 앵글, 샷 사이즈, 특수 무빙까지 모두 살아 움직이는 인터랙티브 프리뷰로 확인하세요.
+        </p>
+
+        <!-- 핵심 카운트 스탯 -->
+        <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+            <span class="text-xs text-slate-400 block font-medium">실시간 모션 시뮬레이션</span>
+            <span class="text-xl sm:text-2xl font-black text-white">44<span class="text-xs text-blue-400 font-bold ml-1">전 기법 탑재</span></span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+            <span class="text-xs text-slate-400 block font-medium">자체 제작 모션 엔진</span>
+            <span class="text-xl sm:text-2xl font-black text-white">60fps<span class="text-xs text-purple-400 font-bold ml-1">부드러운 루프</span></span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+            <span class="text-xs text-slate-400 block font-medium">원본 영상 3편</span>
+            <span class="text-xl sm:text-2xl font-black text-white">레퍼런스<span class="text-xs text-emerald-400 font-bold ml-1">플레이어 지원</span></span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+            <span class="text-xs text-slate-400 block font-medium">AI 비디오 호환</span>
+            <span class="text-xl sm:text-2xl font-black text-white">100%<span class="text-xs text-amber-400 font-bold ml-1">프롬프트 제공</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. [상단 마스터 비디오 플레이어 존] (원본 영상 3종 레퍼런스 플레이어) -->
+  <section id="masterPlayerSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
+    <div class="glass-card rounded-[24px] p-6 sm:p-8 space-y-6">
+      
+      <!-- 상단 컨트롤 헤더 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-brand-50 text-brand-600 border border-brand-200">MASTER REFERENCE</span>
+            <h3 class="text-xl font-black text-slate-900" id="currentMasterTitle">카메라 기법 1/3 — 카메라의 움직임 (01~08)</h3>
+          </div>
+          <p class="text-xs text-slate-500 mt-1" id="currentMasterSubtitle">카메라 위치를 고정하거나 공간 속에서 이동하며 피사체를 담아내는 물리적 운동 기법</p>
+        </div>
+
+        <!-- 3개 파트 탭 버튼 -->
+        <div class="bg-slate-100 p-1.5 rounded-2xl flex items-center gap-1 border border-slate-200">
+          <button onclick="changeMasterVideo(1)" id="partBtn1" class="master-part-btn px-3.5 py-2 text-xs font-black rounded-xl tab-active transition-all">
+            Part 1. 움직임 (01~08)
+          </button>
+          <button onclick="changeMasterVideo(2)" id="partBtn2" class="master-part-btn px-3.5 py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+            Part 2. 연출·시간 (09~16)
+          </button>
+          <button onclick="changeMasterVideo(3)" id="partBtn3" class="master-part-btn px-3.5 py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+            Part 3. 전환효과 (17~24)
+          </button>
+        </div>
+      </div>
+
+      <!-- 비디오 뷰어 영역 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- 메인 비디오 스크린 -->
+        <div class="lg:col-span-8 bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-800 relative group aspect-[716/794] max-h-[600px] flex items-center justify-center mx-auto w-full">
+          <video id="masterVideo" loop autoplay muted playsinline class="w-full h-full object-contain">
+            <source src="assets_camera/video1_movement.mp4" type="video/mp4">
+            <source src="https://btcdn.etoland.co.kr/static/media/etohumor07/2026/1013/402a98a6-2e1e-42e0-bda8-c473ab7583d7_aa.mp4" type="video/mp4">
+            브라우저가 비디오 태그를 지원하지 않습니다.
+          </video>
+
+          <!-- 오버레이 컨트롤 바 -->
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 flex items-center justify-between text-white opacity-90 group-hover:opacity-100 transition-opacity">
+            <div class="flex items-center gap-3">
+              <button onclick="toggleMasterPlay()" id="masterPlayBtn" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md flex items-center justify-center transition-all">
+                <i data-lucide="pause" id="masterPlayIcon" class="w-4 h-4"></i>
+              </button>
+              <button onclick="toggleMasterMute()" id="masterMuteBtn" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md flex items-center justify-center transition-all">
+                <i data-lucide="volume-x" id="masterMuteIcon" class="w-4 h-4"></i>
+              </button>
+              <div class="text-xs font-mono font-medium text-slate-300">
+                <span id="masterCurrentTime">00:00</span> / <span id="masterDuration">00:10</span>
+              </div>
+            </div>
+
+            <!-- 배속 컨트롤 -->
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="text-slate-400 font-bold mr-1 hidden sm:inline">재생속도:</span>
+              <button onclick="setMasterSpeed(0.5)" class="speed-btn px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-bold">0.5x</button>
+              <button onclick="setMasterSpeed(1.0)" class="speed-btn px-2 py-1 rounded bg-brand-500 text-[11px] font-bold">1.0x</button>
+              <button onclick="setMasterSpeed(1.5)" class="speed-btn px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-bold">1.5x</button>
+              <button onclick="setMasterSpeed(2.0)" class="speed-btn px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-bold">2.0x</button>
+              <button onclick="toggleMasterFullscreen()" class="ml-2 w-8 h-8 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center">
+                <i data-lucide="maximize" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 해당 파트의 8개 기법 빠른 점프 및 하이라이트 내비게이터 -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">이 영상 속 8개 기법 빠른 바로가기</span>
+            <span class="text-[11px] text-brand-600 font-bold">클릭 시 상세 이동</span>
+          </div>
+
+          <div id="masterJumpList" class="space-y-2 max-h-[540px] overflow-y-auto pr-1 custom-scrollbar">
+            <!-- JS 동적 렌더링 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 네비게이션 & 필터 툴바 -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full">
+    <div class="bg-white border border-[#E6ECF7] rounded-[22px] p-4 shadow-sm space-y-4">
+      
+      <!-- 상단 카테고리 알약 탭 -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 custom-scrollbar w-full sm:w-auto">
+          <button onclick="filterCategory('all')" class="cat-pill px-4 py-2 text-xs font-black rounded-xl tab-active transition-all whitespace-nowrap active:scale-95" data-cat="all">
+            전체 보기 (44)
+          </button>
+          <button onclick="filterCategory('movement')" class="cat-pill px-4 py-2 text-xs font-bold rounded-xl bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all whitespace-nowrap active:scale-95" data-cat="movement">
+            카메라 움직임 (08)
+          </button>
+          <button onclick="filterCategory('direction')" class="cat-pill px-4 py-2 text-xs font-bold rounded-xl bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all whitespace-nowrap active:scale-95" data-cat="direction">
+            촬영방식·시간 (08)
+          </button>
+          <button onclick="filterCategory('transition')" class="cat-pill px-4 py-2 text-xs font-bold rounded-xl bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all whitespace-nowrap active:scale-95" data-cat="transition">
+            장면 전환 (08)
+          </button>
+          <button onclick="filterCategory('angle')" class="cat-pill px-4 py-2 text-xs font-bold rounded-xl bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all whitespace-nowrap active:scale-95" data-cat="angle">
+            카메라 앵글 (07)
+          </button>
+          <button onclick="filterCategory('shotsize')" class="cat-pill px-4 py-2 text-xs font-bold rounded-xl bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all whitespace-nowrap active:scale-95" data-cat="shotsize">
+            샷 사이즈 (08)
+          </button>
+          <button onclick="filterCategory('special')" class="cat-pill px-4 py-2 text-xs font-bold rounded-xl bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all whitespace-nowrap active:scale-95" data-cat="special">
+            특수 무빙 (05)
+          </button>
+        </div>
+
+        <!-- 뷰 모드 스위처 -->
+        <div class="bg-slate-100 p-1 rounded-xl flex items-center gap-1 border border-slate-200 self-end sm:self-center">
+          <button onclick="switchView('grid')" id="viewBtnGrid" title="그리드 카드 뷰" class="p-1.5 rounded-lg bg-white text-brand-600 shadow-xs transition-all">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          </button>
+          <button onclick="switchView('table')" id="viewBtnTable" title="테이블 비교 뷰" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition-all">
+            <i data-lucide="table" class="w-4 h-4"></i>
+          </button>
+          <button onclick="switchView('prompt-studio')" id="viewBtnPrompt" title="AI 프롬프트 스튜디오" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition-all">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 하단 검색 & 옵션 -->
+      <div class="flex items-center justify-between flex-wrap gap-3 pt-2 border-t border-slate-100">
+        <div class="relative flex-1 min-w-[240px]">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3 text-slate-400"></i>
+          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="기법 이름, 영문명, 설명, 태그, 영화 사례 실시간 검색..." 
+                 class="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all">
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <button onclick="toggleOnlyFavorites()" id="favFilterBtn" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 font-bold text-slate-700 flex items-center gap-1.5 transition-all">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span>북마크 기법 (<span id="favCount">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. [메인 뷰 1: 그리드 카드 뷰 (44개 전 기법 실시간 모션 캔버스)] -->
+  <main id="gridView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-bold text-slate-700">카메라 기법 아카이브:</span>
+        <span class="px-2 py-0.5 rounded-full text-xs font-black bg-brand-50 text-brand-600 border border-brand-200" id="resultCount">44개 기법</span>
+      </div>
+      <div class="text-xs text-slate-500 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>모든 카드가 60fps 실시간 애니메이션으로 작동 중입니다. 카드를 클릭하면 상세 분석 모달이 열립니다.</span>
+      </div>
+    </div>
+
+    <!-- 카드 그리드 컨테이너 -->
+    <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- JS 동적 렌더링 -->
+    </div>
+
+    <!-- 빈 검색 결과 안내 -->
+    <div id="noResults" class="hidden text-center py-20 bg-white rounded-3xl border border-dashed border-slate-200 space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <h4 class="text-base font-bold text-slate-800">일치하는 카메라 기법을 찾을 수 없습니다</h4>
+      <p class="text-xs text-slate-500">검색어나 카테고리 필터를 변경해 보세요.</p>
+      <button onclick="resetFilters()" class="px-4 py-2 text-xs font-bold rounded-xl bg-brand-50 text-brand-600 hover:bg-brand-100 transition-all">
+        전체 기법 다시 보기
+      </button>
+    </div>
+  </main>
+
+  <!-- 6. [메인 뷰 2: 테이블 비교 뷰] -->
+  <section id="tableView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1">
+    <div class="glass-card rounded-[24px] overflow-hidden shadow-sm">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+          <i data-lucide="table" class="w-4 h-4 text-brand-500"></i>
+          카메라 기법 44종 사양 및 연출 비교 데이터시트
+        </h3>
+        <span class="text-xs text-slate-500">열 제목을 클릭하여 확인할 수 있습니다</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50/80 border-b border-slate-200 text-slate-600 font-bold">
+              <th class="p-3.5 pl-6 w-16">No</th>
+              <th class="p-3.5 w-48">기법명 / 영문명</th>
+              <th class="p-3.5 w-28">카테고리</th>
+              <th class="p-3.5">핵심 메커니즘 및 시각적 효과</th>
+              <th class="p-3.5 w-48">추천 장비 / 리그</th>
+              <th class="p-3.5 w-40">영화 대표 레퍼런스</th>
+              <th class="p-3.5 pr-6 w-24 text-center">액션</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100">
+            <!-- JS 동적 렌더링 -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. [메인 뷰 3: AI 프롬프트 스튜디오] -->
+  <section id="promptStudioView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- 좌측: 인터랙티브 프롬프트 빌더 -->
+      <div class="lg:col-span-5 glass-card rounded-[24px] p-6 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-accent-50 text-accent-600 border border-accent-200">AI PROMPT GENERATOR</span>
+          <h3 class="text-lg font-black text-slate-900 mt-2">시네마틱 AI 비디오 프롬프트 빌더</h3>
+          <p class="text-xs text-slate-500 mt-1">Runway Gen-3, Kling 2.6/3.0, Sora, Luma에 최적화된 프롬프트 자동 조합기</p>
+        </div>
+
+        <div class="space-y-4 text-xs">
+          <!-- 1. 카메라 기법 선택 -->
+          <div>
+            <label class="block font-bold text-slate-700 mb-1.5">1. 카메라 기법 선택</label>
+            <select id="builderTechnique" onchange="generateCustomPrompt()" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-500/30">
+              <!-- JS 옵션 채움 -->
+            </select>
+          </div>
+
+          <!-- 2. 피사체 / 씬 설명 -->
+          <div>
+            <label class="block font-bold text-slate-700 mb-1.5">2. 피사체 및 행동 (한글 또는 영문)</label>
+            <input type="text" id="builderSubject" oninput="generateCustomPrompt()" value="a lone samurai walking through neon rainy cyberpunk alley" 
+                   class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-500/30" placeholder="예: a vintage sports car driving along the coast">
+          </div>
+
+          <!-- 3. 앵글 및 샷 사이즈 -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1.5">3. 앵글 (Angle)</label>
+              <select id="builderAngle" onchange="generateCustomPrompt()" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <option value="cinematic eye-level angle">아이 레벨 (Eye-level)</option>
+                <option value="dramatic low-angle shot looking up">로우 앵글 (Low-angle)</option>
+                <option value="vulnerable high-angle shot looking down">하이 앵글 (High-angle)</option>
+                <option value="unsettling Dutch angle with diagonal tension">더치 앵글 (Dutch-angle)</option>
+                <option value="top-down bird-eye view with geometric symmetry">버드아이 뷰 (Top-down)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1.5">4. 샷 사이즈 (Shot Size)</label>
+              <select id="builderShotSize" onchange="generateCustomPrompt()" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <option value="medium shot">미디엄 샷 (Medium)</option>
+                <option value="wide establishing shot">와이드 샷 (Wide)</option>
+                <option value="intense close-up shot">클로즈업 (Close-up)</option>
+                <option value="macro extreme close-up">익스트림 클로즈업 (ECU)</option>
+                <option value="epic extreme long shot">익스트림 롱 샷 (ELS)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4. 조명 및 렌즈 분위기 -->
+          <div>
+            <label class="block font-bold text-slate-700 mb-1.5">5. 조명 및 시네마 스타일</label>
+            <select id="builderLighting" onchange="generateCustomPrompt()" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <option value="volumetric golden hour lighting, 35mm anamorphic lens, 8k resolution">골든 아워 역광 + 35mm 아나모픽</option>
+              <option value="moody neon lighting, soft volumetric fog, blade runner aesthetic">사이버펑크 네온 + 볼륨 안개</option>
+              <option value="natural soft diffused daylight, shallow depth of field, photorealistic">자연스러운 부드러운 주광 + 얕은 심도</option>
+              <option value="high-contrast film noir chiaroscuro shadows, dramatic spotlight">필름 누아르 강한 명암 대비</option>
+              <option value="vintage 1970s film grain, Kodak Portra color grading">1970년대 빈티지 필름 그레인</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 완성된 프롬프트 출력 상자 -->
+        <div class="bg-slate-900 rounded-2xl p-4 text-white space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-400">완성된 생성형 AI 프롬프트 (Prompt)</span>
+            <button onclick="copyGeneratedPrompt()" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-brand-500 hover:bg-brand-600 transition-all flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>복사하기</span>
+            </button>
+          </div>
+          <p id="generatedPromptOutput" class="text-xs text-slate-200 leading-relaxed font-mono select-all bg-black/30 p-3 rounded-xl border border-white/10">
+            <!-- 동적 조합 -->
+          </p>
+        </div>
+      </div>
+
+      <!-- 우측: 44개 기법별 프리셋 프롬프트 모음 -->
+      <div class="lg:col-span-7 glass-card rounded-[24px] p-6 space-y-4 flex flex-col">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-black text-slate-900">44가지 시네마틱 프롬프트 프리셋</h3>
+            <p class="text-xs text-slate-500">원하는 기법을 선택하여 즉시 복사하거나 편집기에 적용하세요</p>
+          </div>
+          <span class="text-xs text-slate-400 font-bold">원클릭 복사 지원</span>
+        </div>
+
+        <div id="promptPresetList" class="space-y-3 overflow-y-auto max-h-[640px] pr-2 custom-scrollbar">
+          <!-- JS 동적 렌더링 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. [상세 보기 모달 (Detail Modal - 대형 캔버스 모션 시뮬레이터)] -->
+  <div id="detailModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-4xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-slate-200 flex flex-col animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- 모달 상단 헤더 -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <div class="flex items-center gap-3">
+          <span id="modalNo" class="w-8 h-8 rounded-xl bg-brand-500 text-white flex items-center justify-center font-black text-sm">01</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="modalTitle" class="text-lg font-black text-slate-900">패닝</h3>
+              <span id="modalEnTitle" class="text-xs text-slate-500 font-medium">Pan (Panning)</span>
+            </div>
+            <span id="modalCategoryBadge" class="inline-block mt-0.5 text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md border border-brand-200">카메라 움직임</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleFavoriteCurrentModal()" id="modalFavBtn" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-400 transition-all">
+            <i data-lucide="bookmark" id="modalFavIcon" class="w-4 h-4"></i>
+          </button>
+          <button onclick="closeModal()" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-500 transition-all">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 모달 바디 스크롤 영역 -->
+      <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar text-xs leading-relaxed text-slate-700">
+        
+        <!-- 대형 캔버스 모션 뷰포트 -->
+        <div class="rounded-2xl overflow-hidden bg-slate-900 aspect-video max-h-80 flex items-center justify-center relative shadow-inner">
+          <canvas id="modalCanvas" width="640" height="360" class="w-full h-full object-contain"></canvas>
+          <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-black bg-black/60 backdrop-blur-md text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            LIVE 60FPS SIMULATION
+          </div>
+        </div>
+
+        <!-- 1. 한 줄 핵심 요약 -->
+        <div class="bg-brand-50/70 border border-brand-200 rounded-2xl p-4">
+          <span class="text-[11px] font-black text-brand-700 uppercase tracking-wider block mb-1">핵심 요약</span>
+          <p id="modalSummary" class="text-sm font-bold text-brand-900 leading-snug">카메라 위치는 고정한 채 수평축(좌우)으로 회전하는 시선 이동 기법</p>
+        </div>
+
+        <!-- 2. 세부 스펙 4분할 그리드 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-slate-900 font-bold">
+              <i data-lucide="cog" class="w-4 h-4 text-brand-500"></i>
+              <span>물리적 메커니즘 및 작동 원리</span>
+            </div>
+            <p id="modalPrinciple" class="text-slate-600">...</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-slate-900 font-bold">
+              <i data-lucide="sparkle" class="w-4 h-4 text-accent-500"></i>
+              <span>시네마틱 심리 연출 효과</span>
+            </div>
+            <p id="modalEffect" class="text-slate-600">...</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-slate-900 font-bold">
+              <i data-lucide="wrench" class="w-4 h-4 text-emerald-600"></i>
+              <span>추천 장비 / 카메라 리그</span>
+            </div>
+            <p id="modalEquipment" class="text-slate-600">...</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-slate-900 font-bold">
+              <i data-lucide="film" class="w-4 h-4 text-rose-500"></i>
+              <span>세계 명작 영화 대표 레퍼런스</span>
+            </div>
+            <p id="modalMovieExample" class="text-slate-600">...</p>
+          </div>
+        </div>
+
+        <!-- 3. AI 비디오 프롬프트 섹션 -->
+        <div class="bg-slate-900 rounded-2xl p-4 text-white space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-amber-400 font-bold text-xs">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>AI 비디오 생성용 최적화 프롬프트 (Runway / Kling / Sora)</span>
+            </div>
+            <button onclick="copyModalPrompt()" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-brand-500 hover:bg-brand-600 transition-all flex items-center gap-1">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              <span>프롬프트 복사</span>
+            </button>
+          </div>
+          <p id="modalPrompt" class="text-xs font-mono text-slate-300 bg-black/40 p-3 rounded-xl border border-white/10 select-all leading-relaxed">
+            ...
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 모달 푸터 -->
+      <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between">
+        <span class="text-[11px] text-slate-400">ESC 키를 누르거나 바깥 영역을 클릭하면 닫힙니다.</span>
+        <button onclick="closeModal()" class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-800 hover:bg-slate-900 text-white transition-all">
+          닫기
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 토스트 알림 팝업 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-bold border border-white/10 toast-msg">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">복사되었습니다!</span>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="mt-auto border-t border-slate-200 bg-white/80 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+      <div class="flex items-center justify-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+        <span class="text-xs font-black text-slate-900">시네마틱 카메라 기법 44선 인터랙티브 모션 마스터 가이드</span>
+      </div>
+      <p class="text-xs text-slate-500">
+        44종 전 기법 순수 Canvas 60fps 애니메이션 엔진 탑재 · K-Study 고유 디자인 시스템 표준 적용
+      </p>
+      <p class="text-[11px] text-slate-400">
+        © 2026 K-Study Production. All rights reserved. Video & Cinematic Aesthetics Reference.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 9. 카메라 모션 엔진 로드 -->
+  <script>
+
+// =========================================================================
+// 시네마틱 카메라 기법 44종 순수 Canvas 실시간 애니메이션 엔진
+// =========================================================================
+
+class CameraMotionEngine {
+  constructor() {
+    this.canvases = new Map();
+    this.observer = null;
+    this.animFrameId = null;
+    this.startTime = performance.now();
+    this.initObserver();
+  }
+
+  initObserver() {
+    this.observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.dataset.techId;
+        if (entry.isIntersecting) {
+          this.canvases.set(id, entry.target);
+        } else {
+          this.canvases.delete(id);
+        }
+      });
+      if (this.canvases.size > 0 && !this.animFrameId) {
+        this.startLoop();
+      } else if (this.canvases.size === 0 && this.animFrameId) {
+        cancelAnimationFrame(this.animFrameId);
+        this.animFrameId = null;
+      }
+    }, { threshold: 0.1 });
+  }
+
+  registerCanvas(canvas, techId) {
+    canvas.dataset.techId = techId;
+    this.observer.observe(canvas);
+  }
+
+  startLoop() {
+    const loop = (now) => {
+      const t = (now - this.startTime) / 1000;
+      this.canvases.forEach((canvas, techId) => {
+        this.renderTech(canvas, techId, t);
+      });
+      this.animFrameId = requestAnimationFrame(loop);
+    };
+    this.animFrameId = requestAnimationFrame(loop);
+  }
+
+  // 공통 그래픽 기본 유틸
+  drawBaseGrid(ctx, w, h, camX, camY, fov, pitch = 0, roll = 0) {
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    if (roll !== 0) ctx.rotate(roll);
+
+    const horizonY = 15 + pitch;
+    // 하늘 그라데이션
+    const skyGrad = ctx.createLinearGradient(0, -h/2, 0, horizonY);
+    skyGrad.addColorStop(0, '#FAF7F5');
+    skyGrad.addColorStop(1, '#F3EAE4');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(-w/2, -h/2, w, h/2 + horizonY);
+
+    // 원경 산 및 도시 빌딩 실루엣
+    ctx.fillStyle = '#E6D7CE';
+    ctx.beginPath();
+    // 산 1
+    ctx.moveTo(-w/2, horizonY);
+    ctx.quadraticCurveTo(-w/4 + camX * 0.2, horizonY - 25, 0 + camX * 0.2, horizonY);
+    ctx.quadraticCurveTo(w/4 + camX * 0.2, horizonY - 35, w/2, horizonY);
+    ctx.lineTo(w/2, horizonY);
+    ctx.lineTo(-w/2, horizonY);
+    ctx.fill();
+
+    // 도시 빌딩 블록 실루엣
+    ctx.fillStyle = '#DFD0C6';
+    const bOffset = (camX * 0.4) % 40;
+    for (let x = -w/2 - 40; x < w/2 + 40; x += 30) {
+      const bh = 15 + Math.sin(x * 12.3) * 12;
+      ctx.fillRect(x + bOffset, horizonY - bh, 22, bh);
+    }
+
+    // 바닥 평면 그라데이션
+    const groundGrad = ctx.createLinearGradient(0, horizonY, 0, h/2);
+    groundGrad.addColorStop(0, '#EFE8E1');
+    groundGrad.addColorStop(1, '#FBF9F7');
+    ctx.fillStyle = groundGrad;
+    ctx.fillRect(-w/2, horizonY, w, h/2 - horizonY);
+
+    // 원근 그리드 라인 (3D Perspective Grid)
+    ctx.strokeStyle = '#D7C7BD';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    const vanishingX = camX * 0.5;
+    for (let gx = -w; gx <= w; gx += 30) {
+      ctx.moveTo(vanishingX, horizonY);
+      ctx.lineTo(gx - camX * 1.5, h / 2);
+    }
+    // 수평 깊이선
+    for (let d = 0; d < 8; d++) {
+      const yNorm = Math.pow(d / 7, 2.2);
+      const gy = horizonY + yNorm * (h / 2 - horizonY);
+      ctx.moveTo(-w/2, gy);
+      ctx.lineTo(w/2, gy);
+    }
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // 오렌지색 미니멀 3D 캐릭터 그리기
+  drawFigure(ctx, x, y, scale = 1, pose = 'idle', alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    const mainColor = '#C83B1A'; // 시그니처 딥 오렌지
+    const headColor = '#D94826';
+
+    // 그림자
+    ctx.fillStyle = 'rgba(180, 150, 140, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(0, 48, 14, 4.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 다리
+    ctx.fillStyle = mainColor;
+    if (pose === 'walk1') {
+      ctx.fillRect(-7, 24, 5, 24);
+      ctx.fillRect(2, 21, 5, 23);
+    } else if (pose === 'walk2') {
+      ctx.fillRect(-7, 21, 5, 23);
+      ctx.fillRect(2, 24, 5, 24);
+    } else if (pose === 'jump') {
+      ctx.fillRect(-8, 18, 5, 18);
+      ctx.fillRect(3, 18, 5, 18);
+    } else {
+      ctx.fillRect(-6, 22, 4.5, 25);
+      ctx.fillRect(1.5, 22, 4.5, 25);
+    }
+
+    // 몸통 (라운드 캡슐)
+    ctx.beginPath();
+    ctx.roundRect(-8, 0, 16, 24, 4);
+    ctx.fill();
+
+    // 팔
+    if (pose === 'jump') {
+      // 만세 제스처
+      ctx.fillRect(-12, -10, 4, 18);
+      ctx.fillRect(8, -10, 4, 18);
+    } else {
+      ctx.fillRect(-11, 2, 3.5, 18);
+      ctx.fillRect(7.5, 2, 3.5, 18);
+    }
+
+    // 목과 머리
+    ctx.fillStyle = headColor;
+    ctx.beginPath();
+    ctx.arc(0, -10, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // 뷰파인더 HUD 오버레이
+  drawHUD(ctx, w, h, angleStr, extraStr) {
+    ctx.save();
+    ctx.strokeStyle = '#8E7B71';
+    ctx.lineWidth = 1.5;
+
+    // 네 모서리 브래킷
+    const m = 12;
+    const len = 12;
+    // 좌상
+    ctx.beginPath();
+    ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
+    // 우상
+    ctx.moveTo(w - m - len, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + len);
+    // 좌하
+    ctx.moveTo(m, h - m - len); ctx.lineTo(m, h - m); ctx.lineTo(m + len, h - m);
+    // 우하
+    ctx.moveTo(w - m - len, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - len);
+    ctx.stroke();
+
+    // REC 인디케이터
+    ctx.fillStyle = '#EF4444';
+    ctx.beginPath();
+    ctx.arc(m + 12, m + 8, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#78685F';
+    ctx.font = 'bold 9px monospace';
+    ctx.fillText('REC', m + 20, m + 11);
+
+    // 우상단 각도 / 메타데이터
+    if (angleStr) {
+      ctx.textAlign = 'right';
+      ctx.fillText(angleStr, w - m - 4, m + 11);
+    }
+    if (extraStr) {
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 8px monospace';
+      ctx.fillText(extraStr, w - m - 4, h - m - 4);
+    }
+
+    ctx.restore();
+  }
+
+  // ================= 44개 기법별 개별 렌더러 =================
+  renderTech(canvas, id, t) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    switch(id) {
+      // 01 패닝: 카메라가 좌우로 매끄럽게 회전
+      case '01_pan': {
+        const pan = Math.sin(t * 1.6) * 70;
+        this.drawBaseGrid(ctx, w, h, pan, 0, 1);
+        this.drawFigure(ctx, w/2 - pan * 0.9, h/2 + 10, 1.1);
+        this.drawHUD(ctx, w, h, `${Math.round(-pan * 0.4)}°`, 'PAN AXIS');
+        break;
+      }
+
+      // 02 틸트: 카메라가 상하로 회전
+      case '02_tilt': {
+        const tilt = Math.sin(t * 1.5) * 45;
+        this.drawBaseGrid(ctx, w, h, 0, tilt, 1, tilt);
+        this.drawFigure(ctx, w/2, h/2 + 10 + tilt * 0.9, 1.1);
+        this.drawHUD(ctx, w, h, `${Math.round(-tilt * 0.5)}°`, 'TILT VERT');
+        break;
+      }
+
+      // 03 돌리 인: 물리적 전진으로 깊이감과 시차가 변함
+      case '03_dolly_in': {
+        const cycle = (t * 0.55) % 1;
+        const scale = 0.65 + cycle * 1.1;
+        const gridPush = cycle * 60;
+        this.drawBaseGrid(ctx, w, h, 0, 0, scale, 0);
+        this.drawFigure(ctx, w/2, h/2 + 12 + cycle * 10, scale);
+        // 전경 기둥 시차(Parallax)
+        ctx.fillStyle = '#948074';
+        const colX1 = 45 - cycle * 60;
+        const colX2 = w - 45 + cycle * 60;
+        ctx.fillRect(colX1, h/2 - 20, 12, 70);
+        ctx.fillRect(colX2, h/2 - 20, 12, 70);
+        this.drawHUD(ctx, w, h, `${Math.round(24 + cycle * 26)}mm`, 'DOLLY IN');
+        break;
+      }
+
+      // 04 줌 인: 카메라 위치는 그대로, 렌즈 화각 확대
+      case '04_zoom_in': {
+        const cycle = (t * 0.6) % 1;
+        const zoom = 0.8 + cycle * 1.2;
+        ctx.save();
+        ctx.translate(w/2, h/2);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-w/2, -h/2);
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.0);
+        ctx.restore();
+        this.drawHUD(ctx, w, h, `${Math.round(24 + cycle * 85)}mm`, 'OPTICAL ZOOM');
+        break;
+      }
+
+      // 05 트래킹: 피사체와 나란히 달리는 이동 샷
+      case '05_tracking': {
+        const runCycle = (t * 4);
+        const pose = Math.floor(runCycle) % 2 === 0 ? 'walk1' : 'walk2';
+        const bgSpeed = (t * 120) % w;
+        this.drawBaseGrid(ctx, w, h, bgSpeed, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 10 + Math.abs(Math.sin(runCycle * Math.PI)) * -4, 1.1, pose);
+        // 전경 가로등/기둥 지나감
+        const poleX = (w + 60 - ((t * 220) % (w + 120)));
+        ctx.fillStyle = '#6E5D53';
+        ctx.fillRect(poleX, h/2 - 40, 14, 100);
+        this.drawHUD(ctx, w, h, '→ 1.8m/s', 'TRACKING');
+        break;
+      }
+
+      // 06 오빗 (아크 샷): 피사체 주변을 360도 원형 회전
+      case '06_orbit': {
+        const theta = t * 1.8;
+        const orbitX = Math.sin(theta) * 60;
+        this.drawBaseGrid(ctx, w, h, orbitX * 1.4, 0, 1);
+        // 바닥 궤도 점선 링
+        ctx.strokeStyle = '#B39F93';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.ellipse(w/2, h/2 + 45, 45, 14, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        this.drawHUD(ctx, w, h, `${Math.round((theta * 180 / Math.PI) % 360)}°`, 'ORBIT 360');
+        break;
+      }
+
+      // 07 크레인 업: 카메라가 공중으로 높이 솟구침
+      case '07_crane_up': {
+        const cycle = (t * 0.5) % 1;
+        const height = cycle * 60;
+        this.drawBaseGrid(ctx, w, h, 0, height * 0.8, 1, height * 0.7);
+        const figScale = 1.2 - cycle * 0.65;
+        this.drawFigure(ctx, w/2, h/2 + 10 + height * 0.6, figScale);
+        this.drawHUD(ctx, w, h, `↑ ${(cycle * 4.5).toFixed(1)}m`, 'CRANE UP');
+        break;
+      }
+
+      // 08 돌리 줌: 피사체 크기 고정, 배경 원근 뒤틀림
+      case '08_dolly_zoom': {
+        const pulse = (Math.sin(t * 1.5) + 1) / 2; // 0..1
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1 + pulse * 1.2);
+        // 인물은 가이드선 안에서 크기가 완벽히 잠김
+        ctx.strokeStyle = '#EF4444';
+        ctx.setLineDash([3, 3]);
+        ctx.strokeRect(w/2 - 25, h/2 - 35, 50, 75);
+        ctx.setLineDash([]);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        this.drawHUD(ctx, w, h, `${Math.round(18 + pulse * 50)}mm`, 'VERTIGO ZOOM');
+        break;
+      }
+
+      // 09 랙 포커스: 전경 초점 <-> 후경 초점 이동
+      case '09_rack_focus': {
+        const phase = (Math.sin(t * 1.8) + 1) / 2; // 0: 전경 초점, 1: 후경 초점
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        // 후경 인물 (phase에 따라 블러)
+        ctx.filter = `blur(${Math.max(0, (1 - phase) * 6)}px)`;
+        this.drawFigure(ctx, w/2 + 25, h/2 + 5, 0.95);
+        ctx.filter = 'none';
+
+        // 전경 꽃/오브젝트 (phase에 따라 블러)
+        ctx.filter = `blur(${Math.max(0, phase * 6)}px)`;
+        ctx.fillStyle = '#EF4444';
+        ctx.beginPath();
+        ctx.arc(w/2 - 45, h/2 + 25, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#10B981';
+        ctx.fillRect(w/2 - 47, h/2 + 39, 4, 25);
+        ctx.filter = 'none';
+
+        this.drawHUD(ctx, w, h, phase > 0.5 ? 'FOCUS: REAR' : 'FOCUS: FORE', 'RACK FOCUS');
+        break;
+      }
+
+      // 10 핸드헬드: 손떨림과 호흡 진동
+      case '10_handheld': {
+        const shakeX = Math.sin(t * 3.7) * 3 + Math.sin(t * 7.2) * 2;
+        const shakeY = Math.cos(t * 4.1) * 3 + Math.sin(t * 8.3) * 1.5;
+        const shakeRot = Math.sin(t * 2.5) * 0.02;
+        ctx.save();
+        ctx.translate(shakeX, shakeY);
+        this.drawBaseGrid(ctx, w, h, shakeX * 2, shakeY * 2, 1, 0, shakeRot);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        ctx.restore();
+        this.drawHUD(ctx, w, h, 'SHAKE ON', 'HANDHELD');
+        break;
+      }
+
+      // 11 FPV 드론: 롤링, 급강하, 고속 기동
+      case '11_fpv_drone': {
+        const roll = Math.sin(t * 2) * 0.35;
+        const speed = (t * 280) % w;
+        const pitch = Math.sin(t * 1.4) * 20;
+        this.drawBaseGrid(ctx, w, h, speed, pitch, 1.2, 0, roll);
+        this.drawFigure(ctx, w/2, h/2 + 15, 0.85);
+        this.drawHUD(ctx, w, h, '72km/h', 'FPV ACRO');
+        break;
+      }
+
+      // 12 더치 앵글: 의도적인 수평축 기울임
+      case '12_dutch_angle': {
+        const tiltAngle = Math.sin(t * 1.2) * 0.28; // 약 16도 기울임
+        ctx.save();
+        ctx.translate(w/2, h/2);
+        ctx.rotate(tiltAngle);
+        ctx.translate(-w/2, -h/2);
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1.1);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        ctx.restore();
+        this.drawHUD(ctx, w, h, `∠ ${Math.round(tiltAngle * 180 / Math.PI)}°`, 'DUTCH ANGLE');
+        break;
+      }
+
+      // 13 슬로 모션: 120fps 부유감
+      case '13_slow_motion': {
+        const slowT = t * 0.3;
+        const jumpY = Math.sin(slowT * Math.PI) * -22;
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 10 + jumpY, 1.1, 'jump');
+        // 부유 파티클
+        ctx.fillStyle = '#F59E0B';
+        for (let i = 0; i < 6; i++) {
+          const px = w/2 - 30 + (i * 12);
+          const py = h/2 + 30 + Math.sin(slowT * 2 + i) * -15;
+          ctx.beginPath();
+          ctx.arc(px, py, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        this.drawHUD(ctx, w, h, '120fps (x0.25)', 'SLOW-MO');
+        break;
+      }
+
+      // 14 스피드 램프: 빠름 <-> 멈춤 슬로 교차
+      case '14_speed_ramp': {
+        const cycle = t % 2.5;
+        let speed = 1;
+        let pose = 'idle';
+        if (cycle < 0.8) {
+          speed = 2.5; // 패스트
+          pose = 'walk1';
+        } else if (cycle < 1.6) {
+          speed = 0.2; // 초슬로
+          pose = 'jump';
+        } else {
+          speed = 3.0;
+          pose = 'walk2';
+        }
+        this.drawBaseGrid(ctx, w, h, (t * 80 * speed) % w, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1, pose);
+        this.drawHUD(ctx, w, h, speed === 0.2 ? 'SPEED: 0.2x' : 'SPEED: 3.0x', 'SPEED RAMP');
+        break;
+      }
+
+      // 15 타임랩스: 해와 달, 시간의 초고속 압축
+      case '15_timelapse': {
+        const sunAngle = (t * 2.5) % (Math.PI * 2);
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        // 회전하는 태양과 달
+        const sunX = w/2 + Math.cos(sunAngle) * 90;
+        const sunY = h/2 - 15 + Math.sin(sunAngle) * 45;
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 7, 0, Math.PI * 2);
+        ctx.fill();
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        this.drawHUD(ctx, w, h, '1 FRAME/SEC', 'TIME-LAPSE');
+        break;
+      }
+
+      // 16 프리즈 프레임: 순간 정지 및 각인
+      case '16_freeze_frame': {
+        const cycle = t % 2.4;
+        const isFrozen = cycle > 1.2;
+        this.drawBaseGrid(ctx, w, h, isFrozen ? 0 : (t * 60) % w, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1, isFrozen ? 'jump' : 'walk1');
+        if (isFrozen) {
+          ctx.strokeStyle = '#C83B1A';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(10, 10, w - 20, h - 20);
+        }
+        this.drawHUD(ctx, w, h, isFrozen ? '[ FREEZE ]' : 'LIVE REC', 'FREEZE FRAME');
+        break;
+      }
+
+      // 17 점프 컷: 동일 앵글 시간 단절
+      case '17_jump_cut': {
+        const step = Math.floor(t * 2.2) % 3;
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        const poses = ['idle', 'walk1', 'jump'];
+        const offsets = [-15, 0, 18];
+        this.drawFigure(ctx, w/2 + offsets[step], h/2 + 10, 1.1, poses[step]);
+        this.drawHUD(ctx, w, h, `CUT #${step + 1}`, 'JUMP CUT');
+        break;
+      }
+
+      // 18 매치 컷: 형태 일치 전환 (원형 렌즈 -> 자동차 바퀴)
+      case '18_match_cut': {
+        const phase = Math.floor(t * 1.2) % 2;
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        ctx.strokeStyle = '#EF4444';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(w/2, h/2, 28, 0, Math.PI * 2);
+        ctx.stroke();
+        if (phase === 0) {
+          // 시계 침
+          ctx.beginPath();
+          ctx.moveTo(w/2, h/2); ctx.lineTo(w/2, h/2 - 18);
+          ctx.moveTo(w/2, h/2); ctx.lineTo(w/2 + 14, h/2);
+          ctx.stroke();
+          ctx.fillStyle = '#78685F';
+          ctx.font = 'bold 9px sans-serif';
+          ctx.fillText('WATCH', w/2 - 16, h/2 + 42);
+        } else {
+          // 자동차 휠
+          ctx.fillStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.arc(w/2, h/2, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#78685F';
+          ctx.font = 'bold 9px sans-serif';
+          ctx.fillText('WHEEL', w/2 - 16, h/2 + 42);
+        }
+        this.drawHUD(ctx, w, h, 'SHAPE MATCH', 'MATCH CUT');
+        break;
+      }
+
+      // 19 휩 팬: 초고속 수평 블러 전환
+      case '19_whip_pan': {
+        const cycle = t % 1.8;
+        if (cycle > 0.7 && cycle < 1.1) {
+          // 휩 블러 발생
+          this.drawBaseGrid(ctx, w, h, (t * 800) % w, 0, 1);
+          ctx.fillStyle = 'rgba(230, 210, 200, 0.6)';
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          const scene = cycle >= 1.1 ? 2 : 1;
+          this.drawBaseGrid(ctx, w, h, scene * 50, 0, 1);
+          this.drawFigure(ctx, w/2 + (scene === 1 ? -20 : 20), h/2 + 10, 1.1);
+        }
+        this.drawHUD(ctx, w, h, 'SWISH BLUR', 'WHIP PAN');
+        break;
+      }
+
+      // 20 크로스 디졸브: 부드러운 오버랩 전환
+      case '20_cross_dissolve': {
+        const blend = (Math.sin(t * 1.5) + 1) / 2;
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        // 씬 A (캐릭터)
+        this.drawFigure(ctx, w/2 - 20, h/2 + 10, 1.1, 'idle', blend);
+        // 씬 B (달밤 배경 도시)
+        ctx.fillStyle = `rgba(30, 41, 59, ${(1 - blend) * 0.75})`;
+        ctx.fillRect(0, 0, w, h);
+        this.drawHUD(ctx, w, h, `OPACITY ${(blend * 100).toFixed(0)}%`, 'CROSS DISSOLVE');
+        break;
+      }
+
+      // 21 와이프: 오브젝트/선이 화면을 덮으며 전환
+      case '21_wipe': {
+        const wipeProgress = (t * 0.7) % 1;
+        const splitX = wipeProgress * w;
+        // 씬 A
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        // 씬 B 오버레이 (클리핑)
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, splitX, h);
+        ctx.clip();
+        ctx.fillStyle = '#1E293B';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath();
+        ctx.arc(splitX / 2, h/2, 25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        // 분할선
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(splitX, 0); ctx.lineTo(splitX, h);
+        ctx.stroke();
+        this.drawHUD(ctx, w, h, 'WIPE LINE', 'WIPE');
+        break;
+      }
+
+      // 22 스매시 컷: 폭발/극정적의 칼같은 대비
+      case '22_smash_cut': {
+        const phase = Math.floor(t * 1.4) % 2;
+        if (phase === 0) {
+          // 폭발 화염
+          const fireGrad = ctx.createRadialGradient(w/2, h/2, 5, w/2, h/2, 80);
+          fireGrad.addColorStop(0, '#EF4444');
+          fireGrad.addColorStop(0.7, '#F59E0B');
+          fireGrad.addColorStop(1, '#000000');
+          ctx.fillStyle = fireGrad;
+          ctx.fillRect(0, 0, w, h);
+          this.drawHUD(ctx, w, h, 'BANG!', 'SMASH CUT A');
+        } else {
+          // 완전한 백색 고요
+          ctx.fillStyle = '#FAFAFA';
+          ctx.fillRect(0, 0, w, h);
+          this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+          this.drawHUD(ctx, w, h, 'SILENCE', 'SMASH CUT B');
+        }
+        break;
+      }
+
+      // 23 J컷: 소리가 먼저 나오고 화면 전환
+      case '23_j_cut': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 5, 1.0);
+        // 하단 오디오 파형 리드 시각화
+        ctx.fillStyle = '#22C55E';
+        for (let x = 30; x < w - 30; x += 6) {
+          const waveH = Math.sin(t * 8 + x * 0.2) * 10 + 12;
+          ctx.fillRect(x, h - 28 - waveH / 2, 3, waveH);
+        }
+        ctx.fillStyle = '#10B981';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText('AUDIO B LEADS ♪', 35, h - 38);
+        this.drawHUD(ctx, w, h, 'AUDIO FIRST', 'J-CUT');
+        break;
+      }
+
+      // 24 L컷: 화면이 바뀌어도 이전 오디오가 유지
+      case '24_l_cut': {
+        this.drawBaseGrid(ctx, w, h, 60, 0, 1);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(w/2 - 30, h/2 - 20, 60, 50); // 다른 씬 빌딩
+        // 오디오 파형 트레일
+        ctx.fillStyle = '#38BDF8';
+        for (let x = 30; x < w - 30; x += 6) {
+          const waveH = Math.cos(t * 6 + x * 0.3) * 8 + 10;
+          ctx.fillRect(x, h - 28 - waveH / 2, 3, waveH);
+        }
+        ctx.fillStyle = '#0284C7';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText('AUDIO A TRAILS ♪', 35, h - 38);
+        this.drawHUD(ctx, w, h, 'AUDIO TRAILS', 'L-CUT');
+        break;
+      }
+
+      // 25 아이 레벨: 수평 0도 눈높이 레이저
+      case '25_eye_level': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        this.drawFigure(ctx, w/2 + 40, h/2 + 10, 1.1);
+        // 카메라와 수평 시선 빔
+        ctx.fillStyle = '#3267FF';
+        ctx.fillRect(35, h/2 - 6, 26, 18);
+        ctx.strokeStyle = '#38BDF8';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(61, h/2 + 3); ctx.lineTo(w/2 + 40, h/2 + 3);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        this.drawHUD(ctx, w, h, '0.0° (EYE LEVEL)', 'NEUTRAL');
+        break;
+      }
+
+      // 26 하이 앵글: 상공에서 비스듬히 내려다봄
+      case '26_high_angle': {
+        const pitch = 35 + Math.sin(t * 1.5) * 5;
+        this.drawBaseGrid(ctx, w, h, 0, pitch, 1, pitch);
+        this.drawFigure(ctx, w/2, h/2 + 25, 0.75); // 피사체가 작고 무력함
+        this.drawHUD(ctx, w, h, '-35.0° (HIGH)', 'VULNERABLE');
+        break;
+      }
+
+      // 27 로우 앵글: 지면에서 올려다보는 영웅적 위압감
+      case '27_low_angle': {
+        const pitch = -35 + Math.sin(t * 1.5) * 5;
+        this.drawBaseGrid(ctx, w, h, 0, pitch, 1, pitch);
+        this.drawFigure(ctx, w/2, h/2 - 10, 1.65); // 피사체가 압도적으로 거대함
+        this.drawHUD(ctx, w, h, '+35.0° (LOW)', 'HEROIC');
+        break;
+      }
+
+      // 28 버드 아이 뷰: 90도 탑다운 신의 시점
+      case '28_birds_eye': {
+        ctx.fillStyle = '#E8E1D9';
+        ctx.fillRect(0, 0, w, h);
+        // 바닥 그리드 타일
+        ctx.strokeStyle = '#D1C2B5';
+        ctx.lineWidth = 1;
+        const gridRot = t * 0.4;
+        ctx.save();
+        ctx.translate(w/2, h/2);
+        ctx.rotate(gridRot);
+        for (let x = -80; x <= 80; x += 25) {
+          ctx.beginPath(); ctx.moveTo(x, -80); ctx.lineTo(x, 80); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-80, x); ctx.lineTo(80, x); ctx.stroke();
+        }
+        ctx.restore();
+
+        // 90도 머리 정수리와 어깨
+        ctx.fillStyle = '#C83B1A';
+        ctx.beginPath();
+        ctx.ellipse(w/2, h/2, 22, 10, gridRot, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#D94826';
+        ctx.beginPath();
+        ctx.arc(w/2, h/2, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        this.drawHUD(ctx, w, h, '90.0° VERTICAL', "GOD'S EYE");
+        break;
+      }
+
+      // 29 웜즈 아이 뷰: 바닥 밀착 벌레 시선
+      case '29_worms_eye': {
+        this.drawBaseGrid(ctx, w, h, 0, -45, 1, -45);
+        // 거대한 신발과 다리가 화면을 덮음
+        ctx.fillStyle = '#991B1B';
+        ctx.fillRect(w/2 - 35, h/2 - 30, 28, 90);
+        ctx.fillRect(w/2 + 8, h/2 - 30, 28, 90);
+        // 바닥 텍스처
+        ctx.fillStyle = '#8E7B71';
+        ctx.fillRect(20, h - 22, w - 40, 6);
+        this.drawHUD(ctx, w, h, 'GROUND LEVEL', "WORM'S EYE");
+        break;
+      }
+
+      // 30 오버 더 숄더 (OTS): 어깨 너머 대화 구도
+      case '30_over_the_shoulder': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        // 마주보는 상대방 (선명)
+        const nod = Math.sin(t * 3) * 2;
+        this.drawFigure(ctx, w/2 + 45, h/2 + 5 + nod, 1.05);
+
+        // 전경 인물 어깨 실루엣 (들썩임)
+        const breathe = Math.sin(t * 2) * 1.5;
+        ctx.fillStyle = '#332720';
+        ctx.beginPath();
+        ctx.arc(w/2 - 50, h/2 + 8 + breathe, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(w/2 - 80, h/2 + 25 + breathe, 65, 60, 10);
+        ctx.fill();
+        this.drawHUD(ctx, w, h, 'OTS CONVERSATION', 'OTS SHOT');
+        break;
+      }
+
+      // 31 1인칭 POV: 양손 제스처
+      case '31_pov': {
+        const bob = Math.sin(t * 4) * 3;
+        this.drawBaseGrid(ctx, w, h, 0, bob, 1);
+        // 앞으로 뻗은 양손
+        ctx.strokeStyle = '#D94826';
+        ctx.lineWidth = 14;
+        ctx.lineCap = 'round';
+        // 왼손
+        ctx.beginPath();
+        ctx.moveTo(35, h + 10);
+        ctx.quadraticCurveTo(80, h/2 + 35 + bob, 110, h/2 + 25 + bob);
+        ctx.stroke();
+        // 오른손
+        ctx.beginPath();
+        ctx.moveTo(w - 35, h + 10);
+        ctx.quadraticCurveTo(w - 80, h/2 + 35 + bob, w - 110, h/2 + 25 + bob);
+        ctx.stroke();
+        this.drawHUD(ctx, w, h, '1ST PERSON', 'POV SHOT');
+        break;
+      }
+
+      // 32 익스트림 롱 샷 (ELS): 거대한 자연 속 점 같은 인물
+      case '32_extreme_long_shot': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        // 아주 작은 미니멀 피규어
+        const walkX = (t * 12) % 60 - 30;
+        this.drawFigure(ctx, w/2 + walkX, h/2 + 15, 0.25, 'walk1');
+        this.drawHUD(ctx, w, h, 'ELS / EWS', 'EXTREME LONG');
+        break;
+      }
+
+      // 33 와이드 샷 (WS / LS): 전신 + 배경 설정 샷
+      case '33_wide_shot': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 10, 0.65, 'idle');
+        this.drawHUD(ctx, w, h, 'WS / LS', 'WIDE SHOT');
+        break;
+      }
+
+      // 34 풀 샷 (FS): 머리부터 발끝까지 가득 참
+      case '34_full_shot': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        const bob = Math.sin(t * 3) * 2;
+        this.drawFigure(ctx, w/2, h/2 + 15 + bob, 1.25, 'idle');
+        this.drawHUD(ctx, w, h, 'FS (HEAD TO TOE)', 'FULL SHOT');
+        break;
+      }
+
+      // 35 카우보이 샷 (MWS): 허벅지 권총 샷
+      case '35_cowboy_shot': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        ctx.save();
+        ctx.translate(w/2, h/2 + 55);
+        ctx.scale(1.7, 1.7);
+        this.drawFigure(ctx, 0, 0, 1.0);
+        ctx.restore();
+        // 허벅지 권총집 뱃지
+        ctx.fillStyle = '#F59E0B';
+        ctx.fillRect(w/2 + 14, h/2 + 22, 5, 8);
+        this.drawHUD(ctx, w, h, 'MWS (THIGHS UP)', 'COWBOY SHOT');
+        break;
+      }
+
+      // 36 미디엄 샷 (MS): 허리 위 상반신
+      case '36_medium_shot': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        ctx.save();
+        ctx.translate(w/2, h/2 + 75);
+        ctx.scale(2.2, 2.2);
+        this.drawFigure(ctx, 0, 0, 1.0);
+        ctx.restore();
+        this.drawHUD(ctx, w, h, 'MS (WAIST UP)', 'MEDIUM SHOT');
+        break;
+      }
+
+      // 37 바스트 샷 (MCU): 가슴 윗선 인터뷰
+      case '37_bust_shot': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        ctx.save();
+        ctx.translate(w/2, h/2 + 95);
+        ctx.scale(2.8, 2.8);
+        this.drawFigure(ctx, 0, 0, 1.0);
+        ctx.restore();
+        this.drawHUD(ctx, w, h, 'MCU (BUST UP)', 'BUST SHOT');
+        break;
+      }
+
+      // 38 클로즈업 (CU): 얼굴 전체 가득
+      case '38_close_up': {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        ctx.save();
+        ctx.translate(w/2, h/2 + 130);
+        ctx.scale(3.8, 3.8);
+        this.drawFigure(ctx, 0, 0, 1.0);
+        ctx.restore();
+        // 얼굴 눈 깜빡임
+        const blink = Math.sin(t * 2) > 0.95 ? 0.5 : 2;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(w/2 - 12, h/2 - 8, 5, blink);
+        ctx.fillRect(w/2 + 7, h/2 - 8, 5, blink);
+        this.drawHUD(ctx, w, h, 'CU (FACE)', 'CLOSE-UP');
+        break;
+      }
+
+      // 39 익스트림 클로즈업 (ECU): 초접사 눈동자
+      case '39_extreme_close_up': {
+        ctx.fillStyle = '#F5ECE5';
+        ctx.fillRect(0, 0, w, h);
+        // 거대한 눈 윤곽
+        ctx.strokeStyle = '#6E5D53';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(w/2 - 90, h/2);
+        ctx.quadraticCurveTo(w/2, h/2 - 55, w/2 + 90, h/2);
+        ctx.quadraticCurveTo(w/2, h/2 + 55, w/2 - 90, h/2);
+        ctx.stroke();
+
+        // 홍채 및 동공
+        const pupilSize = 14 + Math.sin(t * 2) * 4;
+        ctx.fillStyle = '#C83B1A';
+        ctx.beginPath();
+        ctx.arc(w/2, h/2, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath();
+        ctx.arc(w/2, h/2, pupilSize, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(w/2 - 8, h/2 - 8, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        this.drawHUD(ctx, w, h, 'ECU (MACRO)', 'EXTREME CU');
+        break;
+      }
+
+      // 40 트럭 / 크래빙: 수평 횡이동 & 시차 패럴랙스
+      case '40_truck_crab': {
+        const truck = (t * 70) % (w * 2) - w;
+        this.drawBaseGrid(ctx, w, h, truck * 0.4, 0, 1);
+        this.drawFigure(ctx, w/2 - truck * 0.7, h/2 + 10, 1.1);
+        // 전경 기둥 (가장 빠르게 이동)
+        ctx.fillStyle = '#5A4A41';
+        const p1 = (w + 100 - (truck * 1.6) % (w + 200));
+        ctx.fillRect(p1, h/2 - 30, 16, 90);
+        this.drawHUD(ctx, w, h, 'PARALLAX ↔', 'TRUCKING');
+        break;
+      }
+
+      // 41 페데스탈: 수직 승강 (틸트 없는 엘리베이터)
+      case '41_pedestal': {
+        const ped = Math.sin(t * 1.5) * 40;
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        ctx.save();
+        ctx.translate(0, ped);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        ctx.restore();
+        // 수직 눈금자 가이드
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(35, h/2 - 40); ctx.lineTo(35, h/2 + 40);
+        ctx.stroke();
+        this.drawHUD(ctx, w, h, `${ped > 0 ? 'PED DOWN' : 'PED UP'}`, 'PEDESTAL');
+        break;
+      }
+
+      // 42 카메라 롤: 360도 무중력 롤링
+      case '42_camera_roll': {
+        const roll = t * 1.5;
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1.2, 0, roll);
+        ctx.save();
+        ctx.translate(w/2, h/2);
+        ctx.rotate(roll);
+        ctx.translate(-w/2, -h/2);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        ctx.restore();
+        this.drawHUD(ctx, w, h, `${Math.round((roll * 180 / Math.PI) % 360)}°`, 'BARREL ROLL');
+        break;
+      }
+
+      // 43 스테디캠 플로우: S자 유체 롱테이크
+      case '43_steadicam_flow': {
+        const sx = Math.sin(t * 1.8) * 35;
+        const sy = Math.cos(t * 1.8) * 12;
+        this.drawBaseGrid(ctx, w, h, sx * 0.8, sy, 1.05);
+        this.drawFigure(ctx, w/2 - sx * 0.5, h/2 + 10 - sy * 0.5, 1.1);
+        this.drawHUD(ctx, w, h, 'GIMBAL FLOW', 'STEADICAM');
+        break;
+      }
+
+      // 44 로보틱 모션 컨트롤 (BOLT Rig): 초정밀 고속 패스
+      case '44_motion_control': {
+        const boltCycle = (t * 2.2) % 1;
+        const bx = Math.sin(boltCycle * Math.PI * 2) * 65;
+        const by = Math.cos(boltCycle * Math.PI * 2) * 25;
+        this.drawBaseGrid(ctx, w, h, bx * 0.5, by * 0.5, 1.1);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        // 레이저 패스
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(w/2, h/2 + 10, 65, 25, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        this.drawHUD(ctx, w, h, 'BOLT HIGH-SPEED', 'MOTION CTRL');
+        break;
+      }
+
+      default: {
+        this.drawBaseGrid(ctx, w, h, 0, 0, 1);
+        this.drawFigure(ctx, w/2, h/2 + 10, 1.1);
+        this.drawHUD(ctx, w, h, 'SIMULATION', 'CINEMA');
+      }
+    }
+  }
+}
+
+// 전역 싱글톤 인스턴스
+window.cameraMotionEngine = new CameraMotionEngine();
+
+  </script>
+
+  <!-- 10. 핵심 인터랙션 엔진 -->
+  <script>
+    const techniquesData = [{"id": "01_pan", "no": "01", "name": "패닝", "en_name": "Pan (Panning)", "category": "카메라 움직임", "category_id": "movement", "badge_color": "blue", "part": 1, "clip": "assets_camera/clips/01_pan.mp4", "thumb": "assets_camera/thumbs/01_pan.jpg", "summary": "카메라 위치는 고정한 채 수평축(좌우)으로 회전하는 시선 이동 기법", "principle": "삼각대 축을 중심으로 카메라 헤드를 좌에서 우, 또는 우에서 좌로 부드럽게 패닝합니다. 관객의 시선을 공간 전체로 유도하거나 좌우로 이동하는 피사체를 추적합니다.", "effect": "주변 환경과 지리적 스케일을 안내하는 설정(Establishing) 효과 및 인물의 시선 방향을 자연스럽게 따라가는 현장감을 줍니다.", "equipment": "유압식 플루이드 헤드(Fluid Head) 삼각대, 짐벌 팬 팔로우 모드", "movie_example": "《기생충》(봉준호) - 거실에서 전면 통유리창 너머 정원으로 이어지는 우아하고 긴 패닝 샷", "prompt": "Cinematic slow horizontal pan shot across a futuristic cyber city at dusk, revealing glowing neon signs and raining streets, 8k resolution, ultra-smooth movement", "tags": ["기본무빙", "수평회전", "공간안내", "시선유도"], "svg_thumb": ""}, {"id": "02_tilt", "no": "02", "name": "틸트", "en_name": "Tilt (Tilting)", "category": "카메라 움직임", "category_id": "movement", "badge_color": "blue", "part": 1, "clip": "assets_camera/clips/02_tilt.mp4", "thumb": "assets_camera/thumbs/02_tilt.jpg", "summary": "카메라 위치는 고정한 채 수직축(상하)으로 고개를 들거나 숙이는 기법", "principle": "카메라 렌즈 각도를 아래에서 위로(Tilt-up) 혹은 위에서 아래로(Tilt-down) 수직 회전시킵니다. 인물의 전신을 훑거나 건축물의 웅장한 높이를 조망합니다.", "effect": "피사체의 압도적인 위압감과 거대함을 각인시키거나, 발끝에서 얼굴로 올라가며 인물의 정체를 드러내는 극적인 서스펜스를 연출합니다.", "equipment": "카운터밸런스 유압 비디오 헤드, 모터라이즈드 짐벌 틸트 축", "movie_example": "《스타워즈》(조지 루카스) - 우주 공간에서 거대한 제국군 스타 디스트로이어가 끝없이 덮쳐오는 틸트 연출", "prompt": "Dramatic slow tilt-up shot starting from wet boots on asphalt rising up to reveal a mysterious vigilante in dark trench coat under streetlight, cinematic volumetric fog", "tags": ["수직무빙", "위압감", "정체공개", "높이감"], "svg_thumb": ""}, {"id": "03_dolly_in", "no": "03", "name": "돌리 인", "en_name": "Dolly In (Push-In)", "category": "카메라 움직임", "category_id": "movement", "badge_color": "blue", "part": 1, "clip": "assets_camera/clips/03_dolly_in.mp4", "thumb": "assets_camera/thumbs/03_dolly_in.jpg", "summary": "카메라 자체가 레일이나 바퀴를 타고 피사체 쪽으로 물리적으로 전진하는 기법", "principle": "카메라 바디가 공간 속에서 피사체로 전진합니다. 줌인과 달리 전경과 후경 간의 시차(Parallax)가 발생하여 깊이감이 입체적으로 변합니다.", "effect": "인물의 중대한 결심, 심리적 깨달음, 은밀한 속마음으로 관객을 물리적으로 끌어당겨 감정적 몰입도를 최고조로 높입니다.", "equipment": "다나 돌리(Dana Dolly), 카메라 슬라이더, 돌리 트랙", "movie_example": "《대부》(프랜시스 코폴라) - 장례식장 오프닝에서 보나세라의 고백을 향해 서서히 전진하는 돌리 인", "prompt": "Cinematic dolly-in pushing slowly toward a determined detective studying crime board, intense gaze, shallow depth of field, 50mm anamorphic lens", "tags": ["물리적전진", "몰입감", "심리집중", "시차효과"], "svg_thumb": ""}, {"id": "04_zoom_in", "no": "04", "name": "줌 인", "en_name": "Zoom In (Optical Zoom)", "category": "카메라 움직임", "category_id": "movement", "badge_color": "blue", "part": 1, "clip": "assets_camera/clips/04_zoom_in.mp4", "thumb": "assets_camera/thumbs/04_zoom_in.jpg", "summary": "카메라 위치는 그대로 두고 렌즈 초점거리를 조절해 피사체를 광학적으로 확대하는 기법", "principle": "렌즈 내부 광학계를 조작하여 광각에서 망원으로 초점거리를 변경합니다. 카메라 위치가 고정되어 있어 배경의 원근감이 평평하게 압축(Compression)됩니다.", "effect": "돌발 상황의 발견, 갑작스러운 충격, 70~80년대 빈티지 레트로 감성의 강조나 만화적 속도감을 즉각 전달합니다.", "equipment": "시네마 서보 줌 렌즈 (Servo Power Zoom Lens)", "movie_example": "《킬 빌》(쿠엔틴 타란티노) - 복수의 대상을 목격했을 때 쿵 소리와 함께 얼굴로 파고드는 스냅 줌", "prompt": "Fast retro crash zoom in onto the shocked eyes of a vintage race car driver inside cabin, 1970s film grain, dramatic zoom lens compression", "tags": ["광학확대", "배경압축", "스냅줌", "레트로감성"], "svg_thumb": ""}, {"id": "05_tracking", "no": "05", "name": "트래킹", "en_name": "Tracking Shot (Follow Shot)", "category": "카메라 움직임", "category_id": "movement", "badge_color": "blue", "part": 1, "clip": "assets_camera/clips/05_tracking.mp4", "thumb": "assets_camera/thumbs/05_tracking.jpg", "summary": "움직이는 피사체와 동일한 속도와 방향으로 나란히 이동하며 촬영하는 기법", "principle": "측면(Side Tracking), 전면(Leading), 후면(Following)에서 피사체와 등속도로 카메라 리그가 함께 주행합니다. 배경 오브젝트들이 연속적으로 흘러갑니다.", "effect": "관객이 주인공의 여정에 나란히 동행하는 일체감을 부여하며, 액션과 러닝의 다이내믹한 속도 에너지를 관객에게 그대로 전달합니다.", "equipment": "카메라 추적 차량(러시안 암), 모바일 짐벌 카트, 트래킹 레일", "movie_example": "《1917》(샘 멘데스) - 아군을 구하기 위해 폭격이 쏟아지는 참호 위를 질주하는 주인공을 따라붙는 트래킹 샷", "prompt": "Dynamic side tracking shot tracking a female athlete running along a coastal highway at sunrise, spray of ocean waves in background, 4k 60fps", "tags": ["동행샷", "속도감", "액션주행", "시차패럴랙스"], "svg_thumb": ""}, {"id": "06_orbit", "no": "06", "name": "오빗 (아크 샷)", "en_name": "Orbit Shot (Arc Shot)", "category": "카메라 움직임", "category_id": "movement", "badge_color": "blue", "part": 1, "clip": "assets_camera/clips/06_orbit.mp4", "thumb": "assets_camera/thumbs/06_orbit.jpg", "summary": "피사체를 중심에 두고 카메라가 360도 원형 궤도를 그리며 회전하는 기법", "principle": "피사체와 일정한 반지름 거리를 유지한 채 원형 레일이나 짐벌, 드론으로 피사체 주변을 선회합니다. 배경이 맹렬히 회전하며 피사체의 입체감이 극대화됩니다.", "effect": "주인공의 영웅적 각성, 운명적 만남의 로맨스, 시간이 멈춘 듯한 황홀경이나 심한 정신적 혼란 상태를 시각화합니다.", "equipment": "원형 곡면 레일(Circular Track), 드론 POI 선회 기능, 볼트(BOLT) 로봇 암", "movie_example": "《매트릭스》(워쇼스키) - 네오와 트리니티의 공중 발차기 불릿타임 회전 아크 샷", "prompt": "Continuous 360-degree orbit shot revolving around a mystical wizard casting glowing golden spells in ruined temple, swirling dust and light particles", "tags": ["360도회전", "영웅각성", "불릿타임", "입체감"], "svg_thumb": ""}, {"id": "07_crane_up", "no": "07", "name": "크레인 업 (붐 업)", "en_name": "Crane Up (Boom / Jib Up)", "category": "카메라 움직임", "category_id": "movement", "badge_color": "blue", "part": 1, "clip": "assets_camera/clips/07_crane_up.mp4", "thumb": "assets_camera/thumbs/07_crane_up.jpg", "summary": "크레인이나 대형 지브 암을 이용해 카메라를 수직 공중으로 웅장하게 들어 올리는 기법", "principle": "지상 눈높이에서 공중 수 미터~수십 미터 높이로 카메라 위치 자체를 수직 상승시킵니다. 틸트와 달리 시점의 고도 좌표가 실제로 바뀝니다.", "effect": "개인의 고립감이나 해방감을 세상 전체의 거대한 풍경과 대비시키며 벅찬 카타르시스나 쓸쓸한 여운을 남깁니다.", "equipment": "테크노크레인(Technocrane), 지브 암(Jib Arm), 드론 버티컬 상승", "movie_example": "《쇼생크 탈출》(프랭크 다라본트) - 탈옥 후 폭우를 맞으며 두 팔을 벌린 앤디를 올려다보며 하늘로 솟구치는 크레인 업", "prompt": "Magnificent crane-up shot starting close on a mountaineer reaching the summit then soaring high up into the clouds to reveal infinite snowy peaks", "tags": ["고공상승", "스케일확장", "카타르시스", "지브암"], "svg_thumb": ""}, {"id": "08_dolly_zoom", "no": "08", "name": "돌리 줌 (버티고)", "en_name": "Dolly Zoom (Vertigo Effect)", "category": "카메라 움직임", "category_id": "movement", "badge_color": "blue", "part": 1, "clip": "assets_camera/clips/08_dolly_zoom.mp4", "thumb": "assets_camera/thumbs/08_dolly_zoom.jpg", "summary": "카메라 돌리 인(전진)과 렌즈 줌 아웃(광각화)을 동시에 실행해 배경 원근만 뒤틀리는 기법", "principle": "카메라가 앞으로 물리적 전진하면서 동시에 렌즈는 줌아웃(반대의 경우도 가능)하여 피사체의 크기는 고정된 채 배경의 화각과 원근만 뒤틀립니다.", "effect": "현기증, 충격적 사실의 목격, 심리적 공황 발작, 현실 세계가 붕괴되는 듯한 극도의 공포와 충격을 전달합니다.", "equipment": "돌리 트랙 + 정밀 무선 무선 팔로우 포커스/줌 모터 싱크", "movie_example": "《현기증》(알프레드 히치콕), 《죠스》(스티븐 스필버그) - 식인 상어의 등장에 경악하는 서장의 표정", "prompt": "Iconic dolly zoom vertigo shot of an astronaut realizing the spaceship airlock has breached, background stretching away while face remains locked in frame, hyper-realistic", "tags": ["버티고샷", "원근왜곡", "공황충격", "히치콕"], "svg_thumb": ""}, {"id": "09_rack_focus", "no": "09", "name": "랙 포커스", "en_name": "Rack Focus (Focus Pull)", "category": "촬영방식 & 시간", "category_id": "direction", "badge_color": "purple", "part": 2, "clip": "assets_camera/clips/09_rack_focus.mp4", "thumb": "assets_camera/thumbs/09_rack_focus.jpg", "summary": "한 화면 안에서 초점을 앞쪽 피사체에서 뒤쪽 피사체로 매끄럽게 이동시키는 기법", "principle": "얕은 심도(Shallow DoF) 세팅에서 포커스 풀러가 렌즈의 포커스 링을 조작하여 초점면(Focal Plane)을 전경에서 후경으로 이동시킵니다.", "effect": "관객의 주의를 다른 인물이나 결정적 단서로 부드럽게 전환하여, 인물 간의 관계성 변화나 반전을 한 테이크로 표현합니다.", "equipment": "무선 팔로우 포커스(Wireless Follow Focus), 대구경 시네 렌즈(f/1.4)", "movie_example": "《카사블랑카》(마이클 커티즈) - 릭의 술잔에서 뒤편 문을 열고 들어오는 일자의 얼굴로 옮겨가는 랙 포커스", "prompt": "Cinematic rack focus shot shifting focus from a dripping red rose in the foreground to a mysterious figure opening a door in the blurred background", "tags": ["초점이동", "시선유도", "심도조절", "반전포커스"], "svg_thumb": ""}, {"id": "10_handheld", "no": "10", "name": "핸드헬드", "en_name": "Handheld Camera", "category": "촬영방식 & 시간", "category_id": "direction", "badge_color": "purple", "part": 2, "clip": "assets_camera/clips/10_handheld.mp4", "thumb": "assets_camera/thumbs/10_handheld.jpg", "summary": "삼각대 없이 촬영자의 손이나 어깨에 카메라를 메고 날것의 흔들림을 담는 기법", "principle": "신체 호흡과 발걸음에 따라 발생하는 유기적인 미세 진동과 흔들림을 카메라에 고스란히 반영합니다.", "effect": "다큐멘터리 같은 생생한 사실감, 통제할 수 없는 긴박한 상황, 심리적 불안과 전쟁터의 극단적 혼란을 현장감 있게 전합니다.", "equipment": "숄더 리그(Shoulder Rig), 이지리그(EasyRig)", "movie_example": "《라이언 일병 구하기》(스티븐 스필버그) - 오마하 해변 상륙작전의 피 튀기는 핸드헬드 연출", "prompt": "Raw realistic handheld camera shot following soldiers advancing through urban rubble, organic human breathing camera shake, gritty war documentary style", "tags": ["현장감", "다큐멘터리", "날것의흔들림", "긴박감"], "svg_thumb": ""}, {"id": "11_fpv_drone", "no": "11", "name": "FPV 드론", "en_name": "FPV Drone Shot", "category": "촬영방식 & 시간", "category_id": "direction", "badge_color": "purple", "part": 2, "clip": "assets_camera/clips/11_fpv_drone.mp4", "thumb": "assets_camera/thumbs/11_fpv_drone.jpg", "summary": "1인칭 고글을 착용하고 초고속으로 곡예비행하며 좁은 틈새와 장애물을 관통하는 드론 기법", "principle": "수동(Acro) 모드로 기동하는 레이싱 드론에 액션캠/시네캠을 탑재하여 롤, 루프, 급강하 등 인간의 한계를 넘는 3차원 궤적을 비행합니다.", "effect": "롤러코스터를 타는 듯한 아찔한 쾌감, 건물 창문을 통과하거나 절벽을 곤두박질치는 미래지향적 다이내믹 시각 체험을 선사합니다.", "equipment": "5인치 시네후프(Cinewhoop) 또는 롱레인지 FPV 드론, DJI Goggles", "movie_example": "《앰뷸런스》(마이클 베이) - LA 초고층 빌딩 외벽을 수직 급강하하는 스펙터클한 FPV 비행", "prompt": "Ultra-fast dynamic FPV drone dive diving down the glass facade of a skyscraper, performing an acrobatic roll through a narrow alleyway, 4k 60fps", "tags": ["고속비행", "곡예비행", "3차원기동", "몰입감"], "svg_thumb": ""}, {"id": "12_dutch_angle", "no": "12", "name": "더치 앵글", "en_name": "Dutch Angle (Canted Angle)", "category": "촬영방식 & 시간", "category_id": "direction", "badge_color": "purple", "part": 2, "clip": "assets_camera/clips/12_dutch_angle.mp4", "thumb": "assets_camera/thumbs/12_dutch_angle.jpg", "summary": "카메라의 수평선 축을 의도적으로 기울여 비스듬하게 구도를 잡는 기법", "principle": "카메라 롤(Roll) 축을 15~45도 가량 기울여 화면의 수평과 수직선을 대각선으로 파괴합니다.", "effect": "등장인물의 정신 착란, 도덕적 타락, 공포, 세계관의 왜곡, 비정상적인 위기 상황을 즉각적으로 암시합니다.", "equipment": "더치 헤드(Dutch Head), 3축 짐벌 롤 앵글 오프셋", "movie_example": "《다크 나이트》(크리스토퍼 놀란) - 조커가 등장하여 혼돈을 설파할 때마다 화면을 기울이는 더치 앵글", "prompt": "Cinematic 30-degree tilted Dutch angle shot of an insane villain laughing in dimly lit warehouse, unsettling diagonal lines, neo-noir film style", "tags": ["수평기울임", "불안과혼돈", "광기연출", "필름누아르"], "svg_thumb": ""}, {"id": "13_slow_motion", "no": "13", "name": "슬로 모션", "en_name": "Slow Motion (High-Speed)", "category": "촬영방식 & 시간", "category_id": "direction", "badge_color": "purple", "part": 2, "clip": "assets_camera/clips/13_slow_motion.mp4", "thumb": "assets_camera/thumbs/13_slow_motion.jpg", "summary": "고속 프레임(120~1000fps)으로 촬영한 뒤 24fps로 재생하여 시간을 극도로 늘리는 기법", "principle": "초당 수백 장 이상의 프레임을 기록하여 일반적인 눈으로는 볼 수 없는 찰나의 물리 현상과 표정을 초저속으로 시각화합니다.", "effect": "순간적인 충격의 물리학(물방울, 파편, 타격감), 인물의 내면적 슬픔, 영웅적 순간의 장엄함을 시각적 시(Poem)처럼 만듭니다.", "equipment": "팬텀 플렉스(Phantom Flex 4K), 소니 FX6 120fps 고속 센서", "movie_example": "《매트릭스》(워쇼스키) - 공중에서 총알을 피하는 네오의 슬로 모션", "prompt": "Ultra slow-motion shot at 1000fps capturing a water drop splashing into a crown of liquid crystals with exploding neon colors, crystal sharp macro details", "tags": ["시간연장", "초고속촬영", "디테일포착", "장엄함"], "svg_thumb": ""}, {"id": "14_speed_ramp", "no": "14", "name": "스피드 램프", "en_name": "Speed Ramp (Time Remapping)", "category": "촬영방식 & 시간", "category_id": "direction", "badge_color": "purple", "part": 2, "clip": "assets_camera/clips/14_speed_ramp.mp4", "thumb": "assets_camera/thumbs/14_speed_ramp.jpg", "summary": "한 테이크 안에서 영상의 속도를 정상속도↔초고속↔슬로모션으로 자유롭게 가감속하는 기법", "principle": "타임 리매핑(Time Remapping) 곡선을 적용하여 동작의 시작은 빠르게 감았다가 결정적 타격 순간에 극저속으로 멈추듯 제어합니다.", "effect": "액션의 타격감과 리듬감을 폭발시키며, 스타일리시한 트렌디 뮤직비디오나 현대 블록버스터 액션의 시그니처 연출로 사용됩니다.", "equipment": "가변 프레임레이트(VFR) 지원 시네마 카메라, 프리미어/다빈치 타임 리매핑", "movie_example": "《300》(잭 스나이더) - 스파르타 전사들이 방패로 밀칠 때는 슬로, 칼을 휘두를 때는 초고속으로 바뀌는 스피드 램프", "prompt": "Stylized speed ramp shot of a samurai slicing through bamboo, rushing forward in super-fast speed then freezing into crystal slow motion at the moment of blade impact", "tags": ["완급조절", "타격감극대화", "타임리매핑", "스타일리시"], "svg_thumb": ""}, {"id": "15_timelapse", "no": "15", "name": "타임랩스", "en_name": "Time-Lapse", "category": "촬영방식 & 시간", "category_id": "direction", "badge_color": "purple", "part": 2, "clip": "assets_camera/clips/15_timelapse.mp4", "thumb": "assets_camera/thumbs/15_timelapse.jpg", "summary": "긴 시간 동안 일정한 간격(인터벌)으로 촬영한 사진들을 모아 빠르게 재생하는 기법", "principle": "수 초~수 분 간격으로 셔터를 끊어 수 시간~수일 동안 일어나는 자연의 변화나 도시의 흐름을 몇 초 안에 압축합니다.", "effect": "구름의 역동적인 이동, 해와 달의 운행, 도시 교통량의 빛의 궤적 등 거대한 시간의 파도와 무상함을 표현합니다.", "equipment": "인터벌로미터(Intervalometer), 모션 슬라이더(하이퍼랩스 리그)", "movie_example": "《인터스텔라》(크리스토퍼 놀란) - 옥수수밭 위로 은하수가 흐르는 환상적인 밤하늘 타임랩스", "prompt": "Breathtaking night sky timelapse over a lonely mountain peak, Milky Way galaxy rotating with shooting stars and ethereal northern lights", "tags": ["시간압축", "인터벌촬영", "은하수궤적", "세월의흐름"], "svg_thumb": ""}, {"id": "16_freeze_frame", "no": "16", "name": "프리즈 프레임", "en_name": "Freeze Frame", "category": "촬영방식 & 시간", "category_id": "direction", "badge_color": "purple", "part": 2, "clip": "assets_camera/clips/16_freeze_frame.mp4", "thumb": "assets_camera/thumbs/16_freeze_frame.jpg", "summary": "영상의 특정 프레임을 스틸 사진처럼 정지시켜 찰나를 각인시키는 기법", "principle": "재생 중 특정 1프레임을 길게 유지시켜 영상이 일시정지되도록 만듭니다. 여기에 내레이션이나 그래픽 타이포그래피가 합성되기도 합니다.", "effect": "주인공의 운명적 순간 회고, 코믹한 상황 정지, 인물 소개 카드 삽입, 영원히 잊히지 않을 엔딩의 강렬한 여운을 남깁니다.", "equipment": "NLE 편집 시스템 정지 프레임(Hold Frame) 기능", "movie_example": "《델마와 루이스》(리들리 스콧) - 그랜드 캐니언 절벽을 향해 질주하는 자동차가 허공에 멈추는 불멸의 엔딩", "prompt": "Cinematic freeze frame shot capturing a joyful skydiver suspended mid-air above turquoise ocean, sunlight reflecting off goggles, perfect moment frozen", "tags": ["화면정지", "순간각인", "내레이션삽입", "명장면엔딩"], "svg_thumb": ""}, {"id": "17_jump_cut", "no": "17", "name": "점프 컷", "en_name": "Jump Cut", "category": "장면 전환", "category_id": "transition", "badge_color": "rose", "part": 3, "clip": "assets_camera/clips/17_jump_cut.mp4", "thumb": "assets_camera/thumbs/17_jump_cut.jpg", "summary": "동일한 카메라 앵글에서 중간 시간만 덜어내어 툭툭 튀듯 연결하는 편집 기법", "principle": "카메라 위치는 거의 그대로 둔 채 동일 피사체의 행동 과정 중 일부를 잘라내어 시공간의 연속성을 의도적으로 파괴합니다.", "effect": "시간 경과를 스피디하게 압축하며, 인물의 조급함, 지루함, 불안정한 정신 상태를 직관적으로 전달합니다. 유튜브 브이로그의 표준 어법입니다.", "equipment": "NLE 편집 컷 분할 및 삭제", "movie_example": "《네 멋대로 해라》(장 뤽 고다르) - 고전 헐리우드 문법을 깨부수며 탄생한 프랑스 누벨바그의 상징적 점프 컷", "prompt": "Fast-paced jump cut sequence showing a creative writer drinking espresso, pacing around modern studio, and typing rapidly, energetic editing rhythm", "tags": ["시간단축", "누벨바그", "유튜브문법", "단절감"], "svg_thumb": ""}, {"id": "18_match_cut", "no": "18", "name": "매치 컷", "en_name": "Match Cut", "category": "장면 전환", "category_id": "transition", "badge_color": "rose", "part": 3, "clip": "assets_camera/clips/18_match_cut.mp4", "thumb": "assets_camera/thumbs/18_match_cut.jpg", "summary": "앞 장면과 뒤 장면의 형태, 색상, 동작의 기하학적 일치성을 이용해 매끄럽게 잇는 기법", "principle": "형태적 매치(뼈다귀→인공위성), 동작적 매치(문 여는 손→차 문 여는 손), 사운드 매치를 통해 서로 다른 두 시공간을 유기적으로 결합합니다.", "effect": "수천 년의 시간이나 전혀 다른 공간을 하나의 개념으로 연결하는 영화적 철학과 시각적 유희, 천재적인 스토리텔링을 구현합니다.", "equipment": "정밀한 스토리보드 프리비즈, 오니언 스킨(Onion Skin) 모니터링", "movie_example": "《2001 스페이스 오디세이》(스탠리 큐브릭) - 원시인이 던진 동물의 뼈가 하늘로 치솟아 우주선으로 변하는 인류 역사상 최고의 매치 컷", "prompt": "Brilliant match cut transitioning from a spinning golden pocket watch in Victorian London directly into the circular wheel of a speeding sports car", "tags": ["형태일치", "시공간도약", "시각적유희", "큐브릭"], "svg_thumb": ""}, {"id": "19_whip_pan", "no": "19", "name": "휩 팬 (스위시 팬)", "en_name": "Whip Pan (Swish Pan)", "category": "장면 전환", "category_id": "transition", "badge_color": "rose", "part": 3, "clip": "assets_camera/clips/19_whip_pan.mp4", "thumb": "assets_camera/thumbs/19_whip_pan.jpg", "summary": "카메라를 눈 깜짝할 사이에 초고속으로 수평 회전시켜 강한 모션 블러로 장면을 넘기는 기법", "principle": "촬영 시 또는 후반 작업에서 카메라를 순간적으로 빠르게 휘둘러 화면 전체를 모션 블러로 뭉갠 뒤 다음 장면의 반대 블러와 이어 붙입니다.", "effect": "인물 간의 핑퐁 대화 리듬감, 액션의 빠른 공간 전환, 뮤지컬이나 코미디 장르에서 통통 튀는 경쾌한 템포를 연출합니다.", "equipment": "초고속 볼 헤드 회전, 모션 블러 합성 트랜지션", "movie_example": "《라라랜드》(데미안 셔젤), 《위플래쉬》 - 드럼 심벌과 연주자들의 얼굴을 맹렬히 오가는 휩 팬", "prompt": "High-energy whip pan swishing from a jazz pianist fingers slamming keys into a close-up of a roaring saxophone player, dynamic motion blur transition", "tags": ["모션블러", "초고속전환", "라라랜드", "경쾌한템포"], "svg_thumb": ""}, {"id": "20_cross_dissolve", "no": "20", "name": "크로스 디졸브", "en_name": "Cross Dissolve", "category": "장면 전환", "category_id": "transition", "badge_color": "rose", "part": 3, "clip": "assets_camera/clips/20_cross_dissolve.mp4", "thumb": "assets_camera/thumbs/20_cross_dissolve.jpg", "summary": "앞 장면이 서서히 투명해지면서 뒤 장면이 겹쳐지듯 나타나는 감성적인 트랜지션", "principle": "첫 번째 샷의 불투명도(Opacity)가 100%에서 0%로 줄어드는 동안 두 번째 샷의 불투명도가 0%에서 100%로 겹치며 전환됩니다.", "effect": "시간의 자연스러운 경과(계절의 변화, 나이 듦), 과거 회상(플래시백), 두 대상 간의 은유적 유사성을 낭만적이고 부드럽게 표현합니다.", "equipment": "NLE 디졸브 트랜지션", "movie_example": "《시민 케인》(오슨 웰스) - 눈 덮인 썰매 로즈버드 위로 불꽃이 서서히 오버랩되는 전설적인 디졸브", "prompt": "Ethereal cross dissolve transition blending the silhouette of a sleeping child softly into a vast starry nebula cosmos, dreamy cinematic atmosphere", "tags": ["부드러운전환", "시간경과", "회상플래시백", "오버랩"], "svg_thumb": ""}, {"id": "21_wipe", "no": "21", "name": "와이프", "en_name": "Wipe Transition", "category": "장면 전환", "category_id": "transition", "badge_color": "rose", "part": 3, "clip": "assets_camera/clips/21_wipe.mp4", "thumb": "assets_camera/thumbs/21_wipe.jpg", "summary": "화면을 가로지르는 경계선이나 지나가는 물체가 앞 장면을 밀어내며 새 장면을 여는 기법", "principle": "좌우, 상하, 대각선 방향으로 화면의 경계선이 이동하거나, 기둥/벽/자동차 등 지나가는 전경 오브젝트(Natural Wipe)를 매트로 활용합니다.", "effect": "만화책이나 모험극 특유의 쾌활한 분위기 연출, 공간의 즉각적인 교체, 또는 자연스러운 벽 뒤 숨김 트랜지션으로 롱테이크 트릭을 완성합니다.", "equipment": "마스킹 트래킹(After Effects), 자연 와이프 블라인드 연출", "movie_example": "《스타워즈》(조지 루카스) - 에피소드 전편에 사용된 고전 쿠로사와 아키라풍의 시그니처 와이프", "prompt": "Creative natural wipe transition as a massive black steam train crosses camera frame, wiping from an industrial station to a peaceful bamboo forest", "tags": ["경계선전환", "스타워즈", "오브젝트와이프", "롱테이크트릭"], "svg_thumb": ""}, {"id": "22_smash_cut", "no": "22", "name": "스매시 컷", "en_name": "Smash Cut", "category": "장면 전환", "category_id": "transition", "badge_color": "rose", "part": 3, "clip": "assets_camera/clips/22_smash_cut.mp4", "thumb": "assets_camera/thumbs/22_smash_cut.jpg", "summary": "극도의 긴장과 폭발에서 갑작스럽게 완전한 정적과 평화로 벼락치듯 전환하는 기법", "principle": "음량, 시각적 밝기, 템포가 상반되는 두 장면을 아무런 완충 장치 없이 칼같이 하드 컷(Hard Cut)으로 부딪치게 만듭니다.", "effect": "악몽에서 화들짝 깨어나는 순간, 폭발 직전의 침묵, 극적인 코미디 반전 등 관객의 심장을 덜컥 내려앉게 만드는 강렬한 쇼크를 줍니다.", "equipment": "하드 컷 편집 및 오디오 데시벨 급격한 대비 설정", "movie_example": "《인셉션》(크리스토퍼 놀란) - 맹렬히 침몰하는 차 속 꿈에서 조용한 호텔 침대로 번쩍 깨어나는 스매시 컷", "prompt": "Shocking smash cut switching abruptly from a roaring deafening rocket launch with blazing flames to complete absolute silence in a white empty museum room", "tags": ["급격한대비", "충격반전", "악몽기상", "정적과폭발"], "svg_thumb": ""}, {"id": "23_j_cut", "no": "23", "name": "J컷 (오디오 리드)", "en_name": "J-Cut (Audio Lead-in)", "category": "장면 전환", "category_id": "transition", "badge_color": "rose", "part": 3, "clip": "assets_camera/clips/23_j_cut.mp4", "thumb": "assets_camera/thumbs/23_j_cut.jpg", "summary": "화면이 바뀌기 전에 다음 장면의 오디오(소리, 대사)가 먼저 귀로 흘러들어오는 기법", "principle": "타임라인에서 오디오 트랙이 비디오 트랙보다 왼쪽으로 뻗어 나와 'J' 자 모양을 이룹니다. 소리가 시각보다 먼저 관객의 호기심을 자극합니다.", "effect": "편집의 칼질을 부드럽게 감추고 관객의 뇌가 다음 장면에 자연스럽게 무의식적으로 기대하고 몰입하도록 유도합니다.", "equipment": "NLE L/J 비선형 분할 편집", "movie_example": "《대부》(프랜시스 코폴라) - 조용한 방에서 다음 성당 세례식의 파이프 오르간 소리가 미리 울려 퍼지는 명장면", "prompt": "Cinematic sequence utilizing J-cut transition, the melancholic sound of a cello solo playing before the screen cuts from an empty street to a violinist on stage", "tags": ["소리선행", "몰입유도", "타임라인J", "부드러운전환"], "svg_thumb": ""}, {"id": "24_l_cut", "no": "24", "name": "L컷 (오디오 트레일)", "en_name": "L-Cut (Audio Trail)", "category": "장면 전환", "category_id": "transition", "badge_color": "rose", "part": 3, "clip": "assets_camera/clips/24_l_cut.mp4", "thumb": "assets_camera/thumbs/24_l_cut.jpg", "summary": "화면은 이미 다음 장면으로 넘어갔지만 이전 장면의 소리나 대사가 계속 잔향처럼 이어지는 기법", "principle": "타임라인에서 이전 클립의 오디오가 다음 클립의 비디오 아래쪽으로 길게 이어져 'L' 자 모양을 형성합니다.", "effect": "이전 인물의 말이 다음 장면의 상황과 철학적으로 맞물리거나, 깊은 슬픔과 회고의 감정선이 다음 장소까지 묵직하게 스며들도록 만듭니다.", "equipment": "NLE L-트랙 오디오 스플릿 편집", "movie_example": "《어벤져스: 엔드게임》 - 토니 스타크의 유언 홀로그램 음성이 장례식 참석자들의 비통한 얼굴들 위로 끝까지 흐르는 L컷", "prompt": "Emotional storytelling scene featuring L-cut transition where an old man grandfather wisdom voiceover continues echoing as visual shifts to a young child running in wheat field", "tags": ["소리여운", "감정유지", "타임라인L", "철학적연계"], "svg_thumb": ""}, {"id": "25_eye_level", "no": "25", "name": "아이 레벨", "en_name": "Eye-Level Shot (Neutral Angle)", "category": "카메라 앵글", "category_id": "angle", "badge_color": "emerald", "part": 4, "clip": "", "thumb": "", "summary": "인물의 눈높이와 카메라 렌즈의 높이를 수평으로 일치시키는 가장 기본적이고 자연스러운 앵글", "principle": "지면에서 약 1.5~1.7m 높이에 카메라를 세팅하고 틸트 없이 수평을 유지합니다.", "effect": "어떠한 왜곡이나 가치 판단 없이 객관적이고 사실적인 시선을 제공하며, 관객이 인물과 동등한 친구로서 편안하게 공감하도록 만듭니다.", "equipment": "스탠다드 트라이포드 눈높이 세팅", "movie_example": "《기생충》(봉준호), 《쇼생크 탈출》 - 일상 대화 및 현실적 드라마의 기본 앵글", "prompt": "Neutral eye-level medium shot of a barista crafting latte art in a sunlit Scandinavian coffee shop, calm realistic perspective, 35mm lens", "tags": ["눈높이", "객관적시선", "사실주의", "편안한공감"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_25_eye_level\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_25_eye_level\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_25_eye_level)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_25_eye_level)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 아이 레벨: 수평 시선 -->\n        <line x1=\"40\" y1=\"90\" x2=\"280\" y2=\"90\" stroke=\"#38BDF8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" />\n        <!-- 카메라 -->\n        <rect x=\"60\" y=\"78\" width=\"28\" height=\"24\" rx=\"4\" fill=\"#3267FF\" />\n        <polygon points=\"88,83 98,78 98,102 88,97\" fill=\"#60A5FA\" />\n        <!-- 피사체 사람 머리/몸 -->\n        <circle cx=\"220\" cy=\"72\" r=\"14\" fill=\"#F87171\" />\n        <rect x=\"210\" y=\"88\" width=\"20\" height=\"45\" rx=\"5\" fill=\"#EF4444\" />\n        <text x=\"160\" y=\"150\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Eye-Level (0° 수평 시선)</text>\n        </svg>"}, {"id": "26_high_angle", "no": "26", "name": "하이 앵글", "en_name": "High Angle Shot", "category": "카메라 앵글", "category_id": "angle", "badge_color": "emerald", "part": 4, "clip": "", "thumb": "", "summary": "피사체보다 높은 위치에서 아래를 내려다보며 촬영하는 앵글", "principle": "카메라를 인물의 머리 위 높이에 두고 렌즈를 아래로 15~60도 각도로 숙여 프레이밍합니다.", "effect": "피사체가 물리적으로 작고 왜소해 보이며, 심리적으로 위축되거나, 무력감, 공포, 위험에 처한 약자의 상황을 상징합니다.", "equipment": "하이 햇(Hi-Hat), 하이 레그 트라이포드, 지브 암", "movie_example": "《해리 포터》(크리스 콜럼버스) - 계단 밑 벽장에 갇힌 어린 해리를 처량하게 내려다보는 하이 앵글", "prompt": "Cinematic high angle shot looking down upon a vulnerable lost traveler huddled beside a campfire in a dark ominous forest, soft moonlight", "tags": ["내려다봄", "왜소함", "무력감", "위기상황"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_26_high_angle\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_26_high_angle\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_26_high_angle)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_26_high_angle)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 하이 앵글: 위에서 아래로 내려다봄 -->\n        <line x1=\"85\" y1=\"50\" x2=\"220\" y2=\"120\" stroke=\"#F59E0B\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" />\n        <!-- 카메라 높은 위치 -->\n        <g transform=\"translate(60, 30) rotate(25)\">\n          <rect x=\"0\" y=\"0\" width=\"28\" height=\"24\" rx=\"4\" fill=\"#3267FF\" />\n          <polygon points=\"28,5 38,0 38,24 28,19\" fill=\"#60A5FA\" />\n        </g>\n        <!-- 피사체 아래 위축된 사람 -->\n        <circle cx=\"220\" cy=\"115\" r=\"10\" fill=\"#F87171\" />\n        <rect x=\"213\" y=\"127\" width=\"14\" height=\"28\" rx=\"4\" fill=\"#EF4444\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">High Angle (하향 부각 투사)</text>\n        </svg>"}, {"id": "27_low_angle", "no": "27", "name": "로우 앵글", "en_name": "Low Angle Shot", "category": "카메라 앵글", "category_id": "angle", "badge_color": "emerald", "part": 4, "clip": "", "thumb": "", "summary": "피사체보다 낮은 위치에서 위를 우러러보며 촬영하는 앵글", "principle": "카메라를 인물의 가슴이나 무릎, 지면 높이에 두고 렌즈를 위로 향하게 합니다.", "effect": "피사체를 거대하고 당당하며 위압적으로 보이게 만듭니다. 영웅의 권위, 카리스마, 힘, 혹은 빌런의 공포스러운 지배력을 과시합니다.", "equipment": "로우 보울(Low Bowl), 그라운드 플레이트, 짐벌 언더슬렁(Underslung)", "movie_example": "《어벤져스》(조스 웨던) - 히어로들이 뉴욕 한복판에 모여 결전을 다짐하는 웅장한 로우 앵글", "prompt": "Heroic low angle shot looking up at a majestic cyber samurai standing atop a skyscraper spire against thunderclouds, backlit by lightning, epic scale", "tags": ["올려다봄", "카리스마", "영웅적위엄", "압도적힘"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_27_low_angle\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_27_low_angle\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_27_low_angle)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_27_low_angle)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 로우 앵글: 아래에서 위로 올려다봄 -->\n        <line x1=\"85\" y1=\"135\" x2=\"210\" y2=\"60\" stroke=\"#10B981\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" />\n        <!-- 카메라 낮은 위치 -->\n        <g transform=\"translate(60, 125) rotate(-28)\">\n          <rect x=\"0\" y=\"0\" width=\"28\" height=\"24\" rx=\"4\" fill=\"#3267FF\" />\n          <polygon points=\"28,5 38,0 38,24 28,19\" fill=\"#60A5FA\" />\n        </g>\n        <!-- 거대한 영웅 피사체 -->\n        <circle cx=\"215\" cy=\"50\" r=\"16\" fill=\"#F87171\" />\n        <path d=\"M 195 70 L 235 70 L 228 140 L 202 140 Z\" fill=\"#EF4444\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Low Angle (상향 앙각 투사)</text>\n        </svg>"}, {"id": "28_birds_eye", "no": "28", "name": "버드 아이 뷰 / 톱다운", "en_name": "Bird's-Eye View (God's Eye Shot)", "category": "카메라 앵글", "category_id": "angle", "badge_color": "emerald", "part": 4, "clip": "", "thumb": "", "summary": "하늘 위 높은 곳에서 피사체와 지면을 수직 90도 직하강으로 내려다보는 신의 시점", "principle": "드론이나 천장 리깅을 활용하여 카메라 렌즈를 정확히 지면과 수직(90도)으로 배치합니다.", "effect": "공간의 기하학적 대칭미를 극대화하며, 인간의 미약한 운명을 신이 관조하듯 바라보는 초연하고 철학적인 객관성을 부여합니다.", "equipment": "항공 드론 수직 하향 짐벌, 스튜디오 천장 그리드 트러스 리깅", "movie_example": "《그랜드 부다페스트 호텔》(웨스 앤더슨) - 완벽한 평면 기하학을 보여주는 시그니처 톱다운 샷", "prompt": "Mesmerizing top-down bird eye view shot of an emerald green labyrinth maze with a solitary crimson-robed figure walking along symmetrical geometric paths", "tags": ["수직90도", "신의시점", "기하학적구도", "웨스앤더슨"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_28_birds_eye\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_28_birds_eye\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_28_birds_eye)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_28_birds_eye)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 버드 아이 뷰: 90도 탑다운 -->\n        <circle cx=\"160\" cy=\"90\" r=\"32\" fill=\"#334155\" stroke=\"#38BDF8\" stroke-width=\"1.5\" />\n        <!-- 정수리 및 어깨 평면도 -->\n        <circle cx=\"160\" cy=\"90\" r=\"14\" fill=\"#F87171\" />\n        <ellipse cx=\"160\" cy=\"90\" rx=\"26\" ry=\"12\" fill=\"#EF4444\" opacity=\"0.8\" />\n        <!-- 십자 조준선 -->\n        <line x1=\"160\" y1=\"35\" x2=\"160\" y2=\"145\" stroke=\"#38BDF8\" stroke-width=\"1\" stroke-dasharray=\"2,2\" />\n        <line x1=\"105\" y1=\"90\" x2=\"215\" y2=\"90\" stroke=\"#38BDF8\" stroke-width=\"1\" stroke-dasharray=\"2,2\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Bird's-Eye (90° 수직 직하강)</text>\n        </svg>"}, {"id": "29_worms_eye", "no": "29", "name": "웜즈 아이 뷰", "en_name": "Worm's-Eye View", "category": "카메라 앵글", "category_id": "angle", "badge_color": "emerald", "part": 4, "clip": "", "thumb": "", "summary": "지면에 카메라를 완전히 밀착시켜 벌레의 시선처럼 극단적으로 올려다보는 샷", "principle": "카메라 바닥면을 땅바닥이나 바닥 틈새에 완전히 붙이고 초광각 렌즈로 극적인 상향 구도를 잡습니다.", "effect": "평범한 물체나 인물의 신발조차 거대한 산처럼 느껴지게 하는 파격적인 스케일감과 초현실적 다이내믹을 만듭니다.", "equipment": "초소형 큐브 시네마 카메라, 팬케이크 렌즈, 지면 비니백(Beanbag)", "movie_example": "《바스터즈: 거친 녀석들》(쿠엔틴 타란티노) - 포로의 이마에 칼질을 하며 지면 트렁크를 내려다보는 타란티노식 트렁크 샷", "prompt": "Extreme worm's-eye view from wet pavement level looking straight up at towering skyscrapers bending into perspective, reflections in neon puddles", "tags": ["지면밀착", "벌레의시선", "초광각원근", "트렁크샷"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_29_worms_eye\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_29_worms_eye\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_29_worms_eye)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_29_worms_eye)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 웜즈 아이 뷰: 바닥 밀착 -->\n        <rect x=\"30\" y=\"135\" width=\"260\" height=\"4\" fill=\"#64748B\" />\n        <!-- 바닥 카메라 -->\n        <rect x=\"55\" y=\"115\" width=\"24\" height=\"20\" rx=\"3\" fill=\"#3267FF\" />\n        <polygon points=\"79,120 90,110 90,130 79,125\" fill=\"#60A5FA\" />\n        <!-- 거대한 빌딩과 다리 -->\n        <polygon points=\"170,135 155,40 185,40 200,135\" fill=\"#EF4444\" />\n        <polygon points=\"215,135 205,40 235,40 250,135\" fill=\"#F87171\" opacity=\"0.6\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Worm's-Eye (지면 극초광각 뷰)</text>\n        </svg>"}, {"id": "30_over_the_shoulder", "no": "30", "name": "오버 더 숄더 (OTS)", "en_name": "Over-The-Shoulder Shot (OTS)", "category": "카메라 앵글", "category_id": "angle", "badge_color": "emerald", "part": 4, "clip": "", "thumb": "", "summary": "한 인물의 어깨와 뒤통수를 화면 전경에 살짝 걸쳐두고 마주 보는 상대를 담는 대화 샷", "principle": "대화하는 두 사람 사이에서 A의 어깨 너머로 B의 얼굴을 1/3 구도에 두고 촬영합니다.", "effect": "인물 간의 심리적 거리감과 권력 관계를 보여주며, 관객이 그 은밀한 대화 현장에 직접 동석하고 있는 듯한 몰입감을 줍니다.", "equipment": "50~85mm 인물용 단렌즈 (적절한 배경 및 어깨 아웃포커스)", "movie_example": "헐리우드 모든 대화 씬의 절대 표준 (《소셜 네트워크》, 《대부》 등)", "prompt": "Intimate over-the-shoulder shot framing a young entrepreneur speaking across a conference table, soft focus on foreground shoulder, sharp focus on listener eyes", "tags": ["대화의정석", "어깨너머", "관계성표현", "심리적동석"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_30_over_the_shoulder\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_30_over_the_shoulder\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_30_over_the_shoulder)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_30_over_the_shoulder)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- OTS: 어깨 너머 샷 -->\n        <!-- 전경 인물 뒷모습(어깨 실루엣) -->\n        <path d=\"M 30 160 C 40 110, 80 90, 110 90 C 120 90, 125 100, 125 100 C 130 130, 140 160, 140 160 Z\" fill=\"#1E293B\" stroke=\"#475569\" stroke-width=\"1.5\" />\n        <circle cx=\"105\" cy=\"70\" r=\"18\" fill=\"#1E293B\" stroke=\"#475569\" stroke-width=\"1.5\" />\n        <!-- 마주보는 대화 상대방(포커스 선명) -->\n        <circle cx=\"215\" cy=\"72\" r=\"16\" fill=\"#F87171\" />\n        <rect x=\"200\" y=\"90\" width=\"30\" height=\"50\" rx=\"5\" fill=\"#EF4444\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Over-The-Shoulder (대화 어깨 샷)</text>\n        </svg>"}, {"id": "31_pov", "no": "31", "name": "1인칭 POV 샷", "en_name": "Point of View Shot (POV)", "category": "카메라 앵글", "category_id": "angle", "badge_color": "emerald", "part": 4, "clip": "", "thumb": "", "summary": "등장인물의 실제 두 눈이 되어 세상을 직접 바라보듯 촬영하는 1인칭 주관적 시점 샷", "principle": "인물의 헬멧이나 가슴, 머리에 카메라를 고정하여 인물의 손동작과 시선 방향을 그대로 재현합니다.", "effect": "관객 자신이 영화 속 캐릭터가 된 듯한 궁극의 체감형 시각 경험, 극한의 공포게임이나 VR 같은 서스펜스를 유발합니다.", "equipment": "헬멧 마운트 리그, 체스트 마운트, 입에 무는 마우스 마운트", "movie_example": "《하드코어 헨리》(일리야 나이슐러) - 영화 전체가 액션캠 1인칭 POV로 제작된 기념비적 작품", "prompt": "First-person POV shot riding a high-speed motorcycle weaving through heavy night traffic, hands gripping handlebars, neon lights blurring past, adrenaline rush", "tags": ["1인칭시점", "주관적체험", "VR서스펜스", "하드코어헨리"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_31_pov\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_31_pov\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_31_pov)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_31_pov)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 1인칭 POV: 양손 프레임 -->\n        <circle cx=\"160\" cy=\"85\" r=\"4\" fill=\"#38BDF8\" />\n        <circle cx=\"160\" cy=\"85\" r=\"28\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"1\" stroke-dasharray=\"3,3\" />\n        <!-- 왼손 오른손 핸들 바 잡는 느낌 -->\n        <path d=\"M 50 160 Q 90 120 120 110\" stroke=\"#F87171\" stroke-width=\"14\" stroke-linecap=\"round\" fill=\"none\" />\n        <path d=\"M 270 160 Q 230 120 200 110\" stroke=\"#F87171\" stroke-width=\"14\" stroke-linecap=\"round\" fill=\"none\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Point Of View (1인칭 주관 시점)</text>\n        </svg>"}, {"id": "32_extreme_long_shot", "no": "32", "name": "익스트림 롱 샷", "en_name": "Extreme Long Shot (ELS / EWS)", "category": "샷 사이즈", "category_id": "shotsize", "badge_color": "amber", "part": 5, "clip": "", "thumb": "", "summary": "인물이 점처럼 작게 보일 만큼 광활한 자연이나 거대한 공간 전체를 담는 극단적 원경 샷", "principle": "수 킬로미터에 이르는 사막, 설원, 우주, 대도시를 초광각 렌즈나 원거리 망원으로 포착합니다.", "effect": "거대한 세계 앞에서 개인이 느끼는 외로움, 무력감, 고립감, 혹은 웅장한 대자연의 서사시적 스케일을 전달합니다.", "equipment": "초광각 렌즈(14~24mm) 또는 원거리 헬리캠 드론", "movie_example": "《아라비아의 로렌스》(데이비드 린) - 광막한 사막 아지랑이 속에서 점으로 다가오는 카심의 등장", "prompt": "Epic extreme long shot of a tiny solitary figure walking across a boundless white salt flat reflecting thunderous storm clouds, vast scale, cinematic masterpiece", "tags": ["극단적원경", "고립감", "대자연스케일", "설정샷"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_32_extreme_long_shot\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_32_extreme_long_shot\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_32_extreme_long_shot)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_32_extreme_long_shot)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- ELS: 광활한 자연 + 초미니 인물 -->\n        <path d=\"M 20 130 Q 90 80 160 120 T 300 90 L 300 160 L 20 160 Z\" fill=\"#334155\" />\n        <circle cx=\"160\" cy=\"115\" r=\"2\" fill=\"#EF4444\" />\n        <rect x=\"159\" y=\"117\" width=\"2\" height=\"5\" fill=\"#EF4444\" />\n        <rect x=\"145\" y=\"105\" width=\"30\" height=\"25\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1\" stroke-dasharray=\"2,2\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">ELS (Extreme Long Shot)</text>\n        </svg>"}, {"id": "33_wide_shot", "no": "33", "name": "와이드 / 롱 샷", "en_name": "Wide Shot / Long Shot (WS / LS)", "category": "샷 사이즈", "category_id": "shotsize", "badge_color": "amber", "part": 5, "clip": "", "thumb": "", "summary": "인물의 전신과 그가 위치한 주변 환경이 함께 조화롭게 보이는 표준 원경 샷", "principle": "인물의 머리 위와 발 아래에 충분한 여백(Headroom & Leadroom)을 두고 방이나 거리 풍경을 담습니다.", "effect": "씬의 시작에서 장소, 시간, 인물들의 위치 관계를 관객에게 친절하게 설명하는 마스터 설정 샷(Establishing Shot)으로 쓰입니다.", "equipment": "24~35mm 표준 광각 렌즈", "movie_example": "《라라랜드》(데미안 셔젤) - 보랏빛 석양을 배경으로 LA 언덕에서 춤추는 두 주인공의 풀 스테이지 샷", "prompt": "Cinematic wide establishing shot of a futuristic cyberpunk night market filled with glowing noodle stalls and hologram signs, people bustling under rain", "tags": ["배경조화", "설정샷", "공간관계", "마스터샷"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_33_wide_shot\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_33_wide_shot\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_33_wide_shot)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_33_wide_shot)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- WS: 전신 + 주변 배경 -->\n        <rect x=\"110\" y=\"40\" width=\"100\" height=\"110\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"1.5\" rx=\"6\" />\n        <circle cx=\"160\" cy=\"60\" r=\"10\" fill=\"#F87171\" />\n        <rect x=\"152\" y=\"72\" width=\"16\" height=\"40\" rx=\"3\" fill=\"#EF4444\" />\n        <line x1=\"155\" y1=\"112\" x2=\"155\" y2=\"140\" stroke=\"#EF4444\" stroke-width=\"4\" />\n        <line x1=\"165\" y1=\"112\" x2=\"165\" y2=\"140\" stroke=\"#EF4444\" stroke-width=\"4\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">WS / LS (Wide & Long Shot)</text>\n        </svg>"}, {"id": "34_full_shot", "no": "34", "name": "풀 샷", "en_name": "Full Shot (FS)", "category": "샷 사이즈", "category_id": "shotsize", "badge_color": "amber", "part": 5, "clip": "", "thumb": "", "summary": "인물의 머리끝부터 발끝까지 화면 프레임에 꽉 차게 가득 담는 전신 샷", "principle": "프레임 상단에 머리, 하단에 발이 딱 들어맞도록 인물의 전신 비례를 강조합니다.", "effect": "인물의 독특한 의상 스타일, 체형, 전신을 활용한 무용/무술 액션, 자신감 넘치는 걸음걸이를 한눈에 각인시킵니다.", "equipment": "35~50mm 단렌즈", "movie_example": "《존 윅》(채드 스타헬스키) - 맞춤 정장을 입고 권총을 든 존 윅의 완벽한 건카타 액션 풀 샷", "prompt": "Crisp full shot of a high-fashion model wearing an avant-garde metallic trench coat standing poised on a minimalist white concrete runway, studio lighting", "tags": ["전신샷", "액션안무", "패션스타일", "자신감"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_34_full_shot\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_34_full_shot\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_34_full_shot)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_34_full_shot)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- FS: 머리부터 발끝까지 프레임 꽉 참 -->\n        <rect x=\"125\" y=\"30\" width=\"70\" height=\"125\" fill=\"none\" stroke=\"#10B981\" stroke-width=\"1.5\" rx=\"5\" />\n        <circle cx=\"160\" cy=\"45\" r=\"12\" fill=\"#F87171\" />\n        <rect x=\"150\" y=\"58\" width=\"20\" height=\"45\" rx=\"4\" fill=\"#EF4444\" />\n        <line x1=\"154\" y1=\"103\" x2=\"154\" y2=\"145\" stroke=\"#EF4444\" stroke-width=\"5\" />\n        <line x1=\"166\" y1=\"103\" x2=\"166\" y2=\"145\" stroke=\"#EF4444\" stroke-width=\"5\" />\n        <text x=\"160\" y=\"168\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Full Shot (머리~발끝 전신)</text>\n        </svg>"}, {"id": "35_cowboy_shot", "no": "35", "name": "미디엄 와이드 / 카우보이 샷", "en_name": "Medium Wide / Cowboy Shot (MWS)", "category": "샷 사이즈", "category_id": "shotsize", "badge_color": "amber", "part": 5, "clip": "", "thumb": "", "summary": "허벅지 중간(권총 벨트 위치)부터 머리끝까지 담는 서부 영화 유래의 샷", "principle": "서부극에서 카우보이의 허리춤 권총 홀스터와 총 뽑는 손, 인물의 표정을 동시에 보여주기 위해 고안되었습니다.", "effect": "인물의 당당하고 역동적인 포즈와 얼굴 표정의 긴장감을 완벽한 황금비율로 조화시켜 결투 직전의 팽팽함을 줍니다.", "equipment": "50mm 표준 시네 렌즈", "movie_example": "《석양의 무법자》(세르조 레오네) - 세 총잡이가 묘지에서 결투하기 직전 권총 찬 손을 잡는 카우보이 샷", "prompt": "Cinematic cowboy shot framing a confident female gunslinger from thighs up, hand hovering over futuristic plasma blaster in worn leather holster, dusty saloon background", "tags": ["카우보이샷", "허벅지샷", "결투긴장감", "서부극"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_35_cowboy_shot\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_35_cowboy_shot\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_35_cowboy_shot)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_35_cowboy_shot)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- MWS: 허벅지 권총 샷 -->\n        <rect x=\"120\" y=\"30\" width=\"80\" height=\"100\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"1.5\" rx=\"5\" />\n        <circle cx=\"160\" cy=\"48\" r=\"14\" fill=\"#F87171\" />\n        <rect x=\"146\" y=\"64\" width=\"28\" height=\"50\" rx=\"4\" fill=\"#EF4444\" />\n        <rect x=\"175\" y=\"90\" width=\"10\" height=\"14\" rx=\"2\" fill=\"#F59E0B\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Cowboy Shot (허벅지 권총 샷)</text>\n        </svg>"}, {"id": "36_medium_shot", "no": "36", "name": "미디엄 샷 / 웨이스트 샷", "en_name": "Medium Shot (MS / Waist Shot)", "category": "샷 사이즈", "category_id": "shotsize", "badge_color": "amber", "part": 5, "clip": "", "thumb": "", "summary": "인물의 허리선(Waist)부터 머리끝까지 담아 감정과 제스처를 균형 있게 포착하는 표준 샷", "principle": "인간이 일상에서 타인과 대화할 때 느끼는 가장 편안한 1.5m 대인 거리감을 재현합니다.", "effect": "인물의 얼굴 표정 변화와 손동작(제스처)을 둘 다 명확하게 전달하여 가장 균형 잡힌 스토리텔링을 이끕니다.", "equipment": "50~70mm 인물 렌즈", "movie_example": "전 세계 드라마, 영화 속 핵심 대화 및 캐릭터 상호작용의 80%를 차지하는 기본 샷", "prompt": "Warm medium shot from waist up of an artisan watchmaker carefully assembling gears under warm desk lamp, focused facial expression and delicate hand movements", "tags": ["허리샷", "제스처포착", "대화의황금비율", "일상대화"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_36_medium_shot\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_36_medium_shot\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_36_medium_shot)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_36_medium_shot)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- MS: 허리 위 상반신 -->\n        <rect x=\"115\" y=\"30\" width=\"90\" height=\"85\" fill=\"none\" stroke=\"#8B5CF6\" stroke-width=\"1.5\" rx=\"5\" />\n        <circle cx=\"160\" cy=\"50\" r=\"16\" fill=\"#F87171\" />\n        <rect x=\"142\" y=\"68\" width=\"36\" height=\"42\" rx=\"4\" fill=\"#EF4444\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Medium Shot (허리선 상반신)</text>\n        </svg>"}, {"id": "37_bust_shot", "no": "37", "name": "바스트 샷", "en_name": "Bust Shot (Medium Close-Up / MCU)", "category": "샷 사이즈", "category_id": "shotsize", "badge_color": "amber", "part": 5, "clip": "", "thumb": "", "summary": "인물의 가슴(Bust) 윗선부터 머리끝까지 담아 인물 얼굴에 더 깊이 집중시키는 샷", "principle": "가슴팍 윗선에서 프레임을 끊어 인물의 시선과 어깨 라인, 표정의 뉘앙스를 밀착 조명합니다.", "effect": "뉴스 앵커 브리핑, 다큐멘터리 인터뷰, 유튜브 강의 등에서 화자의 신뢰성과 진정성 있는 표정을 가장 객관적으로 전달합니다.", "equipment": "85mm 인물 전용 포트레이트 렌즈", "movie_example": "뉴스 9 앵커 브리핑, 스티브 잡스 신제품 발표 프레젠테이션", "prompt": "Crisp professional bust shot of a charismatic tech speaker on stage with subtle stadium bokeh in background, cinematic spotlight, 85mm f/1.8", "tags": ["가슴샷", "인터뷰표준", "뉴스앵커", "신뢰성"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_37_bust_shot\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_37_bust_shot\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_37_bust_shot)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_37_bust_shot)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- BS: 가슴 윗선 -->\n        <rect x=\"110\" y=\"30\" width=\"100\" height=\"70\" fill=\"none\" stroke=\"#EC4899\" stroke-width=\"1.5\" rx=\"5\" />\n        <circle cx=\"160\" cy=\"54\" r=\"18\" fill=\"#F87171\" />\n        <path d=\"M 136 76 Q 160 84 184 76 L 190 98 L 130 98 Z\" fill=\"#EF4444\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Bust Shot (가슴 윗선 인터뷰)</text>\n        </svg>"}, {"id": "38_close_up", "no": "38", "name": "클로즈업", "en_name": "Close-Up Shot (CU)", "category": "샷 사이즈", "category_id": "shotsize", "badge_color": "amber", "part": 5, "clip": "", "thumb": "", "summary": "인물의 목/턱선부터 머리끝까지 얼굴 전체를 프레임 가득 타이트하게 채우는 샷", "principle": "배경을 극도로 흐리고(아웃포커스) 오직 인물의 눈, 코, 입, 표정 근육의 떨림에만 모든 시각 정보를 집중시킵니다.", "effect": "슬픔, 분노, 사랑, 기쁨 등 인물의 가장 깊숙한 내면 감정과 심리 상태를 관객의 영혼에 직격탄으로 꽂아 넣습니다.", "equipment": "85~135mm 망원 렌즈, 고성능 아이 오토포커스", "movie_example": "《조커》(토드 필립스) - 거울을 보며 억지 미소를 지으며 눈물을 흘리는 호아킨 피닉스의 소름 돋는 클로즈업", "prompt": "Emotionally intense close-up shot of a tearful astronaut looking out space capsule window, teardrop reflecting planetary sunrise, micro facial expressions", "tags": ["얼굴가득", "감정폭발", "내면심리", "조커눈물"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_38_close_up\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_38_close_up\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_38_close_up)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_38_close_up)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- CU: 얼굴 전체 가득 -->\n        <rect x=\"110\" y=\"35\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"2\" rx=\"6\" />\n        <circle cx=\"160\" cy=\"85\" r=\"35\" fill=\"#F87171\" />\n        <circle cx=\"148\" cy=\"78\" r=\"4\" fill=\"#1E293B\" />\n        <circle cx=\"172\" cy=\"78\" r=\"4\" fill=\"#1E293B\" />\n        <path d=\"M 152 102 Q 160 108 168 102\" stroke=\"#1E293B\" stroke-width=\"2\" fill=\"none\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Close-Up (얼굴 표정 극대화)</text>\n        </svg>"}, {"id": "39_extreme_close_up", "no": "39", "name": "익스트림 클로즈업", "en_name": "Extreme Close-Up (ECU / Choker)", "category": "샷 사이즈", "category_id": "shotsize", "badge_color": "amber", "part": 5, "clip": "", "thumb": "", "summary": "인물의 흔들리는 눈동자, 떨리는 입술, 시계 초침, 땀방울 등 극미세 디테일만 화면에 채우는 샷", "principle": "매크로(접사) 렌즈를 사용하여 인간의 눈으로 보기 힘든 미세한 오브젝트나 인체의 특정 부위만을 확대 촬영합니다.", "effect": "숨이 멎을 듯한 숨 막히는 서스펜스, 거짓말을 탐지하는 극도의 긴장감, 찰나의 폭탄 타이머를 지켜보는 스릴을 극대화합니다.", "equipment": "100mm f/2.8 시네 매크로 렌즈, 프로브 렌즈(Probe Lens)", "movie_example": "《레퀴엠》(대런 애러노프스키) - 마약 투약 순간 동공이 극단적으로 확장되는 ECU 몽타주", "prompt": "Ultra-macro extreme close-up of a human eye dilating in shock, microscopic golden iris filaments glowing, reflections of a supernova in pupil, photorealistic 8k", "tags": ["극미세접사", "동공확장", "극한의서스펜스", "매크로렌즈"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_39_extreme_close_up\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_39_extreme_close_up\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_39_extreme_close_up)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_39_extreme_close_up)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- ECU: 눈동자 극미세 접사 -->\n        <rect x=\"80\" y=\"45\" width=\"160\" height=\"80\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"2\" rx=\"6\" />\n        <!-- 눈 실루엣 -->\n        <path d=\"M 100 85 Q 160 50 220 85 Q 160 120 100 85 Z\" fill=\"#FFFFFF\" stroke=\"#475569\" stroke-width=\"2\" />\n        <circle cx=\"160\" cy=\"85\" r=\"22\" fill=\"#3B82F6\" />\n        <circle cx=\"160\" cy=\"85\" r=\"11\" fill=\"#0F172A\" />\n        <circle cx=\"155\" cy=\"80\" r=\"4\" fill=\"#FFFFFF\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Extreme Close-Up (초접사 눈동자)</text>\n        </svg>"}, {"id": "40_truck_crab", "no": "40", "name": "트럭 / 크래빙", "en_name": "Truck / Crabbing Shot", "category": "특수 무빙", "category_id": "special", "badge_color": "cyan", "part": 6, "clip": "", "thumb": "", "summary": "카메라 바디 자체가 레일을 타고 좌우로 평행하게 횡이동하는 기법", "principle": "패닝(제자리 회전)과 달리 카메라가 실제로 수평 이동하므로, 앞쪽 기둥과 뒤쪽 배경이 서로 다른 속도로 비껴가는 풍부한 레이어 시차(Parallax)가 생깁니다.", "effect": "복도를 걷거나 책장을 지나갈 때 벽이나 창문 너머로 공간을 훔쳐보는 듯한 입체감과 깊이 있는 시각적 쾌감을 줍니다.", "equipment": "롱 슬라이더, 사이드 돌리 트랙", "movie_example": "《문라이즈 킹덤》(웨스 앤더슨) - 집 내부의 방들을 옆으로 횡단하며 구조를 단면도처럼 보여주는 트러킹 샷", "prompt": "Smooth lateral trucking shot moving sideways past columns of an ancient candlelit library, revealing dusty book stacks and a wandering scholar", "tags": ["수평횡이동", "시차패럴랙스", "단면도연출", "슬라이더"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_40_truck_crab\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_40_truck_crab\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_40_truck_crab)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_40_truck_crab)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 트럭: 좌우 횡이동 슬라이더 -->\n        <line x1=\"40\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"#64748B\" stroke-width=\"4\" stroke-linecap=\"round\" />\n        <path d=\"M 70 100 L 250 100\" stroke=\"#38BDF8\" stroke-width=\"2\" marker-end=\"url(#arrow)\" />\n        <!-- 카메라 아이콘 좌우 이동 화살표 -->\n        <rect x=\"140\" y=\"80\" width=\"36\" height=\"26\" rx=\"4\" fill=\"#3267FF\" />\n        <polygon points=\"176,86 188,80 188,106 176,100\" fill=\"#60A5FA\" />\n        <path d=\"M 110 93 L 130 93 M 125 88 L 130 93 L 125 98\" stroke=\"#38BDF8\" stroke-width=\"2\" />\n        <path d=\"M 210 93 L 190 93 M 195 88 L 190 93 L 195 98\" stroke=\"#38BDF8\" stroke-width=\"2\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Truck / Crabbing (수평 평행 횡이동)</text>\n        </svg>"}, {"id": "41_pedestal", "no": "41", "name": "페데스탈", "en_name": "Pedestal Shot (Ped Up / Down)", "category": "특수 무빙", "category_id": "special", "badge_color": "cyan", "part": 6, "clip": "", "thumb": "", "summary": "카메라 렌즈의 각도(틸트)를 꺾지 않고 엘리베이터처럼 카메라 높이 자체를 수직 승강하는 기법", "principle": "카메라 앙각/부각 없이 엄격한 수평 앵글을 유지한 채 유압 컬럼을 통해 바디 전체를 위(Ped Up) 혹은 아래(Ped Down)로 올리고 내립니다.", "effect": "원근의 왜곡 없이 피사체의 일부분(예: 앉아 있던 사람이 일어설 때)을 정갈하고 안정적인 수평선 그대로 따라 올라갑니다.", "equipment": "방송국용 페데스탈 스탠드(Pneumatic Studio Pedestal)", "movie_example": "뉴스 스튜디오 오프닝, 웨스 앤더슨 영화의 수직 기하학 승강 샷", "prompt": "Clean mechanical pedestal-up shot rising vertically from ground floor to second floor mezzanine in a minimalist museum, maintaining strict horizontal perspective", "tags": ["수직승강", "왜곡없는높이조절", "스튜디오페데스탈", "기하학수평"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_41_pedestal\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_41_pedestal\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_41_pedestal)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_41_pedestal)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 페데스탈: 수직 승강 기둥 -->\n        <rect x=\"154\" y=\"60\" width=\"12\" height=\"75\" fill=\"#64748B\" rx=\"3\" />\n        <rect x=\"135\" y=\"135\" width=\"50\" height=\"8\" fill=\"#475569\" rx=\"2\" />\n        <!-- 카메라 승강 -->\n        <rect x=\"142\" y=\"40\" width=\"36\" height=\"24\" rx=\"4\" fill=\"#3267FF\" />\n        <polygon points=\"178,45 190,40 190,64 178,59\" fill=\"#60A5FA\" />\n        <!-- 수직 양방향 화살표 -->\n        <line x1=\"215\" y1=\"45\" x2=\"215\" y2=\"115\" stroke=\"#10B981\" stroke-width=\"2\" stroke-dasharray=\"3,3\" />\n        <path d=\"M 211 50 L 215 42 L 219 50\" stroke=\"#10B981\" stroke-width=\"2\" fill=\"none\" />\n        <path d=\"M 211 110 L 215 118 L 219 110\" stroke=\"#10B981\" stroke-width=\"2\" fill=\"none\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Pedestal Up/Down (수직 엘리베이터 승강)</text>\n        </svg>"}, {"id": "42_camera_roll", "no": "42", "name": "카메라 롤", "en_name": "Camera Roll (Dutch Roll / Barrel Roll)", "category": "특수 무빙", "category_id": "special", "badge_color": "cyan", "part": 6, "clip": "", "thumb": "", "summary": "렌즈 광축을 중심으로 카메라를 360도 시계/반시계 방향으로 풍차처럼 회전시키는 기법", "principle": "3축 짐벌의 인셉션 모드나 롤 리그를 사용하여 수평축을 360도 완전히 한 바퀴 이상 굴립니다.", "effect": "우주 무중력 유영, 전투기 공중전의 배럴 롤, 제정신을 잃고 세상이 뒤집히는 듯한 전복적 시각 충격을 만듭니다.", "equipment": "DJI Ronin 360 Roll 모드, 인셉션 리그", "movie_example": "《인셉션》(크리스토퍼 놀란) - 호텔 무중력 복도 격투 씬에서 세상이 360도 도는 롤 연출", "prompt": "Mind-bending 360-degree camera roll rotating upside down as an astronaut floats weightless inside a curved space station corridor, seamless rotation", "tags": ["360도롤링", "무중력", "인셉션모드", "세상전복"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_42_camera_roll\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_42_camera_roll\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_42_camera_roll)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_42_camera_roll)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 롤: 360 회전 원형 화살표 -->\n        <circle cx=\"160\" cy=\"85\" r=\"42\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"2\" stroke-dasharray=\"8,4\" />\n        <path d=\"M 200 70 L 206 85 L 190 82\" fill=\"#F59E0B\" />\n        <!-- 회전하는 카메라 -->\n        <g transform=\"translate(160, 85) rotate(35)\">\n          <rect x=\"-18\" y=\"-14\" width=\"36\" height=\"28\" rx=\"4\" fill=\"#3267FF\" />\n          <polygon points=\"18,-7 28,-14 28,14 18,7\" fill=\"#60A5FA\" />\n        </g>\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Camera Roll (360° 인셉션 배럴 롤)</text>\n        </svg>"}, {"id": "43_steadicam_flow", "no": "43", "name": "스테디캠 플로우", "en_name": "Steadicam Flow (Long Take)", "category": "특수 무빙", "category_id": "special", "badge_color": "cyan", "part": 6, "clip": "", "thumb": "", "summary": "신체 진동을 흡수하는 특수 하네스를 입고 계단과 좁은 골목을 물 흐르듯 유영하는 롱테이크 무빙", "principle": "스프링 암과 짐벌 베어링이 달린 조끼를 입고 촬영자가 직접 뛰거나 계단을 오르내려도 삼각대처럼 완벽히 수평이 유지되는 유체 무빙을 구사합니다.", "effect": "유령처럼 공간을 부유하며 인물을 집요하게 쫓는 끊김 없는 롱테이크(One-Shot)로 극장 전체를 숨죽이게 만듭니다.", "equipment": "스테디캠 M-2, 아리 트리니티(ARRI Trinity)", "movie_example": "《샤이닝》(스탠리 큐브릭) - 세발자전거를 타는 대니의 뒤를 카펫 바닥을 스치듯 유영하며 쫓는 스테디캠", "prompt": "Eerie and seamless continuous Steadicam shot gliding smoothly through the dimly lit narrow hallways of an abandoned hotel, floating ghost perspective", "tags": ["롱테이크", "유체유영", "샤이닝", "무진동추적"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_43_steadicam_flow\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_43_steadicam_flow\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_43_steadicam_flow)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_43_steadicam_flow)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 스테디캠: 유연한 S자 유영 곡선 -->\n        <path d=\"M 40 120 C 100 60, 140 140, 200 80 C 240 40, 280 100, 280 100\" fill=\"none\" stroke=\"#8B5CF6\" stroke-width=\"2.5\" />\n        <circle cx=\"160\" cy=\"100\" r=\"14\" fill=\"#3267FF\" />\n        <circle cx=\"160\" cy=\"100\" r=\"6\" fill=\"#A78BFA\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Steadicam Flow (무진동 원테이크 유영)</text>\n        </svg>"}, {"id": "44_motion_control", "no": "44", "name": "로보틱 모션 컨트롤", "en_name": "Motion Control Rig (BOLT High-Speed)", "category": "특수 무빙", "category_id": "special", "badge_color": "cyan", "part": 6, "clip": "", "thumb": "", "summary": "컴퓨터 프로그램으로 제어되는 고속 산업용 로봇 팔로 오차 0.1mm 단위의 기적 같은 궤적을 촬영하는 기법", "principle": "BOLT 초고속 로봇 팔에 카메라를 장착하고 정밀 키프레임 궤적을 밀리초 단위로 수십 번 반복 재현하여 복잡한 VFX 합성 레이어를 완성합니다.", "effect": "날아가는 탄환을 따라가거나 쏟아지는 음료수 방울을 관통하는 등 인간의 신체로는 불가능한 신의 스피드와 정밀도를 보여줍니다.", "equipment": "BOLT Cinebot, Mark Roberts Motion Control(MRMC)", "movie_example": "나이키, 애플의 초정밀 CF 및 《닥터 스트레인지》 시공간 왜곡 VFX", "prompt": "Extreme high-speed robotic motion control shot slicing past a shattering perfume bottle at micro-second precision, glass shards reflecting studio lights, pristine VFX", "tags": ["로봇암", "볼트시네봇", "VFX합성", "초정밀궤적"], "svg_thumb": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" class=\"w-full h-full\">\n      <defs>\n        <linearGradient id=\"grad_44_motion_control\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n          <stop offset=\"0%\" stop-color=\"#0F172A\" />\n          <stop offset=\"100%\" stop-color=\"#1E293B\" />\n        </linearGradient>\n        <pattern id=\"grid_44_motion_control\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\">\n          <path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#334155\" stroke-width=\"0.5\" stroke-opacity=\"0.3\" />\n        </pattern>\n      </defs>\n      <rect width=\"320\" height=\"180\" fill=\"url(#grad_44_motion_control)\" />\n      <rect width=\"320\" height=\"180\" fill=\"url(#grid_44_motion_control)\" />\n      \n      <!-- 시네마 뷰파인더 프레임 오버레이 -->\n      <path d=\"M 15 25 L 15 15 L 25 15 M 305 15 L 295 15 M 305 25 L 305 15 M 15 155 L 15 165 L 25 165 M 305 155 L 305 165 L 295 165\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" />\n      <circle cx=\"28\" cy=\"24\" r=\"3\" fill=\"#EF4444\" />\n      <text x=\"36\" y=\"27\" fill=\"#94A3B8\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">REC</text>\n      <text x=\"260\" y=\"27\" fill=\"#64748B\" font-size=\"8\" font-family=\"monospace\">GUIDE</text>\n    \n        <!-- 볼트 로봇 암 -->\n        <circle cx=\"90\" cy=\"135\" r=\"16\" fill=\"#475569\" />\n        <line x1=\"90\" y1=\"135\" x2=\"140\" y2=\"85\" stroke=\"#38BDF8\" stroke-width=\"8\" stroke-linecap=\"round\" />\n        <circle cx=\"140\" cy=\"85\" r=\"8\" fill=\"#0284C7\" />\n        <line x1=\"140\" y1=\"85\" x2=\"200\" y2=\"60\" stroke=\"#38BDF8\" stroke-width=\"6\" stroke-linecap=\"round\" />\n        <rect x=\"200\" y=\"48\" width=\"28\" height=\"22\" rx=\"3\" fill=\"#3267FF\" />\n        <polygon points=\"228,52 238,48 238,70 228,66\" fill=\"#60A5FA\" />\n        <text x=\"160\" y=\"165\" fill=\"#E2E8F0\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">BOLT Motion Control (초정밀 로보틱스)</text>\n        </svg>"}];
+
+    let favorites = JSON.parse(localStorage.getItem('camera_tech_favorites') || '[]');
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let onlyFavs = false;
+    let currentModalTech = null;
+
+    const masterVideoParts = {
+      1: {
+        title: "카메라 기법 1/3 — 카메라의 움직임 (01~08)",
+        subtitle: "카메라 자체를 어떻게 움직일까요? 패닝, 틸트, 돌리, 줌, 트래킹, 오빗, 크레인, 돌리줌",
+        local: "assets_camera/video1_movement.mp4",
+        online: "https://btcdn.etoland.co.kr/static/media/etohumor07/2026/1013/402a98a6-2e1e-42e0-bda8-c473ab7583d7_aa.mp4",
+        ids: ["01_pan", "02_tilt", "03_dolly_in", "04_zoom_in", "05_tracking", "06_orbit", "07_crane_up", "08_dolly_zoom"]
+      },
+      2: {
+        title: "카메라 기법 2/3 — 촬영 방식 · 시간 연출 (09~16)",
+        subtitle: "속도와 촬영 방식으로 분위기를 바꿔요. 랙포커스, 핸드헬드, FPV드론, 더치앵글, 슬로모션, 스피드램프, 타임랩스, 프리즈프레임",
+        local: "assets_camera/video2_direction_time.mp4",
+        online: "https://btcdn.etoland.co.kr/static/media/etohumor07/2026/1013/8c2b5701-0499-43bc-afb5-20b97f4cf25d_bb.mp4",
+        ids: ["09_rack_focus", "10_handheld", "11_fpv_drone", "12_dutch_angle", "13_slow_motion", "14_speed_ramp", "15_timelapse", "16_freeze_frame"]
+      },
+      3: {
+        title: "카메라 기법 3/3 — 장면 전환 효과 (17~24)",
+        subtitle: "장면과 장면을 자연스럽게 이어줘요. 점프컷, 매치컷, 휩팬, 크로스디졸브, 와이프, 스매시컷, J컷, L컷",
+        local: "assets_camera/video3_transition.mp4",
+        online: "https://btcdn.etoland.co.kr/static/media/etohumor07/2026/1013/99000738-ef15-4b9e-ad8b-754ee82e93c7_cc.mp4",
+        ids: ["17_jump_cut", "18_match_cut", "19_whip_pan", "20_cross_dissolve", "21_wipe", "22_smash_cut", "23_j_cut", "24_l_cut"]
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateFavoriteCount();
+      renderCards();
+      renderTable();
+      renderMasterJumpList(1);
+      initBuilderOptions();
+      generateCustomPrompt();
+      renderPromptPresets();
+      lucide.createIcons();
+      initVideoEvents();
+    });
+
+    function initVideoEvents() {
+      const video = document.getElementById('masterVideo');
+      const timeSpan = document.getElementById('masterCurrentTime');
+      const durSpan = document.getElementById('masterDuration');
+
+      video.addEventListener('timeupdate', () => {
+        timeSpan.textContent = formatTime(video.currentTime);
+      });
+
+      video.addEventListener('loadedmetadata', () => {
+        durSpan.textContent = formatTime(video.duration);
+      });
+    }
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function changeMasterVideo(partNo) {
+      const data = masterVideoParts[partNo];
+      if (!data) return;
+
+      document.getElementById('currentMasterTitle').textContent = data.title;
+      document.getElementById('currentMasterSubtitle').textContent = data.subtitle;
+
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`partBtn${i}`);
+        if (i === partNo) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-600');
+        }
+      }
+
+      const video = document.getElementById('masterVideo');
+      video.pause();
+      video.innerHTML = `
+        <source src="${data.local}" type="video/mp4">
+        <source src="${data.online}" type="video/mp4">
+      `;
+      video.load();
+      video.play().catch(() => {});
+
+      renderMasterJumpList(partNo);
+      lucide.createIcons();
+    }
+
+    function renderMasterJumpList(partNo) {
+      const listEl = document.getElementById('masterJumpList');
+      const ids = masterVideoParts[partNo].ids;
+      const items = techniquesData.filter(t => ids.includes(t.id));
+
+      listEl.innerHTML = items.map(item => `
+        <div onclick="openModal('${item.id}')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-300 transition-all cursor-pointer flex items-center justify-between group">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 group-hover:bg-brand-500 group-hover:text-white flex items-center justify-center font-black text-xs text-slate-700 transition-colors">
+              ${item.no}
+            </span>
+            <div>
+              <div class="font-bold text-xs text-slate-800 group-hover:text-brand-600 transition-colors">${item.name}</div>
+              <div class="text-[10px] text-slate-400 font-mono">${item.en_name}</div>
+            </div>
+          </div>
+          <button class="w-6 h-6 rounded-lg bg-white text-slate-400 group-hover:text-brand-600 flex items-center justify-center shadow-xs">
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleMasterPlay() {
+      const video = document.getElementById('masterVideo');
+      const icon = document.getElementById('masterPlayIcon');
+      if (video.paused) {
+        video.play();
+        icon.setAttribute('data-lucide', 'pause');
+      } else {
+        video.pause();
+        icon.setAttribute('data-lucide', 'play');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleMasterMute() {
+      const video = document.getElementById('masterVideo');
+      const icon = document.getElementById('masterMuteIcon');
+      video.muted = !video.muted;
+      if (video.muted) {
+        icon.setAttribute('data-lucide', 'volume-x');
+      } else {
+        icon.setAttribute('data-lucide', 'volume-2');
+      }
+      lucide.createIcons();
+    }
+
+    function setMasterSpeed(speed) {
+      const video = document.getElementById('masterVideo');
+      video.playbackRate = speed;
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        if (btn.textContent === `${speed}x`) {
+          btn.classList.add('bg-brand-500', 'text-white');
+          btn.classList.remove('bg-white/10');
+        } else {
+          btn.classList.remove('bg-brand-500', 'text-white');
+          btn.classList.add('bg-white/10');
+        }
+      });
+    }
+
+    function toggleMasterFullscreen() {
+      const video = document.getElementById('masterVideo');
+      if (!document.fullscreenElement) {
+        video.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function scrollToMasterPlayer() {
+      document.getElementById('masterPlayerSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 카드 그리드 렌더링 (전 기법 캔버스 등록)
+    function renderCards() {
+      const grid = document.getElementById('cardGrid');
+      const filtered = getFilteredData();
+
+      document.getElementById('resultCount').textContent = `${filtered.length}개 기법`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        document.getElementById('noResults').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('noResults').classList.add('hidden');
+
+      grid.innerHTML = filtered.map(t => {
+        const isFav = favorites.includes(t.id);
+
+        return `
+          <div onclick="openModal('${t.id}')" class="glass-card rounded-[22px] overflow-hidden border border-[#E6ECF7] hover:border-brand-400 hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer">
+            
+            <!-- 실시간 60fps 모션 캔버스 뷰포트 -->
+            <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden flex items-center justify-center">
+              <canvas class="tech-card-canvas w-full h-full block" id="canvas_${t.id}" width="320" height="180"></canvas>
+              
+              <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-black/60 backdrop-blur-md text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                LIVE 60FPS
+              </div>
+
+              <!-- 북마크 버튼 -->
+              <button onclick="event.stopPropagation(); toggleFavorite('${t.id}')" 
+                      class="absolute top-2.5 right-2.5 w-7 h-7 rounded-xl bg-black/50 hover:bg-black/70 backdrop-blur-md flex items-center justify-center text-white transition-all">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : 'text-white'}"></i>
+              </button>
+            </div>
+
+            <!-- 카드 본문 -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[11px] font-mono font-black text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md border border-brand-200">
+                    No.${t.no}
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-400 uppercase">${t.category}</span>
+                </div>
+
+                <h4 class="text-base font-black text-slate-900 group-hover:text-brand-600 transition-colors leading-tight">
+                  ${t.name}
+                </h4>
+                <p class="text-xs text-slate-400 font-mono mb-2">${t.en_name}</p>
+
+                <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  ${t.summary}
+                </p>
+              </div>
+
+              <!-- 태그 칩스 -->
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-1 flex-wrap">
+                  ${t.tags.slice(0, 2).map(tag => `
+                    <span class="text-[10px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">#${tag}</span>
+                  `).join('')}
+                </div>
+                <span class="text-xs font-bold text-brand-600 flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                  상세보기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 생성된 모든 캔버스를 모션 엔진에 등록
+      filtered.forEach(t => {
+        const canvas = document.getElementById(`canvas_${t.id}`);
+        if (canvas && window.cameraMotionEngine) {
+          window.cameraMotionEngine.registerCanvas(canvas, t.id);
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      const filtered = getFilteredData();
+
+      tbody.innerHTML = filtered.map(t => `
+        <tr class="hover:bg-brand-50/50 transition-colors cursor-pointer" onclick="openModal('${t.id}')">
+          <td class="p-3.5 pl-6 font-mono font-bold text-brand-600">${t.no}</td>
+          <td class="p-3.5">
+            <div class="font-bold text-slate-900">${t.name}</div>
+            <div class="text-[11px] text-slate-400 font-mono">${t.en_name}</div>
+          </td>
+          <td class="p-3.5">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">${t.category}</span>
+          </td>
+          <td class="p-3.5 text-slate-600 max-w-xs leading-relaxed">
+            <div class="font-semibold text-slate-800 mb-0.5">${t.summary}</div>
+            <div class="text-slate-500 text-[11px] line-clamp-1">${t.principle}</div>
+          </td>
+          <td class="p-3.5 text-slate-500 text-[11px]">${t.equipment}</td>
+          <td class="p-3.5 text-slate-500 text-[11px] font-medium">${t.movie_example}</td>
+          <td class="p-3.5 pr-6 text-center">
+            <button onclick="event.stopPropagation(); openModal('${t.id}')" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-brand-50 text-brand-600 hover:bg-brand-100 transition-all">
+              보기
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function getFilteredData() {
+      return techniquesData.filter(t => {
+        if (currentCategory !== 'all' && t.category_id !== currentCategory) return false;
+        if (onlyFavs && !favorites.includes(t.id)) return false;
+
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const matchName = t.name.toLowerCase().includes(q);
+          const matchEn = t.en_name.toLowerCase().includes(q);
+          const matchSummary = t.summary.toLowerCase().includes(q);
+          const matchMovie = (t.movie_example || '').toLowerCase().includes(q);
+          const matchTags = t.tags.some(tag => tag.toLowerCase().includes(q));
+          if (!matchName && !matchEn && !matchSummary && !matchMovie && !matchTags) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function filterCategory(catId) {
+      currentCategory = catId;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.getAttribute('data-cat') === catId) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-slate-50', 'text-slate-600');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-slate-50', 'text-slate-600');
+        }
+      });
+      renderCards();
+      renderTable();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      renderCards();
+      renderTable();
+    }
+
+    document.getElementById('globalSearchInput')?.addEventListener('input', (e) => {
+      document.getElementById('searchInput').value = e.target.value;
+      handleSearch(e.target.value);
+    });
+
+    function toggleOnlyFavorites() {
+      onlyFavs = !onlyFavs;
+      const btn = document.getElementById('favFilterBtn');
+      if (onlyFavs) {
+        btn.classList.add('bg-amber-500', 'text-white', 'border-amber-500');
+        btn.classList.remove('bg-slate-50', 'text-slate-700');
+      } else {
+        btn.classList.remove('bg-amber-500', 'text-white', 'border-amber-500');
+        btn.classList.add('bg-slate-50', 'text-slate-700');
+      }
+      renderCards();
+      renderTable();
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      searchQuery = '';
+      onlyFavs = false;
+      document.getElementById('searchInput').value = '';
+      filterCategory('all');
+    }
+
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+        showToast("북마크가 해제되었습니다.");
+      } else {
+        favorites.push(id);
+        showToast("북마크에 저장되었습니다.");
+      }
+      localStorage.setItem('camera_tech_favorites', JSON.stringify(favorites));
+      updateFavoriteCount();
+      renderCards();
+      if (currentModalTech && currentModalTech.id === id) {
+        updateModalFavButton();
+      }
+    }
+
+    function toggleFavoriteCurrentModal() {
+      if (currentModalTech) {
+        toggleFavorite(currentModalTech.id);
+      }
+    }
+
+    function updateFavoriteCount() {
+      document.getElementById('favCount').textContent = favorites.length;
+    }
+
+    function switchView(mode) {
+      const gridView = document.getElementById('gridView');
+      const tableView = document.getElementById('tableView');
+      const promptView = document.getElementById('promptStudioView');
+
+      gridView.classList.add('hidden');
+      tableView.classList.add('hidden');
+      promptView.classList.add('hidden');
+
+      ['viewBtnGrid', 'viewBtnTable', 'viewBtnPrompt'].forEach(id => {
+        const btn = document.getElementById(id);
+        btn.classList.remove('bg-white', 'text-brand-600', 'shadow-xs');
+        btn.classList.add('text-slate-500');
+      });
+
+      if (mode === 'grid') {
+        gridView.classList.remove('hidden');
+        const b = document.getElementById('viewBtnGrid');
+        b.classList.add('bg-white', 'text-brand-600', 'shadow-xs');
+        b.classList.remove('text-slate-500');
+      } else if (mode === 'table') {
+        tableView.classList.remove('hidden');
+        const b = document.getElementById('viewBtnTable');
+        b.classList.add('bg-white', 'text-brand-600', 'shadow-xs');
+        b.classList.remove('text-slate-500');
+      } else if (mode === 'prompt-studio') {
+        promptView.classList.remove('hidden');
+        const b = document.getElementById('viewBtnPrompt');
+        b.classList.add('bg-white', 'text-brand-600', 'shadow-xs');
+        b.classList.remove('text-slate-500');
+      }
+      lucide.createIcons();
+    }
+
+    let modalAnimId = null;
+
+    function openModal(techId) {
+      const t = techniquesData.find(item => item.id === techId);
+      if (!t) return;
+      currentModalTech = t;
+
+      document.getElementById('modalNo').textContent = t.no;
+      document.getElementById('modalTitle').textContent = t.name;
+      document.getElementById('modalEnTitle').textContent = t.en_name;
+      document.getElementById('modalCategoryBadge').textContent = t.category;
+      document.getElementById('modalSummary').textContent = t.summary;
+      document.getElementById('modalPrinciple').textContent = t.principle;
+      document.getElementById('modalEffect').textContent = t.effect;
+      document.getElementById('modalEquipment').textContent = t.equipment;
+      document.getElementById('modalMovieExample').textContent = t.movie_example;
+      document.getElementById('modalPrompt').textContent = t.prompt;
+
+      // 모달 대형 캔버스 애니메이션 가동
+      const mCanvas = document.getElementById('modalCanvas');
+      if (modalAnimId) cancelAnimationFrame(modalAnimId);
+      const startT = performance.now();
+      const runModalLoop = (now) => {
+        const time = (now - startT) / 1000;
+        if (window.cameraMotionEngine) {
+          window.cameraMotionEngine.renderTech(mCanvas, t.id, time);
+        }
+        modalAnimId = requestAnimationFrame(runModalLoop);
+      };
+      modalAnimId = requestAnimationFrame(runModalLoop);
+
+      updateModalFavButton();
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      if (modalAnimId) {
+        cancelAnimationFrame(modalAnimId);
+        modalAnimId = null;
+      }
+      document.getElementById('detailModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    function updateModalFavButton() {
+      if (!currentModalTech) return;
+      const isFav = favorites.includes(currentModalTech.id);
+      const icon = document.getElementById('modalFavIcon');
+      if (isFav) {
+        icon.classList.add('fill-amber-400', 'text-amber-400');
+      } else {
+        icon.classList.remove('fill-amber-400', 'text-amber-400');
+      }
+    }
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function copyModalPrompt() {
+      const txt = document.getElementById('modalPrompt').textContent.trim();
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast("AI 프롬프트가 클립보드에 복사되었습니다!");
+      });
+    }
+
+    function copyGeneratedPrompt() {
+      const txt = document.getElementById('generatedPromptOutput').textContent.trim();
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast("생성된 프롬프트가 복사되었습니다!");
+      });
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast("프롬프트가 복사되었습니다!");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function initBuilderOptions() {
+      const select = document.getElementById('builderTechnique');
+      select.innerHTML = techniquesData.map(t => `
+        <option value="${t.prompt}">${t.no}. ${t.name} (${t.en_name})</option>
+      `).join('');
+    }
+
+    function generateCustomPrompt() {
+      const techPrompt = document.getElementById('builderTechnique').value;
+      const subject = document.getElementById('builderSubject').value || 'a subject';
+      const angle = document.getElementById('builderAngle').value;
+      const shot = document.getElementById('builderShotSize').value;
+      const lighting = document.getElementById('builderLighting').value;
+
+      const output = `${techPrompt}, ${shot}, ${angle}, focusing on ${subject}, ${lighting}`;
+      document.getElementById('generatedPromptOutput').textContent = output;
+    }
+
+    function renderPromptPresets() {
+      const container = document.getElementById('promptPresetList');
+      container.innerHTML = techniquesData.map(t => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2 hover:border-accent-300 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs text-slate-800">${t.no}. ${t.name} (${t.en_name})</span>
+            <button onclick="copyText('${t.prompt.replace(/'/g, "\\'")}')" class="px-2 py-1 text-[11px] font-bold rounded-lg bg-accent-50 text-accent-700 hover:bg-accent-100 flex items-center gap-1">
+              <i data-lucide="copy" class="w-3 h-3"></i> 복사
+            </button>
+          </div>
+          <p class="font-mono text-[11px] text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200 select-all leading-relaxed">
+            ${t.prompt}
+          </p>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

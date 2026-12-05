@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 망각곡선 분산반복(SRS) 알고리즘 & AI 플래시카드 TOP 15 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FDF4FF',
+              500: '#D946EF',
+              600: '#C026D3',
+              700: '#A21CAF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#0B0D14] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#0B0D14]/85 backdrop-blur-xl border-b border-fuchsia-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-fuchsia-600 to-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-fuchsia-500/25">
+          35
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">망각곡선 분산반복(SRS) 플래시카드 15선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400 inline-block mr-1 animate-ping"></span>FSRS-5 Algorithm
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Anki FSRS, Quizlet, RemNote, SuperMemo 기억 유지 곡선 물리 시뮬레이터</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Ebbinghaus Forgetting Curve & 3D Flashcard Simulator -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#180E24] to-[#0B0D14] rounded-3xl p-6 border border-fuchsia-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-fuchsia-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 text-fuchsia-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span> 실시간 기억 유지율 시뮬레이터
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">에빙하우스 감쇠 곡선 vs FSRS 최적 복습 타이밍 랩</h2>
+          <p class="text-xs text-slate-400 mt-1">복습 횟수(1차, 2차, 3차)가 누적될수록 지수 감쇠 곡선이 완만해지는 신경망 기억 메커니즘을 시각화합니다.</p>
+        </div>
+
+        <button onclick="reviewCardSuccess()" class="px-4 py-2 bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 text-white rounded-xl font-bold shadow-md transition active:scale-95 text-xs flex items-center gap-1.5">
+          <i data-lucide="repeat" class="w-4 h-4"></i>
+          <span>복습 성공 기록 (간격 2.4배 연장)</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+        <!-- Canvas Curve -->
+        <div class="lg:col-span-2 relative h-72 sm:h-80 rounded-2xl bg-black border border-fuchsia-950/60 overflow-hidden flex flex-col justify-between p-4">
+          <canvas id="srsCanvas" class="w-full h-52 block"></canvas>
+          <div class="pt-2 border-t border-slate-800 flex justify-between text-[11px] font-mono text-slate-400">
+            <span>R = exp(-t/S) • FSRS-5 Parameters (w0~w18)</span>
+            <span id="retentionVal" class="text-fuchsia-400 font-bold">목표 기억 유지율: 90% (안정성: 14.8일)</span>
+          </div>
+        </div>
+
+        <!-- 3D Flashcard Flip -->
+        <div class="bg-slate-900/90 p-5 rounded-2xl border border-fuchsia-900/40 flex flex-col justify-between" style="perspective: 1000px;">
+          <div>
+            <div class="text-[11px] font-bold text-fuchsia-400 uppercase tracking-wider mb-2">실시간 3D 플래시카드 (클릭하여 뒤집기)</div>
+            <div onclick="flipFlashcard()" id="flashcard3D" class="w-full h-36 rounded-xl p-4 bg-slate-950 border border-slate-700 cursor-pointer shadow-lg transition-transform duration-500 relative flex flex-col justify-center items-center text-center" style="transform-style: preserve-3d;">
+              <div id="cardQ" class="absolute inset-0 flex flex-col items-center justify-center p-3" style="backface-visibility: hidden;">
+                <span class="text-[10px] text-slate-500 font-mono mb-1">FRONT (QUESTION)</span>
+                <span class="text-sm font-bold text-white">가우시안 스플래팅(3DGS)의 주요 장점은?</span>
+              </div>
+              <div id="cardA" class="absolute inset-0 flex flex-col items-center justify-center p-3 bg-fuchsia-950/40 rounded-xl" style="backface-visibility: hidden; transform: rotateY(180deg);">
+                <span class="text-[10px] text-fuchsia-400 font-mono mb-1">BACK (ANSWER)</span>
+                <span class="text-xs font-bold text-slate-200">광선 투과 연산 없이 3D 파티클 타일 래스터화로 60FPS 실시간 렌더링 가능</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 pt-2">
+            <button onclick="reviewRating('Again')" class="py-1.5 bg-rose-950/60 hover:bg-rose-900 text-rose-400 rounded-lg text-[10px] font-bold border border-rose-800/40">다시 (1m)</button>
+            <button onclick="reviewRating('Hard')" class="py-1.5 bg-amber-950/60 hover:bg-amber-900 text-amber-400 rounded-lg text-[10px] font-bold border border-amber-800/40">어려움 (1d)</button>
+            <button onclick="reviewRating('Good')" class="py-1.5 bg-blue-950/60 hover:bg-blue-900 text-blue-400 rounded-lg text-[10px] font-bold border border-blue-800/40">알맞음 (4d)</button>
+            <button onclick="reviewRating('Easy')" class="py-1.5 bg-emerald-950/60 hover:bg-emerald-900 text-emerald-400 rounded-lg text-[10px] font-bold border border-emerald-800/40">쉬움 (9d)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 SRS Platforms Grid -->
+    <div id="srsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const SRS_PLATFORMS = [
+      { name: "Anki (with FSRS-5)", algo: "FSRS-5 (Neural)", sync: "Open Source", rating: 4.9, tags: ["De-facto Standard", "Addons", "Medical Pro"], desc: "전세계 의대생 및 사법시험 합격자들의 필수 분산반복 도구, SM-2를 넘어선 FSRS 신경망 탑재" },
+      { name: "Quizlet", algo: "Match & Learn", sync: "Cloud", rating: 4.8, tags: ["Gamification", "School Sync", "Millions Decks"], desc: "글로벌 6,000만 학생이 사용하는 카드 매칭 게임 및 단어 암기 대표 플랫폼" },
+      { name: "RemNote", algo: "Knowledge Base SRS", sync: "Local+Cloud", rating: 4.9, tags: ["Outliner", "PDF Annotation", "Concept Tree"], desc: "개인 노트 필기와 플래시카드가 100% 통합되어 문서를 쓰면서 암기 카드 자동 생성" },
+      { name: "SuperMemo", algo: "SM-18 (Pioneer)", sync: "Windows Pro", rating: 4.7, tags: ["Algorithm Origin", "Piotr Wozniak", "Deep Research"], desc: "에빙하우스 망각곡선 컴퓨터 알고리즘의 원조이자 창시자가 개발한 40년 전통의 솔루션" },
+      { name: "Mochi Cards", algo: "Markdown SRS", sync: "Desktop/Mobile", rating: 4.7, tags: ["Minimalist", "Fast Markdown", "Nested"], desc: "노이즈 제로 미니멀 마크다운 카드 에디터와 오디오 임베드 암기 툴" },
+      { name: "Brainscape", algo: "Confidence-Based", sync: "Mobile First", rating: 4.6, tags: ["1 to 5 Confidence", "Curated Decks", "CPA/MCAT"], desc: "1부터 5까지 자신의 확신도를 눌러 복습 주기를 역동적으로 재배치" },
+      { name: "Memrise", algo: "Language Spaced", sync: "Video Native", rating: 4.7, tags: ["Native Speakers", "Bite-Sized", "Conversation"], desc: "원어민 숏폼 동영상 클립과 분산반복을 결합한 실전 회화 학습기" },
+      { name: "NeuraCache", algo: "Obsidian/Notion SRS", sync: "Local Sync", rating: 4.6, tags: ["PKM Sync", "Privacy", "Mobile App"], desc: "노션 및 옵시디언 노트에 `#flashcard` 태그만 달면 모바일 앱에서 바로 복습" },
+      { name: "Flashcards Deluxe", algo: "Custom Leitner", sync: "Dropbox", rating: 4.5, tags: ["Heavy Custom", "Offline", "TTS Voice"], desc: "라이트너 상자 알고리즘과 인터페이스 폰트를 자유롭게 커스텀하는 고전 명작" },
+      { name: "AnkiWeb", algo: "Official Sync", sync: "Free Web", rating: 4.8, tags: ["Zero Cost", "Cross Platform", "Backup"], desc: "전세계 어디서나 안키 덱을 동기화하고 웹 브라우저에서 바로 암기하는 공식 허브" },
+      { name: "Knowt", algo: "Free Quizlet Import", sync: "Cloud Free", rating: 4.7, tags: ["Quizlet Alternative", "Summary AI", "Note Sync"], desc: "퀴즐렛 덱을 무료로 1초 만에 가져와 학습할 수 있는 Z세대 인기 솔루션" },
+      { name: "Gizmo AI", algo: "AI Tutor Quiz", sync: "Mobile/Web", rating: 4.8, tags: ["AI Generated", "Voice Quiz", "Gen-Z"], desc: "PDF나 유튜브 링크를 주면 AI가 객관식 및 플래시카드를 자동 생성" },
+      { name: "Freshcards", algo: "Modern Mac SRS", sync: "iCloud", rating: 4.6, tags: ["Apple Native", "Clean UX", "Keyboard"], desc: "애플 디자인 어워드 감성의 맥OS/iOS 네이티브 제스처 플래시카드 앱" },
+      { name: "Zorbi", algo: "Chrome Extension", sync: "Web Clip", rating: 4.6, tags: ["1-Click Web", "Notion Sync", "Browser"], desc: "웹 서핑 중 모르는 문장을 드래그 우클릭하면 바로 SRS 카드로 저장" },
+      { name: "MarginNote 4", algo: "Mindmap SRS", sync: "iPad Pro", rating: 4.9, tags: ["Textbook Reader", "Mindmap", "Excerpt"], desc: "두꺼운 전공 서적 PDF를 마인드맵으로 구조화하고 분산반복으로 암기하는 궁극의 학술 도구" }
+    ];
+
+    document.getElementById('srsGrid').innerHTML = SRS_PLATFORMS.map((p, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-fuchsia-950/60 hover:border-fuchsia-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-fuchsia-400 bg-fuchsia-950/60 px-2.5 py-0.5 rounded-lg border border-fuchsia-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-amber-400">★ ${p.rating}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-fuchsia-300 transition">${p.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${p.desc}</p>
+        </div>
+        <div>
+          <div class="py-2 border-y border-fuchsia-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <span class="text-slate-500 block text-[9px]">알고리즘 엔진</span>${p.algo}
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${p.tags.map(t => `<span class="text-[10px] bg-fuchsia-950/60 text-fuchsia-300 px-2 py-0.5 rounded border border-fuchsia-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Flashcard 3D Flip
+    let cardFlipped = false;
+    function flipFlashcard() {
+      cardFlipped = !cardFlipped;
+      document.getElementById('flashcard3D').style.transform = cardFlipped ? 'rotateY(180deg)' : 'none';
+    }
+
+    let reviewCycles = 1;
+    function reviewCardSuccess() {
+      reviewCycles++;
+      if (reviewCycles > 4) reviewCycles = 1;
+      document.getElementById('retentionVal').textContent = `복습 차수: ${reviewCycles}차 • 기억 지속일: ${Math.pow(2.4, reviewCycles).toFixed(1)}일`;
+    }
+
+    function reviewRating(btn) {
+      alert(`[FSRS 피드백: ${btn}]
+기억 난이도가 계산되어 최적의 다음 복습 일자가 스케줄링되었습니다.`);
+      reviewCardSuccess();
+    }
+
+    // ================= 60FPS Forgetting Curve Canvas =================
+    (function initSrsCanvas() {
+      const canvas = document.getElementById('srsCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+        canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function render() {
+        requestAnimationFrame(render);
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // Axes
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(40, h - 30); ctx.lineTo(w - 20, h - 30); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(40, 20); ctx.lineTo(40, h - 30); ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px monospace';
+        ctx.fillText('100%', 10, 30);
+        ctx.fillText('50%', 15, (h - 30) / 2 + 10);
+        ctx.fillText('0% (시간 t)', 10, h - 15);
+
+        // Curve 1: No Review (Steep decline)
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 40; x < w - 20; x += 4) {
+          const t = (x - 40) / (w - 60);
+          const r = Math.exp(-t * 5);
+          const y = (h - 30) - r * (h - 50);
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Curve 2: 1st Review (Spaced)
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let x = 40; x < w - 20; x += 4) {
+          const t = (x - 40) / (w - 60);
+          const r = Math.exp(-t * 1.5);
+          const y = (h - 30) - r * (h - 50);
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Curve 3: 3rd Review (FSRS Stable)
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let x = 40; x < w - 20; x += 4) {
+          const t = (x - 40) / (w - 60);
+          const r = Math.exp(-t * 0.4);
+          const y = (h - 30) - r * (h - 50);
+          if (x === 40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

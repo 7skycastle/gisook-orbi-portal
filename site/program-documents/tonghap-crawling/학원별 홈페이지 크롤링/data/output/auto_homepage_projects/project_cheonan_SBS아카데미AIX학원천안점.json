@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "4e9cbbfc-a8b7-4b82-8395-be383226b197",
+  "revision": 1,
+  "name": "SBS아카데미 AIX학원 천안점",
+  "updatedAt": "2026-10-20T10:25:21.166676Z",
+  "academy": {
+    "name": "SBS아카데미 AIX학원 천안점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "20년 전통 SBS아카데미AIX학원. AI 디자인·모션·웹툰·인테리어 국비지원 교육, 70만 수강생이 선택한 취업 포트폴리오 과정. 무료 상담 041-900-9988",
+    "phone": "041-900-9988",
+    "url": "https://cheonan.sbsart.com/",
+    "address": "충남 천안시 서북구 불당동 1535-1 마블러스T타워 7층 708~712호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#232222",
+      "border": "#221155"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "bdfeb7d1-9248-488a-8efb-5e89b15bd72d",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "10f23b99-aee0-4926-bc56-a2acc84cdf86",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미 AIX학원 천안점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "041-900-9988",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1ca086df-441d-4c24-b4f1-9a228a2625c2",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미AIX학원 | AI 디자인·영상 국비지원 교육 | SBS아카데미AIX학원",
+            "body": "20년 전통 SBS아카데미AIX학원. AI 디자인·모션·웹툰·인테리어 국비지원 교육, 70만 수강생이 선택한 취업 포트폴리오 과정. 무료 상담 041-900-9988",
+            "button": "입학 상담 신청",
+            "link": "041-900-9988",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8f6e6cf1-41c6-4dd8-8eef-556b448b5429",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미 AIX학원 천안점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c5443afa-f98a-43bd-829b-493f26d738fa",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "실시간 수강후기",
+            "body": "그림 초보인 저에게 맞춰서 친절하고 알기 쉽게 설명해 주셔서 좋았습니다.\n그림 초보인 저에게 맞춰서 친절하고 알기 쉽게 설명해 주셔서 좋았습니다.\n실무 위주 커리큘럼이라 포트폴리오가 자연스럽게 완성돼서 만족합니다.\n실무 위주 커리큘럼이라 포트폴리오가 자연스럽게 완성돼서 만족합니다.\n질문할 때마다 바로바로 피드백을 받아서 혼자 공부할 때보다 성장이 빨랐어요.",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6d0e4abc-38cb-45d9-91ce-a2d613ec4e77",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "46d50d3c-4177-491c-9bd4-0520e184e3cc",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "609f2062-f247-4210-9dfe-22b428811434",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "CourseLine-up",
+            "body": "전화 상담: 041-900-9988\n위치: 충남 천안시 서북구 불당동 1535-1 마블러스T타워 7층 708~712호",
+            "button": "전화 상담 연결",
+            "link": "tel:041-900-9988",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3563cb9e-8b4f-498b-b207-e6d19519a30d",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 SBS아카데미 AIX학원 천안점. All rights reserved.",
+            "body": "주소: 충남 천안시 서북구 불당동 1535-1 마블러스T타워 7층 708~712호 | 대표번호: 041-900-9988",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

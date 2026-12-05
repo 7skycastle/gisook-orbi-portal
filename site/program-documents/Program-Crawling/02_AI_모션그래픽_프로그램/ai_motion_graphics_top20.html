@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 AI 모션그래픽 제작 프로그램 20선 UI/UX 벤치마크 & 인텔리전스 대시보드</title>
+  
+  <!-- Pretendard 한글 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js & Lucide 아이콘 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #6366F1, #4F46E5);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+    }
+    .mockup-window {
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .motion-indicator {
+      animation: pulseMotion 2s infinite ease-in-out;
+    }
+    @keyframes pulseMotion {
+      0%, 100% { opacity: 0.6; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- 1. 최상단 헤더 네비게이션 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 via-indigo-600 to-pink-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
+          <i data-lucide="clapperboard" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900">글로벌 AI 모션그래픽 Top 20 UI/UX 벤치마크</h1>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-100 text-violet-700">차세대 영상·모션 제작자 레퍼런스</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">모션 브러시, 3D 카메라 트래킹, 캐릭터 모캡, 벡터 애니메이션, 요금제 및 인터페이스 심층 분석</p>
+        </div>
+      </div>
+      
+      <!-- 상단 액션 -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex flex-col text-right">
+          <span class="text-xs text-slate-400">모션 엔진 시뮬레이터</span>
+          <span class="text-sm font-bold text-slate-800 flex items-center justify-end gap-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            20대 최신 AI 모션 툴 전수 탑재
+          </span>
+        </div>
+        <button onclick="switchTab('guideTab')" class="px-3.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="compass" class="w-4 h-4 text-indigo-600"></i>
+          <span>모션 앱 기획 가이드</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 상단 네비게이션 탭 -->
+  <nav class="sticky top-16 z-30 bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1">
+        <span class="text-[11px] font-bold text-slate-400 bg-slate-100 px-2 py-1.5 rounded-md whitespace-nowrap">분석 관점</span>
+        
+        <button onclick="switchTab('top20Tab')" id="tabBtn_top20Tab" class="tab-btn px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition bg-indigo-600 text-white shadow-xs whitespace-nowrap active">
+          <i data-lucide="trophy" class="w-4 h-4 text-amber-300"></i>
+          <span>Top 20 종합 랭킹 & 탐색기</span>
+        </button>
+
+        <button onclick="switchTab('guideTab')" id="tabBtn_guideTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="component" class="w-4 h-4 text-purple-500"></i>
+          <span>모션그래픽 UI 필수 6대 컴포넌트</span>
+        </button>
+        
+        <button onclick="switchTab('uiuxTab')" id="tabBtn_uiuxTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="layout" class="w-4 h-4 text-indigo-500"></i>
+          <span>UI/UX 아키텍처 비교 & 레이더</span>
+        </button>
+        
+        <button onclick="switchTab('pricingTab')" id="tabBtn_pricingTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="coins" class="w-4 h-4 text-emerald-500"></i>
+          <span>요금제 & 라이선스 정책</span>
+        </button>
+        
+        <button onclick="switchTab('specTab')" id="tabBtn_specTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="sliders" class="w-4 h-4 text-blue-500"></i>
+          <span>기능 스펙트럼 매트릭스</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. 메인 콘텐츠 컨테이너 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- KPI 요약 인포박스 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+          <i data-lucide="brush" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">가장 혁신적인 인터랙션</div>
+          <div class="text-sm font-bold text-slate-900">멀티 모션 브러시 (Motion Brush)</div>
+          <div class="text-[11px] text-violet-600 font-semibold">객체별 X/Y/Z 독립 궤적 제어</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+          <i data-lucide="video" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">카메라 무빙 표준화</div>
+          <div class="text-sm font-bold text-slate-900">3D 카메라 컨트롤러 & 앵글 샷</div>
+          <div class="text-[11px] text-indigo-600 font-semibold">Pan / Tilt / Zoom / Roll 지원</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <i data-lucide="user-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">캐릭터 애니메이션 트렌드</div>
+          <div class="text-sm font-bold text-slate-900">노마커 AI 모캡 & 리타게팅</div>
+          <div class="text-[11px] text-emerald-600 font-semibold">단일 영상으로 전신 3D 애니메이션</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="layers" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">상업용 모션 핵심 스펙</div>
+          <div class="text-sm font-bold text-slate-900">알파 채널(투명 배경) & ProRes</div>
+          <div class="text-[11px] text-amber-600 font-semibold">After Effects 즉시 합성 파이프라인</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: TOP 20 종합 랭킹 & 탐색기 -->
+    <!-- ========================================== -->
+    <section id="top20Tab" class="space-y-6">
+      <!-- 필터 및 검색 컨트롤 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="searchInput" oninput="filterCards()" placeholder="프로그램명, 제작사, 모션 제어 특징(브러시, 카메라, 모캡, 벡터), 장르 검색..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-slate-50/50">
+          </div>
+          
+          <!-- 카테고리 필터 칩 -->
+          <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 sm:pb-0">
+            <button onclick="setCategoryFilter('all')" class="cat-chip active px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">전체 (20)</button>
+            <button onclick="setCategoryFilter('generative')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">생성형 비디오/시네마틱</button>
+            <button onclick="setCategoryFilter('mocap')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">3D 모캡/캐릭터</button>
+            <button onclick="setCategoryFilter('ui_vector')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">UI/벡터 모션그래픽</button>
+            <button onclick="setCategoryFilter('stylize')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">스타일변환/오디오싱크</button>
+            <button onclick="setCategoryFilter('free')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">무료 크레딧 제공</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20대 AI 카드 그리드 컨테이너 -->
+      <div id="aiCardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: 신규 앱 기획자용 UI/UX 필수 6대 컴포넌트 가이드 -->
+    <!-- ========================================== -->
+    <section id="guideTab" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-lg relative overflow-hidden">
+        <div class="max-w-3xl space-y-3 relative z-10">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-violet-500/30 text-violet-200 border border-violet-400/30">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-300"></i>
+            AI 모션그래픽 앱 자체 제작 가이드라인
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">차세대 모션그래픽 제작 도구에 즉시 탑재해야 할 6대 핵심 UI 컴포넌트</h2>
+          <p class="text-xs sm:text-sm text-indigo-200/90 leading-relaxed">
+            전 세계 1위부터 20위까지의 AI 비디오 및 모션그래픽 플랫폼들이 검증해 낸 최적의 사용자 경험(UX) 패턴을 분석하여, 신규 프로덕트에 바로 이식할 수 있도록 정리한 표준 설계 지침입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- 컴포넌트 1 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold text-sm">
+              01
+            </div>
+            <h3 class="text-base font-bold text-slate-900">멀티 레이어 모션 브러시 (Motion Brush)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Runway Gen-3 & Kling AI</strong><br>
+              화면 전체가 무작위로 흔들리는 것을 막기 위해, 이미지 위의 특정 영역(구름, 파도, 자동차, 인물)을 브러시로 칠하고 해당 영역마다 수평(Horizontal), 수직(Vertical), 원근(Proximity) 이동 벡터를 독립적으로 할당하는 UI입니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-violet-600 block mb-0.5">💡 기획 팁</span>
+            최대 5개의 독립된 컬러 브러시 레이어를 제공하고, 각 브러시별 강도 슬라이더(-10 ~ +10)를 시각화하세요.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 2 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">
+              02
+            </div>
+            <h3 class="text-base font-bold text-slate-900">3D 카메라 기즈모 & 샷 앵글 프리셋</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Luma Dream Machine & LTX Studio</strong><br>
+              자연어 프롬프트("카메라가 천천히 줌인되며 회전")보다 3차원 기즈모를 드래그하거나 [Pan Left], [Tilt Up], [Dolly Zoom], [Orbit] 프리셋 버튼을 클릭하는 것이 직관적이며 사용자의 의도를 100% 반영합니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-indigo-600 block mb-0.5">💡 기획 팁</span>
+            카메라 궤적 궤도를 3D 와이어프레임으로 뷰포트에 실시간 프리뷰해 주어 렌더링 전 오차를 방지하세요.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 3 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center font-bold text-sm">
+              03
+            </div>
+            <h3 class="text-base font-bold text-slate-900">시작/끝 프레임 키프레이밍 (First & Last Frame)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Luma Dream Machine & PixVerse</strong><br>
+              시작 이미지와 종료 이미지를 동시에 업로드하면, 인공지능이 그 사이의 자연스러운 모션 보간(Interpolation)을 완벽히 계산하여 연결하는 '키프레임 트랜지션' 워크플로우를 제공해야 모션 디자이너의 환호를 받습니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-pink-600 block mb-0.5">💡 기획 팁</span>
+            양쪽 끝 프레임 사이의 모션 이징(Ease In / Ease Out) 커브 조절기를 타임라인에 배치하세요.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 4 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
+              04
+            </div>
+            <h3 class="text-base font-bold text-slate-900">노마커 캐릭터 모션 리타게팅 뷰</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Viggle AI & Wonder Studio</strong><br>
+              스마트폰으로 촬영한 댄스나 액션 비디오를 업로드하고 캐릭터 이미지를 드롭하면, AI가 관절(Skeleton)을 실시간 추적하여 해당 동작을 캐릭터에 그대로 입히는 직관적인 소스-타겟 듀얼 슬롯 UI를 구축하세요.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-emerald-600 block mb-0.5">💡 기획 팁</span>
+            추출된 포즈 데이터를 BVH/FBX 3D 데이터로 다운로드할 수 있는 내보내기 옵션을 추가하면 3D 업계 표준이 됩니다.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 5 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">
+              05
+            </div>
+            <h3 class="text-base font-bold text-slate-900">피지컬 시뮬레이션 이펙트 칩 (Physics Presets)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Pika 2.0 (Pikaffects)</strong><br>
+              복잡한 프롬프트 대신 'Melt(녹아내림)', 'Inflate(풍선처럼 부풀기)', 'Crush(찌그러짐)', 'Explode(폭발)', 'Ta-da' 등 물리 시뮬레이션 프리셋 버튼을 원클릭으로 제공하여 바이럴 숏폼과 감각적인 모션을 즉각 합성하게 돕습니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-amber-600 block mb-0.5">💡 기획 팁</span>
+            물리 효과와 함께 어울리는 효과음(SFX)이 영상 싱크에 맞춰 자동 합성되도록 오디오 생성기를 결합하세요.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 6 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold text-sm">
+              06
+            </div>
+            <h3 class="text-base font-bold text-slate-900">투명 배경(Alpha) & 벡터 Lottie 내보내기</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Jitter & LottieLab & Runway</strong><br>
+              단순 MP4 비디오 렌더링에 그치지 않고, After Effects와 웹 프론트엔드에 즉시 삽입할 수 있는 투명 배경(ProRes 4444 Alpha) 및 JSON 기반 Lottie/SVG 애니메이션 코드 추출 기능을 탑재하여 상업적 가치를 극대화하세요.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-cyan-600 block mb-0.5">💡 기획 팁</span>
+            B2B 모션 디자이너를 유료 결제자로 전환시키는 최고의 킬러 기능은 바로 '무손실 알파 채널 추출'입니다.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: UI/UX 아키텍처 비교 & 레이더 -->
+    <!-- ========================================== -->
+    <section id="uiuxTab" class="hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="layout" class="w-5 h-5 text-indigo-600"></i>
+              AI 모션그래픽 인터페이스 패턴 & 레이더 벤치마크
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">20대 툴의 모션 정밀도, 카메라 제어력, 물리 법칙 일관성, 프로 파이프라인 연동성 분석</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <!-- 레이더 차트 -->
+          <div class="lg:col-span-5 bg-slate-50/80 p-4 rounded-xl border border-slate-200/80 flex flex-col items-center">
+            <h3 class="text-xs font-bold text-slate-700 mb-2">상위 3대 모션 엔진 다각도 평가 (Runway vs Luma vs Kling)</h3>
+            <div class="w-full max-w-[340px] aspect-square">
+              <canvas id="uiuxRadarChart"></canvas>
+            </div>
+          </div>
+
+          <!-- UI/UX 트렌드 3대 축 -->
+          <div class="lg:col-span-7 space-y-3 text-xs">
+            <div class="p-4 bg-violet-50/70 border border-violet-100 rounded-xl">
+              <div class="font-bold text-violet-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-4 h-4 text-violet-600"></i>
+                1. 캔버스 기반 '멀티모달 타임라인' 패턴 (Runway, Adobe)
+              </div>
+              <p class="text-violet-800 leading-relaxed">
+                좌측 에셋 라이브러리 + 중앙 뷰포트(브러시/기즈모) + 하단 비디오 트랙 시퀀서로 이어지는 정통 영상 편집 툴 레이아웃입니다. 기존 모션 디자이너들이 거부감 없이 즉시 적응할 수 있어 전문 프로덕션 채택률이 가장 높습니다.
+              </p>
+            </div>
+
+            <div class="p-4 bg-indigo-50/70 border border-indigo-100 rounded-xl">
+              <div class="font-bold text-indigo-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="wand-2" class="w-4 h-4 text-indigo-600"></i>
+                2. 원클릭 '물리 프리셋 & 이펙트 칩' 패턴 (Pika, Luma)
+              </div>
+              <p class="text-indigo-800 leading-relaxed">
+                정밀한 수치 입력 대신 숏폼 크리에이터를 위해 녹아내림(Melt), 폭발(Explode), 줌인 등의 다이내믹 프리셋 칩을 전면에 내세웠습니다. 3초 만에 시선을 사로잡는 모션을 뽑아낼 수 있어 SNS 바이럴 유입률이 압도적입니다.
+              </p>
+            </div>
+
+            <div class="p-4 bg-emerald-50/70 border border-emerald-100 rounded-xl">
+              <div class="font-bold text-emerald-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="box" class="w-4 h-4 text-emerald-600"></i>
+                3. 노마커 '포즈 캡처 & 3D 리그 매핑' 패턴 (Wonder Studio, Viggle, Plask)
+              </div>
+              <p class="text-emerald-800 leading-relaxed">
+                별도의 모션 캡처 장비 없이 일반 웹캠이나 유튜브 비디오 속 인간의 관절을 실시간 추적하여 3D 아바타나 일러스트에 리타게팅합니다. 애니메이션 제작 시간과 수억 원의 스튜디오 비용을 90% 이상 절감시키는 핵심 UX입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20종 개별 UI/UX 심층 카드 그리드 -->
+      <div id="uiuxDetailGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: 요금제 & 비용 심층 분석 -->
+    <!-- ========================================== -->
+    <section id="pricingTab" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">플랫폼별 입문 유료 플랜 월 구독료 ($ USD)</h3>
+              <p class="text-xs text-slate-500">기본 유료 티어의 월간 결제 기준 가격 비교 (Top 20 전수)</p>
+            </div>
+          </div>
+          <div class="h-72">
+            <canvas id="pricingBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1">상업적 라이선스 & 비즈니스 모델(BM) 분석</h3>
+            <p class="text-xs text-slate-500 mb-4">자체 모션 앱 출시 시 참고할 요금제 설계 팁</p>
+            
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-600"></i>
+                  무료 크레딧 = 워터마크 노출 & 720p 제한
+                </span>
+                체험용 무료 계정은 5초 렌더링과 우측 하단 워터마크를 강제하여 바이럴을 도모하고, 상업적 납품을 위해서는 유료 플랜 전환을 필수로 유도합니다.
+              </div>
+
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                  $10~$15 내외의 크리에이터 스위트 스팟
+                </span>
+                Runway($15), Luma($10), Kling($10), Pika($10) 등 선두 그룹 모두 월 $10~$15에 500~1,000 크레딧을 제공하여 진입 장벽을 낮춥니다.
+              </div>
+
+              <div class="p-3 rounded-xl bg-violet-50 border border-violet-200 text-violet-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-600"></i>
+                  Pro 티어의 차별화: 4K 업스케일 & 알파 채널
+                </span>
+                고해상도 4K 렌더링, 60fps 보간, 무손실 투명 배경(ProRes) 추출, 우선 생성 대기열을 고가 티어($35~$95)의 락인 요소로 배치합니다.
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>* 크롤링 벤치마크 기준일: 2026</span>
+            <span class="text-indigo-600 font-semibold">20대 플랫폼 전수 분석 완료</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 요금제 비교 테이블 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="table" class="w-4 h-4 text-indigo-600"></i>
+            20대 AI 모션그래픽 요금제 & 크레딧 전수 비교표
+          </h3>
+          <span class="text-xs text-slate-400">가로 스크롤을 통해 전체 확인이 가능합니다</span>
+        </div>
+        
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 whitespace-nowrap">순위 / 플랫폼</th>
+                <th class="p-3.5 whitespace-nowrap">무료 플랜 혜택</th>
+                <th class="p-3.5 whitespace-nowrap">입문 유료 플랜 (월 / 연납)</th>
+                <th class="p-3.5 whitespace-nowrap">상위/프로 플랜</th>
+                <th class="p-3.5 whitespace-nowrap">상업적 이용 권한</th>
+                <th class="p-3.5 whitespace-nowrap">최대 출력 해상도</th>
+                <th class="p-3.5 whitespace-nowrap text-center">미리보기 & 상세</th>
+              </tr>
+            </thead>
+            <tbody id="pricingTableBody" class="divide-y divide-slate-100">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: 상세 기능 스펙트럼 (매트릭스) -->
+    <!-- ========================================== -->
+    <section id="specTab" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
+              20대 모션 엔진별 핵심 기술 스펙트럼 비교
+            </h2>
+            <p class="text-xs text-slate-500">모션 브러시, 3D 카메라 컨트롤, 모션 캡처, 알파 채널, 최대 길이 등 상세 기술 사양</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">● 지원</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800">▲ 부분/유료</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">✕ 미지원</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 whitespace-nowrap">플랫폼</th>
+                <th class="p-3.5 whitespace-nowrap text-center">모션 브러시</th>
+                <th class="p-3.5 whitespace-nowrap text-center">3D 카메라 제어</th>
+                <th class="p-3.5 whitespace-nowrap text-center">캐릭터 모캡</th>
+                <th class="p-3.5 whitespace-nowrap text-center">키프레임(시작/끝)</th>
+                <th class="p-3.5 whitespace-nowrap text-center">투명 배경(Alpha)</th>
+                <th class="p-3.5 whitespace-nowrap text-center">최대 길이</th>
+                <th class="p-3.5 whitespace-nowrap text-center">오디오/SFX 싱크</th>
+                <th class="p-3.5 whitespace-nowrap">주력 분야</th>
+              </tr>
+            </thead>
+            <tbody id="specTableBody" class="divide-y divide-slate-100">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 심층 분석 & 화면 미리보기 팝업 모달 -->
+  <!-- ========================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-100">
+      
+      <!-- 모달 상단 헤더 -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50 via-violet-50/20 to-white">
+        <div class="flex items-center gap-3">
+          <div id="modalLogo" class="w-11 h-11 rounded-2xl flex items-center justify-center text-white text-sm font-black shadow-md">
+            <!-- 로고 텍스트 -->
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modalRank" class="px-2 py-0.5 rounded-full text-xs font-bold bg-violet-100 text-violet-700">1위</span>
+              <h3 id="modalName" class="text-lg sm:text-xl font-bold text-slate-900">Runway Gen-3</h3>
+              <span id="modalVersion" class="text-xs text-slate-500 font-medium">Alpha / Turbo</span>
+            </div>
+            <p id="modalTagline" class="text-xs text-slate-500 mt-0.5">글로벌 영상 및 모션그래픽 제작의 독보적 표준</p>
+          </div>
+        </div>
+        
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 모달 서브 탭 (미리보기 / UI 스펙 / 장단점 & 요금) -->
+      <div class="px-5 border-b border-slate-200 bg-slate-50/80 flex items-center gap-4 text-xs font-bold">
+        <button onclick="switchModalTab('mockupTab')" id="modalTabBtn_mockupTab" class="py-2.5 border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-1.5 transition">
+          <i data-lucide="monitor" class="w-4 h-4"></i>
+          <span>🎨 화면 인터페이스 미리보기</span>
+        </button>
+        <button onclick="switchModalTab('specDetailTab')" id="modalTabBtn_specDetailTab" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>📐 UI/UX 구조 & 컴포넌트 해부</span>
+        </button>
+        <button onclick="switchModalTab('pricingDetailTab')" id="modalTabBtn_pricingDetailTab" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+          <span>⚖️ 장단점 & 요금제 상세</span>
+        </button>
+      </div>
+
+      <!-- 모달 스크롤 본문 -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 custom-scrollbar text-xs">
+        
+        <!-- SUB-TAB 1: 인터페이스 모의 화면 미리보기 -->
+        <div id="modalSubTab_mockupTab" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-indigo-600"></i>
+              실제 프로그램 인터페이스 고해상도 시뮬레이션
+            </span>
+            <span class="text-[11px] text-slate-400">모션 툴 기획 시 레이아웃 배치를 참고하세요</span>
+          </div>
+
+          <!-- 실제 앱 목업 시뮬레이터 컨테이너 -->
+          <div id="modalMockupContainer" class="rounded-2xl overflow-hidden mockup-window bg-slate-900 border border-slate-700 text-slate-200">
+            <!-- JS 동적 주입 -->
+          </div>
+
+          <!-- 기획 포인트 하이라이트 박스 -->
+          <div class="p-3.5 bg-violet-50/80 border border-violet-200/80 rounded-2xl flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h5 class="font-bold text-violet-950 text-xs mb-0.5">내 앱에 이식할 핵심 UI 인사이트 (Key Takeaway)</h5>
+              <p id="modalKeyTakeaway" class="text-violet-800 leading-relaxed text-xs">
+                <!-- 벤치마크 팁 -->
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: UI/UX 구조 & 컴포넌트 해부 -->
+        <div id="modalSubTab_specDetailTab" class="hidden space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+            <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
+              <i data-lucide="layout" class="w-4 h-4 text-indigo-600"></i>
+              화면 구성 체계 및 사용성 심층 검토
+            </h4>
+            <div id="modalUiUxReview" class="text-slate-700 leading-relaxed space-y-2">
+              <!-- UI/UX 리뷰 내용 -->
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/60">
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">인터페이스 레이아웃</span>
+                <span id="modalUiLayout" class="font-bold text-slate-800">스튜디오 캔버스형</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">초보자 제어 편의</span>
+                <span id="modalInputEase" class="font-bold text-emerald-600">최상 (원클릭)</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">모션 정밀도</span>
+                <span id="modalTimeline" class="font-bold text-indigo-600">모션 브러시 지원</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">투명 알파 지원</span>
+                <span id="modalMobile" class="font-bold text-slate-800">ProRes 4444</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 상세 기능 불릿 -->
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
+            <h5 class="font-bold text-slate-900 text-xs">핵심 기능 목록 (Detailed Features)</h5>
+            <ul id="modalDetailedFeatures" class="space-y-1.5 text-slate-700 list-disc list-inside">
+              <!-- 기능 목록 -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: 장단점 & 요금제 상세 -->
+        <div id="modalSubTab_pricingDetailTab" class="hidden space-y-4">
+          <!-- 장점 / 단점 그리드 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-2">
+              <h5 class="font-bold text-emerald-900 flex items-center gap-1 text-xs">
+                <i data-lucide="thumbs-up" class="w-4 h-4 text-emerald-600"></i>
+                핵심 장점 (Pros)
+              </h5>
+              <ul id="modalProsList" class="space-y-1.5 text-emerald-800 list-disc list-inside">
+                <!-- 장점 리스트 -->
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-2">
+              <h5 class="font-bold text-rose-900 flex items-center gap-1 text-xs">
+                <i data-lucide="thumbs-down" class="w-4 h-4 text-rose-600"></i>
+                단점 및 극복 과제 (Cons)
+              </h5>
+              <ul id="modalConsList" class="space-y-1.5 text-rose-800 list-disc list-inside">
+                <!-- 단점 리스트 -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- 요금제 테이블 -->
+          <div class="space-y-2">
+            <h5 class="font-bold text-slate-900 text-xs">비용 및 플랜별 혜택 정책</h5>
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                  <tr>
+                    <th class="p-2.5">플랜명</th>
+                    <th class="p-2.5">월 구독료</th>
+                    <th class="p-2.5">제공 크레딧 및 분량</th>
+                    <th class="p-2.5">상업적 이용</th>
+                  </tr>
+                </thead>
+                <tbody id="modalPricingTbody" class="divide-y divide-slate-100 text-slate-700">
+                  <!-- 요금제 리스트 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 모달 푸터 액션 -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+          닫기
+        </button>
+        <a id="modalOfficialLink" href="#" target="_blank" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1.5 shadow-sm transition">
+          <span>공식 라이브 사이트 열기</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <p class="font-medium text-slate-700">2026 글로벌 AI 모션그래픽 20선 UI/UX 벤치마크 리포트</p>
+        <p class="text-[11px] text-slate-400">차세대 비디오 생성, 3D 캐릭터 애니메이션, 벡터 모션그래픽 웹/앱 기획용 실무 레퍼런스</p>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <span>프리미엄 K-Intelligence 대시보드</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: 데이터셋 및 모의 UI 렌더러 -->
+  <!-- ========================================== -->
+  <script>
+    // 20대 AI 모션그래픽 제작 프로그램 전수 데이터셋
+    const motionTools = [
+      {
+        id: "runway",
+        rank: 1,
+        name: "Runway",
+        company: "Runway AI, Inc. (미국)",
+        version: "Gen-3 Alpha / Turbo",
+        category: "generative",
+        categoryLabel: "생성형 비디오/시네마틱",
+        tagline: "모션 브러시, 정밀 카메라 제어, 액트원(Act-One) 표정 모캡을 선도하는 글로벌 1위 스튜디오",
+        url: "https://runwayml.com",
+        bgGradient: "from-violet-600 to-indigo-700",
+        logoText: "RUNWAY",
+        freeTier: "가입 시 125 1회성 크레딧 (약 3회 생성, 워터마크)",
+        entryPrice: "$15/월 (연간 결제 시 $12/월)",
+        priceNum: 15,
+        uiuxScore: 9.9,
+        uiuxEase: "최상 (스튜디오 타임라인)",
+        uiLayout: "중앙 캔버스 뷰포트 + 우측 속성 패널 + 하단 시퀀서",
+        keyTakeaway: "화면 내 개별 피사체에 각각 다른 색상의 브러시를 칠하고 수평/수직/원근 모션 벡터를 독립적으로 제어하는 '다채널 모션 브러시(Multi-Motion Brush)'와 시네마틱 카메라 기즈모를 반드시 벤치마킹하세요.",
+        uiuxReview: "할리우드 영상 제작자와 모션 디자이너들이 인정하는 가장 완성도 높은 캔버스 워크스페이스입니다. 5개 레이어 모션 브러시, 팬/틸트/줌/롤/페디스탈의 6축 카메라 제어, 텍스트 프롬프트 실시간 가이드가 유기적으로 통합되어 전문가급 만족도를 제공합니다.",
+        features: [
+          "Gen-3 Alpha 고해상도 물리 시뮬레이션 및 초고속 렌더링",
+          "최대 5개 독립 객체 모션 벡터를 지정하는 멀티 모션 브러시",
+          "6자유도(6-DoF) 정밀 카메라 컨트롤러 및 줌/롤/틸트 슬라이더",
+          "Act-One: 스마트폰 셀카 영상 하나로 3D 캐릭터 얼굴 표정과 시선 완벽 전이",
+          "텍스트-투-비디오, 이미지-투-비디오, 비디오-투-비디오 및 인페인팅 통합"
+        ],
+        pros: [
+          "물리 법칙(중력, 관성, 빛 굴절, 유체 역학) 표현력이 업계 최고 수준",
+          "모션 브러시를 통해 배경은 멈추고 특정 객체만 원하는 방향으로 이동 가능",
+          "전문 영상 제작용 ProRes 및 무손실 알파 채널(일부 도구) 내보내기 지원",
+          "풍부한 튜토리얼과 전 세계 최고 수준의 크리에이터 생태계"
+        ],
+        cons: [
+          "Gen-3의 크레딧 소모 속도가 빨라 고화질 영상 대량 제작 시 비용 부담 발생",
+          "무료 플랜에서는 크레딧이 매달 갱신되지 않고 1회성으로 제공됨",
+          "복잡한 다중 인물의 급격한 액션 시 간헐적 신체 왜곡(Morphing) 발생"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 (1회성)", credits: "125 크레딧 (체험용)", commercial: "✕ 불가 (개인용/워터마크)" },
+          { plan: "Standard", price: "$15 / 월 ($12 연납)", credits: "월 625 크레딧 (Gen-3 약 125초)", commercial: "● 가능 (워터마크 제거)" },
+          { plan: "Pro", price: "$35 / 월 ($28 연납)", credits: "월 2,250 크레딧 + 무제한 Gen-1/2", commercial: "● 가능 (4K 업스케일)" },
+          { plan: "Unlimited", price: "$95 / 월 ($76 연납)", credits: "무제한 완화 모드(Relaxed Mode)", commercial: "● 가능 (스튜디오용)" }
+        ],
+        specs: {
+          brush: "● 지원 (최대 5개 멀티 레이어)",
+          camera: "● 6-DoF 정밀 3D 카메라 제어",
+          mocap: "● Act-One 표정 및 시선 모캡",
+          keyframe: "● First & Last Frame 보간",
+          alpha: "▲ 일부 도구 지원 (ProRes)",
+          maxDuration: "10초 (Extend 무제한 확장)",
+          audio: "● Lip-sync 및 음향 자동 생성",
+          quality: "최대 4K 업스케일 (기본 1080p)"
+        },
+        mockupType: "runway"
+      },
+      {
+        id: "luma",
+        rank: 2,
+        name: "Luma Dream Machine",
+        company: "Luma AI (미국)",
+        version: "Ray 2 / Photon",
+        category: "generative",
+        categoryLabel: "생성형 비디오/시네마틱",
+        tagline: "빛의 굴절과 역동적인 카메라 모션, 시작과 끝 프레임 키프레이밍의 최강자",
+        url: "https://lumalabs.ai/dream-machine",
+        bgGradient: "from-blue-600 to-cyan-500",
+        logoText: "LUMA",
+        freeTier: "월 30회 무료 생성 (표준 화질 / 대기열)",
+        entryPrice: "$9.99/월 (Lite 플랜)",
+        priceNum: 9.99,
+        uiuxScore: 9.8,
+        uiuxEase: "최상 (직관적 키프레임)",
+        uiLayout: "프레임 슬롯(시작-끝) + 3D 카메라 궤적 다이얼",
+        keyTakeaway: "시작 이미지(Start Frame)와 끝 이미지(End Frame)를 나란히 배치하고 그 사이를 부드럽게 이어주는 '양방향 키프레임 UI'와 드래그 앤 드롭 카메라 모션 프리셋을 도입하세요.",
+        uiuxReview: "군더더기 없는 미니멀리즘 인터페이스의 극치입니다. 첫 장면과 마지막 장면을 올려놓기만 하면 인공지능이 두 컷 사이의 역동적인 트랜지션을 물리적으로 완벽히 메꿔줍니다. 카메라 무빙 템플릿(Orbit, Pan, Crane, Zoom)을 아이콘으로 선택할 수 있어 초보자도 10초 만에 시네마틱 샷을 연출합니다.",
+        features: [
+          "Ray 2 트랜스포머 아키텍처 기반의 초현실적 빛 반사 및 볼류메트릭 렌더링",
+          "First Frame & Last Frame 양방향 시각적 키프레이밍 지원",
+          "자연스럽고 부드러운 5초 단위 연속 씬 연장(Extend)",
+          "Camera Motion Direct Control (Orbit, Drone, Dolly, Crane)",
+          "초고속 렌더링 엔진 탑재로 평균 1분 내외 결과물 출력"
+        ],
+        pros: [
+          "카메라가 격렬하게 회전하거나 이동해도 배경과 피사체의 형태 일관성 유지",
+          "시작과 끝 이미지를 지정할 수 있어 광고 컷 전환이나 로고 모션에 이상적",
+          "무료 플랜으로도 매월 30개 영상을 렌더링해 볼 수 있는 넉넉한 혜택",
+          "현존 AI 중 가장 사실적인 피사체 질감 및 피사계 심도(Depth of Field)"
+        ],
+        cons: [
+          "자유로운 텍스트 프롬프트만 입력할 경우 의도와 다른 급작스러운 모션 발생 가능",
+          "무료 사용자의 경우 피크 타임 시 대기열 렌더링 시간이 길어질 수 있음",
+          "Runway와 같은 세부 영역 브러시 툴은 상대적으로 단순함"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "월 30회 생성 (표준 대기)", commercial: "✕ 비상업적 개인용" },
+          { plan: "Lite", price: "$9.99 / 월 ($7.99 연납)", credits: "월 70회 고속 생성", commercial: "● 상업적 이용 가능" },
+          { plan: "Standard", price: "$29.99 / 월 ($23.99 연납)", credits: "월 150회 고속 생성", commercial: "● 워터마크 제거" },
+          { plan: "Plus", price: "$64.99 / 월 ($51.99 연납)", credits: "월 330회 고속 생성 + 우선순위", commercial: "● 전문 스튜디오" }
+        ],
+        specs: {
+          brush: "▲ 모션 가이드 프롬프트",
+          camera: "● 원클릭 3D 카메라 궤적 프리셋",
+          mocap: "✕ 미지원 (비디오 기반)",
+          keyframe: "● 업계 최고 수준 First & End Frame",
+          alpha: "✕ 미지원 (MP4 비디오)",
+          maxDuration: "5초 (무한 Extend 지원)",
+          audio: "✕ 비디오 전용",
+          quality: "1080p Full HD / 60fps"
+        },
+        mockupType: "luma"
+      },
+      {
+        id: "kling",
+        rank: 3,
+        name: "Kling AI",
+        company: "Kuaishou Technology (중국/글로벌)",
+        version: "v1.5 / Pro",
+        category: "generative",
+        categoryLabel: "생성형 비디오/시네마틱",
+        tagline: "압도적인 신체 역학 물리 시뮬레이션, 최대 10초 단일 렌더링과 모션 브러시 탑재",
+        url: "https://klingai.com",
+        bgGradient: "from-amber-500 to-rose-600",
+        logoText: "KLING",
+        freeTier: "매일 66 크레딧 무료 충전 (약 6회 생성)",
+        entryPrice: "$10/월 (Standard 플랜)",
+        priceNum: 10,
+        uiuxScore: 9.7,
+        uiuxEase: "상 (모션 브러시)",
+        uiLayout: "프롬프트 입력창 + 이미지 캔버스 + 정밀 모션 브러시",
+        keyTakeaway: "매일 무료 크레딧을 리필해 주어 사용자를 락인하고, 칠한 영역의 이동 속도와 방향을 화살표 벡터로 화면 위에 바로 그려 넣는 '인터랙티브 모션 벡터 화살표'를 적용하세요.",
+        uiuxReview: "인간의 전신 움직임과 걷기, 달리기, 춤추기 등 역학 시뮬레이션에서 전 세계 최고 평점을 받고 있습니다. Runway에 필적하는 고정밀 모션 브러시를 제공하여 물줄기의 흐름, 머리카락 휘날림, 자동차의 방향을 정확히 제어할 수 있습니다.",
+        features: [
+          "최대 10초 길이의 고화질 비디오 단일 생성 (최장 2분까지 연속 확장)",
+          "정밀 모션 브러시(Motion Brush): 피사체 이동 궤적을 화면에 직접 드로잉",
+          "전문 영화 카메라 무빙(수평, 수직, 줌, 롤, 틸트) 파라미터 제어",
+          "인물의 얼굴 표정과 손가락 디테일을 유지하는 독보적 캐릭터 일관성",
+          "립싱크(Lip-sync) 오디오 매칭 기능 탑재"
+        ],
+        pros: [
+          "인간의 복잡한 신체 움직임(무술, 댄스, 식사 등)에서 왜곡이 가장 적음",
+          "매일 66 크레딧이 무료로 충전되어 크리에이터들의 테스트 진입 장벽 제로",
+          "최대 10초 분량을 끊김 없이 한 번에 뽑아낼 수 있는 안정적 호흡",
+          "v1.5 모델의 탁월한 1080p 고화질 텍스처 렌더링"
+        ],
+        cons: [
+          "글로벌 사용자가 폭증할 때 Pro 회원이 아닐 경우 생성 대기시간이 발생",
+          "UI 언어 설정에서 한국어 번역이 일부 어색한 영역 존재",
+          "초고화질 모드(Professional Mode) 선택 시 크레딧 차감 폭이 큼"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "매일 66 크레딧 리필", commercial: "✕ 비상업적 (워터마크)" },
+          { plan: "Standard", price: "$10 / 월 ($91/년)", credits: "월 660 크레딧 + 고속 생성", commercial: "● 상업적 이용 및 워터마크 제거" },
+          { plan: "Pro", price: "$37 / 월 ($336/년)", credits: "월 3,000 크레딧 + 전문가 모드", commercial: "● 상업적 라이선스 완벽 보장" },
+          { plan: "Premier", price: "$92 / 월 ($840/년)", credits: "월 8,000 크레딧 대용량", commercial: "● 최우선 렌더링 큐" }
+        ],
+        specs: {
+          brush: "● 정밀 궤적 드로잉 모션 브러시",
+          camera: "● 수평/수직/롤/줌 수치 제어",
+          mocap: "▲ 인물 움직임 물리 추적",
+          keyframe: "● First & Last Frame 보간",
+          alpha: "✕ 미지원",
+          maxDuration: "10초 단일 (최대 2분+ 확장)",
+          audio: "● AI 오디오 및 음성 립싱크",
+          quality: "1080p HD (Pro 모드)"
+        },
+        mockupType: "kling"
+      },
+      {
+        id: "pika",
+        rank: 4,
+        name: "Pika",
+        company: "Pika Labs (미국)",
+        version: "Pika 2.0 / Pikaffects",
+        category: "generative",
+        categoryLabel: "물리 효과/바이럴 숏폼",
+        tagline: "원클릭 물리 시뮬레이션(녹이기·터뜨리기·부풀리기)과 사운드 싱크 이펙트의 선구자",
+        url: "https://pika.art",
+        bgGradient: "from-pink-500 to-rose-600",
+        logoText: "PIKA",
+        freeTier: "매일 30 크레딧 무료 리필 (워터마크)",
+        entryPrice: "$10/월 (연간 결제 시 $8/월)",
+        priceNum: 10,
+        uiuxScore: 9.6,
+        uiuxEase: "최상 (원클릭 물리 칩)",
+        uiLayout: "인터랙티브 캔버스 + Pikaffects 원클릭 프리셋 트레이",
+        keyTakeaway: "어려운 프롬프트 작성을 기피하는 일반인을 위해, 이미지에 즉시 물리적 붕괴나 변형을 일으키는 '원터치 피직스 이펙트 칩(Melt, Inflate, Squish, Explode)' 버튼을 구축하세요.",
+        uiuxReview: "SNS 숏폼 바이럴의 제왕입니다. 'Pikaffects' 탭에서 버튼 하나만 누르면 단단한 머그컵이 고무처럼 찌그러지거나 케이크가 녹아내리고, 그에 맞는 리얼한 효과음(SFX)까지 동시에 생성됩니다. 영역 수정(Modify Region) 인페인팅 UI도 매우 깔끔합니다.",
+        features: [
+          "Pikaffects: Melt, Inflate, Crush, Explode, Deflate 등 원클릭 물리 효과",
+          "Lip Sync: 캐릭터 입모양을 대사 음성에 완벽히 동기화",
+          "Modify Region (인페인팅): 영상 내 특정 객체만 선택하여 의상이나 소품 교체",
+          "Sound Effects 자동 생성: 영상의 모션에 맞춰 싱크된 SFX 오디오 자동 믹싱",
+          "화면 확장(Expand Canvas) 및 시간 연장(Extend)"
+        ],
+        pros: [
+          "물리 시뮬레이션 효과가 직관적이어서 틱톡, 릴스, 쇼츠 바이럴에 최고",
+          "효과음이 영상 움직임 타이밍에 칼같이 맞춰져 사운드 작업 시간 대폭 절감",
+          "이미지의 특정 부분만 브러시로 칠해 옷이나 배경을 바꾸는 인페인팅 최강",
+          "모바일 웹 브라우저 환경에서도 매우 가볍고 부드럽게 구동"
+        ],
+        cons: [
+          "할리우드식 초고화질 진지한 시네마틱 샷보다는 재치 있는 모션에 특화",
+          "무료 플랜 렌더링 시 우측 하단에 Pika 로고 워터마크 노출",
+          "복잡한 장편 다큐멘터리식 카메라 연출에는 제약 존재"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "매일 30 크레딧 리필", commercial: "✕ 비상업적 (워터마크)" },
+          { plan: "Standard", price: "$10 / 월 ($8 연납)", credits: "월 700 크레딧 + 워터마크 제거", commercial: "● 상업적 이용 가능" },
+          { plan: "Pro", price: "$35 / 월 ($28 연납)", credits: "월 2,000 크레딧 + 무제한 생성", commercial: "● 고속 렌더링" },
+          { plan: "Agency", price: "$60 / 월", credits: "월 4,000 크레딧 + 팀 협업", commercial: "● 대행사 상업 프로젝트" }
+        ],
+        specs: {
+          brush: "● 영역 수정(Modify Region) 브러시",
+          camera: "● 줌/팬/로테이션 슬라이더",
+          mocap: "✕ 미지원",
+          keyframe: "▲ 시작 프레임 기반",
+          alpha: "✕ 미지원",
+          maxDuration: "3초 (Extend로 확장 가능)",
+          audio: "● 비디오 싱크 SFX 사운드 자동 생성",
+          quality: "1080p HD"
+        },
+        mockupType: "pika"
+      },
+      {
+        id: "ltx_studio",
+        rank: 5,
+        name: "LTX Studio",
+        company: "Lightricks (이스라엘)",
+        version: "Pro Studio",
+        category: "generative",
+        categoryLabel: "스토리보드/연출 지휘",
+        tagline: "단일 샷을 넘어 전체 씬(Scene)의 카메라 앵글, 조명, 연속성을 지휘하는 AI 영화 스튜디오",
+        url: "https://ltx.studio",
+        bgGradient: "from-indigo-600 to-purple-800",
+        logoText: "LTX",
+        freeTier: "무료 체험 크레딧 제공 (스토리보드 생성)",
+        entryPrice: "$15/월 (Starter 플랜)",
+        priceNum: 15,
+        uiuxScore: 9.8,
+        uiuxEase: "상 (영화 스토리보드)",
+        uiLayout: "타임라인 스토리보드 + 샷별 카메라 앵글 피커 + 캐릭터 캐스팅 룸",
+        keyTakeaway: "모션그래픽 씬 여러 개를 하나의 프로젝트로 묶어 관리할 수 있도록 '샷(Shot) 기반 타임라인'과 동일 캐릭터의 외형을 전 씬에서 고정시키는 '캐릭터 일관성 캐스팅 룸 UI'를 벤치마킹하세요.",
+        uiuxReview: "AI 영상 제작 툴 중 가장 뛰어난 감독(Director) 중심 UX를 자랑합니다. 한 편의 이야기를 입력하면 여러 개의 샷으로 자동 분할하고, 사용자가 각 샷을 클릭해 [와이드 샷], [클로즈업], [오버 더 숄더 샷] 등 카메라 앵글을 자유자재로 바꾸며 일관된 캐릭터 모션을 연출할 수 있습니다.",
+        features: [
+          "스크립트 하나로 스토리보드, 비디오, 음성, 배경음악까지 일괄 자동 생성",
+          "샷별 카메라 앵글(Wide, Medium, Close-up, Birds Eye) 즉각 전환",
+          "캐릭터 일관성 유지: 씬이 바뀌어도 동일 인물의 얼굴, 헤어, 체형 완벽 보존",
+          "씬별 오디오 트랙 및 나레이션 성우 보이스 자동 믹싱",
+          "조명(Lighting) 및 날씨, 시간대(Golden Hour, Night) 슬라이더 제어"
+        ],
+        pros: [
+          "단편 영화, 브랜드 광고, 뮤직비디오 스토리텔링에 최적화된 올인원 워크플로우",
+          "장면 간 캐릭터 얼굴이 바뀌는 AI 특유의 고질적 문제를 거의 완벽히 해결",
+          "각 샷의 카메라 무빙과 조명을 마우스 클릭으로 손쉽게 리테이크 가능",
+          "전문 영상 감독의 프리프로덕션 콘티 제작 시간을 95% 단축"
+        ],
+        cons: [
+          "단순한 숏클립 모션 하나만 빠르게 뽑으려는 사용자에게는 다소 프로젝트 단위가 큼",
+          "고해상도 렌더링 시 프로젝트 전체 크레딧 소모량이 큰 편",
+          "초보자에게는 영화 연출 용어(샷 앵글, 조명 등)에 대한 이해가 필요"
+        ],
+        pricingList: [
+          { plan: "Free Trial", price: "$0", credits: "체험 프로젝트 생성", commercial: "✕ 테스트 전용" },
+          { plan: "Starter", price: "$15 / 월", credits: "월 600 크레딧 (약 3분 씬)", commercial: "● 상업적 이용 가능" },
+          { plan: "Pro", price: "$35 / 월", credits: "월 1,800 크레딧 + 우선 렌더링", commercial: "● 4K 내보내기" },
+          { plan: "Studio", price: "$120 / 월", credits: "대용량 프로덕션 크레딧", commercial: "● 엔터프라이즈 지원" }
+        ],
+        specs: {
+          brush: "▲ 샷별 모션 강도 조절",
+          camera: "● 전문 시네마 샷 앵글 피커",
+          mocap: "✕ 미지원 (생성형)",
+          keyframe: "● 씬 타임라인 멀티 샷 제어",
+          alpha: "✕ 미지원",
+          maxDuration: "멀티 샷 연속 시퀀스 (수 분 이상)",
+          audio: "● 음성 대사, SFX, BGM 멀티트랙 자동 믹싱",
+          quality: "1080p / 4K 업스케일"
+        },
+        mockupType: "ltx_studio"
+      },
+      {
+        id: "adobe_ae",
+        rank: 6,
+        name: "Adobe After Effects (Firefly Video)",
+        company: "Adobe Inc. (미국)",
+        version: "v24.x + Firefly Video",
+        category: "generative",
+        categoryLabel: "전문 DAW/모션 표준",
+        tagline: "전 세계 모션그래픽 표준 툴킷에 탑재된 생성형 확장(Generative Extend)과 텍스트-투-비디오",
+        url: "https://www.adobe.com/products/aftereffects.html",
+        bgGradient: "from-purple-900 to-indigo-950",
+        logoText: "ADOBE",
+        freeTier: "7일 무료 체험판 제공",
+        entryPrice: "월 30,800원 (단일 앱 기준 / CC 플랜)",
+        priceNum: 23,
+        uiuxScore: 9.7,
+        uiuxEase: "전문가용 (정통 키프레임)",
+        uiLayout: "타임라인 패널 + 컴포지션 뷰 + Firefly AI 이펙트 독",
+        keyTakeaway: "기존 영상 클립의 앞뒤가 1~2초 모자랄 때 프레임을 자연스럽게 연장해 주는 'Generative Extend 패널'과 타임라인 레이어 위에 비파괴(Non-destructive) 방식으로 AI 모션을 얹는 워크플로우를 도입하세요.",
+        uiuxReview: "수십 년간 모션그래픽 업계의 절대 표준으로 군림한 After Effects에 Firefly 비디오 생성 모델이 결합되었습니다. 생성형 비디오 클립을 타임라인 컴포지션에 레이어로 바로 드롭하고, 마스크 패스, 트래킹 데이터, 블렌딩 모드를 결합할 수 있는 궁극의 프로덕션 환경입니다.",
+        features: [
+          "Adobe Firefly Video Model 기반 100% 저작권 안전 상업용 비디오 생성",
+          "Generative Extend: 영상의 앞/뒤 부족한 모션 프레임을 자연스럽게 연장",
+          "Roto Brush 3: AI 기반 피사체 자동 누끼(Rotoscoping) 및 트래킹",
+          "Content-Aware Fill: 비디오 속 불필요한 움직이는 물체 실시간 제거",
+          "완벽한 알파 채널(ProRes 4444) 및 벡터 모션 모그라프(MoGRT) 연동"
+        ],
+        pros: [
+          "저작권 침해 소송 위험이 없는 100% 상업적 안전 라이선스 (Stock 데이터 학습)",
+          "모션그래픽 디자이너가 매일 쓰는 타임라인과 단축키 환경에 AI가 완벽히 내장",
+          "투명 배경 알파 채널 합성과 3D 카메라 트래킹이 완벽하게 지원됨",
+          "세계 최대의 플러그인 생태계와 템플릿 연동"
+        ],
+        cons: [
+          "초보자에게는 매우 높은 프로그램 학습 난이도",
+          "고성능 하드웨어(GPU 및 RAM) 사양이 필수적",
+          "어도비 크리에이티브 클라우드 월 구독료 부담 존재"
+        ],
+        pricingList: [
+          { plan: "7-Day Trial", price: "0원", credits: "7일간 전체 기능", commercial: "✕ 테스트용" },
+          { plan: "After Effects 단일", price: "월 30,800원 (약 $23)", credits: "월 생성형 크레딧 포함", commercial: "● 100% 상업적 보장" },
+          { plan: "Creative Cloud All", price: "월 78,100원 (약 $58)", credits: "전체 30여 개 앱 통합", commercial: "● 기업/프로 스튜디오" }
+        ],
+        specs: {
+          brush: "● Roto Brush 3 정밀 누끼 트래킹",
+          camera: "● 3D 카메라 트래커 & 널 오브젝트",
+          mocap: "▲ Character Animator 연동",
+          keyframe: "● 업계 최고 수준 베지어 키프레임",
+          alpha: "● 무손실 ProRes 4444 Alpha 완벽 지원",
+          maxDuration: "무제한",
+          audio: "● 완벽한 오디오 파형 동기화",
+          quality: "8K 무손실 렌더링 지원"
+        },
+        mockupType: "adobe_ae"
+      },
+      {
+        id: "wonder_studio",
+        rank: 7,
+        name: "Wonder Studio",
+        company: "Wonder Dynamics (Autodesk 인수)",
+        version: "v2.0",
+        category: "mocap",
+        categoryLabel: "3D 모캡/캐릭터",
+        tagline: "단일 실사 비디오 속 인간을 3D CG 캐릭터로 자동 트래킹·라이팅·모션 교체하는 VFX 혁명",
+        url: "https://wonderdynamics.com",
+        bgGradient: "from-teal-600 to-emerald-700",
+        logoText: "WONDER",
+        freeTier: "무료 체험 크레딧 제공",
+        entryPrice: "$19.99/월 (Lite 플랜)",
+        priceNum: 19.99,
+        uiuxScore: 9.6,
+        uiuxEase: "상 (드래그 앤 드롭 캐릭터)",
+        uiLayout: "비디오 뷰포트 + 3D 캐릭터 갤러리 + 패스별(VFX Pass) 익스포터",
+        keyTakeaway: "실사 비디오 속 인물 위에 3D 캐릭터 모델을 마우스로 '드래그 앤 드롭'만 하면 조명, 그림자, 몸짓, 손가락 모션까지 자동 합성해 주는 '원터치 액터 스왑(Actor Swap) UX'를 벤치마킹하세요.",
+        uiuxReview: "수억 원대 모션 캡처 수트와 VFX 스튜디오가 필요하던 3D 캐릭터 합성을 웹 브라우저 안에서 단 몇 분 만에 끝냅니다. 실사 비디오를 올리고 캐릭터를 인물 위에 끌어다 놓으면, 원본 인물을 지우고(Clean Plate) 그 자리에 3D 캐릭터의 관절 모션과 현장 조명을 계산해 완벽히 합성합니다.",
+        features: [
+          "단일 카메라 실사 영상에서 전신 포즈, 손가락 관절, 얼굴 표정 모션 동시 캡처",
+          "원래 인물을 배경에서 지우는 AI 클린 플레이트(Clean Plate) 자동 생성",
+          "현장 영상의 광원 방향과 색온도를 분석해 3D 캐릭터에 자동 조명(Lighting) 베이킹",
+          "Blender, Maya, Unreal Engine용 3D 애니메이션(FBX) 및 알파 패스 내보내기",
+          "커스텀 3D 캐릭터 모델(GLB, FBX) 직접 업로드 지원"
+        ],
+        pros: [
+          "별도의 트래킹 마커나 크로마키 없이 일반 야외 촬영 영상에서도 완벽 구동",
+          "3D 아티스트를 위한 클린 플레이트, 알파 마스크, 모캡 데이터를 분리 제공",
+          "헐리우드 블록버스터급 CGI 캐릭터 모션 그래픽을 1인 창작자가 구현 가능",
+          "오토데스크 생태계와의 완벽한 3D 파이프라인 호환성"
+        ],
+        cons: [
+          "3D 렌더링 파이프라인 기반이므로 단순 2D 텍스트 모션그래픽에는 과분",
+          "월간 처리 비디오 시간(분 단위)이 정해져 있어 대용량 프로젝트 시 비용 증가",
+          "인물이 사물 뒤로 가려지거나 극도로 어두운 씬에서는 트래킹 보정 필요"
+        ],
+        pricingList: [
+          { plan: "Free Trial", price: "$0", credits: "체험 비디오 처리", commercial: "✕ 테스트용" },
+          { plan: "Lite", price: "$19.99 / 월 ($14.99 연납)", credits: "월 5분 영상 렌더링 (1080p)", commercial: "● 개인/상업 프로젝트" },
+          { plan: "Pro", price: "$99.99 / 월 ($84.99 연납)", credits: "월 25분 영상 + 4K + 블렌더 내보내기", commercial: "● 프로 스튜디오" }
+        ],
+        specs: {
+          brush: "▲ 인물 마스크 지정",
+          camera: "● 원본 영상 카메라 궤적 3D 자동 복원",
+          mocap: "● 풀바디 + 손가락 + 페이셜 모캡 완벽 지원",
+          keyframe: "▲ 3D 모션 데이터 기반",
+          alpha: "● 알파 채널 및 클린 플레이트 패스 제공",
+          maxDuration: "수 분 이상 비디오 클립",
+          audio: "▲ 원본 비디오 오디오 보존",
+          quality: "1080p / 4K ProRes"
+        },
+        mockupType: "wonder_studio"
+      },
+      {
+        id: "viggle",
+        rank: 8,
+        name: "Viggle AI",
+        company: "Viggle AI (미국)",
+        version: "JST-1 Engine",
+        category: "mocap",
+        categoryLabel: "3D 모캡/캐릭터",
+        tagline: "원하는 캐릭터 이미지에 밈 댄스와 액션 동작을 100% 일치시키는 모션 리타게팅 1위",
+        url: "https://viggle.ai",
+        bgGradient: "from-green-500 to-emerald-600",
+        logoText: "VIGGLE",
+        freeTier: "가입 시 무료 크레딧 제공 (디스코드 및 웹)",
+        entryPrice: "$9.99/월 (Creator 플랜)",
+        priceNum: 9.99,
+        uiuxScore: 9.5,
+        uiuxEase: "최상 (2슬롯 드롭)",
+        uiLayout: "캐릭터 슬롯 + 모션 비디오 슬롯 + 그린스크린 토글",
+        keyTakeaway: "캐릭터 이미지 한 장과 춤추는 레퍼런스 비디오 하나만 넣으면 끝나는 '2슬롯 리타게팅 UI'와 원클릭 '그린스크린/화이트/투명 배경 토글 스위치'를 반드시 구현하세요.",
+        uiuxReview: "틱톡과 유튜브를 뒤흔든 전 세계 밈 댄스 애니메이션의 주역입니다. 독자 개발한 물리학 기반 JST-1 모델을 통해 정적인 2D/3D 캐릭터 일러스트에 레퍼런스 비디오의 팔, 다리, 골반 움직임을 어색함 없이 그대로 주입합니다.",
+        features: [
+          "Mix / Animate: 정지 이미지 속 캐릭터를 댄스/스포츠 비디오 동작에 리타게팅",
+          "Ideate: 텍스트 프롬프트만으로 캐릭터의 모션 애니메이션 직접 생성",
+          "그린스크린(Green Screen) 원클릭 배경 분리 출력",
+          "캐릭터의 고유한 얼굴, 옷 질감, 비율을 움직이는 동안 왜곡 없이 유지",
+          "디스코드 봇 및 웹 브라우저 통합 환경"
+        ],
+        pros: [
+          "캐릭터 이미지 1장만 있으면 즉시 전신 모션 애니메이션 생성 가능",
+          "그린스크린 배경을 지원하여 프리미어나 캡컷에서 크로마키 합성하기 극도로 편리",
+          "진입 장벽이 낮고 결과물이 매우 재미있어 SNS 바이럴 파급력 최상",
+          "유료 플랜 결제 시 초고속 대기열 및 워터마크 제거"
+        ],
+        cons: [
+          "신체 회전 시 뒷모습이 원본에 없을 경우 상상으로 채워지며 디테일 저하 가능",
+          "정교한 손가락 관절 동작보다는 전신 댄스/러닝 모션에 최적화",
+          "무료 플랜에서는 디스코드 봇 대기시간이 다소 발생할 수 있음"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0", credits: "기본 크레딧 (느린 렌더링)", commercial: "✕ 비상업적" },
+          { plan: "Creator", price: "$9.99 / 월", credits: "월 100회 고속 렌더링", commercial: "● 상업적 이용 및 워터마크 제거" },
+          { plan: "Pro", price: "$29.99 / 월", credits: "월 350회 고속 렌더링", commercial: "● 최우선 큐" }
+        ],
+        specs: {
+          brush: "✕ 미지원",
+          camera: "▲ 레퍼런스 비디오 카메라 추종",
+          mocap: "● AI 골격 비디오 리타게팅",
+          keyframe: "▲ 비디오 싱크 기반",
+          alpha: "● 그린스크린(Chroma) 배경 제공",
+          maxDuration: "30초 내외",
+          audio: "● 레퍼런스 비디오 오디오 동기화",
+          quality: "720p / 1080p"
+        },
+        mockupType: "viggle"
+      },
+      {
+        id: "kaiber",
+        rank: 9,
+        name: "Kaiber",
+        company: "Kaiber, Inc. (미국)",
+        version: "Superstudio v2",
+        category: "stylize",
+        categoryLabel: "스타일변환/오디오싱크",
+        tagline: "린킨 파크 뮤직비디오를 만든 오디오 반응형 비주얼 모션그래픽 캔버스",
+        url: "https://kaiber.ai",
+        bgGradient: "from-fuchsia-600 to-pink-700",
+        logoText: "KAIBER",
+        freeTier: "가입 시 100 무료 크레딧 제공 (약 10초)",
+        entryPrice: "$15/월 (Explorer 플랜)",
+        priceNum: 15,
+        uiuxScore: 9.4,
+        uiuxEase: "상 (오디오 비트 싱크)",
+        uiLayout: "무한 확장 노드 캔버스 + 오디오 주파수 반응형 타임라인",
+        keyTakeaway: "음악 파일(MP3/WAV)을 업로드하면 드럼 비트나 베이스 드롭 타이밍을 AI가 감지해 모션의 줌(Zoom)과 회전 속도를 자동으로 튕겨주는 '오디오 비트 싱크 오토메이션 UX'가 핵심입니다.",
+        uiuxReview: "뮤지션과 미디어 아티스트를 위한 환상적인 모션 캔버스입니다. 음악의 비트에 맞춰 영상 스타일이 애니메이션, 사이버펑크, 유화, 점토(Claymation) 스타일로 부드럽게 모핑(Morphing)되며, 비트 강도에 따라 카메라 흔들림이 동기화됩니다.",
+        features: [
+          "Audio Reactivity: 오디오 파일의 박자와 주파수에 맞춰 카메라 줌 및 변형 트리거",
+          "Transform: 기존 실사 비디오를 독창적인 애니메이션/카툰 스타일로 전면 변환",
+          "Motion Canvas: 노드 기반으로 아이디어를 이어붙여 장편 비주얼 시퀀스 구성",
+          "다양한 예술적 프리셋(Studio Ghibli, Synthwave, Cyberpunk, Watercolor)",
+          "카메라 무빙 방향(Zoom In/Out, Clockwise, Up/Down) 인터랙티브 설정"
+        ],
+        pros: [
+          "음악 앨범 비주얼라이저, 캔버스 루프, 뮤직비디오 제작에 대체 불가능한 감성",
+          "음악의 박자에 맞춰 자동으로 움직이는 오디오 싱크 정확도 최상",
+          "노드 기반 캔버스 인터페이스를 통해 복잡한 아트 디렉팅 가능",
+          "세계적인 록 밴드와 아티스트들이 공식 뮤직비디오 제작에 활용"
+        ],
+        cons: [
+          "실사 영화 같은 포토리얼리스틱 모션보다는 몽환적인 스타일화(Stylized)에 편중",
+          "초당 크레딧 소모율이 높아 풀 버전 뮤직비디오 제작 시 비용 고려 필요",
+          "세부 객체의 마디 단위 이동 궤적을 브러시로 지정하는 기능은 제한적"
+        ],
+        pricingList: [
+          { plan: "Free Trial", price: "$0", credits: "100 1회성 크레딧", commercial: "✕ 비상업적" },
+          { plan: "Explorer", price: "$15 / 월 ($10 연납)", credits: "월 1,000 크레딧 (약 100초)", commercial: "● 상업적 이용 및 워터마크 제거" },
+          { plan: "Pro", price: "$30 / 월 ($25 연납)", credits: "월 3,333 크레딧 + 1080p/4K", commercial: "● 고해상도 상업 라이선스" },
+          { plan: "Artist", price: "$45 / 월", credits: "월 5,000 크레딧 + 우선 렌더링", commercial: "● 스튜디오 아티스트" }
+        ],
+        specs: {
+          brush: "▲ 스타일 마스크",
+          camera: "● 오디오 반응형 줌/회전/이동",
+          mocap: "✕ 미지원",
+          keyframe: "● 노드 기반 씬 전환",
+          alpha: "✕ 미지원",
+          maxDuration: "수 분 이상 (오디오 길이에 맞춤)",
+          audio: "● 완벽한 비트 감지 및 오디오 리액티브",
+          quality: "최대 4K 지원"
+        },
+        mockupType: "kaiber"
+      },
+      {
+        id: "jitter",
+        rank: 10,
+        name: "Jitter",
+        company: "Jitter SAS (프랑스)",
+        version: "v2.0",
+        category: "ui_vector",
+        categoryLabel: "UI/벡터 모션그래픽",
+        tagline: "Figma 파일을 1초 만에 불러와 감각적인 마이크로 인터랙션과 UI 모션을 제작하는 웹 툴",
+        url: "https://jitter.video",
+        bgGradient: "from-blue-500 to-indigo-600",
+        logoText: "JITTER",
+        freeTier: "무제한 프로젝트 생성 (720p / 워터마크)",
+        entryPrice: "$18/월 (연간 결제 시 $12/월)",
+        priceNum: 18,
+        uiuxScore: 9.8,
+        uiuxEase: "최상 (피그마 사용자 100% 호환)",
+        uiLayout: "Figma형 레이어 패널 + 중앙 아트보드 + 하단 이징 타임라인",
+        keyTakeaway: "UI/UX 디자이너를 공략하려면 Figma 플러그인 원클릭 임포트와 로고/버튼의 마이크로 모션 프리셋, 그리고 '투명 배경 Lottie/GIF/MP4 내보내기'를 갖춘 벡터 에디터를 구축해야 합니다.",
+        uiuxReview: "웹 브라우저의 After Effects이자 피그마의 모션 확장판입니다. 복잡한 키프레임 그래프를 다룰 줄 몰라도 페이드, 바운스, 스케일 등 사전 제작된 모션 프리셋을 클릭 한 번으로 적용할 수 있으며, 개발자를 위한 완벽한 Lottie JSON 코드를 뽑아냅니다.",
+        features: [
+          "Figma 플러그인 원클릭 연동: 레이어, 텍스트, 벡터를 그대로 애니메이션화",
+          "수백 가지의 고품질 UI/UX 인터랙션 및 타이포그래피 모션 프리셋",
+          "투명 배경(Alpha) MP4, ProRes 4444, 투명 GIF, Lottie JSON 내보내기",
+          "완벽한 베지어 이징(Easing Curve: Spring, Bounce, Ease-Out) 커스텀",
+          "브라우저 기반 실시간 멀티플레이어 협업"
+        ],
+        pros: [
+          "UI/UX 디자이너와 앱 기획자에게 현존 모션그래픽 툴 중 가장 직관적이고 쉬움",
+          "웹사이트와 모바일 앱에 즉시 탑재 가능한 가벼운 Lottie 애니메이션 완벽 추출",
+          "After Effects 대비 10배 빠른 모션 프로토타이핑 생산성",
+          "투명 배경 동영상 내보내기가 완벽하여 웹 프론트엔드 삽입에 최고"
+        ],
+        cons: [
+          "실사 비디오 생성이나 3D 시네마틱 액션 제작 도구는 아님 (2D 벡터 모션 특화)",
+          "무료 플랜에서는 720p 해상도와 워터마크가 적용됨",
+          "복잡한 3D 카메라 궤적이나 오디오 반응형 효과는 미지원"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "무제한 프로젝트 (720p 워터마크)", commercial: "✕ 개인용" },
+          { plan: "Pro", price: "$18 / 월 ($12 연납)", credits: "4K 60fps 무제한 내보내기", commercial: "● 100% 상업적 이용 및 워터마크 제거" }
+        ],
+        specs: {
+          brush: "✕ 미지원 (벡터 레이어 기반)",
+          camera: "✕ 미지원 (2D 캔버스)",
+          mocap: "✕ 미지원",
+          keyframe: "● 직관적 스프링/이징 타임라인",
+          alpha: "● Lottie JSON, 투명 GIF, ProRes 4444",
+          maxDuration: "제한 없음 (단편 루프 특화)",
+          audio: "▲ 오디오 트랙 삽입 지원",
+          quality: "최대 4K 60fps 무손실"
+        },
+        mockupType: "jitter"
+      },
+      {
+        id: "lottielab",
+        rank: 11,
+        name: "LottieLab",
+        company: "LottieLab (영국)",
+        version: "AI Studio",
+        category: "ui_vector",
+        categoryLabel: "UI/벡터 모션그래픽",
+        tagline: "텍스트 프롬프트로 인터랙티브 벡터 Lottie 모션을 생성하고 웹에 즉시 배포",
+        url: "https://www.lottielab.com",
+        bgGradient: "from-emerald-500 to-teal-600",
+        logoText: "LOTTIE",
+        freeTier: "무료 플랜 제공 (최대 3개 활성 프로젝트)",
+        entryPrice: "$16/월 (연간 결제 시 $12/월)",
+        priceNum: 16,
+        uiuxScore: 9.5,
+        uiuxEase: "최상 (프롬프트 투 벡터)",
+        uiLayout: "벡터 캔버스 + AI 모션 생성기 + Lottie 웹 플레이어 코드 독",
+        keyTakeaway: "프롬프트로 생성된 모션그래픽을 무거운 비디오 파일이 아니라 수 킬로바이트(KB) 용량의 초경량 벡터 Lottie 코드로 즉시 복사할 수 있는 'Web Ready Code Embed' 기능을 도입하세요.",
+        uiuxReview: "웹과 앱 개발에 필수적인 Lottie 모션 제작을 인공지능과 결합했습니다. '축하하는 폭죽 애니메이션'을 입력하면 벡터 일러스트 생성부터 키프레임 모션까지 한 번에 완료되며, 마우스 호버(Hover) 시 재생되는 인터랙티브 트리거까지 설정할 수 있습니다.",
+        features: [
+          "Text-to-Lottie AI: 자연어로 인터랙티브 벡터 애니메이션 자동 생성",
+          "SVG 및 Figma 벡터 에셋 완벽 가져오기 및 분해 편집",
+          "마우스 호버, 클릭, 스크롤 인터랙션 트리거 내장",
+          "초경량 웹 임베드 코드(React, Vue, iOS, Android SDK) 원클릭 복사",
+          "완벽한 베지어 경로 및 키프레임 타임라인 에디터"
+        ],
+        pros: [
+          "웹 페이지 로딩 속도를 전혀 저하시키지 않는 수십 KB 수준의 초경량 결과물",
+          "개발자에게 개발 코드를 즉시 넘겨줄 수 있어 협업 효율 극대화",
+          "AI 프롬프트 생성 후에도 벡터 패스 음영이나 선을 자유롭게 수정 가능",
+          "모바일 앱 온보딩 및 마이크로 인터랙션 제작에 최적"
+        ],
+        cons: [
+          "실사 3D 영상이나 복잡한 질감의 비디오 모션은 지원하지 않음",
+          "무료 플랜의 프로젝트 개수 제한이 다소 타이트함",
+          "오디오 사운드트랙 합성은 지원하지 않음"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0", credits: "3개 프로젝트", commercial: "✕ 개인용" },
+          { plan: "Pro", price: "$16 / 월 ($12 연납)", credits: "무제한 프로젝트 + AI 생성", commercial: "● 상업적 이용 가능" },
+          { plan: "Team", price: "$32 / 월", credits: "공유 워크스페이스 + SDK", commercial: "● 기업 상업 배포" }
+        ],
+        specs: {
+          brush: "✕ 미지원 (베지어 펜 툴)",
+          camera: "✕ 미지원 (2D 벡터)",
+          mocap: "✕ 미지원",
+          keyframe: "● 정밀 벡터 키프레임",
+          alpha: "● 100% 투명 벡터 Lottie/JSON",
+          maxDuration: "인터랙티브 루프",
+          audio: "✕ 미지원",
+          quality: "무한 해상도 벡터 (SVG)"
+        },
+        mockupType: "lottielab"
+      },
+      {
+        id: "domoai",
+        rank: 12,
+        name: "DomoAI",
+        company: "DomoAI (싱가포르/글로벌)",
+        version: "v3.0",
+        category: "stylize",
+        categoryLabel: "스타일변환/오디오싱크",
+        tagline: "실사 비디오를 완벽한 일본 애니메이션, 3D 픽사 카툰, 코믹스 모션으로 변환",
+        url: "https://domoai.app",
+        bgGradient: "from-orange-500 to-amber-600",
+        logoText: "DOMO",
+        freeTier: "가입 시 15 무료 크레딧",
+        entryPrice: "$9.99/월 (Basic 플랜)",
+        priceNum: 9.99,
+        uiuxScore: 9.3,
+        uiuxEase: "최상 (원클릭 스타일 트랜스퍼)",
+        uiLayout: "비디오 업로더 + 애니메/3D 스타일 선택 그리드 + 프레임 보간기",
+        keyTakeaway: "기존 댄스나 스포츠 영상을 올리면 단 1분 만에 2D 지브리/신카이 마코토 풍 재패니메이션이나 픽사 3D 캐릭터로 바꿔주는 '비디오-투-비디오 스타일 프리셋 셀렉터'를 구축하세요.",
+        uiuxReview: "비디오-투-비디오 스타일 변환 분야에서 깜빡임(Flickering) 없는 독보적인 일관성을 자랑합니다. 틱톡과 릴스에서 실사 댄스 영상을 애니메이션 캐릭터로 바꾸는 크리에이터들에게 가장 사랑받는 도구입니다.",
+        features: [
+          "Video-to-Video: 실사 영상을 일본 애니메이션(Flat Anime, Shinkai), 3D 카툰, 종이접기 스타일로 변환",
+          "Flicker-Free 기술 적용으로 프레임 간 깜빡임 현상 극소화",
+          "Anime-to-Real: 2D 그림을 실사 코스프레 영상으로 역변환",
+          "포즈 및 원본 비디오 움직임의 100% 충실도 보존",
+          "초당 프레임 수(FPS) 조절 및 고화질 업스케일러 내장"
+        ],
+        pros: [
+          "기존 비디오의 인체 움직임과 카메라 무빙을 완벽히 유지하면서 스타일만 교체",
+          "애니메이션 제작사 수준의 높은 채색 및 음영 일관성",
+          "월 $9.99로 진입할 수 있는 합리적인 가격 정책",
+          "버튼 하나로 끝나는 직관적인 초심자용 워크플로우"
+        ],
+        cons: [
+          "완전히 새로운 장면을 텍스트로만 무에서 유로 창작하는 기능은 다소 약함",
+          "긴 비디오 변환 시 크레딧 소모량이 큼",
+          "무료 제공 크레딧이 15 크레딧으로 테스트 분량이 다소 적음"
+        ],
+        pricingList: [
+          { plan: "Free Trial", price: "$0", credits: "15 크레딧", commercial: "✕ 테스트용" },
+          { plan: "Basic", price: "$9.99 / 월", credits: "월 500 크레딧", commercial: "● 상업적 이용 가능" },
+          { plan: "Standard", price: "$24.99 / 월", credits: "월 1,500 크레딧", commercial: "● 워터마크 제거" },
+          { plan: "Pro", price: "$49.99 / 월", credits: "월 3,500 크레딧 + 무제한 완화 모드", commercial: "● 고속 생성" }
+        ],
+        specs: {
+          brush: "✕ 미지원",
+          camera: "● 원본 영상 카메라 100% 추종",
+          mocap: "▲ 원본 비디오 포즈 완벽 보존",
+          keyframe: "▲ 비디오 기반",
+          alpha: "✕ 미지원",
+          maxDuration: "수십 초 단위 확장",
+          audio: "● 원본 오디오 자동 보존 싱크",
+          quality: "1080p Full HD"
+        },
+        mockupType: "domoai"
+      },
+      {
+        id: "deepmotion",
+        rank: 13,
+        name: "DeepMotion (Animate 3D)",
+        company: "DeepMotion Inc. (미국)",
+        version: "v4.0",
+        category: "mocap",
+        categoryLabel: "3D 모캡/캐릭터",
+        tagline: "웹캠과 스마트폰 영상 하나로 전신 바이오메카닉스 3D 모션을 추출하는 AI 기술",
+        url: "https://www.deepmotion.com",
+        bgGradient: "from-blue-700 to-indigo-900",
+        logoText: "DEEP",
+        freeTier: "매달 무료 트래킹 크레딧 리필 (비상업용)",
+        entryPrice: "$15/월 (Starter 플랜)",
+        priceNum: 15,
+        uiuxScore: 9.3,
+        uiuxEase: "상 (3D 뷰어 검토)",
+        uiLayout: "비디오 분석기 + 실시간 3D 스켈레톤 뷰어 + BVH/FBX 익스포터",
+        keyTakeaway: "영상에서 추출된 관절 궤적을 3차원 360도 뷰포트에서 회전하며 검토하고, 발 미끄러짐(Foot Sliding) 현상을 물리적으로 자동 보정해 주는 '물리 클린업 토글'을 도입하세요.",
+        uiuxReview: "게임 개발사, 버튜버(VTuber), 메타버스 크리에이터들의 필수 툴입니다. 복잡한 센서 없이 2D 비디오를 올리면 전신(Full-body), 손가락(Hand Tracking), 얼굴 표정(Face Tracking)을 3차원 골격 좌표계로 변환하여 언리얼, 유니티용 모션 파일로 다운로드합니다.",
+        features: [
+          "Markerless AI Mocap: 싱글 카메라 영상에서 3D 관절 모션 데이터 추출",
+          "전신(Full-body), 손가락 관절(Fingers), 시선 및 페이셜 트래킹 통합",
+          "물리 엔진 기반 Foot Locking 기술로 발 미끄러짐 현상 완벽 제거",
+          "FBX, BVH, GLB 포맷 내보내기 및 Rotoscope 포즈 오버레이 지원",
+          "VRM 아바타 파일 직접 업로드하여 실시간 댄스 모션 검토"
+        ],
+        pros: [
+          "모션 캡처 수트(수천만 원 상당)를 완전히 대체하는 놀라운 정확도와 경제성",
+          "언리얼 엔진, 유니티, 블렌더에 즉시 임포트 가능한 표준 FBX 파일 제공",
+          "물리 법칙을 고려한 관절 회전 제한으로 뼈가 꺾이는 에러 방지",
+          "매달 무료 크레딧이 갱신되어 지속적인 프로토타이핑 가능"
+        ],
+        cons: [
+          "최종 결과물이 완성된 비디오가 아니라 3D 모션 데이터(스켈레톤) 중심",
+          "카메라 앵글이 지나치게 기울어지거나 인물이 심하게 겹치면 인식률 저하",
+          "3D 그래픽스 소프트웨어에 대한 기본 지식이 요구됨"
+        ],
+        pricingList: [
+          { plan: "Freemium", price: "$0 / 월", credits: "월 60 애니메이션 크레딧", commercial: "✕ 비상업적" },
+          { plan: "Starter", price: "$15 / 월 ($9 연납)", credits: "월 200 크레딧 + 상업용 라이선스", commercial: "● 게임/메타버스 상업용" },
+          { plan: "Innovator", price: "$42 / 월 ($25 연납)", credits: "월 600 크레딧 + 물리 최적화", commercial: "● 스튜디오 상업용" }
+        ],
+        specs: {
+          brush: "✕ 미지원",
+          camera: "● 3D 뷰포트 자유 시점 회전",
+          mocap: "● 풀바디 + 손가락 + 페이셜 3D 모캡",
+          keyframe: "● 3D 키프레임 데이터 추출",
+          alpha: "● 3D 캐릭터 렌더링 지원",
+          maxDuration: "수 분 분량 영상 분석",
+          audio: "✕ 모션 데이터 전용",
+          quality: "무손실 3D 모션 데이터 (FBX)"
+        },
+        mockupType: "deepmotion"
+      },
+      {
+        id: "plask",
+        rank: 14,
+        name: "Plask",
+        company: "Plask Inc. (한국/글로벌)",
+        version: "Plask Motion 2.0",
+        category: "mocap",
+        categoryLabel: "3D 모캡/캐릭터",
+        tagline: "웹 브라우저에서 바로 동작하는 AI 모션 캡처 및 간이 3D 키프레임 리깅 에디터",
+        url: "https://plask.ai",
+        bgGradient: "from-sky-600 to-indigo-700",
+        logoText: "PLASK",
+        freeTier: "일정 분량 무료 모션 추출 제공",
+        entryPrice: "$28/월 (연간 결제 시 $20/월)",
+        priceNum: 28,
+        uiuxScore: 9.4,
+        uiuxEase: "상 (웹 기반 3D 스튜디오)",
+        uiLayout: "3D 뷰포트 + 타임라인 포즈 키프레이머 + 비디오 임포터",
+        keyTakeaway: "AI가 추출한 모션 캡처 데이터에서 튀는 특정 프레임의 관절(어깨, 무릎)을 마우스로 잡고 직접 교정할 수 있는 '웹 3D 키프레임 포즈 에디터'를 벤치마킹하세요.",
+        uiuxReview: "국내 기술 스타트업이 개발하여 글로벌 시장에서 돌풍을 일으킨 웹 기반 3D 애니메이션 스튜디오입니다. 비디오를 올리면 수 초 만에 관절을 추출하고, 웹 브라우저 안에서 타임라인을 보며 관절 각도를 손수 수정(Clean-up)할 수 있는 완벽한 에디터를 제공합니다.",
+        features: [
+          "스마트폰/웹캠 비디오에서 실시간 전신 3D 모션 캡처",
+          "브라우저 기반 3D 뷰포트와 도프시트(Dope Sheet) 키프레임 타임라인",
+          "특정 관절만 선택하여 수동으로 회전 및 위치를 다듬는 클린업 도구",
+          "다양한 기본 3D 캐릭터 프리셋 및 커스텀 모델(GLB, FBX) 로드",
+          "애니메이션 리타게팅 및 블렌딩 지원"
+        ],
+        pros: [
+          "별도의 무거운 3D 소프트웨어 설치 없이 크롬 브라우저에서 즉시 구동",
+          "AI 추출 모션을 그대로 쓰지 않고 사용자가 디테일하게 손볼 수 있는 높은 자유도",
+          "직관적이고 세련된 다크 테마 UI와 부드러운 3D 뷰포트 반응성",
+          "애니메이터들의 작업 시간을 수직 절감시키는 프로페셔널 도구"
+        ],
+        cons: [
+          "모션 캡처 전용이라 2D 비디오 생성 기능은 포함되어 있지 않음",
+          "고해상도 3D 모델을 웹에 올릴 때 네트워크 상태에 따라 로딩 시간 소요",
+          "입문 요금제가 타 툴에 비해 다소 높게 책정됨"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0", credits: "매일 무료 추출 크레딧", commercial: "✕ 비상업적" },
+          { plan: "Pro", price: "$28 / 월 ($20 연납)", credits: "무제한 모션 추출 및 클린업", commercial: "● 상업적 이용 가능" }
+        ],
+        specs: {
+          brush: "✕ 미지원",
+          camera: "● 자유 3D 뷰포트",
+          mocap: "● AI 3D 전신 모션 캡처",
+          keyframe: "● 브라우저 도프시트 키프레임 에디터",
+          alpha: "● 3D 모델 투명 렌더링",
+          maxDuration: "클립 단위",
+          audio: "✕ 모션 전용",
+          quality: "3D FBX / GLB / BVH"
+        },
+        mockupType: "plask"
+      },
+      {
+        id: "minimax",
+        rank: 15,
+        name: "Hailuo AI (Minimax)",
+        company: "MiniMax (중국/글로벌)",
+        version: "Video-01 Director",
+        category: "generative",
+        categoryLabel: "생성형 비디오/시네마틱",
+        tagline: "전례 없는 극사실적 인물 피부 질감과 자연스러운 중력·카메라 액션 모션",
+        url: "https://hailuoai.video",
+        bgGradient: "from-blue-600 to-indigo-800",
+        logoText: "MINI",
+        freeTier: "무료 크레딧 제공 (고품질 비디오 생성)",
+        entryPrice: "$10/월 (Standard 플랜)",
+        priceNum: 10,
+        uiuxScore: 9.6,
+        uiuxEase: "최상 (원클릭 디렉터)",
+        uiLayout: "미니멀 프롬프트 박스 + 카메라 무빙 태그 칩 + 고화질 뷰어",
+        keyTakeaway: "프롬프트 입력창 아래에 [Dolly Zoom], [Pan Right], [Slow Motion], [FPV Drone] 등의 태그를 원클릭 칩으로 배치하여 텍스트 작성의 피로도를 낮추는 UX를 적용하세요.",
+        uiuxReview: "출시 직후 Runway와 Luma를 위협할 정도로 폭발적인 인기를 끌고 있는 차세대 비디오 엔진입니다. 사람의 피부 솜털과 눈동자의 깜빡임, 옷자락이 바람에 날리는 모션이 인공지능 티가 나지 않을 만큼 극도로 자연스럽습니다.",
+        features: [
+          "Video-01 디렉터 아키텍처 기반의 초현실적 6초 비디오 생성",
+          "완벽한 물리적 관성과 사람의 자연스러운 손동작, 표정 변화 구현",
+          "Text-to-Video 및 Image-to-Video 모션 합성 지원",
+          "원클릭 시네마틱 카메라 태그(Drone Shot, Tracking Shot, Close-Up) 제공",
+          "720p 및 고화질 1080p 업스케일링 렌더러"
+        ],
+        pros: [
+          "인물의 얼굴과 손가락이 뭉개지지 않고 실사 영화 같은 압도적 품질",
+          "복잡한 카메라 기즈모 없이도 프롬프트 지시를 칼같이 수행하는 높은 이해력",
+          "가성비 뛰어난 크레딧 정책과 빠른 생성 대기열",
+          "자연스러운 인물 표정 연기와 미세한 모션그래픽 비주얼"
+        ],
+        cons: [
+          "Runway 스타일의 세부 마우스 브러시 제어 기능은 아직 준비 중",
+          "생성 단위가 기본 6초로 고정되어 있어 더 긴 호흡은 이어붙이기 필요",
+          "글로벌 서버 부하 시 일시적으로 대기 시간이 늘어날 수 있음"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0", credits: "무료 체험 크레딧", commercial: "✕ 테스트용" },
+          { plan: "Standard", price: "$10 / 월", credits: "월간 비디오 크레딧", commercial: "● 상업적 이용 가능" },
+          { plan: "Pro", price: "$30 / 월", credits: "대용량 고속 생성", commercial: "● 우선 렌더링" }
+        ],
+        specs: {
+          brush: "▲ 프롬프트 기반",
+          camera: "● 시네마틱 카메라 태그 지원",
+          mocap: "✕ 미지원",
+          keyframe: "▲ 이미지 기반",
+          alpha: "✕ 미지원",
+          maxDuration: "6초",
+          audio: "✕ 비디오 전용",
+          quality: "1080p Full HD"
+        },
+        mockupType: "minimax"
+      },
+      {
+        id: "vidu",
+        rank: 16,
+        name: "Vidu AI",
+        company: "Shengshu Technology & Tsinghua Univ.",
+        version: "Vidu 1.5",
+        category: "generative",
+        categoryLabel: "생성형 비디오/시네마틱",
+        tagline: "초당 프레임 일관성과 역동적인 다이내믹 카메라 샷, 초고속 렌더링 엔진",
+        url: "https://www.vidu.studio",
+        bgGradient: "from-rose-500 to-orange-500",
+        logoText: "VIDU",
+        freeTier: "매달 80 무료 크레딧 리필",
+        entryPrice: "$9.99/월 (Starter 플랜)",
+        priceNum: 9.99,
+        uiuxScore: 9.4,
+        uiuxEase: "상 (고속 제너레이터)",
+        uiLayout: "간결한 생성 인터페이스 + 비디오 스타일 프리셋",
+        keyTakeaway: "비디오 생성에 걸리는 시간을 20초 이내로 단축시킨 '초고속 터보 렌더링 게이지'와 애니메이션/실사 원클릭 스타일 스위칭 UI를 참고하세요.",
+        uiuxReview: "중국 칭화대 연구진과 성슈 테크놀로지가 개발한 글로벌 탑클래스 비디오 AI입니다. 특히 격투 액션, 자동차 추격전, 회전하는 카메라 등 고난도 모션에서 피사체가 찢어지지 않는 높은 안정성을 보여줍니다.",
+        features: [
+          "Dynamic Action Engine: 빠른 액션 씬과 회전 모션에서도 피사체 형태 유지",
+          "Text-to-Video & Image-to-Video 4초/8초 렌더링",
+          "다양한 시네마틱 스타일 템플릿 내장",
+          "평균 30초 내외의 빠른 생성 속도",
+          "캐릭터 일관성 유지 및 얼굴 디테일 보존"
+        ],
+        pros: [
+          "빠른 템포의 액션 모션그래픽 씬에서 흐려짐이나 아티팩트가 적음",
+          "매달 무료 크레딧이 리필되어 크리에이터들의 만족도 높음",
+          "초보자가 쓰기 쉬운 직관적인 원터치 인터페이스",
+          "경쟁력 있는 월 $9.99 시작 가격"
+        ],
+        cons: [
+          "세부 영역 브러시 툴이나 타임라인 키프레이밍 기능 부재",
+          "오디오 효과음 자동 싱크 기능은 아직 미지원",
+          "장편 시퀀스 연속 이어붙이기 기능의 편의성은 보완 필요"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "월 80 크레딧", commercial: "✕ 비상업적" },
+          { plan: "Starter", price: "$9.99 / 월", credits: "월 400 크레딧 + 워터마크 제거", commercial: "● 상업적 이용 가능" },
+          { plan: "Standard", price: "$24.99 / 월", credits: "월 1,200 크레딧", commercial: "● 고속 렌더링" }
+        ],
+        specs: {
+          brush: "✕ 미지원",
+          camera: "▲ 프롬프트 태그 제어",
+          mocap: "✕ 미지원",
+          keyframe: "▲ 시작 이미지 기반",
+          alpha: "✕ 미지원",
+          maxDuration: "8초",
+          audio: "✕ 비디오 전용",
+          quality: "1080p Full HD"
+        },
+        mockupType: "vidu"
+      },
+      {
+        id: "pixverse",
+        rank: 17,
+        name: "PixVerse",
+        company: "PixVerse AI",
+        version: "v3.0",
+        category: "generative",
+        categoryLabel: "생성형 비디오/시네마틱",
+        tagline: "4K 초고화질 출력, 다각도 멀티 카메라 및 모션 브러시가 무료로 탑재된 툴",
+        url: "https://pixverse.ai",
+        bgGradient: "from-purple-600 to-indigo-600",
+        logoText: "PIX",
+        freeTier: "매일 무료 크레딧 제공",
+        entryPrice: "$10/월 (Basic 플랜)",
+        priceNum: 10,
+        uiuxScore: 9.5,
+        uiuxEase: "상 (모션 브러시 & 4K)",
+        uiLayout: "모션 브러시 캔버스 + 카메라 콘트롤러 + 4K 업스케일러",
+        keyTakeaway: "무료 사용자에게도 모션 브러시와 4K 업스케일링 기능을 개방하여 압도적인 유저 트래픽을 모으는 '바이럴 기능 전면 배치 전략'을 벤치마킹하세요.",
+        uiuxReview: "Runway의 핵심 기능인 모션 브러시와 카메라 컨트롤을 매우 가볍고 직관적인 UI로 구현해 냈습니다. 특히 클릭 한 번으로 생성된 비디오를 4K 해상도로 업스케일링해 주는 원클릭 화질 개선 도구가 디자이너들에게 인기입니다.",
+        features: [
+          "Motion Brush: 특정 영역을 선택해 모션 강도와 방향 지정",
+          "Camera Movement: 줌, 팬, 틸트, 롤의 4방향 카메라 제어",
+          "First & Last Frame 모션 보간 지원",
+          "원클릭 4K AI 비디오 업스케일링",
+          "다양한 아트 스타일(Anime, Realistic, 3D Animation)"
+        ],
+        pros: [
+          "합리적인 가격에 4K 고해상도 모션 비디오 추출 가능",
+          "모션 브러시와 키프레임 보간 기능이 모두 내장된 올인원 환경",
+          "디스코드와 웹 플랫폼 모두에서 편리하게 접근 가능",
+          "매일 제공되는 무료 크레딧으로 충분한 테스트 가능"
+        ],
+        cons: [
+          "복잡한 유체 역학이나 인체의 미세한 손가락 동작에서는 간헐적 떨림 존재",
+          "오디오 립싱크나 사운드 생성 기능은 별도 툴 연계 필요",
+          "서버 트래픽에 따라 4K 렌더링에 다소 시간 소요"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0", credits: "매일 무료 크레딧", commercial: "✕ 비상업적" },
+          { plan: "Basic", price: "$10 / 월", credits: "월 1,000 크레딧 + 4K", commercial: "● 상업적 이용 가능" },
+          { plan: "Pro", price: "$30 / 월", credits: "월 3,000 크레딧 + 무제한 완화 모드", commercial: "● 최우선 큐" }
+        ],
+        specs: {
+          brush: "● 모션 브러시 지원",
+          camera: "● 카메라 이동 슬라이더",
+          mocap: "✕ 미지원",
+          keyframe: "● First & Last Frame",
+          alpha: "✕ 미지원",
+          maxDuration: "5~8초",
+          audio: "✕ 비디오 전용",
+          quality: "최대 4K 초고화질"
+        },
+        mockupType: "pixverse"
+      },
+      {
+        id: "haiper",
+        rank: 18,
+        name: "Haiper AI",
+        company: "Haiper (영국 - DeepMind 출신 팀)",
+        version: "Haiper 2.0",
+        category: "generative",
+        categoryLabel: "생성형 비디오/시네마틱",
+        tagline: "비디오 모션 리페인팅, 프레임 확장, 스피드 벡터 컨트롤의 기술 집약체",
+        url: "https://haiper.ai",
+        bgGradient: "from-teal-500 to-cyan-600",
+        logoText: "HAIPER",
+        freeTier: "매일 무료 크레딧 제공",
+        entryPrice: "$9.99/월 (Explorer 플랜)",
+        priceNum: 9.99,
+        uiuxScore: 9.3,
+        uiuxEase: "상 (비디오 리페인트)",
+        uiLayout: "비디오 인페인팅 캔버스 + 모션 스피드 다이얼",
+        keyTakeaway: "이미 만들어진 비디오의 특정 부분만 브러시로 칠해 색상이나 객체를 실시간 교체하는 'Video Repaint 브러시 UI'를 구축하세요.",
+        uiuxReview: "구글 딥마인드와 틱톡 출신 연구진이 창업한 기업으로, 정밀한 비디오 인페인팅과 모션 리페인팅 기능에서 탁월한 면모를 보입니다. 기존 영상에서 움직이는 객체의 색을 바꾸거나 새로운 모션을 주입하는 기술력이 돋보입니다.",
+        features: [
+          "Video Repainting: 기존 비디오 속 피사체의 모션과 텍스처를 덧칠하듯 수정",
+          "모션 스피드 조절 다이얼 (슬로우 모션 및 패스트 모션)",
+          "Animate Any Image: 2D 이미지의 특정 사물을 살아 움직이게 변환",
+          "고해상도 4초 및 8초 비디오 렌더링",
+          "카메라 무빙 및 텍스트 프롬프트 가이드"
+        ],
+        pros: [
+          "비디오 수정(Repainting) 능력이 탁월하여 후반 편집 작업에 유용",
+          "인터페이스가 극도로 간결하고 깔끔하여 진입 장벽 없음",
+          "자연스러운 카메라 패닝과 피사체 원근감 구현",
+          "매일 갱신되는 무료 크레딧으로 충분한 프로토타이핑"
+        ],
+        cons: [
+          "Runway에 비해 멀티 레이어 모션 브러시의 세부 축(X/Y/Z) 제어는 다소 단순",
+          "오디오 사운드트랙 기능 미지원",
+          "장편 영상보다는 4~8초 단위 짧은 클립 모션 중심"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0", credits: "매일 무료 크레딧", commercial: "✕ 비상업적" },
+          { plan: "Explorer", price: "$9.99 / 월 ($8 연납)", credits: "월 600 크레딧 + 워터마크 제거", commercial: "● 상업적 이용 가능" },
+          { plan: "Pro", price: "$24.99 / 월", credits: "월 1,800 크레딧 + 무제한 완화", commercial: "● 전문 크리에이터" }
+        ],
+        specs: {
+          brush: "● 비디오 리페인팅 브러시",
+          camera: "● 카메라 앵글 제어",
+          mocap: "✕ 미지원",
+          keyframe: "▲ 이미지 기반",
+          alpha: "✕ 미지원",
+          maxDuration: "8초",
+          audio: "✕ 비디오 전용",
+          quality: "1080p HD"
+        },
+        mockupType: "haiper"
+      },
+      {
+        id: "capcut_ai",
+        rank: 19,
+        name: "CapCut AI",
+        company: "ByteDance (틱톡 모회사)",
+        version: "Desktop Pro AI",
+        category: "ui_vector",
+        categoryLabel: "영상 편집/모션 트래킹",
+        tagline: "원클릭 AI 모션 트래킹, 자동 자막, 키프레임 애니메이션의 대중화",
+        url: "https://www.capcut.com",
+        bgGradient: "from-slate-900 to-indigo-950",
+        logoText: "CAPCUT",
+        freeTier: "대부분의 기본 편집 기능 무료 (일부 AI 기능 Pro)",
+        entryPrice: "$9.99/월 (CapCut Pro)",
+        priceNum: 9.99,
+        uiuxScore: 9.7,
+        uiuxEase: "최상 (전 세계 1위 대중성)",
+        uiLayout: "멀티트랙 타임라인 + 원클릭 AI 모션 트래킹 버튼 + 텍스트 템플릿",
+        keyTakeaway: "모션그래픽 디자이너뿐 아니라 일반인도 단 1초 만에 텍스트나 스티커를 움직이는 피사체에 달라붙게 만드는 '원클릭 AI 모션 트래킹' 버튼을 타임라인 위에 노출하세요.",
+        uiuxReview: "글로벌 숏폼 영상 편집의 표준 도구입니다. 복잡한 트래킹 마커 없이도 클릭 한 번으로 날아가는 공이나 사람의 얼굴을 AI가 인식해 텍스트와 모션그래픽을 실시간으로 추적·부착합니다.",
+        features: [
+          "AI Motion Tracking: 피사체 원클릭 인식 후 텍스트/스티커/효과 자동 추종",
+          "AI 모션 텍스트 템플릿 및 자동 애니메이션 타이포그래피",
+          "스마트 배경 제거(Auto Cutout): 크로마키 없이 인물 누끼 따기",
+          "키프레임 애니메이션: 위치, 스케일, 회전, 투명도 베지어 곡선 제어",
+          "AI 영상 생성 및 음성 텍스트 변환(Auto Captions)"
+        ],
+        pros: [
+          "전 세계에서 가장 친숙한 타임라인 인터페이스로 누구나 3분 만에 마스터",
+          "모션 트래킹 기능의 인식률과 추종 속도가 전문가용 툴 못지않게 정밀",
+          "모바일 앱, 웹, 데스크톱 PC 전 플랫폼 완벽 동기화",
+          "수만 종의 세련된 모션그래픽 타이포 및 스티커 무료 제공"
+        ],
+        cons: [
+          "순수한 3D 시네마틱 비디오를 무에서 유로 생성하는 코어 엔진은 Runway 대비 경량",
+          "최근 Pro 유료 기능 범위가 점차 확대되는 추세",
+          "전문 방송용 무손실 4K 10bit ProRes 내보내기는 제한적"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0", credits: "기본 편집 및 트래킹 무료", commercial: "● 개인/상업 가능" },
+          { plan: "Pro Monthly", price: "$9.99 / 월 ($74.99/년)", credits: "고급 AI 모션 기능 전체 언락", commercial: "● 4K 60fps 내보내기" }
+        ],
+        specs: {
+          brush: "● AI 오토 누끼 브러시",
+          camera: "▲ 키프레임 줌/팬 제어",
+          mocap: "✕ 미지원 (2D 트래킹)",
+          keyframe: "● 멀티트랙 베지어 키프레임",
+          alpha: "● 투명 배경 GIF/PNG 지원",
+          maxDuration: "무제한",
+          audio: "● 오디오 비트 감지 및 자동 싱크",
+          quality: "최대 4K 60fps"
+        },
+        mockupType: "capcut_ai"
+      },
+      {
+        id: "leonardo_motion",
+        rank: 20,
+        name: "Leonardo AI (Motion)",
+        company: "Leonardo Interactive (Canva 인수)",
+        version: "Motion / Gen-2",
+        category: "generative",
+        categoryLabel: "생성형 비디오/시네마틱",
+        tagline: "이미지 디자인의 최강자, 모션 강도(Motion Strength) 슬라이더로 완성하는 영상화",
+        url: "https://leonardo.ai",
+        bgGradient: "from-amber-600 to-purple-700",
+        logoText: "LEON",
+        freeTier: "매일 150 토큰 무료 리필",
+        entryPrice: "$12/월 (Apprentice 플랜)",
+        priceNum: 12,
+        uiuxScore: 9.5,
+        uiuxEase: "최상 (모션 강도 슬라이더)",
+        uiLayout: "갤러리 뷰 + 이미지 생성기 + 원클릭 Generate Motion 슬라이더",
+        keyTakeaway: "기존에 생성한 고화질 2D 이미지를 클릭 한 번으로 모션그래픽으로 전환시키는 'Motion Strength 슬라이더(1~10)'와 캔버스 인페인팅 연동 UX를 벤치마킹하세요.",
+        uiuxReview: "세계적인 2D 생성 AI 플랫폼 Leonardo에 모션 엔진이 완벽히 통합되었습니다. 마음에 드는 일러스트를 뽑은 즉시 [Generate Motion] 버튼을 눌러 카메라 무빙과 피사체의 움직임을 1부터 10까지 강도로 지정하여 루프 영상으로 렌더링합니다.",
+        features: [
+          "Motion Strength Slider (1~10): 미세한 숨결부터 격렬한 액션까지 강도 지정",
+          "Canvas Editor: 이미지의 특정 영역을 확장하거나 마스킹하여 모션 부여",
+          "Canva 에코시스템과의 완벽한 디자인 연동",
+          "매일 150 무료 토큰 리필 정책",
+          "다양한 파인튜닝 모델(PhotoReal, Anime Pastel, 3D Animation) 지원"
+        ],
+        pros: [
+          "이미지 생성 퀄리티가 워낙 뛰어나 모션 결과물의 디테일과 색감이 매우 뛰어남",
+          "슬라이더 하나로 모션의 다이내믹함을 조절할 수 있어 초보자에게 최고",
+          "캔바(Canva) 인수 후 그래픽 디자인 툴킷과의 결합력 극대화",
+          "매일 충전되는 넉넉한 무료 토큰"
+        ],
+        cons: [
+          "Runway와 같은 세부 X/Y/Z 카메라 궤적 직접 드로잉 기능은 없음",
+          "기본 생성 길이가 3~4초 루프 형태로 짧은 편",
+          "복잡한 스토리라인이나 대화형 씬을 연출하기에는 한계 존재"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "매일 150 토큰 리필", commercial: "✕ 개인용" },
+          { plan: "Apprentice", price: "$12 / 월 ($10 연납)", credits: "월 8,500 토큰", commercial: "● 상업적 이용 가능" },
+          { plan: "Artisan", price: "$28 / 월 ($24 연납)", credits: "월 25,000 토큰 + 고속 생성", commercial: "● 무제한 완화 생성" }
+        ],
+        specs: {
+          brush: "▲ 캔버스 인페인팅 마스크",
+          camera: "▲ 모션 강도 연동 카메라",
+          mocap: "✕ 미지원",
+          keyframe: "▲ 이미지 기반",
+          alpha: "✕ 미지원",
+          maxDuration: "4초 (루프 비디오 특화)",
+          audio: "✕ 비디오 전용",
+          quality: "1080p Full HD"
+        },
+        mockupType: "leonardo_motion"
+      }
+    ];
+
+    // ==========================================
+    // 앱별 고해상도 시뮬레이터 목업 UI 템플릿
+    // ==========================================
+    function getMockupHtml(type) {
+      switch(type) {
+        case 'runway':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">runwayml.com/gen3 (Studio Workspace)</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-400 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-violet-900/60 text-violet-300 font-bold">Multi-Motion Brush Active</span>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-12 min-h-[320px] text-xs">
+              <!-- 좌측 제어 패널 -->
+              <div class="col-span-12 md:col-span-4 p-4 border-r border-slate-800 bg-slate-900/90 space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                  <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                    <i data-lucide="brush" class="w-3.5 h-3.5 text-violet-400"></i>
+                    Motion Brush Layers
+                  </span>
+                  <span class="text-[10px] text-slate-500 font-mono">5 Layers Max</span>
+                </div>
+
+                <!-- 브러시 레이어 목록 -->
+                <div class="space-y-2">
+                  <div class="p-2 rounded-lg bg-violet-950/40 border border-violet-500/60 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-pink-500"></span>
+                      <span class="text-[11px] text-white font-bold">Brush 1: Sports Car</span>
+                    </div>
+                    <span class="text-[10px] text-pink-400 font-mono">X: +6.5 | Y: 0.0</span>
+                  </div>
+
+                  <div class="p-2 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+                      <span class="text-[11px] text-slate-300">Brush 2: Background Smoke</span>
+                    </div>
+                    <span class="text-[10px] text-cyan-400 font-mono">Z: +4.0 (Proximity)</span>
+                  </div>
+                </div>
+
+                <!-- 3D 카메라 컨트롤러 -->
+                <div class="space-y-1.5 pt-2 border-t border-slate-800">
+                  <label class="text-[10px] text-slate-400 font-bold block">CAMERA CONTROL (6-DoF)</label>
+                  <div class="grid grid-cols-3 gap-1 text-[10px] text-center">
+                    <span class="p-1 rounded bg-slate-800 text-slate-300">Pan Right +3</span>
+                    <span class="p-1 rounded bg-violet-600 text-white font-bold">Tilt Up +5</span>
+                    <span class="p-1 rounded bg-slate-800 text-slate-300">Zoom In +7</span>
+                  </div>
+                </div>
+
+                <button class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 font-bold text-white shadow-md shadow-violet-500/30 flex items-center justify-center gap-2">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Generate Motion (10s)</span>
+                </button>
+              </div>
+
+              <!-- 우측 뷰포트 & 타임라인 -->
+              <div class="col-span-12 md:col-span-8 p-4 bg-slate-950 flex flex-col justify-between space-y-3">
+                <!-- 캔버스 시뮬레이터 -->
+                <div class="relative w-full h-44 rounded-xl bg-gradient-to-tr from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden">
+                  <!-- 브러시 마스크 시뮬레이션 -->
+                  <div class="absolute w-36 h-20 rounded-2xl bg-pink-500/20 border-2 border-dashed border-pink-400 flex items-center justify-center motion-indicator">
+                    <span class="text-[10px] font-bold text-pink-300 bg-slate-950/80 px-2 py-0.5 rounded">Object Motion Vector →</span>
+                  </div>
+                  <div class="absolute right-4 top-4 w-24 h-16 rounded-full bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center">
+                    <span class="text-[9px] text-cyan-300">Smoke Dispersion</span>
+                  </div>
+                  <div class="absolute bottom-2 left-2 text-[10px] text-slate-400 font-mono bg-slate-900/80 px-2 py-0.5 rounded">
+                    Viewport: 1920x1080 • Act-One Tracking Ready
+                  </div>
+                </div>
+
+                <!-- 하단 타임라인 시퀀서 -->
+                <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <button class="w-8 h-8 rounded-full bg-violet-600 text-white flex items-center justify-center">
+                      <i data-lucide="play" class="w-3.5 h-3.5 ml-0.5"></i>
+                    </button>
+                    <div>
+                      <div class="text-[11px] font-bold text-white">Gen3_Cinematic_Chase_01</div>
+                      <div class="text-[9px] text-violet-400 font-mono">00:04:12 / 00:10:00 (60fps)</div>
+                    </div>
+                  </div>
+
+                  <div class="flex-1 max-w-xs flex items-center gap-1 h-3 bg-slate-950 rounded-full px-1 border border-slate-800">
+                    <div class="h-1.5 w-1/2 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full"></div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 text-slate-400">
+                    <button class="px-2 py-1 rounded bg-slate-800 hover:text-white text-[10px] font-bold">ProRes Export</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'luma':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">lumalabs.ai/dream-machine (Ray 2 Interpolation)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-cyan-900/50 text-cyan-300 text-[10px] font-bold">First & Last Frame Mode</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-4 text-xs min-h-[320px]">
+              <!-- 키프레임 슬롯 (First Frame & Last Frame) -->
+              <div class="grid grid-cols-12 gap-3 items-center">
+                <div class="col-span-5 p-3 rounded-xl bg-slate-950 border border-cyan-500/50 text-center space-y-2">
+                  <span class="text-[10px] font-bold text-cyan-400 block uppercase">Start Frame (초기 샷)</span>
+                  <div class="h-24 rounded-lg bg-slate-800 flex flex-col items-center justify-center text-slate-400">
+                    <i data-lucide="image" class="w-6 h-6 mb-1 text-cyan-400"></i>
+                    <span class="text-[10px]">Neon City Street (Dusk)</span>
+                  </div>
+                </div>
+
+                <div class="col-span-2 flex flex-col items-center justify-center gap-1 text-cyan-400">
+                  <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                  <span class="text-[9px] font-mono font-bold">AI Motion Interpolation</span>
+                </div>
+
+                <div class="col-span-5 p-3 rounded-xl bg-slate-950 border border-cyan-500/50 text-center space-y-2">
+                  <span class="text-[10px] font-bold text-cyan-400 block uppercase">End Frame (종료 샷)</span>
+                  <div class="h-24 rounded-lg bg-slate-800 flex flex-col items-center justify-center text-slate-400">
+                    <i data-lucide="image" class="w-6 h-6 mb-1 text-indigo-400"></i>
+                    <span class="text-[10px]">Cyberpunk Alley (Night)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 카메라 모션 프리셋 다이얼 -->
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <span class="text-[10px] font-bold text-slate-400 block">CAMERA MOTION PRESETS (원클릭 궤적)</span>
+                <div class="grid grid-cols-4 gap-2 text-center text-[11px]">
+                  <span class="p-2 rounded-lg bg-cyan-600 text-white font-bold">Orbit Left</span>
+                  <span class="p-2 rounded-lg bg-slate-800 text-slate-300">Crane Up</span>
+                  <span class="p-2 rounded-lg bg-slate-800 text-slate-300">Dolly Forward</span>
+                  <span class="p-2 rounded-lg bg-slate-800 text-slate-300">Fast Zoom</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'kling':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">klingai.com/editor (v1.5 High-Kinematics Engine)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-amber-900/50 text-amber-300 text-[10px] font-bold">10s Single-Shot Mode</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-4 text-xs min-h-[320px]">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-white flex items-center gap-1.5">
+                    <i data-lucide="vector" class="w-3.5 h-3.5 text-amber-400"></i>
+                    Motion Path Trajectory Editor
+                  </span>
+                  <span class="text-[10px] text-amber-400 font-mono">Trajectory: Curved Spline</span>
+                </div>
+
+                <div class="relative w-full h-36 bg-gradient-to-r from-slate-900 via-amber-950/20 to-slate-900 rounded-lg flex items-center justify-center border border-slate-800">
+                  <div class="absolute w-3/4 h-20 border-b-2 border-dashed border-amber-400/80 rounded-full flex items-center justify-between px-4">
+                    <span class="w-3 h-3 rounded-full bg-amber-400 shadow-md"></span>
+                    <span class="text-[10px] text-amber-300 font-bold bg-slate-950 px-2 py-0.5 rounded">Kinematic Velocity: 8.5 m/s</span>
+                    <span class="w-3 h-3 rounded-full bg-rose-500 shadow-md"></span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span class="text-slate-400 text-[10px]">신체 관절 및 중력 일관성:</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-bold text-[10px]">Physics Verified (1080p Pro)</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'pika':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">pika.art/create (Pikaffects Simulator)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-pink-900/50 text-pink-300 text-[10px] font-bold">Sound Sync On</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-4 text-xs min-h-[320px]">
+              <div class="text-center space-y-1">
+                <h4 class="font-bold text-white text-sm">Pikaffects Physics Simulation Suite</h4>
+                <p class="text-[11px] text-slate-400">클릭 한 번으로 원하는 피직스 모션과 효과음을 합성하세요</p>
+              </div>
+
+              <!-- 피직스 프리셋 칩 -->
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center text-xs">
+                <div class="p-3 rounded-xl bg-pink-600/30 border-2 border-pink-500 text-white shadow-lg cursor-pointer">
+                  <span class="text-base block mb-0.5">🫠</span>
+                  <span class="font-bold text-[11px]">Melt</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white cursor-pointer">
+                  <span class="text-base block mb-0.5">🎈</span>
+                  <span class="font-bold text-[11px]">Inflate</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white cursor-pointer">
+                  <span class="text-base block mb-0.5">💥</span>
+                  <span class="font-bold text-[11px]">Explode</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white cursor-pointer">
+                  <span class="text-base block mb-0.5">🍰</span>
+                  <span class="font-bold text-[11px]">Cake-ify</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white cursor-pointer">
+                  <span class="text-base block mb-0.5">🔨</span>
+                  <span class="font-bold text-[11px]">Crush</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <span class="text-[11px] text-slate-400">Lip-sync 대사 오디오 & 사운드 이펙트:</span>
+                <span class="text-[10px] font-bold text-pink-400 bg-pink-950/60 px-2 py-1 rounded">SFX Auto-Generated</span>
+              </div>
+            </div>
+          `;
+
+        case 'jitter':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">jitter.video/studio (UI/UX Motion Engine)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-blue-900/50 text-blue-300 text-[10px] font-bold">Figma Sync Active</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-3 text-xs min-h-[320px]">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800 pb-2">
+                <span class="font-bold text-white">Project: Checkout_Modal_Interaction</span>
+                <span class="text-blue-400">Lottie JSON • 60fps • Alpha Enabled</span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-3 h-36">
+                <!-- 레이어 트리 -->
+                <div class="col-span-4 bg-slate-950 p-2.5 rounded-xl border border-slate-800 space-y-1.5 text-[10px]">
+                  <span class="text-slate-500 block font-bold">LAYERS</span>
+                  <div class="p-1 rounded bg-blue-600/30 text-blue-300 font-bold">❖ Modal_Card</div>
+                  <div class="p-1 rounded bg-slate-900 text-slate-300 pl-3">↳ Button_Confirm</div>
+                  <div class="p-1 rounded bg-slate-900 text-slate-400 pl-3">↳ Icon_Checkmark</div>
+                </div>
+
+                <!-- 이징 커브 시각화 -->
+                <div class="col-span-8 bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="font-bold text-slate-300">Easing: Spring (Tension 180, Friction 12)</span>
+                    <span class="text-blue-400">Duration: 0.45s</span>
+                  </div>
+                  <div class="h-16 flex items-center justify-center">
+                    <span class="text-blue-400 font-mono text-[11px]">∿ Smooth Bezier Motion Easing Curve</span>
+                  </div>
+                  <div class="flex gap-2 text-[10px]">
+                    <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-bold">Export Lottie</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Export ProRes 4444</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        default:
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">${type} Motion Studio Simulator</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">Pro Mode</span>
+            </div>
+            
+            <div class="p-6 bg-slate-900 text-center space-y-3 min-h-[280px] flex flex-col justify-center items-center">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-600/30 text-indigo-400 flex items-center justify-center">
+                <i data-lucide="clapperboard" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm">전문가급 AI 모션그래픽 인터페이스</h4>
+                <p class="text-xs text-slate-400 mt-1 max-w-md">
+                  정밀 3D 카메라 트래킹, 객체 분리, 키프레임 보간 타임라인 및 알파 채널 내보내기가 탑재된 최신 워크스페이스입니다.
+                </p>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    // ==========================================
+    // 대시보드 인터랙션 로직
+    // ==========================================
+
+    function switchTab(tabId) {
+      const tabs = ['top20Tab', 'guideTab', 'uiuxTab', 'pricingTab', 'specTab'];
+      tabs.forEach(t => {
+        const el = document.getElementById(t);
+        const btn = document.getElementById('tabBtn_' + t);
+        if (t === tabId) {
+          el.classList.remove('hidden');
+          btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+      
+      if (tabId === 'uiuxTab') initRadarChart();
+      if (tabId === 'pricingTab') initPricingChart();
+      lucide.createIcons();
+    }
+
+    let currentCategory = 'all';
+
+    function renderCards(list) {
+      const container = document.getElementById('aiCardGrid');
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-400">
+            <i data-lucide="video" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+            <p class="font-bold text-slate-600">검색 조건에 맞는 AI 모션그래픽 툴이 없습니다.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden group";
+        
+        card.innerHTML = `
+          <div>
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">
+                    ${item.rank}
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                    ${item.categoryLabel}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1 text-xs font-bold text-violet-600 bg-violet-50 px-2 py-0.5 rounded-md">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-violet-500 text-violet-500"></i>
+                  <span>UI/UX ${item.uiuxScore}</span>
+                </div>
+              </div>
+
+              <!-- 로고 및 서비스 타이틀 -->
+              <div class="flex items-start gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${item.bgGradient} text-white font-black text-xs flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                  ${item.logoText}
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition flex items-center gap-1.5">
+                    ${item.name}
+                    <span class="text-[11px] font-normal text-slate-400 font-mono">(${item.version})</span>
+                  </h3>
+                  <p class="text-xs text-slate-500 font-medium">${item.company}</p>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-600 mt-3 line-clamp-2 leading-relaxed">
+                ${item.tagline}
+              </p>
+            </div>
+
+            <!-- UI 기획 핵심 인사이트 요약 박스 -->
+            <div class="mx-5 mb-3 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[11px] text-indigo-900">
+              <span class="font-bold block mb-0.5 flex items-center gap-1">
+                <i data-lucide="lightbulb" class="w-3 h-3 text-indigo-600"></i>
+                내 앱 추천 벤치마크
+              </span>
+              <p class="line-clamp-2 text-indigo-800 leading-snug">${item.keyTakeaway}</p>
+            </div>
+
+            <!-- 핵심 스펙 하이라이트 박스 -->
+            <div class="px-5 py-3 bg-slate-50/80 border-y border-slate-100 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">무료 크레딧:</span>
+                <span class="font-semibold text-slate-800 text-right truncate max-w-[180px]">${item.freeTier}</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">유료 시작가:</span>
+                <span class="font-bold text-indigo-600">${item.entryPrice}</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">UI 구조:</span>
+                <span class="font-semibold text-slate-800 truncate max-w-[180px]">${item.uiLayout}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 카드 하단 버튼 액션 -->
+          <div class="p-4 pt-3 flex items-center gap-2">
+            <button onclick="openModalById('${item.id}', 'mockupTab')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition flex items-center justify-center gap-1.5 shadow-sm">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>화면 미리보기 & 분석</span>
+            </button>
+            <a href="${item.url}" target="_blank" class="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition" title="공식 사이트 열기">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function filterCards() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      
+      const filtered = motionTools.filter(tool => {
+        const matchesCategory = 
+          currentCategory === 'all' ? true :
+          currentCategory === 'free' ? tool.freeTier.includes('매일') || tool.freeTier.includes('무료') :
+          tool.category === currentCategory;
+
+        const matchesQuery = !query || 
+          tool.name.toLowerCase().includes(query) ||
+          tool.company.toLowerCase().includes(query) ||
+          tool.categoryLabel.toLowerCase().includes(query) ||
+          tool.tagline.toLowerCase().includes(query) ||
+          tool.keyTakeaway.toLowerCase().includes(query) ||
+          tool.uiLayout.toLowerCase().includes(query);
+
+        return matchesCategory && matchesQuery;
+      });
+
+      renderCards(filtered);
+    }
+
+    function setCategoryFilter(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.classList.remove('active', 'bg-indigo-600', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      event.target.classList.add('active', 'bg-indigo-600', 'text-white');
+      event.target.classList.remove('bg-slate-100', 'text-slate-700');
+      filterCards();
+    }
+
+    function renderUiUxTable() {
+      const container = document.getElementById('uiuxDetailGrid');
+      container.innerHTML = '';
+
+      motionTools.forEach(tool => {
+        const el = document.createElement('div');
+        el.className = "bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3";
+        el.innerHTML = `
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr ${tool.bgGradient} text-white font-bold text-xs flex items-center justify-center shrink-0">
+                ${tool.logoText}
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                  ${tool.name}
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700">UI 평점 ${tool.uiuxScore}/10</span>
+                </h4>
+                <p class="text-xs text-slate-400 font-medium">${tool.uiLayout}</p>
+              </div>
+            </div>
+            <button onclick="openModalById('${tool.id}', 'mockupTab')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              <span>미리보기</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="p-3 bg-slate-50 rounded-xl text-slate-700 leading-relaxed">
+              <span class="font-bold text-slate-900 block mb-1">인터페이스 평가 요약:</span>
+              ${tool.uiuxReview}
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-violet-50/70 border border-violet-100 text-violet-900">
+              <span class="font-bold block text-[11px] mb-0.5">💡 신규 앱 기획 벤치마크 포인트</span>
+              <p class="text-[11px] text-violet-800">${tool.keyTakeaway}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderPricingTable() {
+      const tbody = document.getElementById('pricingTableBody');
+      tbody.innerHTML = '';
+
+      motionTools.forEach(tool => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50/80 transition";
+        
+        tr.innerHTML = `
+          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">${tool.rank}</span>
+            <span>${tool.name}</span>
+          </td>
+          <td class="p-3.5 text-slate-600 max-w-xs truncate">${tool.freeTier}</td>
+          <td class="p-3.5 font-bold text-indigo-600 whitespace-nowrap">${tool.entryPrice}</td>
+          <td class="p-3.5 text-slate-700 whitespace-nowrap">${tool.pricingList[tool.pricingList.length - 1].plan} (${tool.pricingList[tool.pricingList.length - 1].price})</td>
+          <td class="p-3.5 whitespace-nowrap">
+            <span class="px-2 py-1 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+              유료 플랜 시 상업용 허용
+            </span>
+          </td>
+          <td class="p-3.5 text-slate-600 whitespace-nowrap font-mono text-[11px]">${tool.specs.quality}</td>
+          <td class="p-3.5 text-center whitespace-nowrap">
+            <button onclick="openModalById('${tool.id}', 'mockupTab')" class="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-700 font-bold transition inline-flex items-center gap-1">
+              <i data-lucide="eye" class="w-3 h-3"></i>
+              <span>화면 보기</span>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function renderSpecTable() {
+      const tbody = document.getElementById('specTableBody');
+      tbody.innerHTML = '';
+
+      motionTools.forEach(tool => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50/80 transition";
+        
+        tr.innerHTML = `
+          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">${tool.rank}</span>
+            <span>${tool.name}</span>
+          </td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${tool.specs.brush}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${tool.specs.camera}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${tool.specs.mocap}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${tool.specs.keyframe}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-semibold text-slate-800">${tool.specs.alpha}</td>
+          <td class="p-3.5 text-center whitespace-nowrap text-slate-600 font-mono text-[11px]">${tool.specs.maxDuration}</td>
+          <td class="p-3.5 text-center whitespace-nowrap">${tool.specs.audio}</td>
+          <td class="p-3.5 text-slate-600 whitespace-nowrap font-semibold">${tool.categoryLabel}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    // 모달 제어
+    function switchModalTab(subTabId) {
+      const subTabs = ['mockupTab', 'specDetailTab', 'pricingDetailTab'];
+      subTabs.forEach(st => {
+        const pane = document.getElementById('modalSubTab_' + st);
+        const btn = document.getElementById('modalTabBtn_' + st);
+        if (st === subTabId) {
+          pane.classList.remove('hidden');
+          btn.classList.add('border-indigo-600', 'text-indigo-600');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+        } else {
+          pane.classList.add('hidden');
+          btn.classList.remove('border-indigo-600', 'text-indigo-600');
+          btn.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function openModalById(toolId, initialSubTab = 'mockupTab') {
+      const tool = motionTools.find(t => t.id === toolId);
+      if (!tool) return;
+
+      document.getElementById('modalRank').textContent = `${tool.rank}위`;
+      document.getElementById('modalName').textContent = tool.name;
+      document.getElementById('modalVersion').textContent = tool.version;
+      document.getElementById('modalTagline').textContent = tool.tagline;
+
+      const logo = document.getElementById('modalLogo');
+      logo.className = `w-11 h-11 rounded-2xl flex items-center justify-center text-white text-xs font-black shadow-md bg-gradient-to-tr ${tool.bgGradient}`;
+      logo.textContent = tool.logoText;
+
+      document.getElementById('modalMockupContainer').innerHTML = getMockupHtml(tool.mockupType);
+      document.getElementById('modalKeyTakeaway').textContent = tool.keyTakeaway;
+
+      document.getElementById('modalUiUxReview').innerHTML = `
+        <p class="font-medium text-slate-800">${tool.uiuxReview}</p>
+      `;
+
+      document.getElementById('modalUiLayout').textContent = tool.uiLayout;
+      document.getElementById('modalInputEase').textContent = tool.uiuxEase;
+      document.getElementById('modalTimeline').textContent = tool.specs.brush;
+      document.getElementById('modalMobile').textContent = tool.specs.alpha;
+
+      const featList = document.getElementById('modalDetailedFeatures');
+      featList.innerHTML = tool.features.map(f => `<li>${f}</li>`).join('');
+
+      const prosList = document.getElementById('modalProsList');
+      prosList.innerHTML = tool.pros.map(p => `<li>${p}</li>`).join('');
+
+      const consList = document.getElementById('modalConsList');
+      consList.innerHTML = tool.cons.map(c => `<li>${c}</li>`).join('');
+
+      const pTbody = document.getElementById('modalPricingTbody');
+      pTbody.innerHTML = tool.pricingList.map(p => `
+        <tr>
+          <td class="p-2.5 font-bold text-slate-900">${p.plan}</td>
+          <td class="p-2.5 font-semibold text-indigo-600">${p.price}</td>
+          <td class="p-2.5">${p.credits}</td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${p.commercial.includes('가능') || p.commercial.includes('보장') ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${p.commercial}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('modalOfficialLink').href = tool.url;
+
+      switchModalTab(initialSubTab);
+      document.getElementById('detailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeModal();
+    });
+
+    let radarChartInstance = null;
+    function initRadarChart() {
+      if (radarChartInstance) return;
+      const ctx = document.getElementById('uiuxRadarChart').getContext('2d');
+      
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: ['모션 궤적 정밀도', '카메라 3D 제어', '물리 법칙 일관성', '렌더링 반응속도', '프로 파이프라인 연동'],
+          datasets: [
+            {
+              label: 'Runway Gen-3',
+              data: [9.9, 9.8, 9.7, 8.8, 9.9],
+              borderColor: '#8B5CF6',
+              backgroundColor: 'rgba(139, 92, 246, 0.2)',
+              borderWidth: 2,
+              pointBackgroundColor: '#8B5CF6'
+            },
+            {
+              label: 'Luma Dream Machine',
+              data: [8.8, 9.7, 9.8, 9.5, 8.9],
+              borderColor: '#06B6D4',
+              backgroundColor: 'rgba(6, 182, 212, 0.2)',
+              borderWidth: 2,
+              pointBackgroundColor: '#06B6D4'
+            },
+            {
+              label: 'Kling AI',
+              data: [9.6, 9.0, 9.9, 8.5, 9.0],
+              borderColor: '#F59E0B',
+              backgroundColor: 'rgba(245, 158, 11, 0.2)',
+              borderWidth: 2,
+              pointBackgroundColor: '#F59E0B'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          scales: {
+            r: {
+              angleLines: { color: '#E2E8F0' },
+              grid: { color: '#E2E8F0' },
+              suggestedMin: 5,
+              suggestedMax: 10,
+              ticks: { display: false }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, font: { size: 10, family: 'Pretendard' } }
+            }
+          }
+        }
+      });
+    }
+
+    let pricingChartInstance = null;
+    function initPricingChart() {
+      if (pricingChartInstance) return;
+      const ctx = document.getElementById('pricingBarChart').getContext('2d');
+      
+      const labels = motionTools.map(t => t.name);
+      const prices = motionTools.map(t => t.priceNum);
+
+      pricingChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '입문 유료 월 구독료 ($ USD)',
+            data: prices,
+            backgroundColor: [
+              '#8B5CF6', '#06B6D4', '#F59E0B', '#EC4899', '#6366F1',
+              '#4338CA', '#10B981', '#22C55E', '#D946EF', '#3B82F6',
+              '#14B8A6', '#F97316', '#1E40AF', '#0284C7', '#4F46E5',
+              '#F43F5E', '#7C3AED', '#0D9488', '#0F172A', '#D97706'
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `월 $${context.parsed.y} (또는 환산 기준)`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(val) { return '$' + val; },
+                font: { size: 11, family: 'Pretendard' }
+              },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              ticks: {
+                font: { size: 9, family: 'Pretendard' },
+                maxRotation: 45,
+                minRotation: 25
+              },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCards(motionTools);
+      renderUiUxTable();
+      renderPricingTable();
+      renderSpecTable();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

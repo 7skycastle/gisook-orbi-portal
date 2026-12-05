@@ -1,0 +1,2046 @@
+[
+  {
+    "n": "이모 (YIMO - 이감)",
+    "t": "이모(YIMO) - 이감 수능 국어 모의고사 전용 채점 & 성적 분석 앱",
+    "dev": "이감 (Yigam / (주)이감)",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "korean_mock",
+    "sub_label": "📖 국어·수능 모의고사 전문",
+    "ins": "100,000+",
+    "iv": 180000,
+    "sc": 4.2,
+    "rt": 1540,
+    "f": [
+      "수능 국어 1위 '이감 모의고사' 및 평가원 기출 전용 실전 80분 타이머 응시",
+      "모바일 OMR 터치 입력 및 제출 즉시 실시간 정답·오답 자동 채점",
+      "독서, 문학, 언어와 매체, 화법과 작문 등 영역별 정답률 및 취약 영역 진단",
+      "전국 수험생 응답률(오답률) 분포 비교 및 회차별 실시간 등급컷 조회",
+      "이감 국어연구소 전문 연구진의 고품질 문항별 상세 해설서 및 오답노트 보관함"
+    ],
+    "p": [
+      "수능 국어에 완벽히 특화되어 독서/문학/선택과목 문항별 문항 성격에 맞춘 심층 분석 제공",
+      "전국 이감 응시자 대규모 표본 기반으로 객관적인 내 국어 실력의 전국 백분위 파악 가능",
+      "종이 모의고사 봉투를 푼 뒤 모바일로 빠르게 마킹하여 오답만 추출하는 원스톱 워크플로우"
+    ],
+    "c": [
+      "이감 정규 교재나 모의고사 구매자가 아니면 응시 가능한 콘텐츠 범위가 제한적임",
+      "타이머 작동 중 다른 앱 차단이나 강제 잠금 같은 순공 관리 기능은 단순함"
+    ],
+    "ui": "하단 4탭(홈/시험목록, 빠른채점, 성적표/오답노트, 마이페이지). OMR 화면에서 1~45번 번호 그리드를 5지선다 원터치 라디오 버튼으로 신속 마킹.",
+    "ux": "이감 고유의 딥 네이비와 차분한 스카이블루 톤앤매너. 수능 OMR 카드의 시인성을 그대로 살려 오마킹을 방지하고 채점 완료 시 영역별 방사형 레이더 차트로 취약 파트를 즉시 시각화.",
+    "u": "https://play.google.com/store/apps/details?id=com.yigam.yimo&hl=ko&gl=kr",
+    "k": "idea",
+    "kt": "한수 핵심 참고 모델",
+    "ic": "https://play-lh.googleusercontent.com/UBcNnyw7eKOFKsrV3At426iOEurFlIgwtfDZUaZU94YNz2_RORG9HVg04hi7g3iVEIJEKXZ24lU55aUI36p4CQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/ZpGu3tYNW3vEu5Dg9rTyUOSI7sCBA5H7SWaAigjPA7KTChv1JQfs6wfXP01cT1LNfuLcG2BYyTANroIXYRqpdg",
+      "https://play-lh.googleusercontent.com/F5RTdRw_BUtdnK8qma4tiM0vhnuC8UrK_iUBgNxwOkYktxzp4kBE4vL-O5BjDe_QGAz7OCdR-YHnDvj-iepVxQ",
+      "https://play-lh.googleusercontent.com/BFyyZVAW9n6uA5-LOvyxe29BMT1HO_bn18bf0DUTcSjA7_DH_j7xvz51k-R_Ytv9Sog6L3Ep9ok5eal58EJCeg",
+      "https://play-lh.googleusercontent.com/Gf_Dma09jSP1PK0FnovWBNa3Nbmu6QrVisUZgL2z0JIuTBEgFNaSunWSm6guxFsLYxYzI1BwWvFUibscqUN5"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ① 한수달/한수 모의고사 주차별 OMR 입력 시 '독서 지문 제재별(인문/사회/과학/기술/예술)' 및 '문학 갈래별(현대시/고전시가/현대소설/고전소설)' 정답률 분리 진단 기능 도입. ② 전국 응시자 정답률 대비 '내가 틀린 고배점 문항(오답률 60% 이상)' 우선 복습 알림 제공. ③ 오일장의 주간 알림톡 리포트에 이감 스타일의 '영역별 밸런스 지수'를 그래프로 동봉하여 학부모 상담 신뢰도 극대화."
+  },
+  {
+    "n": "바탕 모의고사 (Battant)",
+    "t": "바탕 국어연구소 온라인 OMR 성적관리 시스템 (grade.battant.net)",
+    "dev": "바탕국어연구소 / 메가스터디 연동",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "korean_mock",
+    "sub_label": "📖 국어·수능 모의고사 전문",
+    "ins": "Web 전용",
+    "iv": 95000,
+    "sc": 4.1,
+    "rt": 820,
+    "f": [
+      "바탕 모의고사 회차별 선택과목(화작/언매) 맞춤 온라인 웹 OMR 답안 입력 폼",
+      "응시 마감 후 공식 등급컷 추정치 및 원점수·표준점수·백분위 자동 환산",
+      "전체 응시생 평균 대비 '상위 30% 평균' 및 '내 성적' 3단 비교 그래프",
+      "문항별 매력적 오답 분석표(학생들이 가장 많이 낚인 보기 번호 통계)",
+      "학원 단체 응시생 일괄 OMR 스캔 접수 및 성적 통계 배치 처리"
+    ],
+    "p": [
+      "단순 정답률뿐만 아니라 학생들이 헷갈려 한 '매력적 오답 선지'를 명쾌하게 공개하여 함정 회피 훈련 가능",
+      "상위 30% 평균선을 벤치마크로 제시하여 1~2등급 진입을 위한 실질적 기준선 제공",
+      "별도 앱 설치 없이 모바일/태블릿 웹 브라우저에서 가볍고 빠르게 반응형으로 마킹 가능"
+    ],
+    "c": [
+      "공식 모바일 네이티브 앱이 없고 웹 전용 시스템이라 푸시 알림 및 데일리 리마인더 부재",
+      "기존 바탕 공식몰과 성적관리 시스템 계정이 분리되어 있어 학생 가입 번거로움"
+    ],
+    "ui": "모바일/PC 반응형 웹 OMR 인터페이스. 마킹하지 않은 문항이 있을 경우 상단에 붉은색 경고 뱃지로 '미입력 문항 3개'를 띄워 제출 실수 방지.",
+    "ux": "블랙 & 오렌지 브랜드 테마. 군더더기 없는 수능 답안지 양식의 5지선다 테이블 레이아웃으로 실전 모의고사 긴장감을 유지.",
+    "u": "https://grade.battant.net",
+    "k": "idea",
+    "kt": "한수 핵심 참고 모델",
+    "ic": "https://play-lh.googleusercontent.com/C-MZhAuV2iuPJMGHgAKD_aGjsFk0WIbl_4ipJMSmaqeBSa_SNdcrEVVel2KTHQTOLdmD40N5dMFOAnfLpRDBwuE",
+    "s": [
+      "https://play-lh.googleusercontent.com/GjbMomWYqmfTb07qME-c8GQhwXVpIwZb-vmLFxk4s7zCxzQWoiEiqC_dCXKC3iW7co6PG2pCigIBmQkgdCAwuw",
+      "https://play-lh.googleusercontent.com/B7KvGxsdljd9VHgAtb7FzZwTvCExIiUN9uxM4rbdUyp0FblsJbpoAc4gVLEIQX_MYRv2k2xF8I41QJaSALznjg"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ① 바탕의 '매력적 오답 선지' 통계를 오일장에 도입: 학생이 틀렸을 때 '정답은 3번이지만 응시자의 42%가 고른 5번 매력적 오답에 걸려들었습니다'라는 피드백 카드를 오답노트에 자동 표기. ② 미입력 문항 검증 로직을 앱 마킹 UI에 탑재하여 오답 처리 방지. ③ '상위 20% 집단 평균'과의 비교선을 제공해 상위권 학생들의 승부욕 자극."
+  },
+  {
+    "n": "상상국어 (상상모의고사)",
+    "t": "상상국어평가연구소 - 상상모의고사 학원용 성적관리 및 OMR 시스템",
+    "dev": "상상국어평가연구소 / IMAGINE C&E",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "korean_mock",
+    "sub_label": "📖 국어·수능 모의고사 전문",
+    "ins": "50,000+",
+    "iv": 120000,
+    "sc": 4.0,
+    "rt": 430,
+    "f": [
+      "전국 고등학교 및 대형 입시·단과학원 전용 상상모의고사 단체 OMR 채점 처리",
+      "강사용 관리자 모바일 앱을 통한 학급/반별 OMR 사진 전송 및 채점 접수",
+      "회차별 수능 국어 문항 난이도 지수 및 문항별 정·오답률 통계 리포트",
+      "학생 개인별 누적 성적표 발급 및 등급컷 추이 분석표",
+      "상상력(지문 분석집) 및 고난도 킬러 문항 집중 해설 자료 제공"
+    ],
+    "p": [
+      "전국 수백 개 학원 현장에서 검증된 단체 모의고사 OMR 성적 산출 및 분석 역량",
+      "학원 강사가 학생들의 반별 성적 데이터를 손쉽게 취합하고 학부모에게 성적표로 전달 가능",
+      "수능 출제위원급 연구진이 구성한 공신력 높은 문항 분석 데이터베이스"
+    ],
+    "c": [
+      "개인 수험생용 자가 채점 전용 인터페이스보다는 학원/강사 B2B 중심 시스템에 치중",
+      "학생이 직접 모바일 앱에서 오답 복습을 수행하는 인터랙티브 에듀테크 기능은 상대적으로 적음"
+    ],
+    "ui": "강사용 대시보드(반 관리, 회차 관리, OMR 접수)와 학생 성적표 PDF 출력 뷰 중심.",
+    "ux": "짙은 버건디와 골드 포인트 컬러. 신뢰감을 강조하는 전통 학술·평가원 스타일의 레이아웃.",
+    "u": "https://www.imaginecne.com",
+    "k": "idea",
+    "kt": "한수 핵심 참고 모델",
+    "ic": "https://play-lh.googleusercontent.com/l1X2a6wLC_vix7sLs3LUzD1TbF2PnJ1kb48oB2DditbVtn3ZfTuxmpverFSNpwfqhaATXeYi8-8uhfKwau-vhQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/sSPAsQYhOef4K6RbnxWybuFFiAie10gkZlYrCIkZaLyJaRia0mkabFqpQ4KMg88Xq_xTdQn6JX0rgeBsSh8b8iI",
+      "https://play-lh.googleusercontent.com/EU-yPRzrdZzvaEvzMGIXBA30razX4SIHhugXvDXYRp1VkuhDy7XKzO1NCyGw_SRbjR837SoOw7YCo2U2GLfcRg"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ① 한수 학원 파트너십을 위한 '학원 관리자 콘솔 간소화': 강사가 학생들의 오일장 입력 현황을 한 화면에서 확인하고 '미제출 학생 1클릭 독려 알림' 발송. ② 상상모의고사처럼 학원 현장에서 바로 출력할 수 있는 'A4 규격 1장 요약 오답 클리닉 리포트' PDF 자동 생성 기능 추가."
+  },
+  {
+    "n": "한수 모의고사 (kydi.co.kr / 오일장)",
+    "t": "한수 국어 모의고사 온라인 성적처리 시스템 & 오일장(5day) 연동",
+    "dev": "한수국어연구소 / (주)한국청소년개발원",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "korean_mock",
+    "sub_label": "📖 국어·수능 모의고사 전문",
+    "ins": "자체 플랫폼",
+    "iv": 110000,
+    "sc": 4.5,
+    "rt": 1200,
+    "f": [
+      "한수 모의고사 및 한수달(주간지) 회차별 온라인 정답 입력 및 실시간 자동 채점",
+      "수능과 동일한 필적확인문구 입력 인터랙션으로 실전 긴장감 극대화",
+      "전국 백분위, 표준점수 추정치, 등급컷 및 영역별(독서/문학/선택) 득점 분석표",
+      "종이 교재 풀이 -> 모바일 OMR 입력 -> 서버 채점 -> 오답 복습(D+1, D+3, D+7)의 오일장 루틴",
+      "학원 관리 콘솔과의 유기적 연동을 통한 반별 진도 관리 및 학부모 안심 알림"
+    ],
+    "p": [
+      "종이 시험지의 아날로그 손맛과 디지털 스마트 채점·복습의 완벽한 결합",
+      "에빙하우스 망각곡선 기반의 자동 오답 재도전(Retry) 시스템 탑재",
+      "학원 현장 중심의 B2B2C 완결형 에듀테크 아키텍처"
+    ],
+    "c": [
+      "기존 kydi.co.kr 웹과 통합 모바일 앱 간의 사용자 경험 고도화 작업 진행 중",
+      "경쟁사 대비 문항별 소요 시간 트래킹 등 세밀한 디지털 지표 확장의 여지 존재"
+    ],
+    "ui": "수능 실전 OMR 마킹 시트 + 과목별/회차별 카드 대시보드 + 오답노트 카드 캐러셀.",
+    "ux": "한국적인 지적 신뢰감을 주는 코발트 블루와 정갈한 화이트. 모바일 터치에 최적화된 큰 마킹 원과 명확한 햅틱 피드백.",
+    "u": "https://ihansu.co.kr",
+    "k": "idea",
+    "kt": "오일장 본체 플랫폼",
+    "ic": "https://play-lh.googleusercontent.com/ppK0J4O_f4d2GBDaNEUQky_LoHfv6TKTBUVjNvD6vVSOhRF6V9uKm4W2VJZ-z6nMEfCUW5QICZF3A8GhBVOPFKQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/FIG8kxLD8MtZ7DIj3YhjCQaeG2I-FHVTYHZP_YqxqiHg6I6RqPYEMafkFTHqy6-85kJ_Ce6c9sVcVYHPFGihVg",
+      "https://play-lh.googleusercontent.com/20lTqcLr_OZLxFZtmEDudvBEzcF8qY9WU-mOQVkxu0Vjj03pCraTjVFI2hhQGVPhVcyUrnFb-5rysWkKbfGh"
+    ],
+    "hsu_idea": "【핵심 고도화 전략】 경쟁 49개 앱 분석을 집약하여: ① 인도 Testbook의 문항별 소요시간 분석을 OMR에 접목(시간 많이 쓴 킬러 문항 자동 추출), ② 일본 Study Sapuri의 학부모 주간 리포트 자동 발송, ③ Anki의 학생 인지 반응 기반 맞춤 복습 간격 조절, ④ 매쓰플랫의 취약 유형 연계 훈련을 완성형 오일장 v4로 구현."
+  },
+  {
+    "n": "매쓰플랫 (MathFlat)",
+    "t": "매쓰플랫 학생·학부모용 - 수학 오답노트 & 채점 연동 솔루션",
+    "dev": "프리윌린 (Freewheelin)",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "math_ai",
+    "sub_label": "📐 수학·전과목 AI 문제은행 & 오답",
+    "ins": "100,000+",
+    "iv": 350000,
+    "sc": 4.4,
+    "rt": 2890,
+    "f": [
+      "전국 2만여 개 수학 학원에서 사용하는 스마트 문제은행 시스템 연동",
+      "학원에서 배부된 종이 교재/학습지를 모바일 앱으로 직접 빠른 채점",
+      "틀린 문제 데이터를 기반으로 1초 만에 개인 맞춤형 '쌍둥이(유사) 오답노트' 생성",
+      "시중 1,000여 종 인기 수학 문제집 및 교과서 단원별 취약 유형 자동 추출",
+      "학부모 연동을 통한 출결, 학습 성취도, 오답 정복률 실시간 안심 리포트"
+    ],
+    "p": [
+      "수학 학원 B2B2C 시장에서 압도적 1위를 달성한 실전 워크플로우 (학원 출제 -> 학생 풀이/채점 -> 오답 쌍둥이 정복)",
+      "오답을 가위로 오려 붙일 필요 없이 자동으로 인쇄/모바일 열람 가능한 오답 학습지 생성",
+      "학부모 만족도가 극히 높은 투명한 주간/월간 학습 보고서"
+    ],
+    "c": [
+      "매쓰플랫 가맹 학원 등록 학생/학부모만 사용할 수 있는 폐쇄형 B2B2C 구조",
+      "수학 과목에 완전히 특화되어 있어 타 과목(국어/영어) 확장성은 없음"
+    ],
+    "ui": "학습지 리스트 -> 원터치 채점 패드 -> 취약 유형 분석 차트 -> 오답 시험지 뷰.",
+    "ux": "에너지 넘치는 오렌지(#FF5E2C)와 모던 그레이. 복잡한 수식과 그래프를 모바일 화면에서 또렷하게 보여주는 벡터 폰트 렌더링.",
+    "u": "https://play.google.com/store/apps/details?id=com.freewheelin.mathflatstudent&hl=ko&gl=kr",
+    "k": "idea",
+    "kt": "오답 시스템 벤치마킹",
+    "ic": "https://play-lh.googleusercontent.com/SqNdgjOsLrxylifKqShNyyok3V3VIZJmlF6qffIBp01dJd9mDfiCmgWXoJ8DvktjZZptg7ecWZISQSZODRX7BA",
+    "s": [
+      "https://play-lh.googleusercontent.com/RksiwNe01XF9fPt8Iuhf2-tnaelcfbxeKO-y03VFmAnzeCaJntKK43398jhXbznM3JfXXt9XadPNcPrFJvlg0w",
+      "https://play-lh.googleusercontent.com/MbBT0vEqHgDs5kpDwb2sQL7ndqBaerYwujZZvqxKKbAmj_uMUCD8AoR2DsU5UTwZtdUjogLdS5EzCX9MKRIr"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ★오일장의 오답 시스템에 가장 필수적인 벤치마킹 모델! ① 한수 국어 오답 문항에 대해 '매쓰플랫 쌍둥이 문제'처럼 '동일 지문 제재(예: 브레턴우즈 체제 경제 지문) 기출 유사 문항'을 1:1로 묶어 오답노트에 자동 배부. ② 학원 원장님이 원클릭으로 학생별 취약 갈래(고전시가 등) 보충 프린트를 뽑을 수 있는 인쇄용 템플릿 연동."
+  },
+  {
+    "n": "콴다 (QANDA)",
+    "t": "콴다 - 전과목 AI 수학문제풀이 & 공부 앱",
+    "dev": "매스프레소 (Mathpresso)",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "math_ai",
+    "sub_label": "📐 수학·전과목 AI 문제은행 & 오답",
+    "ins": "50,000,000+",
+    "iv": 81547497,
+    "sc": 3.9,
+    "rt": 781137,
+    "f": [
+      "AI 광학문자인식(OCR) 기반 실시간 문제 사진 촬영 및 해설 검색",
+      "수식 및 문제 텍스트 인식 후 유사 기출 문항 및 개념 인강 자동 매칭",
+      "과목별/단원별 취약점 진단 및 1:1 맞춤형 수험 학습 플래너",
+      "공부 타이머를 활용한 과목별 순공시간 측정 및 복습 리마인더"
+    ],
+    "p": [
+      "사진 한 장으로 모르는 문제의 풀이법을 3초 만에 확인하는 압도적인 문제 DB",
+      "8,100만 글로벌 다운로드 풀을 기반으로 한 초거대 에듀테크 AI 역량"
+    ],
+    "c": [
+      "학습자가 스스로 고민하기보다 사진만 찍어 답을 베끼는 학습 태도 저해 우려",
+      "유료 구독 멤버십(콴다 프리미엄) 유도 및 인앱 광고 노출로 인한 산만함"
+    ],
+    "ui": "중앙 원형 카메라 셔터 버튼을 필두로 한 하단 5탭 내비게이션.",
+    "ux": "비비드 오렌지 포인트와 직관적인 카드형 문제 풀이 피드.",
+    "u": "https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=ko&gl=kr",
+    "k": "ref",
+    "kt": "기술 참고",
+    "ic": "https://play-lh.googleusercontent.com/UBcNnyw7eKOFKsrV3At426iOEurFlIgwtfDZUaZU94YNz2_RORG9HVg04hi7g3iVEIJEKXZ24lU55aUI36p4CQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/ZpGu3tYNW3vEu5Dg9rTyUOSI7sCBA5H7SWaAigjPA7KTChv1JQfs6wfXP01cT1LNfuLcG2BYyTANroIXYRqpdg",
+      "https://play-lh.googleusercontent.com/F5RTdRw_BUtdnK8qma4tiM0vhnuC8UrK_iUBgNxwOkYktxzp4kBE4vL-O5BjDe_QGAz7OCdR-YHnDvj-iepVxQ"
+    ],
+    "hsu_idea": "【한수 적용 방안】 콴다처럼 전체 해설을 무제한 노출하는 대신, 오일장에서는 학생이 채점을 완료하고 틀린 문항에 한해 '지문 핵심 키워드 검색' 또는 '문항 번호 1초 해설 찾기' 기능을 간결하게 제공하여 해설집을 뒤적이는 시간 낭비 방지."
+  },
+  {
+    "n": "풀리수학 (Pully)",
+    "t": "풀리수학 - AI 맞춤 수학 문제풀이 & 오답 클리닉",
+    "dev": "프리윌린 (Freewheelin)",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "math_ai",
+    "sub_label": "📐 수학·전과목 AI 문제은행 & 오답",
+    "ins": "500,000+",
+    "iv": 620000,
+    "sc": 4.5,
+    "rt": 7820,
+    "f": [
+      "개인 맞춤형 디지털 문제집 풀이 및 자동 채점 시스템",
+      "틀린 문항 자동 오답노트 수집 및 '맞출 때까지' 유사 문제 무한 반복 트레이닝",
+      "태블릿 스타일러스 펜(S펜, 애플펜슬) 기반 디지털 손글씨 필기 연동",
+      "AI 챗봇 튜터 '풀링이'를 통한 취약 개념 실시간 질문 답변",
+      "수억 건의 학생 풀이 빅데이터 기반 단원별 취약점 소거 진도율"
+    ],
+    "p": [
+      "오답을 완전히 이해할 때까지 유사 난이도 변형 문제를 연쇄 제공하여 약점 완벽 극복",
+      "종이 문제집을 푸는 듯한 부드러운 필기감과 해설 분할 화면(Split View)"
+    ],
+    "c": [
+      "태블릿 환경에 최적화되어 있어 스마트폰 소화면에서는 필기 몰입도가 다소 떨어짐",
+      "수학 전용 문제 풀이 엔진에 맞춰져 있음"
+    ],
+    "ui": "상단 분할 화면(문제/필기장/해설) + 좌측 오답노트 네비게이션 드로어.",
+    "ux": "차분한 딥 블루와 민트 그린. 학생의 눈 피로도를 낮추는 무광 매트 화이트 배경.",
+    "u": "https://pulleymath.com",
+    "k": "idea",
+    "kt": "오답 클리닉 벤치마킹",
+    "ic": "https://play-lh.googleusercontent.com/ZMCFJP7bZNjciD2X_N-hZ2v6OCLNo8UwaOjcwQYBqz0pEbawrcBUZq1jGOjUc09upz3mIvwhfv_6dOwxEt6r",
+    "s": [
+      "https://play-lh.googleusercontent.com/gcydhELBwecKOEz25Zyl-Cm-y_a8dCePiQupI-LZVSqD63I1fKYRHI6jhgbcsvUsNxqtys9QDgn-HVwfmrfwGQ",
+      "https://play-lh.googleusercontent.com/q1Wmf6OCp4azaWfpk8n6HCljnrJUzxrv48F6GRDe3mGI-qyls16k1Hc4vuw2yZZMjuOp4M0cDmKpAgJlJgoH"
+    ],
+    "hsu_idea": "【한수 적용 방안】 풀리수학의 '약점 소거(맞출 때까지 반복)' 메커니즘 차용: 오일장에서 오답으로 등록된 국어 문항을 D+1, D+3에 재도전했을 때, 연속으로 맞히면 '완전 정복' 도장을 찍어주고 성취 게이지를 채워주는 인터랙션 적용."
+  },
+  {
+    "n": "메가스마트러닝 (Megastudy)",
+    "t": "메가스터디 스마트러닝 - 수능/내신 인강 및 모의고사 풀서비스",
+    "dev": "메가스터디교육(주)",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "major_exam",
+    "sub_label": "🎓 수능 인강 & 모의고사 풀서비스",
+    "ins": "5,000,000+",
+    "iv": 6800000,
+    "sc": 4.1,
+    "rt": 42100,
+    "f": [
+      "평가원/교육청 모의고사 당일 전국 1위 '실시간 빠른 채점 & 등급컷 풀서비스'",
+      "채점 후 틀린 문항 번호를 누르면 1타 강사진의 '해당 문항 해설 인강으로 즉시 타임스탬프 점프'",
+      "모바일/태블릿 맞춤형 오답노트 자동 연동 및 meBOOK 디지털 교재 뷰어",
+      "인강 수강 시 딴짓 방지를 위한 '독한모드(화이트리스트 앱 잠금)'",
+      "수능 D-Day 카운터 및 목표 대학/학과 합격 예측 시뮬레이터"
+    ],
+    "p": [
+      "모의고사 채점부터 강사 해설 강의, 오답노트 정리까지 끊김 없는 최단 경로 제공",
+      "수험생 80% 이상이 응시하는 압도적인 표본 데이터 기반의 실시간 등급컷 정확도",
+      "태블릿과 모바일 간의 완벽한 강좌 및 오답 데이터 동기화"
+    ],
+    "c": [
+      "앱 기능이 매우 방대하여 저사양 기기에서 초기 구동 속도가 다소 무거움",
+      "자체 수강권(메가패스) 미보유 시 일부 해설 서비스 제한"
+    ],
+    "ui": "홈(수능 D-Day & 추천강의) + 마이페이지(빠른채점/오답) + 전용 미디어 플레이어.",
+    "ux": "메가스터디의 신뢰를 상징하는 딥 블루(#0046FF). 빠른 채점 화면에서 키패드 입력 속도가 매우 우수함.",
+    "u": "https://play.google.com/store/apps/details?id=net.megastudy.smartlearning&hl=ko&gl=kr",
+    "k": "idea",
+    "kt": "풀서비스 벤치마킹",
+    "ic": "https://play-lh.googleusercontent.com/WQ0ythBUEvDUKY7Wr01VqXbKr1PahS8XNlPZTlWDmdPo9g9ji1JnamNCgM1vk3eyVDe4eVDKxTChO5NnvA2sxA",
+    "s": [
+      "https://play-lh.googleusercontent.com/A_0j9l1dZ5Tsl8o_y-vnxsZIrNgLYb4nVrtSxbQ0KBGTmQZ8TGJSNKJfKGKxULlNPg2KegYv6NubwTZ501HRRg",
+      "https://play-lh.googleusercontent.com/dg3phJoti_K3D9FJE6CfVFBUFTyZCWaEkmVMflC1_DysYqrRmrheUMTPLgyJNFaGJUpiGWX_SLrBNZB4GgXZ"
+    ],
+    "hsu_idea": "【한수 적용 방안】 메가스터디의 '채점 결과 -> 문항별 해설 1클릭 바로보기' 동선 차용: 한수 모의고사 채점 후 틀린 문제 카드에 한수 연구진의 지문 분석 포인트 및 핵심 해설 영상 클립을 1클릭 팝업으로 연계."
+  },
+  {
+    "n": "대성마이맥 (Daeseong MyMac)",
+    "t": "대성마이맥 - 올인원 수능 플레이어 & 모의고사 채점",
+    "dev": "(주)디지털대성",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "major_exam",
+    "sub_label": "🎓 수능 인강 & 모의고사 풀서비스",
+    "ins": "1,000,000+",
+    "iv": 2100000,
+    "sc": 4.3,
+    "rt": 18900,
+    "f": [
+      "수능 모의고사 빠른 채점 서비스 및 실시간 백분위·등급컷 분석",
+      "과목별 1타 강사 해설 강의 연동 및 오답 문항 핀포인트 북마크",
+      "학습 플래너 연동 과목별 강의 진도율 및 일일 완수 시간 트래킹",
+      "배속 재생, 구간 반복, 자막 지원 수능 수험 전용 인강 플레이어"
+    ],
+    "p": [
+      "수험생 선호도가 높은 국어·수학 메이저 강사진과의 높은 결합도",
+      "인터페이스가 간결하여 빠른 채점과 해설 확인에 딜레이가 없음"
+    ],
+    "c": [
+      "모의고사 전용 앱이라기보다는 인강 플레이어에 채점 모듈이 부가된 형태",
+      "오답노트 기능의 커스터마이징 폭이 좁음"
+    ],
+    "ui": "상단 수능 카운트다운 + 중앙 내 강의실 + 빠른 채점 바로가기 배너.",
+    "ux": "대성 특유의 레드 & 화이트 대비. 젊은 감각의 간결한 타이포그래피.",
+    "u": "https://play.google.com/store/apps/details?id=com.mimacstudy.player&hl=ko&gl=kr",
+    "k": "ref",
+    "kt": "채점 동선 참고",
+    "ic": "https://play-lh.googleusercontent.com/IDliTamXOtLPAzGFEAI9p8E6sD060OjLVSFFHzzpFz1F-HoMgK9_2NjHwODr4H717aKpd_XoqnxDVvNuYohEiA",
+    "s": [
+      "https://play-lh.googleusercontent.com/VBd2mSHR_Fy7Jhr98Gu6J-jZmk0XJh3h5mPMqUSiBhYN717Ab5abKvy_pR7fMSvVQlPtiG5JF_26TgQPLBelCg",
+      "https://play-lh.googleusercontent.com/le-gcpNmICAhPbAlr_rQYaP4yWywF0Vp9rMCnsuw01_vcZtGk6PVFqNFGuXH4APmtZX9bSrhPSw_lVJ62JcGIQ"
+    ],
+    "hsu_idea": "【한수 적용 방안】 모의고사 답안 입력창의 컴팩트한 넘버패드 UX를 한수 앱 답안 입력 화면에 적용하여 모바일 한 손 마킹 속도를 30초 이내로 단축."
+  },
+  {
+    "n": "이투스 (ETOOS)",
+    "t": "이투스 스마트 플레이어 - 수능 모의고사 가채점 & 인강",
+    "dev": "이투스에듀(주)",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "major_exam",
+    "sub_label": "🎓 수능 인강 & 모의고사 풀서비스",
+    "ins": "1,000,000+",
+    "iv": 1850000,
+    "sc": 3.8,
+    "rt": 11200,
+    "f": [
+      "모의고사 가채점 풀서비스 및 영역별 오답 분석",
+      "수능 D-Day 타이머 및 일일 수강 계획표",
+      "오프라인 강좌 다운로드 및 북마크 인덱스"
+    ],
+    "p": [
+      "입시 설명회 및 모의고사 직후 빠른 배치표 가이드 제공",
+      "수험생 대상 수능 커뮤니티 및 정보 피드 연동"
+    ],
+    "c": [
+      "앱 최적화 이슈로 인한 백그라운드 구동 중 멈춤 리뷰 존재",
+      "오답노트 기능의 독립적 완성도 부족"
+    ],
+    "ui": "홈 대시보드 + 수강 바인더 + 모의고사 풀서비스 탭.",
+    "ux": "그린과 다크 네이비 테마. 정보 집약적 인포메이션 구조.",
+    "u": "https://play.google.com/store/apps/details?id=com.etoos.smartplayer&hl=ko&gl=kr",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/D5HFymTXK-C2Szc10HmaE8fpkZTd5fQoZpOcn87njVe4dMRTtDvLu3p6rzrgbTRR0-NcyGtCBldaGR48kQeA5Q",
+    "s": [
+      "https://play-lh.googleusercontent.com/hGrq1pZ6_ZtzyR8zegrzdY_je0ewp3gVdT-a_uprGSW3E-_vLmWXyojWjv7e06VHZ1TchveLLH1IctFHIcEGnA",
+      "https://play-lh.googleusercontent.com/_lqSEhesJRpMPA8A6t1R4XnMbl7yxzLQ0fTPTuAtedWV1E06zxZyt_3UPn6GEorf8mOOTRwC-ZLRgpEyUfU"
+    ],
+    "hsu_idea": "【한수 적용 방안】 모의고사 후 '나의 목표 대학 진학 가능성'을 단순 퍼센트로 보여주는 시각 지표를 오일장의 '수능 등급 시뮬레이터'로 경량화 도입."
+  },
+  {
+    "n": "밀당PT (Mildang PT)",
+    "t": "밀당PT - 대치동 수준의 1:1 온택트 맞춤 학습관리 & 과외",
+    "dev": "아이헤이트플라잉버그스 (I Hate Flying Bugs)",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "ontact_tutoring",
+    "sub_label": "👥 1:1 온택트 맞춤 관리 & 과외",
+    "ins": "500,000+",
+    "iv": 980000,
+    "sc": 4.6,
+    "rt": 8920,
+    "f": [
+      "AI 초정밀 진단고사를 통한 학생별 취약 개념 및 망각곡선 분석",
+      "1:1 전담 '퍼스널 티처(대치동 출신 강사진)' 배정 및 주 4회 실시간 학습 밀착 관리",
+      "지문당 40여 개의 내신/수능 변형 문제 및 약점 보완 훈련",
+      "카카오톡/알림톡을 통한 실시간 질문 답변, 출석 체크, 일일 진도 피드백",
+      "학부모 정기 주간 종합 리포트 발송으로 학습 지속성 극대화"
+    ],
+    "p": [
+      "학생이 혼자 공부하다가 포기하지 않도록 1:1 휴먼 코칭과 AI 데이터가 결합된 완벽한 페이스메이커",
+      "학습 태만 시 즉시 개입하는 실시간 푸시와 알림톡 케어",
+      "지방이나 비수도권 학생도 대치동 수준의 타이트한 수험 관리를 체감 가능"
+    ],
+    "c": [
+      "전문 코치가 투입되는 프리미엄 서비스 특성상 월 비용이 일반 앱 대비 높음",
+      "선생님의 밀착 관리가 일부 자율적인 학생에게는 과도한 압박으로 느껴질 수 있음"
+    ],
+    "ui": "오늘의 미션 로드맵 -> 학습 플레이어 -> 1:1 전담 튜터 채팅창 -> 주간 리포트.",
+    "ux": "지적인 신뢰감을 주는 네이비 블루와 바이올렛. 매일 완수해야 할 목표를 체크리스트 카드로 명확히 쪼개어 제시.",
+    "u": "https://mildang.kr",
+    "k": "idea",
+    "kt": "관리형 시스템 벤치마킹",
+    "ic": "https://play-lh.googleusercontent.com/l879lJr_CUUdv98GPqVuvLd-C7eG9A3QL4GngHwQ16ziR8TMvRJxSSqamDKNeu7YYNkP_LR5-XzB9Uwu4J2D",
+    "s": [
+      "https://play-lh.googleusercontent.com/CF6LIjQtZVAWxbaZnOkK7iCS5dSSryo9i_VRnfMtj9hv3d-6AtYyS0Xvb6e6bG79g45IcfdRhnOR31hIUdL4uA",
+      "https://play-lh.googleusercontent.com/O8KTETjSKdmNYABlevjJTxtBbjaBpb713tADjvsSBWORYOvJ2G2iaUQhGi_j-Qjgki1IdtwuGRPiLQwJeNhlAGc"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ★오일장 학원 관리자 기능의 핵심 롤모델! 밀당PT처럼 학원 선생님이 학생들의 오답 복습 여부를 보고 '카톡 알림톡으로 칭찬 및 독려 메시지'를 자동/수동으로 전송하는 CRM 기능 연계. 주간 리포트에 '이번 주 한수 오답 복습률 85%' 같은 지표를 학부모에게 자동 발송하여 학원의 관리 품격을 차별화."
+  },
+  {
+    "n": "열품타 (Yeolpumta)",
+    "t": "열품타 - 수험생 1위 열정 품은 타이머 & 스터디 플래너",
+    "dev": "Pallo Inc",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "5,000,000+",
+    "iv": 7734868,
+    "sc": 4.57,
+    "rt": 81352,
+    "f": [
+      "수능/공시 수험생 점유율 1위 스톱워치 & 과목별 순공 타이머",
+      "10분 단위로 알록달록 색칠되는 컬러 타임테이블 잔디 플래너",
+      "실시간 온라인 스터디 그룹 및 손캠/책상 캠스터디 열람실",
+      "공부 중 타 앱 실행을 차단하는 허용 앱 잠금 모드 및 D-Day"
+    ],
+    "p": [
+      "경쟁자들의 실시간 타이머를 보며 자극받는 강력한 동기부여",
+      "10분 도트 플래너의 완벽한 디지털 이식"
+    ],
+    "c": [
+      "순위 경쟁으로 인한 피로감 및 허위 타이머 방치 어뷰징",
+      "화상 캠스터디 구동 시 배터리 소모와 발열"
+    ],
+    "ui": "상단 과목 리스트 + 중앙 대형 스톱워치 + 하단 5탭(플래너, 그룹, 열람실, 랭킹, 통계).",
+    "ux": "화이트와 코랄 오렌지. 종이 텐미닛 플래너의 감성을 시각화.",
+    "u": "https://play.google.com/store/apps/details?id=com.pallo.passiontimerscoped&hl=ko&gl=kr",
+    "k": "skip",
+    "kt": "과도한 경쟁 기능은 배제",
+    "ic": "https://play-lh.googleusercontent.com/C-MZhAuV2iuPJMGHgAKD_aGjsFk0WIbl_4ipJMSmaqeBSa_SNdcrEVVel2KTHQTOLdmD40N5dMFOAnfLpRDBwuE",
+    "s": [
+      "https://play-lh.googleusercontent.com/GjbMomWYqmfTb07qME-c8GQhwXVpIwZb-vmLFxk4s7zCxzQWoiEiqC_dCXKC3iW7co6PG2pCigIBmQkgdCAwuw",
+      "https://play-lh.googleusercontent.com/B7KvGxsdljd9VHgAtb7FzZwTvCExIiUN9uxM4rbdUyp0FblsJbpoAc4gVLEIQX_MYRv2k2xF8I41QJaSALznjg"
+    ],
+    "hsu_idea": "【한수 적용 방안】 열품타의 과도한 '실시간 전국 순위'는 학생에게 스트레스를 주므로 배제하되, '10분 타임테이블 색칠' 시각화는 오일장 홈 화면에 '오늘 한수 학습 완료 블록'으로 조용하고 뿌듯하게 적용."
+  },
+  {
+    "n": "올클 (ALLCL - 모트모트)",
+    "t": "올클 - 모트모트 공식 스터디 플래너 & 오답노트",
+    "dev": "모트모트 (motemote)",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "100,000+",
+    "iv": 143277,
+    "sc": 4.56,
+    "rt": 3445,
+    "f": [
+      "국내 1위 플래너 브랜드 모트모트의 텐미닛 플래너 디지털 이식",
+      "과목별 스톱워치 타이머, D-Day, 타임테이블, 단어장, 오답노트 지원",
+      "자신만의 플래너 컬러링 커스텀 및 사진 피드 소셜 공유"
+    ],
+    "p": [
+      "최고급 문구류를 쓰는 듯한 극도로 정갈한 타이포그래피와 레이아웃",
+      "단순 타이머를 넘어 단어 암기장과 오답노트 보조 툴 완비"
+    ],
+    "c": [
+      "메뉴 구성이 방대하여 초기 설정에 시간이 다소 소요됨"
+    ],
+    "ui": "종이 플래너를 넘기는 듯한 페이지 스와이프 인터페이스.",
+    "ux": "모던 미니멀리즘과 섬세한 벡터 라인. 눈이 편안한 문구 감성.",
+    "u": "https://play.google.com/store/apps/details?id=com.motemote.allcl&hl=ko&gl=kr",
+    "k": "ref",
+    "kt": "오답노트 디자인 참고",
+    "ic": "https://play-lh.googleusercontent.com/ZMCFJP7bZNjciD2X_N-hZ2v6OCLNo8UwaOjcwQYBqz0pEbawrcBUZq1jGOjUc09upz3mIvwhfv_6dOwxEt6r",
+    "s": [
+      "https://play-lh.googleusercontent.com/gcydhELBwecKOEz25Zyl-Cm-y_a8dCePiQupI-LZVSqD63I1fKYRHI6jhgbcsvUsNxqtys9QDgn-HVwfmrfwGQ",
+      "https://play-lh.googleusercontent.com/q1Wmf6OCp4azaWfpk8n6HCljnrJUzxrv48F6GRDe3mGI-qyls16k1Hc4vuw2yZZMjuOp4M0cDmKpAgJlJgoH"
+    ],
+    "hsu_idea": "【한수 적용 방안】 모트모트의 깔끔한 종이 질감 카드 디자인을 오일장 오답노트 화면에 적용하여 인쇄하고 싶을 만큼 미려한 디지털 학습 카드 완성."
+  },
+  {
+    "n": "도트타이머 (Dot Timer)",
+    "t": "도트타이머 - 10분 도트 플래너 & 기부형 스터디 타이머",
+    "dev": "스마트동스쿨",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "500,000+",
+    "iv": 794041,
+    "sc": 4.34,
+    "rt": 5776,
+    "f": [
+      "10분이 지날 때마다 도트(점)가 찍히는 직관적 시간 블록화",
+      "공부한 시간만큼 적립된 코인으로 소외계층 공책 기부",
+      "계획 수립 -> 집중 타이머 -> 10분 도트 기록 -> 통계 피드백 루틴"
+    ],
+    "p": [
+      "낭비된 자투리 시간을 시각적으로 명쾌하게 포착 가능",
+      "공부가 선한 기부로 이어지는 따뜻한 심리적 동기부여"
+    ],
+    "c": [
+      "10분 단위 도트 개념의 초기 적응 러닝커브"
+    ],
+    "ui": "대형 도트 매트릭스 그리드와 하단 타이머 컨트롤러.",
+    "ux": "종이 질감 모노톤과 파스텔 형광펜 포인트.",
+    "u": "https://play.google.com/store/apps/details?id=com.smartdongschool.dotetimer&hl=ko&gl=kr",
+    "k": "ref",
+    "kt": "10분 단위 시각화 참고",
+    "ic": "https://play-lh.googleusercontent.com/Y_KzEWfW0qqnwU6XiMqZNVlR4F5ucig2V9NgUfBBPzuNVYKekAiVC5oFlqdYW2G9xiTj1F7jyYc3S0Y6FdQSDg",
+    "s": [
+      "https://play-lh.googleusercontent.com/t-DwZLJewPd3ykTQXjYfpq1JYRqX6cujb1uM32vshDdIoUGEyDL2sTYCqeSBnT0S3obwlcxNMsHPlPEOpvuVFA",
+      "https://play-lh.googleusercontent.com/M3YlLRZqAbbopDdh7WpdN-P31mG5GFC30Xcyh_QYk959FP2sLul1K9MldRseOqDnIvKbRXY4c0OHMnmsQNoRhA"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수달 일일 학습 완수 시 '도트 뱃지'를 채워주는 마이크로 성취 인터랙션을 적용."
+  },
+  {
+    "n": "열공시간 (YTime)",
+    "t": "열공시간 - 스마트폰 뒤집기 집중 타이머",
+    "dev": "RinaSoft",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "5,000,000+",
+    "iv": 8001679,
+    "sc": 4.03,
+    "rt": 38298,
+    "f": [
+      "폰을 엎어놓으면 자동으로 측정되는 플립(Flip) 기반 타이머",
+      "일간/주간/월간 캘린더 타임라인 및 과목별 통계 차트"
+    ],
+    "p": [
+      "물리적으로 화면을 보지 않게 만들어 스마트폰 중독 원천 차단"
+    ],
+    "c": [
+      "인터페이스 디자인이 다소 클래식함"
+    ],
+    "ui": "대형 원형 다이얼 타이머 및 자이로 센서 제스처.",
+    "ux": "다크 블루와 민트 그린. 눈의 피로를 최소화한 저자극 UI.",
+    "u": "https://play.google.com/store/apps/details?id=kr.co.rinasoft.yktime&hl=ko&gl=kr",
+    "k": "ref",
+    "kt": "뒤집기 제스처 검토",
+    "ic": "https://play-lh.googleusercontent.com/l1X2a6wLC_vix7sLs3LUzD1TbF2PnJ1kb48oB2DditbVtn3ZfTuxmpverFSNpwfqhaATXeYi8-8uhfKwau-vhQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/PQS7usgSwBcf7_F61JRk82Q3a03a1srEhz-uw874OgpVF7-iTkuOPef1bZMC-QIOlAClZLwttjrK3wghVi9sdw",
+      "https://play-lh.googleusercontent.com/Ehyy7YJ42IjjDeaw-E7e8vf7u5ENne-AXY6g-U1loGczzjGCf3dcALHVCSFnTq6uxiKJ9XwBeSzrwQ0XvALS"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 실전 모의고사 80분 응시 중 '스마트폰 엎어두기 모드'를 옵션으로 제공해 종이 시험지 풀이에만 100% 몰입하도록 지원."
+  },
+  {
+    "n": "투두메이트 (todomate)",
+    "t": "투두메이트 - 감성 할 일 목록 & 친구 응원 플래너",
+    "dev": "todo mate",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "500,000+",
+    "iv": 877345,
+    "sc": 4.59,
+    "rt": 22537,
+    "f": [
+      "SNS 감성의 미니멀 To-Do 관리 및 과목별 컬러 태그",
+      "친구들과 서로의 학습 완수를 이모지 스티커로 응원하는 무해한 소통"
+    ],
+    "p": [
+      "경쟁 스트레스 없이 따뜻한 지지를 받으며 꾸준히 실천 가능"
+    ],
+    "c": [
+      "스톱워치 정밀 시간 측정 타이머는 미탑재"
+    ],
+    "ui": "상단 주간 캘린더 스트립 + 무한 스크롤 투두 리스트.",
+    "ux": "퓨어 화이트와 12가지 파스텔 컬러. 완료 체크 시 톡톡 터지는 부드러운 햅틱 반응.",
+    "u": "https://play.google.com/store/apps/details?id=com.undefined.mate&hl=ko&gl=kr",
+    "k": "ref",
+    "kt": "따뜻한 이모지 반응 참고",
+    "ic": "https://play-lh.googleusercontent.com/SqNdgjOsLrxylifKqShNyyok3V3VIZJmlF6qffIBp01dJd9mDfiCmgWXoJ8DvktjZZptg7ecWZISQSZODRX7BA",
+    "s": [
+      "https://play-lh.googleusercontent.com/RksiwNe01XF9fPt8Iuhf2-tnaelcfbxeKO-y03VFmAnzeCaJntKK43398jhXbznM3JfXXt9XadPNcPrFJvlg0w",
+      "https://play-lh.googleusercontent.com/MbBT0vEqHgDs5kpDwb2sQL7ndqBaerYwujZZvqxKKbAmj_uMUCD8AoR2DsU5UTwZtdUjogLdS5EzCX9MKRIr"
+    ],
+    "hsu_idea": "【한수 적용 방안】 오일장 학생 홈에서 학원 선생님이나 조교가 학생의 오답 복습 완료에 '불꽃' 또는 '엄지척' 스티커를 달아주는 따뜻한 피드백 메커니즘 차용."
+  },
+  {
+    "n": "타임스프레드 (TimeSpread)",
+    "t": "타임스프레드 - 잠금화면 시간표 & 공부 챌린지",
+    "dev": "Linkareer, Inc.",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "5,000,000+",
+    "iv": 7366549,
+    "sc": 4.52,
+    "rt": 85637,
+    "f": [
+      "폰을 켜자마자 바로 보는 잠금화면 시간표 및 D-Day 위젯",
+      "폰을 건드리지 않은 시간만큼 캐시가 쌓이는 방치형 리워드"
+    ],
+    "p": [
+      "앱을 따로 열지 않아도 첫 화면에서 일정 확인 가능"
+    ],
+    "c": [
+      "앱테크 중심 구조로 광고 노출 빈도가 높음"
+    ],
+    "ui": "잠금화면 오버레이 UI + 시간표 그리드.",
+    "ux": "가독성 높은 굵은 산세리프 디지털 시계와 파스텔 블록.",
+    "u": "https://play.google.com/store/apps/details?id=com.timespread.Timetable2&hl=ko&gl=kr",
+    "k": "skip",
+    "kt": "잠금화면 광고는 배제",
+    "ic": "https://play-lh.googleusercontent.com/IDliTamXOtLPAzGFEAI9p8E6sD060OjLVSFFHzzpFz1F-HoMgK9_2NjHwODr4H717aKpd_XoqnxDVvNuYohEiA",
+    "s": [
+      "https://play-lh.googleusercontent.com/VBd2mSHR_Fy7Jhr98Gu6J-jZmk0XJh3h5mPMqUSiBhYN717Ab5abKvy_pR7fMSvVQlPtiG5JF_26TgQPLBelCg",
+      "https://play-lh.googleusercontent.com/le-gcpNmICAhPbAlr_rQYaP4yWywF0Vp9rMCnsuw01_vcZtGk6PVFqNFGuXH4APmtZX9bSrhPSw_lVJ62JcGIQ"
+    ],
+    "hsu_idea": "【한수 적용 방안】 잠금화면 위젯 기능을 활용하여 '오늘 풀어야 할 한수달 DAY3 (남은 오답 2개)'를 홈 화면 위젯에 띄워 잊지 않고 풀게 유도."
+  },
+  {
+    "n": "챌린저스 (Challengers)",
+    "t": "챌린저스 - 목표 달성 습관 형성 챌린지",
+    "dev": "Whitecube Inc.",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "1,000,000+",
+    "iv": 1896515,
+    "sc": 4.41,
+    "rt": 25551,
+    "f": [
+      "행동경제학 손실 회피 심리를 활용한 습관 실천 챌린지",
+      "타임스탬프 카메라를 통한 당일 교재 풀이 사진 인증"
+    ],
+    "p": [
+      "실제 책상과 교재 필기를 직접 찍어 올려야 하므로 조작 불가"
+    ],
+    "c": [
+      "결제/상금 환급 시스템으로 순수 학습 툴과는 결이 다름"
+    ],
+    "ui": "홈 챌린지 큐레이션 + 전용 인앱 워터마크 카메라.",
+    "ux": "코발트 블루와 에너지 넘치는 옐로우.",
+    "u": "https://play.google.com/store/apps/details?id=kr.co.whitecube.chlngers&hl=ko&gl=kr",
+    "k": "skip",
+    "kt": "금전 베팅은 배제",
+    "ic": "https://play-lh.googleusercontent.com/D5HFymTXK-C2Szc10HmaE8fpkZTd5fQoZpOcn87njVe4dMRTtDvLu3p6rzrgbTRR0-NcyGtCBldaGR48kQeA5Q",
+    "s": [
+      "https://play-lh.googleusercontent.com/hGrq1pZ6_ZtzyR8zegrzdY_je0ewp3gVdT-a_uprGSW3E-_vLmWXyojWjv7e06VHZ1TchveLLH1IctFHIcEGnA",
+      "https://play-lh.googleusercontent.com/_lqSEhesJRpMPA8A6t1R4XnMbl7yxzLQ0fTPTuAtedWV1E06zxZyt_3UPn6GEorf8mOOTRwC-ZLRgpEyUfU"
+    ],
+    "hsu_idea": "【한수 적용 방안】 돈을 거는 대신 '학원 내 3주 완주 챌린지'로 활용: 한수달을 100% 기한 내 제출한 학생들에게 학원 차원의 리워드(교재 할인, 칭찬 쿠폰)를 주는 프로모션 템플릿 제공."
+  },
+  {
+    "n": "스터디리치 (StudyRich)",
+    "t": "스터디리치 - 시간대별 집중도 히트맵 분석 타이머",
+    "dev": "DREAMLADDERS",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "50,000+",
+    "iv": 61138,
+    "sc": 4.3,
+    "rt": 90,
+    "f": [
+      "공부 시간을 자산처럼 누적하는 컨셉의 타이머",
+      "시간대별 집중도 히트맵(Heatmap) 심층 분석으로 슬럼프 구간 진단"
+    ],
+    "p": [
+      "내가 하루 중 몇 시에 가장 공부가 잘되는지 객관적 파악 가능"
+    ],
+    "c": [
+      "초기 앱으로 사용자 커뮤니티 풀이 작음"
+    ],
+    "ui": "원형 게이지 타이머 및 히트맵 대시보드.",
+    "ux": "딥 퍼플과 골드/옐로우 테마.",
+    "u": "https://play.google.com/store/apps/details?id=io.dreamladders.studyrich&hl=ko&gl=kr",
+    "k": "ref",
+    "kt": "히트맵 분석 참고",
+    "ic": "https://play-lh.googleusercontent.com/WQ0ythBUEvDUKY7Wr01VqXbKr1PahS8XNlPZTlWDmdPo9g9ji1JnamNCgM1vk3eyVDe4eVDKxTChO5NnvA2sxA",
+    "s": [
+      "https://play-lh.googleusercontent.com/A_0j9l1dZ5Tsl8o_y-vnxsZIrNgLYb4nVrtSxbQ0KBGTmQZ8TGJSNKJfKGKxULlNPg2KegYv6NubwTZ501HRRg",
+      "https://play-lh.googleusercontent.com/dg3phJoti_K3D9FJE6CfVFBUFTyZCWaEkmVMflC1_DysYqrRmrheUMTPLgyJNFaGJUpiGWX_SLrBNZB4GgXZ"
+    ],
+    "hsu_idea": "【한수 적용 방안】 학생의 모의고사 풀이 시간대(예: 아침 8시 40분 국어 영역 시간) 집중도를 시각화하여 '수능 당일 바이오리듬 형성'에 기여."
+  },
+  {
+    "n": "안키드로이드 (AnkiDroid)",
+    "t": "AnkiDroid Flashcards - 에빙하우스 망각곡선 SRS",
+    "dev": "AnkiDroid Open Source Team",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "flashcard",
+    "sub_label": "🃏 SRS 플래시카드 & 암기",
+    "ins": "10,000,000+",
+    "iv": 24463395,
+    "sc": 4.74,
+    "rt": 167791,
+    "f": [
+      "에빙하우스 망각곡선 및 슈퍼메모(SM-2) 간격 반복(SRS) 알고리즘",
+      "학습자의 자기 평가('다시', '어려움', '알맞음', '쉬움')에 따른 다음 복습 주기 자동 계산",
+      "텍스트, 수식, 이미지, 음성 완벽 지원 및 100% 무료 오픈소스"
+    ],
+    "p": [
+      "과학적으로 검증된 장기기억 전환 효율 극대화",
+      "광고가 전혀 없고 순수한 학습 몰입 보장"
+    ],
+    "c": [
+      "현대적인 앱에 비해 UI가 투박하고 초기 설정의 러닝커브가 높음"
+    ],
+    "ui": "덱 리스트 -> 카드 뷰 -> 하단 4단계 평가 버튼.",
+    "ux": "순수 정보 전달에 집중한 머티리얼 실용주의 UI.",
+    "u": "https://play.google.com/store/apps/details?id=com.ichi2.anki&hl=en&gl=us",
+    "k": "idea",
+    "kt": "한수 복습 간격 핵심 참고",
+    "ic": "https://play-lh.googleusercontent.com/P0vG3wxzsS8UxJgIMEKEAcqdGfrgNrK4tJAA5-Tp3SPn3_fSdiTYjTJIkDzlGPmU7YtPIYSndmd_zf_Askafpw",
+    "s": [
+      "https://play-lh.googleusercontent.com/zNd1jtMHVnUDxQvqWz1uYbZ2iJGDF55aNplIid8FWsvTGO9wi0dlflg66dIGXQjupoysiiT4BInueZSoZPZuaw",
+      "https://play-lh.googleusercontent.com/HOi9wkTiWcFeCbUMFU3CfVuIMooCUUmRXX-6qdD_-U9KpSzlHhYaj4uZCUhs0wBuFB41Ru44jj8FeQX5dYVLtw"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ★오일장 05번 아이디어의 근간: 안키의 4단계를 수험생에게 맞게 '확실히 알았어요 / 아직 헷갈려요' 2단계로 단순화하여, 헷갈린 문항은 D+1에 즉시 다시 노출하고 완전히 아는 문항은 D+7로 넘겨 복습 효율을 3배 향상."
+  },
+  {
+    "n": "퀴즐렛 (Quizlet)",
+    "t": "Quizlet - 플래시카드 & AI 튜터 Q-Chat",
+    "dev": "Quizlet Inc.",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "flashcard",
+    "sub_label": "🃏 SRS 플래시카드 & 암기",
+    "ins": "50,000,000+",
+    "iv": 63689541,
+    "sc": 4.68,
+    "rt": 922557,
+    "f": [
+      "전 세계 6,300만 명이 사용하는 디지털 플래시카드 & 단어장 플랫폼",
+      "능동적 회상 기반 주관식 쓰기, 퀴즈, 매칭 게임 모드",
+      "AI 튜터 Q-Chat을 통한 소크라테스식 개념 질의응답"
+    ],
+    "p": [
+      "단순 암기를 넘어 다채로운 게임형 인터랙션으로 지루함 탈피",
+      "모바일, 태블릿, 웹 간 실시간 클라우드 동기화"
+    ],
+    "c": [
+      "최근 무료 버전 기능 제한 및 유료 구독(Plus) 유도 심화"
+    ],
+    "ui": "카드 스와이프 제스처 및 대형 카드 모듈 뷰.",
+    "ux": "인디고 블루와 민트 악센트. 3D 회전 플립 애니메이션.",
+    "u": "https://play.google.com/store/apps/details?id=com.quizlet.quizletandroid&hl=en&gl=us",
+    "k": "ref",
+    "kt": "모션 인터랙션 참고",
+    "ic": "https://play-lh.googleusercontent.com/ppK0J4O_f4d2GBDaNEUQky_LoHfv6TKTBUVjNvD6vVSOhRF6V9uKm4W2VJZ-z6nMEfCUW5QICZF3A8GhBVOPFKQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/FIG8kxLD8MtZ7DIj3YhjCQaeG2I-FHVTYHZP_YqxqiHg6I6RqPYEMafkFTHqy6-85kJ_Ce6c9sVcVYHPFGihVg",
+      "https://play-lh.googleusercontent.com/20lTqcLr_OZLxFZtmEDudvBEzcF8qY9WU-mOQVkxu0Vjj03pCraTjVFI2hhQGVPhVcyUrnFb-5rysWkKbfGh"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 국어 필수 어휘 및 고전시가 고어(古語) 암기장에 퀴즐렛 스타일의 카드 플립 인터랙션을 도입해 등하굣길 5분 암기 코너 운영."
+  },
+  {
+    "n": "바이어 (Vaia / 구 StudySmarter)",
+    "t": "Vaia - AI 문서 요약 & 플래시카드 플래너",
+    "dev": "Vaia",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "flashcard",
+    "sub_label": "🃏 SRS 플래시카드 & 암기",
+    "ins": "10,000,000+",
+    "iv": 10403490,
+    "sc": 4.52,
+    "rt": 33288,
+    "f": [
+      "강의 PDF나 교재 업로드 시 AI 핵심 요약 및 퀴즈 자동 생성",
+      "시험일까지의 학습 진행률 예측 알고리즘"
+    ],
+    "p": [
+      "방대한 교재의 핵심 정리를 자동화하여 복습 준비 시간 단축"
+    ],
+    "c": [
+      "한국어 교재 인식률이 유럽어 대비 상대적으로 떨어짐"
+    ],
+    "ui": "스터디 세트 브라우저 + 중앙 노트/플래시카드 뷰어.",
+    "ux": "바이올렛/퍼플을 메인으로 한 지적이고 모던한 비주얼.",
+    "u": "https://play.google.com/store/apps/details?id=com.studysmarter&hl=en&gl=us",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/cVvHqWn9zhdqLCnHc_UB0HdwOU0-JpgWD0AX9fTEkWU-5_g8mB8gCTksxD8Ton7X4ztU733T3tenlJXwZdl3Xg",
+    "s": [
+      "https://play-lh.googleusercontent.com/hzRCrNw4QHrm1tOVCEZ7aYFMarL27UsLBakyowuyvJ2Np_r3m5V0fXUAiKLbKrNLPN8_RbU5LOQgt5wBbbnfTMo",
+      "https://play-lh.googleusercontent.com/LzG8KEt5vBowDazNqRPidctImVCRvd8ufjjncIZFIu0MEMq3O76h37Lswudqa05wUVWNdUmTI-mzMa_JrJxe2w"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 국어 독서 지문에서 핵심 개념어와 문단 요약문을 오일장 오답 화면 상단에 3줄 요약 카드로 자동 브리핑."
+  },
+  {
+    "n": "틱틱 (TickTick)",
+    "t": "TickTick - 캘린더 타임블로킹 & 뽀모도로 플래너",
+    "dev": "TickTick Limited",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "productivity",
+    "sub_label": "📅 타임블로킹 & 일정 통합 생산성",
+    "ins": "10,000,000+",
+    "iv": 11671516,
+    "sc": 4.6,
+    "rt": 165993,
+    "f": [
+      "캘린더에서 드래그 앤 드롭으로 일정을 배치하는 타임블로킹",
+      "내장 뽀모도로 타이머와 연동되는 실시간 집중 시간 통계"
+    ],
+    "p": [
+      "계획(To-Do)과 실행(Pomodoro)과 피드백의 완벽한 일원화"
+    ],
+    "c": [
+      "핵심 타임블록 캘린더는 유료 프리미엄 구독 필요"
+    ],
+    "ui": "하단 5탭 및 일간/주간 캘린더 스와이프 내비게이션.",
+    "ux": "60fps의 극도로 매끄러운 제스처와 세계 정상급 완성도.",
+    "u": "https://play.google.com/store/apps/details?id=com.ticktick.task&hl=en&gl=us",
+    "k": "ref",
+    "kt": "UI 마감 품질 참고",
+    "ic": "https://play-lh.googleusercontent.com/cStkq8fqyxyFJc2mK1_MT8aNhsaU_Fy5cD5jd6-bsshZf-pC_WAdyR-iw7NIe99W5A2wNEXBGuzOtDorNcSSJIk",
+    "s": [
+      "https://play-lh.googleusercontent.com/tt58zbIEsXs9HtCD3pU9CVde37JxJcm3BSTZpeP3HSEKu8evCtjgqf2lmA6JOzXMWCn7ZtOHJPKc93GoEemm",
+      "https://play-lh.googleusercontent.com/fNDqPH6VnYVDaarpQoy0PsAW9BprX8Aft4IMZtKcH_vEz72Afe94nM_pJwMz8dzFcEB70d7zqfyAGRx6Pvjc"
+    ],
+    "hsu_idea": "【한수 적용 방안】 주간 학습 계획에서 오일장 한수달 DAY1~DAY5 풀이 시간을 캘린더 블록으로 자동 배치해주는 스케줄링 가이드 도입."
+  },
+  {
+    "n": "포커스 투두 (Focus To-Do)",
+    "t": "Focus To-Do - 프로젝트별 뽀모도로 작업 트리",
+    "dev": "SuperElement Soft",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "productivity",
+    "sub_label": "📅 타임블로킹 & 일정 통합 생산성",
+    "ins": "10,000,000+",
+    "iv": 11789226,
+    "sc": 4.61,
+    "rt": 288072,
+    "f": [
+      "뽀모도로(25분+5분)와 과목별 세부 할 일 트리의 결합",
+      "각 과제별 예상 뽀모도로 개수 할당 및 실제 소요량 오차 분석"
+    ],
+    "p": [
+      "내가 어떤 과목에 몇 시간을 썼는지 정밀한 시간 가계부 작성"
+    ],
+    "c": [
+      "단순 타이머를 원하는 사용자에게는 화면 설정이 다소 복잡"
+    ],
+    "ui": "좌측 작업 목록 + 우측 대형 뽀모도로 타이머 다이얼.",
+    "ux": "토마토 레드와 다크 그레이 테마.",
+    "u": "https://play.google.com/store/apps/details?id=com.superelement.pomodoro&hl=en&gl=us",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/RkfUXj52DJV48Z_3JiyNKQWNS2kby7ZwKY6M3CfM58uwhCnZAEb5EEGA9sazM901QU9YMy8sV9DgrhOopX0PlQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/F3mTgQBFKjNaiRd4uXtrgMDvAmCUSFMvU8_pl0SrvrQawNTyORXJx_Ub_hSvocpCtlWrBTdo8BJvxH91d36O",
+      "https://play-lh.googleusercontent.com/BaJhg1PESLN-4oSJKSEsROYMpa-uCrcJbxYUwK0UTmWL17Zg126WfQK6En8AW4f-c3utIYuIE6w7mw1j8Pt0pA"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 국어 1회 풀이 시 권장 소요 시간(화작/언매 15분, 문학 25분, 독서 35분, 마킹 5분)의 타임 블록 가이드를 제공."
+  },
+  {
+    "n": "스쿨 플래너 (School Planner)",
+    "t": "School Planner - 학생 전용 올인원 학업 스케줄러",
+    "dev": "Andrea Dal Cin",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "productivity",
+    "sub_label": "📅 타임블로킹 & 일정 통합 생산성",
+    "ins": "10,000,000+",
+    "iv": 17976682,
+    "sc": 4.27,
+    "rt": 194374,
+    "f": [
+      "시간표, 숙제 마감일, 시험 일정, 성적 GPA 통합 관리",
+      "과목별 결석 횟수 및 과제 제출 기한 알림"
+    ],
+    "p": [
+      "학교 생활 전반의 일정을 한곳에서 체계적으로 정리"
+    ],
+    "c": [
+      "순공시간을 재는 스톱워치 기능 부재"
+    ],
+    "ui": "측면 네비게이션 드로어와 캘린더 그리드/아젠다 뷰.",
+    "ux": "과목별 고유 색상 블록 머티리얼 디자인.",
+    "u": "https://play.google.com/store/apps/details?id=daldev.android.gradehelper&hl=en&gl=us",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/VcN8-gkdSSJwlz6Efj50_mB__MgpNy44neFIDVaioNo48pVs4uLvmdx-rpeaTWHMZlYV7UoXL_HihnPuHEEniw",
+    "s": [
+      "https://play-lh.googleusercontent.com/c8WxbhDjvIH52GMCh1M-z7KLq1k8MKvHeOq1k2I_W2YU2Y25eoM3cKE0Qq1zKOmy9EYstSMNKjkae9cD-ovSXg",
+      "https://play-lh.googleusercontent.com/YYJn7iMB4kZ8gujZJx_b9KvtAraEFNgqOSL-BSuA9kJHTxoZgnsh_r9dLz-PsogcpWtOUWfImREGodsUBJsE"
+    ],
+    "hsu_idea": "【한수 적용 방안】 학원의 한수 교재 배부일과 과제 마감일을 연동하여 '이번 주 금요일까지 한수달 4호 제출' D-Day 위젯 제공."
+  },
+  {
+    "n": "마이 스터디 라이프 (My Study Life)",
+    "t": "My Study Life - 회전식 시간표 & 과제 플래너",
+    "dev": "My Study Life, Ltd.",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "productivity",
+    "sub_label": "📅 타임블로킹 & 일정 통합 생산성",
+    "ins": "5,000,000+",
+    "iv": 5870002,
+    "sc": 2.63,
+    "rt": 59514,
+    "f": [
+      "A/B주 회전식 학사 시간표 및 마감 임박 과제 대시보드 브리핑"
+    ],
+    "p": [
+      "복잡한 학사 일정을 직관적으로 구획화"
+    ],
+    "c": [
+      "최근 업데이트 후 동기화 버그로 평점 하락"
+    ],
+    "ui": "대시보드 요약 카드 + 캘린더/과제 탭.",
+    "ux": "아쿠아 블루와 다크 네이비의 카드 레이아웃.",
+    "u": "https://play.google.com/store/apps/details?id=com.virblue.mystudylife&hl=en&gl=us",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/1ZwTyHtDGiNLBLN6y35NQQ1W8BRMqoef3gfXqo8GtJrGI_Ly0CAk3mNF2s_ZntzqvUO0wh5x_k5WOjEcopUrvw",
+    "s": [
+      "https://play-lh.googleusercontent.com/T12ZfMxtSvazMc_ibGBCsdSBoKCkEigbtqEYRVR6oSnvGOTxGaLJ84x7KEQvASfS1gDmiPNv1l37NmUjmMbk8UQ",
+      "https://play-lh.googleusercontent.com/7ggMN8LvwKgPV7oewWcPg4W9v8TZBTlZOy_xKjT8FwrsT-7YM6KbDIJMZh66Lvh6o4cxaOMB5VjznnXmxTEI"
+    ],
+    "hsu_idea": "【한수 적용 방안】 학원의 격주 모의고사 시행 주간과 일반 주간지 주간을 직관적인 배너로 구분 안내."
+  },
+  {
+    "n": "스터디플러스 (Studyplus)",
+    "t": "Studyplus - 일본 1위 수험생 학습 기록 SNS & 바코드 연동",
+    "dev": "Studyplus Inc",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "barcode_sns",
+    "sub_label": "📚 교재 바코드 연동 & 수험생 SNS",
+    "ins": "1,000,000+",
+    "iv": 2664975,
+    "sc": 4.69,
+    "rt": 37690,
+    "f": [
+      "일본 수험생 3명 중 1명이 사용하는 독보적 1위 학습 SNS",
+      "바코드 스캔으로 시판 교재/참고서 즉시 등록 및 페이지 누적 기록",
+      "주간/월간 공부시간 막대그래프 및 동일 지망 대학 라이벌 타임라인"
+    ],
+    "p": [
+      "모든 입시 참고서 DB가 등록되어 있어 교재 등록이 압도적으로 간편",
+      "목표 대학이 같은 친구들의 공부량을 보며 건강한 자극 형성"
+    ],
+    "c": [
+      "친구 타임라인을 구경하느라 시간을 허비하는 역효과"
+    ],
+    "ui": "하단 5탭 및 교재 바코드 스캐너 원터치 플로팅 버튼.",
+    "ux": "스카이블루와 화이트. 깔끔한 서재를 만드는 시각적 만족감.",
+    "u": "https://play.google.com/store/apps/details?id=jp.studyplus.android.app&hl=ja&gl=jp",
+    "k": "idea",
+    "kt": "반 평균 비교의 핵심 참고",
+    "ic": "https://play-lh.googleusercontent.com/1W7rtxCAloN8y5xzEqYbXlXNJ87q-mgnw9jevvLL8dJvpKw_uwAWShxcwtzKbKG1YoJROpKwlpWk3JLEICKZKA",
+    "s": [
+      "https://play-lh.googleusercontent.com/1W7rtxCAloN8y5xzEqYbXlXNJ87q-mgnw9jevvLL8dJvpKw_uwAWShxcwtzKbKG1YoJROpKwlpWk3JLEICKZKA",
+      "https://play-lh.googleusercontent.com/eSsPl-Z_oWwGZda5r6-dARA3odfESwdEd6rgj-l8oZ4yc0iwkkBINyhGKkaGyqrAts3_1C2EG1r0hyRQc0K_"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ★오일장 06번 아이디어의 근간: 열품타식 살벌한 순위 대신, Studyplus처럼 '우리 학원 같은 반 평균 정답률'을 내 점수 옆에 조용히 띄워주어 불필요한 압박 없이 객관적 위치를 파악하게 지원."
+  },
+  {
+    "n": "스터디 사프리 (Study Sapuri)",
+    "t": "Study Sapuri - 전국 수험 강좌 & 학부모 주간 리포트 자동 발송",
+    "dev": "Recruit Co.,Ltd.",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "parent_report",
+    "sub_label": "👨‍👩‍👧 수험 인강 & 학부모 주간 리포트",
+    "ins": "1,000,000+",
+    "iv": 1329166,
+    "sc": 4.42,
+    "rt": 4136,
+    "f": [
+      "초·중·고·대학 수험 전과목 온라인 강의 및 진도율 아카이빙",
+      "학습 리포트를 보호자에게 주 1회 자동으로 전송하는 페어런트 링크 시스템"
+    ],
+    "p": [
+      "학부모가 앱을 굳이 설치하지 않아도 주간 학습 상황을 신뢰성 있게 수신"
+    ],
+    "c": [
+      "UI가 학사 행정 시스템처럼 다소 정형화되어 있음"
+    ],
+    "ui": "과목 트리 구조 내비게이션 + 동영상 진도율 트래커.",
+    "ux": "네이비와 에메랄드 그린 포인트. 텍스트 가독성을 최우선한 차트.",
+    "u": "https://play.google.com/store/apps/details?id=jp.studysapuri.android&hl=ja&gl=jp",
+    "k": "idea",
+    "kt": "학부모 주간 리포트 핵심 참고",
+    "ic": "https://play-lh.googleusercontent.com/U9r_2jknDu4ULXA1fqjWtOkcCbh4z_UEGvm-EvSVAxpdz-FdTpM_-xGbTuxHn0TuD1_b4Z_i3M4joDPiIZOB87M",
+    "s": [
+      "https://play-lh.googleusercontent.com/U9r_2jknDu4ULXA1fqjWtOkcCbh4z_UEGvm-EvSVAxpdz-FdTpM_-xGbTuxHn0TuD1_b4Z_i3M4joDPiIZOB87M",
+      "https://play-lh.googleusercontent.com/P9nk2VuT91iImV_wwEWWluTdtZ1QoRJ0VLTaXNKTZJ3F4y8WwUxQ55ya8YU-_vKxhT9Hh9FrL9zMn7UMBPiyIgU"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ★오일장 03번 아이디어의 근간: 학원 관리자가 매번 수동으로 학부모에게 연락하지 않아도, 매주 월요일 아침 '지난주 한수 모의고사 응시 결과 및 오답 복습률'을 알림톡 링크로 자동 발송하여 학원의 신뢰도 획기적 제고."
+  },
+  {
+    "n": "스타사프 잉글리시 (StudySapuri TOEIC)",
+    "t": "StudySapuri ENGLISH - 마이크로 러닝 진도 트래커",
+    "dev": "Recruit Co.,Ltd.",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "parent_report",
+    "sub_label": "👨‍👩‍👧 수험 인강 & 학부모 주간 리포트",
+    "ins": "1,000,000+",
+    "iv": 1665746,
+    "sc": 4.43,
+    "rt": 7228,
+    "f": [
+      "3분~5분 단위 마이크로 러닝 레슨 및 일일 목표 달성률 게이지",
+      "연속 학습 일수(스트릭) 및 취약 파트 집중 복습 리마인더"
+    ],
+    "p": [
+      "자투리 시간을 정밀하게 활용하는 모듈형 커리큘럼"
+    ],
+    "c": [
+      "월정액 구독료가 고가임"
+    ],
+    "ui": "원형 진도율 게이지 상시 노출.",
+    "ux": "로열 블루와 골드 악센트.",
+    "u": "https://play.google.com/store/apps/details?id=jp.studysapurienglish.toeic&hl=ja&gl=jp",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/pkoHO_ejfIAkjM5wSJzcodnv_YMVAWH4UWO80G-2wh6Jao9H0Bt3EYsS2m38tZfXlVqktimqtb8Zhs-11S3DbA",
+    "s": [
+      "https://play-lh.googleusercontent.com/pkoHO_ejfIAkjM5wSJzcodnv_YMVAWH4UWO80G-2wh6Jao9H0Bt3EYsS2m38tZfXlVqktimqtb8Zhs-11S3DbA",
+      "https://play-lh.googleusercontent.com/YTo2yXtIRtdrHY9a1I5HIltEOJXWfuagaDAVOwPj1tNx3DqkDkXpukjLtXN30gdTueyGXT-jO-IA_7JLZLJv7A"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수달 주간지의 하루 15분 풀이 루틴을 '스트릭 게이지'로 시각화."
+  },
+  {
+    "n": "슈추 (集中 / bondavi)",
+    "t": "集中 - 군더더기 0% 집중 타이머 & 자가 평가",
+    "dev": "bondavi Inc.",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "minimal_timer",
+    "sub_label": "⏱️ 미니멀 뽀모도로 & 생활계획표",
+    "ins": "500,000+",
+    "iv": 615025,
+    "sc": 4.82,
+    "rt": 4519,
+    "f": [
+      "광고, 회원가입, 군더더기 기능을 100% 배제한 1초 즉시 실행 타이머",
+      "공부 종료 후 집중도 자가 평가(1~5점) 및 일간 누적치"
+    ],
+    "p": [
+      "압도적으로 가볍고 시각적 피로도가 0에 수렴"
+    ],
+    "c": [
+      "복잡한 수험 분석 기능은 전혀 없음"
+    ],
+    "ui": "거대한 시간 숫자와 단 하나의 시작 버튼.",
+    "ux": "와비사비(여백의 미) 흑백 모노크롬.",
+    "u": "https://play.google.com/store/apps/details?id=jp.bondavi.timer&hl=ja&gl=jp",
+    "k": "review",
+    "kt": "자가 평가 기능 검토",
+    "ic": "https://play-lh.googleusercontent.com/1A9Iu8kh6mtnmrZXfIw4MXx9ON8JkYevIoJS9CfY5AH6cCqnAcsnPHaHuvwzwFRUZUW-fI_YM--DPjJBApBHUQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/1A9Iu8kh6mtnmrZXfIw4MXx9ON8JkYevIoJS9CfY5AH6cCqnAcsnPHaHuvwzwFRUZUW-fI_YM--DPjJBApBHUQ",
+      "https://play-lh.googleusercontent.com/bEhbK-f81yPBApVUORonfN8gaDuyXDJPKffMsN3v-x4Vx8NAUMSz5Or9heCjwLsERno4Bg3Ys1QCDS2nk71Z"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 모의고사 응시 직후 '오늘 나의 실전 집중도'를 1~5점으로 가볍게 터치하게 하여 시험 컨디션 기록 지원."
+  },
+  {
+    "n": "원 그래프 스케줄 (GraphSchedule)",
+    "t": "一日予定表 - 24시간 원형 파이차트 생활계획표",
+    "dev": "Kiyoh Inc.",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "minimal_timer",
+    "sub_label": "⏱️ 미니멀 뽀모도로 & 생활계획표",
+    "ins": "500,000+",
+    "iv": 573353,
+    "sc": 4.55,
+    "rt": 9964,
+    "f": [
+      "아날로그 시계 파이차트로 하루 24시간을 피자 조각처럼 시각화",
+      "계획(Plan)과 실제 실행(Do)의 듀얼 원 그래프 비교"
+    ],
+    "p": [
+      "하루 중 어디서 시간이 새어 나갔는지 한눈에 파악"
+    ],
+    "c": [
+      "매 시간대별 수동 입력 공수가 큼"
+    ],
+    "ui": "상단 듀얼 원 그래프 vs 하단 타임라인.",
+    "ux": "방학 생활계획표를 연상시키는 직관적인 원형 컬러 블록.",
+    "u": "https://play.google.com/store/apps/details?id=com.kiyocorp.GraphSchedule&hl=ja&gl=jp",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/NGgbdPtIgbnedVsEBjirDOKyLjmG37Geey39cBdMuaHiLRahy39G13V5-s3vrkGaSLzvOLVt5x7ts7Gig54cEg",
+    "s": [
+      "https://play-lh.googleusercontent.com/NGgbdPtIgbnedVsEBjirDOKyLjmG37Geey39cBdMuaHiLRahy39G13V5-s3vrkGaSLzvOLVt5x7ts7Gig54cEg",
+      "https://play-lh.googleusercontent.com/T1eNA5fcGvnWH9KXjJ7o1AD19v_zbuWKu1mVm91rSALdJFSNUDr1dYVrtpw6RyoICDSOqPtdzxdlldrP9ca8"
+    ],
+    "hsu_idea": "【한수 적용 방안】 하루 중 국어 공부 비중을 24시간 시계에 조용히 매핑."
+  },
+  {
+    "n": "테스트북 (Testbook)",
+    "t": "Testbook - 인도 5,400만 수험생의 모의고사 문항별 시간 분석",
+    "dev": "Testbook: Exam Prep App",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "50,000,000+",
+    "iv": 54526835,
+    "sc": 4.35,
+    "rt": 888163,
+    "f": [
+      "모의고사 문항당 소요 시간을 초 단위로 정밀 측정",
+      "'시간 낭비 문항(시간을 과도하게 쓰고 틀린 문제)' 자동 추출",
+      "전국 합격권 수험생의 문항당 평균 시간 배분과 내 소요 시간 비교"
+    ],
+    "p": [
+      "시험 시간 80분 중 어디서 시간을 허비했는지 뼈아프게 짚어주는 최고의 시간 분석",
+      "틀렸는데 오래 걸린 문항을 최우선 복습 대상으로 지정"
+    ],
+    "c": [
+      "순수 타이머보다는 객관식 모의고사 풀이에 집중됨"
+    ],
+    "ui": "테스트 대시보드 + 문항별 소요시간 막대그래프 테이블.",
+    "ux": "스카이블루와 차콜 그레이. 레이더 차트로 취약점 시각화.",
+    "u": "https://play.google.com/store/apps/details?id=com.testbook.tbapp&hl=en&gl=in",
+    "k": "idea",
+    "kt": "문항별 시간 표시의 핵심 참고",
+    "ic": "https://play-lh.googleusercontent.com/yDzpQ4k7EGV1jzLfWLpahjvREbpaoQIsHNWWSiH2bus6CURnW3QEnCE9Fm93MIXt958mEACG7qepDBfsfF1c",
+    "s": [
+      "https://play-lh.googleusercontent.com/yDzpQ4k7EGV1jzLfWLpahjvREbpaoQIsHNWWSiH2bus6CURnW3QEnCE9Fm93MIXt958mEACG7qepDBfsfF1c",
+      "https://play-lh.googleusercontent.com/uS6X03ZMQofi_vSad1H7kF_UFWSRAXKANYCTv1LlW51qCGVdHH-rz7pW1scSuSnJFSvfLiQl5AmdjlZzfnIe7Rs"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ★오일장 01번 아이디어의 근간: 수능 국어 80분 동안 학생들이 겪는 가장 큰 문제는 '독서 고난도 한 지문에서 20분을 허비하고 문학을 다 못 푸는 것'. 오일장 회차 결과표에 문항별 시간 열을 넣고, '틀렸는데 3분 이상 쓴 문항'에 붉은 뱃지를 달아 선생님 상담 시 집중 지도."
+  },
+  {
+    "n": "이그잼 카운트다운 (Exam Countdown)",
+    "t": "Exam Countdown - 시험 D-Day 초 단위 카운트다운",
+    "dev": "LazyByte Labs",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "50,000+",
+    "iv": 81510,
+    "sc": 4.49,
+    "rt": 1350,
+    "f": [
+      "주요 시험일 D-Day 카운트다운 및 시험별 준비물 리마인더",
+      "홈 화면 D-Day 위젯 및 상단 알림바 고정"
+    ],
+    "p": [
+      "남은 날을 늘 보게 두는 것만으로도 앱을 켜는 확실한 이유 부여"
+    ],
+    "c": [
+      "공부 시간 측정 기능은 부재"
+    ],
+    "ui": "시험 카드 리스트 및 전체화면 카운트다운.",
+    "ux": "미니멀하고 세련된 카드 레이아웃.",
+    "u": "https://play.google.com/store/apps/details?id=com.lazybyte.examcountdown&hl=en&gl=in",
+    "k": "idea",
+    "kt": "수능 D-Day 핵심 참고",
+    "ic": "https://play-lh.googleusercontent.com/EBZXKFgGAc7RwSVCFkpJZcjWYxGjugcp7hdPbrf-riMKiQltBummfQXNDA3GfjCxnqfGLDaRcQlY3r_IB6aA",
+    "s": [
+      "https://play-lh.googleusercontent.com/EBZXKFgGAc7RwSVCFkpJZcjWYxGjugcp7hdPbrf-riMKiQltBummfQXNDA3GfjCxnqfGLDaRcQlY3r_IB6aA",
+      "https://play-lh.googleusercontent.com/97qh6jiyfa-LlfYo43gdEVgBQY_1_wqL9_81uE1gg2uS6XHwkFnhWwPieH1vzVKiW0TCwBRzL9AkDIFfa21j"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ★오일장 02번 아이디어의 근간: 오일장 홈 상단에 '2027 수능까지 D-○○○' 한 줄을 조용하게 배치하여 매일 아침 긴장감과 방문 목적을 유지."
+  },
+  {
+    "n": "언아카데미 (Unacademy)",
+    "t": "Unacademy - 1억 수험생의 학습 진도 트래커",
+    "dev": "Unacademy",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "100,000,000+",
+    "iv": 109292055,
+    "sc": 4.12,
+    "rt": 1256238,
+    "f": [
+      "UPSC/JEE/NEET 수험생 진도 트래커 및 AI 취약 단원 추천"
+    ],
+    "p": [
+      "인도 최고의 스타 강사진과 방대한 수험생 빅데이터 통합"
+    ],
+    "c": [
+      "앱 용량이 크고 저사양 폰에서 다소 무거움"
+    ],
+    "ui": "일일 목표 카드 + 타임테이블 플래너.",
+    "ux": "딥 그린과 화이트의 신뢰감 있는 UI.",
+    "u": "https://play.google.com/store/apps/details?id=com.unacademyapp&hl=en&gl=in",
+    "k": "skip",
+    "kt": "실시간 전국 순위는 배제",
+    "ic": "https://play-lh.googleusercontent.com/7xGL6ec4d0_WtFf08W6_1QbJSEoiPZqRaaXgFZqOybnIVaSBqSyV6rziIgq1Tbxn1F9qmglUKlKvXhLYIQtk",
+    "s": [
+      "https://play-lh.googleusercontent.com/7xGL6ec4d0_WtFf08W6_1QbJSEoiPZqRaaXgFZqOybnIVaSBqSyV6rziIgq1Tbxn1F9qmglUKlKvXhLYIQtk",
+      "https://play-lh.googleusercontent.com/wAr4b7JjwaV_dWz-SjsRPG8KazDxT-TwyugEyiK6rS-VoTVHqY_mgT-g7LRpgYxEz56aexbRlXKWMHj1sNKjrA"
+    ],
+    "hsu_idea": "【한수 적용 방안】 취약 단원(예: 독서 과학기술 제재) 진단 후 맞춤형 학습 플랜 제시 기능 차용."
+  },
+  {
+    "n": "피직스 왈라 (Physics Wallah)",
+    "t": "PW - 데일리 실전 과제(DPP) 제출 관리",
+    "dev": "Physicswallah",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "50,000,000+",
+    "iv": 59271791,
+    "sc": 4.72,
+    "rt": 1419695,
+    "f": [
+      "매일 풀어서 제출해야 하는 DPP(Daily Practice Problems) 관리 시스템"
+    ],
+    "p": [
+      "매일 정해진 과제를 풀지 않으면 다음 진도를 못 나가게 하는 강제력"
+    ],
+    "c": [
+      "접속자가 몰릴 때 서버 지연 간혹 발생"
+    ],
+    "ui": "일일 DPP 체크리스트 + 비디오 해설 연동.",
+    "ux": "블랙 & 딥 블루와 옐로우 포인트.",
+    "u": "https://play.google.com/store/apps/details?id=xyz.penpencil.physicswala&hl=en&gl=in",
+    "k": "ref",
+    "kt": "데일리 과제 시스템 참고",
+    "ic": "https://play-lh.googleusercontent.com/q8mGGQnHudBQ6EZxao2atLToGEg9vSqdpDI1aciEjCkJYKF1zBi7a3SVv7nzipzdCH1fSeZHISxk7Q3LSNkE4g",
+    "s": [
+      "https://play-lh.googleusercontent.com/q8mGGQnHudBQ6EZxao2atLToGEg9vSqdpDI1aciEjCkJYKF1zBi7a3SVv7nzipzdCH1fSeZHISxk7Q3LSNkE4g",
+      "https://play-lh.googleusercontent.com/MUlyX-Aqy74HF3CoHxMbooBNyeQaVV1OwqlCUETrJOAWj2iNrboTi0keykXj14tWihS8YT5sRFzs3mmkP2uw3A"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수달의 DAY1~DAY5 일일 과제를 DPP 스타일로 구성하여 매일 정해진 시간에 제출 확인."
+  },
+  {
+    "n": "플로모 (flomo / 浮墨笔记)",
+    "t": "flomo - SNS 쓰듯 1줄 학습 메모 & 망각곡선 복습 알림",
+    "dev": "flomo",
+    "r": "cn",
+    "rl": "🇨🇳 중국",
+    "sub": "note_review",
+    "sub_label": "💡 카드형 메모 & 망각곡선 복습",
+    "ins": "10,000+",
+    "iv": 33599,
+    "sc": 4.67,
+    "rt": 429,
+    "f": [
+      "SNS에 글 쓰듯 부담 없이 1줄로 오답 이유와 개념 요약 기록",
+      "과거에 적어둔 오답 메모가 에빙하우스 망각곡선에 따라 매일 무작위 복습 알림으로 배달",
+      "잔디 심기 히트맵 캘린더를 통한 매일의 기록 성취감 시각화"
+    ],
+    "p": [
+      "알림이 '앱을 켜라'가 아니라 '볼 오답 카드가 3개 있다'라서 열람률이 압도적으로 높음",
+      "길고 거창한 오답노트 작성 부담을 완전히 해소"
+    ],
+    "c": [
+      "시간을 측정하는 스톱워치 기능은 없음"
+    ],
+    "ui": "단일 입력창 중심의 피드 뷰 + 태그 필터.",
+    "ux": "네오 브루탈리즘 형광 그린과 딥 블랙의 세련된 미니멀리즘.",
+    "u": "https://play.google.com/store/apps/details?id=com.flomo.app&hl=zh&gl=us",
+    "k": "idea",
+    "kt": "복습 알림 문구의 핵심 참고",
+    "ic": "https://play-lh.googleusercontent.com/2J6FANxKSTWGVTRWUjvwWYAtfrJ_YconELNBhp3myqnTn5NLL5xnbdVnJyPXlbNjSg9xyig-fcfgMirB0snL",
+    "s": [
+      "https://play-lh.googleusercontent.com/2J6FANxKSTWGVTRWUjvwWYAtfrJ_YconELNBhp3myqnTn5NLL5xnbdVnJyPXlbNjSg9xyig-fcfgMirB0snL",
+      "https://play-lh.googleusercontent.com/BmanDOKJoyu_1PWGzfI7VbUDPQY3VS-VBR-t_nruMg7CYwCk8E8TOZJNlAblMx4ZkOlb_9MgT_D-eL16Q4WnGg"
+    ],
+    "hsu_idea": "【한수 적용 방안】 ★오일장 04번 아이디어의 근간: 푸시 알림 문구를 '오늘 복습할 오답 3개 · 시즌1 4호 DAY2 고전시가'처럼 구체적인 개수와 문제 항목을 명시하여 발송. 학생이 앱을 켜야 할 실질적인 이유를 제공."
+  },
+  {
+    "n": "캠스캐너 (CamScanner)",
+    "t": "CamScanner - 시험지 손글씨 원클릭 지우개 & 오답 바인더",
+    "dev": "INTSIG PTE",
+    "r": "cn",
+    "rl": "🇨🇳 중국",
+    "sub": "exam_eraser",
+    "sub_label": "📝 시험지 지우개 & 오답 바인더",
+    "ins": "500,000,000+",
+    "iv": 580455599,
+    "sc": 4.58,
+    "rt": 5061468,
+    "f": [
+      "시험지 지우개(试卷擦除): 손글씨 풀이와 채점 동그라미를 지워 깨끗한 원본 시험지로 복원",
+      "오답 노트 태그 분류 및 과목별 디지털 바인더 아카이빙"
+    ],
+    "p": [
+      "틀린 문제를 백지 상태에서 다시 풀어보는 오답 복습 워크플로우 지원"
+    ],
+    "c": [
+      "고급 지우개 기능은 유료 VIP 구독 필요"
+    ],
+    "ui": "카메라 셔터 -> 스마트 크롭 -> 오답 폴더 정리.",
+    "ux": "에메랄드 그린과 화이트. 최고 수준의 문서 엣지 검출.",
+    "u": "https://play.google.com/store/apps/details?id=com.intsig.camscanner&hl=zh&gl=us",
+    "k": "skip",
+    "kt": "서버 통제 원칙 유지",
+    "ic": "https://play-lh.googleusercontent.com/eQ0peOXeJ_HUEzoAkqwsNFJDnhSySLzoV9Zdnm01ZevQpmKYU_-D9niJSrRR_ldKfDeMdkyfPHEe333FJ7w2oSU",
+    "s": [
+      "https://play-lh.googleusercontent.com/eQ0peOXeJ_HUEzoAkqwsNFJDnhSySLzoV9Zdnm01ZevQpmKYU_-D9niJSrRR_ldKfDeMdkyfPHEe333FJ7w2oSU",
+      "https://play-lh.googleusercontent.com/Ioci9zE2tXxCyJ6IE34SbvOVJHwUurSrM4B-TRfVHsJ17NH2bGu2QULVhLjOacX8TwmYemLA9_aHIA6ppUvGf6M"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 오답 재도전 시 '정답과 해설을 가린 깨끗한 지문/선지 뷰'를 모바일에서 제공하여 백지 상태에서 다시 생각하게 유도."
+  },
+  {
+    "n": "다오수르 (Days Matter)",
+    "t": "Days Matter - 대입 가오카오 D-Day 전광판 위젯",
+    "dev": "Clover Team",
+    "r": "cn",
+    "rl": "🇨🇳 중국",
+    "sub": "note_review",
+    "sub_label": "💡 카드형 메모 & 망각곡선 복습",
+    "ins": "1,000,000+",
+    "iv": 2388063,
+    "sc": 3.87,
+    "rt": 4759,
+    "f": [
+      "대입 수능(가오카오) 주요 마일스톤 카운트다운",
+      "다채로운 D-Day 홈 화면 위젯"
+    ],
+    "p": [
+      "위젯 디자인이 깔끔하여 홈 화면 상시 배치에 최적"
+    ],
+    "c": [
+      "스톱워치 타이머 기능은 없음"
+    ],
+    "ui": "D-Day 리스트 + 대표 시험 전광판 뷰.",
+    "ux": "신뢰감 있는 블루/화이트 플랫 디자인.",
+    "u": "https://play.google.com/store/apps/details?id=com.clover.daysmatter&hl=zh&gl=us",
+    "k": "idea",
+    "kt": "D-Day 위젯 참고",
+    "ic": "https://play-lh.googleusercontent.com/XpsNrEGuuNcl9zjwnItsvrV80Ust_V5LUONj8-g97fGbvZlDekWidJdDX4VlS9T4zEvwrF6xnMOwvhV8gurah3I",
+    "s": [
+      "https://play-lh.googleusercontent.com/XpsNrEGuuNcl9zjwnItsvrV80Ust_V5LUONj8-g97fGbvZlDekWidJdDX4VlS9T4zEvwrF6xnMOwvhV8gurah3I",
+      "https://play-lh.googleusercontent.com/1fgUL_Qp6s0B0-R1lg89KH20RebHZgE9laqUROWahxVvmvM9PQa4KUCbhWg7qggNpvkorSoBrDbq1henolRBIA"
+    ],
+    "hsu_idea": "【한수 적용 방안】 수능 D-Day뿐만 아니라 '다음 한수 모의고사 현장 응시일까지 D-○일' 서브 카운터를 제공하여 학원 출석률 향상."
+  },
+  {
+    "n": "판치에ToDo (Tomato ToDo)",
+    "t": "番茄ToDo - 엄격한 배수진 잠금 모드 & 온라인 자습실",
+    "dev": "Pomodiary, LLC",
+    "r": "cn",
+    "rl": "🇨🇳 중국",
+    "sub": "note_review",
+    "sub_label": "💡 카드형 메모 & 망각곡선 복습",
+    "ins": "100,000+",
+    "iv": 134497,
+    "sc": 4.67,
+    "rt": 495,
+    "f": [
+      "뽀모도로 타이머 + 엄격 잠금(배수진 모드)",
+      "가상 자습실에서 다른 수험생들과 함께 공부"
+    ],
+    "p": [
+      "배수진 모드 가동 시 다른 앱을 절대 열 수 없어 강제력 최고"
+    ],
+    "c": [
+      "시스템 잠금 권한 설정이 다소 까다로움"
+    ],
+    "ui": "할 일 목록 + 타이머 + 온라인 자습실 탭.",
+    "ux": "웜 그레이와 토마토 레드 포인트.",
+    "u": "https://play.google.com/store/apps/details?id=top.glimpse.tomatoplan&hl=zh&gl=us",
+    "k": "skip",
+    "kt": "과도한 락다운은 배제",
+    "ic": "https://play-lh.googleusercontent.com/FlgCgE8LnBxmDM4krenzMEheDF_U5LqFNN4tH5rUxqG6StAzTOTR8_jInGwge9eAJaTO6iAAwDa9QXSp813DYMs",
+    "s": [
+      "https://play-lh.googleusercontent.com/FlgCgE8LnBxmDM4krenzMEheDF_U5LqFNN4tH5rUxqG6StAzTOTR8_jInGwge9eAJaTO6iAAwDa9QXSp813DYMs",
+      "https://play-lh.googleusercontent.com/7XNgcDkQYYHAQFmDJvGpt32lPApHn9kASNe_BdDuE5kX1aROxoSIxYl1RxRZG7tGogoPxAGoKYqUEJENUSj7CA"
+    ],
+    "hsu_idea": "【한수 적용 방안】 자습실의 실시간 긴장감을 오일장 '모의고사 동시 응시 회차'에 한해 시각적 카운터로 가볍게 구현."
+  },
+  {
+    "n": "구루미 캠스터디 (Gooroomee)",
+    "t": "구루미 캠스터디 - 실시간 다자간 화상 독서실",
+    "dev": "(주)구루미",
+    "r": "kr",
+    "rl": "🇰🇷 국내",
+    "sub": "study_timer",
+    "sub_label": "⏱️ 스터디 플래너 & 순공 타이머",
+    "ins": "100,000+",
+    "iv": 240285,
+    "sc": 2.35,
+    "rt": 495,
+    "f": [
+      "온라인 독서실을 그대로 옮겨놓은 실시간 다자간 화상 캠스터디",
+      "얼굴 노출 없이 손, 책상, 필기 화면만 비추는 수험생 맞춤형 캠 모드",
+      "캠 접속 시간에 따른 자동 순공시간 누적 측정 및 일간/주간 랭킹"
+    ],
+    "p": [
+      "실제 독서실이나 노량진 학원에 온 것 같은 극강의 현장감과 긴장감 조성"
+    ],
+    "c": [
+      "모바일에서 지속적인 화상 스트리밍으로 배터리 급소모 및 발열"
+    ],
+    "ui": "격자형 화상 스트림 화면 중심 및 하단 플로팅 툴바.",
+    "ux": "시야 확보를 위한 다크 UI.",
+    "u": "https://play.google.com/store/apps/details?id=com.gooroomee.meet&hl=ko&gl=kr",
+    "k": "skip",
+    "kt": "배터리 이슈로 캠스터디는 배제",
+    "ic": "https://play-lh.googleusercontent.com/HEeaq_oksaEviaMLwMXo2SGnpEpwvgZwkt1OgBlfQFjVD9bqbFVcrzywpvZXHdSSqOCnwIa5vU4ciQsKphkh6A",
+    "s": [
+      "https://play-lh.googleusercontent.com/Ny1WXo2jujM_4GNFJ5WoQgDiDqFzz3b_iaF-mJnpQnBNWckBNpdGo9hGj3nkW_KYSkMLsVb36P-NvIi7INE9Uw",
+      "https://play-lh.googleusercontent.com/IemtwxM2LAUNM5va8NWRnfLmT6YVjQ7xXOJvbnF1aHqQXxVrCldowCICT3k2MIQ42ceZ4tJLYngnuu1uLJzG"
+    ],
+    "hsu_idea": "【한수 적용 방안】 화상 캠 대신 오일장 모의고사 응시 시 '지금 전국 한수 수험생 1,428명이 함께 푸는 중입니다'라는 텍스트 카운터로 가벼운 현장감 부여."
+  },
+  {
+    "n": "포레스트 (Forest - 글로벌)",
+    "t": "Forest: Stay Focused - 스마트폰 잠금 & 집중 숲 가꾸기",
+    "dev": "Seekrtech",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "gamification",
+    "sub_label": "🎮 게이미피케이션 & 집중 타이머",
+    "ins": "10,000,000+",
+    "iv": 49683333,
+    "sc": 4.31,
+    "rt": 813971,
+    "f": [
+      "집중 시간 동안 가상 씨앗을 심고 나무를 키우는 게이미피케이션 타이머",
+      "스마트폰을 만지거나 다른 앱으로 이탈하면 나무가 시들어 죽는 억제책",
+      "실제 나무 심기 기부 단체(Trees for the Future) 연계"
+    ],
+    "p": [
+      "시들어버린 나무를 보고 싶지 않은 감정적 애착을 이용해 자연스럽게 폰을 멀리함"
+    ],
+    "c": [
+      "일부 기기에서 백그라운드 절전 정책으로 오작동 가능성"
+    ],
+    "ui": "중앙 3D 나무 일러스트와 원형 시간 슬라이더.",
+    "ux": "내추럴 그린과 웜 어스톤. 동화책 같은 아트워크와 백색소음.",
+    "u": "https://play.google.com/store/apps/details?id=cc.forestapp&hl=en&gl=us",
+    "k": "skip",
+    "kt": "폰 잠금·게임화 배제",
+    "ic": "https://play-lh.googleusercontent.com/l879lJr_CUUdv98GPqVuvLd-C7eG9A3QL4GngHwQ16ziR8TMvRJxSSqamDKNeu7YYNkP_LR5-XzB9Uwu4J2D",
+    "s": [
+      "https://play-lh.googleusercontent.com/CF6LIjQtZVAWxbaZnOkK7iCS5dSSryo9i_VRnfMtj9hv3d-6AtYyS0Xvb6e6bG79g45IcfdRhnOR31hIUdL4uA",
+      "https://play-lh.googleusercontent.com/O8KTETjSKdmNYABlevjJTxtBbjaBpb713tADjvsSBWORYOvJ2G2iaUQhGi_j-Qjgki1IdtwuGRPiLQwJeNhlAGc"
+    ],
+    "hsu_idea": "【한수 적용 방안】 게임 요소 대신 한수 교재 시즌 완주 시 '성실 완주 뱃지'를 주는 직관적 인정 보상 체계 유지."
+  },
+  {
+    "n": "해비티카 (Habitica)",
+    "t": "Habitica: Gamify Your Tasks - 8비트 RPG 과제 관리",
+    "dev": "HabitRPG, Inc.",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "gamification",
+    "sub_label": "🎮 게이미피케이션 & 집중 타이머",
+    "ins": "5,000,000+",
+    "iv": 8385474,
+    "sc": 4.64,
+    "rt": 75998,
+    "f": [
+      "공부, 과제 완료 시 경험치(XP)와 골드를 획득해 레벨업하는 RPG 시스템",
+      "친구들과 파티를 맺고 함께 거대 보스를 물리치는 협동 퀘스트"
+    ],
+    "p": [
+      "게임 레벨업하듯이 공부 습관을 형성하는 독보적 몰입감"
+    ],
+    "c": [
+      "RPG 게임 룰에 익숙하지 않은 수험생에게는 진입 장벽"
+    ],
+    "ui": "하단 4대 과업 탭과 상단 캐릭터 HP/XP 바.",
+    "ux": "레트로 8비트 도트 그래픽과 칩튠 사운드.",
+    "u": "https://play.google.com/store/apps/details?id=com.habitrpg.android.habitica&hl=en&gl=us",
+    "k": "skip",
+    "kt": "수험용에는 과함",
+    "ic": "https://play-lh.googleusercontent.com/ZriBVMfdmkJSABIh3vnrbKp5wD__dPuM8UWCTyGk_oQR6XZpNXY7vyVVPgXr-eRBQ5xrk52PcUgFqCiP7QzEaA",
+    "s": [
+      "https://play-lh.googleusercontent.com/nj5rkn_DI0xFqVR5RGl4Anp1ndw8ggzG1SQO_Dx1LCl-xN_bFpk94e7vmvkftSwpi_HzZIZGDA9yaPPgik8S7PU",
+      "https://play-lh.googleusercontent.com/LvpKOQmJGlU4Ie28KzWvmmUQ_Z4AoN3ZVdQtdc9LqU2IPiCb9rQs64eSvD4CZkhdqvkllyinlLN9sFbUBTMV"
+    ],
+    "hsu_idea": "【한수 적용 방안】 진지한 입시 수험생에게 게임화는 방해가 되므로 배제."
+  },
+  {
+    "n": "스터디 버니 (Study Bunny)",
+    "t": "Study Bunny - 귀여운 토끼 육성 집중 타이머",
+    "dev": "SuperByte",
+    "r": "global",
+    "rl": "🌐 글로벌",
+    "sub": "gamification",
+    "sub_label": "🎮 게이미피케이션 & 집중 타이머",
+    "ins": "5,000,000+",
+    "iv": 8874004,
+    "sc": 4.55,
+    "rt": 97863,
+    "f": [
+      "공부 시간에 따라 귀여운 토끼 캐릭터에게 당근을 주는 힐링형 타이머",
+      "모은 당근으로 토끼 방을 꾸미는 가구와 옷 구매"
+    ],
+    "p": [
+      "스트레스 없이 편안한 분위기로 책상에 앉게 만드는 중독성"
+    ],
+    "c": [
+      "아이템 쇼핑에 한눈을 팔아 집중력이 분산될 위험"
+    ],
+    "ui": "홈 중앙에 토끼가 방에 앉아 있는 일러스트 뷰.",
+    "ux": "따뜻한 파스텔 핑크와 크림 옐로우 카와이 스타일.",
+    "u": "https://play.google.com/store/apps/details?id=com.superbyte.studybunny&hl=en&gl=us",
+    "k": "skip",
+    "kt": "캐릭터 방 꾸미기 배제",
+    "ic": "https://play-lh.googleusercontent.com/xshWPId4ScfC1cHk07KQFNoVObHfxQebH6ym2V5D_NZTtYy6-OfHqhG3SnSq27r00KH1jiTGgSuvmiITqHoN",
+    "s": [
+      "https://play-lh.googleusercontent.com/WI9oG8cDbbRPiVdhx_Vsh4ydqng0C6eoSq9Z8oRzM3gcJwk9nvxKHrlCYjJFiKxRpwG5971pg2QUiAPYGUFTVQ",
+      "https://play-lh.googleusercontent.com/-YUAuods2ijUuTW143tzgZJ_7VRoRzZxazclEqwgHTfLdhdvL0DFUTGPxNil4kLvUB3Sj-GPyCkEoEoq1xF1"
+    ],
+    "hsu_idea": "【한수 적용 방안】 오일장 홈에 단정한 학습 마스코트 일러스트 한 장만 두고 복잡한 육성 요소는 지양."
+  },
+  {
+    "n": "스터디캐스트 (StudyCast)",
+    "t": "StudyCast - 베네세 온라인 자습실 & 캠스터디",
+    "dev": "Benesse Corporation",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "minimal_timer",
+    "sub_label": "⏱️ 미니멀 뽀모도로 & 생활계획표",
+    "ins": "500,000+",
+    "iv": 897116,
+    "sc": 4.47,
+    "rt": 2617,
+    "f": [
+      "얼굴 노출 없이 손/책상만 비추는 안심 캠스터디룸",
+      "공부 중 스마트폰 딴짓을 차단하는 락다운 집중 모드"
+    ],
+    "p": [
+      "청소년 친화적인 안전한 스터디룸 환경 조성"
+    ],
+    "c": [
+      "배터리 소모와 기기 발열"
+    ],
+    "ui": "스터디룸 격자 뷰 + 플로팅 스톱워치.",
+    "ux": "밝은 파스텔 옐로우와 민트.",
+    "u": "https://play.google.com/store/apps/details?id=jp.co.benesse.studycast&hl=ja&gl=jp",
+    "k": "skip",
+    "kt": "캠스터디 배제",
+    "ic": "https://play-lh.googleusercontent.com/zO-Dc1b7npW6vjF4krMba4dHK0V-DyHcGnKA87rQyLZJGtyZCVt3zMScv6Z2ANOIgWSRLPIg-RwtAvHqoEZV",
+    "s": [
+      "https://play-lh.googleusercontent.com/zO-Dc1b7npW6vjF4krMba4dHK0V-DyHcGnKA87rQyLZJGtyZCVt3zMScv6Z2ANOIgWSRLPIg-RwtAvHqoEZV",
+      "https://play-lh.googleusercontent.com/WSt2oGKnSTYzR310-wCnIY21PieC3XrfXJkYfyRp4adNFz_3rXa3lZNsj1pbNdvsPsaCRb3WTXY2AC6kGX7I"
+    ],
+    "hsu_idea": "【한수 적용 방안】 캠스터디 없이 종이 교재 풀이 시간에만 집중할 수 있도록 15분 심플 타이머 제공."
+  },
+  {
+    "n": "스고이 시간표 (すごい時間割)",
+    "t": "すごい時間割 - 일본 대학생 시간표 & 출결 관리",
+    "dev": "Indeed Jobs",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "minimal_timer",
+    "sub_label": "⏱️ 미니멀 뽀모도로 & 생활계획표",
+    "ins": "500,000+",
+    "iv": 896229,
+    "sc": 4.03,
+    "rt": 3521,
+    "f": [
+      "대학/학부별 강의 DB 연동 원터치 시간표 완성",
+      "수업별 결석 허용 한도 경고 카운터"
+    ],
+    "p": [
+      "강의 정보가 자동 입력되어 시간표 작성이 10초 만에 끝남"
+    ],
+    "c": [
+      "자습 순공시간 측정 기능은 없음"
+    ],
+    "ui": "요일별 시간표 매트릭스 그리드.",
+    "ux": "심플하고 컬러풀한 블록 타임테이블.",
+    "u": "https://play.google.com/store/apps/details?id=com.sugojika&hl=ja&gl=jp",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/HLsW-dta9VPhiUpxqZ8dnbGfA8KwlgbQBx0CW3cuKuQe8GLH3G_-Jr2VPUP4VylNr0E1IUbFCNhkGjW5OA1lQQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/HLsW-dta9VPhiUpxqZ8dnbGfA8KwlgbQBx0CW3cuKuQe8GLH3G_-Jr2VPUP4VylNr0E1IUbFCNhkGjW5OA1lQQ",
+      "https://play-lh.googleusercontent.com/yKZS_fVLAE-l0T6-MUQ2LHYXTyu5ZpUw3Z5HQHrpgOBVNwd05RNw_IkT9f_80nM36uDSifdmgeyM__C9Ul-_"
+    ],
+    "hsu_idea": "【한수 적용 방안】 학원의 요일별 모의고사 응시 시간표를 한눈에 보여주는 심플 그리드 차용."
+  },
+  {
+    "n": "펜마크 (Penmark)",
+    "t": "Penmark - 대학생 학사 플래너 & 강의 노트",
+    "dev": "Penmark",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "minimal_timer",
+    "sub_label": "⏱️ 미니멀 뽀모도로 & 생활계획표",
+    "ins": "100,000+",
+    "iv": 241595,
+    "sc": 3.98,
+    "rt": 819,
+    "f": [
+      "대학 강의 시간표, 출결 체크, 과제 마감일 관리",
+      "동일 강의 수강생 간의 강의 노트 공유 커뮤니티"
+    ],
+    "p": [
+      "시간표와 캠퍼스 라이프의 감각적 연계"
+    ],
+    "c": [
+      "수험생 대상 타이머 기능 부재"
+    ],
+    "ui": "캘린더/시간표 중심 탭 뷰.",
+    "ux": "세련된 다크 그레이와 민트.",
+    "u": "https://play.google.com/store/apps/details?id=jp.penmark&hl=ja&gl=jp",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/9O2JgGjK_tac9uHXpz-_F5SrUpO1fgLXoSNWXs12OUYaR_zPHcwwvEnx6ZKRobOHNLYpXcP7MfVajhuA7q_ZFA",
+    "s": [
+      "https://play-lh.googleusercontent.com/9O2JgGjK_tac9uHXpz-_F5SrUpO1fgLXoSNWXs12OUYaR_zPHcwwvEnx6ZKRobOHNLYpXcP7MfVajhuA7q_ZFA",
+      "https://play-lh.googleusercontent.com/Z3wTICyLyKXAIkdck2CNvyMiGTe5fcGOQ19iS5gA-3o_C41l6Ceb4C4bMGouGSIUshS7apOUlprXG1CjK4HL"
+    ],
+    "hsu_idea": "【한수 적용 방안】 현대적이고 깔끔한 카드 레이아웃 스타일 참고."
+  },
+  {
+    "n": "공부 뽀모도로 타이머 (Study Timer)",
+    "t": "勉強タイマー 超集中 - 25분 집중 뽀모도로 타이머",
+    "dev": "THOMSON",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "minimal_timer",
+    "sub_label": "⏱️ 미니멀 뽀모도로 & 생활계획표",
+    "ins": "10,000+",
+    "iv": 33383,
+    "sc": 4.31,
+    "rt": 269,
+    "f": [
+      "25분 집중 + 5분 휴식 정통 뽀모도로 사이클",
+      "과목별 뽀모도로 개수 차트 및 디지털 탁상시계 모드"
+    ],
+    "p": [
+      "오프라인에서도 가볍고 안정적인 동작"
+    ],
+    "c": [
+      "하단 광고 배너 노출"
+    ],
+    "ui": "원형 카운트다운 게이지.",
+    "ux": "따뜻한 레드와 머티리얼 플랫.",
+    "u": "https://play.google.com/store/apps/details?id=jp.thomsons.pomodoro&hl=ja&gl=jp",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/_lnbvcGSWL72M1fRPxYvYs1NHYicTJHc_V4AlPrXhWEjjF8JT_u0Yczsy-cqlKPUzxuOlkk5eJNusXOr8kix724",
+    "s": [
+      "https://play-lh.googleusercontent.com/_lnbvcGSWL72M1fRPxYvYs1NHYicTJHc_V4AlPrXhWEjjF8JT_u0Yczsy-cqlKPUzxuOlkk5eJNusXOr8kix724",
+      "https://play-lh.googleusercontent.com/OYzCw-vp6a8QUg6mVH-9eQZfkXZtfQW91DLceolVxAPEplob--85VKmhhp4MUnrZmaa0WENx5An0wy8KyodU-A"
+    ],
+    "hsu_idea": "【한수 적용 방안】 모의고사 풀이 전 5분 명상/마인드컨트롤 타이머 제공."
+  },
+  {
+    "n": "스터디저널 (StudyJournal)",
+    "t": "スタディ記録帳 - 과목별 공부시간 막대그래프",
+    "dev": "SORURU",
+    "r": "jp",
+    "rl": "🇯🇵 일본",
+    "sub": "minimal_timer",
+    "sub_label": "⏱️ 미니멀 뽀모도로 & 생활계획표",
+    "ins": "5,000+",
+    "iv": 5785,
+    "sc": 4.43,
+    "rt": 57,
+    "f": [
+      "과목별 공부 시간을 막대그래프로 매일 누적 기록",
+      "1년 치 공부량 추이 캘린더 히트맵"
+    ],
+    "p": [
+      "데이터 로딩이 빠르고 사용법이 직관적"
+    ],
+    "c": [
+      "인디 앱 수준의 단순한 화면"
+    ],
+    "ui": "날짜별 과목 리스트 + 통계 탭.",
+    "ux": "파스텔톤 컬러 바와 라이트 그레이.",
+    "u": "https://play.google.com/store/apps/details?id=com.solkobo.studyjournal&hl=ja&gl=jp",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/KGeFG6GYnxgqXM1cmSetxnynshVZUYQtVfz2sNRW8DnW_pSoA8I1lJMPJ9ejf3cqu-nY-k618GDnBFGzct6uhw",
+    "s": [
+      "https://play-lh.googleusercontent.com/KGeFG6GYnxgqXM1cmSetxnynshVZUYQtVfz2sNRW8DnW_pSoA8I1lJMPJ9ejf3cqu-nY-k618GDnBFGzct6uhw",
+      "https://play-lh.googleusercontent.com/nlidOon2R4I5o-9nfcw-fBRCkG6dMhM_ORHHccghHcQoL72iaimNY3N-grwzhOF5BsjcwRNmgbUjqzzhLoGd"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 국어 주간 풀이 누적 막대그래프 시각화."
+  },
+  {
+    "n": "아다247 (Adda247)",
+    "t": "Adda247 - 매일 아침 15분 마이크로 학습 캡슐",
+    "dev": "Adda247",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "10,000,000+",
+    "iv": 33678677,
+    "sc": 4.39,
+    "rt": 937079,
+    "f": [
+      "매일 아침 제공되는 15분 스터디 캡슐(시사, 어휘, 수리)",
+      "일일 학습 루틴 알림 및 과목별 테스트 진도표"
+    ],
+    "p": [
+      "통학 중 15분 단위로 쪼개어 공부 시간을 축적하기에 최적"
+    ],
+    "c": [
+      "인앱 배너와 팝업 광고가 잦음"
+    ],
+    "ui": "상단 언어/시험 셀렉터 + 데일리 피드.",
+    "ux": "오렌지 레드와 딥 네이비.",
+    "u": "https://play.google.com/store/apps/details?id=com.adda247.app&hl=en&gl=in",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/9VadDoPhDKMIqZsunBUa8h2YYL0BsuINx67103FLUadOyzitm3ZRyuLeAdA1fj9bmo2OsDUFWBpCkUZOWTf0lg",
+    "s": [
+      "https://play-lh.googleusercontent.com/9VadDoPhDKMIqZsunBUa8h2YYL0BsuINx67103FLUadOyzitm3ZRyuLeAdA1fj9bmo2OsDUFWBpCkUZOWTf0lg",
+      "https://play-lh.googleusercontent.com/g3e4UiblvXGpvimHYd-aULxnY672YxwenQEUgu9OUN34MD0LoHZBIcgyRgbnUZXPeh7R-4RPoW7ToV6KfIb-A8s"
+    ],
+    "hsu_idea": "【한수 적용 방안】 매일 아침 등굣길 '수능 국어 어휘 10문항 5분 캡슐' 코너 연동."
+  },
+  {
+    "n": "에듀레브 (EduRev)",
+    "t": "EduRev - 방대한 수험 커리큘럼 챕터 완수율 트래커",
+    "dev": "EduRev",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "5,000,000+",
+    "iv": 8968732,
+    "sc": 4.72,
+    "rt": 137615,
+    "f": [
+      "과목별 학습 로드맵 및 챕터별 완수율(%) 실시간 트래킹",
+      "플래시카드를 활용한 능동적 회상 및 복습 주기 관리"
+    ],
+    "p": [
+      "방대한 수험 범위를 잘게 쪼갠 마이크로 코스로 진도 관리 수월"
+    ],
+    "c": [
+      "무료 버전 열람 범위 제한"
+    ],
+    "ui": "코스 카탈로그 -> 챕터 체크박스 -> 퀴즈 풀이.",
+    "ux": "청록색(Teal) 테마의 모던 머티리얼.",
+    "u": "https://play.google.com/store/apps/details?id=com.edurev&hl=en&gl=in",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/7AUElj1kEm8FtWaxm6dYO3nZPvEiY8rTc5XGPj5iiE6QxhkWFEfYyMi26hgfD4CyG5iCBmY-RQmdkFSmSJhOBQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/7AUElj1kEm8FtWaxm6dYO3nZPvEiY8rTc5XGPj5iiE6QxhkWFEfYyMi26hgfD4CyG5iCBmY-RQmdkFSmSJhOBQ",
+      "https://play-lh.googleusercontent.com/oxdwgRMCMb2oFsiHJ_4B3T4dFqQhBhCs7vzaKg127Hh3-esctXX4zBDn5gAMWyT1Su8Z1scEzRLk3lZjFih8JeY"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 연간 커리큘럼(시즌1~시즌6)의 주차별 완수율 게이지를 홈 화면에 표시."
+  },
+  {
+    "n": "타임테이블 플러스 (TimeTable+)",
+    "t": "TimeTable+ - 수업 시작 시 자동 무음 전환 스케줄러",
+    "dev": "GuruLabs",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "500,000+",
+    "iv": 862034,
+    "sc": 3.86,
+    "rt": 2612,
+    "f": [
+      "수업 시작 전 무음 모드 자동 전환 및 과제 D-Day 카운트다운"
+    ],
+    "p": [
+      "수업이 시작되면 스마트폰이 자동 무음 처리되어 몰입도 향상"
+    ],
+    "c": [
+      "공부 시간 측정 스톱워치 기능 부재"
+    ],
+    "ui": "주간 시간표 + 일일 아젠다 뷰.",
+    "ux": "머티리얼 유 다이내믹 컬러 테마.",
+    "u": "https://play.google.com/store/apps/details?id=in.gurulabs.timetable&hl=en&gl=in",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/QRm7BpS2efprn5cTZCBUG8SYrxU63gZ8cR7HjXBCUzZfXUhJ2uq1sq3xQSjlxx6Thtjxo-379KjWNRsbW__G",
+    "s": [
+      "https://play-lh.googleusercontent.com/QRm7BpS2efprn5cTZCBUG8SYrxU63gZ8cR7HjXBCUzZfXUhJ2uq1sq3xQSjlxx6Thtjxo-379KjWNRsbW__G",
+      "https://play-lh.googleusercontent.com/d6IhvWukdjzK3SzpnWPW3b_-NKoNkkMH-2-yzt3E3Pjy-kaXY8u9f_rWQF7nGfQEsXZUtPbiE3IKqe3TkCDq"
+    ],
+    "hsu_idea": "【한수 적용 방안】 한수 실전 모의고사 타이머 작동 시 앱 알림 무음 자동 전환."
+  },
+  {
+    "n": "마이 스터디 트래커 (MyStudyTracker)",
+    "t": "MyStudyTracker - UPSC 장기 수험생 과목 균형 차트",
+    "dev": "MyStudyTracker",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "50,000+",
+    "iv": 96340,
+    "sc": 4.57,
+    "rt": 461,
+    "f": [
+      "과목별 목표 시간 설정 및 과목별 시간 쏠림 방지 균형 차트"
+    ],
+    "p": [
+      "특정 과목에만 치우치지 않도록 공부 균형을 잡아줌"
+    ],
+    "c": [
+      "커뮤니티 기능 없음"
+    ],
+    "ui": "원형 스톱워치 + 과목 선택 그리드.",
+    "ux": "다크 모드와 골드 포인트 저자극 비주얼.",
+    "u": "https://play.google.com/store/apps/details?id=com.dobhai.mystudytracker&hl=en&gl=in",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/P4gIOtQ2uRUtJNn-t_qG1wff36K-VrOep6lp4WxgWlN1PxGWT2q15C_Z2-tvT40PphFHfyKv1Z05ut2NJE_Ytg",
+    "s": [
+      "https://play-lh.googleusercontent.com/P4gIOtQ2uRUtJNn-t_qG1wff36K-VrOep6lp4WxgWlN1PxGWT2q15C_Z2-tvT40PphFHfyKv1Z05ut2NJE_Ytg",
+      "https://play-lh.googleusercontent.com/GKQntf9P9x6Dt5jEftb-ECIZVt0EBmMWHTzDFltXuiLy9eJlpLI6iz-iLbyMxMfBGnx0XOu8OGhl-2IxJ3c0yC8"
+    ],
+    "hsu_idea": "【한수 적용 방안】 국어 영역 내 독서 vs 문학 vs 선택과목 간의 균형 잡힌 시간 배분 차트 제공."
+  },
+  {
+    "n": "스터디트랙 (StudyTrack India)",
+    "t": "StudyTrack - 5MB 미만의 초경량 오프라인 타이머",
+    "dev": "DD Tech Studio",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "10,000+",
+    "iv": 26615,
+    "sc": 4.87,
+    "rt": 502,
+    "f": [
+      "회원가입/인터넷 없이 즉시 작동하는 5MB 미만 초경량 타이머"
+    ],
+    "p": [
+      "저사양 스마트폰에서도 버벅임 0%"
+    ],
+    "c": [
+      "디자인이 투박함"
+    ],
+    "ui": "단일 화면 타이머 및 과목 드롭다운.",
+    "ux": "안드로이드 기본 컴포넌트 실용주의.",
+    "u": "https://play.google.com/store/apps/details?id=com.deepakdhanoliya9131.StudyTrack&hl=en&gl=in",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/-Xo5JQPfIjhDbEiaey5ERRV_olQBbRBYwDEP1p2SwgznW_QWU97JaLrKAUTOUsMb2EWC3T15hgANXFheqKcikQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/-Xo5JQPfIjhDbEiaey5ERRV_olQBbRBYwDEP1p2SwgznW_QWU97JaLrKAUTOUsMb2EWC3T15hgANXFheqKcikQ",
+      "https://play-lh.googleusercontent.com/vvoVc3O-FlqkaAW0wY2rsGb9-1hJT8cGBZEXih12eSrxmfERjfS_gbdq_RmUoZEl79kBBfh5ewB69zJ2pJTndw"
+    ],
+    "hsu_idea": "【한수 적용 방안】 오일장 앱의 빠른 반응성과 경량화 최적화 벤치마킹."
+  },
+  {
+    "n": "스튜트랙 (StuTrack AI)",
+    "t": "StuTrack - AI 최적 학습 시간 배분 플래너",
+    "dev": "Vedaira",
+    "r": "in",
+    "rl": "🇮🇳 인도",
+    "sub": "time_analytics",
+    "sub_label": "⏳ 국가고시 문항별 소요시간 분석",
+    "ins": "5,000+",
+    "iv": 9257,
+    "sc": 4.42,
+    "rt": 92,
+    "f": [
+      "남은 시험 일수와 과목별 난이도를 분석해 일일 권장 시간 자동 배분"
+    ],
+    "p": [
+      "계획을 짜기 힘든 수험생에게 AI가 실행 가능한 할당량 제시"
+    ],
+    "c": [
+      "고급 AI 기능 사용 시 인터넷 필수"
+    ],
+    "ui": "오늘의 추천 과제 + 뽀모도로 타이머.",
+    "ux": "보라색과 인디고 톤 그라데이션.",
+    "u": "https://play.google.com/store/apps/details?id=com.vedaira.stutrack&hl=en&gl=in",
+    "k": "ref",
+    "kt": "참고만",
+    "ic": "https://play-lh.googleusercontent.com/3HwvA8k55X43KTlO0T3kv_iEmtsnc0xr6lpN3oXyb5Hs-jWz3P_KGGOySchMmKGyRA3v_U-ZQh6furtdS2i2",
+    "s": [
+      "https://play-lh.googleusercontent.com/3HwvA8k55X43KTlO0T3kv_iEmtsnc0xr6lpN3oXyb5Hs-jWz3P_KGGOySchMmKGyRA3v_U-ZQh6furtdS2i2",
+      "https://play-lh.googleusercontent.com/zjWV8DVJNNWpnw246Pz7kIlcgk1tww9n0kNQVRRfR-uRiwOTuJROoKUM5jotpH6FpJupvMSm9unFaNHbNdm1"
+    ],
+    "hsu_idea": "【한수 적용 방안】 학생의 오답률에 따라 '오늘의 권장 복습 분량'을 추천."
+  },
+  {
+    "n": "포커스 퀘스트 (Focus Quest)",
+    "t": "Focus Quest - 판타지 RPG 영웅 육성 타이머",
+    "dev": "Shikudo",
+    "r": "cn",
+    "rl": "🇨🇳 중국",
+    "sub": "note_review",
+    "sub_label": "💡 카드형 메모 & 망각곡선 복습",
+    "ins": "1,000,000+",
+    "iv": 4140237,
+    "sc": 4.15,
+    "rt": 57731,
+    "f": [
+      "공부한 시간이 영웅의 경험치로 전환되어 몬스터를 토벌하는 RPG"
+    ],
+    "p": [
+      "공부를 지루해하는 학생들에게 게임 레벨업의 재미 부여"
+    ],
+    "c": [
+      "장비 파밍에 신경 쓰느라 본말 전도 위험"
+    ],
+    "ui": "상단 RPG 화면 + 하단 뽀모도로 컨트롤러.",
+    "ux": "화려한 2D 판타지 애니메이션.",
+    "u": "https://play.google.com/store/apps/details?id=com.shikudo.focus.google&hl=zh&gl=us",
+    "k": "skip",
+    "kt": "게임화 배제",
+    "ic": "https://play-lh.googleusercontent.com/leSS-BiYHonJtXfasBR5Ij1vVUTKlBlUinILBEGHhD2IKRnU6t8EwcTdDQK6WPED7HV3czpoweOQsU3byBh3xQ",
+    "s": [
+      "https://play-lh.googleusercontent.com/leSS-BiYHonJtXfasBR5Ij1vVUTKlBlUinILBEGHhD2IKRnU6t8EwcTdDQK6WPED7HV3czpoweOQsU3byBh3xQ",
+      "https://play-lh.googleusercontent.com/o8lYea40-fJUtQpkZyQQZboZ0bQn-sY81fkKE22zAT4v_9-ypXpbjPzCG7mCE_Y1n03xckquW6vlJd3hPm2D2w"
+    ],
+    "hsu_idea": "【한수 적용 방안】 게임 요소 대신 수능 등급 상승이라는 본질적 성취감에 집중."
+  },
+  {
+    "n": "차오시 (Tide / 潮汐)",
+    "t": "Tide - 자연 백색소음 & 미니멀 뽀모도로",
+    "dev": "Moreless, Inc.",
+    "r": "cn",
+    "rl": "🇨🇳 중국",
+    "sub": "note_review",
+    "sub_label": "💡 카드형 메모 & 망각곡선 복습",
+    "ins": "1,000,000+",
+    "iv": 3179961,
+    "sc": 4.35,
+    "rt": 23772,
+    "f": [
+      "자연의 소리(비, 바다, 숲)와 미니멀 뽀모도로 결합",
+      "몰입형 전체화면 시계 모드 및 호흡 가이드"
+    ],
+    "p": [
+      "극도로 아름다운 비주얼과 최고 음질 백색소음으로 수험 불안 해소"
+    ],
+    "c": [
+      "수험 특화 분석 기능 부재"
+    ],
+    "ui": "단일 화면 스와이프 인터페이스.",
+    "ux": "우아한 그라데이션과 세계 최고 수준의 미니멀리즘 힐링 UX.",
+    "u": "https://play.google.com/store/apps/details?id=io.moreless.tide&hl=zh&gl=us",
+    "k": "ref",
+    "kt": "힐링 비주얼 참고",
+    "ic": "https://play-lh.googleusercontent.com/DleBY6FE99Jugs8j_RWjN1nU-FdNIKC5lLqnr-3JqEs8Q2LLk6yciAOGroH6UouU_bKvhZMhgsu_0ChhXUMB9Q",
+    "s": [
+      "https://play-lh.googleusercontent.com/DleBY6FE99Jugs8j_RWjN1nU-FdNIKC5lLqnr-3JqEs8Q2LLk6yciAOGroH6UouU_bKvhZMhgsu_0ChhXUMB9Q",
+      "https://play-lh.googleusercontent.com/IdhgCM798WA60iH1A40JT9a35EdjFiXuvhZOup_Y1lizWhjN7yzUvCHut-s10luB_vwOJL-HrWcu-k5mAtuiCg"
+    ],
+    "hsu_idea": "【한수 적용 방안】 모의고사 풀이 전 집중력을 높여주는 은은한 백색소음(비, 서재 소리)을 선택 옵션으로 제공."
+  },
+  {
+    "n": "퀴즈 AI (Quiz AI)",
+    "t": "Quiz AI - AI 문제 풀이 & 유사 유형 오답 훈련",
+    "dev": "INTSIG PTE",
+    "r": "cn",
+    "rl": "🇨🇳 중국",
+    "sub": "exam_eraser",
+    "sub_label": "📝 시험지 지우개 & 오답 바인더",
+    "ins": "1,000,000+",
+    "iv": 2700783,
+    "sc": 4.79,
+    "rt": 11728,
+    "f": [
+      "틀린 문제 자동 아카이빙 및 유사 유형 연습문제 추천",
+      "일일 퀴즈 풀이 진도율 및 정답률 통계 리포트"
+    ],
+    "p": [
+      "취약한 문제 유형을 자동으로 분석하여 복습 우선순위 지정"
+    ],
+    "c": [
+      "스스로 고민하기 전 답만 베끼는 부작용"
+    ],
+    "ui": "카메라 뷰 + 오답노트 보관함 + 퀴즈 트래커.",
+    "ux": "오렌지와 바이올렛. 스캔 레이더 애니메이션.",
+    "u": "https://play.google.com/store/apps/details?id=com.intsig.camexam&hl=zh&gl=us",
+    "k": "skip",
+    "kt": "문제 사진 풀이 배제",
+    "ic": "https://play-lh.googleusercontent.com/vO0m0QeVH4LX0lfAD0Wy99s9SxQuViyL16hWMd9S7zClzzTjby6P5tZU3pvIGn6xeqs_yiXm_2bQ47oNqVsTKg",
+    "s": [
+      "https://play-lh.googleusercontent.com/vO0m0QeVH4LX0lfAD0Wy99s9SxQuViyL16hWMd9S7zClzzTjby6P5tZU3pvIGn6xeqs_yiXm_2bQ47oNqVsTKg",
+      "https://play-lh.googleusercontent.com/uKwTwzzOihpMu48AntajDSCD0zpQDtztnsI_VUXZZ8uZnW08mqPPU13d7dncmF2p70JKGC7_lUwCPP4gjZqXFVE"
+    ],
+    "hsu_idea": "【한수 적용 방안】 사진 검색 대신 오일장의 교재 회차/문항 번호 기반 취약 유형 드릴링 제공."
+  },
+  {
+    "n": "유다오 스마트스터디 (有道智慧学习)",
+    "t": "유다오 스마트 학습 - 스마트 펜 연동 필기 아카이빙",
+    "dev": "NetEase Youdao",
+    "r": "cn",
+    "rl": "🇨🇳 중국",
+    "sub": "note_review",
+    "sub_label": "💡 카드형 메모 & 망각곡선 복습",
+    "ins": "50,000+",
+    "iv": 64869,
+    "sc": 2.45,
+    "rt": 92,
+    "f": [
+      "스마트 펜 하드웨어와 연동된 실시간 필기 및 풀이 시간 아카이빙",
+      "빅데이터 기반 취약 개념 진단 및 보충 문제 제공"
+    ],
+    "p": [
+      "종이에 쓴 글씨가 실시간으로 스마트폰에 동기화되는 혁신성"
+    ],
+    "c": [
+      "전용 스마트펜 하드웨어 구매 필요 및 페어링 오류"
+    ],
+    "ui": "디바이스 연결 대시보드 + 일일 태스크 목록.",
+    "ux": "코발트 블루와 화이트 기업형 대시보드.",
+    "u": "https://play.google.com/store/apps/details?id=com.youdao.wisdom&hl=zh&gl=us",
+    "k": "ref",
+    "kt": "하드웨어 연동 참고",
+    "ic": "https://play-lh.googleusercontent.com/1NjIDmxmihKrUQWjNBvqZsM5q4A241okTmsOn4dLQ_ELQCxM5iE0Mq7wtP3QsHZZXjKbpyw5lCw3EnXATsfKIw",
+    "s": [
+      "https://play-lh.googleusercontent.com/1NjIDmxmihKrUQWjNBvqZsM5q4A241okTmsOn4dLQ_ELQCxM5iE0Mq7wtP3QsHZZXjKbpyw5lCw3EnXATsfKIw",
+      "https://play-lh.googleusercontent.com/s-kgyoYkQscIvGPcu8N4x_9sSaHObs4Pi_gtg1PWo4cm2ZZeuHZ4m7KrboDwY_jqxwrTGskrx-PoPB7K2yD6X8w"
+    ],
+    "hsu_idea": "【한수 적용 방안】 별도 하드웨어 없이 모바일 웹 OMR 마킹만으로도 100% 디지털 분석이 가능하게 설계."
+  }
+]

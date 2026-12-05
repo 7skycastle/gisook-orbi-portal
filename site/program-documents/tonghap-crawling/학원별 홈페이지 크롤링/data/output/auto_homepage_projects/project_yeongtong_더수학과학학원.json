@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "ff476dc2-8077-4a94-9a3a-a7e1967275b4",
+  "revision": 1,
+  "name": "더수학과학학원",
+  "updatedAt": "2026-10-20T10:25:21.954927Z",
+  "academy": {
+    "name": "더수학과학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "더수학과학학원 공식 홈페이지입니다.",
+    "phone": "070-4880-3447",
+    "url": "https://blog.naver.com/theedu2022",
+    "address": "경기 수원시 영통구 망포동 386 센트럴타워 307호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "6c991396-c355-4999-a7dc-899682f11b51",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "37540151-d9cb-4ec3-b31e-f6e7cee68e10",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더수학과학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "070-4880-3447",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a9a9fe28-2cb9-4a03-b611-ac27785a8464",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더수학과학학원 : 네이버 블로그",
+            "body": "더수학과학학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "070-4880-3447",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "98bd163f-4abe-4cc5-9fa9-2d847d00c5db",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더수학과학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b7305f36-2c89-4452-9e74-259feee5ab96",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dd3fae44-3b2d-45a2-b8d7-57edff45253a",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "25899639-36a9-459e-99f9-7df170d7d3cb",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7653b482-9ab5-4dcf-a69d-20aa5f8e8e12",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 070-4880-3447\n위치: 경기 수원시 영통구 망포동 386 센트럴타워 307호",
+            "button": "전화 상담 연결",
+            "link": "tel:070-4880-3447",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1038d261-1f37-4a5c-89a8-b7372e6ceb0e",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 더수학과학학원. All rights reserved.",
+            "body": "주소: 경기 수원시 영통구 망포동 386 센트럴타워 307호 | 대표번호: 070-4880-3447",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

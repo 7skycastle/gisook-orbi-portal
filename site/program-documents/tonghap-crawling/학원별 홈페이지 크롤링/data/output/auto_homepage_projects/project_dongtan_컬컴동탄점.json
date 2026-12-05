@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "id": "f49842ad-d010-492a-b8e8-d3133fb3ae9c",
+  "revision": 1,
+  "name": "컬컴 동탄점",
+  "updatedAt": "2026-10-20T10:25:21.852850Z",
+  "academy": {
+    "name": "컬컴 동탄점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "컬컴(CulCom) 공식 홈페이지 | 2004년부터 이어온 영어·중국어·일본어 오프라인 회화 스터디. 가까운 지점, 16단계 커리큘럼, 이벤트 소식을 확인하세요.",
+    "phone": "010-5680-4623",
+    "url": "http://www.culcom.co.kr/",
+    "address": "경기 화성시 동탄구 반송동 91-7 월드프라자 5층 502호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#003388",
+      "border": "#565656"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "d11912c5-c456-49d3-b91a-8b4763eb8d51",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "15acc69d-eb8c-481c-9fad-22b5576617c8",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "컬컴 동탄점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "010-5680-4623",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e6aa0e57-9c56-4e0d-829b-67b0a6dbd2f7",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "직장인을 위한 성인 언어학습 동기부여 방법 7가지",
+            "body": "성인 언어학습 동기부여 방법 7가지로 작심삼일을 끝내세요. 목표를 작게 설계하고, 말할 사람과 시간을 정해 일상...",
+            "button": "입학 상담 신청",
+            "link": "010-5680-4623",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "32384884-a7ee-48ab-b69f-c61a4a5f249b",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "영어 스몰토크 주제 추천, 처음 만나도 바로 대화가 이어지는 질문 12가지",
+            "body": "영어 스몰토크 주제 추천이 필요한 순간, 날씨·일상·취미에서 자연스럽게 대화를 여는 질문과 답변을 익혀 보세요. 어색한...",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "영어 표현 속에 숨어 있는 영어권의 가치관 Pt.2",
+                "body": "안녕하세요 🙂 영어회화 스터디 컬컴 시흥점입니다! 지난 Pt.1에서는 영어 표현을 통해 선택권 / 개인의 공간..."
+              },
+              {
+                "title": "외국인 울렁증 극복법, 말문이 트이는 7가지 연습",
+                "body": "외국인 울렁증 극복법은 더 많이 외우는 데 있지 않습니다. 짧게 말하고 반응을 받고 다시 시도하는..."
+              },
+              {
+                "title": "직장인 제2외국어 학습 수요 추세, 회화 중심으로 바뀌는 5가지 이유는?",
+                "body": "직장인 제2외국어 학습 수요 추세를 살펴봅니다. 승진·이직용 스펙을 넘어 실제 대화와 해외 업무, 새로운 관계를..."
+              },
+              {
+                "title": "다가오는 이벤트",
+                "body": "🍕 혼자 먹어도 맛있는 건, 다같이 먹으면 더 맛있다! 평소에 내가 좋아하던 음식 하나씩 들고 와서 이번엔 컬컴에서 다같이 먹어볼까요? 😋 10월 […]\n🎉 파주점 포틀럭 파티 오픈 🍕\n2026년 10월 23일\n애니메이션, 만화, 게임, 굿즈를 좋아하시는 분들 주목! 💙 10월 24일 토요일, 수원메쎄에서 열리는 서울 코믹 월드에 함께 구경 가실 분들을 모집합니다! ✨ […]\n🎀 서울 코믹 월드 같이 가요! 🎀"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4ca3be33-c405-4168-9806-edd980624581",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "떨렸던중국어,영어,일본어‌가",
+            "body": "중국어,영어,일본어\n⏰ D-2 무료 상담 마감 중\n⏰ D-2 무료 상담 마감 중\n1,000명 교재 증정\nSINCE 2004",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "떨렸던중국어,영어,일본어‌가",
+                "body": "중국어,영어,일본어\n⏰ D-2 무료 상담 마감 중\n⏰ D-2 무료 상담 마감 중\n1,000명 교재 증정\nSINCE 2004"
+              },
+              {
+                "title": "떨렸던중국어,영어,일본어‌가",
+                "body": "중국어,영어,일본어\n⏰ D-2 무료 상담 마감 중\n⏰ D-2 무료 상담 마감 중\n1,000명 교재 증정\nSINCE 2004"
+              },
+              {
+                "title": "떨렸던중국어,영어,일본어‌가",
+                "body": "중국어,영어,일본어\n⏰ D-2 무료 상담 마감 중\n⏰ D-2 무료 상담 마감 중\n1,000명 교재 증정\nSINCE 2004"
+              },
+              {
+                "title": "일본어 첫 수업 준비, 퇴근 후 말문 여는 7가지 현실 팁",
+                "body": "일본어 첫 수업 준비가 막막하다면 교재보다 먼저 말할 이유와 환경을 챙기세요. 레벨 진단, 목표 설정,..."
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "45b409ac-8d24-42f7-91db-b38cdc656111",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0740caac-f2ec-49c2-bb7a-c7b6ecded6fd",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fc5af5ee-7dc6-4bac-8332-c6a9dd506de4",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 010-5680-4623\n위치: 경기 화성시 동탄구 반송동 91-7 월드프라자 5층 502호",
+            "button": "전화 상담 연결",
+            "link": "tel:010-5680-4623",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "340ad6b3-05f7-4dba-8e6b-1bbd7ed54151",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 컬컴 동탄점. All rights reserved.",
+            "body": "주소: 경기 화성시 동탄구 반송동 91-7 월드프라자 5층 502호 | 대표번호: 010-5680-4623",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

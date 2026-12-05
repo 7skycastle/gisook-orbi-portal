@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "a6839b96-47a2-48cc-bf64-686f64d1042c",
+  "revision": 1,
+  "name": "최선수학학원",
+  "updatedAt": "2026-10-20T10:25:21.884377Z",
+  "academy": {
+    "name": "최선수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "최선수학학원 공식 홈페이지입니다.",
+    "phone": "044-867-3331",
+    "url": "https://blog.naver.com/choisunny_",
+    "address": "세종특별자치시 도담동 655 해피라움7동 502호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "479ab41d-556c-4433-b4e7-8741f4644655",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "0adaaa05-adab-4245-853d-3963c3bbfee7",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최선수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "044-867-3331",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "47f2ae01-a57b-4a81-a9d8-f243db786650",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최선수학 : 네이버 블로그",
+            "body": "최선수학학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "044-867-3331",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5d4d6cc6-37b3-449a-a953-fbce69c89326",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최선수학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8eeb637b-d1d8-4a7c-aa0c-18868682a3d6",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1a430753-d8a8-49a4-9a09-47943343356f",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "862f7bfc-69a3-4c9c-92df-2c931940b472",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b4276e81-8250-44b7-aaca-0fc62abb765f",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 044-867-3331\n위치: 세종특별자치시 도담동 655 해피라움7동 502호",
+            "button": "전화 상담 연결",
+            "link": "tel:044-867-3331",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a7f16963-999b-4f1a-8491-86d771a4a429",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 최선수학학원. All rights reserved.",
+            "body": "주소: 세종특별자치시 도담동 655 해피라움7동 502호 | 대표번호: 044-867-3331",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

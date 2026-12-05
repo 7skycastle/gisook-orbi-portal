@@ -1,0 +1,278 @@
+[
+  {
+    "id": "ecount",
+    "name": "이카운트 ERP",
+    "vendor": "(주)이카운트",
+    "official_url": "https://www.ecount.com/kr/",
+    "page_title": "ERP 모든 기능 월4만원 | 웹기반 이카운트 ERP",
+    "deployment_type": "100% 클라우드 SaaS",
+    "pricing_model": "사용자 수 무제한 / 월 40,000원 (가입비 별도)",
+    "target_tier": "소기업 및 중소기업 (1~100인 규모)",
+    "ui_ux_style": "스프레드시트(엑셀)형 고밀도 그리드 & 셀프 커스터마이징 UI",
+    "design_system": "Excel-Grid Adaptive UI (자체 개발 웹 스프레드시트 뷰)",
+    "scores": {
+      "visual_modernity": 5.8,
+      "input_efficiency": 9.5,
+      "learnability": 6.2,
+      "customization": 8.8,
+      "mobile_responsiveness": 7.0,
+      "enterprise_scale": 6.5
+    },
+    "core_features": [
+      "재고/생산/영업/구매/회계/인사급여 전 모듈 기본 제공",
+      "사용자 수 무제한 등록 (추가 계정 라이선스 비용 없음)",
+      "엑셀 자료 일괄 업로드 및 엑셀 다운로드 완벽 지원",
+      "전자세금계산서 무제한 무료 발행 및 홈택스 스크래핑",
+      "웹 기반 쇼핑몰 주문 자동 수집(CS 연동)",
+      "사용자별 세부 화면 항목 커스터마이징(셀프 커스터마이징)"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "상단 간소화 GNB + 좌측 모듈 아코디언 트리 + 중앙 엑셀형 전표/장부 그리드",
+      "interaction_pattern": "마우스 최소화, Tab 키와 방향키 중심의 고속 전표 행 입력 방식",
+      "information_density": "극도로 높음 (한 화면에 수십 개 필드와 행을 한눈에 조망 가능)",
+      "component_characteristics": "군더더기 디자인 요소를 배제하고 반응 속도를 최우선으로 한 가벼운 DOM 구성"
+    },
+    "pros": [
+      "압도적인 가성비: 사용자 수 제한 없이 월 정액 요금으로 전 모듈 사용 가능",
+      "초고속 전표 입력: 엑셀과 흡사한 입력 방식으로 경리/재고 실무자의 연속 입력 속도 극대화",
+      "높은 화면 자율성: 사용하지 않는 필드를 숨기거나 필요한 필드를 직접 추가 가능",
+      "설치 없는 완전 웹(SaaS): 브라우저만 있으면 어디서나 로그인 즉시 업무 가능"
+    ],
+    "cons": [
+      "투박한 레거시 감성 디자인: 트렌디한 대시보드나 세련된 비주얼을 기대하기 어려움",
+      "신입 사원 교육 진입 장벽: 메뉴 구조와 업무 프로세스를 모르면 탐색하기 난해함",
+      "다단계 결재/그룹웨어 한계: 복잡한 전자결재선이나 대규모 사내 포털 기능은 다소 미흡",
+      "모바일 터치 최적화 부족: 모바일 화면에서도 PC 그리드 축소 형태가 많아 터치 조작 피로"
+    ]
+  },
+  {
+    "id": "douzone_amaranth",
+    "name": "더존 Amaranth 10 (아마란스 10)",
+    "vendor": "(주)더존비즈온",
+    "official_url": "https://amaranth10.douzone.com",
+    "page_title": "더존ICT그룹",
+    "deployment_type": "클라우드 SaaS / 하이브리드 / 프라이빗 클라우드",
+    "pricing_model": "구독형(User 단위) 및 구축형 라이선스 (기업 규모별 견적 산정)",
+    "target_tier": "중소기업 상위 ~ 중견·대기업 (50~1,000인 이상)",
+    "ui_ux_style": "올인원 통합 포털 & TANGO 디자인 시스템 기반 모던 대시보드",
+    "design_system": "TANGO Design System (Tangram, Alive, Natural, Grid, One)",
+    "scores": {
+      "visual_modernity": 9.3,
+      "input_efficiency": 8.4,
+      "learnability": 8.0,
+      "customization": 8.5,
+      "mobile_responsiveness": 9.2,
+      "enterprise_scale": 9.0
+    },
+    "core_features": [
+      "ERP(회계/인사/물류) + 그룹웨어(전자결재/메일/메신저) + ECM(문서중앙화) 물리적 융합",
+      "ONE AI 내장: 자연어 질의를 통한 데이터 분석, 결재문서 요약, 이상거래 탐지",
+      "국내 세무·회계 기준 및 개정 세법의 가장 빠르고 완벽한 자동 업데이트",
+      "다양한 금융기관, 홈택스, 카드사 실시간 금융 스크래핑 및 AI 자동 분개",
+      "문서 내 실시간 코멘트 및 공동 작성 지원 (스마트워크 협업 기능)",
+      "그룹사 다법인 통합 연결 결산 및 자금관리 통합 모듈"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "개인화 위젯 포털(Tangram) + 통합 검색창(Omni-Search) + 탭 브라우징 + 사이드 패널",
+      "interaction_pattern": "ERP 전표에서 결재선 바로 호출, 문서 클릭 시 인라인 미리보기 등 맥락 유지형 UX",
+      "information_density": "균형적 (비주얼 카드와 고밀도 데이터 그리드를 탭과 모달로 스마트 분리)",
+      "component_characteristics": "글로벌 테크 기업 수준의 미려한 플랫 디자인, 다크/라이트 테마, 세련된 타이포그래피"
+    },
+    "pros": [
+      "완벽한 올인원 플랫폼: 별도 그룹웨어나 메신저를 도입할 필요 없이 단일 화면에서 모든 업무 종결",
+      "압도적 세무/회계 신뢰도: 국내 회계기준 및 세법 변경 시 가장 안정적이고 확실한 대응 보장",
+      "매우 세련된 UI/UX: 신세대 직원들의 거부감이 없고 사내 적응 속도가 매우 빠름",
+      "ONE AI 연계 생산성: 회계 지표를 그래프로 요청하거나 결재 품의서를 AI로 자동 검토"
+    ],
+    "cons": [
+      "도입 및 유지비용 부담: 라이선스 비용 및 구축/컨설팅 단가가 중소기업에게는 상당한 부담",
+      "초기 세팅의 높은 복잡성: 포털, 권한, 결재선, 보안 정책 등 초기에 세팅할 파라미터가 방대함",
+      "기능 과부하(Feature Overload): 단순 경리 업무만 필요한 소기업에는 시스템이 지나치게 무겁고 복잡함",
+      "잦은 업데이트에 따른 일부 메뉴 적응 필요: 신기능 패치가 잦아 보수적 사용자에게는 피로감 유발 가능"
+    ]
+  },
+  {
+    "id": "younglimwon_ksystem",
+    "name": "영림원 K-System Ace",
+    "vendor": "(주)영림원소프트랩",
+    "official_url": "https://www.ksystem.co.kr/",
+    "page_title": "영림원소프트랩",
+    "deployment_type": "구축형(On-Premise) / 프라이빗 클라우드 / SystemEver(SaaS형)",
+    "pricing_model": "구축형 프로젝트 턴키 계약 또는 사용자 수 기반 클라우드 구독",
+    "target_tier": "제조·제약·화학 등 산업 특화 중견기업 및 상장 준비 기업 (100~3,000인)",
+    "ui_ux_style": "프로세스 맵(Flowchart) 시각화 내비게이션 & 역할 맞춤형 대시보드",
+    "design_system": "Process-Centric Flow System (업무 흐름도 중심 설계)",
+    "scores": {
+      "visual_modernity": 8.0,
+      "input_efficiency": 8.7,
+      "learnability": 7.5,
+      "customization": 9.2,
+      "mobile_responsiveness": 7.8,
+      "enterprise_scale": 9.4
+    },
+    "core_features": [
+      "산업별 Best Practice 표준 패키지 (제약 일련번호, 화학 배합비, 공공기관 예산, 부품 제조 MRP)",
+      "원가 중심 전사 통합 손익 분석: 개별 제품 단위 제조원가 및 실시간 마진 자동 계산",
+      "프로세스 맵(Process Map) 인터페이스: 수주부터 출하, 세금계산서까지 원클릭 흐름 추적",
+      "강력한 엑셀(Excel) 양방향 복사/붙여넣기 및 즉시 다운로드",
+      "내부회계관리제도(K-SOX) 인증 대응을 위한 철저한 감사 추적(Audit Trail) 및 권한 통제",
+      "그룹웨어, 비즈플레이(경비지출), MES(생산실행), WMS(창고관리) 표준 연동"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "업무 흐름도(Process Map) 기반 메뉴 + 다중 탭 작업창(MDI) + 최근 작업 히스토리",
+      "interaction_pattern": "프로세스 다이어그램에서 노드를 클릭하면 해당 트랜잭션 화면으로 즉시 다이렉트 전환",
+      "information_density": "매우 높음 (제조 BOM, 소요량, 원가 명세 등 복잡한 릴레이션 테이블 표현 최적화)",
+      "component_characteristics": "엔터프라이즈 업무에 최적화된 고기능성 그리드, 컬럼 고정, 필터링, 정렬, 조건부 서식"
+    },
+    "pros": [
+      "제조/산업 프로세스의 깊이: BOM, 외주가공, 제조원가 분배 등 복잡한 제조업 요구사항 완벽 충족",
+      "프로세스 맵 기반 업무 가이드: 신입 담당자가 업무 순서(견적->수주->발주->입고)를 직관적으로 숙지 가능",
+      "원가 결산의 정밀성: 단순 회계를 넘어 공장별, 라인별, 제품별 실제 제조원가를 정확히 산출",
+      "국내 상장사 및 중견기업 검증: 외부 감사와 내부통제 규정에 부합하는 탄탄한 아키텍처"
+    ],
+    "cons": [
+      "높은 초기 도입 비용: 수천만 원에서 수억 원에 달하는 라이선스 및 컨설팅 구축 비용 수반",
+      "긴 구축 기간: 기업 프로세스 분석(BPR) 및 커스터마이징으로 최소 3~6개월 이상의 프로젝트 기간 소요",
+      "전문 운영 인력 필요: 시스템 아키텍처가 방대하여 사내 ERP 전담 관리자(PI)가 요구됨",
+      "소규모 유통/서비스업에는 과스펙: 복잡한 공정 관리가 필요 없는 기업에는 비효율적"
+    ]
+  },
+  {
+    "id": "newzen_kerp",
+    "name": "뉴젠 K-ERP / 세무사랑Pro",
+    "vendor": "(주)뉴젠솔루션",
+    "official_url": "http://www.newzensolution.co.kr/",
+    "page_title": "뉴젠솔루션 공식홈페이지",
+    "deployment_type": "PC 설치형(Client-Server) / 사내 서버 구축형 / 클라우드 원격",
+    "pricing_model": "패키지 구매형 (초기 라이선스 구매 + 선택적 연간 유지보수료)",
+    "target_tier": "소기업, 중소기업, 세무사/회계사 사무소 및 기장 연계 기업 (5~50인)",
+    "ui_ux_style": "전통적인 윈도우 탐색기형 트리 메뉴 & 멀티윈도우 분리(Drag & Drop) UI",
+    "design_system": "Classic Windows Desktop Accounting UI (키패드 중심 분개 UI)",
+    "scores": {
+      "visual_modernity": 5.2,
+      "input_efficiency": 9.8,
+      "learnability": 8.8,
+      "customization": 5.5,
+      "mobile_responsiveness": 4.5,
+      "enterprise_scale": 6.0
+    },
+    "core_features": [
+      "한국세무사회 공식 기장 프로그램 '세무사랑Pro'와 100% 동일한 DB 구조 공유",
+      "기업-세무대리인 간 데이터 무변환 원클릭 마이그레이션",
+      "국세청 전자세금계산서, 신용카드, 은행 통장 자동 스크래핑 및 분개 추천",
+      "전표 분개 시 거래처코드, 계정과목 초성 자동완성 및 연속 복사 입력",
+      "화면 드래그 앤 드롭을 통한 멀티 윈도우 창 분리 (듀얼 모니터 작업 최적화)",
+      "뉴젠노트, 회사 사내 메모 등 데스크톱 가젯 편의 기능 내장"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "좌측 트리 메뉴(윈도우 탐색기 스타일) + 상단 기능 툴바 + 중앙 탭 전표 입력창",
+      "interaction_pattern": "마우스를 일체 잡지 않고 숫자 키패드와 엔터/스페이스만으로 분개 전표를 타건하는 방식",
+      "information_density": "매우 높고 간결 (그래픽 자원 소모 없이 텍스트 중심 압축 뷰)",
+      "component_characteristics": "로컬 네이티브 C++ / Windows Form 컴포넌트 특유의 즉각적인 제로 레이턴시 반응 속도"
+    },
+    "pros": [
+      "세무사무소와의 완벽한 궁합: 세무대리인이 쓰는 세무사랑과 데이터가 100% 호환되어 결산 오류 제로",
+      "경리 채용의 즉시성: 전산세무회계 자격증 보유자라면 10분의 오리엔테이션만으로 즉시 실무 투입 가능",
+      "초고속 반응 속도: 웹 브라우저의 로딩 딜레이 없이 클릭과 타건 즉시 반응하는 네이티브 속도",
+      "경제적인 비용: 매월 나가는 SaaS 구독료 부담 없이 영구 라이선스 기반의 실속 있는 운영 가능"
+    ],
+    "cons": [
+      "시대에 뒤처진 레거시 UI 디자인: 2000년대 초반 윈도우 프로그램 형태라 젊은 사용자에게 거부감",
+      "원격/재택근무의 한계: 클라우드 네이티브가 아니므로 외부나 재택에서 접속하려면 별도 원격 솔루션 필요",
+      "모바일 앱 활용성 저조: 이동 중 모바일 스마트폰으로 전표를 처리하거나 확인하기에는 인터페이스가 열악",
+      "제조/생산 공정 관리의 단순함: 복잡한 공정 관리, 품질 관리, 다단계 MRP 기능은 미흡"
+    ]
+  },
+  {
+    "id": "sap_b1",
+    "name": "SAP Business One (with Fiori UX)",
+    "vendor": "SAP SE (글로벌 1위 ERP 전문 기업)",
+    "official_url": "https://www.sap.com/korea/products/erp/business-one.html",
+    "page_title": "SAP Business One - 중견·성장기업을 위한 글로벌 통합 ERP",
+    "deployment_type": "온프레미스 / 프라이빗 클라우드 / SAP 호스팅 SaaS",
+    "pricing_model": "명명된 사용자(Named User) 라이선스 (Professional / Limited) + 연간 유지보수료",
+    "target_tier": "글로벌 진출 기업, 외국계 한국지사, 수출입 제조 중견기업 (50~1,000인)",
+    "ui_ux_style": "엔터프라이즈 Fiori Launchpad 기반 역할(Role) 맞춤형 타일 UI & 엄격한 트랜잭션 폼",
+    "design_system": "SAP Fiori Design System (역할 중심, 일관성, 심플함, 상황 인지형)",
+    "scores": {
+      "visual_modernity": 8.6,
+      "input_efficiency": 7.8,
+      "learnability": 5.5,
+      "customization": 7.0,
+      "mobile_responsiveness": 8.5,
+      "enterprise_scale": 10.0
+    },
+    "core_features": [
+      "전 세계 170개국 이상에서 검증된 글로벌 표준 비즈니스 프로세스(Best Practice) 탑재",
+      "완벽한 다국어, 다통화 환율 평가, 복수 통화 장부 및 글로벌 법인 간 거래(Intercompany)",
+      "Fiori 기반 대시보드 타일: 개인 직무별(영업, 자재, 회계) KPI 실시간 차트 제공",
+      "SAP HANA 인메모리 데이터베이스 기반의 방대한 트랜잭션 초고속 실시간 분석",
+      "강력한 승인 절차(Approval Procedures) 및 감사 로그를 통한 철저한 부정 방지 내부통제",
+      "글로벌 표준 바코드/RFID, CRM, 서비스 관리 모듈 기본 내장"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "Fiori Launchpad (타일형 홈 대시보드) + 상단 글로벌 내비게이션 + 폼/그리드 분할 뷰",
+      "interaction_pattern": "필드 간 관계를 점검하는 엄격한 모달 밸리데이션, 트랜잭션 완료 전 데이터 무결성 체크",
+      "information_density": "높음 (다양한 탭과 서브 윈도우를 통해 글로벌 세무/물류 데이터를 꼼꼼히 관리)",
+      "component_characteristics": "SAPUI5 기반의 정형화된 컴포넌트, 블루/그레이 계열의 신뢰감 있는 엔터프라이즈 팔레트"
+    },
+    "pros": [
+      "글로벌 진출 및 다국적 지사 관리에 독보적: 해외 법인과 국내 본사를 단일 표준으로 통합 가능",
+      "철저한 데이터 무결성과 내부통제: 임의 데이터 수정이나 장부 조작이 원천 차단되는 강력한 투명성",
+      "SAP 에코시스템과의 호환성: 추후 기업 성장에 따라 최상위 ERP인 SAP S/4HANA로 확장 용이",
+      "인메모리 HANA DB의 초고속 분석: 수백만 건의 원장 데이터도 몇 초 만에 집계 분석 가능"
+    ],
+    "cons": [
+      "비싼 라이선스 및 유지관리비: 국내 로컬 ERP 대비 도입 비용과 연간 서포트 비용이 월등히 높음",
+      "높은 학습 곡선과 사용 저항: 한국 특유의 유연한 회계 관행과 상충되어 실무자가 어렵게 느낄 수 있음",
+      "국내 세무신고 직접 연동 미흡: 부가세 신고서 전자신고 등 로컬 세법 서식은 국내 파트너의 애드온 필수",
+      "경직된 UI 커스터마이징: 화면 레이아웃이나 필드를 사소하게 바꾸려 해도 전문 컨설턴트 공수 투입 필요"
+    ]
+  },
+  {
+    "id": "odoo",
+    "name": "Odoo ERP (오두)",
+    "vendor": "Odoo S.A. (글로벌 오픈소스 & SaaS 기업)",
+    "official_url": "https://www.odoo.com/ko_KR",
+    "page_title": "Odoo - 올인원 비즈니스 소프트웨어 (CRM, ERP, 전자상거래, 회계)",
+    "deployment_type": "클라우드 SaaS (Odoo Online) / PaaS (Odoo.sh) / 온프레미스 (Community/Enterprise)",
+    "pricing_model": "단일 요금제(모든 앱 포함) 사용자당 월 약 $7.25~$9.10 (Standard 플랜)",
+    "target_tier": "스타트업, IT/테크 기업, 글로벌 이커머스 및 혁신 중소기업 (5~300인)",
+    "ui_ux_style": "모던 웹 SaaS 감성 (토스/노션 연상) & 칸반 보드 및 드래그앤드롭 파이프라인 UX",
+    "design_system": "OWL (Odoo Web Library) Framework & Modern Responsive Web UI",
+    "scores": {
+      "visual_modernity": 9.6,
+      "input_efficiency": 7.5,
+      "learnability": 9.4,
+      "customization": 9.7,
+      "mobile_responsiveness": 9.8,
+      "enterprise_scale": 7.5
+    },
+    "core_features": [
+      "전 세계 수만 개의 서드파티 앱스토어(App Store) 생태계 보유 (CRM, 웹사이트, POS, 제조, 재고)",
+      "Odoo Studio: 코딩 없이 드래그 앤 드롭으로 화면 필드 추가, 칸반 뷰 생성, 승인 워크플로우 정의",
+      "전자상거래(쇼핑몰) 및 웹사이트 빌더가 ERP 재고·회계와 실시간 직접 연동",
+      "칸반(Kanban), 리스트(List), 피벗(Pivot), 그래프(Graph), 캘린더(Calendar) 등 다채로운 뷰 즉시 전환",
+      "모든 앱에 통합된 실시간 채터(Chatter) 및 내부 팔로워 알림 시스템",
+      "파이썬(Python) 및 PostgreSQL 기반의 뛰어난 오픈소스 아키텍처와 확장성"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "앱 런처(스마트폰 홈 화면 아이콘 스타일) + 상단 검색/필터 바 + 유연한 멀티 뷰(칸반/리스트/폼)",
+      "interaction_pattern": "영업 기회나 주문서를 드래그 앤 드롭으로 다음 단계로 넘기는 시각적 파이프라인 조작",
+      "information_density": "적당하고 여유로움 (넓은 여백, 큼직한 버튼, 직관적인 아이콘으로 눈의 피로도 낮음)",
+      "component_characteristics": "OWL 컴포넌트 기반의 초경량 반응형 프론트엔드, 모바일 터치 제스처 완벽 지원"
+    },
+    "pros": [
+      "독보적으로 미려하고 친근한 디자인: ERP 특유의 거부감이 전혀 없고 누구나 바로 사용 가능",
+      "경이로운 노코드 커스터마이징: Odoo Studio를 켜면 마우스로 화면 요소를 직접 배치하고 자동화 로직 생성",
+      "올인원 생태계: ERP뿐 아니라 웹사이트, 온라인 쇼핑몰, CRM, 헬프데스크까지 단일 시스템으로 운영",
+      "합리적이고 투명한 라이선스: 플랜 하나로 Odoo의 모든 공식 애플리케이션을 무제한 사용 가능"
+    ],
+    "cons": [
+      "한국 세무·회계 환경과의 이격: 홈택스 전자세금계산서, 부가세 신고서 등 한국 로컬라이징 추가 개발 필수",
+      "대량 회계 전표 고속 타건의 한계: 키패드 위주의 연속 분개 작업에는 한국형 전문 회계 프로그램보다 손이 많이 감",
+      "서드파티 모듈 도입 시 유지보수 복잡성: 커뮤니티 앱을 마구 설치하면 버전 업그레이드 시 충돌 위험",
+      "국내 전문 파트너 수의 상대적 부족: 더존이나 영림원에 비해 국내 기술지원 인프라가 좁은 편"
+    ]
+  }
+]

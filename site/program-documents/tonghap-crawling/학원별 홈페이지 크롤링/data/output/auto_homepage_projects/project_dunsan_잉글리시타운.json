@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "ce8537b0-3b4c-4f00-b00b-be1c2bb36ea6",
+  "revision": 1,
+  "name": "잉글리시타운",
+  "updatedAt": "2026-10-20T10:25:21.760742Z",
+  "academy": {
+    "name": "잉글리시타운",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "잉글리시타운 공식 홈페이지입니다.",
+    "phone": "010-5496-0076",
+    "url": "https://blog.naver.com/leaders_fun_english/",
+    "address": "대전 서구 갈마동 388-9 3층 302호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "0ac34df1-13f5-4067-98f9-514be27845dd",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "79d43176-d108-47a9-ab14-fff9f1dfc760",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "잉글리시타운",
+            "body": "",
+            "button": "상담 문의",
+            "link": "010-5496-0076",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7dda6ec3-b9a9-4714-829f-acfbe6e7448b",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "영어가 된다! 입과 귀가 트이는 잉글리시타운! : 네이버 블로그",
+            "body": "잉글리시타운에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "010-5496-0076",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "56ea1137-9caf-45c4-9591-6bd447e2b925",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "잉글리시타운 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8e92d363-0493-40a7-8738-76db438f7442",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "494e1953-4b65-41d5-ac63-d964154162c7",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "bee6588d-8937-41ac-a08e-33d6ea78b208",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a1f0f17a-d8c5-4c7d-8140-e1b15ba4a3e5",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 010-5496-0076\n위치: 대전 서구 갈마동 388-9 3층 302호",
+            "button": "전화 상담 연결",
+            "link": "tel:010-5496-0076",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ddf4dfc2-54e7-4f43-ac48-76120d9119cd",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 잉글리시타운. All rights reserved.",
+            "body": "주소: 대전 서구 갈마동 388-9 3층 302호 | 대표번호: 010-5496-0076",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

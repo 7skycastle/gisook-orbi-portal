@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "1ef84a4d-d18a-4a2e-9284-6d2d8d47e045",
+  "revision": 1,
+  "name": "와와학습코칭센터 동춘점",
+  "updatedAt": "2026-10-20T10:25:21.916378Z",
+  "academy": {
+    "name": "와와학습코칭센터 동춘점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "와와학습코칭센터 동춘점 공식 홈페이지입니다.",
+    "phone": "032-215-0013",
+    "url": "https://wawacenter.com/wawa/",
+    "address": "인천 연수구 동춘동 933-6 남지빌딩 4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#999999",
+      "border": "#cc0001"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "5ac13051-46b0-446f-a723-747d28dd0d98",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "953f28bf-fb46-430f-a42a-f4067f0c2dd2",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "와와학습코칭센터 동춘점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "032-215-0013",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "034bac23-82a0-45f0-ba82-11d0836ce31c",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "와와학습코칭센터 동춘점 홈페이지",
+            "body": "와와학습코칭센터 동춘점에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "032-215-0013",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e318cc59-7479-4fb4-8221-e5a4f4ef8e58",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "와와학습코칭센터 동춘점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6f29c692-6997-4214-9420-31f00ef69c7a",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1c0d04e4-fe3c-49c9-8790-d94240230353",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "af052775-bf5b-4c84-b12d-d274971572d2",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e7ef26cc-7f3c-40c5-b4fa-29ce446be45f",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 032-215-0013\n위치: 인천 연수구 동춘동 933-6 남지빌딩 4층",
+            "button": "전화 상담 연결",
+            "link": "tel:032-215-0013",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6b69eb0a-fcb2-4a66-bd57-afb131ddd66c",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 와와학습코칭센터 동춘점. All rights reserved.",
+            "body": "주소: 인천 연수구 동춘동 933-6 남지빌딩 4층 | 대표번호: 032-215-0013",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

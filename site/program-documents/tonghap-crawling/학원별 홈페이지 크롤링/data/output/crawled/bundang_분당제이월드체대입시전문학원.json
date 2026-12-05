@@ -1,0 +1,127 @@
+{
+  "url": "http://jworldsports.co.kr/",
+  "status": "success_full",
+  "academy_info": {
+    "name": "분당제이월드 체대입시전문학원",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 정자동 46-3 신흥조합상가 지하1층, 3층 301, 302호",
+    "phone": "010-2427-3841",
+    "brand": "분당제이월드"
+  },
+  "meta": {
+    "title": "분당제이월드 체대입시전문학원",
+    "description": "",
+    "og_image": "",
+    "keywords": []
+  },
+  "gnb_menus": [
+    "PASS 분당센터 소개",
+    "합격자 후기",
+    "입시정보",
+    "커뮤니티",
+    "PASS 소개",
+    "오시는 길",
+    "학원시설",
+    "공지사항",
+    "T. 031-704-3841",
+    "M. 010-2427-3841",
+    "수강안내",
+    "실기영상",
+    "포토갤러리",
+    "대표 인사말",
+    "입시요강"
+  ],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#0d2080",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "운동을 넘어,",
+      "body": "운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.\n운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.\n운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.",
+      "items": []
+    },
+    "about": {
+      "title": "운동을 넘어,",
+      "body": "경기도 성남시 분당구 백현로 148 3층\njworld7043841@naver.com\n010-2427-3841",
+      "items": []
+    },
+    "programs": {
+      "title": "입시상담",
+      "body": "",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "hero",
+      "title": "운동을 넘어,",
+      "body": "운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.\n운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.\n운동을 넘어,합격을 설계합니다.전문적인 실기 지도와 체계적인 입시 전략.학생의 성적과 실기 기록을 바탕으로 목표 대학까지 함께 설계합니다.",
+      "class_id": " banner-silder"
+    },
+    {
+      "classified_type": "about",
+      "title": "운동을 넘어,",
+      "body": "",
+      "class_id": " w3layouts-banner-top"
+    },
+    {
+      "classified_type": "about",
+      "title": "운동을 넘어,",
+      "body": "",
+      "class_id": " w3layouts-banner-top w3layouts-banner-top1"
+    },
+    {
+      "classified_type": "about",
+      "title": "운동을 넘어,",
+      "body": "",
+      "class_id": " w3layouts-banner-top w3layouts-banner-top2"
+    },
+    {
+      "classified_type": "about",
+      "title": "Customer Center",
+      "body": "경기도 성남시 분당구 백현로 148 3층\njworld7043841@naver.com\n010-2427-3841",
+      "class_id": " banner-bottom-w3ls pb-5"
+    },
+    {
+      "classified_type": "programs",
+      "title": "입시상담",
+      "body": "",
+      "class_id": " col-md-6 main_grid_contact bg-light"
+    }
+  ]
+}

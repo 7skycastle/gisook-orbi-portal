@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>K-Study ERP 전세계 16대 솔루션 벤치마크 & AI 지식 베이스 마스터</title>
+  
+  <!-- K-Study 폰트: Noto Sans KR 전 굵기 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* K-Study 핵심 디자인 시스템 변수 */
+    :root {
+      --primary: #3267FF;
+      --primary-soft: #EEF4FF;
+      --accent: #7C3AED;
+      --accent-soft: #F7F2FF;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFF;
+      --line: #E6ECF7;
+      --text-main: #101828;
+      --text-body: #334155;
+      --text-sub: #5C6B82;
+      --success: #047857;
+      --warning: #B45309;
+      --danger: #D4265A;
+      --info: #0369A1;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 50%, #F6F2FF 100%);
+      background-attachment: fixed;
+      color: #334155;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      min-height: 100vh;
+    }
+
+    /* K-Study 시그니처 24px 라운드 카드 */
+    .k-card {
+      background: #FFFFFF;
+      border: 1px solid #E6ECF7;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(50, 103, 255, 0.06);
+    }
+
+    .k-card-sub {
+      background: #FFFFFF;
+      border: 1px solid #E6ECF7;
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(16, 24, 40, 0.03);
+    }
+
+    /* 슬림 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* 이카운트 엑셀 그리드 */
+    .ecount-grid th {
+      background-color: #E9EEF4;
+      border: 1px solid #B8C4D1;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 6px;
+      text-align: center;
+    }
+    .ecount-grid td {
+      border: 1px solid #CBD5E1;
+      padding: 3px 6px;
+      font-size: 11px;
+      background-color: #FFFFFF;
+      color: #1E293B;
+    }
+    .ecount-grid tr:hover td {
+      background-color: #F8FAFC;
+    }
+
+    /* 일본 OBIC7 도장(한코) 결재란 */
+    .hanko-box {
+      border: 1px solid #94A3B8;
+      text-align: center;
+      width: 44px;
+      height: 48px;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px;
+      background: #FFFFFF;
+    }
+    .hanko-stamp {
+      color: #DC2626;
+      border: 1.5px solid #DC2626;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* 뉴젠 윈도우 베벨 */
+    .win-bevel-out {
+      border-top: 2px solid #FFFFFF;
+      border-left: 2px solid #FFFFFF;
+      border-right: 2px solid #808080;
+      border-bottom: 2px solid #808080;
+    }
+    .win-bevel-in {
+      border-top: 1px solid #7F9DB9;
+      border-left: 1px solid #7F9DB9;
+      border-right: 1px solid #FFFFFF;
+      border-bottom: 1px solid #FFFFFF;
+    }
+
+    /* AI 전용 머신 컨텍스트 코드 블록 */
+    .ai-code-block {
+      font-family: 'Nanum Gothic Coding', monospace;
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 16px;
+      border: 1px solid #334155;
+    }
+  </style>
+</head>
+<body class="flex flex-col antialiased">
+
+  <!-- =========================================================================
+       1. K-Study 시그니처 블러 헤더 (Sticky Blur Header)
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[#E6ECF7] px-4 sm:px-6 py-3.5 transition-all">
+    <div class="max-w-[1680px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+      
+      <!-- 로고 및 서비스 타이틀 -->
+      <div class="flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-2xl bg-[#3267FF] text-white flex items-center justify-center font-black text-xl shadow-md shadow-[#3267FF]/25 shrink-0">
+          K
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-[#101828]">K-Study ERP 전세계 16대 솔루션 올인원 마스터</h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#047857]">
+              <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-[#12B981] animate-pulse"></span>
+              Human &amp; AI Dual Mode
+            </span>
+          </div>
+          <p class="text-xs text-[#5C6B82] mt-0.5">국내 핵심 6대 + 해외 10개국 대표 ERP 전수 분석 데이터 &amp; LLM 전송용 지식 베이스 내장</p>
+        </div>
+      </div>
+
+      <!-- 상단 액션 도구 -->
+      <div class="flex items-center gap-2">
+        <a href="#ai-prompt-section" class="px-3.5 py-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold shadow-sm shadow-[#7C3AED]/20 flex items-center gap-1.5 transition active:scale-95">
+          <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+          <span>AI 전용 프롬프트 &amp; 데이터 복사</span>
+        </a>
+        <button id="toggleInfoBtn" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F8FAFF] text-[#101828] text-xs font-bold border border-[#E6ECF7] shadow-sm flex items-center gap-1.5 transition active:scale-95">
+          <i data-lucide="sidebar" class="w-3.5 h-3.5 text-[#3267FF]"></i>
+          <span>분석 패널 토글</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. 메인 컨테이너 영역
+       ========================================================================= -->
+  <main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-6 space-y-6">
+
+    <!-- 상단 대그룹 탭: [국내 핵심 6대 ERP] vs [해외 선진 10개국 대표 ERP] -->
+    <section class="k-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-xl bg-[#EEF4FF] text-[#3267FF] flex items-center justify-center font-bold">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-extrabold text-[#7C3AED] uppercase tracking-wider block">Scope Selection</span>
+          <h2 class="text-sm sm:text-base font-black text-[#101828]">비교 분석 대상을 선택하세요</h2>
+        </div>
+      </div>
+
+      <!-- 대분류 세그먼트 알약 버튼 -->
+      <div class="bg-[#F8FAFF] p-1.5 border border-[#E6ECF7] rounded-2xl flex items-center gap-2">
+        <button id="tabScopeDomestic" class="px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 bg-white text-[#3267FF] shadow-sm border border-[#E6ECF7]">
+          <span>🇰🇷</span>
+          <span>국내 핵심 대표 ERP (6종)</span>
+        </button>
+        <button id="tabScopeGlobal" class="px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-[#5C6B82] hover:text-[#101828]">
+          <span>🌍</span>
+          <span>해외 선진 10개국 대표 ERP (10종)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 세부 프로그램 알약형 선택 바 -->
+    <section class="bg-white/80 backdrop-blur border border-[#E6ECF7] rounded-2xl p-2.5 flex items-center gap-1.5 overflow-x-auto shadow-sm" id="subErpListContainer">
+      <!-- JavaScript로 동적 렌더링 -->
+    </section>
+
+    <!-- 시뮬레이터 캔버스 + 우측 심층 분석 패널 (2열 레이아웃) -->
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- =====================================================================
+           좌측/중앙: 실제 앱 화면 시뮬레이터 (Screen Canvas)
+           ===================================================================== -->
+      <section class="flex-1 w-full k-card overflow-hidden flex flex-col min-h-[780px] border border-[#E6ECF7]">
+        
+        <!-- 시뮬레이터 상단 가상 브라우저 헤더 -->
+        <div class="bg-[#F8FAFF] px-5 py-3 border-b border-[#E6ECF7] flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center space-x-2.5">
+            <div class="flex space-x-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#FF5A7A]/90 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-[#F59E0B]/90 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-[#12B981]/90 inline-block"></span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1 bg-white rounded-lg border border-[#E6ECF7] text-xs font-mono text-[#5C6B82] shadow-sm ml-2">
+              <i data-lucide="globe" class="w-3 h-3 text-[#3267FF]"></i>
+              <span id="simAddressBar">https://app.ecount.com/kr/sale_entry</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#EEF4FF] text-[#3267FF] border border-[#3267FF]/20" id="simDesignTag">
+              Excel-Grid Adaptive UI
+            </span>
+            <span class="text-[11px] font-bold text-[#5C6B82]" id="simCountryTag">
+              🇰🇷 대한민국 중소기업 보급 1위
+            </span>
+          </div>
+        </div>
+
+        <!-- 시뮬레이터 실제 뷰포트 (ERP별 화면 주입) -->
+        <div class="flex-1 bg-white relative overflow-auto" id="simulatorViewport">
+          <!-- 동적 렌더링 -->
+        </div>
+
+        <!-- 시뮬레이터 하단 인터랙션 가이드 바 -->
+        <div class="bg-[#F8FAFF] border-t border-[#E6ECF7] px-5 py-2.5 text-xs flex flex-wrap items-center justify-between text-[#5C6B82]">
+          <div class="flex items-center gap-2 font-medium" id="simShortcutNotice">
+            <span class="text-[#3267FF] font-black">💡 실무 조작 특성:</span>
+            <span class="text-[#101828]">Tab/Enter 연속 행 이동 | F8 전표 저장</span>
+          </div>
+          <div class="text-[11px] text-[#5C6B82]">
+            화면 안의 버튼과 폼을 직접 클릭하며 각국·각사 고유의 업무 인터페이스를 체감해보세요.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =====================================================================
+           우측: K-Study 심층 ERP 분석 패널
+           ===================================================================== -->
+      <aside id="analysisPanel" class="w-full lg:w-[460px] k-card p-6 space-y-6 shrink-0 transition-all">
+        
+        <!-- 헤더 및 타겟 정보 -->
+        <div class="border-b border-[#E6ECF7] pb-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#3267FF] tracking-wider uppercase" id="panelVendor">더존비즈온</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#047857]" id="panelDeploy">클라우드 SaaS</span>
+          </div>
+          <h3 class="text-xl font-black text-[#101828]" id="panelName">더존 Amaranth 10</h3>
+          <p class="text-xs text-[#5C6B82] leading-relaxed" id="panelTagline">ERP + 그룹웨어 + 문서관리가 완전히 융합된 차세대 올인원 비즈니스 플랫폼</p>
+        </div>
+
+        <!-- 6대 역량 지표 스코어 카드 -->
+        <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#101828] flex items-center gap-1.5">
+              <i data-lucide="bar-chart-2" class="w-4 h-4 text-[#3267FF]"></i>
+              UI/UX 6대 역량 지표
+            </span>
+            <span class="text-xs font-black text-[#3267FF]" id="panelAvgScore">평균 8.7점 / 10점</span>
+          </div>
+
+          <!-- 점수 바 목록 -->
+          <div class="space-y-2 text-xs" id="panelScoreList">
+            <!-- 동적 주입 -->
+          </div>
+        </div>
+
+        <!-- 인터페이스 구조 및 디자인 시스템 해부 -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-black text-[#101828] flex items-center gap-1.5">
+            <i data-lucide="layout" class="w-4 h-4 text-[#7C3AED]"></i>
+            인터페이스 구조 &amp; 디자인 시스템 분석
+          </h4>
+          <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-2xl p-4 text-xs text-[#334155] leading-relaxed space-y-2" id="panelUiBreakdown">
+            <!-- 동적 주입 -->
+          </div>
+        </div>
+
+        <!-- 실무 장점 (Pros) -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-black text-[#047857] flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#12B981]"></i>
+            실무 현업 관점의 강점 (Pros)
+          </h4>
+          <ul class="space-y-1.5 text-xs text-[#334155]" id="panelProsList">
+            <!-- 동적 주입 -->
+          </ul>
+        </div>
+
+        <!-- 실무 주의점/한계 (Cons) -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-black text-[#D4265A] flex items-center gap-1.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-[#FF5A7A]"></i>
+            도입 시 주의점 및 한계 (Cons)
+          </h4>
+          <ul class="space-y-1.5 text-xs text-[#334155]" id="panelConsList">
+            <!-- 동적 주입 -->
+          </ul>
+        </div>
+
+        <!-- 추천 타겟 가이드 -->
+        <div class="bg-[#EEF4FF] border border-[#3267FF]/20 rounded-2xl p-4 space-y-1.5">
+          <span class="text-[11px] font-black text-[#3267FF] uppercase tracking-wider block">Best Recommendation</span>
+          <p class="text-xs text-[#101828] font-semibold leading-relaxed" id="panelBestFit"></p>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <!-- =========================================================================
+         3. [핵심] 다른 AI(LLM)에게 전달하기 위한 전용 프롬프트 & 기계가독형 지식 섹션
+         ========================================================================= -->
+    <section id="ai-prompt-section" class="k-card p-6 sm:p-8 space-y-6 border-2 border-[#7C3AED]/30">
+      
+      <!-- 섹션 헤더 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6ECF7] pb-5">
+        <div class="flex items-center space-x-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-[#7C3AED] text-white flex items-center justify-center font-black text-xl shadow-md shadow-[#7C3AED]/25 shrink-0">
+            🤖
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-black text-[#101828]">AI 에이전트를 위한 컨텍스트 &amp; 프롬프트 지침 (For LLM Agents)</h2>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F7F2FF] text-[#7C3AED]">
+                Zero-Shot Complete Context
+              </span>
+            </div>
+            <p class="text-xs text-[#5C6B82] mt-0.5">다른 AI(ChatGPT, Claude, Gemini 등)에게 이 HTML 파일만 전달했을 때, AI가 즉시 완벽한 ERP 컨설팅을 수행하도록 설계된 기계가독형 블록입니다.</p>
+          </div>
+        </div>
+
+        <!-- JSON 데이터 원클릭 복사 버튼 -->
+        <button id="copyAiContextBtn" class="px-4 py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold shadow-sm shadow-[#7C3AED]/20 flex items-center gap-2 transition active:scale-95 shrink-0">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>AI용 전체 JSON 데이터셋 복사</span>
+        </button>
+      </div>
+
+      <!-- AI를 위한 메타 지침 카드 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[#F8FAFF] p-4 rounded-2xl border border-[#E6ECF7] space-y-1.5">
+          <span class="text-xs font-black text-[#3267FF] flex items-center gap-1">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i> 1. 데이터 커버리지
+          </span>
+          <p class="text-xs text-[#334155] leading-relaxed">
+            국내 6대 ERP(이카운트, 더존, 영림원, 뉴젠, SAP B1, Odoo)와 미국, 일본, 중국, 독일, 영국, 프랑스, 스웨덴, 인도, 호주, 싱가포르 등 해외 선진 10개국의 시장 1위 ERP를 모두 포함합니다.
+          </p>
+        </div>
+
+        <div class="bg-[#F8FAFF] p-4 rounded-2xl border border-[#E6ECF7] space-y-1.5">
+          <span class="text-xs font-black text-[#7C3AED] flex items-center gap-1">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i> 2. AI 추론 의사결정 규칙
+          </span>
+          <p class="text-xs text-[#334155] leading-relaxed">
+            기업 규모(SME vs Enterprise), 현지 세법(인도 GST, 프랑스 Factur-X, 일본 인보이스, 중국 진수이), 데이터 입력 방식(키패드 타건 vs 모던 카드)에 따라 맞춤형 추천을 도출할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="bg-[#F8FAFF] p-4 rounded-2xl border border-[#E6ECF7] space-y-1.5">
+          <span class="text-xs font-black text-[#047857] flex items-center gap-1">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> 3. 단일 파일 완결성
+          </span>
+          <p class="text-xs text-[#334155] leading-relaxed">
+            외부 API 호출이나 추가 파일 없이 본 HTML 내부의 <code>&lt;script type="application/json" id="ai-erp-knowledge-base"&gt;</code> 태그만 파싱하면 100% 무손실 데이터 복원이 가능합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- AI 프롬프트 가이드 텍스트 영역 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+          <span>AI 에이전트 시스템 프롬프트 가이드 (System Prompt for LLM)</span>
+          <span class="text-[#7C3AED]">Markdown Format</span>
+        </div>
+        <div class="ai-code-block p-4 text-xs leading-relaxed overflow-x-auto max-h-72">
+<pre><code># ROLE DEFINITION FOR RECEIVING AI AGENT
+You are an Enterprise ERP Solutions Architect and Business Systems Consultant.
+You have received a comprehensive HTML file containing the complete benchmark dataset of 16 world-leading ERP systems:
+- 6 Domestic Korean Core ERPs: ECOUNT, Douzone Amaranth 10, YoungLimWon K-System Ace, Newzen K-ERP, SAP Business One, Odoo.
+- 10 Global Market-Leading ERPs across 10 Countries:
+  * US: Oracle NetSuite (Cloud SaaS Leader)
+  * JP: OBIC7 (Japan #1 Market Share, Hanko Stamp & Closing Date System)
+  * CN: Yonyou YonBIP (China #1 SOE & Golden Tax 4 Integration)
+  * DE: proALPHA ERP (Germany Mittelstand Industrie 4.0 APS Leader)
+  * UK: Sage Intacct (AICPA Recommended Multi-Dimensional GL & MTD Tax)
+  * FR: Cegid XRP Flex (France Factur-X Electronic Invoicing & Retail POS)
+  * SE: IFS Cloud (Global Defense, Aerospace & MRO EAM Leader)
+  * IN: TallyPrime (India 80%+ Monopoly, Rapid Keyboard Hotkey & GST Engine)
+  * AU: MYOB Advanced Business (Australia & NZ #1 STP Phase 2 Payroll)
+  * SG: Deskera All-in-One (ASEAN Cross-Border Trade & Peppol InvoiceNow)
+
+# INSTRUCTIONS WHEN CONSULTING USERS:
+1. When a user asks for ERP recommendations, always evaluate:
+   - Country & Tax Jurisdiction (e.g., Indian GST requires Tally, Japan requires OBIC/Hanko, France requires Factur-X).
+   - Business Complexity: Discrete Manufacturing with deep BOM requires YoungLimWon or proALPHA; high-volume voucher entry requires Newzen or ECOUNT; high-growth cross-border SaaS requires NetSuite or Sage Intacct.
+2. Read the structured JSON inside `#ai-erp-knowledge-base` directly for exact metrics, scores, pros/cons, and architecture specs.</code></pre>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       4. 푸터
+       ========================================================================= -->
+  <footer class="max-w-[1680px] w-full mx-auto px-6 py-8 border-t border-[#E6ECF7] text-center text-xs text-[#5C6B82] space-y-1">
+    <p class="font-bold text-[#101828]">K-Study Design System Template | 전세계 16대 대표 ERP 벤치마크 &amp; AI 지식 베이스 마스터</p>
+    <p>Single-File Standalone Portable HTML | Built with Noto Sans KR, Tailwind CSS, Lucide Icons &amp; Embedded AI Knowledge Graph</p>
+  </footer>
+
+  <!-- =========================================================================
+       5. [AI를 위한 기계가독형 전체 지식 데이터셋 (JSON)]
+       다른 AI가 이 파일을 입력받았을 때 아래 script 태그의 JSON만 파싱하면 100% 모든 정보 획득 가능
+       ========================================================================= -->
+  <script type="application/json" id="ai-erp-knowledge-base">
+  {
+    "metadata": {
+      "version": "2.0.0",
+      "updated_at": "2026-10-25T04:41:00Z",
+      "framework": "K-Study UI/UX & ERP Benchmark Architecture",
+      "description": "국내외 16대 핵심 ERP 프로그램의 아키텍처, UI/UX 디자인 시스템, 국가별 비즈니스 관행, 기능 지표, 실무 장단점 전수 데이터셋"
+    },
+    "domestic_erps": [
+      {
+        "id": "ecount",
+        "name": "이카운트 ERP",
+        "vendor": "(주)이카운트",
+        "country": "대한민국",
+        "flag": "🇰🇷",
+        "url": "https://login.ecount.com/sale_entry",
+        "tier": "소기업 · 중소기업 표준 (5~100인)",
+        "deploy": "100% 클라우드 SaaS",
+        "pricing": "월 40,000원 (사용자 수 무제한)",
+        "design_system": "Excel-Grid Adaptive UI",
+        "shortcuts": "Tab/Enter로 연속 행 입력 | F8 저장 | F4 거래처 검색",
+        "scores": { "visual": 5.8, "input": 9.5, "learn": 6.2, "custom": 8.8, "mobile": 7.0, "scale": 6.5 },
+        "pros": ["계정 수 무제한 가성비", "키보드 연속 분개 속도 극대화", "엑셀 완벽 호환", "무설치 100% 웹"],
+        "cons": ["올드한 레거시 감성 비주얼", "초보자 메뉴 탐색 진입장벽", "모바일 터치 조작 피로"],
+        "best_fit": "사용자 추가비용 없이 엑셀처럼 빠르게 재고·회계를 쳐내야 하는 5~100인 실속형 유통/제조업"
+      },
+      {
+        "id": "douzone",
+        "name": "더존 Amaranth 10",
+        "vendor": "(주)더존비즈온",
+        "country": "대한민국",
+        "flag": "🇰🇷",
+        "url": "https://amaranth10.douzone.com/portal/main",
+        "tier": "중견기업 · 상장사 · 대기업 (50~1,000인)",
+        "deploy": "클라우드 SaaS / 하이브리드",
+        "pricing": "구독형(User 단위) 및 맞춤 견적",
+        "design_system": "TANGO Design System (Tangram, Alive, Grid)",
+        "shortcuts": "통합 검색(Ctrl+K) | ONE AI 자연어 질의 | 전표 내 결재선 즉시 호출",
+        "scores": { "visual": 9.3, "input": 8.4, "learn": 8.0, "custom": 8.5, "mobile": 9.2, "scale": 9.0 },
+        "pros": ["ERP+그룹웨어+문서관리 완벽 일체형", "국내 최상위급 모던 플랫 UI", "세법 개정 즉각 패치", "ONE AI 지능형 분석"],
+        "cons": ["높은 도입 및 라이선스 비용", "방대한 초기 관리자 파라미터 세팅", "소기업에는 기능 과부하"],
+        "best_fit": "ERP와 전자결재를 하나로 통합하여 전사 스마트워크 협업을 구축하려는 50~500인 중견기업"
+      },
+      {
+        "id": "younglimwon",
+        "name": "영림원 K-System Ace",
+        "vendor": "(주)영림원소프트랩",
+        "country": "대한민국",
+        "flag": "🇰🇷",
+        "url": "https://ksystem.co.kr/ace/process_map",
+        "tier": "제조업 특화 · 중견기업 · 상장사 (100~3,000인)",
+        "deploy": "구축형(On-Premise) / SystemEver",
+        "pricing": "턴키 프로젝트 구축형 or 클라우드 구독",
+        "design_system": "Process-Centric Flow System",
+        "shortcuts": "프로세스 맵 노드 클릭 시 즉시 화면 이동 | 엑셀 양방향 연동",
+        "scores": { "visual": 8.0, "input": 8.7, "learn": 7.5, "custom": 9.2, "mobile": 7.8, "scale": 9.4 },
+        "pros": ["제조업(제약/화학/부품) 표준 패키지 완비", "단위당 정밀 제조원가 결산", "프로세스 맵 기반 업무 이해", "K-SOX 내부회계관리 완벽 대응"],
+        "cons": ["수천만~수억 원대 초기 구축비", "3~6개월의 장기 구축 기간", "사내 전담 PI 인력 필수"],
+        "best_fit": "BOM과 원가 결산이 핵심인 상장 준비 중견 제조업체"
+      },
+      {
+        "id": "newzen",
+        "name": "뉴젠 K-ERP / 세무사랑Pro",
+        "vendor": "(주)뉴젠솔루션",
+        "country": "대한민국",
+        "flag": "🇰🇷",
+        "url": "C:\\Newzen\\KERP\\Bin\\NewzenERP.exe",
+        "tier": "소기업 · 세무사무소 기장 연계 (5~50인)",
+        "deploy": "PC 설치형 (Client-Server)",
+        "pricing": "패키지 영구 라이선스 + 선택적 유지보수",
+        "design_system": "Classic Windows Accounting UI",
+        "shortcuts": "숫자 키패드 계정코드 직타 | Space 거래처 검색 | F12 조회",
+        "scores": { "visual": 5.2, "input": 9.8, "learn": 8.8, "custom": 5.5, "mobile": 4.5, "scale": 6.0 },
+        "pros": ["세무사랑Pro와 DB 100% 호환(결산 무결점)", "자격시험 표준으로 경리 즉시 투입", "0ms 로컬 제로 레이턴시"],
+        "cons": ["2000년대 감성의 올드한 UI", "원격근무 제약", "모바일 앱 부족"],
+        "best_fit": "세무대리인에게 기장을 맡기고 고속 키패드 분개가 필요한 5~50인 소기업"
+      },
+      {
+        "id": "sap_b1",
+        "name": "SAP Business One",
+        "vendor": "SAP SE (독일)",
+        "country": "독일 / 글로벌",
+        "flag": "🌐",
+        "url": "https://my-sap-b1.cloud.sap/fiori/launchpad",
+        "tier": "글로벌 진출 기업 · 해외법인 (50~1,000인)",
+        "deploy": "온프레미스 / SAP 클라우드",
+        "pricing": "Named User 라이선스 + 연간 유지보수비",
+        "design_system": "SAP Fiori Design System",
+        "shortcuts": "Role-based Tile 클릭 | 다국어/다통화 환율 평가 | 역분개만 허용",
+        "scores": { "visual": 8.6, "input": 7.8, "learn": 5.5, "custom": 7.0, "mobile": 8.5, "scale": 10.0 },
+        "pros": ["글로벌 1위 엔터프라이즈 표준", "임의 수정 차단 강력한 내부통제", "HANA DB 실시간 분석"],
+        "cons": ["매우 높은 라이선스 비용", "엄격한 로직으로 인한 학습장벽", "한국 세무 서식 애드온 필수"],
+        "best_fit": "해외 지사를 운영하거나 IFRS 다통화 회계가 필수적인 수출입 강소기업"
+      },
+      {
+        "id": "odoo",
+        "name": "Odoo ERP (오두)",
+        "vendor": "Odoo S.A. (벨기에)",
+        "country": "글로벌 오픈소스",
+        "flag": "🌐",
+        "url": "https://my-company.odoo.com/web",
+        "tier": "스타트업 · 테크기업 · 이커머스 (5~300인)",
+        "deploy": "100% 클라우드 SaaS / 오픈소스",
+        "pricing": "사용자당 월 약 $7.25~$9.10",
+        "design_system": "OWL Modern Responsive Web",
+        "shortcuts": "드래그앤드롭 칸반 파이프라인 | Odoo Studio 노코드 폼 편집",
+        "scores": { "visual": 9.6, "input": 7.5, "learn": 9.4, "custom": 9.7, "mobile": 9.8, "scale": 7.5 },
+        "pros": ["토스/노션 수준의 미려한 UX", "Odoo Studio 마우스 노코드 커스텀", "쇼핑몰/CRM 일체형"],
+        "cons": ["한국 세무 서식 자체 개발 필요", "대량 회계 전표 타건에는 손이 많이 감"],
+        "best_fit": "모던 웹 감성과 쇼핑몰/CRM 연계가 필요한 스타트업 및 D2C 혁신 기업"
+      }
+    ],
+    "global_10_erps": [
+      {
+        "id": "us_netsuite",
+        "country": "미국",
+        "flag": "🇺🇸",
+        "name": "Oracle NetSuite",
+        "vendor": "Oracle Corporation",
+        "market_share": "글로벌 중견·성장기업 클라우드 ERP 1위",
+        "deploy": "100% 멀티테넌트 SaaS",
+        "design_system": "Oracle Redwood Adaptive UI",
+        "scores": { "visual": 9.1, "input": 8.3, "learn": 7.8, "custom": 9.6, "mobile": 9.2, "scale": 9.8 },
+        "features": ["OneWorld 200개국 통화·100개국 세법 연결 결산", "실시간 KPI 드릴다운 대시보드", "SuiteCloud"],
+        "best_fit": "글로벌 다국적 지사를 운영하고 나스닥 상장을 준비하는 테크·유통 중견기업"
+      },
+      {
+        "id": "jp_obic7",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "name": "OBIC7 (오빅7)",
+        "vendor": "주식회사 오빅 (株式会社オービック)",
+        "market_share": "일본 ERP 시장 매출액 부동의 1위 (회계 16.9%, 판매 25.1%)",
+        "deploy": "클라우드 SaaS / 온프레미스",
+        "design_system": "OBIC Enterprise Standard UI",
+        "scores": { "visual": 7.4, "input": 9.4, "learn": 7.6, "custom": 9.0, "mobile": 7.5, "scale": 8.0 },
+        "features": ["일본 마감일(締め日) 청구", "3단 결재인 도장(Hanko) 결재란", "적격청구서(인보이스) 제도", "100% 직영 구축"],
+        "best_fit": "일본 본토에서 사업하거나 일본 지사/법인을 운영하는 중견·대기업"
+      },
+      {
+        "id": "cn_yonyou",
+        "country": "중국",
+        "flag": "🇨🇳",
+        "name": "Yonyou YonBIP (용우 / 用友)",
+        "vendor": "용우네트워크테크놀로지 (用友网络)",
+        "market_share": "중국 엔터프라이즈 ERP 1위 (점유율 약 35%~40%, 신창 국산화 선도)",
+        "deploy": "클라우드 네이티브 BIP / 프라이빗",
+        "design_system": "YonBIP Cloud Native UI",
+        "scores": { "visual": 8.8, "input": 8.6, "learn": 7.2, "custom": 9.5, "mobile": 9.0, "scale": 9.2 },
+        "features": ["진수이 4기(金税四期) 실시간 전자발표 연동", "재무공유센터(FSSC) 콕핏", "위챗워크(企微) 결재"],
+        "best_fit": "중국 현지에 대형 공장/법인을 운영하고 중국 국유기업과 거래하는 대·중견기업"
+      },
+      {
+        "id": "de_proalpha",
+        "country": "독일",
+        "flag": "🇩🇪",
+        "name": "proALPHA ERP",
+        "vendor": "proALPHA Business Solutions GmbH",
+        "market_share": "독일 중견 히든챔피언(Mittelstand) 제조 1위권",
+        "deploy": "클라우드 SaaS / 온프레미스",
+        "design_system": "Industrial Cockpit Design",
+        "scores": { "visual": 8.5, "input": 8.8, "learn": 6.8, "custom": 9.4, "mobile": 8.2, "scale": 9.5 },
+        "features": ["인더스트리 4.0 IoT 스마트팩토리", "APS 생산 공정 갠트차트", "CAD/BOM 일체형 PLM/ERP"],
+        "best_fit": "정밀기계, 금형, 로봇, 방산, 의료기기 등 하이엔드 수주제조(ETO) 중견기업"
+      },
+      {
+        "id": "uk_sage",
+        "country": "영국",
+        "flag": "🇬🇧",
+        "name": "Sage Intacct",
+        "vendor": "The Sage Group plc",
+        "market_share": "영국 FTSE 100 대표 소프트웨어, 영연방 클라우드 재무 ERP 1위",
+        "deploy": "100% 클라우드 SaaS",
+        "design_system": "Sage Clarity Design System",
+        "scores": { "visual": 9.0, "input": 8.7, "learn": 8.2, "custom": 8.9, "mobile": 8.8, "scale": 9.3 },
+        "features": ["차원 회계(Dimensional GL)", "영국 MTD 디지털 세무 자동화", "AICPA 공식 권장 재무 솔루션"],
+        "best_fit": "다수 계열사를 보유한 전문 서비스업, 핀테크, 다국적 무역 기업"
+      },
+      {
+        "id": "fr_cegid",
+        "country": "프랑스",
+        "flag": "🇫🇷",
+        "name": "Cegid XRP Flex",
+        "vendor": "Cegid Group",
+        "market_share": "프랑스 중견기업 회계 및 패션·리테일 1위",
+        "deploy": "클라우드 SaaS",
+        "design_system": "Cegid Modern Workspace UI",
+        "scores": { "visual": 8.9, "input": 8.2, "learn": 8.4, "custom": 9.1, "mobile": 9.3, "scale": 8.5 },
+        "features": ["프랑스 정부 Factur-X / Chorus Pro 전자송장", "온·오프라인 옴니채널 리테일 POS 연동"],
+        "best_fit": "프랑스 및 서유럽에 진출한 패션, 럭셔리, 뷰티 유통 및 도소매 기업"
+      },
+      {
+        "id": "se_ifs",
+        "country": "스웨덴",
+        "flag": "🇸🇪",
+        "name": "IFS Cloud",
+        "vendor": "IFS AB",
+        "market_share": "글로벌 자산집약적 산업(항공우주, 방산, 에너지) ERP/EAM 1위",
+        "deploy": "단일 코드베이스 클라우드 SaaS",
+        "design_system": "IFS Aurena Responsive Framework",
+        "scores": { "visual": 9.2, "input": 8.0, "learn": 7.0, "custom": 9.3, "mobile": 9.5, "scale": 9.8 },
+        "features": ["ERP+SCM+EAM+FSM 단일 아키텍처", "항공/군용장비 MRO 정비 수명주기 추적", "디지털 트윈"],
+        "best_fit": "방산 부품, 항공기 정비, 플랜트 건설, 에너지 인프라 대기업"
+      },
+      {
+        "id": "in_tally",
+        "country": "인도",
+        "flag": "🇮🇳",
+        "name": "TallyPrime",
+        "vendor": "Tally Solutions Pvt. Ltd.",
+        "market_share": "인도 비즈니스 관리 시장 점유율 80% 이상 독점",
+        "deploy": "로컬 설치형 / Cloud",
+        "design_system": "Tally Keyboard-Centric Rapid UI",
+        "scores": { "visual": 6.2, "input": 10.0, "learn": 8.5, "custom": 8.0, "mobile": 6.0, "scale": 6.8 },
+        "features": ["인도 GST 복합 세제 자동화", "Gateway of Tally 알파벳 핫키 광속 전표 분개", "오프라인 무중단"],
+        "best_fit": "인도 현지에 법인을 설립하거나 인도 유통망과 거래하는 모든 기업"
+      },
+      {
+        "id": "au_myob",
+        "country": "호주",
+        "flag": "🇦🇺",
+        "name": "MYOB Advanced Business",
+        "vendor": "MYOB Group",
+        "market_share": "호주 및 뉴질랜드 중견기업 클라우드 ERP 1위",
+        "deploy": "100% 클라우드 SaaS",
+        "design_system": "MYOB Horizon UI Framework",
+        "scores": { "visual": 9.0, "input": 8.4, "learn": 8.3, "custom": 9.2, "mobile": 9.1, "scale": 8.6 },
+        "features": ["호주 국세청(ATO) STP 2 급여 보고", "건설/엔지니어링 프로젝트 회계", "AUD/NZD 다통화"],
+        "best_fit": "호주·뉴질랜드에서 유통, 건설, 와인/농업, 서비스를 운영하는 중견기업"
+      },
+      {
+        "id": "sg_deskera",
+        "country": "싱가포르",
+        "flag": "🇸🇬",
+        "name": "Deskera All-in-One ERP",
+        "vendor": "Deskera Holdings Ltd.",
+        "market_share": "싱가포르 및 동남아(아세안) 중소기업 클라우드 ERP 1위권",
+        "deploy": "100% 클라우드 SaaS & 모바일",
+        "design_system": "Deskera Modern Micro-SaaS Design",
+        "scores": { "visual": 9.5, "input": 8.0, "learn": 9.2, "custom": 8.8, "mobile": 9.7, "scale": 8.4 },
+        "features": ["싱가포르 IRAS InvoiceNow (Peppol 송장)", "아세안 다통화(SGD/MYR/IDR) 크로스보더 무역", "풀 모바일"],
+        "best_fit": "싱가포르를 거점으로 동남아 크로스보더 무역을 전개하는 스타트업 및 중소기업"
+      }
+    ]
+  }
+  </script>
+
+  <!-- =========================================================================
+       6. 인터랙티브 제어 스크립트
+       ========================================================================= -->
+  <script>
+    // JSON 지식 베이스 읽기
+    const rawAiDb = JSON.parse(document.getElementById("ai-erp-knowledge-base").textContent);
+    const domesticList = rawAiDb.domestic_erps;
+    const globalList = rawAiDb.global_10_erps;
+
+    let currentScope = "domestic"; // "domestic" | "global"
+    let currentItemIndex = 0;
+
+    // 대분류 탭 전환
+    const btnDomestic = document.getElementById("tabScopeDomestic");
+    const btnGlobal = document.getElementById("tabScopeGlobal");
+
+    btnDomestic.addEventListener("click", () => {
+      currentScope = "domestic";
+      currentItemIndex = 0;
+      updateScopeButtons();
+      renderSubList();
+      updateView();
+    });
+
+    btnGlobal.addEventListener("click", () => {
+      currentScope = "global";
+      currentItemIndex = 0;
+      updateScopeButtons();
+      renderSubList();
+      updateView();
+    });
+
+    function updateScopeButtons() {
+      if (currentScope === "domestic") {
+        btnDomestic.className = "px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 bg-white text-[#3267FF] shadow-sm border border-[#E6ECF7]";
+        btnGlobal.className = "px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-[#5C6B82] hover:text-[#101828]";
+      } else {
+        btnGlobal.className = "px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 bg-white text-[#7C3AED] shadow-sm border border-[#E6ECF7]";
+        btnDomestic.className = "px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-[#5C6B82] hover:text-[#101828]";
+      }
+    }
+
+    // 소분류 ERP 알약 탭 렌더링
+    function renderSubList() {
+      const container = document.getElementById("subErpListContainer");
+      container.innerHTML = "";
+      const currentList = currentScope === "domestic" ? domesticList : globalList;
+
+      currentList.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        const isActive = idx === currentItemIndex;
+
+        btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 whitespace-nowrap active:scale-95 ${
+          isActive 
+            ? "bg-white text-[#3267FF] shadow-sm border border-[#E6ECF7]" 
+            : "text-[#5C6B82] hover:text-[#101828]"
+        }`;
+
+        btn.innerHTML = `
+          <span>${item.flag}</span>
+          <span>${item.name}</span>
+          ${item.country ? `<span class="text-[10px] text-slate-400 font-normal">(${item.country})</span>` : ""}
+        `;
+
+        btn.addEventListener("click", () => {
+          currentItemIndex = idx;
+          renderSubList();
+          updateView();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    // 시뮬레이터 및 우측 패널 갱신
+    function updateView() {
+      const currentList = currentScope === "domestic" ? domesticList : globalList;
+      const item = currentList[currentItemIndex];
+
+      // 가상 주소 바
+      document.getElementById("simAddressBar").innerText = item.url;
+      document.getElementById("simDesignTag").innerText = item.design_system;
+      document.getElementById("simCountryTag").innerText = `${item.flag} ${item.country || '대한민국'} 대표 ERP`;
+      document.getElementById("simShortcutNotice").innerHTML = `
+        <span class="text-[#3267FF] font-black">💡 실무 조작 특성:</span>
+        <span class="text-[#101828] font-bold">${item.shortcuts || item.features?.[0] || '실시간 전표 처리'}</span>
+      `;
+
+      // 뷰포트 시뮬레이션 주입
+      renderSimulatorMockup(item);
+
+      // 우측 분석 패널
+      document.getElementById("panelVendor").innerText = `${item.flag} ${item.vendor}`;
+      document.getElementById("panelDeploy").innerText = item.deploy;
+      document.getElementById("panelName").innerText = item.name;
+      document.getElementById("panelTagline").innerText = item.tagline || item.market_share || item.tier || item.best_fit || "";
+      
+      const avg = Object.values(item.scores).reduce((a, b) => a + b, 0) / Object.values(item.scores).length;
+      document.getElementById("panelAvgScore").innerText = `평균 ${avg.toFixed(1)}점 / 10점`;
+
+      // 점수 바
+      const scoreLabels = {
+        visual: "비주얼 세련미",
+        input: "데이터 입력 효율 (타건 속도)",
+        learn: "초보자 학습 용이성",
+        custom: "화면/필드 커스터마이징",
+        mobile: "모바일 반응형 완성도",
+        scale: "엔터프라이즈 확장성"
+      };
+      const scoreContainer = document.getElementById("panelScoreList");
+      scoreContainer.innerHTML = Object.entries(item.scores).map(([k, val]) => `
+        <div class="space-y-1">
+          <div class="flex justify-between font-bold text-[11px]">
+            <span class="text-[#5C6B82]">${scoreLabels[k] || k}</span>
+            <span class="text-[#101828] font-mono">${val} / 10</span>
+          </div>
+          <div class="w-full bg-[#E6ECF7] rounded-full h-1.5 overflow-hidden">
+            <div class="${val >= 9 ? 'bg-[#12B981]' : val >= 7 ? 'bg-[#3267FF]' : 'bg-[#F59E0B]'} h-1.5 rounded-full" style="width: ${val * 10}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      // UI/UX 분석 내용
+      document.getElementById("panelUiBreakdown").innerHTML = `
+        <p>• <strong>디자인 시스템:</strong> ${item.design_system}</p>
+        <p>• <strong>배포 및 과금:</strong> ${item.deploy} | ${item.pricing || '엔터프라이즈 맞춤'}</p>
+        <p>• <strong>대상 고객군:</strong> ${item.tier || item.best_fit}</p>
+      `;
+
+      // 장점 리스트
+      const prosContainer = document.getElementById("panelProsList");
+      prosContainer.innerHTML = (item.pros || item.features || []).map(p => `
+        <li class="flex items-start gap-1.5 font-medium">
+          <span class="text-[#12B981] font-bold">✓</span>
+          <span>${p}</span>
+        </li>
+      `).join("");
+
+      // 단점 리스트
+      const consContainer = document.getElementById("panelConsList");
+      consContainer.innerHTML = (item.cons || ["국가별 로컬라이징 및 맞춤 개발 공수 필요"]).map(c => `
+        <li class="flex items-start gap-1.5 font-medium">
+          <span class="text-[#FF5A7A] font-bold">⚠</span>
+          <span>${c}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("panelBestFit").innerText = item.best_fit;
+
+      lucide.createIcons();
+    }
+
+    // 시뮬레이터 화면 렌더러
+    // 16대 ERP 실제 화면 100% 정밀 시뮬레이터 렌더러
+    function renderSimulatorMockup(item) {
+      const container = document.getElementById("simulatorViewport");
+      const id = item.id;
+
+      // 1. 이카운트 ERP (한국)
+      if (id === "ecount") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F4F6F9] select-none">
+            <!-- ECOUNT GNB -->
+            <div class="bg-[#1F497D] text-white px-3 py-1.5 flex justify-between items-center shadow-sm">
+              <div class="flex items-center space-x-2">
+                <span class="font-extrabold tracking-wider bg-orange-600 text-white text-[10px] px-1.5 py-0.5 rounded">ECOUNT</span>
+                <span class="font-bold text-slate-100">[재고I > 영업관리 > 판매입력]</span>
+              </div>
+              <div class="flex items-center space-x-3 text-[11px]">
+                <span class="text-slate-300">회사: (주)한국테크 (2026기)</span>
+                <span class="text-amber-300 font-bold">사용자: 김관리 (재고운영팀)</span>
+                <button class="bg-blue-600 hover:bg-blue-700 px-2 py-0.5 rounded text-[10px]">로그아웃</button>
+              </div>
+            </div>
+            
+            <div class="flex-1 flex overflow-hidden">
+              <!-- Left LNB Accordion Tree -->
+              <div class="w-44 bg-[#EAEFF5] border-r border-slate-300 flex flex-col p-2 space-y-1 text-[11px] text-slate-700">
+                <div class="font-bold text-blue-900 pb-1 border-b border-slate-300 flex justify-between items-center">
+                  <span>전체메뉴</span>
+                  <span class="text-[9px] text-slate-500">Ctrl+M</span>
+                </div>
+                <div class="p-1 rounded bg-blue-100 font-bold text-blue-800 cursor-pointer">▼ 재고 I</div>
+                <div class="pl-3 space-y-1">
+                  <div class="text-blue-700 font-bold bg-white px-1.5 py-0.5 rounded border border-blue-200">▶ 판매입력</div>
+                  <div class="hover:text-blue-600 cursor-pointer px-1.5 py-0.5">· 판매조회</div>
+                  <div class="hover:text-blue-600 cursor-pointer px-1.5 py-0.5">· 수주서입력</div>
+                  <div class="hover:text-blue-600 cursor-pointer px-1.5 py-0.5">· 출하관리</div>
+                </div>
+                <div class="p-1 rounded hover:bg-slate-200 cursor-pointer">▶ 재고 II (생산/외주)</div>
+                <div class="p-1 rounded hover:bg-slate-200 cursor-pointer">▶ 회계 I (매출/매입)</div>
+                <div class="p-1 rounded hover:bg-slate-200 cursor-pointer">▶ 회계 II (결산/자금)</div>
+                <div class="p-1 rounded hover:bg-slate-200 cursor-pointer">▶ 급여/인사관리</div>
+              </div>
+
+              <!-- Main Input Form & Grid -->
+              <div class="flex-1 flex flex-col p-2.5 overflow-auto space-y-2">
+                <!-- Header Fields (Master) -->
+                <div class="bg-white p-2.5 border border-slate-300 rounded shadow-sm grid grid-cols-4 gap-2 text-[11px]">
+                  <div class="flex items-center space-x-1">
+                    <span class="w-16 text-slate-500 font-bold text-right">일자:</span>
+                    <input type="text" value="2026-10-25" class="border border-slate-300 px-1.5 py-0.5 rounded w-full font-mono bg-amber-50">
+                  </div>
+                  <div class="flex items-center space-x-1">
+                    <span class="w-16 text-slate-500 font-bold text-right">거래처:</span>
+                    <div class="flex flex-1">
+                      <input type="text" value="A0012 삼진정밀" class="border border-slate-300 px-1.5 py-0.5 rounded-l w-full bg-amber-50">
+                      <button class="bg-slate-200 border border-l-0 border-slate-300 px-1.5 rounded-r hover:bg-slate-300">🔍</button>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-1">
+                    <span class="w-16 text-slate-500 font-bold text-right">출고창고:</span>
+                    <select class="border border-slate-300 px-1 py-0.5 rounded w-full">
+                      <option>01. 본사창고(안양)</option>
+                      <option>02. 제2공장창고</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center space-x-1">
+                    <span class="w-16 text-slate-500 font-bold text-right">담당자:</span>
+                    <input type="text" value="이민수 대리" class="border border-slate-300 px-1.5 py-0.5 rounded w-full">
+                  </div>
+                </div>
+
+                <!-- Excel Spreadsheet Grid -->
+                <div class="flex-1 bg-white border border-slate-300 rounded shadow-sm overflow-auto">
+                  <table class="w-full ecount-grid text-[11px] border-collapse">
+                    <thead class="bg-[#E7EEF8] text-slate-700 sticky top-0 border-b border-slate-300">
+                      <tr>
+                        <th class="p-1 border-r border-slate-300 w-8 text-center">No</th>
+                        <th class="p-1 border-r border-slate-300 w-24 text-center">품목코드</th>
+                        <th class="p-1 border-r border-slate-300 text-left pl-2">품목명 (규격)</th>
+                        <th class="p-1 border-r border-slate-300 w-16 text-right pr-2">수량</th>
+                        <th class="p-1 border-r border-slate-300 w-24 text-right pr-2">단가</th>
+                        <th class="p-1 border-r border-slate-300 w-24 text-right pr-2">공급가액</th>
+                        <th class="p-1 border-r border-slate-300 w-20 text-right pr-2">부가세</th>
+                        <th class="p-1 text-left pl-2">적요</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 font-mono">
+                      <tr class="hover:bg-blue-50">
+                        <td class="text-center bg-slate-100">1</td>
+                        <td class="p-1 text-blue-700 font-bold">PRD-0142</td>
+                        <td class="p-1 text-slate-900 font-sans">알루미늄 절삭 플레이트 (AL-6061)</td>
+                        <td class="p-1 text-right">120</td>
+                        <td class="p-1 text-right">15,000</td>
+                        <td class="p-1 text-right font-bold text-blue-900">1,800,000</td>
+                        <td class="p-1 text-right text-slate-500">180,000</td>
+                        <td class="p-1 text-slate-600 font-sans">10월 2차 정기 납품</td>
+                      </tr>
+                      <tr class="hover:bg-blue-50">
+                        <td class="text-center bg-slate-100">2</td>
+                        <td class="p-1 text-blue-700 font-bold">PRD-0188</td>
+                        <td class="p-1 text-slate-900 font-sans">고강도 육각 볼트 SUS304 (M8*30)</td>
+                        <td class="p-1 text-right">350</td>
+                        <td class="p-1 text-right">4,200</td>
+                        <td class="p-1 text-right font-bold text-blue-900">1,470,000</td>
+                        <td class="p-1 text-right text-slate-500">147,000</td>
+                        <td class="p-1 text-slate-600 font-sans">긴급 발주건 출고</td>
+                      </tr>
+                      <tr class="hover:bg-blue-50 bg-amber-50/50">
+                        <td class="text-center bg-slate-100">3</td>
+                        <td class="p-1 text-blue-700 font-bold">PRD-0209</td>
+                        <td class="p-1 text-slate-900 font-sans">실리콘 방진 가스켓 (Ring-Type)</td>
+                        <td class="p-1 text-right">50</td>
+                        <td class="p-1 text-right">8,000</td>
+                        <td class="p-1 text-right font-bold text-blue-900">400,000</td>
+                        <td class="p-1 text-right text-slate-500">40,000</td>
+                        <td class="p-1 text-slate-600 font-sans">샘플 납품</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Footer Summary & Action Toolbar -->
+                <div class="bg-[#EAEFF5] p-2 rounded border border-slate-300 flex justify-between items-center text-[11px]">
+                  <div class="flex items-center space-x-2">
+                    <button class="bg-[#1F497D] hover:bg-blue-900 text-white font-bold px-3 py-1 rounded shadow-sm">F8 저장</button>
+                    <button class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-1 rounded shadow-sm">F2 조회</button>
+                    <button class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-1 rounded shadow-sm">신규(F3)</button>
+                    <button class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-1 rounded shadow-sm">엑셀변환</button>
+                  </div>
+                  <div class="flex items-center space-x-4 font-mono font-bold text-slate-800">
+                    <span>수량합계: <span class="text-blue-700">520</span> EA</span>
+                    <span>공급가액: <span class="text-blue-700">3,670,000</span> 원</span>
+                    <span>부가세: <span class="text-slate-600">367,000</span> 원</span>
+                    <span class="text-rose-700 text-xs bg-rose-100 px-2 py-0.5 rounded border border-rose-300">총합계: 4,037,000 원</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } 
+      // 2. 더존 Amaranth 10 (한국)
+      else if (id === "douzone") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F0F2F7] select-none">
+            <!-- Amaranth 10 TANGO Dark Navy GNB -->
+            <div class="bg-[#1B2538] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider text-cyan-400">Amaranth 10</span>
+                <span class="text-slate-400 text-[11px]">|</span>
+                <span class="font-bold text-slate-200">스마트 회계·경영포털</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-1.5 bg-[#283652] px-2.5 py-1 rounded-full text-[11px] border border-cyan-500/30">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                  <span class="text-cyan-300 font-bold">ONE AI 활성화</span>
+                </div>
+                <span class="text-slate-300 text-[11px]">재무기획본부 박상무</span>
+              </div>
+            </div>
+
+            <div class="flex-1 flex overflow-hidden">
+              <!-- Left Icon LNB -->
+              <div class="w-16 bg-[#212E44] flex flex-col items-center py-3 space-y-4 text-slate-300 text-[10px]">
+                <div class="flex flex-col items-center text-cyan-400 font-bold bg-[#2C3D5A] w-12 py-1.5 rounded-lg">
+                  <span class="text-base">📊</span><span>회계</span>
+                </div>
+                <div class="flex flex-col items-center hover:text-white cursor-pointer"><span class="text-base">📑</span><span>전자결재</span></div>
+                <div class="flex flex-col items-center hover:text-white cursor-pointer"><span class="text-base">👥</span><span>인사급여</span></div>
+                <div class="flex flex-col items-center hover:text-white cursor-pointer"><span class="text-base">🏢</span><span>그룹웨어</span></div>
+                <div class="flex flex-col items-center hover:text-white cursor-pointer"><span class="text-base">📁</span><span>원챔버</span></div>
+              </div>
+
+              <!-- Main Dynamic Workspace -->
+              <div class="flex-1 p-3 overflow-auto space-y-3">
+                <!-- ONE AI Assistant Card -->
+                <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-3 rounded-xl shadow-sm border border-indigo-700/50 flex justify-between items-center">
+                  <div class="space-y-1">
+                    <div class="flex items-center space-x-2">
+                      <span class="bg-cyan-500 text-slate-900 font-extrabold text-[10px] px-2 py-0.5 rounded">ONE AI Insight</span>
+                      <span class="font-bold text-sm text-cyan-200">"10월 4주차 미회수 매출채권 분석 보고서"</span>
+                    </div>
+                    <p class="text-slate-300 text-[11px]">총 미수금 8억 4,200만원 중 1억 2,000만원이 60일 이상 초과되었습니다. 삼진정밀 및 대호엔지니어링 대상 즉시 독촉 전표 발행을 추천합니다.</p>
+                  </div>
+                  <button class="bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold px-3 py-1.5 rounded-lg text-xs whitespace-nowrap">AI 자동 전표분개 실행</button>
+                </div>
+
+                <!-- Two-Column Grid: Approval Flow & Bank Scraping -->
+                <div class="grid grid-cols-2 gap-3">
+                  <!-- Electronic Approval & ERP Slip -->
+                  <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="flex justify-between items-center border-b pb-1.5">
+                      <span class="font-bold text-slate-800 text-xs">결재 대기 함 (ERP 전표 연동)</span>
+                      <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">3건 대기중</span>
+                    </div>
+                    <div class="space-y-1.5 text-[11px]">
+                      <div class="p-2 rounded bg-slate-50 border hover:border-blue-400 cursor-pointer flex justify-between">
+                        <div>
+                          <div class="font-bold text-slate-800">[법인카드] 10월 개발팀 회식 및 야근식대</div>
+                          <div class="text-slate-500 text-[10px]">기안: 이민수 대리 | 금액: 480,000원</div>
+                        </div>
+                        <span class="text-blue-600 font-bold">결재승인 ></span>
+                      </div>
+                      <div class="p-2 rounded bg-slate-50 border hover:border-blue-400 cursor-pointer flex justify-between">
+                        <div>
+                          <div class="font-bold text-slate-800">[세금계산서] 삼진정밀 원자재 매입전표</div>
+                          <div class="text-slate-500 text-[10px]">기안: 박영진 과장 | 금액: 14,200,000원</div>
+                        </div>
+                        <span class="text-blue-600 font-bold">결재승인 ></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Real-time Bank Scraping Cash Flow -->
+                  <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="flex justify-between items-center border-b pb-1.5">
+                      <span class="font-bold text-slate-800 text-xs">법인계좌 실시간 스크래핑 피드</span>
+                      <span class="text-[10px] text-emerald-600 font-bold">● 정상 수집중 (99.2%)</span>
+                    </div>
+                    <div class="space-y-1.5 text-[11px] font-mono">
+                      <div class="flex justify-between items-center p-1.5 bg-emerald-50 rounded border border-emerald-200">
+                        <div><span class="font-sans font-bold text-slate-800">국민은행 (운영)</span> <span class="text-slate-500 text-[10px]">입금: 현대모비스</span></div>
+                        <span class="font-bold text-emerald-700">+45,000,000원</span>
+                      </div>
+                      <div class="flex justify-between items-center p-1.5 bg-rose-50 rounded border border-rose-200">
+                        <div><span class="font-sans font-bold text-slate-800">신한은행 (급여)</span> <span class="text-slate-500 text-[10px]">출금: 4대보험 자동이체</span></div>
+                        <span class="font-bold text-rose-700">-8,420,000원</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 3. 영림원 K-System Ace (한국)
+      else if (id === "younglimwon") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F4F6F9] select-none">
+            <!-- MDI Top Bar -->
+            <div class="bg-[#2B3A4A] text-white px-3 py-1.5 flex justify-between items-center">
+              <div class="flex items-center space-x-2">
+                <span class="font-bold text-amber-400">K-System Ace</span>
+                <span class="text-slate-400">|</span>
+                <span class="text-slate-200 font-bold">제조 ERP 프로세스 맵 & 표준원가 시스템</span>
+              </div>
+              <div class="text-[11px] text-slate-300">생산원가관리본부 (K-ERP MDI Mode)</div>
+            </div>
+
+            <!-- MDI Tabs -->
+            <div class="bg-[#DCE3EB] px-2 pt-1 flex space-x-1 border-b border-slate-300 text-[11px]">
+              <div class="bg-white px-3 py-1 rounded-t border-t-2 border-blue-600 font-bold text-slate-800 shadow-sm">
+                영업-생산-원가 통합 프로세스 맵
+              </div>
+              <div class="bg-slate-200 px-3 py-1 rounded-t text-slate-600 hover:bg-slate-100 cursor-pointer">
+                다단계 BOM 전개 현황
+              </div>
+              <div class="bg-slate-200 px-3 py-1 rounded-t text-slate-600 hover:bg-slate-100 cursor-pointer">
+                실제/표준 원가 차이 배부
+              </div>
+            </div>
+
+            <div class="flex-1 p-3 overflow-auto space-y-3">
+              <!-- Visual Process Map (5 Steps Flow) -->
+              <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm space-y-2">
+                <div class="font-bold text-slate-800 text-xs">제조 엔지니어링 표준 프로세스 (Interactive Process Map)</div>
+                <div class="grid grid-cols-5 gap-2 text-center text-[11px]">
+                  <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-300 hover:shadow-md cursor-pointer">
+                    <div class="font-extrabold text-blue-900">01. 견적/수주</div>
+                    <div class="text-[10px] text-slate-500 mt-1">수주등록 (12건 완료)</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-indigo-50 border border-indigo-300 hover:shadow-md cursor-pointer">
+                    <div class="font-extrabold text-indigo-900">02. MRP 소요량</div>
+                    <div class="text-[10px] text-slate-500 mt-1">BOM 전개 및 자재계산</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-300 hover:shadow-md cursor-pointer">
+                    <div class="font-extrabold text-amber-900">03. 발주/외주</div>
+                    <div class="text-[10px] text-slate-500 mt-1">원자재 구매발주 진행</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 hover:shadow-md cursor-pointer">
+                    <div class="font-extrabold text-emerald-900">04. 생산/공정</div>
+                    <div class="text-[10px] text-slate-500 mt-1">작업실적 및 완제품 입고</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-purple-100 border-2 border-purple-500 shadow cursor-pointer">
+                    <div class="font-extrabold text-purple-900">05. 원가배부 결산</div>
+                    <div class="text-[10px] text-purple-700 font-bold mt-1">제조간접비 차이배부</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Multi-Level BOM & Cost Allocation Table -->
+              <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-slate-800 text-xs">품목별 표준/실제 제조원가 배부 명세서 [제품명: 스마트 컨트롤 유닛 S-10]</span>
+                  <span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded">원가계산 마감완료</span>
+                </div>
+                <div class="overflow-auto border border-slate-200 rounded">
+                  <table class="w-full text-[11px] text-left">
+                    <thead class="bg-slate-100 text-slate-700 font-bold border-b">
+                      <tr>
+                        <th class="p-1.5">BOM Level</th>
+                        <th class="p-1.5">품목코드</th>
+                        <th class="p-1.5">품목명</th>
+                        <th class="p-1.5 text-right">직접재료비</th>
+                        <th class="p-1.5 text-right">직접노무비</th>
+                        <th class="p-1.5 text-right">제조간접비</th>
+                        <th class="p-1.5 text-right">총제조원가</th>
+                        <th class="p-1.5 text-center">원가차이율</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 font-mono">
+                      <tr class="hover:bg-slate-50">
+                        <td class="p-1.5 font-bold text-blue-700">0 (완제품)</td>
+                        <td class="p-1.5 font-sans">PRD-SCU10</td>
+                        <td class="p-1.5 font-sans font-bold">스마트 컨트롤 유닛 S-10</td>
+                        <td class="p-1.5 text-right">24,500원</td>
+                        <td class="p-1.5 text-right">8,200원</td>
+                        <td class="p-1.5 text-right">4,300원</td>
+                        <td class="p-1.5 text-right font-bold text-purple-700">37,000원</td>
+                        <td class="p-1.5 text-center text-emerald-600 font-bold">-1.2% (절감)</td>
+                      </tr>
+                      <tr class="hover:bg-slate-50 bg-slate-50/50">
+                        <td class="p-1.5 pl-4 text-slate-500">. 1 (반제품)</td>
+                        <td class="p-1.5 font-sans">SUB-MAIN-PCB</td>
+                        <td class="p-1.5 font-sans">메인 제어 보드 PCB 어셈블리</td>
+                        <td class="p-1.5 text-right">18,200원</td>
+                        <td class="p-1.5 text-right">3,100원</td>
+                        <td class="p-1.5 text-right">1,800원</td>
+                        <td class="p-1.5 text-right font-bold text-slate-800">23,100원</td>
+                        <td class="p-1.5 text-center text-rose-600 font-bold">+0.8% (초과)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 4. 뉴젠 K-ERP (한국)
+      else if (id === "newzen") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#D4D0C8] select-none text-black">
+            <!-- Classic Windows Title Bar -->
+            <div class="bg-gradient-to-r from-[#0A246A] to-[#A6CAF0] text-white px-2 py-1 flex justify-between items-center font-bold">
+              <div class="flex items-center space-x-1">
+                <span>📁</span>
+                <span>뉴젠 K-ERP 회계정보시스템 - [일반전표입력]</span>
+              </div>
+              <div class="flex space-x-1 font-mono text-xs">
+                <button class="bg-[#D4D0C8] text-black px-1.5 border border-white border-b-black border-r-black">_</button>
+                <button class="bg-[#D4D0C8] text-black px-1.5 border border-white border-b-black border-r-black">□</button>
+                <button class="bg-[#D4D0C8] text-black px-1.5 border border-white border-b-black border-r-black font-bold">✕</button>
+              </div>
+            </div>
+
+            <!-- Windows Menu Bar -->
+            <div class="bg-[#D4D0C8] border-b border-white px-2 py-0.5 flex space-x-3 text-[11px]">
+              <span class="hover:bg-[#0A246A] hover:text-white px-1 cursor-pointer">파일(F)</span>
+              <span class="hover:bg-[#0A246A] hover:text-white px-1 cursor-pointer font-bold">전표입력(V)</span>
+              <span class="hover:bg-[#0A246A] hover:text-white px-1 cursor-pointer">장부관리(B)</span>
+              <span class="hover:bg-[#0A246A] hover:text-white px-1 cursor-pointer">결산재무제표(C)</span>
+              <span class="hover:bg-[#0A246A] hover:text-white px-1 cursor-pointer">세무신고(T)</span>
+            </div>
+
+            <!-- Date Select Toolbar -->
+            <div class="p-2 border-b border-slate-400 bg-[#E8E6E0] flex items-center space-x-4 text-[11px]">
+              <div class="flex items-center space-x-1">
+                <span class="font-bold">전표일자:</span>
+                <input type="text" value="10" class="w-8 border border-slate-500 bg-white px-1 text-center font-mono font-bold">
+                <span>월</span>
+                <input type="text" value="25" class="w-8 border border-slate-500 bg-white px-1 text-center font-mono font-bold">
+                <span>일</span>
+              </div>
+              <div class="text-blue-800 font-bold">[구분: 1.출금 2.입금 3.차변 4.대변 5.결산차변 6.결산대변]</div>
+            </div>
+
+            <!-- Classic Slip Grid -->
+            <div class="flex-1 bg-white border-2 border-inset p-1 overflow-auto">
+              <table class="w-full text-[11px] border-collapse font-mono">
+                <thead class="bg-[#D4D0C8] text-black border-b border-black">
+                  <tr>
+                    <th class="p-1 border border-slate-400 w-10">번호</th>
+                    <th class="p-1 border border-slate-400 w-14">구분</th>
+                    <th class="p-1 border border-slate-400 w-24">계정코드</th>
+                    <th class="p-1 border border-slate-400 text-left pl-2">계정과목명</th>
+                    <th class="p-1 border border-slate-400 w-24">거래처코드</th>
+                    <th class="p-1 border border-slate-400 text-left pl-2">거래처명</th>
+                    <th class="p-1 border border-slate-400 w-28 text-right pr-2">차변금액</th>
+                    <th class="p-1 border border-slate-400 w-28 text-right pr-2">대변금액</th>
+                    <th class="p-1 border border-slate-400 text-left pl-2">적요</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-300">
+                  <tr class="hover:bg-blue-100">
+                    <td class="text-center">1</td>
+                    <td class="text-center font-bold text-blue-800">3.차변</td>
+                    <td class="text-center">108</td>
+                    <td class="pl-2 font-sans font-bold">외상매출금</td>
+                    <td class="text-center">00102</td>
+                    <td class="pl-2 font-sans">(주)대한정밀</td>
+                    <td class="text-right pr-2 font-bold text-blue-900">11,000,000</td>
+                    <td class="text-right pr-2 text-slate-400">0</td>
+                    <td class="pl-2 font-sans">제품 매출 대금 청구</td>
+                  </tr>
+                  <tr class="hover:bg-blue-100">
+                    <td class="text-center">2</td>
+                    <td class="text-center font-bold text-rose-800">4.대변</td>
+                    <td class="text-center">404</td>
+                    <td class="pl-2 font-sans font-bold">제품매출</td>
+                    <td class="text-center">00102</td>
+                    <td class="pl-2 font-sans">(주)대한정밀</td>
+                    <td class="text-right pr-2 text-slate-400">0</td>
+                    <td class="text-right pr-2 font-bold text-rose-900">10,000,000</td>
+                    <td class="pl-2 font-sans">알루미늄 절삭부품 500개</td>
+                  </tr>
+                  <tr class="hover:bg-blue-100">
+                    <td class="text-center">3</td>
+                    <td class="text-center font-bold text-rose-800">4.대변</td>
+                    <td class="text-center">255</td>
+                    <td class="pl-2 font-sans font-bold">부가세예수금</td>
+                    <td class="text-center"></td>
+                    <td class="pl-2 font-sans"></td>
+                    <td class="text-right pr-2 text-slate-400">0</td>
+                    <td class="text-right pr-2 font-bold text-rose-900">1,000,000</td>
+                    <td class="pl-2 font-sans">매출 부가세 10%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Classic Windows Status & Balance Bar -->
+            <div class="bg-[#D4D0C8] border-t-2 border-white p-1.5 flex justify-between items-center text-[11px] font-mono">
+              <div class="flex space-x-3">
+                <span class="bg-white px-2 py-0.5 border border-slate-500 font-bold">차변합계: 11,000,000</span>
+                <span class="bg-white px-2 py-0.5 border border-slate-500 font-bold">대변합계: 11,000,000</span>
+                <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 border border-emerald-500 font-bold">대차차액: 0 (대차일치)</span>
+              </div>
+              <div class="space-x-1 font-sans">
+                <button class="bg-[#D4D0C8] px-2 py-0.5 border-t border-l border-white border-b-2 border-r-2 border-b-black border-r-black active:border-inset font-bold">[F4 삭제]</button>
+                <button class="bg-[#D4D0C8] px-2 py-0.5 border-t border-l border-white border-b-2 border-r-2 border-b-black border-r-black active:border-inset font-bold">[F8 검색]</button>
+                <button class="bg-[#D4D0C8] px-2 py-0.5 border-t border-l border-white border-b-2 border-r-2 border-b-black border-r-black active:border-inset font-bold text-blue-900">[F12 인쇄]</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 5. SAP Business One (독일/글로벌)
+      else if (id === "sap_b1") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F5F7FA] select-none">
+            <!-- SAP Fiori Quartz Blue Header -->
+            <div class="bg-[#002D62] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider text-amber-400">SAP</span>
+                <span class="font-bold text-slate-100">Business One Fiori Launchpad</span>
+                <span class="text-xs bg-blue-800 px-2 py-0.5 rounded text-blue-200">Company: Alaska Global Corp.</span>
+              </div>
+              <div class="flex items-center space-x-3 text-xs">
+                <span class="text-slate-300">Auditor: Standard IFRS</span>
+                <span class="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">JD</span>
+              </div>
+            </div>
+
+            <!-- Fiori Role-based KPI Tiles -->
+            <div class="p-3 grid grid-cols-4 gap-3 bg-[#EAEFF5] border-b border-slate-300">
+              <div class="bg-white p-2.5 rounded-lg border-l-4 border-blue-600 shadow-sm">
+                <div class="text-[10px] text-slate-500 font-bold uppercase">Open Sales Orders</div>
+                <div class="text-lg font-bold text-slate-900 font-mono mt-1">$1,420,800</div>
+                <div class="text-[10px] text-emerald-600 font-bold">▲ 14.2% vs last month</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border-l-4 border-amber-500 shadow-sm">
+                <div class="text-[10px] text-slate-500 font-bold uppercase">Critical Low Stock</div>
+                <div class="text-lg font-bold text-amber-600 font-mono mt-1">12 Items</div>
+                <div class="text-[10px] text-amber-700">Immediate PO required</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border-l-4 border-emerald-600 shadow-sm">
+                <div class="text-[10px] text-slate-500 font-bold uppercase">Revenue MTD</div>
+                <div class="text-lg font-bold text-emerald-700 font-mono mt-1">$3,840,000</div>
+                <div class="text-[10px] text-slate-500">Target: $4,000,000 (96%)</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border-l-4 border-purple-600 shadow-sm">
+                <div class="text-[10px] text-slate-500 font-bold uppercase">IFRS Compliance</div>
+                <div class="text-lg font-bold text-purple-700 font-mono mt-1">100% Locked</div>
+                <div class="text-[10px] text-purple-600 font-bold">Audit Trail Verified</div>
+              </div>
+            </div>
+
+            <!-- Standard Transaction Form: Sales Order -->
+            <div class="flex-1 p-3 overflow-auto space-y-2">
+              <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm space-y-2">
+                <div class="flex justify-between items-center border-b pb-2">
+                  <div class="flex items-center space-x-2">
+                    <span class="font-bold text-slate-900 text-sm">Sales Order #10492</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-300">Posted & Audited (Modification Locked)</span>
+                  </div>
+                  <button class="bg-[#002D62] text-white px-2.5 py-1 rounded text-[11px] font-bold hover:bg-blue-900">Relationship Map (관계 맵) ➔</button>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 text-[11px]">
+                  <div><span class="text-slate-500">Customer:</span> <span class="font-bold">C20000 - TechFlow Inc.</span></div>
+                  <div><span class="text-slate-500">Posting Date:</span> <span class="font-mono font-bold">2026-10-25</span></div>
+                  <div><span class="text-slate-500">Delivery Date:</span> <span class="font-mono font-bold">2026-11-05</span></div>
+                  <div><span class="text-slate-500">Currency:</span> <span class="font-mono font-bold">USD ($)</span></div>
+                </div>
+
+                <table class="w-full text-[11px] border border-slate-200 mt-2">
+                  <thead class="bg-slate-100 text-slate-700 font-bold">
+                    <tr>
+                      <th class="p-1.5 text-center w-10">#</th>
+                      <th class="p-1.5 text-left">Item No.</th>
+                      <th class="p-1.5 text-left">Description</th>
+                      <th class="p-1.5 text-right w-16">Quantity</th>
+                      <th class="p-1.5 text-right w-24">Unit Price</th>
+                      <th class="p-1.5 text-right w-20">Tax Code</th>
+                      <th class="p-1.5 text-right w-28">Total (LC)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr>
+                      <td class="p-1.5 text-center">1</td>
+                      <td class="p-1.5 text-blue-700 font-bold">A00001</td>
+                      <td class="p-1.5 font-sans font-bold">Server Rack Cabinet 42U</td>
+                      <td class="p-1.5 text-right">4</td>
+                      <td class="p-1.5 text-right">$1,250.00</td>
+                      <td class="p-1.5 text-right text-slate-500">V1 (10%)</td>
+                      <td class="p-1.5 text-right font-bold text-slate-900">$5,000.00</td>
+                    </tr>
+                    <tr>
+                      <td class="p-1.5 text-center">2</td>
+                      <td class="p-1.5 text-blue-700 font-bold">A00042</td>
+                      <td class="p-1.5 font-sans font-bold">Uninterruptible Power Supply 3000VA</td>
+                      <td class="p-1.5 text-right">2</td>
+                      <td class="p-1.5 text-right">$850.00</td>
+                      <td class="p-1.5 text-right text-slate-500">V1 (10%)</td>
+                      <td class="p-1.5 text-right font-bold text-slate-900">$1,700.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 6. Odoo ERP (벨기에/오픈소스)
+      else if (id === "odoo") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F9FAFB] select-none">
+            <!-- Odoo 17 OWL Purple Top Bar -->
+            <div class="bg-[#714B67] text-white px-3 py-2 flex justify-between items-center shadow-sm">
+              <div class="flex items-center space-x-3">
+                <span class="text-base cursor-pointer">⠿</span>
+                <span class="font-extrabold text-sm tracking-wide">odoo</span>
+                <span class="font-bold text-purple-200">CRM / Sales Pipeline</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <div class="bg-[#593951] px-2 py-0.5 rounded text-[11px] flex space-x-1">
+                  <span class="bg-white text-purple-900 px-1.5 rounded font-bold">Kanban</span>
+                  <span class="hover:text-white cursor-pointer px-1">List</span>
+                  <span class="hover:text-white cursor-pointer px-1">Pivot</span>
+                  <span class="hover:text-white cursor-pointer px-1">Graph</span>
+                </div>
+                <span class="w-6 h-6 rounded-full bg-purple-400 text-white flex items-center justify-center font-bold text-[10px]">OD</span>
+              </div>
+            </div>
+
+            <div class="flex-1 flex overflow-hidden">
+              <!-- Kanban Columns -->
+              <div class="flex-1 p-3 overflow-x-auto flex space-x-3 bg-slate-100">
+                <!-- Column 1: New -->
+                <div class="w-64 bg-slate-200/80 rounded-xl p-2 flex flex-col space-y-2">
+                  <div class="flex justify-between items-center font-bold text-slate-700 px-1">
+                    <span>New (신규)</span>
+                    <span class="text-[10px] bg-slate-300 px-1.5 py-0.5 rounded-full">$45,000</span>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-lg shadow-sm border border-slate-200 hover:shadow-md cursor-grab space-y-1">
+                    <div class="font-bold text-slate-900">NextGen AI Cloud 계약</div>
+                    <div class="text-[10px] text-slate-500">Contact: Johnathan / $25,000</div>
+                    <div class="flex justify-between items-center pt-1 text-[10px]">
+                      <span class="bg-blue-100 text-blue-700 px-1.5 rounded font-bold">High Priority</span>
+                      <span>⭐ 3/3</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Column 2: Qualified -->
+                <div class="w-64 bg-slate-200/80 rounded-xl p-2 flex flex-col space-y-2">
+                  <div class="flex justify-between items-center font-bold text-slate-700 px-1">
+                    <span>Qualified (적격성)</span>
+                    <span class="text-[10px] bg-indigo-200 text-indigo-800 px-1.5 py-0.5 rounded-full">$120,000</span>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-lg shadow-sm border border-slate-200 hover:shadow-md cursor-grab space-y-1">
+                    <div class="font-bold text-slate-900">ERP 모듈 라이선스 500U</div>
+                    <div class="text-[10px] text-slate-500">Contact: BioTech Global / $120,000</div>
+                    <div class="flex justify-between items-center pt-1 text-[10px]">
+                      <span class="bg-purple-100 text-purple-700 px-1.5 rounded font-bold">In Discussion</span>
+                      <span>⭐ 2/3</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Column 3: Won -->
+                <div class="w-64 bg-emerald-100/70 rounded-xl p-2 flex flex-col space-y-2 border border-emerald-300">
+                  <div class="flex justify-between items-center font-bold text-emerald-800 px-1">
+                    <span>Won (수주완료)</span>
+                    <span class="text-[10px] bg-emerald-300 text-emerald-900 px-1.5 py-0.5 rounded-full font-mono">$650,000</span>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-lg shadow-sm border border-emerald-200 space-y-1">
+                    <div class="font-bold text-slate-900">Smart Factory MES 구축</div>
+                    <div class="text-[10px] text-slate-500">Client: Hyundai Supplier / $650,000</div>
+                    <div class="text-right text-emerald-600 font-bold text-[10px]">✓ Invoice Generated</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Chatter (Live Activity Feed) -->
+              <div class="w-64 bg-white border-l border-slate-200 p-3 flex flex-col space-y-3">
+                <div class="font-bold text-slate-800 text-xs border-b pb-1">Activity Chatter (활동로그)</div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="p-2 bg-slate-50 rounded border text-slate-600">
+                    <span class="font-bold text-purple-800">Marc Demo:</span> 견적서 v2.1 송부 완료. 고객사 CTO 피드백 대기중.
+                    <div class="text-[9px] text-slate-400 mt-1">10분 전</div>
+                  </div>
+                  <div class="p-2 bg-slate-50 rounded border text-slate-600">
+                    <span class="font-bold text-blue-800">System Log:</span> 견적 금액 $120,000 승인 단계 진입.
+                    <div class="text-[9px] text-slate-400 mt-1">1시간 전</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 7. NetSuite (미국)
+      else if (id === "us_netsuite") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F4F5F8] select-none">
+            <!-- Oracle Redwood Navy Bar -->
+            <div class="bg-[#162D3D] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider text-rose-400">ORACLE NETSUITE</span>
+                <span class="text-slate-400">|</span>
+                <span class="font-bold text-slate-200">OneWorld Global Financial Consolidation</span>
+              </div>
+              <div class="flex items-center space-x-3 text-xs">
+                <div class="bg-[#244259] px-2.5 py-1 rounded text-slate-200">
+                  <span class="text-slate-400">Subsidiary:</span> <span class="font-bold text-white">Global Consolidated (USD)</span>
+                </div>
+                <span class="text-amber-400 font-bold">Role: Global CFO</span>
+              </div>
+            </div>
+
+            <!-- CFO Cockpit KPI Bar -->
+            <div class="p-3 bg-white border-b border-slate-200 grid grid-cols-4 gap-3 shadow-sm">
+              <div class="p-2 border rounded-lg bg-slate-50">
+                <div class="text-[10px] text-slate-500 font-bold uppercase">Consolidated Revenue</div>
+                <div class="text-base font-bold font-mono text-slate-900 mt-0.5">$18,420,500</div>
+                <div class="text-[10px] text-emerald-600 font-bold">▲ 18.2% YoY (GAAP)</div>
+              </div>
+              <div class="p-2 border rounded-lg bg-slate-50">
+                <div class="text-[10px] text-slate-500 font-bold uppercase">EBITDA Margin</div>
+                <div class="text-base font-bold font-mono text-indigo-700 mt-0.5">28.4%</div>
+                <div class="text-[10px] text-indigo-600">+2.1% Margin Expansion</div>
+              </div>
+              <div class="p-2 border rounded-lg bg-slate-50">
+                <div class="text-[10px] text-slate-500 font-bold uppercase">DSO (매출채권회전일)</div>
+                <div class="text-base font-bold font-mono text-emerald-700 mt-0.5">34.2 Days</div>
+                <div class="text-[10px] text-emerald-600">Top Quartile Benchmark</div>
+              </div>
+              <div class="p-2 border rounded-lg bg-slate-50">
+                <div class="text-[10px] text-slate-500 font-bold uppercase">Multi-Currency FX Variance</div>
+                <div class="text-base font-bold font-mono text-rose-600 mt-0.5">-$42,100</div>
+                <div class="text-[10px] text-slate-500">Hedging Auto-Balanced</div>
+              </div>
+            </div>
+
+            <!-- Subsidiary Elimination & Currency Translation Ledger -->
+            <div class="flex-1 p-3 overflow-auto space-y-2">
+              <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-slate-800 text-xs">Multi-Entity Journal Entry (다국적 자회사 연결 내부거래 제거 원장)</span>
+                  <span class="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold">ASC 830 / IFRS 10 Compliant</span>
+                </div>
+                <table class="w-full text-[11px] border border-slate-200">
+                  <thead class="bg-slate-100 text-slate-700 font-bold">
+                    <tr>
+                      <th class="p-1.5 text-left">Subsidiary</th>
+                      <th class="p-1.5 text-left">Account</th>
+                      <th class="p-1.5 text-right">Local Currency</th>
+                      <th class="p-1.5 text-right">FX Rate</th>
+                      <th class="p-1.5 text-right">Consolidated (USD)</th>
+                      <th class="p-1.5 text-center">Intercompany Elimination</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr>
+                      <td class="p-1.5 font-sans font-bold">US - Headquarters</td>
+                      <td class="p-1.5 font-sans">1200 Accounts Receivable</td>
+                      <td class="p-1.5 text-right">$4,500,000.00</td>
+                      <td class="p-1.5 text-right">1.0000</td>
+                      <td class="p-1.5 text-right font-bold text-slate-900">$4,500,000.00</td>
+                      <td class="p-1.5 text-center text-slate-400">-</td>
+                    </tr>
+                    <tr>
+                      <td class="p-1.5 font-sans font-bold">UK - London Subsidiary</td>
+                      <td class="p-1.5 font-sans">1800 Interco Receivable</td>
+                      <td class="p-1.5 text-right">£850,000.00</td>
+                      <td class="p-1.5 text-right">1.2840</td>
+                      <td class="p-1.5 text-right font-bold text-slate-900">$1,091,400.00</td>
+                      <td class="p-1.5 text-center text-rose-600 font-bold">Eliminated (100%)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-1.5 font-sans font-bold">JP - Tokyo Branch</td>
+                      <td class="p-1.5 font-sans">1010 Operating Cash</td>
+                      <td class="p-1.5 text-right">¥125,000,000</td>
+                      <td class="p-1.5 text-right">0.0068</td>
+                      <td class="p-1.5 text-right font-bold text-slate-900">$850,000.00</td>
+                      <td class="p-1.5 text-center text-slate-400">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 8. OBIC7 (일본)
+      else if (id === "jp_obic7") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#EBF0F5] select-none">
+            <!-- OBIC7 Japanese GNB -->
+            <div class="bg-[#003B77] text-white px-4 py-2 flex justify-between items-center shadow-sm">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-widest">OBIC7</span>
+                <span class="text-slate-300">|</span>
+                <span class="font-bold text-slate-100">販売情報システム [売上伝票入力]</span>
+              </div>
+              <div class="text-[11px] text-slate-200">オービック商事 (本社営業統괄部)</div>
+            </div>
+
+            <div class="p-3 flex-1 overflow-auto space-y-3">
+              <!-- Hanko 3-Tier Approval & Invoice Stamp Box -->
+              <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm flex justify-between items-center">
+                <div class="space-y-1">
+                  <div class="font-bold text-slate-800 text-sm">締日: 当月 25日 締め / 翌月末日 手形決済</div>
+                  <div class="text-[11px] text-slate-600">適格請求書発行事業者登録番号: <span class="font-mono font-bold text-blue-900">T1234567890123</span></div>
+                </div>
+                <!-- 3-Tier Stamp -->
+                <div class="flex space-x-1.5">
+                  <div class="hanko-box"><span class="text-[9px] text-slate-500">担当</span><div class="hanko-stamp">佐藤</div></div>
+                  <div class="hanko-box"><span class="text-[9px] text-slate-500">課長</span><div class="hanko-stamp">田中</div></div>
+                  <div class="hanko-box"><span class="text-[9px] text-slate-500">部長</span><div class="hanko-stamp text-slate-300 border-dashed border-slate-300">未</div></div>
+                </div>
+              </div>
+
+              <!-- Japanese Voucher Grid -->
+              <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm space-y-2">
+                <table class="w-full text-[11px] border border-slate-200">
+                  <thead class="bg-[#F0F4F8] text-slate-700 font-bold">
+                    <tr>
+                      <th class="p-1.5 text-center">品番</th>
+                      <th class="p-1.5 text-left">品名・規格</th>
+                      <th class="p-1.5 text-right">数量</th>
+                      <th class="p-1.5 text-right">税抜単価</th>
+                      <th class="p-1.5 text-center">税率区分</th>
+                      <th class="p-1.5 text-right">消費税額</th>
+                      <th class="p-1.5 text-right">税込金額</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr>
+                      <td class="p-1.5 text-center text-blue-800 font-bold">OBC-1042</td>
+                      <td class="p-1.5 font-sans font-bold">産業用精密モーター 200W</td>
+                      <td class="p-1.5 text-right">100</td>
+                      <td class="p-1.5 text-right">¥18,000</td>
+                      <td class="p-1.5 text-center text-blue-700 font-bold font-sans">10% (標準)</td>
+                      <td class="p-1.5 text-right">¥180,000</td>
+                      <td class="p-1.5 text-right font-bold text-slate-900">¥1,980,000</td>
+                    </tr>
+                    <tr>
+                      <td class="p-1.5 text-center text-blue-800 font-bold">OBC-8891</td>
+                      <td class="p-1.5 font-sans font-bold">社員食堂用 備蓄緑茶 (軽減税率)</td>
+                      <td class="p-1.5 text-right">50</td>
+                      <td class="p-1.5 text-right">¥1,200</td>
+                      <td class="p-1.5 text-center text-emerald-700 font-bold font-sans">8% (軽減)</td>
+                      <td class="p-1.5 text-right">¥4,800</td>
+                      <td class="p-1.5 text-right font-bold text-slate-900">¥64,800</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 9. Yonyou BIP (중국)
+      else if (id === "cn_yonyou") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#FBF0EA] select-none">
+            <!-- Yonyou Red Header -->
+            <div class="bg-[#C8102E] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider text-amber-300">用友 yonyou BIP</span>
+                <span class="text-rose-200">|</span>
+                <span class="font-bold text-white">商业创新平台 · 财务云 (金税四期电子发票)</span>
+              </div>
+              <div class="flex items-center space-x-2 text-[11px]">
+                <span class="bg-rose-900 px-2 py-0.5 rounded text-amber-200">企业微信 (企微) 审批同步中</span>
+                <span>集团FSSC共享中心</span>
+              </div>
+            </div>
+
+            <div class="p-3 flex-1 overflow-auto space-y-3">
+              <!-- Golden Tax 4 E-Invoice Validation Box -->
+              <div class="bg-white p-3 rounded-xl border-l-4 border-rose-600 shadow-sm space-y-2">
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center space-x-2">
+                    <span class="font-bold text-slate-800 text-sm">国家税务总局「金税四期」数电发票真伪查验</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">验证通过 (真实有效)</span>
+                  </div>
+                  <span class="text-slate-400 font-mono text-[10px]">发票代码: 031002200111</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-[11px] bg-rose-50/50 p-2 rounded border border-rose-200">
+                  <div><span class="text-slate-500">购买方:</span> <span class="font-bold">上海微创智能科技股份有限公司</span></div>
+                  <div><span class="text-slate-500">统一信用代码:</span> <span class="font-mono font-bold">9131000071786689X</span></div>
+                  <div><span class="text-slate-500">电子公章:</span> <span class="text-rose-600 font-bold">已加盖数字化纳税印章</span></div>
+                </div>
+              </div>
+
+              <!-- Group Cash Pooling Table -->
+              <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                <div class="font-bold text-slate-800 text-xs">集团资金集中管理 (FSSC Cash Pooling Ledger)</div>
+                <table class="w-full text-[11px] border border-slate-200">
+                  <thead class="bg-slate-100 text-slate-700 font-bold">
+                    <tr>
+                      <th class="p-1.5 text-left">成员单位</th>
+                      <th class="p-1.5 text-left">开户银行</th>
+                      <th class="p-1.5 text-right">上划归集金额 (RMB)</th>
+                      <th class="p-1.5 text-right">下拨可支额度 (RMB)</th>
+                      <th class="p-1.5 text-center">资金池审批状态</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr>
+                      <td class="p-1.5 font-sans font-bold">北京总部管理中心</td>
+                      <td class="p-1.5 font-sans">中国工商银行 (ICBC)</td>
+                      <td class="p-1.5 text-right font-bold text-blue-900">¥85,000,000.00</td>
+                      <td class="p-1.5 text-right">¥120,000,000.00</td>
+                      <td class="p-1.5 text-center text-emerald-600 font-bold font-sans">✓ 已下拨</td>
+                    </tr>
+                    <tr>
+                      <td class="p-1.5 font-sans font-bold">深圳先进制造基地</td>
+                      <td class="p-1.5 font-sans">招商银行 (CMB)</td>
+                      <td class="p-1.5 text-right font-bold text-blue-900">¥34,500,000.00</td>
+                      <td class="p-1.5 text-right">¥40,000,000.00</td>
+                      <td class="p-1.5 text-center text-emerald-600 font-bold font-sans">✓ 已下拨</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 10. proALPHA (독일)
+      else if (id === "de_proalpha") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#1E2530] text-slate-200 select-none">
+            <!-- proALPHA Dark Industrial Header -->
+            <div class="bg-[#111722] text-white px-4 py-2 flex justify-between items-center border-b border-slate-700 shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider text-cyan-400">proALPHA 9.2</span>
+                <span class="text-slate-500">|</span>
+                <span class="font-bold text-slate-200">APS Produktionsplanung & Steuerung (스마트공장 정밀제조)</span>
+              </div>
+              <div class="flex items-center space-x-3 text-xs">
+                <span class="text-emerald-400 font-mono font-bold">OEE Gesamtanlageneffektivität: 91.4%</span>
+                <span class="bg-cyan-900/60 text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/30">Werk Stuttgart</span>
+              </div>
+            </div>
+
+            <!-- Industrial APS Gantt & CAD/BOM Sync -->
+            <div class="p-3 flex-1 overflow-auto space-y-3">
+              <div class="bg-[#18202C] p-3 rounded-xl border border-slate-700 space-y-2">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                  <span class="font-bold text-cyan-300 text-xs">Echtzeit-Maschinenbelegung (5축 CNC 및 열처리 실시간 간트차트)</span>
+                  <span class="text-[10px] text-slate-400">CAD/PLM STEP Sync: Active</span>
+                </div>
+                
+                <div class="space-y-2 font-mono text-[11px]">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-40 text-slate-400 font-sans">5-Achs-CNC-Fräsen #M04:</span>
+                    <div class="flex-1 bg-slate-800 h-6 rounded flex overflow-hidden border border-slate-700">
+                      <div class="bg-cyan-600 w-3/4 flex items-center justify-center text-[10px] text-white font-bold">Auftrag #4902 Turbinenschaufel (98%)</div>
+                      <div class="bg-amber-600 w-1/4 flex items-center justify-center text-[10px] text-white">Rüstzeit (세팅)</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-40 text-slate-400 font-sans">Vakuum-Wärmebehandlung #H02:</span>
+                    <div class="flex-1 bg-slate-800 h-6 rounded flex overflow-hidden border border-slate-700">
+                      <div class="bg-indigo-600 w-4/5 flex items-center justify-center text-[10px] text-white font-bold">Charge #882 Hochtemperaturofen</div>
+                      <div class="bg-emerald-600 w-1/5 flex items-center justify-center text-[10px] text-white">Frei</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-40 text-slate-400 font-sans">3D-Koordinatenmessung #Q01:</span>
+                    <div class="flex-1 bg-slate-800 h-6 rounded flex overflow-hidden border border-slate-700">
+                      <div class="bg-emerald-600 w-full flex items-center justify-center text-[10px] text-white font-bold">100% Endkontrolle Präzisionstoleranz < 2µm</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 11. Sage Intacct (영국)
+      else if (id === "uk_sage") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F3F4F6] select-none">
+            <!-- Sage Green Header -->
+            <div class="bg-[#00703C] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wide">sage</span>
+                <span class="font-bold text-white">Sage Intacct Multi-Dimensional GL</span>
+              </div>
+              <div class="flex items-center space-x-3 text-xs">
+                <span class="bg-emerald-800 px-2 py-0.5 rounded text-emerald-200 font-bold">HMRC Making Tax Digital (MTD) Live</span>
+                <span>London Entity HQ</span>
+              </div>
+            </div>
+
+            <!-- Dimensional Reporting & P&L -->
+            <div class="p-3 flex-1 overflow-auto space-y-3">
+              <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm space-y-2">
+                <div class="flex justify-between items-center border-b pb-2">
+                  <span class="font-bold text-slate-800 text-xs">Multi-Dimensional Profit & Loss (Department x Location x Project)</span>
+                  <button class="bg-[#00703C] text-white px-2.5 py-1 rounded text-[11px] font-bold">Export to HMRC MTD ➔</button>
+                </div>
+                <table class="w-full text-[11px] border border-slate-200">
+                  <thead class="bg-slate-100 text-slate-700 font-bold">
+                    <tr>
+                      <th class="p-1.5 text-left">Account Line</th>
+                      <th class="p-1.5 text-right">London (HQ)</th>
+                      <th class="p-1.5 text-right">Manchester (R&D)</th>
+                      <th class="p-1.5 text-right">Edinburgh (Sales)</th>
+                      <th class="p-1.5 text-right">Total (GBP £)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr>
+                      <td class="p-1.5 font-sans font-bold">SaaS Subscription Revenue</td>
+                      <td class="p-1.5 text-right">£450,000</td>
+                      <td class="p-1.5 text-right">£0</td>
+                      <td class="p-1.5 text-right">£280,000</td>
+                      <td class="p-1.5 text-right font-bold text-emerald-700">£730,000</td>
+                    </tr>
+                    <tr>
+                      <td class="p-1.5 font-sans font-bold">Cloud Infrastructure Hosting</td>
+                      <td class="p-1.5 text-right">-£42,000</td>
+                      <td class="p-1.5 text-right">-£65,000</td>
+                      <td class="p-1.5 text-right">-£8,000</td>
+                      <td class="p-1.5 text-right font-bold text-rose-700">-£115,000</td>
+                    </tr>
+                    <tr class="bg-emerald-50/60 font-bold">
+                      <td class="p-1.5 font-sans">Net Operating Margin</td>
+                      <td class="p-1.5 text-right">£210,000</td>
+                      <td class="p-1.5 text-right">-£140,000</td>
+                      <td class="p-1.5 text-right">£185,000</td>
+                      <td class="p-1.5 text-right text-emerald-800">£255,000 (34.9%)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 12. Cegid (프랑스)
+      else if (id === "fr_cegid") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F8F7FC] select-none">
+            <!-- Cegid Purple Header -->
+            <div class="bg-[#3C2475] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider text-pink-300">cegid</span>
+                <span class="font-bold text-slate-100">Retail & Finance [Factur-X / Chorus Pro]</span>
+              </div>
+              <div class="flex items-center space-x-2 text-xs">
+                <span class="bg-purple-900 text-pink-200 px-2 py-0.5 rounded font-bold">Factur-X Validated</span>
+                <span>Boutique Champs-Élysées</span>
+              </div>
+            </div>
+
+            <!-- Omnichannel Boutique & Invoicing -->
+            <div class="p-3 flex-1 overflow-auto space-y-3">
+              <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                <div class="font-bold text-slate-800 text-xs">Omnichannel Boutique Inventory & POS Integration</div>
+                <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                  <div class="p-2 rounded-lg bg-purple-50 border border-purple-200">
+                    <div class="text-slate-500">In-Store Stock (파리 매장)</div>
+                    <div class="text-lg font-bold text-purple-900 font-mono mt-0.5">14 pcs</div>
+                  </div>
+                  <div class="p-2 rounded-lg bg-pink-50 border border-pink-200">
+                    <div class="text-slate-500">Click & Collect 대기</div>
+                    <div class="text-lg font-bold text-pink-700 font-mono mt-0.5">3 orders</div>
+                  </div>
+                  <div class="p-2 rounded-lg bg-blue-50 border border-blue-200">
+                    <div class="text-slate-500">Central Warehouse (물류창고)</div>
+                    <div class="text-lg font-bold text-blue-900 font-mono mt-0.5">142 pcs</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 13. IFS Cloud (스웨덴)
+      else if (id === "se_ifs") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#0F172A] text-slate-100 select-none">
+            <!-- IFS Aurena Teal Header -->
+            <div class="bg-[#0284C7] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider">IFS CLOUD</span>
+                <span class="text-cyan-200">|</span>
+                <span class="font-bold text-white">Aurena Asset Management & Aviation MRO</span>
+              </div>
+              <div class="text-xs text-cyan-100">Rolls-Royce Gas Turbine Fleet</div>
+            </div>
+
+            <!-- Digital Twin Telemetry & Maintenance -->
+            <div class="p-3 flex-1 overflow-auto space-y-3">
+              <div class="bg-[#1E293B] p-3 rounded-xl border border-slate-700 space-y-2">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                  <div>
+                    <span class="font-bold text-cyan-400 text-sm">Asset ID: #RR-TRENT-1000-8422</span>
+                    <span class="text-slate-400 text-[10px] ml-2">Aero Engine Digital Twin</span>
+                  </div>
+                  <span class="bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded text-[10px] font-bold border border-emerald-500/30">Sensor Telemetry Normal</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                  <div class="p-2 bg-slate-800 rounded border border-slate-700">
+                    <div class="text-slate-400 text-[10px]">Vibration Spectrum</div>
+                    <div class="text-cyan-400 font-bold text-sm mt-0.5">1.2 mm/s</div>
+                  </div>
+                  <div class="p-2 bg-slate-800 rounded border border-slate-700">
+                    <div class="text-slate-400 text-[10px]">Turbine Temp (EGT)</div>
+                    <div class="text-amber-400 font-bold text-sm mt-0.5">642 °C</div>
+                  </div>
+                  <div class="p-2 bg-slate-800 rounded border border-slate-700">
+                    <div class="text-slate-400 text-[10px]">Next Scheduled Service</div>
+                    <div class="text-emerald-400 font-bold text-sm mt-0.5">250 Flight Hours</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 14. TallyPrime (인도)
+      else if (id === "in_tally") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-mono text-xs bg-[#002B49] text-[#E0E0E0] select-none">
+            <!-- Tally Yellow/Blue Header -->
+            <div class="bg-[#FFBF00] text-black px-4 py-2 flex justify-between items-center font-bold">
+              <span>TallyPrime 4.0 - [Gateway of Tally > Accounting Vouchers > Sales (F8)]</span>
+              <span>KBD Shortcuts Mode</span>
+            </div>
+            
+            <div class="p-3 flex-1 space-y-2 overflow-auto">
+              <!-- GSTIN & Voucher Master Details -->
+              <div class="border border-[#3A5F7D] p-2 bg-[#001F35] space-y-1">
+                <div class="flex justify-between">
+                  <span>Party: <b class="text-white">BHARAT INDUSTRIAL MOTORS PVT LTD</b></span>
+                  <span>GSTIN: <b class="text-[#FFBF00]">27AABCS1429B1Z</b></span>
+                </div>
+                <div class="text-slate-400 text-[10px]">State: Maharashtra (27) | E-Way Bill No: 1812-4902-8812</div>
+              </div>
+
+              <!-- GST Multi-rate Split Grid -->
+              <table class="w-full text-[11px] border border-[#3A5F7D]">
+                <thead class="bg-[#0A3D62] text-[#FFBF00]">
+                  <tr>
+                    <th class="p-1 text-left">Particulars</th>
+                    <th class="p-1 text-right">Quantity</th>
+                    <th class="p-1 text-right">Rate</th>
+                    <th class="p-1 text-right">Amount (₹)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#1D4A6E]">
+                  <tr>
+                    <td class="p-1 text-white">Three-Phase AC Induction Motor 15HP</td>
+                    <td class="p-1 text-right">10 Nos</td>
+                    <td class="p-1 text-right">45,000.00</td>
+                    <td class="p-1 text-right font-bold text-white">4,50,000.00</td>
+                  </tr>
+                  <tr class="text-[#85D7FF]">
+                    <td class="p-1 pl-4">↳ Central GST (CGST @ 9%)</td>
+                    <td class="p-1 text-right">-</td>
+                    <td class="p-1 text-right">9.00%</td>
+                    <td class="p-1 text-right font-bold">40,500.00</td>
+                  </tr>
+                  <tr class="text-[#85D7FF]">
+                    <td class="p-1 pl-4">↳ State GST (SGST @ 9%)</td>
+                    <td class="p-1 text-right">-</td>
+                    <td class="p-1 text-right">9.00%</td>
+                    <td class="p-1 text-right font-bold">40,500.00</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="bg-[#001F35] border border-[#FFBF00] p-2 flex justify-between font-bold text-sm">
+                <span>Total Invoice Value (INR):</span>
+                <span class="text-[#FFBF00]">₹ 5,31,000.00</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 15. MYOB Business (호주)
+      else if (id === "au_myob") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F7F6FB] select-none">
+            <!-- MYOB Purple Header -->
+            <div class="bg-[#6100A5] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider">myob</span>
+                <span class="font-bold text-slate-100">Job Costing & Single Touch Payroll (STP)</span>
+              </div>
+              <div class="flex items-center space-x-2 text-xs">
+                <span class="bg-purple-900 text-purple-200 px-2 py-0.5 rounded font-bold">ATO STP Phase 2 Connected</span>
+                <span>Sydney Commercial Fleet</span>
+              </div>
+            </div>
+
+            <!-- Project Job Profitability -->
+            <div class="p-3 flex-1 overflow-auto space-y-3">
+              <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm space-y-2">
+                <div class="flex justify-between items-center border-b pb-2">
+                  <span class="font-bold text-slate-800 text-xs">Job Profitability Analysis: Sydney Metro Station Fitout #JOB-402</span>
+                  <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">Margin: 39.8% (Target Exceeded)</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                  <div class="p-2 bg-slate-50 rounded border">
+                    <div class="text-slate-500 font-sans text-[10px]">Contract Revenue</div>
+                    <div class="text-base font-bold text-slate-900 mt-0.5">$850,000 AUD</div>
+                  </div>
+                  <div class="p-2 bg-slate-50 rounded border">
+                    <div class="text-slate-500 font-sans text-[10px]">Actual Incurred Cost</div>
+                    <div class="text-base font-bold text-rose-700 mt-0.5">$512,000 AUD</div>
+                  </div>
+                  <div class="p-2 bg-slate-50 rounded border">
+                    <div class="text-slate-500 font-sans text-[10px]">Net Project Profit</div>
+                    <div class="text-base font-bold text-emerald-700 mt-0.5">+$338,000 AUD</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 16. Deskera (싱가포르)
+      else if (id === "sg_deskera") {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col font-sans text-xs bg-[#F0F8FF] select-none">
+            <!-- Deskera Blue Header -->
+            <div class="bg-[#0066FF] text-white px-4 py-2 flex justify-between items-center shadow-md">
+              <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-sm tracking-wider">deskera</span>
+                <span class="font-bold text-white">All-in-One ERP & InvoiceNow (Peppol Network)</span>
+              </div>
+              <div class="flex items-center space-x-2 text-xs">
+                <span class="bg-blue-800 px-2 py-0.5 rounded text-cyan-200 font-bold">IRAS Peppol Connected</span>
+                <span>Singapore Trade Hub</span>
+              </div>
+            </div>
+
+            <!-- Cross-Border ASEAN Invoice -->
+            <div class="p-3 flex-1 overflow-auto space-y-3">
+              <div class="bg-white p-3 rounded-xl border border-blue-200 shadow-sm space-y-2">
+                <div class="flex justify-between items-center border-b pb-2">
+                  <span class="font-bold text-slate-800 text-xs">Cross-Border ASEAN Trade Invoice (SGD, MYR, IDR)</span>
+                  <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">PayNow QR Enabled</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                  <div><span class="text-slate-500">Buyer:</span> <span class="font-bold">Marina Bay Fintech Ltd.</span></div>
+                  <div><span class="text-slate-500">InvoiceNow ID:</span> <span class="font-mono font-bold text-blue-700">0195:SG-UEN-20182910</span></div>
+                </div>
+                <div class="bg-slate-50 p-2 rounded border flex justify-between items-center font-mono">
+                  <span>Total Amount (GST 9% Included):</span>
+                  <span class="text-base font-bold text-blue-700">S$ 42,510.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // Fallback for safety
+      else {
+        container.innerHTML = `
+          <div class="w-full h-full flex items-center justify-center bg-slate-50 text-slate-500">
+            실제 화면 렌더링 준비중: ${item.name}
+          </div>
+        `;
+      }
+    }
+
+    // AI JSON 원클릭 복사
+    document.getElementById("copyAiContextBtn").addEventListener("click", () => {
+      const jsonText = document.getElementById("ai-erp-knowledge-base").textContent.trim();
+      navigator.clipboard.writeText(jsonText).then(() => {
+        alert("✅ 다른 AI에게 즉시 전달할 수 있는 16대 ERP 전체 JSON 데이터셋이 클립보드에 복사되었습니다!\n\n(ChatGPT, Claude, Gemini 등에 그대로 붙여넣으시면 됩니다.)");
+      }).catch(err => {
+        alert("복사 권한 오류가 발생했습니다. 직접 코드를 복사해주세요.");
+      });
+    });
+
+    // 패널 토글
+    document.getElementById("toggleInfoBtn").addEventListener("click", () => {
+      document.getElementById("analysisPanel").classList.toggle("hidden");
+    });
+
+    // 초기 실행
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSubList();
+      updateView();
+      lucide.createIcons();
+    });
+  </script>
+
+  <!-- Fullscreen Simulator Modal -->
+  <div id="fullscreenModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex flex-col p-4 md:p-8">
+    <div class="bg-white rounded-2xl flex-1 flex flex-col overflow-hidden shadow-2xl border border-slate-700">
+      <div class="bg-slate-900 text-white px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+          <span id="modalErpTitle" class="font-bold text-base text-slate-100">ERP 실제 화면 고해상도 전체화면 뷰어</span>
+        </div>
+        <button onclick="toggleFullscreenSimulator()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-4 py-1.5 rounded-lg text-xs border border-slate-600">
+          ✕ 닫기 (ESC)
+        </button>
+      </div>
+      <div id="fullscreenSimulatorContainer" class="flex-1 bg-slate-100 overflow-hidden relative">
+        <!-- Injected Mockup -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleFullscreenSimulator() {
+      const modal = document.getElementById("fullscreenModal");
+      const modalContainer = document.getElementById("fullscreenSimulatorContainer");
+      const viewport = document.getElementById("simulatorViewport");
+      const title = document.getElementById("modalErpTitle");
+
+      if (modal.classList.contains("hidden")) {
+        modal.classList.remove("hidden");
+        const selected = allErps.find(x => x.id === currentSelectedId) || allErps[0];
+        title.innerText = `[실제 화면 뷰어] ${selected.name} (${selected.country}) - 1:1 고해상도 실물 인터페이스`;
+        modalContainer.innerHTML = viewport.innerHTML;
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        const modal = document.getElementById("fullscreenModal");
+        if (modal && !modal.classList.contains("hidden")) {
+          modal.classList.add("hidden");
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

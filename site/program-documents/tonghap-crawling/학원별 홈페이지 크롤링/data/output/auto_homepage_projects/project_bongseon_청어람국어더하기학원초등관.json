@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "5a6bf54f-c768-4343-949c-bf8633767c0f",
+  "revision": 1,
+  "name": "청어람국어더하기학원 초등관",
+  "updatedAt": "2026-10-20T10:25:21.766758Z",
+  "academy": {
+    "name": "청어람국어더하기학원 초등관",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "청어람국어더하기학원 초등관 공식 홈페이지입니다.",
+    "phone": "062-655-8239",
+    "url": "https://www.instagram.com/chungaram__plus/",
+    "address": "전남광주통합특별시 남구 봉선동 560-4 1층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#242526",
+      "border": "#0866ff"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "be27b67b-c90a-4729-8a62-f3d5ec49b5c3",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "6aa7f735-a122-4a2d-9af6-35e5af2346c9",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "청어람국어더하기학원 초등관",
+            "body": "",
+            "button": "상담 문의",
+            "link": "062-655-8239",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "56aa3b5c-87b7-4614-b174-df4d3dcd1586",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "Instagram",
+            "body": "청어람국어더하기학원 초등관에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "062-655-8239",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a0d749d4-0d2c-4c18-a6de-5b90cc0a7fba",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "청어람국어더하기학원 초등관 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b6b7679d-1a56-4b4e-af00-deaaf51c1bf1",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fb3e2081-cb4d-4127-b6a1-fec65d574002",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a9638455-a160-4b64-9780-4792e73a9b61",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "42ca3e25-043e-4335-9fec-6b28c8354695",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 062-655-8239\n위치: 전남광주통합특별시 남구 봉선동 560-4 1층",
+            "button": "전화 상담 연결",
+            "link": "tel:062-655-8239",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6b21d922-6f49-4567-bad7-cc8564a469ac",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 청어람국어더하기학원 초등관. All rights reserved.",
+            "body": "주소: 전남광주통합특별시 남구 봉선동 560-4 1층 | 대표번호: 062-655-8239",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

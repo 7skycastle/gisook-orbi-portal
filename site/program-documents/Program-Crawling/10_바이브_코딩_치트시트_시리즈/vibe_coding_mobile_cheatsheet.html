@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>바이브 코딩 모바일 앱 UX & 제스처 필수 용어 24 치트시트 | 시즌 4 완결판</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard / Noto Sans KR 폰트 -->
+  <link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+  <!-- Lucide 아이콘 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',           // 모바일/앱 특화 바이올렛 퍼플
+            'primary-hover': '#6D28D9',
+            'primary-soft': '#F5F3FF',     // 연한 퍼플 배경
+            accent: '#3267FF',            // 포인트 로열 블루
+            'accent-soft': '#EEF4FF',
+            'app-bg': '#F8FAFC',
+            surface: '#FFFFFF',           // 순백색 카드
+            'surface-soft': '#F8FAFF',     // 미니 그래픽 박스 배경
+            line: '#E2E8F0',              // 깔끔한 경계선
+            'text-main': '#0F172A',       // 딥 슬레이트 블랙
+            'text-body': '#334155',       // 본문 텍스트
+            'text-sub': '#64748B',        // 보조 텍스트
+            success: '#059669',
+            'success-soft': '#ECFDF5',
+            warning: '#D97706',
+            'warning-soft': '#FFFBEB',
+            danger: '#E11D48',
+            'danger-soft': '#FFF1F2',
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -4px rgba(124, 58, 237, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'card-hover': '0 20px 35px -4px rgba(124, 58, 237, 0.14), 0 6px 14px -2px rgba(15, 23, 42, 0.08)',
+            sticky: '0 12px 28px rgba(124, 58, 237, 0.09)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 40%, #F5F3FF 100%);
+      background-attachment: fixed;
+      font-family: 'Pretendard', sans-serif;
+      color: #0F172A;
+      min-height: 100vh;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* 모바일 라이브 애니메이션 */
+    @keyframes animBottomSheetSlide {
+      0%, 20% { transform: translateY(100%); }
+      35%, 75% { transform: translateY(0); }
+      90%, 100% { transform: translateY(100%); }
+    }
+    .anim-bottom-sheet { animation: animBottomSheetSlide 4s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes animSwipeItem {
+      0%, 25% { transform: translateX(0); }
+      40%, 75% { transform: translateX(-55px); }
+      90%, 100% { transform: translateX(0); }
+    }
+    .anim-swipe-row { animation: animSwipeItem 3.6s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes animDoubleTapHeart {
+      0%, 30% { transform: scale(0) rotate(-15deg); opacity: 0; }
+      40% { transform: scale(1.35) rotate(0deg); opacity: 1; }
+      55% { transform: scale(1); opacity: 1; }
+      80%, 100% { transform: scale(0); opacity: 0; }
+    }
+    .anim-tap-heart { animation: animDoubleTapHeart 3.2s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+    @keyframes animFabBounce {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 10px rgba(124, 58, 237, 0.2); }
+      50% { transform: scale(1.1); box-shadow: 0 12px 24px rgba(124, 58, 237, 0.35); }
+    }
+    .anim-fab { animation: animFabBounce 2.4s infinite ease-in-out; }
+
+    .card-highlight-active {
+      outline: 3px solid #7C3AED !important;
+      box-shadow: 0 0 30px rgba(124, 58, 237, 0.35) !important;
+      transform: translateY(-6px) scale(1.02);
+      transition: all 0.3s ease;
+    }
+    .term-card {
+      scroll-margin-top: 280px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (max-width: 1024px) {
+      .term-card {
+        scroll-margin-top: 340px;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-primary-soft selection:text-primary">
+
+  <!-- ======================================================== -->
+  <!-- 1. 고정 헤더                                              -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-line shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center justify-between w-full sm:w-auto">
+          <div class="flex items-center gap-3"><a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition mr-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>시즌 허브</a>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-black text-white text-base shadow-md shadow-primary/25">
+              📱
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg font-black tracking-tight text-text-main">
+                  바이브 코딩 모바일 앱 UX & 제스처 필수 용어 24
+                </h1>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-soft text-primary font-bold border border-primary/20">
+                  시즌 4 완결판
+                </span>
+              </div>
+              <p class="text-xs text-text-sub hidden sm:block">AI에게 네이티브 앱 수준의 모바일 내비게이션 & 제스처 구현을 지시하는 치트시트</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <div class="relative w-full sm:w-72">
+            <select class="w-full bg-surface-soft border border-line rounded-xl px-3.5 py-2 text-xs font-bold text-primary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer shadow-sm transition" id="termSelectDropdown" onchange="onSelectTermFromDropdown(this.value)">
+              <option value="">⚡ 24가지 모바일 UX 용어 선택 바로가기...</option>
+              <optgroup label="1부: 모바일 내비게이션 & 시트 (8가지)">
+                <option value="1">1. Bottom Navigation Bar (하단 탭바)</option>
+                <option value="2">2. Bottom Sheet (바텀 시트)</option>
+                <option value="3">3. Floating Action Button (FAB 플로팅 버튼)</option>
+                <option value="4">4. Segmented Control (세그먼트 컨트롤)</option>
+                <option value="5">5. Collapsible App Bar (축소형 앱바)</option>
+                <option value="6">6. Off-canvas Drawer (오프캔버스 서랍 메뉴)</option>
+                <option value="7">7. Breadcrumbs Navigation (브레드크럼 경로)</option>
+                <option value="8">8. Sticky Bottom CTA Bar (하단 고정 독 바)</option>
+              </optgroup>
+              <optgroup label="2부: 터치 & 제스처 인터랙션 (8가지)">
+                <option value="9">9. Swipe to Action (스와이프 삭제/보관)</option>
+                <option value="10">10. Long Press Context Menu (길게 누르기 메뉴)</option>
+                <option value="11">11. Double Tap to Heart (더블 탭 좋아요)</option>
+                <option value="12">12. Pinch to Zoom (핀치 줌 확대/축소)</option>
+                <option value="13">13. Reorderable Drag List (드래그 순서 변경)</option>
+                <option value="14">14. Swipeable Carousel (스와이프 캐러셀)</option>
+                <option value="15">15. Edge Swipe Back (가장자리 스와이프 뒤로가기)</option>
+                <option value="16">16. Pull-to-Dismiss Modal (아래로 쓸어내려 닫기)</option>
+              </optgroup>
+              <optgroup label="3부: 모던 앱 피처 & 시스템 패턴 (8가지)">
+                <option value="17">17. Dark Mode with Preference (다크 모드 테마 전환)</option>
+                <option value="18">18. Spotlight Command Palette (Ctrl+K 커맨드 팔레트)</option>
+                <option value="19">19. Onboarding Coach Marks (온보딩 코치마크 투어)</option>
+                <option value="20">20. In-App Notification (앱 내 헤드업 알림 배너)</option>
+                <option value="21">21. Live Chat Support Bubble (실시간 상담 버블)</option>
+                <option value="22">22. Biometric FaceID Mock (생체인증/간편결제 모달)</option>
+                <option value="23">23. App Badge Indicator (앱 아이콘 안 읽은 뱃지)</option>
+                <option value="24">24. Skeleton to Content Fade (스켈레톤 크로스페이드)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="relative hidden md:block w-48">
+            <i class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-sub" data-lucide="search"></i>
+            <input class="w-full bg-surface-soft border border-line rounded-xl pl-9 pr-3 py-2 text-xs text-text-main placeholder-text-sub focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" id="searchInput" oninput="handleSearch(this.value)" placeholder="모바일 용어 검색..." type="text"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 2. 스크롤 고정 상세 브리핑 카드                          -->
+  <!-- ======================================================== -->
+  <aside class="sticky top-[65px] z-40 px-3 lg:px-8 py-2 transition-all duration-300" id="stickyDetailBar">
+    <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md border border-primary/25 rounded-2xl p-3.5 md:p-4 shadow-sticky relative overflow-hidden transition-all duration-200">
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-3 lg:gap-5">
+        <div class="space-y-1.5 flex-1 min-w-0 w-full">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-primary-soft text-primary border border-primary/20" id="detailBadgeCat">
+                1부: 모바일 내비게이션 & 시트
+              </span>
+              <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1" id="detailIdBadge">
+                <i class="w-3.5 h-3.5 text-primary" data-lucide="smartphone"></i> 항목 #1
+              </span>
+              <span class="hidden sm:inline-flex text-[11px] text-text-sub bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                ✨ 카드 클릭 시 모바일 최적화 프롬프트 실시간 복사 가능
+              </span>
+            </div>
+            <button class="text-xs text-text-sub hover:text-primary font-bold flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-surface-soft border border-line transition" onclick="toggleBriefingHeight()">
+              <span id="toggleBriefingText">간략히 보기</span>
+              <i class="w-3.5 h-3.5 transition-transform duration-200" data-lucide="chevron-up" id="toggleBriefingIcon"></i>
+            </button>
+          </div>
+
+          <div class="flex items-baseline gap-2 flex-wrap pt-0.5">
+            <h2 class="text-lg md:text-xl font-black text-text-main" id="detailTitleKo">
+              하단 탭바 / 바텀 내비게이션
+            </h2>
+            <span class="text-xs md:text-sm font-bold text-primary font-mono" id="detailTitleEn">
+              (Bottom Navigation Bar)
+            </span>
+          </div>
+
+          <p class="text-xs md:text-sm font-bold text-text-main leading-snug" id="detailSummary">
+            스마트폰을 한 손으로 쥐었을 때 엄지손가락이 닿는 최하단에 3~5개의 핵심 메뉴를 배치하는 모바일 필수 내비게이션
+          </p>
+
+          <div class="space-y-1.5 transition-all duration-200" id="briefingExpandableArea">
+            <p class="text-xs text-text-body leading-relaxed line-clamp-2 md:line-clamp-none" id="detailDescription">
+              인스타그램, 토스, 유튜브 등 모든 일류 모바일 앱의 척추입니다. 사용자가 언제 어디서든 홈, 검색, 알림, 프로필로 원터치 이동할 수 있도록 하며, 최신 아이폰의 하단 홈 인디케이터를 가리지 않도록 safe-area-inset-bottom 패딩을 필수로 처리합니다.
+            </p>
+            <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+              <span class="text-[11px] font-black text-text-sub flex items-center gap-1 shrink-0">
+                <i class="w-3 h-3 text-primary" data-lucide="layers"></i> 필수 요소:
+              </span>
+              <div class="flex flex-wrap gap-1" id="detailElementsContainer"></div>
+            </div>
+            <div class="bg-amber-50/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5 flex items-start gap-1.5">
+              <i class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" data-lucide="lightbulb"></i>
+              <div class="text-[11px] md:text-xs text-amber-900 leading-snug">
+                <span class="font-bold text-amber-950">바이브 코딩 팁: </span>
+                <span id="detailTipText">PC 화면에서는 숨기고(md:hidden), 모바일에서만 fixed bottom-0으로 고정하라고 지시하세요.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-[380px] shrink-0 bg-surface-soft border border-line rounded-xl p-3 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-primary flex items-center gap-1">
+              <i class="w-3.5 h-3.5 text-accent" data-lucide="sparkles"></i> AI 실전 추천 프롬프트
+            </span>
+            <button class="text-[11px] font-bold text-primary hover:text-primary-hover flex items-center gap-1 px-2 py-0.5 rounded bg-primary-soft border border-primary/20 active:scale-95 transition" id="btnCopyPrompt" onclick="copyCurrentPrompt()">
+              <i class="w-3 h-3" data-lucide="copy"></i> 복사하기
+            </button>
+          </div>
+          <p class="text-xs font-mono text-text-body bg-white p-2.5 rounded-lg border border-line/80 leading-relaxed select-all" id="detailPromptBox">
+            "모바일 화면 하단에 4개 탭(홈, 검색, 알림, 마이페이지)으로 구성된 바텀 내비게이션 바(Bottom Navigation Bar)를 고정하고 아이폰 safe-area 패딩을 넣어줘."
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- 3. 메인 배너 & 카드 그리드                                -->
+  <!-- ======================================================== -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 space-y-8">
+    <section class="bg-white border border-line rounded-3xl p-6 sm:p-8 shadow-card relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-4xl space-y-3 relative z-10">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-primary-soft text-primary">
+            <i class="w-3.5 h-3.5 mr-1" data-lucide="smartphone"></i> 바이브 코딩 시즌 4 특별판
+          </span>
+          <span class="text-xs text-text-sub">"웹인데 앱 같아요!" 소리를 듣는 모바일 내비게이션 & 터치 제스처</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-text-main leading-tight">
+          AI에게 모바일 앱 경험을 지시하는 황금 공식: <br class="hidden sm:block"/>
+          <span class="text-primary">[모바일 컴포넌트]</span> + <span class="text-accent">[터치 제스처 반응]</span> + <span class="text-emerald-600">[Safe Area 보정]</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-text-body leading-relaxed">
+          웹 브라우저에서 열려도 마치 앱스토어에서 방금 다운로드한 네이티브 앱처럼 매끄러운 '손맛'을 내려면 모바일 전용 용어가 필요합니다.
+          <strong>바텀 시트, 스와이프 삭제, 롱프레스 햅틱, 세그먼트 컨트롤, 더블 탭 하트</strong>를 활용해 감탄이 나오는 모바일 UX를 단번에 완성하세요.
+        </p>
+      </div>
+    </section>
+
+    <div class="space-y-10" id="cardSectionsContainer"></div>
+  </main>
+
+  <footer class="border-t border-line bg-white py-8 px-6 text-center text-xs text-text-sub mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>바이브 코딩 모바일 앱 UX & 제스처 24 치트시트 &copy; 2026</span>
+      <span class="text-primary font-bold">K-Study Design System</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- JavaScript 데이터 및 로직                                -->
+  <!-- ======================================================== -->
+  <script>
+    const mobileTerms = [
+      // 1부: 모바일 내비게이션 & 시트 (8가지)
+      {
+        id: 1,
+        part: "1부: 모바일 내비게이션 & 시트",
+        ko: "하단 탭바 / 바텀 내비게이션",
+        en: "Bottom Navigation Bar",
+        summary: "스마트폰을 한 손으로 쥐었을 때 엄지손가락이 닿는 최하단에 3~5개의 핵심 메뉴를 배치하는 모바일 필수 내비게이션",
+        desc: "인스타그램, 토스, 유튜브 등 모든 일류 모바일 앱의 척추입니다. 사용자가 언제 어디서든 홈, 검색, 알림, 프로필로 원터치 이동할 수 있도록 하며, 아이폰 홈 바를 가리지 않는 safe-area-inset-bottom 처리가 필수입니다.",
+        elements: ["하단 고정(Fixed bottom-0)", "아이콘 + 라벨", "활성 탭 하이라이트", "Safe Area 패딩"],
+        tip: "PC 화면에서는 숨기고(md:hidden), 모바일에서만 fixed bottom-0으로 고정하라고 지시하세요.",
+        prompt: '"모바일 화면 하단에 4개 탭(홈, 검색, 알림, 마이페이지)으로 구성된 바텀 내비게이션 바(Bottom Navigation Bar)를 고정하고 아이폰 safe-area 패딩을 넣어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-center pb-2 relative overflow-hidden">
+            <div class="w-48 bg-white border border-line rounded-2xl py-2 px-3 flex justify-between items-center shadow-lg text-[10px]">
+              <span class="text-primary font-bold flex flex-col items-center"><i data-lucide="home" class="w-3.5 h-3.5"></i>홈</span>
+              <span class="text-text-sub flex flex-col items-center"><i data-lucide="search" class="w-3.5 h-3.5"></i>검색</span>
+              <span class="text-text-sub flex flex-col items-center"><i data-lucide="bell" class="w-3.5 h-3.5"></i>알림</span>
+              <span class="text-text-sub flex flex-col items-center"><i data-lucide="user" class="w-3.5 h-3.5"></i>마이</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        part: "1부: 모바일 내비게이션 & 시트",
+        ko: "바텀 시트 / 드래그 스냅 시트",
+        en: "Bottom Sheet (Snap Drawer)",
+        summary: "화면 아래에서 위로 슥 올라오는 반투명 창으로, 손가락으로 위아래 높이를 자유롭게 조절하는 모바일 창",
+        desc: "모바일에서 화면 중앙을 가로막는 무거운 모달 대신 사용하는 최고의 대안입니다. 상단 핸들바(-)를 위로 밀면 화면 전체로 커지고, 아래로 쓸어내리면 닫히는 스냅(Snap) 인터랙션을 지원합니다.",
+        elements: ["상단 손잡이 핸들바(-)", "반열림/완전열림 스냅 포인트", "배경 딤 오버레이", "드래그 닫기 제스처"],
+        tip: "React에서는 vaul 라이브러리를 사용해달라고 AI에게 지시하면 iOS 네이티브 앱과 100% 똑같은 물리 탄성을 얻을 수 있습니다.",
+        prompt: '"옵션 선택창을 화면 아래에서 위로 올라오는 바텀 시트(Bottom Sheet)로 만들고 손잡이를 아래로 쓸어내리면 닫히게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900/20 rounded-xl border border-line flex items-end justify-center relative overflow-hidden">
+            <div class="anim-bottom-sheet w-48 h-16 bg-white rounded-t-2xl p-2 shadow-2xl flex flex-col items-center">
+              <div class="w-8 h-1 bg-slate-300 rounded-full mb-1.5"></div>
+              <span class="text-[10px] font-black text-text-main">결제 수단 선택</span>
+              <div class="w-full flex justify-around mt-1 text-[9px] text-primary font-bold">
+                <span>카카오페이</span><span>토스페이</span><span>카드</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        part: "1부: 모바일 내비게이션 & 시트",
+        ko: "플로팅 액션 버튼 (FAB)",
+        en: "Floating Action Button (Speed Dial)",
+        summary: "화면 우측 하단에 동동 떠 있는 동그란 핵심 버튼으로, 누르면 보조 메뉴들이 부채꼴로 펼쳐지는 액션 버튼",
+        desc: "트위터의 '새 트윗 쓰기', 당근마켓의 '물건 올리기'처럼 앱의 가장 중요한 단 하나의 핵심 행동을 언제든 수행할 수 있게 유도합니다. 누르면 '+' 아이콘이 'X'로 회전하며 서브 버튼들이 팡팡 솟아오릅니다.",
+        elements: ["우측 하단 고정 부유", "원형 그림자 버튼", "스피드 다이얼 펼침", "스크롤 시 자동 숨김"],
+        tip: "페이지를 아래로 빠르게 스크롤할 때는 시야를 가리지 않게 살짝 작아지거나 숨겨지고, 위로 스크롤할 때 다시 나타나게 요청하세요.",
+        prompt: '"화면 우측 하단에 새 글 작성용 플로팅 액션 버튼(FAB)을 만들고 누르면 서브 메뉴 3개가 스피드 다이얼로 펼쳐지게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-end p-3 relative overflow-hidden">
+            <div class="anim-fab w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-black text-base shadow-lg cursor-pointer">
+              <i data-lucide="plus" class="w-5 h-5"></i>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        part: "1부: 모바일 내비게이션 & 시트",
+        ko: "세그먼트 컨트롤",
+        en: "Segmented Control (iOS Pill Switcher)",
+        summary: "회색 타원형 캡슐 안에서 하얀색 알약이 좌우로 미끄러지며 옵션을 바꾸는 iOS 스타일의 모던 스위처",
+        desc: "일반 텍스트 탭보다 터치 영역이 명확하고 깔끔합니다. [일간 | 주간 | 월간]이나 [전체 | 진행중 | 완료]처럼 2~4개의 옵션을 전환할 때 부드러운 슬라이딩 배경 애니메이션과 함께 상태를 전환합니다.",
+        elements: ["둥근 캡슐 배경", "슬라이딩 화이트 썸(Pill)", "스프링 탄성 트랜지션", "엄지손가락 터치 타깃"],
+        tip: "Framer Motion의 layoutId 속성을 사용하면 알약 배경이 다른 버튼으로 이동할 때 유려한 슬라이딩 애니메이션이 생깁니다.",
+        prompt: '"2~3개 옵션을 전환할 수 있는 iOS 스타일의 세그먼트 컨트롤(Segmented Control)을 만들고 선택 바가 슬라이딩되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="bg-slate-200/80 p-1 rounded-xl flex items-center gap-1 text-[10px] font-bold">
+              <span class="px-3 py-1 rounded-lg bg-white text-primary shadow-sm">추천순</span>
+              <span class="px-3 py-1 text-text-sub">최신순</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        part: "1부: 모바일 내비게이션 & 시트",
+        ko: "축소형 콜랩서블 앱바",
+        en: "Collapsible / Shrinking App Bar",
+        summary: "화면을 아래로 내리면 큰 제목 헤더가 얇은 메뉴 바로 줄어들며 콘텐츠 영역을 넓혀주는 헤더 인터랙션",
+        desc: "애플 iOS의 '설정'이나 '메시지' 앱처럼, 맨 위에서는 '내 프로필'이라는 큰 타이틀이 보이다가 스크롤을 내리면 타이틀이 작아지며 상단 얇은 바로 쏙 흡수됩니다. 좁은 모바일 화면 공간을 200% 활용합니다.",
+        elements: ["대형 타이틀 ➔ 미니 헤더 모핑", "스크롤 오프셋 연동", "배경 블러(Backdrop blur)", "공간 최적화"],
+        tip: "스크롤을 내릴 때 상단에 backdrop-blur 효과가 함께 들어가야 스크롤되는 글자들과 겹치지 않고 깨끗하게 보입니다.",
+        prompt: '"스크롤을 내리면 큰 헤더 타이틀이 얇은 상단바로 자연스럽게 축소 모핑되는 콜랩서블 앱바(Collapsible App Bar)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col justify-between p-2 relative overflow-hidden">
+            <div class="w-full bg-white/80 backdrop-blur border-b border-line p-1 flex justify-between items-center text-[10px] font-black">
+              <span>← 뒤로</span><span>마이페이지</span><i data-lucide="more-horizontal" class="w-3.5 h-3.5"></i>
+            </div>
+            <div class="px-2 pb-1">
+              <h4 class="text-sm font-black text-text-main">대형 프로필 타이틀</h4>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        part: "1부: 모바일 내비게이션 & 시트",
+        ko: "오프캔버스 서랍 메뉴",
+        en: "Off-canvas Drawer Menu",
+        summary: "화면 밖(왼쪽 또는 오른쪽)에 숨어 있다가 햄버거 버튼을 누르면 옆으로 슥 튀어나오는 풀 네비게이션 서랍",
+        desc: "모바일 화면에 모든 메뉴 카테고리를 노출할 수 없을 때 사용합니다. 메인 화면이 뒤로 살짝 어두워지며(Backdrop) 화면의 80% 너비로 사이드 메뉴가 스르륵 슬라이드되어 나타납니다.",
+        elements: ["화면 밖 캔버스 숨김", "슬라이드 인/아웃", "반투명 딤 배경 터치 닫기", "카테고리 트리"],
+        tip: "서랍 메뉴가 열렸을 때는 뒤쪽 본문 스크롤이 되지 않도록 body의 overflow: hidden 처리를 반드시 요청하세요.",
+        prompt: '"햄버거 버튼 클릭 시 화면 좌측에서 메뉴가 스르륵 미끄러져 나오는 오프캔버스 드로어 메뉴(Off-canvas Drawer)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900/20 rounded-xl border border-line flex items-center justify-start relative overflow-hidden">
+            <div class="w-32 h-full bg-white border-r border-line p-2 shadow-2xl flex flex-col justify-around text-[10px]">
+              <span class="font-black text-primary">메뉴 목록</span>
+              <span class="text-text-main">📦 주문 내역</span>
+              <span class="text-text-main">⚙️ 환경 설정</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        part: "1부: 모바일 내비게이션 & 시트",
+        ko: "브레드크럼 계층 경로",
+        en: "Breadcrumbs Navigation",
+        summary: "'홈 > 전자제품 > 노트북'처럼 내가 현재 사이트의 어느 깊은 위치에 와 있는지 보여주는 경로 링크",
+        desc: "동화 헨젤과 그레텔의 빵부스러기(Breadcrumb)에서 유래했습니다. 계층 구조가 깊은 쇼핑몰이나 문서 사이트에서 상위 카테고리로 단숨에 되돌아갈 수 있게 돕습니다. 모바일에서는 '... > 노트북'처럼 축약 처리합니다.",
+        elements: ["계층 경로 나열( > 구분자)", "상위 카테고리 링크", "모바일 말줄임 축약", "SEO 구조화 데이터"],
+        tip: "구글 SEO 검색 결과에도 이 브레드크럼 구조가 반영되므로 Schema.org BreadcrumbList 규격을 함께 넣어달라고 하세요.",
+        prompt: '"현재 페이지의 위치를 보여주는 브레드크럼(Breadcrumbs Navigation)을 상단에 넣고 모바일에서는 깔끔하게 축약해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-48 bg-white border border-line rounded-lg px-2.5 py-1.5 flex items-center gap-1 text-[10px] shadow-sm">
+              <span class="text-text-sub">홈</span>
+              <span class="text-slate-300">/</span>
+              <span class="text-text-sub">개발도구</span>
+              <span class="text-slate-300">/</span>
+              <span class="text-primary font-bold">AI모션</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        part: "1부: 모바일 내비게이션 & 시트",
+        ko: "하단 고정 구매/신청 독 바",
+        en: "Sticky Bottom CTA Bar",
+        summary: "스크롤을 아무리 내려도 화면 맨 아래에 찰떡처럼 붙어 있는 '구매하기' 또는 '상담 신청' 전용 고정 독 바",
+        desc: "모바일 커머스나 랜딩페이지의 전환율(Conversion Rate)을 200% 끌어올리는 필수 컴포넌트입니다. 본문 상세 설명이 아무리 길어도 엄지손가락 자리에 가격과 [바로 구매] 버튼이 항상 떠 있어 언제든 결제로 직행합니다.",
+        elements: ["Fixed bottom-0 고정", "가격 + 메인 행동 CTA", "찜하기(하트) 보조 버튼", "그림자 테두리"],
+        tip: "장바구니 담기와 바로구매 2개 버튼의 비율을 4:6 정도로 두면 유저가 직관적으로 구매 버튼을 누르게 됩니다.",
+        prompt: '"모바일 상세페이지 하단에 가격과 [즉시 구매하기] 버튼이 항상 떠 있는 스티키 바텀 CTA 바(Sticky Bottom CTA Bar)를 고정해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-center pb-2 relative overflow-hidden">
+            <div class="w-48 bg-white border border-line rounded-xl p-2 flex items-center justify-between shadow-lg text-[10px]">
+              <div>
+                <span class="text-[9px] text-rose-500 font-bold block">30% 특가</span>
+                <span class="font-black text-text-main">₩49,000</span>
+              </div>
+              <button class="px-3 py-1.5 rounded-lg bg-primary text-white font-bold shadow-md">구매하기</button>
+            </div>
+          </div>
+        `
+      },
+
+      // 2부: 터치 & 제스처 인터랙션 (8가지)
+      {
+        id: 9,
+        part: "2부: 터치 & 제스처 인터랙션",
+        ko: "스와이프 삭제 / 보관 액션",
+        en: "Swipe to Action / Delete",
+        summary: "리스트 항목을 손가락으로 왼쪽으로 슥 밀면 뒤에서 빨간 '삭제'나 초록 '보관' 버튼이 드러나는 제스처",
+        desc: "애플 메일이나 카카오톡 채팅방 목록에서 사용하는 대표적인 제스처입니다. 번거롭게 체크박스를 누르고 삭제 버튼을 찾을 필요 없이, 손가락으로 슥 밀고 탭하여 정리할 수 있습니다.",
+        elements: ["터치 스와이프 X축 추적", "임계치 저항감", "배경 액션 버튼(빨강/초록)", "부드러운 스프링 복귀"],
+        tip: "끝까지 세게 밀었을 때는 버튼을 누르지 않아도 바로 삭제가 실행되는 '풀 스와이프(Full Swipe)' 옵션을 주면 만족도가 극대화됩니다.",
+        prompt: '"목록 아이템을 왼쪽으로 스와이프하면 뒤에서 빨간색 [삭제] 버튼이 나타나는 스와이프 액션(Swipe to Action)을 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-48 bg-rose-500 rounded-xl relative overflow-hidden flex items-center justify-end pr-2 text-white text-[10px] font-bold">
+              <span>삭제</span>
+              <div class="anim-swipe-row absolute inset-0 bg-white border border-line rounded-xl px-2.5 py-2 flex items-center justify-between text-text-main shadow-sm">
+                <span class="text-[10px] font-bold">알림 메시지 #1</span>
+                <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-text-sub"></i>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 10,
+        part: "2부: 터치 & 제스처 인터랙션",
+        ko: "길게 누르기 컨텍스트 메뉴",
+        en: "Long Press Context Menu",
+        summary: "요소를 손가락으로 0.5초간 꾹 누르고 있으면 햅틱 진동과 함께 카드가 살짝 떠오르며 빠른 액션 팝업이 뜨는 UX",
+        desc: "인스타그램 피드나 아이폰 홈 화면 아이콘을 꾹 누를 때 나오는 메뉴입니다. 터치 스크린에는 마우스 우클릭이 없기 때문에, '길게 누르기(Long Press)'가 마우스 우클릭을 완벽히 대체합니다.",
+        elements: ["500ms 홀드 감지", "진동(Haptic Vibrate)", "카드 살짝 확대 팝업", "빠른 복사/공유 메뉴"],
+        tip: "길게 누르는 동안 사용자가 손가락을 움직이면(스크롤하려는 의도) 롱프레스 타이머를 즉시 취소해야 스크롤이 안 먹통이 됩니다.",
+        prompt: '"카드나 이미지를 0.5초 동안 길게 누르면(Long Press) 요소가 확대되며 복사/공유/삭제 컨텍스트 메뉴가 뜨게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-44 bg-white border-2 border-primary rounded-xl p-2 shadow-lg scale-105 transition-all text-[10px]">
+              <span class="font-black text-text-main block">꾹 누른 이미지</span>
+              <div class="flex gap-2 mt-1 text-[9px] text-primary font-bold">
+                <span>공유</span><span>링크 복사</span><span class="text-rose-500">삭제</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 11,
+        part: "2부: 터치 & 제스처 인터랙션",
+        ko: "더블 탭 좋아요 하트",
+        en: "Double Tap to Heart",
+        summary: "사진을 빠르게 톡톡 두 번 두드리면 화면 한가운데에 커다란 하트가 펑 터지며 좋아요가 반영되는 모션",
+        desc: "인스타그램의 최고 히트 인터랙션입니다. 작은 하트 아이콘을 조준해서 누르지 않아도, 큰 사진 아무 데나 '톡톡' 두드리면 1.3배 크기의 하트가 튕기듯 나타났다 스르륵 사라집니다.",
+        elements: ["300ms 내 연속 2회 탭 감지", "중앙 하트 스케일 바운스", "낙관적 좋아요 카운트 +1", "부드러운 페이드아웃"],
+        tip: "더블 탭과 일반 한 번 탭(사진 확대)이 충돌하지 않도록 250ms의 탭 디바운스 타이머를 꼭 걸어달라고 하세요.",
+        prompt: '"이미지를 빠르게 두 번 연속 터치(Double Tap)하면 화면 중앙에 큰 하트가 팝업되며 좋아요가 즉시 반영되게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl border border-line flex items-center justify-center relative overflow-hidden">
+            <div class="anim-tap-heart">
+              <i data-lucide="heart" class="w-10 h-10 text-rose-500 fill-rose-500 drop-shadow-lg"></i>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 12,
+        part: "2부: 터치 & 제스처 인터랙션",
+        ko: "핀치 줌 확대/축소",
+        en: "Pinch to Zoom",
+        summary: "두 손가락을 모았다가 벌려서 사진이나 지도, 상품 상세 이미지를 원하는 배율로 확대해 보는 멀티터치 제스처",
+        desc: "쇼핑몰에서 옷의 원단 질감을 보거나 지도를 볼 때 필수적입니다. 두 손가락 사이의 거리를 계산하여 매끄럽게 줌(Zoom)되며, 손을 떼면 화면 밖으로 넘치지 않도록 원래 위치로 자석처럼 탄성 복귀합니다.",
+        elements: ["두 손가락 터치(Touch list 2개)", "거리 변화 계산", "Transform scale/translate", "경계선 탄성 복원"],
+        tip: "이미지 뷰어 모달 안에서만 작동하고 브라우저 전체 페이지가 줌인되지 않도록 touch-action: none 설정을 요청하세요.",
+        prompt: '"이미지 상세 보기 팝업에서 두 손가락으로 확대/축소(Pinch to Zoom)할 수 있고 두 번 두드리면 원래 크기로 복귀하게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-36 h-16 rounded-xl bg-slate-200 border border-slate-300 flex items-center justify-center scale-110 shadow-sm relative">
+              <i data-lucide="zoom-in" class="w-4 h-4 text-primary"></i>
+              <span class="text-[10px] font-bold text-text-sub ml-1">Pinch 1.5x</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 13,
+        part: "2부: 터치 & 제스처 인터랙션",
+        ko: "드래그 순서 변경 리스트",
+        en: "Reorderable / Drag-to-Sort List",
+        summary: "할 일 목록이나 장바구니에서 손잡이를 잡고 위아래로 끌어당겨 항목의 순서를 손쉽게 바꾸는 인터랙션",
+        desc: "노션(Notion)이나 투두리스트의 핵심 기능입니다. 항목을 잡으면 카드가 살짝 떠오르며 그림자가 짙어지고, 다른 카드들이 스르륵 자리를 비켜주며 원하는 순서에 안착합니다.",
+        elements: ["드래그 손잡이(Grip)", "항목 실시간 밀림 애니메이션", "배열 순서 재정렬", "터치 기기 최적화"],
+        tip: "모바일 웹에서는 @hello-pangea/dnd 또는 framer-motion의 Reorder 컴포넌트를 사용하라고 지정하면 완벽히 작동합니다.",
+        prompt: '"할 일 목록의 순서를 마우스나 손가락으로 드래그하여 위아래로 바꿀 수 있는 재정렬 리스트(Reorderable List)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col justify-center items-center p-2 relative overflow-hidden text-[10px] font-bold">
+            <div class="w-44 bg-white border border-primary rounded p-1 mb-1 shadow-md flex justify-between items-center text-primary">
+              <span>Task 2 (이동 중)</span><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
+            </div>
+            <div class="w-44 bg-white border border-line rounded p-1 flex justify-between items-center text-text-sub">
+              <span>Task 1</span><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 14,
+        part: "2부: 터치 & 제스처 인터랙션",
+        ko: "터치 스와이프 캐러셀",
+        en: "Touch-swipeable Carousel",
+        summary: "손가락으로 좌우로 휙휙 넘기면 부드럽게 카드가 넘어가고 하단 동그라미(도트)가 바뀌는 모바일 슬라이더",
+        desc: "모바일 배너와 인스타그램 피드의 필수품입니다. 마우스 클릭 없이 손가락 스와이프 제스처에 카드가 1:1로 따라오며, 손을 떼면 가장 가까운 카드로 자석처럼 착 스냅(CSS scroll-snap)됩니다.",
+        elements: ["CSS Scroll-snap", "터치 드래그 연동", "페이지 도트(Pagination)", "양끝 바운스 탄성"],
+        tip: "Swiper.js 라이브러리나 순수 CSS의 scroll-snap-type: x mandatory를 쓰면 용량 없이 매우 가볍게 구현됩니다.",
+        prompt: '"모바일에서 손가락으로 좌우로 넘길 수 있는 터치 스와이프 캐러셀(Swipeable Carousel)과 하단 페이지 도트를 만들어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col justify-center items-center p-2 relative overflow-hidden">
+            <div class="w-44 h-12 bg-gradient-to-r from-primary to-accent rounded-xl text-white flex items-center justify-center text-xs font-black shadow-md mb-2">
+              Card 2 of 4
+            </div>
+            <div class="flex gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+              <span class="w-4 h-1.5 rounded-full bg-primary"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 15,
+        part: "2부: 터치 & 제스처 인터랙션",
+        ko: "가장자리 스와이프 뒤로가기",
+        en: "Edge Swipe Back Gesture",
+        summary: "화면 왼쪽 맨 가장자리에서 오른쪽으로 손가락을 쓸어 넘기면 이전 화면이 따라오며 뒤로 가는 iOS 제스처",
+        desc: "아이폰 사파리나 네이티브 앱의 시그니처 조작입니다. 상단 뒤로가기 버튼까지 손을 뻗지 않고도 한 손으로 화면 왼쪽 끝을 오른쪽으로 슥 쓸어 이전 페이지로 복귀합니다.",
+        elements: ["화면 좌측 엣지 감지", "이전 화면 미리보기 드래그", "임계치 통과 시 라우터 뒤로가기", "iOS 네이티브 감성"],
+        tip: "모바일 PWA나 웹앱을 만들 때 이 제스처를 넣어주면 유저들은 100% 네이티브 앱이라고 착각하게 됩니다.",
+        prompt: '"화면 왼쪽 가장자리를 오른쪽으로 스와이프하면 이전 화면으로 돌아가는 엣지 스와이프(Edge Swipe Back) 제스처를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-start p-3 relative overflow-hidden">
+            <div class="w-6 h-14 rounded-r-2xl bg-primary/20 border-r-2 border-primary flex items-center justify-center text-primary animate-pulse">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-bold text-text-sub ml-3">← 엣지에서 우측으로 스와이프</span>
+          </div>
+        `
+      },
+      {
+        id: 16,
+        part: "2부: 터치 & 제스처 인터랙션",
+        ko: "아래로 쓸어내려 닫는 모달",
+        en: "Pull-to-Dismiss Modal",
+        summary: "닫기 'X' 버튼을 찾을 필요 없이, 창 자체를 손가락으로 아래로 슥 잡아당기면 화면 밑으로 쏙 빠지며 닫히는 모달",
+        desc: "인스타그램이나 틱톡의 댓글창, 이미지 뷰어에서 널리 쓰입니다. 모달을 잡고 아래로 내리면 내리는 만큼 창이 작아지고 반투명해지며, 손을 놓으면 아래로 슉 미끄러져 사라집니다.",
+        elements: ["하향 드래그 감지", "드래그 거리에 비례한 축소/투명도", "임계치 도달 시 닫힘", "바운스 복원"],
+        tip: "화면 상단 X 버튼과 병행 지원하여 제스처를 모르는 사용자도 쉽게 닫을 수 있게 하세요.",
+        prompt: '"모달 창 상단을 손가락으로 아래로 쓸어내리면 모달이 아래로 쑥 내려가며 닫히는 풀투디스미스(Pull to Dismiss)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-44 bg-white border border-line rounded-xl p-2 shadow-lg flex flex-col items-center translate-y-2">
+              <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-primary animate-bounce"></i>
+              <span class="text-[10px] font-bold text-text-main">아래로 당겨서 닫기</span>
+            </div>
+          </div>
+        `
+      },
+
+      // 3부: 모던 앱 피처 & 시스템 패턴 (8가지)
+      {
+        id: 17,
+        part: "3부: 모던 앱 피처 & 시스템 패턴",
+        ko: "다크 모드 & 테마 전환",
+        en: "Dark Mode with Theme Toggle",
+        summary: "사용자의 OS 설정(라이트/다크)을 자동 감지하고 부드러운 배경색 트랜지션과 함께 테마를 바꾸는 기능",
+        desc: "밤에 눈부심을 방지하고 배터리를 아껴주는 현대 웹/앱의 필수 요소입니다. 해/달 아이콘 버튼을 누르면 부드러운 전환(transition-colors 0.3s)과 함께 배경과 텍스트 색상이 반전되며 localStorage에 저장됩니다.",
+        elements: ["prefers-color-scheme 감지", "HTML .dark 클래스 제어", "부드러운 컬러 트랜지션", "localStorage 테마 유지"],
+        tip: "Tailwind CSS의 darkMode: 'class' 설정을 켜고 아이콘을 해 모양에서 달 모양으로 회전 모핑시키면 매우 감각적입니다.",
+        prompt: '"시스템 설정을 따르고 토글 버튼 클릭 시 부드럽게 전환되는 다크 모드(Dark Mode) 기능과 로컬 스토리지 저장을 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-sm">
+              <i data-lucide="moon" class="w-4 h-4 text-amber-400"></i>
+              <span class="text-xs font-bold text-slate-100">Dark Mode ON</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 18,
+        part: "3부: 모던 앱 피처 & 시스템 패턴",
+        ko: "Ctrl+K 커맨드 팔레트",
+        en: "Spotlight / Command Palette (Ctrl+K)",
+        summary: "키보드에서 Ctrl+K (또는 Cmd+K)를 누르면 화면 중앙에 즉시 뜨는 맥(Mac) 스포트라이트 스타일 검색창",
+        desc: "Linear, Vercel, 노션 등 파워 유저들이 극찬하는 빠른 내비게이션 도구입니다. 마우스 없이 키보드만으로 메뉴 이동, 설정 변경, 단축키 실행, 문서 검색을 1초 만에 실행할 수 있습니다.",
+        elements: ["단축키 감지(Ctrl+K / Cmd+K)", "퍼지(Fuzzy) 문자열 검색", "키보드 엔터 즉시 실행", "단축키 뱃지 표시"],
+        tip: "cmdk 라이브러리를 사용해달라고 AI에게 지정하면 전 세계 최고 수준의 커맨드 메뉴가 즉시 완성됩니다.",
+        prompt: '"Ctrl+K 키를 누르면 어디서든 화면 중앙에 뜨는 스포트라이트 스타일의 커맨드 팔레트(Command Palette)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-2 relative overflow-hidden">
+            <div class="w-48 bg-white border border-primary rounded-xl p-2 shadow-xl text-[10px]">
+              <div class="flex justify-between items-center pb-1 border-b border-line text-text-sub">
+                <span>무엇이든 검색...</span><span class="bg-slate-100 px-1 rounded font-mono font-bold">⌘K</span>
+              </div>
+              <div class="pt-1 text-primary font-bold">➔ 프로젝트 바로가기</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 19,
+        part: "3부: 모던 앱 피처 & 시스템 패턴",
+        ko: "온보딩 코치마크 투어",
+        en: "Onboarding Coach Marks / Tour",
+        summary: "처음 가입한 사용자에게 화면의 주요 버튼을 핀포인트로 하이라이트하며 단계별로 사용법을 알려주는 가이드",
+        desc: "신규 유저의 이탈을 막는 튜토리얼 툴팁입니다. 화면 전체를 어둡게 처리하고 설명하려는 특정 버튼 주위에만 동그란 스포트라이트를 비춘 뒤 [다음 ➔ 완료] 말풍선을 차례로 보여줍니다.",
+        elements: ["스포트라이트 오버레이(Spotlight)", "타깃 위치 계산", "스텝별 말풍선 툴팁", "다시 보지 않기 체크"],
+        tip: "driver.js 라이브러리를 사용해달라고 AI에게 요청하면 모바일 반응형 위치 계산까지 자동으로 해결됩니다.",
+        prompt: '"신규 유저가 처음 들어왔을 때 주요 버튼 3개를 스포트라이트로 하이라이트하며 설명해주는 온보딩 투어(Coach Marks)를 만들어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900/40 rounded-xl border border-line flex items-center justify-center p-2 relative overflow-hidden">
+            <div class="relative">
+              <button class="px-3 py-1.5 rounded-lg bg-primary text-white text-[10px] font-bold shadow-xl">주요 기능 버튼</button>
+              <div class="absolute -top-7 -right-4 bg-amber-400 text-slate-900 font-black text-[9px] px-2 py-0.5 rounded shadow">
+                여기를 누르세요!
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 20,
+        part: "3부: 모던 앱 피처 & 시스템 패턴",
+        ko: "앱 내 헤드업 알림 배너",
+        en: "In-App Notification Banner",
+        summary: "카카오톡이나 푸시 알림처럼 화면 최상단에서 캡슐 형태로 슬며시 내려와 3초간 머물다 사라지는 알림",
+        desc: "새로운 메시지가 오거나 친구가 내 글에 댓글을 달았을 때 화면 상단에서 스마트하게 슬라이드 다운됩니다. 터치하면 해당 채팅방으로 이동하고, 위로 쓸어올리면 즉시 치워집니다.",
+        elements: ["상단 슬라이드 다운/업", "알림 아이콘 + 미리보기", "탭 이동 링크", "3초 자동 사라짐"],
+        tip: "모바일 노치(Dynamic Island) 아래로 살짝 여유를 두고 내려오게 해야 상태표시줄과 겹치지 않습니다.",
+        prompt: '"새 알림 도착 시 화면 상단에서 캡슐 모양으로 스르륵 내려왔다 3초 뒤 올라가는 인앱 알림 배너(In-App Notification)를 만들어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-start justify-center pt-2 relative overflow-hidden">
+            <div class="w-48 bg-white border border-line rounded-full px-3 py-1.5 flex items-center gap-2 shadow-lg text-[10px]">
+              <div class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[9px]">💬</div>
+              <span class="font-bold text-text-main truncate">새 메시지가 도착했습니다</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 21,
+        part: "3부: 모던 앱 피처 & 시스템 패턴",
+        ko: "실시간 상담 플로팅 버블",
+        en: "Live Chat / Floating Widget Bubble",
+        summary: "화면 우측 하단에 항상 머무는 동그란 상담원 아이콘으로, 클릭 시 작은 채팅창 팝오버가 열리는 헬프데스크",
+        desc: "채널톡이나 인터콤의 대표 UI입니다. 방문자가 언제든 문의를 남길 수 있도록 대기하며, 안 읽은 답변이 오면 빨간 숫자 뱃지와 함께 말풍선 미리보기가 톡 튀어나옵니다.",
+        elements: ["우측 하단 부유 원형 버튼", "미니 채팅창 팝오버 모핑", "안 읽은 메시지 뱃지", "오픈/클로즈 애니메이션"],
+        tip: "모바일에서 채팅창이 열렸을 때는 가상 키보드가 올라올 때 채팅 입력창이 가려지지 않도록 뷰포트 높이 리사이즈를 처리하세요.",
+        prompt: '"화면 우측 하단에 상담원 아이콘이 있는 실시간 챗 버블(Live Chat Widget)을 만들고 누르면 미니 채팅창이 열리게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-end justify-end p-3 relative overflow-hidden">
+            <div class="relative">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-accent to-primary text-white flex items-center justify-center shadow-lg">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center">1</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 22,
+        part: "3부: 모던 앱 피처 & 시스템 패턴",
+        ko: "생체인증 / Face ID 모달",
+        en: "Biometric / FaceID Prompt Mock",
+        summary: "결제나 비밀번호 찾기 시 아이폰 Face ID처럼 얼굴 스캔 애니메이션과 함께 체크 완료되는 모바일 보안 UX",
+        desc: "간편 결제나 보안이 중요한 앱에서 신뢰도를 300% 높여주는 모션입니다. 파란색 스캔 라인이 위아래로 슥 지나간 후 경쾌한 햅틱과 함께 초록색 체크 모양으로 모핑되며 결제가 완료됩니다.",
+        elements: ["얼굴/지문 실루엣 아이콘", "스캔 빔 루프 애니메이션", "성공 체크 모핑 트랜지션", "간편결제 신뢰도 향상"],
+        tip: "WebAuthn API를 사용하면 실제 스마트폰의 지문/Face ID 센서와 연동할 수 있습니다.",
+        prompt: '"결제 버튼 클릭 시 아이폰 Face ID처럼 스캔 후 초록색 체크로 완료되는 생체인증 팝업(Biometric Prompt)을 시각화해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <div class="w-8 h-8 rounded-xl border-2 border-primary border-dashed flex items-center justify-center text-primary mb-1">
+              <i data-lucide="scan-face" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[9px] font-bold text-primary">Face ID 인증 완료</span>
+          </div>
+        `
+      },
+      {
+        id: 23,
+        part: "3부: 모던 앱 피처 & 시스템 패턴",
+        ko: "앱 뱃지 카운터",
+        en: "App Badge Notification Dot",
+        summary: "아이콘이나 프로필 우측 상단에 붙어 새로운 알림이나 읽지 않은 메시지 개수(N, 99+)를 알리는 빨간 점",
+        desc: "방문자의 클릭을 유도하는 가장 강력한 시각 장치입니다. 단순한 빨간 점(Dot) 형태부터 '99+' 숫자 뱃지까지 지원하며, 새로운 알림이 인입될 때 살짝 쿵 하고 튀어나오는(Scale Pop) 모션을 적용합니다.",
+        elements: ["우측 상단 절대 위치(Absolute)", "빨간색 고대비 배경", "99+ 초과 표기 처리", "신규 인입 시 바운스"],
+        tip: "카운트가 0일 때는 완전히 사라지게(display: none) 처리하여 유저에게 불필요한 인지 피로를 주지 마세요.",
+        prompt: '"알림 아이콘 우측 상단에 안 읽은 개수를 표시하고 새 알림이 오면 통통 튀는 알림 뱃지(Badge Indicator)를 달아줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="relative">
+              <div class="w-10 h-10 rounded-2xl bg-white border border-line flex items-center justify-center shadow-sm">
+                <i data-lucide="bell" class="w-5 h-5 text-text-sub"></i>
+              </div>
+              <span class="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-rose-500 text-white font-mono font-black text-[9px] shadow-sm">9+</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 24,
+        part: "3부: 모던 앱 피처 & 시스템 패턴",
+        ko: "스켈레톤-콘텐츠 크로스페이드",
+        en: "Skeleton to Content Crossfade",
+        summary: "데이터가 도착했을 때 회색 뼈대가 팍 튀지 않고 실제 콘텐츠와 부드럽게 0.3초간 녹아들며 교체되는 모션",
+        desc: "스켈레톤 로딩에서 실제 데이터로 바뀔 때 화면이 '깜빡!' 튀면 저급해 보입니다. 회색 스켈레톤의 투명도가 0으로 서서히 사라지고 실제 카드가 페이드인되며 자연스럽게 녹아드는 크로스페이드(Crossfade)를 적용합니다.",
+        elements: ["이중 레이어 오버랩", "스켈레톤 Fade Out", "콘텐츠 Fade In", "깜빡임 제로 부드러운 전환"],
+        tip: "이미지가 늦게 로딩될 때는 img 태그의 onLoad 이벤트를 받아 이미지가 완전히 다운된 순간에 크로스페이드를 거세요.",
+        prompt: '"데이터 로딩이 끝나면 스켈레톤이 깜빡이지 않고 0.3초 동안 부드럽게 실제 데이터로 녹아드는 크로스페이드(Crossfade)를 적용해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl border border-line flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-44 bg-white border border-line rounded-lg p-2 shadow-sm flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center text-xs font-bold">AI</div>
+              <div>
+                <span class="text-[10px] font-bold text-text-main block">실제 콘텐츠 로드 완료</span>
+                <span class="text-[9px] text-emerald-600 font-bold">✓ Smooth Crossfade</span>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function renderCards() {
+      const container = document.getElementById('cardSectionsContainer');
+      const parts = [
+        { name: "1부: 모바일 내비게이션 & 시트 (8가지)", range: [1, 8], color: "text-primary", bg: "bg-primary-soft", border: "border-primary/20", icon: "compass" },
+        { name: "2부: 터치 & 제스처 인터랙션 (8가지)", range: [9, 16], color: "text-accent", bg: "bg-accent-soft", border: "border-accent/20", icon: "hand" },
+        { name: "3부: 모던 앱 피처 & 시스템 패턴 (8가지)", range: [17, 24], color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200", icon: "sparkles" }
+      ];
+
+      let html = "";
+      parts.forEach(part => {
+        const termsInPart = mobileTerms.filter(t => t.id >= part.range[0] && t.id <= part.range[1]);
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="p-1.5 rounded-xl ${part.bg} ${part.color} border ${part.border}">
+                <i data-lucide="${part.icon}" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-lg font-black text-text-main">${part.name}</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${termsInPart.map(term => `
+                <div class="term-card bg-white border border-line rounded-2xl p-4 shadow-card hover:shadow-card-hover hover:border-primary/40 cursor-pointer space-y-3 relative group" id="term-card-${term.id}" onclick="selectTerm(${term.id})">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1">
+                      <span class="w-5 h-5 rounded-md bg-surface-soft border border-line flex items-center justify-center text-[10px] font-black text-text-main">${term.id}</span>
+                      #${term.id}
+                    </span>
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${part.bg} ${part.color}">
+                      상세보기
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-black text-text-main group-hover:text-primary transition-colors flex items-center justify-between">
+                      ${term.ko}
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-text-sub opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </h4>
+                    <p class="text-[11px] font-mono text-text-sub truncate">${term.en}</p>
+                  </div>
+                  ${term.animHtml}
+                  <p class="text-xs text-text-body line-clamp-2 leading-relaxed">
+                    ${term.summary}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      });
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    let currentSelectedId = 1;
+    function selectTerm(id, shouldScroll = false) {
+      const term = mobileTerms.find(t => t.id === id);
+      if (!term) return;
+
+      currentSelectedId = id;
+      document.getElementById('detailBadgeCat').textContent = term.part;
+      document.getElementById('detailIdBadge').innerHTML = `<i class="w-3.5 h-3.5 text-primary" data-lucide="smartphone"></i> 항목 #${term.id}`;
+      document.getElementById('detailTitleKo').textContent = term.ko;
+      document.getElementById('detailTitleEn').textContent = `(${term.en})`;
+      document.getElementById('detailSummary').textContent = term.summary;
+      document.getElementById('detailDescription').textContent = term.desc;
+      document.getElementById('detailTipText').textContent = term.tip;
+      document.getElementById('detailPromptBox').textContent = term.prompt;
+
+      const chipsContainer = document.getElementById('detailElementsContainer');
+      chipsContainer.innerHTML = term.elements.map(el => `
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-surface-soft border border-line text-text-main">
+          ${el}
+        </span>
+      `).join('');
+
+      document.getElementById('termSelectDropdown').value = id.toString();
+      document.querySelectorAll('.term-card').forEach(c => c.classList.remove('card-highlight-active'));
+      const activeCard = document.getElementById(`term-card-${id}`);
+      if (activeCard) {
+        activeCard.classList.add('card-highlight-active');
+        if (shouldScroll) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function onSelectTermFromDropdown(val) {
+      if (!val) return;
+      selectTerm(parseInt(val), true);
+    }
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      mobileTerms.forEach(term => {
+        const card = document.getElementById(`term-card-${term.id}`);
+        if (!card) return;
+        const match = term.ko.toLowerCase().includes(q) || 
+                      term.en.toLowerCase().includes(q) || 
+                      term.summary.toLowerCase().includes(q) ||
+                      term.desc.toLowerCase().includes(q);
+        if (match || !q) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    let isBriefingExpanded = true;
+    function toggleBriefingHeight() {
+      const area = document.getElementById('briefingExpandableArea');
+      const text = document.getElementById('toggleBriefingText');
+      const icon = document.getElementById('toggleBriefingIcon');
+
+      isBriefingExpanded = !isBriefingExpanded;
+      if (isBriefingExpanded) {
+        area.classList.remove('hidden');
+        text.textContent = '간략히 보기';
+        icon.classList.remove('rotate-180');
+      } else {
+        area.classList.add('hidden');
+        text.textContent = '자세히 보기';
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    function copyCurrentPrompt() {
+      const promptText = document.getElementById('detailPromptBox').textContent.trim();
+      navigator.clipboard.writeText(promptText).then(() => {
+        const btn = document.getElementById('btnCopyPrompt');
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i class="w-3 h-3 text-emerald-600" data-lucide="check"></i> 복사 완료!`;
+        btn.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+          lucide.createIcons();
+        }, 2000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      selectTerm(1);
+    });
+  </script>
+</body>
+</html>

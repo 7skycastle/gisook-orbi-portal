@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 멀티 AI 에이전트 오케스트레이션 프레임워크 TOP 15 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ECFEFF',
+              500: '#06B6D4',
+              600: '#0891B2',
+              700: '#0E7490'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#071318] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#071318]/85 backdrop-blur-xl border-b border-cyan-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-600 to-teal-500 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-cyan-500/25">
+          28
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">멀티 AI 에이전트 오케스트레이션 15선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block mr-1 animate-ping"></span>Live DAG Routing
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">LangGraph, AutoGen Studio, CrewAI, Swarm 복합 에이전트 협업 토폴로지</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Multi-Agent DAG Visualizer -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#0C2028] to-[#071318] rounded-3xl p-6 border border-cyan-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-cyan-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> 실시간 에이전트 라우팅 토폴로지
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">기획자 ➔ 연구원 ➔ 코더 ➔ 검증자 협업 파이프라인 시뮬레이터</h2>
+          <p class="text-xs text-slate-400 mt-1">상태 머신(State Machine) 그래프를 따라 토큰과 메시지가 노드 간 이동하는 60fps 시각 물리 엔진입니다.</p>
+        </div>
+
+        <button onclick="dispatchAgentWorkflow()" class="px-4 py-2 bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white rounded-xl font-bold shadow-md transition active:scale-95 flex items-center gap-1.5 text-xs">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span>새 작업 오케스트레이션 실행</span>
+        </button>
+      </div>
+
+      <!-- Canvas DAG -->
+      <div class="relative h-64 sm:h-72 rounded-2xl bg-black border border-cyan-950/60 overflow-hidden mt-4">
+        <canvas id="dagCanvas" class="w-full h-full block"></canvas>
+        <div class="absolute bottom-3 left-3 bg-black/70 px-3 py-1 rounded-lg border border-cyan-800/40 text-[11px] font-mono text-cyan-300">
+          WORKFLOW STATUS: <span id="wfStatus" class="font-bold text-emerald-400">PLANNING PHASE [IDLE]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 Orchestration Frameworks Grid -->
+    <div id="orchGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const ORCH_FRAMEWORKS = [
+      { name: "LangGraph (LangChain)", type: "Graph State Machine", star: "12.8k", rating: 4.9, tags: ["Cyclic Graph", "Human-in-the-Loop", "Persistence"], desc: "순환 그래프와 상태 지속성을 지원하여 가장 신뢰도 높은 프로덕션 에이전트 구축" },
+      { name: "AutoGen Studio (Microsoft)", type: "Multi-Agent Conversation", star: "34.2k", rating: 4.8, tags: ["GUI Builder", "Code Execution", "Docker"], desc: "대화형 멀티 에이전트 구조와 노코드 웹 UI를 결합한 마이크로소프트 대표 프레임워크" },
+      { name: "CrewAI", type: "Role-Playing Agent", star: "23.5k", rating: 4.9, tags: ["Role Delegation", "Task Process", "Fast Setup"], desc: "기획자, 카피라이터, 개발자 등 직무 역할을 부여해 직관적으로 팀을 구성" },
+      { name: "OpenAI Swarm", type: "Lightweight Multi-Agent", star: "15.0k", rating: 4.8, tags: ["Handoffs", "Educational", "Minimal"], desc: "컨텍스트와 함수 호출만으로 에이전트 간 핸드오프를 구현하는 초경량 표준" },
+      { name: "MetaGPT", type: "Virtual Software Company", star: "46.1k", rating: 4.8, tags: ["SOP Driven", "PRD to Code", "Architecture"], desc: "소프트웨어 회사의 표준 작업 지침서(SOP)를 모방해 기획서부터 배포까지 자동 완결" },
+      { name: "LlamaIndex Workflows", type: "Event-Driven", star: "37.0k", rating: 4.8, tags: ["Event Bus", "RAG Deep", "Async"], desc: "이벤트 기반 비동기 아키텍처로 복잡한 데이터 검색 및 합성 워크플로우 제어" },
+      { name: "Dify.ai", type: "Visual Orchestration", star: "52.0k", rating: 4.9, tags: ["Low-Code", "LLMOps", "Full Stack"], desc: "드래그 앤 드롭 비주얼 캔버스로 엔터프라이즈 AI 워크플로우를 즉시 API화" },
+      { name: "Flowise AI", type: "Drag & Drop Graph", star: "31.5k", rating: 4.7, tags: ["LangChain GUI", "Node-Based", "Self-Hosted"], desc: "노드 기반 비주얼 인터페이스로 멀티 에이전트 파이프라인을 빠르게 프로토타이핑" },
+      { name: "Semantic Kernel (Microsoft)", type: "Enterprise SDK", star: "22.0k", rating: 4.7, tags: ["C# / Python", "Copilot Core", "Plugins"], desc: "마이크로소프트 코파일럿(Copilot)의 기반이 되는 엔터프라이즈 SDK" },
+      { name: "Agency Swarm", type: "Reliable Hierarchy", star: "2.8k", rating: 4.6, tags: ["CEO Agent", "Department", "OpenAI Assistant"], desc: "CEO 에이전트가 하위 부서 에이전트들에게 권한을 위임하고 통제하는 위계형 구조" },
+      { name: "Camel AI", type: "Communicative Agents", star: "6.1k", rating: 4.6, tags: ["Role-Playing", "Game Theory", "Research"], desc: "자율 협력 에이전트 간 롤플레잉 연구를 개척한 초기 학술 프레임워크" },
+      { name: "ControlFlow (Prefect)", type: "Task-Centric AI", star: "1.9k", rating: 4.7, tags: ["Structured Flow", "Validation", "Data Pipelines"], desc: "데이터 파이프라인 전문 기업 Prefect가 개발한 신뢰성 중심의 작업 제어 프레임워크" },
+      { name: "Haystack (Deepset)", type: "Component Pipeline", star: "16.8k", rating: 4.8, tags: ["Search & RAG", "Custom Nodes", "Production"], desc: "모듈형 컴포넌트 결합 방식으로 대규모 시맨틱 검색 에이전트를 안정적으로 서빙" },
+      { name: "Pydantic AI", type: "Schema First Agent", star: "6.5k", rating: 4.9, tags: ["FastAPI Style", "Type Safe", "Production"], desc: "파이썬 Pydantic 팀이 공식 출시한 타입 안전(Type-safe) 고성능 에이전트 프레임워크" },
+      { name: "Auto-Agent (Google / Antigravity)", type: "Hierarchical Swarm", star: "Internal SOTA", rating: 4.9, tags: ["Subagent Spawn", "Dynamic Workflows", "Pair Programming"], desc: "상황에 따라 자식 서브에이전트를 동적으로 생성하고 소멸시키는 지능형 오케스트레이션" }
+    ];
+
+    document.getElementById('orchGrid').innerHTML = ORCH_FRAMEWORKS.map((f, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-cyan-950/60 hover:border-cyan-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-cyan-400 bg-cyan-950/60 px-2.5 py-0.5 rounded-lg border border-cyan-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-amber-400">★ ${f.star}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition">${f.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${f.desc}</p>
+        </div>
+        <div>
+          <div class="py-2 border-y border-cyan-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <span class="text-slate-500 block text-[9px]">아키텍처 패턴</span>${f.type}
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${f.tags.map(t => `<span class="text-[10px] bg-cyan-950/60 text-cyan-300 px-2 py-0.5 rounded border border-cyan-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // ================= 60FPS DAG Canvas =================
+    (function initDAG() {
+      const canvas = document.getElementById('dagCanvas');
+      const ctx = canvas.getContext('2d');
+      let tokenPos = 0;
+      let activePhase = 0;
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+        canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const nodes = [
+        { name: "Planner", role: "요구사항 분석", x: 0.15, y: 0.5 },
+        { name: "Researcher", role: "지식베이스 검색", x: 0.40, y: 0.3 },
+        { name: "Coder", role: "코드 작성", x: 0.65, y: 0.7 },
+        { name: "Verifier", role: "테스트 검증", x: 0.88, y: 0.5 }
+      ];
+
+      window.dispatchAgentWorkflow = function() {
+        activePhase = (activePhase + 1) % 4;
+        const statusEl = document.getElementById('wfStatus');
+        const phases = [
+          "PLANNING PHASE [Planner ➔ Researcher]",
+          "RESEARCH PHASE [Researcher ➔ Coder]",
+          "CODING PHASE [Coder ➔ Verifier]",
+          "VERIFICATION COMPLETE ✓ [Ready for Deploy]"
+        ];
+        statusEl.textContent = phases[activePhase];
+      };
+
+      function render() {
+        requestAnimationFrame(render);
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        tokenPos += 0.015;
+
+        // Draw Connecting Edges
+        ctx.strokeStyle = 'rgba(6, 182, 212, 0.3)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+
+        for (let i = 0; i < nodes.length - 1; i++) {
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x * w, nodes[i].y * h);
+          ctx.lineTo(nodes[i+1].x * w, nodes[i+1].y * h);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Animated Traveling Token
+        const seg = Math.floor(tokenPos) % (nodes.length - 1);
+        const t = tokenPos % 1;
+        const start = nodes[seg];
+        const end = nodes[seg + 1];
+        const tx = (start.x + (end.x - start.x) * t) * w;
+        const ty = (start.y + (end.y - start.y) * t) * h;
+
+        ctx.fillStyle = '#22d3ee';
+        ctx.shadowColor = '#06b6d4';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Draw Nodes
+        nodes.forEach((n, idx) => {
+          const nx = n.x * w;
+          const ny = n.y * h;
+
+          ctx.fillStyle = (idx === activePhase) ? '#0891b2' : '#0f172a';
+          ctx.strokeStyle = (idx === activePhase) ? '#22d3ee' : '#334155';
+          ctx.lineWidth = 2;
+
+          ctx.beginPath();
+          ctx.roundRect(nx - 50, ny - 24, 100, 48, [12]);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(n.name, nx, ny - 3);
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '10px sans-serif';
+          ctx.fillText(n.role, nx, ny + 13);
+        });
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "b2f3761e-53a5-4b51-a203-825d4ed74192",
+  "revision": 1,
+  "name": "일산랩스어학원",
+  "updatedAt": "2026-10-20T10:25:21.928881Z",
+  "academy": {
+    "name": "일산랩스어학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "영어회화,오픽,토플,아이엘츠,토스,SAT,제2외국어 등 1:1 맞춤 어학 강의",
+    "phone": "031-901-8152",
+    "url": "http://www.labs-academy.com/",
+    "address": "경기 고양시 일산동구 마두동 804 장항빌딩 8층 803호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#112453",
+      "border": "#eaeaea"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "1793ad07-001b-4b89-a2e6-4c3d718e3c9b",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "4b984b95-3af2-4ae7-ac32-c41a01b8cf7e",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "일산랩스어학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-901-8152",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2b224355-a747-4c5e-9877-00b2080a6218",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "메인 비주얼",
+            "body": "01.전담강사의1:1 밀착 강의02.맞춤커리큘럼03.원하는 시간에듣는 강의04.과목별전문 강사진05.담당 매니저의학습관리\n01.전담강사의1:1 밀착 강의\n전담강사의1:1 밀착 강의\n02.맞춤커리큘럼\n맞춤커리큘럼",
+            "button": "입학 상담 신청",
+            "link": "031-901-8152",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "83c1099a-537b-4071-a142-c1f4f93a00d8",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "일산랩스어학원 교육 철학 및 시스템",
+            "body": "부족한 기초 실력 · 아무리 해도 늘지 않는 외국어 · 단기간에 필요한 어학 점수\n더이상 걱정하지 마세요.여러분의 고민, LABS가 책임집니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d2697e7d-2f2a-4154-b368-9add115bc84a",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "PROGRAMS\n제 2외국어\n유학/미국대학입시\n1:1 영어회화기초부터 고급까지영어회화학습의목적 · 목표 · 관심사 등을 고려한맞춤 회화수업Learn more\n1:1 영어회화",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "09d5629b-1d17-4067-9da7-d31b79b7ad41",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d7f74d88-1320-4c15-a673-5939089ba824",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "aa5a46d5-2890-4048-a391-aa11cb38a9ee",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-901-8152\n위치: 경기 고양시 일산동구 마두동 804 장항빌딩 8층 803호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-901-8152",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f6ac2b66-1deb-4450-b174-9056970465db",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 일산랩스어학원. All rights reserved.",
+            "body": "주소: 경기 고양시 일산동구 마두동 804 장항빌딩 8층 803호 | 대표번호: 031-901-8152",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

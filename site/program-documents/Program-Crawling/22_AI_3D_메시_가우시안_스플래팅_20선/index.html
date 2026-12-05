@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 AI 3D 메시 & 가우시안 스플래팅(3DGS) TOP 20 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F5FF',
+              100: '#E0EBFF',
+              500: '#3267FF',
+              600: '#2554DB',
+              700: '#1D44B8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#0B0F19] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#0B0F19]/85 backdrop-blur-xl border-b border-slate-800 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-cyan-500/20">
+          22
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">글로벌 AI 3D 메시 & 가우시안 스플래팅 20선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block mr-1 animate-ping"></span>3DGS WebGL Live
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Tripo, Rodin, Meshy, Luma Genie 텍스트·이미지 to 3D 토폴로지 전수 분석</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-700 hover:border-slate-600 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS WebGL 3DGS & Mesh Viewport Simulator -->
+    <div class="bg-gradient-to-br from-slate-900 via-[#10172A] to-[#0A101D] rounded-3xl p-6 border border-cyan-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> 60FPS 실시간 3DGS 뷰포트
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">가우시안 스플랫 파티클 & 쿼드 리토폴로지 렌더러</h2>
+          <p class="text-xs text-slate-400 mt-1">포인트 클라우드에서 서피스 메시로 이어지는 뉴럴 렌더링 파이프라인을 실시간으로 조작하세요.</p>
+        </div>
+
+        <!-- 3D Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="set3DMode('splat')" id="btn_splat" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow transition">
+            ✨ Gaussian Splat (15k)
+          </button>
+          <button onclick="set3DMode('wireframe')" id="btn_wireframe" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+            🕸️ Quad Wireframe
+          </button>
+          <button onclick="set3DMode('shaded')" id="btn_shaded" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+            🎨 PBR Shaded Mesh
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Viewport Frame -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-4">
+        <div class="lg:col-span-3 relative h-72 sm:h-96 rounded-2xl overflow-hidden bg-black border border-slate-800 flex items-center justify-center">
+          <div id="threeContainer" class="w-full h-full"></div>
+          
+          <!-- Viewport HUD Overlay -->
+          <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-700/80 text-[11px] font-mono text-cyan-300 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="hudStats">POLYCOUNT: 28,400 QUADS | VRAM: 1.2 GB</span>
+          </div>
+
+          <div class="absolute bottom-3 right-3 text-[10px] text-slate-400 bg-black/60 px-2.5 py-1 rounded-lg font-mono">
+            DRAG TO ROTATE 3D • SCROLL TO ZOOM
+          </div>
+        </div>
+
+        <!-- Spec & Export Panel -->
+        <div class="bg-slate-950/70 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between text-xs space-y-4">
+          <div>
+            <div class="text-[11px] font-bold text-cyan-400 uppercase tracking-wider mb-2">실시간 토폴로지 분석</div>
+            <div class="space-y-2.5">
+              <div class="flex justify-between py-1 border-b border-slate-800">
+                <span class="text-slate-400">생성 속도 (T2-3D):</span>
+                <span class="font-bold text-emerald-400 font-mono">12.4s (Tripo 2.0)</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-800">
+                <span class="text-slate-400">익스포트 포맷:</span>
+                <span class="font-bold text-cyan-300 font-mono">GLB, FBX, OBJ, PLY</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-800">
+                <span class="text-slate-400">텍스처 해상도:</span>
+                <span class="font-bold text-slate-200 font-mono">4K PBR (Normal, Rough)</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-800">
+                <span class="text-slate-400">오토 리깅(Rigging):</span>
+                <span class="font-bold text-indigo-400">휴머노이드 본(Bone) 탑재</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="simulateExport()" class="w-full py-2.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl font-bold shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>3D 파일 익스포트 테스트 (.GLB)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
+      <div class="relative flex-1 max-w-md">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input type="text" id="toolSearch" oninput="filterTools()" placeholder="모델명, 핵심 기술, 포맷 검색..." class="w-full pl-10 pr-4 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="setFilter('all')" class="tool-tab active px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white">전체 20선</button>
+        <button onclick="setFilter('text')" class="tool-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Text-to-3D</button>
+        <button onclick="setFilter('image')" class="tool-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Image-to-3D</button>
+        <button onclick="setFilter('gaussian')" class="tool-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">3D Gaussian</button>
+      </div>
+    </div>
+
+    <!-- 20 Tools Grid -->
+    <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Injected via JS -->
+    </div>
+  </main>
+
+  <script>
+    const TOOLS_DATA = [
+      { name: "Tripo 2.0 (Tripo AI)", type: "text", speed: "8초", poly: "50,000", pbr: "8K PBR", rating: 4.9, tags: ["Text/Image", "Auto-Rig", "GLB"], desc: "현존 가장 빠른 3D 생성 속도와 자동 본(Bone) 리깅, 쿼드 토폴로지 지원" },
+      { name: "Rodin Gen-1 (Deemos)", type: "image", speed: "45초", poly: "120,000", pbr: "4K High-Res", rating: 4.9, tags: ["Hyper-Detail", "Game Ready", "FBX"], desc: "AAA급 게임 에셋 수준의 복잡한 기계 및 캐릭터 표면 디테일 복원" },
+      { name: "Meshy-4 (Meshy AI)", type: "text", speed: "60초", poly: "40,000", pbr: "4K Color", rating: 4.8, tags: ["Voxel+Mesh", "Animation", "USDZ"], desc: "애니메이션 모션 프리셋과 실시간 웹 텍스처 페인팅 에디터 탑재" },
+      { name: "Luma Genie & Interactive 3DGS", type: "gaussian", speed: "15초", poly: "Point Splat", pbr: "Volumetric", rating: 4.9, tags: ["Gaussian Splat", "Realtime Web", "PLY"], desc: "가우시안 스플래팅 실시간 모바일 뷰어 및 포토리얼 반사광 렌더링" },
+      { name: "CSM (Common Sense Machines)", type: "image", speed: "90초", poly: "80,000", pbr: "4K PBR", rating: 4.7, tags: ["Industrial", "CAD Match", "STEP"], desc: "단일 사진으로부터 왜곡 없는 3차원 산업 부품 및 가구 치수 복원" },
+      { name: "InstantMesh (Tencent OpenSource)", type: "image", speed: "10초", poly: "35,000", pbr: "Diffuse", rating: 4.8, tags: ["Open Source", "Local GPU", "PyTorch"], desc: "다각도 뷰 확산 모델 기반 초고속 오픈소스 피규어 3D 복원 엔진" },
+      { name: "Vfusion3D (Meta AI)", type: "text", speed: "30초", poly: "60,000", pbr: "Albedo/Norm", rating: 4.6, tags: ["Video-to-3D", "Multi-view", "GLTF"], desc: "비디오 클립으로부터 360도 회전 3D 모델을 유추 합성하는 비전 파이프라인" },
+      { name: "Hunyuan3D-1.0 (Tencent)", type: "text", speed: "25초", poly: "70,000", pbr: "PBR Complete", rating: 4.8, tags: ["SOTA Geometry", "Dual Stage", "OBJ"], desc: "고해상도 형상 생성과 디테일 텍스처 복원을 분리한 2단계 생성 모델" },
+      { name: "SV3D (Stability AI)", type: "image", speed: "40초", poly: "45,000", pbr: "Photoreal", rating: 4.7, tags: ["Stable Diffusion", "Novel View", "Orbital"], desc: "단일 이미지 기반 21개 궤도 카메라 앵글 일관성 보장 3D 생성기" },
+      { name: "Spline AI 3D", type: "text", speed: "15초", poly: "Adaptive", pbr: "Vector Material", rating: 4.8, tags: ["Web Interactive", "Physics", "Embed"], desc: "웹사이트 임베드용 인터랙티브 3D 씬과 마우스 반응형 물리 애니메이션" },
+      { name: "Masterpiece Studio", type: "text", speed: "120초", poly: "Clean Quad", pbr: "Substance Style", rating: 4.6, tags: ["VR Ready", "Full Pipeline", "FBX"], desc: "VR 헤드셋 및 3D 프린팅을 위한 에러 프리 매니폴드 지오메트리 보장" },
+      { name: "Kaedim 3D", type: "image", speed: "10분", poly: "Artisan Poly", pbr: "Custom Spec", rating: 4.7, tags: ["Human-in-the-Loop", "Production", "Game Studios"], desc: "AI 초안 생성 후 전문 3D 아티스트의 쿼드 토폴로지 검수가 결합된 엔터프라이즈 솔루션" },
+      { name: "3DFY.ai", type: "text", speed: "35초", poly: "30,000", pbr: "Curated UV", rating: 4.5, tags: ["Prompt Presets", "E-commerce", "AR View"], desc: "쇼핑몰 상품 3D AR 미리보기에 최적화된 저용량 웹 GLTF 자동 생성" },
+      { name: "Kiri Engine (3D Scanner & AI)", type: "image", speed: "5분", poly: "Gaussian+Mesh", pbr: "Photogrammetry", rating: 4.8, tags: ["LiDAR", "Mobile Scan", "3DGS"], desc: "스마트폰 카메라 사진 20장으로 실물 사물을 가우시안 스플랫으로 완벽 복제" },
+      { name: "NeRFStudio (Open Source)", type: "gaussian", speed: "10분", poly: "Neural Field", pbr: "Ray Marching", rating: 4.9, tags: ["Python", "Splatfacto", "Research"], desc: "학계 및 프로덕션에서 가장 널리 쓰이는 표준 가우시안 스플래팅 프레임워크" },
+      { name: "Sloyd AI", type: "text", speed: "5초", poly: "Procedural", pbr: "Stylized", rating: 4.6, tags: ["Game SDK", "Low-Poly", "Instant"], desc: "게임 개발용 프롬프트 기반 로우폴리 배경 사물 즉시 절차적 생성" },
+      { name: "Alpha3D", type: "image", speed: "50초", poly: "40,000", pbr: "Footwear/Apparel", rating: 4.5, tags: ["Digital Fashion", "Shoes", "Metaverse"], desc: "신발, 패션 액세서리 전용 3D 스캔 복원 및 메타버스 아바타 착용 규격" },
+      { name: "Point-E & Shap-E (OpenAI)", type: "text", speed: "12초", poly: "Point Cloud", pbr: "Color Point", rating: 4.4, tags: ["Foundational", "Lightweight", "OpenAI"], desc: "OpenAI가 공개한 초경량 포인트 클라우드 및 암시적 함수 기반 3D 생성기" },
+      { name: "GauStudio", type: "gaussian", speed: "3분", poly: "Million Splats", pbr: "Spherical Harmonics", rating: 4.7, tags: ["Large Scale", "City Splat", "Outdoor"], desc: "드론 항공 촬영 데이터를 기반으로 한 대규모 야외 도시 가우시안 스플래팅" },
+      { name: "Luma Flythroughs", type: "gaussian", speed: "2분", poly: "Cinematic Path", pbr: "Volumetric Video", rating: 4.9, tags: ["Camera Path", "VFX Fly", "iOS"], desc: "공간 스캔 후 드라마틱한 FPV 드론 시네마틱 카메라 비행 영상 자동 렌더링" }
+    ];
+
+    function renderTools(list) {
+      const grid = document.getElementById('toolsGrid');
+      grid.innerHTML = list.map((t, idx) => `
+        <div class="bg-slate-900/80 rounded-2xl p-5 border border-slate-800 hover:border-cyan-500/50 transition-all flex flex-col justify-between group shadow-sm hover:shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-cyan-400 bg-cyan-950/60 px-2.5 py-0.5 rounded-lg border border-cyan-800/40">#${String(idx+1).padStart(2,'0')}</span>
+              <span class="text-xs font-bold text-amber-400 flex items-center gap-1">★ ${t.rating}</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">${t.name}</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-3 leading-relaxed">${t.desc}</p>
+          </div>
+          <div>
+            <div class="grid grid-cols-3 gap-2 py-2.5 border-y border-slate-800 text-[11px] font-mono text-slate-300 mb-3">
+              <div><span class="text-slate-500 block text-[9px]">속도</span>${t.speed}</div>
+              <div><span class="text-slate-500 block text-[9px]">폴리곤</span>${t.poly}</div>
+              <div><span class="text-slate-500 block text-[9px]">텍스처</span>${t.pbr}</div>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${t.tags.map(tag => `<span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderTools(TOOLS_DATA);
+
+    function filterTools() {
+      const q = document.getElementById('toolSearch').value.toLowerCase();
+      const filtered = TOOLS_DATA.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.tags.some(x => x.toLowerCase().includes(q)));
+      renderTools(filtered);
+    }
+
+    function setFilter(type) {
+      document.querySelectorAll('.tool-tab').forEach(b => b.className = 'tool-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white');
+      event.target.className = 'tool-tab active px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white';
+      if (type === 'all') renderTools(TOOLS_DATA);
+      else renderTools(TOOLS_DATA.filter(t => t.type === type));
+    }
+
+    function simulateExport() {
+      alert("✅ [GLB 익스포트 시뮬레이션]
+선택한 AI 3D 모델의 48,200 Quads 지오메트리 및 4K PBR 텍스처가 다운로드 준비되었습니다.");
+    }
+
+    // ================= Three.js 60FPS 3D Canvas =================
+    (function initThree() {
+      const container = document.getElementById('threeContainer');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.set(0, 2, 5);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.appendChild(renderer.domElement);
+
+      // Light
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+      const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.2);
+      dirLight.position.set(5, 10, 7);
+      scene.add(dirLight);
+
+      // 1. Shaded Torus Knot
+      const knotGeo = new THREE.TorusKnotGeometry(1.2, 0.35, 120, 24);
+      const knotMat = new THREE.MeshStandardMaterial({
+        color: 0x0284c7,
+        roughness: 0.2,
+        metalness: 0.8,
+        wireframe: false
+      });
+      const knotMesh = new THREE.Mesh(knotGeo, knotMat);
+      scene.add(knotMesh);
+
+      // 2. Wireframe Overlay
+      const wireMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.3 });
+      const wireMesh = new THREE.Mesh(knotGeo, wireMat);
+      wireMesh.visible = false;
+      scene.add(wireMesh);
+
+      // 3. Gaussian Splat Particles (Points)
+      const partCount = 15000;
+      const partGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(partCount * 3);
+      const colors = new Float32Array(partCount * 3);
+
+      for (let i = 0; i < partCount; i++) {
+        const u = Math.random() * Math.PI * 2;
+        const v = Math.random() * Math.PI * 2;
+        const r = 1.2 + Math.sin(u * 2) * 0.4 + (Math.random() - 0.5) * 0.2;
+        positions[i*3] = r * Math.cos(u) * Math.sin(v);
+        positions[i*3+1] = r * Math.sin(u) * Math.sin(v);
+        positions[i*3+2] = r * Math.cos(v);
+
+        colors[i*3] = 0.2 + Math.random() * 0.3;     // R
+        colors[i*3+1] = 0.7 + Math.random() * 0.3;   // G (cyan)
+        colors[i*3+2] = 0.9 + Math.random() * 0.1;   // B
+      }
+      partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      partGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const partMat = new THREE.PointsMaterial({ size: 0.035, vertexColors: true, transparent: true, opacity: 0.85 });
+      const splatCloud = new THREE.Points(partGeo, partMat);
+      scene.add(splatCloud);
+      knotMesh.visible = false; // default splat mode
+
+      window.set3DMode = function(mode) {
+        ['splat', 'wireframe', 'shaded'].forEach(m => {
+          const b = document.getElementById('btn_' + m);
+          if (b) b.className = (m === mode) ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow transition' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition';
+        });
+
+        if (mode === 'splat') {
+          splatCloud.visible = true;
+          knotMesh.visible = false;
+          wireMesh.visible = false;
+          document.getElementById('hudStats').textContent = 'GAUSSIAN PARTICLES: 15,000 SPLATS | VOLUMETRIC SPH';
+        } else if (mode === 'wireframe') {
+          splatCloud.visible = false;
+          knotMesh.visible = false;
+          wireMesh.visible = true;
+          wireMesh.material.opacity = 0.9;
+          document.getElementById('hudStats').textContent = 'TOPOLOGY: 28,400 QUAD FACES | ZERO NON-MANIFOLD';
+        } else {
+          splatCloud.visible = false;
+          knotMesh.visible = true;
+          wireMesh.visible = false;
+          document.getElementById('hudStats').textContent = 'PBR RENDER: ALBEDO + NORMAL + ROUGHNESS 4K';
+        }
+      };
+
+      // Drag Orbit Control
+      let isDragging = false;
+      let prevMouse = { x: 0, y: 0 };
+      container.addEventListener('mousedown', e => { isDragging = true; prevMouse = { x: e.clientX, y: e.clientY }; });
+      window.addEventListener('mouseup', () => isDragging = false);
+      window.addEventListener('mousemove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevMouse.x;
+        const dy = e.clientY - prevMouse.y;
+        knotMesh.rotation.y += dx * 0.01;
+        knotMesh.rotation.x += dy * 0.01;
+        wireMesh.rotation.y += dx * 0.01;
+        wireMesh.rotation.x += dy * 0.01;
+        splatCloud.rotation.y += dx * 0.01;
+        splatCloud.rotation.x += dy * 0.01;
+        prevMouse = { x: e.clientX, y: e.clientY };
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isDragging) {
+          knotMesh.rotation.y += 0.008;
+          wireMesh.rotation.y += 0.008;
+          splatCloud.rotation.y += 0.008;
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    })();
+  </script>
+</body>
+</html>

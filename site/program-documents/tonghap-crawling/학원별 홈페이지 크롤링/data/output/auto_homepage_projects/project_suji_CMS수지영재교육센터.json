@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "id": "99738b57-9667-4084-84bb-dc462acec969",
+  "revision": 1,
+  "name": "CMS 수지영재교육센터",
+  "updatedAt": "2026-10-20T10:25:21.946394Z",
+  "academy": {
+    "name": "CMS 수지영재교육센터",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "경기 용인시 수지 소재 수리 융합 사고력 초등 수학 학원 CMS 영재교육센터 수지영재교육센터, 상담전화 : 031-261-1288",
+    "phone": "031-261-1288",
+    "url": "https://www.creverse.com/mt/suji",
+    "address": "경기 용인시 수지구 풍덕천동 1082-10 성범빌딩 6층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "8ab337dd-a4af-435c-b633-a7425c619156",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "e6db5034-7c1a-4899-a53c-63da5dddeef2",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "CMS 수지영재교육센터",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-261-1288",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a4464b6f-daf8-46df-9acb-187a307bf0bc",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "CMS 수지영재교육센터",
+            "body": "경기 용인시 수지 소재 수리 융합 사고력 초등 수학 학원 CMS 영재교육센터 수지영재교육센터, 상담전화 : 031-261-1288",
+            "button": "입학 상담 신청",
+            "link": "031-261-1288",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3bcae692-755c-4e56-b230-73ebde543ca8",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "커리큘럼 소개",
+            "body": "CMS 융합 사고 프로그램\n자세히 보기",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a154369a-d48e-43d6-be29-c8e0f6baaf11",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "센터 스토리",
+            "body": "[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내2026.07.20\n[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내\n[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내\n2026.07.20\n[CMS사고력수학] 6월 1일(월) 여름학기 개강! 체험수업, 입학설명회 일정 안내2026.04.20",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "센터 스토리",
+                "body": "[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내2026.07.20\n[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내\n[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내\n2026.07.20\n[CMS사고력수학] 6월 1일(월) 여름학기 개강! 체험수업, 입학설명회 일정 안내2026.04.20"
+              },
+              {
+                "title": "CMS영재교육센터 소식",
+                "body": "[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내2026.07.20\n[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내\n[CMS사고력수학관] 8월 31일(월) 가을학기 개강! 체험수업, 입학설명회 일정 안내\n2026.07.20\n[CMS사고력수학] 6월 1일(월) 여름학기 개강! 체험수업, 입학설명회 일정 안내2026.04.20"
+              },
+              {
+                "title": "채널 크레버스",
+                "body": "채널 크레버스\nCMS영재교육센터\nCMS가 제안하는 개인 '맞춤형 로드맵' 마이 커리큘럼!\nCMS영재교육센터\n창의력 하나로 미국 가는법 | CMS영재교육센터"
+              },
+              {
+                "title": "채널 크레버스",
+                "body": "채널 크레버스\nCMS영재교육센터\nCMS가 제안하는 개인 '맞춤형 로드맵' 마이 커리큘럼!"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0d5aec08-6c27-42ae-8085-0b0cfac956e8",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "254c8666-2207-4c0c-9ec9-9ba0f32ab3a4",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3e017483-dfe0-4576-9980-e48981e93a9b",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 준비생",
+            "body": "전화 상담: 031-261-1288\n위치: 경기 용인시 수지구 풍덕천동 1082-10 성범빌딩 6층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-261-1288",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a010594e-b093-4b08-993f-fc6e43164267",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 CMS 수지영재교육센터. All rights reserved.",
+            "body": "주소: 경기 용인시 수지구 풍덕천동 1082-10 성범빌딩 6층 | 대표번호: 031-261-1288",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

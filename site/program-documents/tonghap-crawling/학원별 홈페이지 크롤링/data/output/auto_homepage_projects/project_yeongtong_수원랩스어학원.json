@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "3dfddf06-b9bf-41db-ae92-40e4308c519d",
+  "revision": 1,
+  "name": "수원랩스어학원",
+  "updatedAt": "2026-10-20T10:25:22.942024Z",
+  "academy": {
+    "name": "수원랩스어학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "영어회화,오픽,토플,아이엘츠,토스,SAT,제2외국어 등 1:1 맞춤 어학 강의",
+    "phone": "031-214-8131",
+    "url": "http://www.labs-academy.com",
+    "address": "경기 수원시 영통구 매탄동 371-1 3층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#112453",
+      "border": "#eaeaea"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "e214310a-77d0-4104-b1ea-1d211ab97114",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "00d242df-a7ec-427e-9696-ceec558b73d7",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "수원랩스어학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-214-8131",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9138bc6c-0dfe-4da6-bc52-4bc11660953d",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "메인 비주얼",
+            "body": "01.전담강사의1:1 밀착 강의02.맞춤커리큘럼03.원하는 시간에듣는 강의04.과목별전문 강사진05.담당 매니저의학습관리\n01.전담강사의1:1 밀착 강의\n전담강사의1:1 밀착 강의\n02.맞춤커리큘럼\n맞춤커리큘럼",
+            "button": "입학 상담 신청",
+            "link": "031-214-8131",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d4f2261d-d607-457c-a147-b5518b50554a",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "수원랩스어학원 교육 철학 및 시스템",
+            "body": "부족한 기초 실력 · 아무리 해도 늘지 않는 외국어 · 단기간에 필요한 어학 점수\n더이상 걱정하지 마세요.여러분의 고민, LABS가 책임집니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c424d4b2-3540-4c32-9d25-1c116b18dbcd",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "PROGRAMS\n제 2외국어\n유학/미국대학입시\n1:1 영어회화기초부터 고급까지영어회화학습의목적 · 목표 · 관심사 등을 고려한맞춤 회화수업Learn more\n1:1 영어회화",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "709f1d1a-dd24-481c-8148-6a9c1f48ea7f",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8550a8f7-5e5c-4598-a141-e3ea5aee28bc",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "121e4020-e076-48ef-9784-ce38c29580ef",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-214-8131\n위치: 경기 수원시 영통구 매탄동 371-1 3층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-214-8131",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3935ddd5-0069-43fe-812c-e9e3d694853e",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 수원랩스어학원. All rights reserved.",
+            "body": "주소: 경기 수원시 영통구 매탄동 371-1 3층 | 대표번호: 031-214-8131",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

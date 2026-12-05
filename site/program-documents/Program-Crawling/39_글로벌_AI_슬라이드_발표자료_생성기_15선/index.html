@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 AI 슬라이드 & 프레젠테이션 자동 생성기 TOP 15 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#110E09] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#110E09]/85 backdrop-blur-xl border-b border-amber-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-amber-500/25">
+          39
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">글로벌 AI 슬라이드 발표자료 생성기 15선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block mr-1 animate-ping"></span>Slide Shuffler 60FPS
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Gamma, Beautiful.ai, Tome, Pitch 텍스트-to-카드 덱 반응형 레이아웃 재배치</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Dynamic Deck Reshuffle Simulator -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#1F180F] to-[#110E09] rounded-3xl p-6 border border-amber-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-amber-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> 실시간 슬라이드 레이아웃 시뮬레이터
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">프롬프트 변경 시 3열 카드 ➔ 타임라인 ➔ 통계 그리드 즉각 변형 랩</h2>
+          <p class="text-xs text-slate-400 mt-1">Gamma App 특유의 고정된 PPT 비율(16:9)을 탈피한 유동적 문서형 덱 리사이징 모션입니다.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="setSlideLayout('cards')" id="lay_cards" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white shadow">
+            🗂️ 3열 피처 카드
+          </button>
+          <button onclick="setSlideLayout('timeline')" id="lay_timeline" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            📅 로드맵 타임라인
+          </button>
+          <button onclick="setSlideLayout('metric')" id="lay_metric" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            📊 KPI 하이라이트
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Slide Viewport Stage -->
+      <div id="slideStage" class="mt-4 p-6 rounded-2xl bg-slate-900 border border-slate-800 min-h-[240px] flex items-center justify-center transition-all duration-500">
+        <div id="slideContentBox" class="w-full grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Slide Card 1 -->
+          <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+            <span class="text-xl">🚀</span>
+            <h4 class="font-bold text-white text-sm">시장 진입 전략 (GTM)</h4>
+            <p class="text-[11px] text-slate-400">초기 10,000명의 디자이너 및 AI 개발자 커뮤니티 바이럴 배포</p>
+          </div>
+          <!-- Slide Card 2 -->
+          <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+            <span class="text-xl">⚡</span>
+            <h4 class="font-bold text-white text-sm">0초 반응성 아키텍처</h4>
+            <p class="text-[11px] text-slate-400">로컬 SQLite와 엣지 캐시를 통한 이탈률 제로화 달성</p>
+          </div>
+          <!-- Slide Card 3 -->
+          <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+            <span class="text-xl">📈</span>
+            <h4 class="font-bold text-white text-sm">월간 반복 매출 (MRR)</h4>
+            <p class="text-[11px] text-slate-400">출시 6개월 내 1.2억 원 ARR 달성 및 유료 전환율 12%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 Presentation Tools Grid -->
+    <div id="deckGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const DECK_TOOLS = [
+      { name: "Gamma App", type: "Fluid Document Deck", exp: "PDF, PPTX, Web", rating: 4.9, tags: ["Best Overall", "Responsive Web", "No Format Lock"], desc: "슬라이드와 노션 문서를 융합하여 단 하나의 프롬프트로 웹 반응형 프레젠테이션 완성" },
+      { name: "Beautiful.ai", type: "Smart Design Engine", exp: "PowerPoint", rating: 4.8, tags: ["Designer Rules", "Auto-Alignment", "Corporate"], desc: "요소를 추가하면 레이아웃이 수학적으로 완벽한 여백을 유지하며 자동 재정렬" },
+      { name: "Tome (AI Storytelling)", type: "Generative Canvas", exp: "Web Link", rating: 4.8, tags: ["DALL-E 3", "Interactive 3D", "Story Narrative"], desc: "시나리오 서사와 함께 고화질 AI 일러스트 및 라이브 프로덕트 목업을 자동 배치" },
+      { name: "Pitch.com AI", type: "Team Collaboration", exp: "PPTX, Video", rating: 4.8, tags: ["Fast Pitch", "Custom Brand", "Analytics"], desc: "스타트업 투자 유치 IR 피치덱에 특화된 실시간 슬라이드 열람 분석기 제공" },
+      { name: "SlidesAI.io", type: "Google Slides Plugin", exp: "Google Drive", rating: 4.7, tags: ["Workspace Plugin", "Text to Slides", "Free Tier"], desc: "구글 슬라이드 안에서 긴 텍스트를 붙여넣으면 소제목과 요약 글머리기호로 변환" },
+      { name: "Plus AI for Slides", type: "Enterprise Extension", exp: "PowerPoint/GSuite", rating: 4.7, tags: ["Live Metric", "Snapshot", "Templates"], desc: "노션이나 스프레드시트의 실시간 매출 차트를 슬라이드 위에 라이브 동기화" },
+      { name: "Decktopus AI", type: "Lead Gen Pitch", exp: "Form Embed", rating: 4.6, tags: ["Interactive Form", "Voice Recording", "Sales"], desc: "슬라이드 안에 설문조사 폼과 예약 결제 링크를 삽입해 B2B 리드 전환율 극대화" },
+      { name: "Popai.pro", type: "AOP Document to Deck", exp: "PPTX", rating: 4.6, tags: ["PDF Summary", "Flowchart", "Academic"], desc: "20페이지 논문 PDF를 업로드하면 10장짜리 발표 콘티와 개념 다이어그램 자동 추출" },
+      { name: "Storydoc", type: "Interactive Scroll Web", exp: "Web Analytics", rating: 4.8, tags: ["Scroll Deck", "Client Engagement", "Video"], desc: "페이지를 넘기는 대신 틱톡처럼 스크롤하며 고객이 읽은 시간과 이탈 위치를 추적" },
+      { name: "Prezi AI", type: "Zooming Canvas", exp: "Prezi Video", rating: 4.6, tags: ["Zoom Transition", "Presenter View", "Visual Hook"], desc: "전통의 줌인/줌아웃 인터랙티브 무한 캔버스에 AI 프롬프트 생성 엔진 탑재" },
+      { name: "Sendsteps.ai", type: "Audience Voting", exp: "Live Voting", rating: 4.5, tags: ["Live Poll", "QR Code", "Classroom"], desc: "발표 중 청중이 스마트폰으로 실시간 투표한 결과가 슬라이드 막대그래프로 즉각 반영" },
+      { name: "Canva Magic Design for Presentations", type: "Design Giant", exp: "All Formats", rating: 4.8, tags: ["Millions Assets", "Brand Kit", "Animation"], desc: "캔바의 방대한 폰트, 그래픽 스톡과 AI 문맥 요약이 결합된 원스톱 툴" },
+      { name: "Chronicle", type: "Apple-like Previews", exp: "Interactive Link", rating: 4.7, tags: ["Keynote Vibe", "Modern Micro-UX", "Sensational"], desc: "애플 키노트 발표 수준의 감각적인 타이포그래피와 다크 모드 블록 덱" },
+      { name: "Wepik AI Presentation", type: "Freepik Ecosystem", exp: "PDF/PNG", rating: 4.5, tags: ["Freepik Stock", "Fast Web", "Marketing"], desc: "프리픽 고화질 벡터 일러스트를 기반으로 무료 마케팅 제안서 초안 작성" },
+      { name: "Curipod", type: "K-12 EdTech Interactive", exp: "Classroom Code", rating: 4.7, tags: ["Student Drawing", "Word Cloud", "Education"], desc: "학생들이 화면에 직접 그림을 그리고 단어 구름을 만들며 참여하는 참여형 수업 슬라이드" }
+    ];
+
+    document.getElementById('deckGrid').innerHTML = DECK_TOOLS.map((d, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-amber-950/60 hover:border-amber-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-amber-400 bg-amber-950/60 px-2.5 py-0.5 rounded-lg border border-amber-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-amber-400">★ ${d.rating}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-amber-300 transition">${d.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${d.desc}</p>
+        </div>
+        <div>
+          <div class="py-2 border-y border-amber-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <span class="text-slate-500 block text-[9px]">슬라이드 아키텍처</span>${d.type}
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${d.tags.map(t => `<span class="text-[10px] bg-amber-950/60 text-amber-300 px-2 py-0.5 rounded border border-amber-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    function setSlideLayout(mode) {
+      const box = document.getElementById('slideContentBox');
+      ['cards', 'timeline', 'metric'].forEach(m => {
+        const b = document.getElementById('lay_' + m);
+        if (b) b.className = (m === mode) ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white shadow' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+      });
+
+      if (mode === 'cards') {
+        box.className = 'w-full grid grid-cols-1 md:grid-cols-3 gap-4 animate-fadeIn';
+        box.innerHTML = `
+          <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+            <span class="text-xl">🚀</span>
+            <h4 class="font-bold text-white text-sm">시장 진입 전략 (GTM)</h4>
+            <p class="text-[11px] text-slate-400">초기 10,000명의 디자이너 및 AI 개발자 커뮤니티 바이럴 배포</p>
+          </div>
+          <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+            <span class="text-xl">⚡</span>
+            <h4 class="font-bold text-white text-sm">0초 반응성 아키텍처</h4>
+            <p class="text-[11px] text-slate-400">로컬 SQLite와 엣지 캐시를 통한 이탈률 제로화 달성</p>
+          </div>
+          <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+            <span class="text-xl">📈</span>
+            <h4 class="font-bold text-white text-sm">월간 반복 매출 (MRR)</h4>
+            <p class="text-[11px] text-slate-400">출시 6개월 내 1.2억 원 ARR 달성 및 유료 전환율 12%</p>
+          </div>
+        `;
+      } else if (mode === 'timeline') {
+        box.className = 'w-full flex flex-col md:flex-row justify-between gap-3 animate-fadeIn';
+        box.innerHTML = `
+          <div class="flex-1 p-3.5 bg-slate-950 rounded-xl border-l-4 border-l-amber-500 border border-slate-800">
+            <span class="text-[10px] text-amber-400 font-mono font-bold">PHASE 1 (Q1)</span>
+            <h5 class="font-bold text-white text-xs mt-1">MVP 코어 런칭</h5>
+            <p class="text-[10px] text-slate-400 mt-1">21개 인텔리전스 대시보드 배포</p>
+          </div>
+          <div class="flex-1 p-3.5 bg-slate-950 rounded-xl border-l-4 border-l-amber-400 border border-slate-800">
+            <span class="text-[10px] text-amber-400 font-mono font-bold">PHASE 2 (Q2)</span>
+            <h5 class="font-bold text-white text-xs mt-1">멀티 에이전트 확장</h5>
+            <p class="text-[10px] text-slate-400 mt-1">자율 코딩 & 브라우저 제어 연동</p>
+          </div>
+          <div class="flex-1 p-3.5 bg-slate-950 rounded-xl border-l-4 border-l-emerald-500 border border-slate-800">
+            <span class="text-[10px] text-emerald-400 font-mono font-bold">PHASE 3 (Q3)</span>
+            <h5 class="font-bold text-white text-xs mt-1">글로벌 SaaS 출시</h5>
+            <p class="text-[10px] text-slate-400 mt-1">B2B 엔터프라이즈 라이선스 체결</p>
+          </div>
+        `;
+      } else {
+        box.className = 'w-full grid grid-cols-2 md:grid-cols-4 gap-3 animate-fadeIn';
+        box.innerHTML = `
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-center">
+            <span class="text-[10px] text-slate-400 block">TOTAL USERS</span>
+            <span class="text-xl font-black text-amber-400 font-mono">148,200</span>
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-center">
+            <span class="text-[10px] text-slate-400 block">TIME SAVED</span>
+            <span class="text-xl font-black text-emerald-400 font-mono">82.4%</span>
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-center">
+            <span class="text-[10px] text-slate-400 block">EXPORT RATE</span>
+            <span class="text-xl font-black text-cyan-400 font-mono">94.1%</span>
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-center">
+            <span class="text-[10px] text-slate-400 block">NPS SCORE</span>
+            <span class="text-xl font-black text-rose-400 font-mono">+78</span>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

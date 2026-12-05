@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "07a76b2d-e9a5-4dff-985b-84bcf5683fcc",
+  "revision": 1,
+  "name": "성하현영어데이나학원 송도국제학교점",
+  "updatedAt": "2026-10-20T10:25:21.919382Z",
+  "academy": {
+    "name": "성하현영어데이나학원 송도국제학교점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "성하현영어데이나학원 송도국제학교점 공식 홈페이지입니다.",
+    "phone": "010-8784-8205",
+    "url": "https://cafe.naver.com/shhdainasongdo",
+    "address": "인천 연수구 송도동 20-13 이든프라자 201호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#969696",
+      "border": "#333333"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "7a331c7b-b56a-4f4d-af18-23f0120c5b9f",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "636efda3-a6fa-4db8-b96b-956e5af9792f",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "성하현영어데이나학원 송도국제학교점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "010-8784-8205",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "65499168-b14e-41c8-86a6-25ba606559cd",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "성하현영어  데이나학원 (송도 국제학교점) : 네이버 카페",
+            "body": "성하현영어데이나학원 송도국제학교점에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "010-8784-8205",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8a6125b9-571d-4eaf-a318-55f0d70f692c",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "성하현영어데이나학원 송도국제학교점 교육 철학 및 시스템",
+            "body": "가입한 카페의 활동 알림과 댓글알림을이곳에서 모아볼 수 있어요.\n최근 30일 이내의 최신순 소식입니다.\n알림의버튼을 클릭하면, 알림을 설정할 수 있어요.공지 닫기\n알림의버튼을 클릭하면, 알림을 설정할 수 있어요.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d539ecc9-3e03-4bfe-97f5-b206d16b4cca",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2b269221-b9fe-4f63-8f5f-9e888cfed6e6",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "248cbd32-bd75-4e64-b41e-9df5909874c8",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a65e0d06-394b-49c1-ac4d-4551670b8510",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 010-8784-8205\n위치: 인천 연수구 송도동 20-13 이든프라자 201호",
+            "button": "전화 상담 연결",
+            "link": "tel:010-8784-8205",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "256d6ed0-ef33-4c00-8aab-9eb0d0c9296f",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 성하현영어데이나학원 송도국제학교점. All rights reserved.",
+            "body": "주소: 인천 연수구 송도동 20-13 이든프라자 201호 | 대표번호: 010-8784-8205",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

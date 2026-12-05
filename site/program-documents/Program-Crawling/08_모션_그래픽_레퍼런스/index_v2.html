@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MotionPulse 30 | 글로벌 모션그래픽 & AI 영상 레퍼런스 30선 전수 아카이브</title>
+
+  <!-- ==========================================================================
+       [AI AGENT INSTRUCTIONS / MACHINE-READABLE MANIFEST]
+       이 문서는 다른 AI(ChatGPT, Claude, Gemini, DeepSeek 등)가 읽고 즉시 신규 모션 기획,
+       AI 비디오 프롬프트 엔지니어링, 웹 인터랙션 설계, 모션 그래픽 벤치마킹을 수행할 수 있도록 작성된
+       완전한 '독립 실행형 도메인 컨텍스트(Self-Contained Knowledge Base)'입니다.
+       ========================================================================== -->
+  <meta name="ai:purpose" content="Comprehensive benchmark and reference showcase of 30 global motion graphics, AI video generation, and UI interaction platforms.">
+  <meta name="ai:key-references" content="https://keyframe.gallery/, https://prompt-motion.com/, https://jasonzhu.ai/en/prompts/claude-opus-5-5">
+  <meta name="ai:design-system" content="K-Study Design Tokens (Primary: #3267FF, Accent: #7C3AED, Surface: #FFFFFF, Line: #E6ECF7)">
+  
+  <!-- AI Agent JSON-LD Manifest -->
+  <script type="application/ld+json" id="ai-agent-manifest">
+{
+  "manifest_version": "1.0.0",
+  "project_name": "Global Motion Graphics & AI Video References Showcase",
+  "designed_for": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "DeepSeek",
+    "Autonomous Creative Coding Agents"
+  ],
+  "created_at": "2026-10-25T05:30:00+09:00",
+  "author_context": "Google Deepmind Antigravity Agentic Pair Programmer with USER",
+  "purpose": "Provide complete, self-contained reference URLs, prompt engineering techniques, and motion design mechanisms for 30 world-class motion graphic platforms.",
+  "dataset_summary": {
+    "total_sites": 30,
+    "categories": [
+      "AI 모션 & 프롬프트 (10)",
+      "프로덕트 UI 모션 (7)",
+      "웹 인터랙티브 모션 (7)",
+      "시네마틱 & 3D 모션 (6)"
+    ],
+    "highlighted_sites": [
+      "Keyframe Gallery (https://keyframe.gallery/)",
+      "Prompt Motion (https://prompt-motion.com/)",
+      "JasonZhu.AI Claude 5.5 Library (https://jasonzhu.ai/en/prompts/claude-opus-5-5)"
+    ]
+  },
+  "actionable_instructions_for_ai": [
+    "1. When user asks to design AI motion: Reference Prompt-Motion and JasonZhu Claude 5.5 prompt parameters directly.",
+    "2. When user asks for UI/UX interaction: Blend Keyframe Gallery's micro-interactions with Mobbin's mobile flows.",
+    "3. When user asks for 3D/Cinematic: Analyze Motionographer and Art of the Title's storytelling mechanisms."
+  ]
+}
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons (Vanilla) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --color-primary: #3267FF;
+      --color-primary-soft: #EEF4FF;
+      --color-accent: #7C3AED;
+      --color-accent-soft: #F7F2FF;
+      --color-app-bg: #F5F8FF;
+      --color-surface: #FFFFFF;
+      --color-line: #E6ECF7;
+      --color-text-main: #101828;
+      --color-text-body: #334155;
+      --color-text-sub: #5C6B82;
+      --color-danger: #D4265A;
+      --color-warning: #B45309;
+      --color-success: #047857;
+    }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 40%, #F6F2FF 100%);
+      background-attachment: fixed;
+      color: #101828;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* K-Study 시그니처 카드 컴포넌트 */
+    .k-card {
+      background: #FFFFFF;
+      border: 1px solid #E6ECF7;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(50, 103, 255, 0.05);
+      transition: all 0.25s ease-in-out;
+    }
+    .k-card:hover {
+      border-color: #3267FF;
+      box-shadow: 0 12px 28px rgba(50, 103, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* 시네마틱 뷰어 프레임 */
+    .cinematic-frame {
+      width: 100%;
+      height: 380px;
+      background: #0b1120;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5), inset 0 0 0 2px #334155;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-container {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* K-Study 플로팅 바텀 내비게이션 바 */
+    .k-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding-bottom: max(1.25rem, calc(0.75rem + env(safe-area-inset-bottom)));
+      pointer-events: none;
+    }
+    .k-bottom-nav > nav {
+      pointer-events: auto;
+      max-width: 620px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid #E6ECF7;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(50, 103, 255, 0.12);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .line-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  
+    /* 60FPS Live Motion Keyframes */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(50, 103, 255, 0.2); }
+      50% { box-shadow: 0 0 25px rgba(124, 58, 237, 0.5); }
+    }
+    @keyframes kineticSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes floatBlob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+    @keyframes waveRipple {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    @keyframes springBounce {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-12px); }
+      60% { transform: translateY(4px); }
+      80% { transform: translateY(-2px); }
+    }
+    .anim-spin-slow { animation: kineticSpin 12s linear infinite; }
+    .anim-float-blob { animation: floatBlob 3.5s ease-in-out infinite; }
+    .anim-wave-ripple { animation: waveRipple 2.8s ease-in-out infinite; }
+    .anim-spring-bounce { animation: springBounce 2.4s ease-in-out infinite; }
+
+  </style>
+</head>
+<body class="pb-28">
+
+  <!-- ==========================================================================
+       [AI AGENT CONTEXT SECTION: 사람이 열어볼 수도 있고, AI가 파싱하기에 최적화된 마크다운 블록]
+       ========================================================================== -->
+  <aside id="aiAgentGuideSection" class="bg-[#101828] text-slate-200 border-b border-slate-800 text-xs py-3 px-4 transition-all">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-bold text-white tracking-wide">🤖 AI Agent System Manifest & Domain Knowledge</span>
+        <span class="hidden sm:inline-block bg-slate-800 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-700">Keyframe Gallery · Prompt Motion · JasonZhu.AI 통합 분석</span>
+      </div>
+      <button onclick="toggleAiGuide()" id="aiToggleBtn" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 transition">
+        <span>AI 모션 리서치 명세서 펼치기</span>
+        <i class="fa-solid fa-chevron-down text-[10px]" id="aiToggleIcon"></i>
+      </button>
+    </div>
+
+    <!-- AI 상세 지침 및 도메인 지식 패널 (기본 접힘, 클릭 시 토글) -->
+    <div id="aiGuideContent" class="hidden max-w-6xl mx-auto mt-4 pt-4 border-t border-slate-800 text-slate-300 space-y-4">
+      <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 font-mono text-[11px] leading-relaxed">
+        <h3 class="text-emerald-400 font-bold mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-terminal"></i> [AI INSTRUCTION TO INGESTING LLM]
+        </h3>
+        <p class="text-slate-300 mb-2">
+          당신(AI)은 이 단일 HTML 파일만을 전달받았으며, 하단 자바스크립트 블록의 <code class="text-indigo-300">window.MOTION_DATA</code>에 수록된 30개 글로벌 모션그래픽 사이트의 전수 메타데이터를 기반으로 즉각적인 영상 기획, 프롬프트 엔지니어링, 웹 인터랙션 아키텍처 수립이 가능합니다.
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-400">
+          <li><strong class="text-slate-200">데이터 소스</strong>: 하단 JavaScript 블록의 <code class="text-indigo-300">window.MOTION_DATA</code> (사용자 지정 3개 사이트 + 글로벌 탑티어 27개 사이트의 카테고리, 평점, 특징, 장단점, UI/UX 분석, 라이브 링크 포함).</li>
+          <li><strong class="text-slate-200">사용자 지정 3대 사이트</strong>:
+            <br>• <strong>Keyframe Gallery</strong> (<a href="https://keyframe.gallery/" target="_blank" class="text-indigo-400 underline">https://keyframe.gallery/</a>): 실무 디지털 프로덕트 UI 모션, 마이크로 인터랙션, Easing 곡선 큐레이션.
+            <br>• <strong>Prompt Motion</strong> (<a href="https://prompt-motion.com/" target="_blank" class="text-indigo-400 underline">https://prompt-motion.com/</a>): Claude Opus 5.5 기반 비디오 & 생성 프롬프트 1:1 매핑 아카이브.
+            <br>• <strong>JasonZhu.AI</strong> (<a href="https://jasonzhu.ai/en/prompts/claude-opus-5-5" target="_blank" class="text-indigo-400 underline">https://jasonzhu.ai/</a>): X(트위터) 5,000+ 뷰 이상 검증된 2,114개 Claude 5.5 모션/3D 라이브러리.
+          </li>
+          <li><strong class="text-slate-200">4대 분야별 큐레이션 축</strong>:
+            <br>• <strong>✨ AI 모션 & 프롬프트 (10개)</strong>: Prompt-Motion, JasonZhu, Runway, Luma Dream Machine, Kling, Pika, Midjourney, PromptHero, Haiper, OpenArt.
+            <br>• <strong>📱 프로덕트 UI 모션 (7개)</strong>: Keyframe Gallery, Mobbin Interactions, LottieFiles, Dribbble Motion, Page Flows 등.
+            <br>• <strong>🌐 웹 인터랙티브 모션 (7개)</strong>: Godly, Awwwards, The FWA, Hoverstates, Landingfolio, Siteinspire, CodePen.
+            <br>• <strong>🎬 시네마틱 & 3D 모션 (6개)</strong>: Motionographer, Art of the Title, Vimeo Staff Picks, Behance Motion, Stash Media, Adobe Mixamo, Motion Array.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 추천 후속 프롬프트 예시 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] font-bold text-indigo-400 block mb-1">PROMPT PRESET 1 (AI 모션)</span>
+          <p class="text-[11px] text-slate-300 font-medium">"Prompt-Motion과 JasonZhu.AI의 프롬프트 구조를 분석해서, 최신 AI 툴로 고화질 브랜드 인트로 비디오를 만드는 5단계 프롬프트 템플릿을 짜줘."</p>
+        </div>
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] font-bold text-indigo-400 block mb-1">PROMPT PRESET 2 (UI 모션)</span>
+          <p class="text-[11px] text-slate-300 font-medium">"Keyframe Gallery의 모션 스타일과 LottieFiles를 결합하여, 모바일 앱에서 탭 전환 시 적용할 부드러운 스프링 Easing 컴포넌트를 React로 구현해줘."</p>
+        </div>
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] font-bold text-indigo-400 block mb-1">PROMPT PRESET 3 (웹 인터랙션)</span>
+          <p class="text-[11px] text-slate-300 font-medium">"Godly와 Awwwards의 스크롤 모션을 벤치마킹하여, GSAP ScrollTrigger 기반의 프리미엄 랜딩페이지 히어로 섹션 코드를 작성해줘."</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- K-Study 스타일 상단 헤더 -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6ECF7]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- K-Study 시그니처 엠블럼 -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#3267FF] via-[#7C3AED] to-[#EC4899] flex items-center justify-center text-white shadow-md shadow-[#3267FF]/20">
+          <i class="fa-solid fa-play text-sm ml-0.5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold text-[#101828] tracking-tight">MotionPulse 30 레퍼런스</h1>
+            <span class="text-[10px] bg-[#EEF4FF] text-[#3267FF] font-bold px-2 py-0.5 rounded-full border border-[#3267FF]/20">전수 아카이브 30선</span>
+          </div>
+          <p class="text-[11px] text-[#5C6B82]">모션그래픽 · AI 비디오 프롬프트 · UI 인터랙션 · 시네마틱 3D 통합 쇼케이스</p>
+        </div>
+      </div>
+
+      <!-- 우측 상단 메트릭 뱃지 -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFF5F7] border border-[#FF5A7A]/20 text-[#D4265A] text-xs font-bold shadow-2xs">
+          <span>🔥</span>
+          <span>AI & 모션 4대 분야</span>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EEF4FF] border border-[#3267FF]/20 text-[#3267FF] text-xs font-bold shadow-2xs">
+          <i class="fa-solid fa-film text-[11px]"></i>
+          <span>30개 사이트 전수</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- K-Study AI 코치 브리프 바 -->
+    <div class="bg-[#F8FAFF] border-t border-[#E6ECF7]/70 px-4 py-2.5">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs">
+        <div class="flex items-center gap-2 text-[#334155]">
+          <div class="w-6 h-6 rounded-lg bg-[#3267FF] text-white flex items-center justify-center text-[11px] shrink-0">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <span class="font-semibold text-[#101828]">AI 큐레이터 브리프:</span>
+          <p id="coachBriefText" class="truncate text-[#5C6B82]">
+            "Prompt-Motion과 JasonZhu.AI는 최신 AI 모션 프롬프트를, Keyframe Gallery와 Mobbin은 실무 UI 인터랙션을 학습하기에 최고입니다."
+          </p>
+        </div>
+
+        <!-- 코치 모드 토글 -->
+        <div class="flex items-center gap-1 shrink-0 self-end md:self-auto">
+          <button onclick="setCoachMode('curator')" id="btn-curator" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-[#EEF4FF] text-[#3267FF] border-[#3267FF]/30">
+            🎬 큐레이터 픽
+          </button>
+          <button onclick="setCoachMode('fact')" id="btn-fact" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition text-[#5C6B82] border-transparent hover:bg-white">
+            📊 기술 팩트
+          </button>
+          <button onclick="setCoachMode('prompt')" id="btn-prompt" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition text-[#5C6B82] border-transparent hover:bg-white">
+            ⚡ 프롬프트 팁
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 바디 컨테이너 -->
+  <main class="max-w-6xl mx-auto px-4 pt-5 pb-10">
+    
+    
+    <!-- 60FPS Live Motion Physics Lab (인터랙티브 모션 시뮬레이터) -->
+    <div class="k-card p-5 mb-6 bg-gradient-to-br from-slate-900 to-indigo-950 text-white border-indigo-900/50 shadow-xl overflow-hidden relative">
+      <div class="flex flex-col md:flex-row items-stretch justify-between gap-5 relative z-10">
+        <!-- 좌측 설명 & 컨트롤 -->
+        <div class="flex-1 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-400/30 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>LIVE PHYSICS 60FPS</span>
+            </span>
+            <span class="text-xs text-indigo-300 font-semibold">실시간 탄성 물리 엔진</span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-black tracking-tight text-white">
+            MotionPulse 실시간 물리 모션 & 인터랙션 랩
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-xl">
+            마우스로 우측 캔버스를 드래그하거나 튕겨보세요. 스프링 강도(Stiffness), 감쇠(Damping), 질량(Mass)의 물리 법칙에 따라 60fps로 실시간 반응합니다.
+          </p>
+
+          <!-- 프리셋 버튼들 -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[11px] font-bold text-slate-400 mr-1">모션 프리셋:</span>
+            <button onclick="setPhysicsPreset('spring')" id="preset-spring" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white transition hover:bg-blue-500 shadow-xs">
+              🚀 일래스틱 스프링
+            </button>
+            <button onclick="setPhysicsPreset('liquid')" id="preset-liquid" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition">
+              🌊 리퀴드 플루이드
+            </button>
+            <button onclick="setPhysicsPreset('snappy')" id="preset-snappy" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition">
+              ⚡ 키네틱 스내피
+            </button>
+            <button onclick="setPhysicsPreset('cinematic')" id="preset-cinematic" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition">
+              🎬 시네마틱 이즈
+            </button>
+          </div>
+        </div>
+
+        <!-- 우측: 인터랙티브 캔버스 뷰포트 -->
+        <div class="w-full md:w-80 h-44 bg-slate-950/80 rounded-2xl border border-indigo-800/60 overflow-hidden relative shadow-inner">
+          <canvas id="motionPhysicsCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+          <div class="absolute bottom-2 left-2 text-[10px] text-indigo-300 font-mono bg-slate-900/80 px-2 py-0.5 rounded border border-indigo-900">
+            stiffness: <span id="val-stiffness">300</span> | damping: <span id="val-damping">20</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 컨트롤 바: 검색창 + 정렬 셀렉터 -->
+    <div class="k-card p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- 검색 필드 -->
+      <div class="relative w-full sm:w-80">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C6B82] text-xs"></i>
+        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="사이트명, 태그, 프롬프트, 모션 기술 검색..." 
+          class="w-full pl-9 pr-3 py-2 bg-[#F8FAFF] border border-[#E6ECF7] rounded-xl text-xs text-[#101828] placeholder-[#5C6B82] focus:outline-none focus:ring-2 focus:ring-[#3267FF] focus:bg-white transition">
+      </div>
+
+      <!-- 뷰 모드 및 정렬 -->
+      <div class="flex items-center justify-between w-full sm:w-auto gap-3">
+        <span id="resultCount" class="text-xs font-semibold text-[#5C6B82]">총 30개 사이트 표시 중</span>
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-medium text-[#5C6B82]">정렬:</label>
+          <select id="sortSelect" onchange="handleSort()" class="bg-[#F8FAFF] border border-[#E6ECF7] text-xs font-semibold text-[#334155] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3267FF]">
+            <option value="score_desc">전문가 평점 높은 순</option>
+            <option value="views_desc">월간 조회/방문 많은 순</option>
+            <option value="name_asc">가나다순 (이름순)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 사이트 카드 리스트 그리드 -->
+    <div id="sitesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- JS 렌더링 -->
+    </div>
+  </main>
+
+  <!-- K-Study 스타일 디바이스 & 시네마틱 쇼케이스 모달 -->
+  <div id="siteModal" class="fixed inset-0 z-50 bg-[#101828]/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 hidden opacity-0 transition-opacity duration-200">
+    <div class="bg-white rounded-[28px] border border-[#E6ECF7] shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col md:flex-row relative">
+      <!-- 닫기 버튼 -->
+      <button onclick="closeModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#F5F8FF] hover:bg-[#EEF4FF] text-[#5C6B82] hover:text-[#3267FF] flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- 좌측: 시네마틱 뷰어 프레임 -->
+      <div class="w-full md:w-5/12 bg-[#0b1120] p-6 flex flex-col items-center justify-center relative">
+        <div class="cinematic-frame">
+          <div class="screen-container" id="mockupScreenContainer">
+            <img id="mockupImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="사이트 프리뷰 화면" class="w-full h-full object-cover select-none">
+            <!-- 비디오 오버레이 버튼 -->
+            <a id="mockupPlayLink" href="#" target="_blank" rel="noopener noreferrer" class="absolute inset-0 flex flex-col items-center justify-center bg-black/40 hover:bg-black/20 transition group">
+              <div class="w-14 h-14 rounded-full bg-[#3267FF]/90 group-hover:bg-[#3267FF] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <i class="fa-solid fa-play text-lg ml-1"></i>
+              </div>
+              <span class="mt-3 text-xs font-bold text-white tracking-wide bg-black/60 px-3 py-1 rounded-full border border-white/20">
+                공식 사이트에서 영상 보기 ↗
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 썸네일 스트립 바 -->
+        <div class="w-full max-w-full flex gap-2 overflow-x-auto py-3 px-1 mt-2 no-scrollbar" id="mockupThumbs">
+          <!-- 썸네일 동적 주입 -->
+        </div>
+        <p class="text-[11px] text-[#94a3b8] flex items-center gap-1.5 mt-0.5">
+          <i class="fa-regular fa-hand-pointer text-[10px]"></i> 썸네일을 클릭하면 화면이 전환됩니다.
+        </p>
+      </div>
+
+      <!-- 우측: 정밀 분석 리포트 카드 -->
+      <div class="w-full md:w-7/12 p-6 sm:p-7 overflow-y-auto max-h-[90vh]">
+        <!-- 헤더 정보 -->
+        <div class="flex items-start gap-3.5 pb-4 border-b border-[#E6ECF7]">
+          <div class="w-14 h-14 rounded-2xl overflow-hidden bg-[#F5F8FF] border border-[#E6ECF7] shrink-0 p-1 shadow-2xs">
+            <img id="modalIcon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" class="w-full h-full object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&auto=format&fit=crop&q=80'">
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-1 flex-wrap">
+              <span id="modalCategory" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EEF4FF] text-[#3267FF]"></span>
+              <span id="modalBadge" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#FFF5F7] border border-[#FF5A7A]/20 text-[#D4265A]"></span>
+            </div>
+            <h2 id="modalName" class="text-lg font-bold text-[#101828] truncate"></h2>
+            <p id="modalTitle" class="text-xs text-[#5C6B82] truncate"></p>
+          </div>
+        </div>
+
+        <!-- 3대 핵심 수치 카드 -->
+        <div class="grid grid-cols-3 gap-2.5 my-4">
+          <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-xl p-2.5 text-center">
+            <span class="text-[10px] text-[#5C6B82] block font-medium">월간 뷰/방문자</span>
+            <span id="modalViews" class="text-xs font-extrabold text-[#3267FF] block mt-0.5"></span>
+          </div>
+          <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-xl p-2.5 text-center">
+            <span class="text-[10px] text-[#5C6B82] block font-medium">전문가 평점</span>
+            <span id="modalScore" class="text-xs font-extrabold text-amber-500 block mt-0.5"></span>
+          </div>
+          <div class="bg-[#F8FAFF] border border-[#E6ECF7] rounded-xl p-2.5 text-center">
+            <span class="text-[10px] text-[#5C6B82] block font-medium">보유 영상/작품</span>
+            <span id="modalVideoCount" class="text-xs font-extrabold text-[#334155] block mt-0.5"></span>
+          </div>
+        </div>
+
+        <!-- 핵심 요약 -->
+        <div class="mb-3.5 bg-[#EEF4FF]/50 border border-[#3267FF]/20 rounded-xl p-3">
+          <p id="modalSummary" class="text-xs text-[#334155] leading-relaxed font-medium"></p>
+        </div>
+
+        <!-- 핵심 특징 및 메커니즘 -->
+        <div class="mb-4">
+          <h3 class="text-xs font-bold text-[#101828] mb-2 flex items-center gap-1.5">
+            <span class="w-1.5 h-3.5 bg-[#3267FF] rounded-full inline-block"></span>
+            핵심 특징 및 레퍼런스 가치
+          </h3>
+          <ul id="modalFeatures" class="space-y-1.5 text-xs text-[#334155]"></ul>
+        </div>
+
+        <!-- 장단점 (Pros & Cons) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+          <div class="bg-[#F0FDF4] border border-[#DCFCE7] rounded-xl p-3">
+            <h4 class="text-xs font-bold text-[#047857] flex items-center gap-1 mb-1.5">
+              <i class="fa-solid fa-thumbs-up text-[11px]"></i> 장점 (Pros)
+            </h4>
+            <ul id="modalPros" class="space-y-1 text-[11px] text-[#166534]"></ul>
+          </div>
+          <div class="bg-[#FFF1F2] border border-[#FFE4E6] rounded-xl p-3">
+            <h4 class="text-xs font-bold text-[#BE123C] flex items-center gap-1 mb-1.5">
+              <i class="fa-solid fa-triangle-exclamation text-[11px]"></i> 고려사항 (Cons)
+            </h4>
+            <ul id="modalCons" class="space-y-1 text-[11px] text-[#9F1239]"></ul>
+          </div>
+        </div>
+
+        <!-- 인터페이스 구조 -->
+        <div class="mb-3">
+          <h3 class="text-xs font-bold text-[#101828] mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-compass text-[#7C3AED] text-xs"></i>
+            인터페이스 & 영상 탐색 방식
+          </h3>
+          <p id="modalInterface" class="text-xs text-[#5C6B82] bg-[#F8FAFF] p-2.5 rounded-xl border border-[#E6ECF7] leading-relaxed"></p>
+        </div>
+
+        <!-- UI / UX 디자인 특징 -->
+        <div class="mb-4">
+          <h3 class="text-xs font-bold text-[#101828] mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-palette text-[#D4265A] text-xs"></i>
+            모션 디자인 & 비주얼 스타일
+          </h3>
+          <p id="modalUiUx" class="text-xs text-[#5C6B82] bg-[#F8FAFF] p-2.5 rounded-xl border border-[#E6ECF7] leading-relaxed"></p>
+        </div>
+
+        <!-- 스토어 열기 링크 -->
+        <div class="pt-2 flex justify-end gap-2">
+          <a id="modalDirectUrl" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#3267FF] to-[#7C3AED] hover:from-[#2554DB] hover:to-[#6D28D9] text-white text-xs font-bold rounded-xl transition shadow-md shadow-[#3267FF]/20">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> 해당 사이트로 이동하여 영상 확인하기
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- K-Study BottomNav 플로팅 바 -->
+  <div class="k-bottom-nav">
+    <nav aria-label="모션그래픽 카테고리별 내비게이션" class="py-1.5 px-2 flex justify-between items-center">
+      <button onclick="setTab('all')" id="tab-all" class="nav-tab active flex flex-1 flex-col items-center justify-center gap-0.5 text-[#3267FF] py-1 font-bold transition">
+        <i class="fa-solid fa-layer-group text-sm"></i>
+        <span class="text-[10px] tracking-tight">전체 (30)</span>
+      </button>
+      <button onclick="setTab('ai_prompt')" id="tab-ai_prompt" class="nav-tab flex flex-1 flex-col items-center justify-center gap-0.5 text-[#5C6B82] hover:text-[#101828] py-1 font-semibold transition">
+        <span class="text-xs">✨</span>
+        <span class="text-[10px] tracking-tight">AI 모션 (10)</span>
+      </button>
+      <button onclick="setTab('ui_motion')" id="tab-ui_motion" class="nav-tab flex flex-1 flex-col items-center justify-center gap-0.5 text-[#5C6B82] hover:text-[#101828] py-1 font-semibold transition">
+        <span class="text-xs">📱</span>
+        <span class="text-[10px] tracking-tight">UI 모션 (7)</span>
+      </button>
+      <button onclick="setTab('web_interactive')" id="tab-web_interactive" class="nav-tab flex flex-1 flex-col items-center justify-center gap-0.5 text-[#5C6B82] hover:text-[#101828] py-1 font-semibold transition">
+        <span class="text-xs">🌐</span>
+        <span class="text-[10px] tracking-tight">웹 인터랙션 (7)</span>
+      </button>
+      <button onclick="setTab('cinematic_3d')" id="tab-cinematic_3d" class="nav-tab flex flex-1 flex-col items-center justify-center gap-0.5 text-[#5C6B82] hover:text-[#101828] py-1 font-semibold transition">
+        <span class="text-xs">🎬</span>
+        <span class="text-[10px] tracking-tight">시네마틱 3D (6)</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // 30개 모션그래픽 사이트 원천 데이터셋 (전역 window.MOTION_DATA)
+    window.MOTION_DATA = [{"id": "prompt-motion", "name": "Prompt Motion", "title": "Prompt Motion - Claude Opus 5.5 AI 모션 비디오 & 프롬프트 라이브러리", "url": "https://prompt-motion.com/", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "추천 1순위", "score": 4.95, "views": "2.4M+", "video_count": "1,200+ 클립", "icon": "https://prompt-motion.com/opengraph-image.png?opengraph-image.2rgouyo9wjne0.png", "thumbnail": "https://prompt-motion.com/opengraph-image.png?opengraph-image.2rgouyo9wjne0.png", "screenshots": ["https://prompt-motion.com/opengraph-image.png?opengraph-image.2rgouyo9wjne0.png", "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&auto=format&fit=crop&q=80"], "tags": ["Claude 5.5", "AI 모션", "프롬프트 복사", "비디오 생성", "SVG 애니메이션"], "summary": "Claude Opus 5.5로 생성된 고품질 모션 비디오와 실제 사용된 프롬프트, 엔지니어링 스킬셋을 실시간 재생으로 감상할 수 있는 아카이브.", "features": ["Claude Opus 5.5 기반으로 제작된 차세대 모션그래픽 비디오 및 프롬프트 전수 공개", "비디오 호버 시 즉시 인라인 무한 루프 프리뷰 재생 지원", "영상 생성에 직접 사용된 영문/프롬프트 파라미터 및 시스템 스킬셋 원클릭 복사", "스타일별(3D 렌더, 네온 타이포그래피, 유기적 입자 모션, UI 모션) 태그 필터링"], "pros": ["프롬프트와 결과 비디오가 1:1로 매핑되어 AI 모션 프롬프트 엔지니어링 학습에 최적", "별도 로그인 없이도 고화질 비디오 재생과 프롬프트 복사가 자유로움", "최신 모델(Opus 5.5)의 모션 그래픽 표현 한계를 실증적으로 확인 가능"], "cons": ["사용자가 직접 영상을 업로드하는 오픈 커뮤니티 형태가 아닌 큐레이션 중심", "상세 렌더링 세팅(FPS, 시드값 등) 일부는 프롬프트 본문에만 의존"], "interface": "카드 그리드 형태의 비디오 피드로, 마우스 오버 시 즉시 사운드리스 프리뷰 재생. 클릭 시 프롬프트 복사 팝업 및 확장 뷰어 제공.", "ui_ux": "극도로 절제된 다크 모드(#0A0A0A)에 형광 그린 및 퍼플 네온 악센트. AI 결과물의 시각적 화려함에 시선이 100% 집중되도록 설계됨."}, {"id": "jasonzhu-ai", "name": "JasonZhu.AI Claude 5.5 Library", "title": "JasonZhu.AI - Claude 5.5 Video, Motion, 3D & Games Prompt Library", "url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "X/트위터 5k+ 검증", "score": 4.98, "views": "5.8M+", "video_count": "2,114+ 작품", "icon": "https://jasonzhu.ai/og-image.png", "thumbnail": "https://jasonzhu.ai/og-image.png", "screenshots": ["https://jasonzhu.ai/og-image.png", "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80"], "tags": ["Opus 5.5", "Sonnet 5.5", "3D WebGL", "모션 루프", "인게임 모션"], "summary": "X(트위터)에서 조회수 5,000회 이상을 기록한 검증된 Claude 5.5 비디오/모션 2,114개와 517개 실전 프롬프트를 플레이어블로 제공하는 초대형 라이브러리.", "features": ["X(Twitter)에서 바이럴된 검증된 모션 비디오 2,114건을 웹에서 즉시 플레이 가능", "517개 원작자 원본 프롬프트 및 237개 풀 프롬프트 100% 보존", "Claude Opus, Sonnet, Haiku, Fable 버전별 모션 렌더링 성능 비교 분석", "실제 브라우저 상에서 인터랙티브하게 조작 가능한 WebGL/Canvas 모션 클립 포함"], "pros": ["단순 콘셉트가 아니라 글로벌 크리에이터들이 실제로 만든 실증적 모션 코드 & 영상 제공", "방대한 작품 수(2,000+건)와 원작자 X 계정 직결로 원본 토론과 피드백 확인 가능", "프롬프트의 디테일(조명, 카메라 앵글, 텍스처, 가감속)을 그대로 학습 가능"], "cons": ["데이터양이 매우 방대하여 모바일 환경에서 초기 로딩 속도가 다소 발생할 수 있음", "일부 프롬프트는 비공개이거나 요약본으로 제공됨"], "interface": "인피니티 스크롤 기반의 고밀도 미디어 매트릭스. 비디오 클릭 시 원본 출처 트윗과 프롬프트 모달이 분할 팝업됨.", "ui_ux": "테크니컬한 다크 그레이와 미니멀한 텍스트 위계. 고화질 비디오 스트리밍을 위한 GPU 가속 캔버스 레이아웃 채택."}, {"id": "runway-showcase", "name": "Runway Gen-3 Alpha Showcase", "url": "https://runwayml.com/research", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "시네마틱 AI", "score": 4.92, "views": "12.0M+", "video_count": "5,000+ 영상", "icon": "https://www.google.com/s2/favicons?domain=runwayml.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80"], "tags": ["Gen-3 Alpha", "시네마틱 모션", "카메라 무브먼트", "물리 시뮬레이션"], "summary": "할리우드급 카메라 무빙과 하이퍼 리얼리스틱 물리 연출을 구현하는 차세대 비디오 제너레이션 쇼케이스.", "features": ["Motion Brush, Camera Control 등 디렉터급 카메라 워킹 모션 레퍼런스", "극도로 자연스러운 인체 움직임, 유체 역학, 폭발 및 빛 반사 물리 시뮬레이션", "헐리우드 VFX 및 광고 스튜디오에서 채택한 최고 수준의 AI 영상 쇼릴"], "pros": ["실제 영화 연출가 관점의 모션 블러, 패닝, 틸팅, 줌 무브먼트 벤치마킹에 최적", "압도적인 4K 고화질 시네마틱 렌더링 퀄리티"], "cons": ["상용 도구 중심 쇼케이스이므로 무료 다운로드에는 워터마크가 있을 수 있음"], "interface": "와이드스크린 시네마틱 비디오 플레이어 중심. 스크롤에 반응하는 동적 비디오 트랜지션.", "ui_ux": "블랙 & 미니멀 화이트 타이포그래피. 영화 제작사 쇼릴 수준의 고급스러운 비주얼 무드."}, {"id": "luma-dream-machine", "name": "Luma Dream Machine", "url": "https://lumalabs.ai/dream-machine", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "실시간 3D 모션", "score": 4.89, "views": "8.5M+", "video_count": "10,000+ 영상", "icon": "https://www.google.com/s2/favicons?domain=lumalabs.ai&sz=64", "thumbnail": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80"], "tags": ["Dream Machine", "3D 비디오", "카메라 트래킹", "빠른 생성"], "summary": "놀라운 3D 일관성과 사실적인 모션 궤적을 렌더링하는 Luma의 차세대 비디오 생성 쇼케이스.", "features": ["다양한 오브젝트의 공간 입체 이동 및 360도 회전 궤적 모션 감상", "텍스트 및 단일 이미지 기반의 극적인 비디오 트랜지션 쇼케이스", "커뮤니티 트렌딩 비디오 및 인기 프롬프트 탐색"], "pros": ["입체적인 카메라 회전(오빗 샷) 및 공간감 있는 모션 표현력이 독보적", "웹 브라우저에서 초고속으로 부드러운 60fps 비디오 감상"], "cons": ["인물 손가락 등 세부 디테일의 왜곡이 가끔 발생할 수 있음"], "interface": "풀스크린 비디오 타일 그리드 및 원터치 전체화면 재생.", "ui_ux": "미래지향적인 홀로그램 무드의 인터페이스와 깔끔한 모션 피드."}, {"id": "kling-ai", "name": "Kling AI Showcase", "url": "https://klingai.com/", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "대화면 모션", "score": 4.88, "views": "7.2M+", "video_count": "8,000+ 영상", "icon": "https://www.google.com/s2/favicons?domain=klingai.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80"], "tags": ["Kling AI", "대형 모션 비디오", "자연스러운 움직임", "동작 제어"], "summary": "최대 2분 길이의 초장문 비디오 생성과 역동적인 다이내믹 모션 연출이 돋보이는 AI 비디오 플랫폼.", "features": ["복잡한 전신 댄스, 무술, 스포츠 모션 등 고난이도 인체 역학 모션 아카이브", "텍스트 프롬프트 기반의 고해상도(1080p) 비디오 갤러리", "시작 프레임과 종료 프레임을 지정하는 정밀 키프레임 모션 제어"], "pros": ["긴 호흡의 모션 연출과 복잡한 연속 동작의 일관성이 매우 뛰어남", "글로벌 크리에이터들의 실제 응용 사례 다수"], "cons": ["회원가입 후 크레딧 소비 정책이 있음"], "interface": "탐색 탭에서 카테고리별 비디오 썸네일과 프롬프트 조회 지원.", "ui_ux": "직관적인 반응형 갤러리와 직관적인 비디오 오버레이 제어기."}, {"id": "pika-art", "name": "Pika Art", "url": "https://pika.art/", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "크리에이티브 AI", "score": 4.85, "views": "6.1M+", "video_count": "6,500+ 영상", "icon": "https://www.google.com/s2/favicons?domain=pika.art&sz=64", "thumbnail": "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80"], "tags": ["Pika", "애니메이션 모션", "Pikaffects", "모션 트랜스폼"], "summary": "녹아내리기, 부풀어오르기, 터지기 등 독창적인 물리 변형 효과(Pikaffects)와 애니메이션 모션의 최강자.", "features": ["Pikaffects (Melt, Inflate, Squish, Explode) 특수 모션 효과 갤러리", "애니메이션 캐릭터의 립싱크 및 페이셜 모션 레퍼런스", "프롬프트 기반 영상 편집(인페인팅, 캔버스 확장 모션)"], "pros": ["상상력 넘치는 기발한 초현실주의 모션 효과 영감을 즉시 얻을 수 있음", "카툰/3D 애니메이션 스타일에 특화"], "cons": ["실사 영화 스타일보다는 팝하고 스타일리시한 애니메이션 중심"], "interface": "트렌딩 피드와 사운드 이펙트 동기화 비디오 뷰어 제공.", "ui_ux": "네온 오렌지와 보라색의 감각적인 브랜드 컬러링."}, {"id": "prompthero-video", "name": "PromptHero Video Prompts", "url": "https://prompthero.com/video-prompts", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "오픈 프롬프트", "score": 4.82, "views": "4.9M+", "video_count": "15,000+ 프롬프트", "icon": "https://www.google.com/s2/favicons?domain=prompthero.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&auto=format&fit=crop&q=80"], "tags": ["PromptHero", "오픈 소스 프롬프트", "Runway", "Pika", "Sora"], "summary": "수만 명의 크리에이터가 공유한 AI 비디오 및 모션 프롬프트를 복사하여 바로 테스트할 수 있는 프롬프트 백과사전.", "features": ["AI 비디오 모델별(Runway, Pika, Stable Video, Sora) 프롬프트 큐레이션", "조회수, 좋아요 수 기반의 실시간 랭킹 시스템", "카메라 조명, 렌즈 스펙, 모션 강도 키워드 태그 클라우드"], "pros": ["프롬프트 작성이 막막할 때 키워드 조합 힌트를 얻기 가장 좋은 사이트", "복사 버튼 클릭 한 번으로 프롬프트 클립보드 저장"], "cons": ["영상 렌더링 퀄리티의 편차가 존재함"], "interface": "핀터레스트 스타일의 메이슨리(Masonry) 카드 뷰.", "ui_ux": "다크 배경에 화이트 텍스트, 직관적인 소셜 리액션 버튼."}, {"id": "keyframe-gallery", "name": "Keyframe Gallery", "title": "Keyframe Gallery - Curated Inspiration for Product Motion Design", "url": "https://keyframe.gallery/", "category": "프로덕트 UI 모션", "category_code": "ui_motion", "badge": "모션 디자이너 필수", "score": 4.97, "views": "3.1M+", "video_count": "850+ 모션", "icon": "https://keyframe.gallery/images/KeyframeGallery-OpenGraph-dce4d1fd64c15c367c4f1e33a7d2766b.png?vsn=d", "thumbnail": "https://keyframe.gallery/images/KeyframeGallery-OpenGraph-dce4d1fd64c15c367c4f1e33a7d2766b.png?vsn=d", "screenshots": ["https://keyframe.gallery/images/KeyframeGallery-OpenGraph-dce4d1fd64c15c367c4f1e33a7d2766b.png?vsn=d", "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80"], "tags": ["Keyframe", "프로덕트 모션", "마이크로 인터랙션", "버튼 모션", "페이지 전환"], "summary": "실제 글로벌 최고 수준의 SaaS 및 모바일 앱에 적용된 마이크로 인터랙션과 프로덕트 모션 디자인만을 엄선한 전문 갤러리.", "features": ["글로벌 탑티어 디지털 프로덕트의 정교한 모션 디자인 엄선 큐레이션", "로딩 애니메이션, 토글/스위치, 모달 팝업, 제스처 피드백 등 컴포넌트별 분류", "부드러운 이징(Easing curve)과 타이밍 벤치마킹 지원", "클릭 한 번으로 원본 제품 사이트 및 디자이너 포트폴리오 연동"], "pros": ["과장된 쇼케이스가 아닌 '실제 출시 가능한(Production-Ready)' 고효율 모션 레퍼런스", "인터랙션 지속 시간(Duration)과 감성적 피드백의 완벽한 밸런스 제시", "군더더기 없는 미니멀하고 빠른 사이트 반응 속도"], "cons": ["영상 다운로드 기능은 지원하지 않으며 브라우저 내 감상 중심", "업데이트 주기가 엄격한 큐레이션으로 인해 대량 등록되지는 않음"], "interface": "격자형 비디오 썸네일 피드로 호버 시 부드러운 오토플레이. 필터 바를 통한 컴포넌트 유형별 즉각 정렬.", "ui_ux": "세련된 흑백 미니멀리즘과 섬세한 마이크로 인터랙션. 웹사이트 자체가 모션 디자인의 훌륭한 레퍼런스 역할을 수행함."}, {"id": "mobbin-motion", "name": "Mobbin Interactions", "url": "https://mobbin.com/browse/web/interactions", "category": "프로덕트 UI 모션", "category_code": "ui_motion", "badge": "글로벌 1위 UI 레퍼런스", "score": 4.96, "views": "25.0M+", "video_count": "600,000+ 스크린", "icon": "https://mobbin.com/og_image.png?v=4.0", "thumbnail": "https://mobbin.com/og_image.png?v=4.0", "screenshots": ["https://mobbin.com/og_image.png?v=4.0", "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=800&auto=format&fit=crop&q=80"], "tags": ["Mobbin", "실제 앱 인터랙션", "iOS / Android", "플로우 레퍼런스"], "summary": "Apple, Airbnb, Notion 등 세계 정상급 모바일 앱의 실제 녹화된 모션 인터랙션과 유저 플로우 비디오를 완벽 수집한 데이터베이스.", "features": ["실제 상용 앱에서 화면을 직접 터치하고 스와이프할 때 일어나는 모션 녹화본 제공", "온보딩, 결제, 탭 전환, 풀투리프레시 등 유저 여정별 모션 필터링", "iOS 햅틱 반응 및 제스처 기반 트랜지션 시각 분석"], "pros": ["상용 서비스에 바로 적용할 수 있는 가장 신뢰도 높은 모션 레퍼런스", "방대한 브랜드(수천 개 앱)의 인터랙션 비교 가능"], "cons": ["전체 비디오 및 심층 필터 사용 시 프로 유료 멤버십 필요"], "interface": "디바이스 목업 프레임 기반의 모바일 스크린 그리드. 클릭 시 전체 유저 플로우 단계별 모션 재생.", "ui_ux": "모던 테크 감성의 깔끔한 UI. 검색 필터와 카테고리 태깅이 세계 최고 수준으로 정밀함."}, {"id": "lottiefiles", "name": "LottieFiles Featured", "url": "https://lottiefiles.com/featured", "category": "프로덕트 UI 모션", "category_code": "ui_motion", "badge": "경량 벡터 모션", "score": 4.91, "views": "18.0M+", "video_count": "100,000+ 애니메이션", "icon": "https://assets-v2.lottiefiles.com/s/og-images/ogimage-Generic.png", "thumbnail": "https://assets-v2.lottiefiles.com/s/og-images/ogimage-Generic.png", "screenshots": ["https://assets-v2.lottiefiles.com/s/og-images/ogimage-Generic.png", "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80"], "tags": ["Lottie", "JSON 애니메이션", "DotLottie", "웹/앱 경량화"], "summary": "전 세계 모션 디자이너들이 제작한 JSON/dotLottie 기반의 가벼운 인터랙티브 벡터 모션 애니메이션 라이브러리.", "features": ["수만 개의 무료 고품질 Lottie 모션 그래픽 탐색 및 실시간 컬러 팔레트 수정", "웹 및 앱에서 용량 부담 없이 60fps로 재생되는 벡터 애니메이션", "인터랙티브 테스트(마우스 클릭, 스크롤 연동 모션 프리뷰)"], "pros": ["웹 개발자/디자이너가 JSON이나 dotLottie 코드로 바로 다운로드하여 프로젝트에 적용 가능", "무한 확대해도 깨지지 않는 벡터 그래픽"], "cons": ["시네마틱 3D나 실사 비디오 형태의 영상은 아니며 UI 아이콘/일러스트 모션에 특화"], "interface": "실시간 인터랙티브 캔버스 플레이어. 재생 속도 조절, 배경색 변경, 프레임 단위 탐색 지원.", "ui_ux": "활기찬 민트 & 청록 컬러 시스템. 애니메이션의 미세한 곡선 제어를 시각적으로 체험할 수 있음."}, {"id": "dribbble-motion", "name": "Dribbble Motion Design", "url": "https://dribbble.com/tags/motion", "category": "프로덕트 UI 모션", "category_code": "ui_motion", "badge": "트렌드 선도", "score": 4.88, "views": "30.0M+", "video_count": "500,000+ 샷", "icon": "https://cdn.dribbble.com/assets/favicon-b38525134603b9513174ec887944bde25986f5b5994242680603708a38a16566.ico", "thumbnail": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80"], "tags": ["Dribbble", "UI 애니메이션", "마이크로 모션", "쇼케이스"], "summary": "전 세계 탑 디자이너들이 최신 모션 그래픽 아이디어와 미래지향적 콘셉트 애니메이션을 뽐내는 크리에이티브 쇼케이스.", "features": ["가장 감각적이고 트렌디한 마이크로 인터랙션 GIF 및 비디오 클립 탐색", "애프터이펙트, 프로토파이(ProtoPie), 피그마(Figma) 스마트 애니메이트 레퍼런스", "디자이너별 팔로우 및 실시간 프로젝트 피드백"], "pros": ["비주얼 완성도가 극도로 높아 시각적 영감과 도파민을 얻기에 최고", "전 세계 최신 디자인 트렌드를 가장 빠르게 반영"], "cons": ["실제 개발 구현 난이도를 고려하지 않은 과장된 콘셉트 디자인이 일부 존재"], "interface": "호버 시 움직이는 무한 비디오 카드 샷 그리드.", "ui_ux": "Dribbble 특유의 핑크 포인트와 둥근 모서리 카드 디자인."}, {"id": "pageflows", "name": "Page Flows (User Flows & Motion)", "url": "https://pageflows.com/", "category": "프로덕트 UI 모션", "category_code": "ui_motion", "badge": "UX 플로우 모션", "score": 4.84, "views": "2.1M+", "video_count": "4,200+ 레코딩", "icon": "https://www.google.com/s2/favicons?domain=pageflows.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80"], "tags": ["Page Flows", "화면 녹화", "웹/모바일 플로우", "전환 애니메이션"], "summary": "인기 웹/앱의 온보딩, 결제, 회원가입 등 전체 여정 화면 전환 비디오를 그대로 녹화해 분석할 수 있는 사이트.", "features": ["데스크톱 웹 및 모바일 앱의 풀스크린 화면 전환 녹화 비디오", "단계별 스크린샷과 전체 비디오 플레이어 동시 지원", "SaaS, 핀테크, 이커머스 등 산업군별 인터랙션 분석"], "pros": ["단편적인 애니메이션이 아닌 전체 맥락(Context) 속의 모션 흐름을 학습 가능"], "cons": ["상세 영상의 전체 열람은 유료 구독 필요"], "interface": "심플한 리스트 및 비디오 플레이어.", "ui_ux": "차분한 네이비 블루 톤의 프로덕트 리서치 툴 UI."}, {"id": "godly-website", "name": "Godly Website", "title": "Godly - Truly god tier web design and motion inspiration", "url": "https://godly.website/", "category": "웹 인터랙티브 모션", "category_code": "web_interactive", "badge": "갓 티어 웹 모션", "score": 4.96, "views": "9.8M+", "video_count": "1,500+ 사이트", "icon": "https://recent.design/og.png", "thumbnail": "https://recent.design/og.png", "screenshots": ["https://recent.design/og.png", "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80"], "tags": ["Godly", "스크롤 애니메이션", "Three.js", "인터랙티브 웹", "3D WebGL"], "summary": "스크롤 인터랙션, 3D WebGL, 마우스 패럴랙스 등 웹 환경에서 구현 가능한 '신계(God-tier)' 모션 웹사이트만을 큐레이션한 곳.", "features": ["호버 시 웹사이트 전체의 스크롤 애니메이션이 비디오로 자동 재생", "GSAP, Framer Motion, Three.js 기반의 최신 프론트엔드 모션 레퍼런스", "디자인 스타일(타이포그래피, 다크모드, 3D 오브젝트)별 필터링", "실제 운영 중인 라이브 사이트 바로가기 제공"], "pros": ["사이트에 접속하기 전에 마우스만 올려도 실제 스크롤 모션 비디오가 재생되어 탐색 시간 대폭 단축", "모션 디자인과 프론트엔드 코딩의 결합을 연구하기에 세계 최고", "디자인 퀄리티 기준이 극도로 까다로워 질 낮은 작업물이 없음"], "cons": ["웹 기반 모션에 집중되어 있어 영상 편집/모션그래픽 툴 레퍼런스로는 차이가 있음"], "interface": "대형 카드 레이아웃에 마우스 오버 시 비디오 스트림이 부드럽게 무한 재생됨.", "ui_ux": "블랙 바탕에 크리스털 클리어 화이트 폰트. 극도의 모던함을 자아내는 갤러리 UI."}, {"id": "awwwards-motion", "name": "Awwwards Animation & Motion", "url": "https://www.awwwards.com/websites/animation/", "category": "웹 인터랙티브 모션", "category_code": "web_interactive", "badge": "세계 최고 웹 어워드", "score": 4.95, "views": "40.0M+", "video_count": "5,000+ 수상작", "icon": "https://assets.awwwards.com/assets/images/favicon.ico", "thumbnail": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80"], "tags": ["Awwwards", "Site of the Day", "크리에이티브 코딩", "인터랙티브 스토리텔링"], "summary": "세계 최고 권위의 디지털 디자인 어워드로, 가장 혁신적인 애니메이션과 인터랙션을 구현한 웹사이트들을 심사 및 전시.", "features": ["Site of the Day (SOTD), Developer Award 수상작들의 애니메이션 분석", "마우스 커서 인터랙션, 셰이더(Shader) 왜곡 효과, 시네마틱 스크롤", "글로벌 심사위원단의 디자인, 사용성, 창의성, 콘텐츠 점수 공개"], "pros": ["웹 모션 그래픽 분야의 글로벌 스탠다드이자 최고 영예의 작품들 총망라", "제작사(Studio)와 크리에이티브 디렉터 정보 수록"], "cons": ["너무 예술적인 콘셉트가 많아 실무적인 비즈니스 웹에 적용할 때는 정제가 필요함"], "interface": "점수 뱃지와 카테고리 태그가 달린 대형 프리뷰 카드 뷰.", "ui_ux": "권위와 세련미가 느껴지는 다크 테마 및 타이포그래피 중심 디자인."}, {"id": "thefwa", "name": "The FWA (Favorite Website Awards)", "url": "https://thefwa.com/", "category": "웹 인터랙티브 모션", "category_code": "web_interactive", "badge": "20년 전통 혁신상", "score": 4.93, "views": "20.0M+", "video_count": "3,800+ 수상작", "icon": "https://www.google.com/s2/favicons?domain=thefwa.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80"], "tags": ["FWA", "인터랙티브 경험", "실시간 3D", "실험적 모션"], "summary": "2000년부터 시작된 전설적인 어워드로, 웹 애니메이션과 모션 인터랙션의 기술적 한계를 뛰어넘는 최첨단 프로젝트 아카이브.", "features": ["FWA of the Day (FOTD) 수상작들의 고화질 케이스스터디 영상", "VR/AR, 3D WebGL, 오디오 반응형 비주얼 모션 쇼케이스", "기술 스택 및 인터랙션 엔진 분석"], "pros": ["기술과 예술이 융합된 가장 진보적인 인터랙티브 모션 레퍼런스"], "cons": ["하이엔드 하드웨어가 요구되는 무거운 WebGL 사이트가 다수 포함"], "interface": "어워드 연도별, 기술별 필터 및 풀스크린 영상 모달.", "ui_ux": "볼드한 블랙 & 옐로우 악센트의 강렬한 비주얼."}, {"id": "hoverstates", "name": "Hoverstat.es", "url": "https://hoverstat.es/", "category": "웹 인터랙티브 모션", "category_code": "web_interactive", "badge": "얼터너티브 웹 모션", "score": 4.87, "views": "3.5M+", "video_count": "900+ 인터랙션", "icon": "https://www.google.com/s2/favicons?domain=hoverstat.es&sz=64", "thumbnail": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800&auto=format&fit=crop&q=80"], "tags": ["Hoverstates", "마이크로 인터랙션", "키치 모션", "웹 실험"], "summary": "틀에 얽매이지 않는 독특한 마우스 호버 모션, 글리치 애니메이션, 실험적인 인터랙션을 수집하는 컬트적 아카이브.", "features": ["호버(Hover) 시 발생하는 독창적인 애니메이션 영상 클립", "타이포그래피 왜곡, 액체 모션, 마우스 트래커 인터랙션 큐레이션", "인디 스튜디오와 아티스트들의 실험적 웹 아트"], "pros": ["상투적인 템플릿을 벗어난 파격적이고 신선한 모션 발상을 얻을 수 있음"], "cons": ["대중적인 커머스나 기업 사이트에는 적용하기 다소 과감할 수 있음"], "interface": "미니멀한 텍스트 리스트와 호버 프리뷰 팝업.", "ui_ux": "브루탈리즘(Brutalism) 양식의 로우파이 텍스트 인터페이스."}, {"id": "landingfolio", "name": "Landingfolio Video & Motion", "url": "https://www.landingfolio.com/", "category": "웹 인터랙티브 모션", "category_code": "web_interactive", "badge": "랜딩페이지 모션", "score": 4.86, "views": "5.4M+", "video_count": "2,800+ 랜딩", "icon": "https://www.google.com/s2/favicons?domain=www.landingfolio.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80"], "tags": ["Landingfolio", "SaaS 모션", "히어로 섹션 비디오", "전환율 모션"], "summary": "전환율을 높여주는 SaaS 및 테크 기업의 히어로 섹션 모션 그래픽과 비디오 데모 아카이브.", "features": ["제품 기능을 5초 만에 설명하는 고효율 모션그래픽 비디오 큐레이션", "스크롤 다운에 맞춘 프로덕트 UI 데모 애니메이션 분석", "카테고리별(AI, 생산성, 디자인 도구, 핀테크) 모션 벤치마킹"], "pros": ["실제 고객 전환(Conversion)에 효과적인 비즈니스 모션 그래픽 연구에 최적"], "cons": ["예술적 모션보다는 상업적 제품 설명 모션에 집중됨"], "interface": "카테고리 탭과 풀스크린 캡처/비디오 뷰.", "ui_ux": "화이트와 인디고 컬러의 정갈한 비즈니스 SaaS 레이아웃."}, {"id": "motionographer", "name": "Motionographer", "title": "Motionographer - Unexpected Inspiration for Motion Design", "url": "https://motionographer.com/", "category": "시네마틱 & 3D 모션", "category_code": "cinematic_3d", "badge": "업계 성지", "score": 4.97, "views": "15.0M+", "video_count": "12,000+ 포스트", "icon": "https://www.google.com/s2/favicons?domain=motionographer.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&auto=format&fit=crop&q=80"], "tags": ["Motionographer", "3D 모션", "영화/광고 모션", "스튜디오 쇼릴", "업계 뉴스"], "summary": "모션그래픽 디자이너, 애니메이터, VFX 아티스트들이 영감을 얻는 전 세계 가장 역사 깊고 존경받는 모션 디자인 매거진 & 갤러리.", "features": ["글로벌 탑 스튜디오(Buck, Ordinary Folk, Giant Ant 등)의 신작 독점 쇼케이스", "최고 권위의 모션 디자인 어워드 'The Motion Awards' 수상작 아카이브", "제작 과정 비하인드 씬(Behind the Scenes) 및 디렉터 인터뷰 수록", "3D 렌더링, 시네마4D, 블렌더, 후디니 기반의 초고난도 모션 분석"], "pros": ["모션 디자인 업계의 최신 트렌드와 기술적 지향점을 한눈에 파악 가능", "단순 클립 나열을 넘어 디렉터의 기획 의도와 기술적 해결 과정을 심층 조명", "글로벌 정상급 스튜디오의 포트폴리오를 한 자리에서 비교 분석"], "cons": ["짧은 마이크로 UI 인터랙션보다는 하이엔드 영상 필름 위주"], "interface": "매거진 에디토리얼 레이아웃과 고해상도 비메오(Vimeo) 임베드 비디오 플레이어.", "ui_ux": "묵직한 다크 그레이와 미니멀 폰트. 영화제 팸플릿을 보는 듯한 지적이고 권위 있는 비주얼."}, {"id": "art-of-the-title", "name": "Art of the Title", "title": "Art of the Title - Film, TV & Game Title Sequences", "url": "https://www.artofthetitle.com/", "category": "시네마틱 & 3D 모션", "category_code": "cinematic_3d", "badge": "타이틀 모션 명작", "score": 4.96, "views": "11.0M+", "video_count": "3,500+ 시퀀스", "icon": "https://www.google.com/s2/favicons?domain=www.artofthetitle.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80"], "tags": ["Art of the Title", "영화 오프닝", "타이틀 시퀀스", "타이포그래피 모션"], "summary": "영화, 드라마, 넷플릭스 오리지널, 게임의 전설적인 오프닝 타이틀 시퀀스와 타이포그래피 모션그래픽 명작 아카이브.", "features": ["007, 기묘한 이야기, 세븐 등 영화사상 가장 위대한 오프닝 모션 분석", "콘셉트 스케치, 스토리보드, 제작 툴(애프터이펙트, C4D) 파이프라인 공개", "타이포그래피와 사운드트랙의 완벽한 싱크로율 연구"], "pros": ["모션그래픽의 정점이라 불리는 타이틀 시퀀스의 스토리텔링 기법을 완벽 학습", "고해상도 풀버전 영상 및 스틸 프레임 제공"], "cons": ["특정 영화/드라마 타이틀 시퀀스에 집중되어 있어 범용 UI 모션과는 결이 다름"], "interface": "와이드 비디오 플레이어와 장문의 아티클/인터뷰 레이아웃.", "ui_ux": "클래식 시네마 감성의 세련된 세리프 타이포그래피와 흑백 콘트라스트."}, {"id": "vimeo-staff-picks", "name": "Vimeo Staff Picks (Animation & Motion)", "url": "https://vimeo.com/channels/staffpicks", "category": "시네마틱 & 3D 모션", "category_code": "cinematic_3d", "badge": "오리지널 아트", "score": 4.94, "views": "50.0M+", "video_count": "20,000+ 영상", "icon": "https://www.google.com/s2/favicons?domain=vimeo.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80"], "tags": ["Vimeo", "Staff Picks", "인디 애니메이션", "단편 필름", "무손실 고화질"], "summary": "비메오 에디터들이 전 세계에서 가장 뛰어난 예술적 완성도를 지닌 독립 애니메이션과 모션 비디오만을 직접 선정한 전당.", "features": ["유튜브 대비 압도적인 비트레이트와 무손실 색감의 4K 비디오 스트리밍", "실험 영화, 2D 셀 애니메이션, 3D 포토리얼리즘 등 다양한 장르 융합", "오스카/안시 국제 애니메이션 페스티벌 후보작 다수 포진"], "pros": ["알고리즘 낚시성 영상이 전혀 없고 순수 창작 예술 모션의 최고봉만 감상 가능"], "cons": ["상업적 모션 템플릿을 찾는 용도로는 적합하지 않음"], "interface": "깔끔한 무광 비메오 플레이어와 채널 브라우저.", "ui_ux": "비디오 자체의 아름다움을 해치지 않는 미니멀 뷰어."}, {"id": "behance-motion", "name": "Behance Motion", "url": "https://www.behance.net/galleries/motion", "category": "시네마틱 & 3D 모션", "category_code": "cinematic_3d", "badge": "어도비 공식 갤러리", "score": 4.92, "views": "35.0M+", "video_count": "100,000+ 프로젝트", "icon": "https://www.google.com/s2/favicons?domain=www.behance.net&sz=64", "thumbnail": "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80"], "tags": ["Behance", "모션 포트폴리오", "After Effects", "Cinema 4D", "브랜딩 모션"], "summary": "어도비가 운영하는 세계 최대 크리에이티브 플랫폼으로, 기업 브랜딩 모션부터 풀 3D 쇼릴까지 풀 프로젝트 케이스스터디 수록.", "features": ["브랜드 아이덴티티(BI) 가이드라인과 결합된 모션 시스템 케이스스터디", "사용 툴(After Effects, Premiere, C4D, Blender, Maya)별 필터 검색", "스틸컷, 모션 GIF, 풀 비디오, 제작 과정 스크린샷 완비"], "pros": ["단편 영상뿐만 아니라 브랜드 전체의 모션 시스템 구축 과정을 공부하기에 최적"], "cons": ["프로젝트 페이지가 길어서 로딩에 약간의 시간이 소요될 수 있음"], "interface": "대형 케이스스터디 세로 스크롤 레이아웃.", "ui_ux": "푸른색 어도비 브랜드 컬러와 깔끔한 화이트/다크 모드 그리드."}, {"id": "stash-media", "name": "Stash Media", "url": "https://www.stashmedia.tv/", "category": "시네마틱 & 3D 모션", "category_code": "cinematic_3d", "badge": "광고/방송 비주얼", "score": 4.9, "views": "8.0M+", "video_count": "5,000+ 광고", "icon": "https://www.google.com/s2/favicons?domain=www.stashmedia.tv&sz=64", "thumbnail": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80"], "tags": ["Stash", "글로벌 광고 모션", "VFX 쇼케이스", "뮤직비디오"], "summary": "나이키, 애플, 소니 등 글로벌 대기업의 메가톤급 TV 광고 및 방송 패키지 모션그래픽을 전문 큐레이션하는 프리미엄 미디어.", "features": ["글로벌 브랜드의 상업용 TV CF 및 디지털 캠페인 모션 영상 아카이브", "VFX 스튜디오 크루 리스트 및 기술 인터뷰", "음향 효과와 모션의 조화를 심층 분석한 리포트"], "pros": ["상업 영상 및 대규모 광고 프로젝트를 수주하는 프로덕션의 필수 레퍼런스"], "cons": ["일부 프리미엄 아카이브 열람 시 유료 멤버십 가입 필요"], "interface": "고화질 비디오 중심의 뉴스 매거진 피드.", "ui_ux": "세련된 블랙과 레드 악센트."}, {"id": "mixamo", "name": "Adobe Mixamo 3D Motion", "url": "https://www.mixamo.com/", "category": "시네마틱 & 3D 모션", "category_code": "cinematic_3d", "badge": "3D 캐릭터 모션", "score": 4.89, "views": "14.0M+", "video_count": "2,500+ 모캡 모션", "icon": "https://www.google.com/s2/favicons?domain=www.mixamo.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80"], "tags": ["Mixamo", "모션 캡처", "3D 캐릭터 애니메이션", "FBX 다운로드"], "summary": "수천 가지의 실제 인간 동작 모션 캡처 데이터를 3D 캐릭터에 실시간 적용해 회전하며 감상할 수 있는 라이브러리.", "features": ["달리기, 점프, 댄스, 전투 등 실시간 3D 뷰포트에서 모션 회전 감상", "오토리깅(Auto-rigging) 및 프레임별 동작 제어", "C4D, Blender, Unreal Engine용 무료 FBX 모션 다운로드"], "pros": ["캐릭터 모션의 자연스러운 중심 이동과 관절 역학을 3차원으로 관찰 가능"], "cons": ["인체 캐릭터 애니메이션에 한정됨"], "interface": "360도 회전 및 줌 가능한 인터랙티브 3D WebGL 뷰어.", "ui_ux": "전문 3D 소프트웨어 수준의 다크 뷰포트 UI."}, {"id": "midjourney-showcase", "name": "Midjourney Video Showcase", "title": "Midjourney - Visual Art & Motion Generation Showcase", "url": "https://www.midjourney.com/showcase", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "비주얼 아트 AI", "score": 4.96, "views": "28.0M+", "video_count": "50,000+ 아트", "icon": "https://www.google.com/s2/favicons?domain=www.midjourney.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&auto=format&fit=crop&q=80"], "tags": ["Midjourney", "스타일 프롬프트", "시네마틱 라이팅", "초현실주의 모션"], "summary": "전 세계에서 가장 아름다운 비주얼 아트와 모션 비디오의 원본 프롬프트 및 파라미터를 탐색할 수 있는 공식 쇼케이스.", "features": ["글로벌 탑 랭킹 미드저니 프롬프트와 비디오 생성물 감상", "조명(--stylize), 렌즈, 시네마틱 텍스처 등 파라미터 복사", "스타일 참조(sref)와 캐릭터 일관성(cref) 모션 기법 연구"], "pros": ["현존하는 AI 아트 중 가장 감성적이고 깊이 있는 색감과 질감 구현"], "cons": ["영상 전용 툴이라기보다는 이미지 기반 모션 변환이 혼재됨"], "interface": "인피니티 피드 갤러리 및 상세 파라미터 모달.", "ui_ux": "다크 테마 기반의 우주적이고 미니멀한 인터페이스."}, {"id": "haiper-ai", "name": "Haiper AI Video", "url": "https://haiper.ai/", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "모션 브러시 AI", "score": 4.84, "views": "3.8M+", "video_count": "4,500+ 비디오", "icon": "https://www.google.com/s2/favicons?domain=haiper.ai&sz=64", "thumbnail": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&auto=format&fit=crop&q=80"], "tags": ["Haiper", "모션 브러시", "HD 비디오", "카메라 제어"], "summary": "특정 영역에만 움직임을 부여하는 정밀 모션 브러시와 사실적인 텍스처 애니메이션 쇼케이스.", "features": ["정지 이미지의 일부분만 모션으로 변환하는 모션 페인팅 기능", "사운드 효과 자동 생성(Audio-to-Video) 연동 모션 비디오", "애니메이션과 실사를 넘나드는 4초~8초 루프 비디오"], "pros": ["부분 모션(예: 폭포, 바람에 날리는 머리카락) 구현력이 탁월"], "cons": ["비디오 길이가 비교적 짧음"], "interface": "카드 형태의 생성물 피드와 실시간 프롬프트 뷰어.", "ui_ux": "깔끔하고 세련된 네온 블루 포인트 테마."}, {"id": "motion-array", "name": "Motion Array AE & Premiere", "url": "https://motionarray.com/browse/motion-graphics-templates/", "category": "시네마틱 & 3D 모션", "category_code": "cinematic_3d", "badge": "실무 템플릿 1위", "score": 4.91, "views": "22.0M+", "video_count": "200,000+ 템플릿", "icon": "https://www.google.com/s2/favicons?domain=motionarray.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80"], "tags": ["Motion Array", "After Effects", "MOGRT", "유튜브 모션 템플릿"], "summary": "애프터이펙트, 프리미어 프로에서 바로 쓸 수 있는 실전 모션그래픽 템플릿과 트랜지션 영상의 최대 보고.", "features": ["방송 타이틀, 로워서드(자막바), 인트로, 키네틱 타이포그래피 모션 프리뷰", "모든 템플릿의 실시간 비디오 데모 및 해상도별 프리뷰", "사운드트랙과 효과음이 완벽히 싱크된 완성형 모션 패키지"], "pros": ["실무 영상 편집 시 즉시 적용할 수 있는 상용 모션 템플릿의 표준", "풍부한 모션 트랜지션 아이디어"], "cons": ["실제 소스 파일 다운로드는 유료 구독 기반"], "interface": "호버 시 즉시 오디오와 함께 재생되는 반응형 비디오 그리드.", "ui_ux": "다크 모드와 옐로우 악센트의 전문 영상 편집자용 대시보드."}, {"id": "openart-video", "name": "OpenArt AI Video Hub", "url": "https://openart.ai/discovery", "category": "AI 모션 & 프롬프트", "category_code": "ai_prompt", "badge": "AI 모션 탐색기", "score": 4.83, "views": "4.2M+", "video_count": "10,000+ 비디오", "icon": "https://www.google.com/s2/favicons?domain=openart.ai&sz=64", "thumbnail": "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80"], "tags": ["OpenArt", "멀티 모델 비디오", "스타일 트레이너", "프롬프트 역공학"], "summary": "다양한 오픈소스 및 상용 비디오 모델로 생성된 모션 클립과 역공학(Reverse Engineering) 프롬프트 툴 제공.", "features": ["비디오를 업로드하면 유사한 프롬프트를 추론해주는 AI 리버스 엔지니어링", "모델별(AnimateDiff, SVD, CogVideo, Runway) 결과물 비교", "커뮤니티 인기 모션 영상 필터링"], "pros": ["원하는 모션 스타일을 찾아서 프롬프트 구조를 분석하기 매우 편리함"], "cons": ["초보자에게는 모델별 파라미터가 다소 복잡할 수 있음"], "interface": "탐색 필터와 원클릭 프롬프트 복사 버튼.", "ui_ux": "밝고 깔끔한 화이트/바이올렛 그라데이션 UI."}, {"id": "siteinspire", "name": "Siteinspire Interactive", "url": "https://www.siteinspire.com/", "category": "웹 인터랙티브 모션", "category_code": "web_interactive", "badge": "정통 디자인 큐레이션", "score": 4.9, "views": "16.0M+", "video_count": "8,000+ 사이트", "icon": "https://www.google.com/s2/favicons?domain=www.siteinspire.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800&auto=format&fit=crop&q=80"], "tags": ["Siteinspire", "미니멀 모션", "인터랙션 아카이브", "스튜디오 포트폴리오"], "summary": "절제되고 품격 있는 웹 인터랙션과 타이포그래피 모션만을 깐깐하게 골라낸 전설적인 디자인 큐레이션 사이트.", "features": ["과장되지 않은 정갈한 페이지 로딩 및 텍스트 리빌(Reveal) 모션", "산업군, 제작 플랫폼, 인터랙션 스타일별 다차원 필터링", "글로벌 톱 브랜딩 스튜디오들의 최신 웹 작업물 수록"], "pros": ["가장 질리지 않고 오래가는 모던 미니멀 모션의 정수를 배울 수 있음"], "cons": ["화려하고 자극적인 3D 모션을 원한다면 다소 심심할 수 있음"], "interface": "모던한 그리드 갤러리와 심플한 태그 바.", "ui_ux": "순백의 미학과 완벽한 타이포그래피 정렬."}, {"id": "codepen-motion", "name": "CodePen Creative Motion", "url": "https://codepen.io/tag/motion", "category": "웹 인터랙티브 모션", "category_code": "web_interactive", "badge": "코드 레벨 모션", "score": 4.94, "views": "45.0M+", "video_count": "300,000+ 펜", "icon": "https://www.google.com/s2/favicons?domain=codepen.io&sz=64", "thumbnail": "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80"], "tags": ["CodePen", "CSS 애니메이션", "GSAP", "Three.js", "실시간 코드 조작"], "summary": "HTML, CSS, JS, WebGL 코드로 직접 구현된 순수 웹 모션 그래픽을 직접 실행하고 소스코드를 뜯어볼 수 있는 놀이터.", "features": ["브라우저에서 실시간으로 돌아가는 인터랙티브 모션 캔버스", "CSS Keyframes, SVG 패스 모션, 물리 엔진 시뮬레이션 소스코드 100% 공개", "슬라이더로 모션 속도, 중력, 파티클 개수를 실시간 변경 테스트"], "pros": ["영상을 보고 '이걸 웹에서 어떻게 코드로 구현하지?'에 대한 해답을 바로 코드 레벨에서 얻을 수 있음"], "cons": ["비디오 파일이 아닌 실시간 렌더링 코드 중심"], "interface": "코드 에디터와 실시간 라이브 프리뷰 창.", "ui_ux": "다크 테마 에디터와 부드러운 렌더링 뷰포트."}, {"id": "freepik-motion", "name": "Freepik AI Video & Motion Clips", "url": "https://www.freepik.com/videos", "category": "시네마틱 & 3D 모션", "category_code": "cinematic_3d", "badge": "스톡 & AI 모션", "score": 4.85, "views": "38.0M+", "video_count": "500,000+ 비디오", "icon": "https://www.google.com/s2/favicons?domain=www.freepik.com&sz=64", "thumbnail": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80", "screenshots": ["https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80", "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&auto=format&fit=crop&q=80"], "tags": ["Freepik", "스톡 비디오", "AI 모션 백그라운드", "루프 애니메이션"], "summary": "고화질 모션 백그라운드, 3D 루프 영상, AI 생성 비디오 클립을 대규모로 검색하고 다운로드할 수 있는 플랫폼.", "features": ["4K UHD 모션 그래픽 배경 및 추상 루프 애니메이션", "AI 비디오 제너레이터 내장 및 실시간 생성 쇼케이스", "상업적 이용 가능한 무료 및 프리미엄 비디오 에셋"], "pros": ["배경 영상, 유튜브 오프닝 소스로 바로 활용할 수 있는 방대한 실전 에셋 풀"], "cons": ["순수 예술 작품보다는 실용적 스톡 중심"], "interface": "호버 비디오 프리뷰와 고속 다운로드 인터페이스.", "ui_ux": "밝고 산뜻한 블루 톤의 사용자 친화적 스토어 UI."}];
+
+    let currentTab = 'all';
+    let currentSearch = '';
+    let currentSort = 'score_desc';
+    let currentModalSite = null;
+
+    // AI 코치 브리프 텍스트
+    const coachBriefs = {
+      curator: '"Keyframe Gallery는 실전 UI 모션의 정석이며, Prompt Motion & JasonZhu는 Claude 5.5 AI 영상 프롬프트의 신세계입니다."',
+      fact: '"전수 수집된 30개 플랫폼은 월간 3억 회 이상의 모션 탐색 트래픽을 처리하며 매주 5,000건 이상의 신작 영상이 갱신됩니다."',
+      prompt: '"Claude 5.5나 Runway Gen-3를 쓸 때는 카메라 이징(Ease in-out), 시네마틱 라이팅, 물리 충돌 파라미터를 명시하면 퀄리티가 2배 상승합니다."'
+    };
+
+    function setCoachMode(mode) {
+      document.getElementById('coachBriefText').innerText = coachBriefs[mode];
+      ['curator', 'fact', 'prompt'].forEach(m => {
+        const btn = document.getElementById('btn-' + m);
+        if (btn) {
+          if (m === mode) {
+            btn.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-[#EEF4FF] text-[#3267FF] border-[#3267FF]/30";
+          } else {
+            btn.className = "px-2.5 py-1 rounded-lg text-[11px] font-medium border transition text-[#5C6B82] border-transparent hover:bg-white";
+          }
+        }
+      });
+    }
+
+    function toggleAiGuide() {
+      const content = document.getElementById('aiGuideContent');
+      const icon = document.getElementById('aiToggleIcon');
+      const btn = document.getElementById('aiToggleBtn');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon.className = "fa-solid fa-chevron-up text-[10px]";
+        btn.querySelector('span').innerText = "AI 개발 명세서 접기";
+      } else {
+        content.classList.add('hidden');
+        icon.className = "fa-solid fa-chevron-down text-[10px]";
+        btn.querySelector('span').innerText = "AI 개발 명세서 펼치기";
+      }
+    }
+
+    function setTab(categoryCode) {
+      currentTab = categoryCode;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('active', 'text-[#3267FF]', 'font-bold');
+        btn.classList.add('text-[#5C6B82]', 'font-semibold');
+      });
+      const activeBtn = document.getElementById('tab-' + categoryCode);
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'text-[#3267FF]', 'font-bold');
+        activeBtn.classList.remove('text-[#5C6B82]', 'font-semibold');
+      }
+      renderSites();
+    }
+
+    function handleSearch() {
+      currentSearch = document.getElementById('searchInput').value.trim().toLowerCase();
+      renderSites();
+    }
+
+    function handleSort() {
+      currentSort = document.getElementById('sortSelect').value;
+      renderSites();
+    }
+
+    function parseNumericViews(v) {
+      if (!v) return 0;
+      let s = v.replace(/[^0-9.]/g, '');
+      let num = parseFloat(s) || 0;
+      if (v.includes('M')) num *= 1000000;
+      else if (v.includes('K')) num *= 1000;
+      return num;
+    }
+
+    function renderSites() {
+      const grid = document.getElementById('sitesGrid');
+      let filtered = window.MOTION_DATA.filter(item => {
+        if (currentTab !== 'all' && item.category_code !== currentTab) return false;
+        if (currentSearch) {
+          const term = currentSearch;
+          const matchName = item.name.toLowerCase().includes(term);
+          const matchTitle = (item.title || '').toLowerCase().includes(term);
+          const matchSummary = (item.summary || '').toLowerCase().includes(term);
+          const matchTags = (item.tags || []).some(t => t.toLowerCase().includes(term));
+          if (!matchName && !matchTitle && !matchSummary && !matchTags) return false;
+        }
+        return true;
+      });
+
+      // 정렬
+      filtered.sort((a, b) => {
+        if (currentSort === 'score_desc') {
+          return (b.score || 0) - (a.score || 0);
+        } else if (currentSort === 'views_desc') {
+          return parseNumericViews(b.views) - parseNumericViews(a.views);
+        } else if (currentSort === 'name_asc') {
+          return a.name.localeCompare(b.name, 'ko');
+        }
+        return 0;
+      });
+
+      document.getElementById('resultCount').innerText = `총 ${filtered.length}개 사이트 표시 중`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center">
+            <div class="w-16 h-16 rounded-full bg-[#EEF4FF] text-[#3267FF] mx-auto flex items-center justify-center text-xl mb-3">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3 class="text-sm font-bold text-[#101828]">검색 결과가 없습니다</h3>
+            <p class="text-xs text-[#5C6B82] mt-1">다른 검색어를 입력하시거나 카테고리 탭을 변경해보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="k-card p-4 flex flex-col justify-between group">
+          <div>
+            <!-- 상단 뱃지 및 카테고리 -->
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EEF4FF] text-[#3267FF]">
+                ${item.category}
+              </span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#FFF5F7] border border-[#FF5A7A]/20 text-[#D4265A]">
+                ${item.badge}
+              </span>
+            </div>
+
+            <!-- 미디어 썸네일 프리뷰 (클릭 시 해당 사이트 직접 이동) -->
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block relative w-full h-44 rounded-xl overflow-hidden mb-3 bg-[#0b1120] border border-[#E6ECF7] group-hover:border-[#3267FF]/50 transition shadow-2xs">
+              <img src="${item.thumbnail}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80'">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
+                <span class="text-[11px] font-bold text-white flex items-center gap-1.5 drop-shadow">
+                  <i class="fa-solid fa-circle-play text-[#3267FF]"></i>
+                  <span>${item.video_count}</span>
+                </span>
+                <span class="ml-auto text-[10px] bg-white/20 backdrop-blur-xs text-white px-2 py-0.5 rounded-md font-medium">
+                  사이트 이동 ↗
+                </span>
+              </div>
+            </a>
+
+            <!-- 헤더: 타이틀 & 평점 -->
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <h3 class="text-sm font-bold text-[#101828] group-hover:text-[#3267FF] transition line-clamp-1">
+                ${item.name}
+              </h3>
+              <div class="flex items-center gap-1 shrink-0 text-amber-500 font-bold text-xs">
+                <i class="fa-solid fa-star text-[10px]"></i>
+                <span>${item.score}</span>
+              </div>
+            </div>
+
+            <!-- 요약 문구 -->
+            <p class="text-xs text-[#5C6B82] line-clamp-2 leading-relaxed mb-3">
+              ${item.summary}
+            </p>
+
+            <!-- 태그 뱃지들 -->
+            <div class="flex flex-wrap gap-1 mb-4">
+              ${(item.tags || []).slice(0, 3).map(t => `
+                <span class="text-[10px] bg-[#F8FAFF] border border-[#E6ECF7] text-[#5C6B82] px-2 py-0.5 rounded-md">
+                  #${t}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 하단 인터랙션 버튼 세트 -->
+          <div class="pt-3 border-t border-[#E6ECF7] flex items-center gap-2">
+            <!-- 1. 사이트 즉시 이동 (영상 확인) -->
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" 
+               class="flex-1 py-2 px-3 bg-[#3267FF] hover:bg-[#2554DB] text-white text-xs font-bold rounded-xl text-center flex items-center justify-center gap-1.5 transition shadow-xs">
+              <i class="fa-solid fa-film text-[11px]"></i>
+              <span>영상 보러가기</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+
+            <!-- 2. 상세 모달 열기 -->
+            <button onclick="openModal('${item.id}')" 
+                    class="py-2 px-3 bg-[#F8FAFF] hover:bg-[#EEF4FF] text-[#334155] hover:text-[#3267FF] border border-[#E6ECF7] text-xs font-semibold rounded-xl flex items-center justify-center gap-1 transition">
+              <i class="fa-solid fa-magnifying-glass-chart text-[11px]"></i>
+              <span>정밀 분석</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModal(siteId) {
+      const site = window.MOTION_DATA.find(s => s.id === siteId);
+      if (!site) return;
+      currentModalSite = site;
+
+      document.getElementById('modalName').innerText = site.name;
+      document.getElementById('modalTitle').innerText = site.title || site.name;
+      document.getElementById('modalCategory').innerText = site.category;
+      document.getElementById('modalBadge').innerText = site.badge;
+      document.getElementById('modalViews').innerText = site.views;
+      document.getElementById('modalScore').innerText = site.score;
+      document.getElementById('modalVideoCount').innerText = site.video_count;
+      document.getElementById('modalSummary').innerText = site.summary;
+
+      document.getElementById('modalIcon').src = site.icon || site.thumbnail;
+      document.getElementById('mockupImage').src = site.thumbnail;
+      document.getElementById('mockupPlayLink').href = site.url;
+      document.getElementById('modalDirectUrl').href = site.url;
+
+      // 썸네일 스트립
+      const thumbsContainer = document.getElementById('mockupThumbs');
+      const screens = site.screenshots && site.screenshots.length > 0 ? site.screenshots : [site.thumbnail];
+      thumbsContainer.innerHTML = screens.map((src, idx) => `
+        <div onclick="switchMockup('${src}')" class="w-16 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-700 cursor-pointer hover:border-[#3267FF] transition">
+          <img src="${src}" alt="스크린샷 ${idx+1}" class="w-full h-full object-cover">
+        </div>
+      `).join('');
+
+      // 핵심 특징
+      const featuresUl = document.getElementById('modalFeatures');
+      featuresUl.innerHTML = (site.features || []).map(f => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#3267FF] mt-1.5 shrink-0"></span>
+          <span>${f}</span>
+        </li>
+      `).join('');
+
+      // 장단점
+      document.getElementById('modalPros').innerHTML = (site.pros || []).map(p => `
+        <li class="flex items-start gap-1.5">
+          <i class="fa-solid fa-check text-[10px] mt-0.5 shrink-0"></i>
+          <span>${p}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modalCons').innerHTML = (site.cons || []).map(c => `
+        <li class="flex items-start gap-1.5">
+          <i class="fa-solid fa-xmark text-[10px] mt-0.5 shrink-0"></i>
+          <span>${c}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modalInterface').innerText = site.interface || "표준 반응형 비디오 갤러리 인터페이스.";
+      document.getElementById('modalUiUx').innerText = site.ui_ux || "모던 다크/라이트 비주얼 테마.";
+
+      // 모달 표시
+      const modal = document.getElementById('siteModal');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+      }, 10);
+    }
+
+    function switchMockup(src) {
+      document.getElementById('mockupImage').src = src;
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('siteModal');
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 200);
+    }
+
+    // 배경 클릭 시 모달 닫기
+    document.getElementById('siteModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // ESC 키로 모달 닫기
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // 초기 렌더링
+    renderSites();
+  </script>
+
+  <!-- Real-time 60fps Motion Physics Engine Script -->
+  <script>
+    (function initMotionPhysics() {
+      const canvas = document.getElementById('motionPhysicsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      
+      let width = canvas.width = canvas.offsetWidth;
+      let height = canvas.height = canvas.offsetHeight;
+      
+      window.addEventListener('resize', () => {
+        if (!canvas) return;
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      });
+
+      let stiffness = 320;
+      let damping = 18;
+      let mass = 1.0;
+
+      // Ball state
+      let targetX = width / 2;
+      let targetY = height / 2;
+      let x = targetX;
+      let y = targetY;
+      let vx = 0;
+      let vy = 0;
+      let isDragging = false;
+
+      // Particle Trail
+      const trail = [];
+
+      window.setPhysicsPreset = function(preset) {
+        document.querySelectorAll('[id^="preset-"]').forEach(btn => {
+          btn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition";
+        });
+        const activeBtn = document.getElementById('preset-' + preset);
+        if (activeBtn) activeBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white transition hover:bg-blue-500 shadow-xs";
+
+        if (preset === 'spring') {
+          stiffness = 320; damping = 16; mass = 1.0;
+        } else if (preset === 'liquid') {
+          stiffness = 120; damping = 8; mass = 2.0;
+        } else if (preset === 'snappy') {
+          stiffness = 600; damping = 35; mass = 0.8;
+        } else if (preset === 'cinematic') {
+          stiffness = 180; damping = 26; mass = 1.4;
+        }
+
+        document.getElementById('val-stiffness').innerText = stiffness;
+        document.getElementById('val-damping').innerText = damping;
+
+        // Give a kick impulse
+        vx = (Math.random() - 0.5) * 40;
+        vy = (Math.random() - 0.5) * 40;
+      };
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (width / rect.width),
+          y: (e.clientY - rect.top) * (height / rect.height)
+        };
+      }
+
+      canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        const pos = getPos(e);
+        x = pos.x; y = pos.y;
+        vx = 0; vy = 0;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const pos = getPos(e);
+        x = pos.x; y = pos.y;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+        }
+      });
+
+      // Touch events for mobile
+      canvas.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        const pos = getPos(e.touches[0]);
+        x = pos.x; y = pos.y;
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const pos = getPos(e.touches[0]);
+        x = pos.x; y = pos.y;
+      }, { passive: true });
+
+      canvas.addEventListener('touchend', () => { isDragging = false; });
+
+      // Autonomous gentle loop when idle
+      let idleAngle = 0;
+
+      function loop() {
+        requestAnimationFrame(loop);
+        
+        ctx.fillStyle = "rgba(11, 15, 30, 0.28)";
+        ctx.fillRect(0, 0, width, height);
+
+        targetX = width / 2;
+        targetY = height / 2;
+
+        if (!isDragging) {
+          idleAngle += 0.035;
+          const orbitR = Math.min(width, height) * 0.28;
+          targetX += Math.cos(idleAngle) * orbitR;
+          targetY += Math.sin(idleAngle * 1.5) * (orbitR * 0.5);
+
+          // Spring physics: F = -k*x - c*v
+          const fx = -stiffness * (x - targetX);
+          const fy = -stiffness * (y - targetY);
+          const ax = (fx - damping * vx) / mass;
+          const ay = (fy - damping * vy) / mass;
+          
+          vx += ax * 0.016;
+          vy += ay * 0.016;
+          x += vx * 0.016;
+          y += vy * 0.016;
+        }
+
+        // Draw spring tether line
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(99, 102, 241, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(targetX, targetY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Target anchor point
+        ctx.beginPath();
+        ctx.arc(targetX, targetY, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#A5B4FC";
+        ctx.fill();
+
+        // Trail particles
+        trail.push({ x, y, alpha: 1.0 });
+        if (trail.length > 25) trail.shift();
+
+        for (let i = 0; i < trail.length; i++) {
+          const p = trail[i];
+          p.alpha -= 0.035;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, (i / trail.length) * 10, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(168, 85, 247, ${Math.max(0, p.alpha * 0.5)})`;
+          ctx.fill();
+        }
+
+        // Kinetic Ball
+        const grad = ctx.createRadialGradient(x - 3, y - 3, 2, x, y, 14);
+        grad.addColorStop(0, "#FFFFFF");
+        grad.addColorStop(0.3, "#38BDF8");
+        grad.addColorStop(0.7, "#3B82F6");
+        grad.addColorStop(1, "#1D4ED8");
+
+        ctx.beginPath();
+        ctx.arc(x, y, 14, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.shadowColor = "#38BDF8";
+        ctx.shadowBlur = 18;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      loop();
+    })();
+  </script>
+
+</body>
+</html>

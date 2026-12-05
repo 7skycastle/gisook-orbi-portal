@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "52ebe477-64d7-4115-ab57-ac662dd0d6c2",
+  "revision": 1,
+  "name": "SBS아카데미 AIX학원 분당점",
+  "updatedAt": "2026-10-20T10:25:19.207462Z",
+  "academy": {
+    "name": "SBS아카데미 AIX학원 분당점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "20년 전통 SBS아카데미AIX학원. AI 디자인·모션·웹툰·인테리어 국비지원 교육, 70만 수강생이 선택한 취업 포트폴리오 과정. 무료 상담 031-608-5530",
+    "phone": "031-608-5530",
+    "url": "https://bundang.sbsart.com",
+    "address": "경기 성남시 분당구 서현동 248-5 5층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#232222",
+      "border": "#221155"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "6c7e14bb-aa3b-401c-8a1e-ab6c90231338",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "85191b1c-0ada-4730-8323-6a5dcff6a97e",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미 AIX학원 분당점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-608-5530",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "15a003ac-ece5-4435-8b8f-452755fe34e6",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미AIX학원 | AI 디자인·영상 국비지원 교육 | SBS아카데미AIX학원",
+            "body": "20년 전통 SBS아카데미AIX학원. AI 디자인·모션·웹툰·인테리어 국비지원 교육, 70만 수강생이 선택한 취업 포트폴리오 과정. 무료 상담 031-608-5530",
+            "button": "입학 상담 신청",
+            "link": "031-608-5530",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "33d7e757-7b82-4c05-8c4d-322cc95c3836",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미 AIX학원 분당점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5fd7175e-0fd2-4930-972f-a11b35e06756",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "실시간 수강후기",
+            "body": "그림 초보인 저에게 맞춰서 친절하고 알기 쉽게 설명해 주셔서 좋았습니다.\n그림 초보인 저에게 맞춰서 친절하고 알기 쉽게 설명해 주셔서 좋았습니다.\n실무 위주 커리큘럼이라 포트폴리오가 자연스럽게 완성돼서 만족합니다.\n실무 위주 커리큘럼이라 포트폴리오가 자연스럽게 완성돼서 만족합니다.\n질문할 때마다 바로바로 피드백을 받아서 혼자 공부할 때보다 성장이 빨랐어요.",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5145b32e-b008-44ce-9920-6c71c965a26f",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8a81adab-5e60-4a56-913e-3b4230a57c63",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5cc1cf1a-0d8b-4088-a2e8-743c72bcb52e",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "CourseLine-up",
+            "body": "전화 상담: 031-608-5530\n위치: 경기 성남시 분당구 서현동 248-5 5층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-608-5530",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "aa27f132-e615-4031-9149-19c10bd3604d",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 SBS아카데미 AIX학원 분당점. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 서현동 248-5 5층 | 대표번호: 031-608-5530",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

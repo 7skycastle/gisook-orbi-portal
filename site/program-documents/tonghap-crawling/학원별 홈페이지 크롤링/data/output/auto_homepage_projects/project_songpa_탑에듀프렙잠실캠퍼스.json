@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "id": "517e8ecc-2a01-4d40-a979-fd20c5599837",
+  "revision": 1,
+  "name": "탑에듀프렙 잠실캠퍼스",
+  "updatedAt": "2026-10-20T10:25:21.944894Z",
+  "academy": {
+    "name": "탑에듀프렙 잠실캠퍼스",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "압구정·잠실·센텀 3개 캠퍼스 오프라인 그룹수업과 전국 어디서나 가능한 온라인 1:1 과외를 결합한 SAT·IB·AP·수학·영어 전문 유학원. 매일 온라인 숙제 관리와 성적 리포트로 학부모와 함께하는 학습관리.",
+    "phone": "1555-0982",
+    "url": "https://sat-ib-ap.topeduprep.uk/",
+    "address": "서울 송파구 잠실동 22-6"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#e3be6f",
+      "border": "#c6952e"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "737fb5cc-5de2-4677-ba66-f691a3b7cd0c",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "ccfed83a-2d7d-497f-9661-845607e38f2d",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "탑에듀프렙 잠실캠퍼스",
+            "body": "",
+            "button": "상담 문의",
+            "link": "1555-0982",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "54dc5e4a-369e-4a44-94fd-376cea933416",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "등록부터 성적 리포트까지, 하나의 흐름으로",
+            "body": "레벨테스트로 시작해서, 온·오프라인 수업과 매일의 관리가 자연스럽게 이어집니다.\nSAT · IB · AP · 내신 진단으로 현재 위치와 목표 점수를 확인합니다.\n오프라인 그룹 / 온라인 1:1 / 혼합형 중 학생에게 맞는 방식을 설계합니다.\n수업 직후 배정되는 온라인 숙제와 강사 첨삭이 매일 반복됩니다.\n학부모에게 학습 현황과 모의고사 성적 추이를 정기적으로 전달합니다.",
+            "button": "입학 상담 신청",
+            "link": "1555-0982",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "89ef5973-7e67-4c0e-a7bb-26017461253c",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "성적은 우연이 아니라,매일 관리되는 결과입니다.",
+            "body": "매일 관리되는 결과\n압구정 · 잠실 · 센텀 3개 캠퍼스의 오프라인 그룹수업과, 전국 어디서나 접속 가능한 온라인 1:1 과외를 하나의 학습관리 시스템으로 연결합니다. SAT · IB · AP · 수학 · 영어, 유학 전 과정을 탑에듀프렙이 함께 설계합니다.\n오프라인 캠퍼스\n온라인 접속 가능 지역 제한 없음\n온라인 숙제 · 첨삭 · 리포트",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "성적은 우연이 아니라,매일 관리되는 결과입니다.",
+                "body": "매일 관리되는 결과\n압구정 · 잠실 · 센텀 3개 캠퍼스의 오프라인 그룹수업과, 전국 어디서나 접속 가능한 온라인 1:1 과외를 하나의 학습관리 시스템으로 연결합니다. SAT · IB · AP · 수학 · 영어, 유학 전 과정을 탑에듀프렙이 함께 설계합니다.\n오프라인 캠퍼스\n온라인 접속 가능 지역 제한 없음\n온라인 숙제 · 첨삭 · 리포트"
+              },
+              {
+                "title": "Mock Test로 지금 실력을 직접 확인해보세요.",
+                "body": "SAT · IB · AP 샘플 문항 10개, 8분 타이머로 실제 시험처럼 풀어볼 수 있습니다."
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f41baf88-662f-425c-b7b5-4900918b84ff",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "메가스터디식 그룹수업 + 1:1 온라인 과외, 두 가지를 다 가진 학원",
+            "body": "학원에 나올 수 있는 학생은 캠퍼스에서, 유학·전학·거리 문제로 나올 수 없는 학생은 온라인으로 — 같은 커리큘럼, 같은 관리 시스템 안에서 함께 갑니다.\n압구정 · 잠실 · 센텀 캠퍼스에서 진행되는 소수정예 그룹수업. 레벨별 반편성으로 또래와 경쟁하며 실전 감각을 키웁니다.\n주중 정규반 + 주말 집중반 운영\n방학 오프라인 특강 (단기 완성 커리큘럼)\n학생 맞춤 개인 진도 상담 병행",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "메가스터디식 그룹수업 + 1:1 온라인 과외, 두 가지를 다 가진 학원",
+                "body": "학원에 나올 수 있는 학생은 캠퍼스에서, 유학·전학·거리 문제로 나올 수 없는 학생은 온라인으로 — 같은 커리큘럼, 같은 관리 시스템 안에서 함께 갑니다."
+              },
+              {
+                "title": "압구정 · 잠실 · 센텀, 3개 캠퍼스",
+                "body": "가까운 캠퍼스에서 그룹수업을 듣고, 필요할 땐 언제든 온라인으로 전환할 수 있습니다.\n압구정역 5분거리\n잠실새내역 1분거리\n센텀역 5분거리"
+              },
+              {
+                "title": "압구정 · 잠실 · 센텀, 3개 캠퍼스",
+                "body": "가까운 캠퍼스에서 그룹수업을 듣고, 필요할 땐 언제든 온라인으로 전환할 수 있습니다."
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "bf4d6637-7bdb-4215-938b-e99d49d8ddcd",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f52cd46d-7770-4d9e-bd14-fa0d3c6daceb",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "학원생 · 학부모 후기",
+            "body": "개인정보 보호를 위해 이니셜과 일부 정보를 가리고 게재합니다.\n\"해외에 있어서 학원을 못 다닐 줄 알았는데, 온라인 1:1로 압구정 캠퍼스랑 똑같은 진도로 수업받고 있어요. 매일 숙제 리포트가 와서 관리받는 느낌이 확실히 다릅니다.\"\n온라인 1:1 · SAT 준비\nSAT +180\n\"IB Math AA HL이 너무 막막했는데 잠실 캠퍼스 그룹수업 + 온라인 개인첨삭 병행하면서 IA 방향까지 같이 잡아주셔서 성적이 확실히 올랐어요.\"",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "학원생 · 학부모 후기",
+                "body": "개인정보 보호를 위해 이니셜과 일부 정보를 가리고 게재합니다."
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3f6535ed-e5fc-4594-869a-c204b78d9c28",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 1555-0982\n위치: 서울 송파구 잠실동 22-6",
+            "button": "전화 상담 연결",
+            "link": "tel:1555-0982",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1210ed41-7282-4126-bbc8-22a61c329653",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 탑에듀프렙 잠실캠퍼스. All rights reserved.",
+            "body": "주소: 서울 송파구 잠실동 22-6 | 대표번호: 1555-0982",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

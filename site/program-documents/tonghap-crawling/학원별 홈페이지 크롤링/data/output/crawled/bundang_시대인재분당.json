@@ -1,0 +1,74 @@
+{
+  "url": "http://www.sdij.com/",
+  "status": "partial_meta_only",
+  "academy_info": {
+    "name": "시대인재 분당",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 정자동 8-4 태남프라자 ​8층 805호",
+    "phone": "031-718-2373",
+    "brand": "시대인재"
+  },
+  "meta": {
+    "title": "시대인재",
+    "description": "2026 수능 전과목 만점자 배출. 대치, 목동, 반포, 분당, 대전 단과, 재수종합반, 시대인재북스",
+    "og_image": "https://unite.sdij.com/common/logo_sidae.jpg",
+    "keywords": []
+  },
+  "gnb_menus": [],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "시대인재",
+      "body": "2026 수능 전과목 만점자 배출. 대치, 목동, 반포, 분당, 대전 단과, 재수종합반, 시대인재북스",
+      "items": []
+    },
+    "about": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "programs": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": []
+}

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "52ab9b35-c9c6-440b-83df-4ff56ac232f0",
+  "revision": 1,
+  "name": "김시현스카이수학전문학원",
+  "updatedAt": "2026-10-20T10:25:18.503452Z",
+  "academy": {
+    "name": "김시현스카이수학전문학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "김시현스카이수학전문학원 공식 홈페이지입니다.",
+    "phone": "051-527-5388",
+    "url": "http://blog.naver.com/ksh-sky/",
+    "address": "부산 연제구 거제동 1477-4 4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "b22e3563-7770-414b-b660-38e0b4f43a49",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "0448bff3-a282-4fb3-b1ab-300ec662e546",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "김시현스카이수학전문학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "051-527-5388",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "27e696d2-9d33-4128-ae80-23d4d0b357aa",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "김시현SKY수학전문학원 : 네이버 블로그",
+            "body": "김시현스카이수학전문학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "051-527-5388",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4619b7d2-64b1-4f09-9970-e2c99a0d6d98",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "김시현스카이수학전문학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2be91033-4182-464f-9217-3703649a5e8b",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "319cac11-841e-41e4-aabb-4bbd5de8a7dd",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7c6703ba-d426-4706-aa31-48e4c37842a1",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a37e6cbf-daba-4c69-9ca8-1668052bd272",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 051-527-5388\n위치: 부산 연제구 거제동 1477-4 4층",
+            "button": "전화 상담 연결",
+            "link": "tel:051-527-5388",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "03ace471-3777-4056-be49-9edacc737cab",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 김시현스카이수학전문학원. All rights reserved.",
+            "body": "주소: 부산 연제구 거제동 1477-4 4층 | 대표번호: 051-527-5388",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

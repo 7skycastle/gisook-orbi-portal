@@ -1,0 +1,1052 @@
+[
+  {
+    "ch": "The Coding Sloth",
+    "country": "해외",
+    "id": "szkVpJeb024",
+    "title": "AI Agents Are Finally Easy to Use",
+    "upload_date": "20260915",
+    "view_count": 68706,
+    "description": "Try Brilliant's tutor for free: https://brilliant.org/TheCodingSloth/ You’ll also get 20% off an annual Premium subscription.\n\nGrok bot time. It's time to grok it hard. Grok it good. Grok responsibly. Grok good. Grok safely. Never grok too much.\n\nGrok bot: https://grok.com/refer/bot?code=9H399FGXERXA\n\n// USEFUL GROK BOT RESOURCES //\nhttps://x.ai/bot/guides\nhttps://botdirectory.ai/\nhttps://www.grokbots.page/\nhttps://github.com/RongleCat/awesome-grok-bot\nhttps://grokbots.ai/\n\n// SLOTH ARTISTS //\nThumbnail + video: cprenchpries_ - https://www.instagram.com/cprenchpries_/\nVideo: yuuriiww - https://www.instagram.com/yuuriiww\n\n// NEWSLETTER //\nSloth Bytes: https://slothbytes.beehiiv.com/subscribe\n\n// BUSINESS INQUIRIES //\nFor business: thecodingsloth@smoothmedia.co\nFor brand partnerships: https://tally.so/r/mZVvKa\n\n// SOCIALS //\nTwitter: https://twitter.com/TheCodingSloth1\nTikTok: https://www.tiktok.com/@thecodingsloth\nDiscord: https://discord.gg/2ByMHqTNca\n\n// TOOLS/THINGS I REALLY LIKE //\nIf you wanna build 10x developer level projects check out CodeCrafters (40% off):\nhttps://app.codecrafters.io/join?via=TheCodingSloth\nIf you want to build an awesome newsletter like Sloth Bytes I use beehiiv (20% off):\nhttps://www.beehiiv.com?via=the-coding-sloth\n\n(some of these links are affiliates, so I'll earn some money which supports the channel!)\n\nThis video was sponsored by Brilliant.",
+    "chapters": null
+  },
+  {
+    "ch": "Jack Roberts",
+    "country": "해외",
+    "id": "UE9rL6S8Je0",
+    "title": "9 Free Repos So Good They Feel Illegal (Claude)",
+    "upload_date": "20261120",
+    "view_count": 50412,
+    "description": "🔥 Firecrawl (1,000 free credits): https://www.firecrawl.dev/jack-roberts\n🩵 Free 9 Repo Pack: https://bit.ly/3WICqxZ\n📈 Agentic OS + Community: https://bit.ly/4kol0y5\n\n👋 Howdy\nHey, I'm Jack, I built and sold my last tech startup with a Gazillion customers, now I'm building AI startups and I share stuff that works. I quit my corporate job to do my start-up and have never looked back since.\n\n💬 Overview\nYou and I go through 9 free GitHub repos that make Claude so good it feels illegal, and I tested every single one. We start with Free LLM API, which runs the Claude Code harness on 87 free providers for $0. I did 22 runs against regular Claude Code: it passed every small job, but it was 2.6 to 4.6 times slower and only passed 2 of 3 big jobs. Then Agent Desktop gives any model, even DeepSeek V4.1 Flash, computer control with a list of buttons instead of screenshots, and Firecrawl reads websites for Claude: a full brand extraction, a competitor analysis, and 2,900 tokens instead of 58,000 for the same page.\n\nNext, Lemo Opuscar gives you 99 film styles made in code with no camera, Cardboard (backed by Y Combinator) edits your footage from one text file in plain words, and Addy Osmani's Agent Skills make Claude spec, plan, build, test, review and ship like a senior engineer. We test Everything Claude Code with all 314 skills against just 7, clean up AI copy with my Slop Monster, try Meta's Astryx design system, turn Claude into a full game studio with 49 agents, and finish with Heretic, which took a small Qwen model from refusing 92 of 100 requests down to 4. Grab that beautiful coffee, and let's dive straight in.\n\nLinks\n🔥 Firecrawl (1,000 free credits): https://www.firecrawl.dev/jack-roberts\n📈 Agentic OS + Full Course & Community: https://bit.ly/4kol0y5\n🩵 Free 9 Repo Pack: https://bit.ly/3WICqxZ\n🆓 Free LLM API: https://github.com/tashfeenahmed/freellmapi\n🖱️ Agent Desktop: https://github.com/vercel-labs/agent-desktop\n🎞️ Lemo Opuscar: https://github.com/lemomo-ai/lemo-opuscar\n✂️ Cardboard: https://bit.ly/4ks8CiX\n🧑‍💻 Agent Skills: https://github.com/addyosmani/agent-skills\n🏗️ Everything Claude Code: https://github.com/affaan-m/everything-claude-code\n🧹 Slop Monster (Free): https://github.com/ItsssssJack/SlopMonster\n🧩 Astryx by Meta: https://github.com/meta/astryx\n🎨 Power Design (Free Skill): https://github.com/ItsssssJack/power-design\n🎮 Claude Code Game Studios: https://github.com/Donchitos/Claude-Code-Game-Studios\n🔓 Heretic: https://github.com/p-e-w/heretic\n🎬 Higgsfield (Image & Video for Claude): https://bit.ly/4z3p9gK\n☁️ Claude: https://claude.ai/\n🗣️ Glaido (FREE Month): https://get.glaido.com/jack\n\n▶️ Watch Next\nUncensored AI Feels Illegal... Use it Whilst You Can: https://youtu.be/FbiOr73tRPk\n\n⌚️ Stamps:\n0:00 - 9 Free Repos for Claude\n0:30 - Free LLM API\n1:00 - The Driver and the Car\n1:52 - A Free Claude Code\n2:07 - Free vs Claude Code: 22 Runs\n2:53 - Get the Free 9 Repo Pack\n3:31 - How the Free Router Works\n4:17 - What It's Good and Bad For\n5:01 - Set Up Free LLM API\n5:29 - Agent Desktop\n6:02 - Buttons, Not Screenshots\n6:41 - Give Any Model Hands\n7:35 - Firecrawl\n8:07 - Full Brand Extraction\n9:01 - Competitor Analysis\n9:34 - Ask Websites Questions\n9:52 - 58,000 Tokens vs 2,900\n10:21 - Connect Firecrawl to Claude\n11:08 - Lemo Opuscar: Film With No Camera\n11:23 - Agentic OS + Community\n11:42 - Why Unique Styles Beat AI Slop\n13:31 - Set It Up + The Catch\n14:30 - Cardboard: AI Video Editor\n15:36 - Edit in Plain Words\n16:22 - Made Fully in Cardboard\n17:05 - Switch Models Any Time\n18:10 - Agent Skills: Claude as a Senior Engineer\n18:39 - Spec, Plan, Build, Test, Review, Ship\n19:17 - The Catch: Slower on Simple Jobs\n20:49 - Everything Claude Code\n21:22 - 314 Skills vs 7: The Test\n21:41 - The Inspector + The Diary\n22:54 - Slop Monster\n23:43 - Before and After: Landing Page\n24:30 - Cold Email + Refund Reply\n25:18 - Astryx by Meta\n25:57 - Does It Remove AI Slop?\n26:35 - Quick Fix: Power Design\n27:18 - Claude Code Game Studios\n27:52 - One Prompt vs the Studio\n28:55 - Prototype or Studio Mode\n29:13 - Heretic: Uncensor Any Model\n29:59 - How Heretic Works\n30:21 - 92 Refusals Down to 4\n30:43 - What Comes Next\n\nLearn the 9 best free GitHub repos for Claude Code: Free LLM API, Agent Desktop, Lemo Opuscar, Agent Skills, Everything Claude Code, Slop Monster, Astryx, Claude Code Game Studios and Heretic, plus how Firecrawl and Cardboard fit in.\n\n#ClaudeCode #Claude #GitHub #OpenSource #Firecrawl #AITools",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "9 Free Repos for Claude",
+        "end_time": 30
+      },
+      {
+        "start_time": 30,
+        "title": "Free LLM API",
+        "end_time": 60
+      },
+      {
+        "start_time": 60,
+        "title": "The Driver and the Car",
+        "end_time": 112
+      },
+      {
+        "start_time": 112,
+        "title": "A Free Claude Code",
+        "end_time": 127
+      },
+      {
+        "start_time": 127,
+        "title": "Free vs Claude Code: 22 Runs",
+        "end_time": 173
+      },
+      {
+        "start_time": 173,
+        "title": "Get the Free 9 Repo Pack",
+        "end_time": 211
+      },
+      {
+        "start_time": 211,
+        "title": "How the Free Router Works",
+        "end_time": 257
+      },
+      {
+        "start_time": 257,
+        "title": "What It's Good and Bad For",
+        "end_time": 301
+      },
+      {
+        "start_time": 301,
+        "title": "Set Up Free LLM API",
+        "end_time": 329
+      },
+      {
+        "start_time": 329,
+        "title": "Agent Desktop",
+        "end_time": 362
+      },
+      {
+        "start_time": 362,
+        "title": "Buttons, Not Screenshots",
+        "end_time": 401
+      },
+      {
+        "start_time": 401,
+        "title": "Give Any Model Hands",
+        "end_time": 455
+      },
+      {
+        "start_time": 455,
+        "title": "Firecrawl",
+        "end_time": 487
+      },
+      {
+        "start_time": 487,
+        "title": "Full Brand Extraction",
+        "end_time": 541
+      },
+      {
+        "start_time": 541,
+        "title": "Competitor Analysis",
+        "end_time": 574
+      },
+      {
+        "start_time": 574,
+        "title": "Ask Websites Questions",
+        "end_time": 592
+      },
+      {
+        "start_time": 592,
+        "title": "58,000 Tokens vs 2,900",
+        "end_time": 621
+      },
+      {
+        "start_time": 621,
+        "title": "Connect Firecrawl to Claude",
+        "end_time": 668
+      },
+      {
+        "start_time": 668,
+        "title": "Lemo Opuscar: Film With No Camera",
+        "end_time": 683
+      },
+      {
+        "start_time": 683,
+        "title": "Agentic OS + Community",
+        "end_time": 702
+      },
+      {
+        "start_time": 702,
+        "title": "Why Unique Styles Beat AI Slop",
+        "end_time": 811
+      },
+      {
+        "start_time": 811,
+        "title": "Set It Up + The Catch",
+        "end_time": 870
+      },
+      {
+        "start_time": 870,
+        "title": "Cardboard: AI Video Editor",
+        "end_time": 936
+      },
+      {
+        "start_time": 936,
+        "title": "Edit in Plain Words",
+        "end_time": 982
+      },
+      {
+        "start_time": 982,
+        "title": "Made Fully in Cardboard",
+        "end_time": 1025
+      },
+      {
+        "start_time": 1025,
+        "title": "Switch Models Any Time",
+        "end_time": 1090
+      },
+      {
+        "start_time": 1090,
+        "title": "Agent Skills: Claude as a Senior Engineer",
+        "end_time": 1119
+      },
+      {
+        "start_time": 1119,
+        "title": "Spec, Plan, Build, Test, Review, Ship",
+        "end_time": 1157
+      },
+      {
+        "start_time": 1157,
+        "title": "The Catch: Slower on Simple Jobs",
+        "end_time": 1249
+      },
+      {
+        "start_time": 1249,
+        "title": "Everything Claude Code",
+        "end_time": 1282
+      },
+      {
+        "start_time": 1282,
+        "title": "314 Skills vs 7: The Test",
+        "end_time": 1301
+      },
+      {
+        "start_time": 1301,
+        "title": "The Inspector + The Diary",
+        "end_time": 1374
+      },
+      {
+        "start_time": 1374,
+        "title": "Slop Monster",
+        "end_time": 1423
+      },
+      {
+        "start_time": 1423,
+        "title": "Before and After: Landing Page",
+        "end_time": 1470
+      },
+      {
+        "start_time": 1470,
+        "title": "Cold Email + Refund Reply",
+        "end_time": 1518
+      },
+      {
+        "start_time": 1518,
+        "title": "Astryx by Meta",
+        "end_time": 1557
+      },
+      {
+        "start_time": 1557,
+        "title": "Does It Remove AI Slop?",
+        "end_time": 1595
+      },
+      {
+        "start_time": 1595,
+        "title": "Quick Fix: Power Design",
+        "end_time": 1638
+      },
+      {
+        "start_time": 1638,
+        "title": "Claude Code Game Studios",
+        "end_time": 1672
+      },
+      {
+        "start_time": 1672,
+        "title": "One Prompt vs the Studio",
+        "end_time": 1735
+      },
+      {
+        "start_time": 1735,
+        "title": "Prototype or Studio Mode",
+        "end_time": 1753
+      },
+      {
+        "start_time": 1753,
+        "title": "Heretic: Uncensor Any Model",
+        "end_time": 1799
+      },
+      {
+        "start_time": 1799,
+        "title": "How Heretic Works",
+        "end_time": 1821
+      },
+      {
+        "start_time": 1821,
+        "title": "92 Refusals Down to 4",
+        "end_time": 1843
+      },
+      {
+        "start_time": 1843,
+        "title": "What Comes Next",
+        "end_time": 1850
+      }
+    ]
+  },
+  {
+    "ch": "민둥이 | 쉽게 배우는 AI",
+    "country": "국내",
+    "id": "ueufjTur43U",
+    "title": "How Anthropic Validates AI Code | A Complete Guide",
+    "upload_date": "20261125",
+    "view_count": 199,
+    "description": "클로드 코드 팀은 코드의 약 90%를 클로드가 쓰고, 리뷰까지 AI에게 맡깁니다.\n그렇다면 AI가 놓치는 버그는 어떻게 잡을까요?\n애디 오스마니가 공식 블로그에 공개한 클로드 코드 팀의 검증 방법을 하나씩 정리했습니다.\n\n📌 원문과 핵심 정리본은 고정 댓글에 있습니다.\n\n00:00 도입\n00:55 verify 스킬: 검증 절차까지 자동화한다\n02:11 세 가지 테스트: 검증의 신뢰성을 높이는 방법\n03:48 훅과 /goal: 테스트를 빠뜨리지 않게 한다\n04:51 커밋 게이트: 검증하지 않은 커밋을 막는다\n06:00 검사하는 쪽도 검사한다\n07:05 놓친 것은 규칙으로\n08:18 읽는 일에서 증거를 보는 일로\n\n원문: How the Claude Code team thinks about verification (Addy Osmani)\nhttps://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "도입",
+        "end_time": 55
+      },
+      {
+        "start_time": 55,
+        "title": "verify 스킬: 검증 절차까지 자동화한다",
+        "end_time": 131
+      },
+      {
+        "start_time": 131,
+        "title": "세 가지 테스트: 검증의 신뢰성을 높이는 방법",
+        "end_time": 228
+      },
+      {
+        "start_time": 228,
+        "title": "훅과 /goal: 테스트를 빠뜨리지 않게 한다",
+        "end_time": 291
+      },
+      {
+        "start_time": 291,
+        "title": "커밋 게이트: 검증하지 않은 커밋을 막는다",
+        "end_time": 360
+      },
+      {
+        "start_time": 360,
+        "title": "검사하는 쪽도 검사한다",
+        "end_time": 425
+      },
+      {
+        "start_time": 425,
+        "title": "놓친 것은 규칙으로",
+        "end_time": 498
+      },
+      {
+        "start_time": 498,
+        "title": "읽는 일에서 증거를 보는 일로",
+        "end_time": 550
+      }
+    ]
+  },
+  {
+    "ch": "AI LABS",
+    "country": "해외",
+    "id": "M2obvRkNHXw",
+    "title": "NVIDIA Just Released Something To Fix Claude Skills",
+    "upload_date": "20261119",
+    "view_count": 21814,
+    "description": "Claude skills often break in ways you never see. NVIDIA's free SkillEvaluator finds why. Whether you're trying top Claude skills, new Claude skills or Claude skills 2.0, here's the Claude skills setup, how to use Claude skills with it, and how we took one from 82 to 95.2.\n\nNVIDIA SkillEvaluator on GitHub: https://github.com/NVIDIA/SkillEvaluator\n\nCommunity with All Resources: https://ailabspro.io/?v=M2obvRkNHXw\n\nThe Roundup, our daily newsletter covering the AI stories that matter. Join now: https://www.theroundup.so/\n\nGot a software idea but don't have the team to build it? Autometa turns your ideas into production-ready software. Check out https://autometa.dev/yt to see what we can build for you.\n\n\nWhy the skills Claude writes for you break\n- Agent-written Claude skills often skip what to install first, what the skill can't do and what to do when something goes wrong.\n- Their scripts can read your secret files, open your app to your network or point to a folder that only exists on your computer.\n- AI agents only see a list of skill names and descriptions. In our setup, descriptions were cut at 1,536 characters, and with about 120 Claude Code skills installed, 74 showed up as names only.\n\nWhat SkillEvaluator checks\n- Quality, security, whether your agent loads the skill, repeated instructions, and real impact: the same task run with and without your skill.\n- The security scan uses SkillSpector, another of NVIDIA's AI tools.\n- Tier 1 needs no AI model. Tiers 2 and 3 need an API key: NVIDIA's free test key, or your own from Anthropic (for Claude AI models) or OpenAI.\n- A high score means the skill is well laid out, not that it's one of the best Claude skills. Real impact is the closer test of the best skills for Claude.\n\nHow to install skills in Claude Code\n- If you're wondering how to add skills in Claude, paste the GitHub link above into your agent and ask it to install SkillEvaluator.\n- That's how to add skills to Claude without the version mismatch we hit following the repo's own steps.\n\nHow to use Claude skills with SkillEvaluator\n- Our AI slop detector scored a B (80.8). Its 2,150-character description was cut at 1,536, so the \"when to use\" sentence never got through.\n- A skill we built over several rounds with Anthropic's skill-creator scored a B (82) with 49 problems. Many security findings were false alarms, so go through each one with your agent first.\n- After the fixes it scored an A (95.2), and its description dropped from 1,460 to 940 characters, now leading with when to use it, which matters for the skills Claude Code chooses from.\n\nAll the skills and workflows from our videos are in AI Labs Pro, our community.\n\n00:00 Intro\n00:49 The Problem \n03:11 Skill Evaluator\n04:19 The Three Tiers\n05:59 Setup\n07:53 Slop Detector Test\n09:28 Custom Skill Test\n\nHashtags:\n#Claude #ai #ClaudeCode #ClaudeAI #ClaudeSkills #Anthropic #aiAgents #aiTools",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "Intro",
+        "end_time": 49
+      },
+      {
+        "start_time": 49,
+        "title": "The Problem",
+        "end_time": 191
+      },
+      {
+        "start_time": 191,
+        "title": "Skill Evaluator",
+        "end_time": 259
+      },
+      {
+        "start_time": 259,
+        "title": "The Three Tiers",
+        "end_time": 359
+      },
+      {
+        "start_time": 359,
+        "title": "Setup",
+        "end_time": 473
+      },
+      {
+        "start_time": 473,
+        "title": "Slop Detector Test",
+        "end_time": 568
+      },
+      {
+        "start_time": 568,
+        "title": "Custom Skill Test",
+        "end_time": 771
+      }
+    ]
+  },
+  {
+    "ch": "AI LABS",
+    "country": "해외",
+    "id": "JhZB3spnuIY",
+    "title": "Google's New Way Of Using Claude Code Is Insane",
+    "upload_date": "20261117",
+    "view_count": 63122,
+    "description": "AI agent distraction is the biggest problem Google found with AI agents: distracted sessions take over twice as long. Here's how to use AI agents without side quests. We set up Google's fix in Claude Code, and one rule flipped the agent from trusting an old file 9 times in 10 to trusting the code.\n\nGive your AI agent access to trusted, official data sources with Firecrawl. Start free with 1,000 credits per month: https://firecrawl.link/ai-labs\n\nCommunity with All Resources: https://ailabspro.io/?v=JhZB3spnuIY\n\nThe Roundup, our daily newsletter covering the AI stories that matter. Join now: https://www.theroundup.so/\n\nGot a software idea but don't have the team to build it? Autometa turns your ideas into production-ready software. Check out https://autometa.dev/yt to see what we can build for you.\n\nGoogle's article on agent distraction: https://developers.googleblog.com/agent-distraction/\n\nWhat we cover in this video\n\nWhy your AI agent gets distracted\n- How Claude Code plans a task: it reads your CLAUDE.md, your specs folder and any file that looks related, and all of it goes into its context\n- Why old specs, notes about bugs fixed long ago and docs that never got updated steer the agent the wrong way\n- What Google calls \"side quests\", and why agents with more tools and Claude skills have more room to go on them\n\nWhat Google measured\n- Millions of sessions from thousands of Google engineers, checked against the notes developers leave in code\n- About 1 in 7 sessions ran into one of these notes, and more than 4 out of 5 times the agent went after one, nobody had asked it to\n- 41% of side quests chased a bug that was already fixed; 57% started fixing an open bug without being asked\n- A session with a side quest took 70% more actions, used 77% more tokens and took more than twice as long\n\nOther ways agents get distracted in Claude Code\n- An outdated CLAUDE.md: in one study, Claude Code and Codex followed the outdated file over the app nine times out of ten, so on this, Claude Code vs Codex makes no difference\n- A CLAUDE.md that's too long, or two rules that say opposite things\n- Claude AI memory notes that never expire, and second brains that only ever grow\n- Long sessions: Chroma tested 18 models and every one got less reliable as the context got longer\n- Our own Claude Code project: we switched login to email only mid-build, and the plan still said Google sign-in\n\nHow Google fixed it\n- Agents that find notes pointing to bugs that were already fixed or dropped\n- A history check on every note before anything gets removed, plus an engineer reviewing each suggestion\n- Thousands of notes cleared in six months, with more than 95% of suggestions accepted\n\nHow to use Claude Code to set it up yourself\n- A status tag on every ticket: completed, in progress or not started\n- A CLAUDE.md rule that treats the code as the source of truth and reports any mismatch with the plan\n- A rule to leave alone anything you haven't asked about\n- A rule to check new feature requests against existing plans before building\n- A fresh session for every new task\n\nBuilding a sweep with Claude Code skills\n- A Claude Code skill that finds outdated notes and plans and checks each one against the app and the project's history\n- A checking agent that verifies every finding before the sweep reports it\n- An archive for files you no longer need, plus a hook that blocks the agent from reading it\n- Running it on our project: it caught a page Claude had renamed while CLAUDE.md still used the old name\n\nWho this Claude Code tutorial is for\n- Anyone building Claude Code projects with a CLAUDE.md, a specs folder and tickets\n- This isn't a full Claude Code course or a guide on how to install Claude Code; it picks up once you're already building\n- Not a \"Claude Code free unlimited\" trick: what this saves is the time and tokens side quests waste\n- Codex vs Claude Code: you can ask whichever agent you work with to create the sweep. We built ours in Claude Code\n- The same principle applies to ChatGPT, n8n workflows and any other AI setup where an agent reads instructions: stale instructions get acted on\n\n00:00 Intro\n00:45 Why Agents Get Distracted\n02:05 Google's Findings\n04:00 Other Distractions\n06:11 Our Login Example\n07:10 How Google Fixed It\n08:22 Sponsor\n09:18 Setting It Up\n11:28 The Sweep Skill\n\nHashtags\n\n#claude #ai #ClaudeCode #ChatGPT #ClaudeAI #Codex #n8n #ClaudeSkills",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "Intro",
+        "end_time": 45
+      },
+      {
+        "start_time": 45,
+        "title": "Why Agents Get Distracted",
+        "end_time": 125
+      },
+      {
+        "start_time": 125,
+        "title": "Google's Findings",
+        "end_time": 240
+      },
+      {
+        "start_time": 240,
+        "title": "Other Distractions",
+        "end_time": 371
+      },
+      {
+        "start_time": 371,
+        "title": "Our Login Example",
+        "end_time": 430
+      },
+      {
+        "start_time": 430,
+        "title": "How Google Fixed It",
+        "end_time": 502
+      },
+      {
+        "start_time": 502,
+        "title": "Sponsor",
+        "end_time": 558
+      },
+      {
+        "start_time": 558,
+        "title": "Setting It Up",
+        "end_time": 688
+      },
+      {
+        "start_time": 688,
+        "title": "The Sweep Skill",
+        "end_time": 827
+      }
+    ]
+  },
+  {
+    "ch": "Nate Herk | AI Automation",
+    "country": "해외",
+    "id": "80fV5H-Wc_4",
+    "title": "Claude Code Just Silently Released a Cheaper Mode",
+    "upload_date": "20261124",
+    "view_count": 52482,
+    "description": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=claude-code-code-mode&sl=yt_claude-code-code-mode\nHow I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=claude-code-code-mode&hcategory=youtube-videos&utm_campaign=plus-group\nMy FREE resources: https://www.skool.com/ai-automation-society/about?el=claude-code-code-mode&hcategory=youtube-videos&utm_campaign=free-group\n\nMy Tools💻\nFREE MONTH voice to text: https://get.glaido.com/nate\nCode NATEHERK for 10% off VPS (annual plan): https://www.hostinger.com/vps/claude-code-hosting\n\nClaude Code's new Code Mode has Claude write one small program instead of calling its tools one at a time. I explain how it works, how to turn it on, and what my test on four real jobs found: about 35% fewer input tokens, but slower more often.\n\nSponsorship Inquiries:\n📧 nate@smoothmedia.co\n\nConnect with me:\nhttps://www.linkedin.com/in/nateherkelman/\nhttps://x.com/nateherk\nhttps://www.instagram.com/nateherk/\n\nTIMESTAMPS\n0:00 Fewer Tokens, but Slower\n0:21 What Code Mode Is\n1:56 How to Turn It On\n2:54 My 4-Job Test\n5:11 What It Looks Like\n6:03 When I'd Use It",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "Fewer Tokens, but Slower",
+        "end_time": 21
+      },
+      {
+        "start_time": 21,
+        "title": "What Code Mode Is",
+        "end_time": 116
+      },
+      {
+        "start_time": 116,
+        "title": "How to Turn It On",
+        "end_time": 174
+      },
+      {
+        "start_time": 174,
+        "title": "My 4-Job Test",
+        "end_time": 311
+      },
+      {
+        "start_time": 311,
+        "title": "What It Looks Like",
+        "end_time": 363
+      },
+      {
+        "start_time": 363,
+        "title": "When I'd Use It",
+        "end_time": 424
+      }
+    ]
+  },
+  {
+    "ch": "Beau Johnson",
+    "country": "해외",
+    "id": "0E_b626WuwI",
+    "title": "8,700 Stars in One Week: The GitHub Repos Blowing Up",
+    "upload_date": "20261120",
+    "view_count": 99193,
+    "description": "Meta's design system picked up 8,700 GitHub stars in one week, and it's only one of five repos blowing up on GitHub Trending right now. I count down all five, from an indie developer's plan reviewer to Anthropic's newly relicensed Office skills, Alibaba's code reviewer, Chrome's Modern Web Guidance and Meta's Astryx. I installed every one in a sandbox and ran it, and each one comes with a catch: a license, a login, telemetry, a bill or a curl pipe.\n\nTIMESTAMPS\n00:00 5 repos blowing up this week\n00:40 Number 5: Plannotator\n02:39 Night Crew Studio\n03:09 Number 4: Anthropic's skills\n05:32 Number 3: Alibaba's Open Code Review\n08:16 Number 2: Chrome's Modern Web Guidance\n10:32 Number 1: Meta's Astryx\n12:46 Which ones I'd actually install\n\nKEY POINTS\n- Stars as of Nov 17, 2026 (GitHub Trending, weekly): Astryx 30,270 (8,700 this week), Modern Web Guidance 8,531 (7,015), Anthropic's skills 196,854 (4,847), Open Code Review 53,894 (3,675), Plannotator 13,162 (2,926). Ranked for the story, not strictly by stars.\n- Plannotator (MIT or Apache 2.0): a hook catches Claude Code's plan when it leaves plan mode and opens it in your browser to mark up. The default installer wires hooks into every agent it finds; it sends one anonymous ping a day per tool (NO_ANON_PING=1). Built almost entirely by Michael Ramos.\n- Anthropic's skills: on Nov 6 the docx, pdf, pptx and xlsx skills moved from \"All rights reserved\" to Apache 2.0 in one commit. Keep the license and notices. The doc-coauthoring folder has no license file.\n- Open Code Review (Apache 2.0): on Alibaba's own benchmark with Claude 4.6 Opus, F1 25.1% vs 11.6% for Claude Code, but Claude Code found more real issues (28.9% vs 20% recall). Native mode runs on your API bill and can reuse Anthropic settings from your environment or shell profile.\n- Modern Web Guidance (Apache 2.0, guides CC BY 4.0): 1.0 on Nov 10; Google's own eval says 52% to 92% of best-practice checks passed across 1,114 tasks. Telemetry is on by default (DISABLE_TELEMETRY=1).\n- Astryx (MIT): public beta since June 18; this week brought a Claude Code + Codex plugin, an SF meetup and v0. Needs React 19 or newer, still beta.\n- Nothing here was run on my real accounts: no Claude login, no API keys. Plannotator's browser clicks were scripted, and the W-9 values were sample data typed by hand.\n\nTHE 5 REPOS\nPlannotator: https://github.com/backnotprop/plannotator\nAnthropic skills: https://github.com/anthropics/skills\nOpen Code Review: https://github.com/alibaba/open-code-review\nModern Web Guidance: https://github.com/GoogleChrome/modern-web-guidance-src (install from https://github.com/GoogleChrome/modern-web-guidance)\nAstryx: https://github.com/meta/astryx\n\nSOURCES\nGitHub Trending (weekly): https://github.com/trending?since=weekly\nAnthropic's relicense commit: https://github.com/anthropics/skills/commit/2c5958ec\nPlannotator privacy page: https://plannotator.ai/privacy\nModern Web Guidance 1.0 (Chrome blog): https://developer.chrome.com/blog/modern-web-guidance-v1\nShow HN thread: https://news.ycombinator.com/item?id=50443812\nModern Web Guidance evals: https://googlechrome.github.io/modern-web-guidance-src/\nIntroducing Astryx (Meta): https://astryx.atmeta.com/blog/introducing-astryx\n\nFootage credits: @marcusyul, @betterstack, @thedelost. Official footage and READMEs from Plannotator (@plannotator, Michael Ramos), Anthropic (@claudeai), Google Chrome (@ChromiumDev), Meta's Astryx team and Alibaba. Graphics components by @everestchris6.\nThis video uses an AI version of my voice.\n\n🔥 Master AI Agents + Claude Code + Codex FREE Community ⬇️\nhttps://www.shippingskool.com/\n\n🌙 Content On Autopilot ⬇️\nhttps://www.nightcrew.studio\n\n🎮 Join The Discord: https://discord.gg/CnRBRg2pm\n\n🫴 Beckon ADE - https://www.heybeckon.ai\n📸 AI Photo Editor - https://www.themagichand.io/\n📦 AI Autolister - https://easyflip.ai/\n\n🤝1-1 Help - https://calendly.com/beaujohnson1/ai-mastermind\n\n🚨Idea Browser Lifetime 15% Discount\nhttps://join.ideabrowser.com/beau\n\nGet the weekly AI builder newsletter 📕 https://substack.com/@buildnpublic\n\nFollow Me On X - https://x.com/BeauJohnson89",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "5 repos blowing up this week",
+        "end_time": 40
+      },
+      {
+        "start_time": 40,
+        "title": "Number 5: Plannotator",
+        "end_time": 159
+      },
+      {
+        "start_time": 159,
+        "title": "Night Crew Studio",
+        "end_time": 189
+      },
+      {
+        "start_time": 189,
+        "title": "Number 4: Anthropic's skills",
+        "end_time": 332
+      },
+      {
+        "start_time": 332,
+        "title": "Number 3: Alibaba's Open Code Review",
+        "end_time": 496
+      },
+      {
+        "start_time": 496,
+        "title": "Number 2: Chrome's Modern Web Guidance",
+        "end_time": 632
+      },
+      {
+        "start_time": 632,
+        "title": "Number 1: Meta's Astryx",
+        "end_time": 766
+      },
+      {
+        "start_time": 766,
+        "title": "Which ones I'd actually install",
+        "end_time": 820
+      }
+    ]
+  },
+  {
+    "ch": "Beau Johnson",
+    "country": "해외",
+    "id": "iBGmb6o5H6o",
+    "title": "5 Free Tools That Double-Check Claude Code (Tested)",
+    "upload_date": "20261123",
+    "view_count": 744,
+    "description": "Anthropic says Claude writes and reviews about 90% of the Claude Code team's code, and they still make it check its own work. These 5 free GitHub repos give Claude Code that kind of check: one turns your repeated corrections into rules, one denies the commit until the tests run, one throws a hundred weird inputs at your code, one plants bugs to test your tests, and one clicks through your app like a real user. We planted bugs in a small pricing app and ran each tool in a sandbox.\n\nTIMESTAMPS\n00:00 Claude still checks its own work\n00:33 Number 5: ast-grep\n02:28 Night Crew Studio\n02:51 Number 4: Probity\n05:05 Number 3: fast-check\n06:56 Number 2: StrykerJS\n09:15 Number 1: Playwright CLI\n11:15 Which ones I'd actually install\n\nKEY POINTS\n- Stars as of Nov 19, 2026: ast-grep 16,628, Playwright CLI 15,309, fast-check 5,290, StrykerJS 3,398, Probity 250. All five are free for companies too: MIT (ast-grep, Probity, fast-check) or Apache 2.0 (StrykerJS, Playwright CLI). ast-grep's separate Claude Code skill repo has no license file.\n- ast-grep: write a rule once (like \"no parseFloat on money\") and it matches the shape of the code, not the text. Our scan found 3 errors in 68 ms and exited with an error code.\n- Probity (by Nizar Selander, who also made TDD Guard): a pre-tool hook that can deny a commit, with a reason, when the session never ran the tests. The install is almost 800 MB, and its test-first rule uses your Claude usage.\n- fast-check: property tests, 100 runs by default. Our property failed on the first run: $4,096.86 came back one cent short. It shrank the input 7 times, and replaying the seed gave the same failure.\n- StrykerJS: mutation testing. Our weak tests killed about 58% of the mutants. One more file with three tests got that to about 77%. Weekly npm downloads are up about 32% in four weeks.\n- Playwright CLI (Microsoft): a browser that stays open, page snapshots with short refs, screenshots and a labeled video. It found a yearly price the unit tests missed. Not version 1 yet, so pin the version, and never attach it to your real logged-in Chrome.\n- Nothing ran on my real accounts: we ran the commands Claude would run, in a sandbox, on a test app with bugs we planted.\n\nTHE 5 REPOS\nast-grep: https://github.com/ast-grep/ast-grep\nProbity: https://github.com/nizos/probity\nfast-check: https://github.com/dubzzz/fast-check\nStrykerJS: https://github.com/stryker-mutator/stryker-js\nPlaywright CLI: https://github.com/microsoft/playwright-cli\n\nSOURCES\nHow the Claude Code team thinks about verification (Anthropic): https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/\nTDD Guard: https://github.com/nizos/tdd-guard\nStrykerJS weekly downloads (npm): https://www.npmjs.com/package/@stryker-mutator/core\n\nFootage credits: @Taskless-io, @ninzaverse, @hd_nvim, @HoodieFade_, @ModernSoftwareEngineeringYT, @sergeykarayev, @bcherny, @harrisongoldstein2137, @tetsuoai, @PhilippLackner, @CFDevelop, @nicksdjohnson, @FaztTech, @trokhimchuk003, @PatchOnChain. Official footage and READMEs from Anthropic (@ClaudeDevs), Microsoft Playwright, ast-grep, Probity, fast-check and Stryker Mutator. Graphics components by @everestchris6.\nThis video uses an AI version of my voice.\n\n🔥 Master AI Agents + Claude Code + Codex FREE Community ⬇️\nhttps://www.shippingskool.com/\n\n🌙 Content On Autopilot ⬇️\nhttps://www.nightcrew.studio\n\n🎮 Join The Discord: https://discord.gg/CnRBRg2pm\n\n🫴 Beckon ADE - https://www.heybeckon.ai\n📸 AI Photo Editor - https://www.themagichand.io/\n📦 AI Autolister - https://easyflip.ai/\n\n🤝1-1 Help - https://calendly.com/beaujohnson1/ai-mastermind\n\n🚨Idea Browser Lifetime 15% Discount\nhttps://join.ideabrowser.com/beau\n\nGet the weekly AI builder newsletter 📕 https://substack.com/@buildnpublic\n\nFollow Me On X - https://x.com/BeauJohnson89",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "Claude still checks its own work",
+        "end_time": 33
+      },
+      {
+        "start_time": 33,
+        "title": "Number 5: ast-grep",
+        "end_time": 148
+      },
+      {
+        "start_time": 148,
+        "title": "Night Crew Studio",
+        "end_time": 171
+      },
+      {
+        "start_time": 171,
+        "title": "Number 4: Probity",
+        "end_time": 305
+      },
+      {
+        "start_time": 305,
+        "title": "Number 3: fast-check",
+        "end_time": 416
+      },
+      {
+        "start_time": 416,
+        "title": "Number 2: StrykerJS",
+        "end_time": 555
+      },
+      {
+        "start_time": 555,
+        "title": "Number 1: Playwright CLI",
+        "end_time": 675
+      },
+      {
+        "start_time": 675,
+        "title": "Which ones I'd actually install",
+        "end_time": 720
+      }
+    ]
+  },
+  {
+    "ch": "Solostack",
+    "country": "해외",
+    "id": "Y_pcloevhMc",
+    "title": "Google A2UI 1.0 Explained: A Common UI Standard for AI Agents",
+    "upload_date": "20261124",
+    "view_count": 8972,
+    "description": "AI 에이전트가 도구·데이터를 쓸 때의 공통 규격이 MCP라면, 이번엔 사람이 보는 '화면'의 공통 규격이 나왔습니다. 구글 A2UI가 2026년 11월 11일 첫 안정판 1.0을 냈어요. A2UI가 무엇인지, 실제로 어떻게 쓰이는지, 1.0에서 무엇이 정해졌는지 보고, 마지막엔 영상 262편을 근거로 답하는 RAG 챗봇에 직접 붙여 봤습니다.\n\n- 예시(구글 공식 영상): 아픈 날 아침 할 일 6가지 — 앱을 하나씩 열면 86번, 글로만 답하는 에이전트와는 7번 대화해도 미완료, A2UI 에이전트는 한 화면에서 3번\n- 원리: 에이전트는 실행 코드가 아니라 설계도만 보내고, 화면은 내 앱이 등록해 둔 부품(카탈로그)으로 그립니다. 같은 설계도가 휴대폰·노트북에서 그 앱의 디자인 그대로.\n- 흐름: 2025년 12월 15일 v0.8 공개 → 2026년 4월 v0.9(리액트·파이썬 SDK, MCP·A2A 등 어디로든 전송) → 6월 MCP 앱 안에서도 → 11월 11일 1.0\n- 1.0에서 정해진 것: 양방향 함수 호출(화면이 에이전트 함수를 직접 불러 결괏값만 받음), 모델에 안 가는 데이터 연결, 테마는 앱 몫, 접근성 정식 항목, A2UI 익스프레스 기본 형식(공식 문서 기준 토큰이 JSON의 약 3분의 1)\n- 직접 붙여 보기(로컬 실험): 카탈로그 정하기(사람이 직접 또는 AI가 뽑은 후보를 같이 골라서) → 설명서 자동 생성(SDK) → 모델 답 검사·변환(SDK) → 리액트로 그리기. 질문당 약 3~6센트(Claude Sonnet 5.5, 2026-11-24 측정), 필터·폼 제출은 모델 호출 없이 0원, 질문 열 번 넘게 화면 형식 오류 0\n- 팁: '언제 어떤 부품을 쓸지' 규칙과 '뼈대(root)부터 쓰라'는 규칙을 적어 주면 화면 품질과 점진 렌더링이 달라집니다.\n- 한계: A2UI는 에이전트 자체가 아니고 MCP를 대신하지 않습니다. 권한·사용자 확인은 직접 만들어야 하고, 검색이 틀리면 화면도 틀립니다.\n- 비교: 오픈AI 인텔리전트 UI(2026-10-07)는 챗GPT 안에서 GPT-6가 그리는 기능, MCP 앱은 AI 비서 안에 내 화면, 오픈AI 앱 SDK는 챗GPT 안의 앱.\n\n해 볼 것\n- 설치 없이: CopilotKit A2UI Playground (go.copilotkit.ai/a2ui-playground)\n- 내 컴퓨터에서: git clone https://github.com/a2ui-project/labs → cd labs/samples/travel-a2ui → ./scripts/quickstart.sh react (파이썬 3.11+, Node 20+, 제미나이 키 없으면 예시 여행)\n\n챕터\n0:00 MCP 다음, 화면의 공통 규격\n0:29 구글 공식 예시: 아픈 날 아침\n1:01 인텔리전트 UI와 다른 점\n1:18 원리: 코드 대신 설계도\n2:04 v0.8부터 1.0까지\n2:25 1.0에서 정해진 것\n3:09 SDK·쓰는 곳\n3:39 설치 없이 만져 보기\n3:49 챗봇에 직접 붙여 보기\n4:14 붙이는 4단계\n5:07 비용\n5:21 결과: 필터·탭·차트·체크리스트·폼\n6:40 내 컴퓨터에서 띄워 보기\n6:55 한계와 대안\n7:30 정리\n\n출처\n- Google 개발자 블로그: Introducing A2UI(2025-12-15), A2UI v0.9(2026-04-17), A2UI and MCP Apps(2026-06-17), A2UI 1.0(2026-11-11)\n- a2ui.org 스펙·v1.0 변경 안내서·추론 형식 문서, github.com/a2ui-project/a2ui, github.com/a2ui-project/labs\n- OpenAI: GPT-6 and Intelligent UI(2026-10-07), 도움말 'Intelligent UI in ChatGPT'\n- 화면 속 공식 영상·이미지: Google 개발자 블로그 A2UI 1.0 글의 데모 영상 2편(아픈 날 아침 · 모든 화면에서 같은 저녁 약속, 설명용 연출), 1.0 표지, Atlassian Jira, Alation, Playground. 로고: Simple Icons\n실습 챗봇은 로컬에서만 켠 실험용이며 공개 사이트에는 없습니다. '예)'가 붙은 그림은 설명용 생성 그림이에요. 나레이션은 AI 합성 음성입니다.\n\n#A2UI #구글 #AI에이전트 #생성형UI #챗봇 #MCP",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "MCP 다음, 화면의 공통 규격",
+        "end_time": 29
+      },
+      {
+        "start_time": 29,
+        "title": "구글 공식 예시: 아픈 날 아침",
+        "end_time": 61
+      },
+      {
+        "start_time": 61,
+        "title": "인텔리전트 UI와 다른 점",
+        "end_time": 78
+      },
+      {
+        "start_time": 78,
+        "title": "원리: 코드 대신 설계도",
+        "end_time": 124
+      },
+      {
+        "start_time": 124,
+        "title": "v0.8부터 1.0까지",
+        "end_time": 145
+      },
+      {
+        "start_time": 145,
+        "title": "1.0에서 정해진 것",
+        "end_time": 189
+      },
+      {
+        "start_time": 189,
+        "title": "SDK·쓰는 곳",
+        "end_time": 219
+      },
+      {
+        "start_time": 219,
+        "title": "설치 없이 만져 보기",
+        "end_time": 229
+      },
+      {
+        "start_time": 229,
+        "title": "챗봇에 직접 붙여 보기",
+        "end_time": 254
+      },
+      {
+        "start_time": 254,
+        "title": "붙이는 4단계",
+        "end_time": 307
+      },
+      {
+        "start_time": 307,
+        "title": "비용",
+        "end_time": 321
+      },
+      {
+        "start_time": 321,
+        "title": "결과: 필터·탭·차트·체크리스트·폼",
+        "end_time": 400
+      },
+      {
+        "start_time": 400,
+        "title": "내 컴퓨터에서 띄워 보기",
+        "end_time": 415
+      },
+      {
+        "start_time": 415,
+        "title": "한계와 대안",
+        "end_time": 450
+      },
+      {
+        "start_time": 450,
+        "title": "정리",
+        "end_time": 468
+      }
+    ]
+  },
+  {
+    "ch": "Corey Ganim",
+    "country": "해외",
+    "id": "tkTu5kBspVY",
+    "title": "3 github repos that print $$$ before 2027",
+    "upload_date": "20261117",
+    "view_count": 18937,
+    "description": "Land your first $1,000 AI consulting client before the end of 2026 (no coding, no sales skills, 1 hour a day) - free live training Tue, Nov 24 @ 1pm ET, only 100 spots: https://workshop.aoa.community/YouTube-1\n\nJoin AI Operator Academy: https://www.skool.com/aioperatoracademy/about\n\n00:00 Introduction\n01:01 Activity Watch Assessment\n05:01 Elmo Assessment\n07:43 BrowserUse Assessment\n11:41 No-Code AI Tools Assessment\n12:37 Free Training Workshop\n\nhttps://treg.to/\nhttps://github.com/ActivityWatch/activitywatch\nhttps://github.com/elmohq/elmo\nhttps://github.com/browser-use/browser-use\n\nFIND ME ON SOCIAL:\n\nX: https://x.com/coreyganim\nInstagram: https://www.instagram.com/coreyganim/\nLinkedIn: https://www.linkedin.com/in/coreyganim/\nYouTube: https://www.youtube.com/@coreyganim\nhttps://www.coreyganim.com/",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "Introduction",
+        "end_time": 61
+      },
+      {
+        "start_time": 61,
+        "title": "Activity Watch Assessment",
+        "end_time": 301
+      },
+      {
+        "start_time": 301,
+        "title": "Elmo Assessment",
+        "end_time": 463
+      },
+      {
+        "start_time": 463,
+        "title": "BrowserUse Assessment",
+        "end_time": 701
+      },
+      {
+        "start_time": 701,
+        "title": "No-Code AI Tools Assessment",
+        "end_time": 757
+      },
+      {
+        "start_time": 757,
+        "title": "Free Training Workshop",
+        "end_time": 801
+      }
+    ]
+  },
+  {
+    "ch": "혼잡스",
+    "country": "국내",
+    "id": "FXmf7Du3564",
+    "title": "클로드 완벽 가이드 & 깃허브 에코시스템 총정리",
+    "upload_date": "20261120",
+    "view_count": 316278,
+    "description": "클로드를 매일 쓰면서 알게 된 사용법을 지도 한 장에 모았습니다.\n대화창 하나로 시작해서, 만들고, 맡기고, 내 컴퓨터에서 일을 시키는 순서입니다.\n하반기에 새로 나온 기능은 클로드 공식 영상과 공식 문서로 날짜와 요금제를 확인했습니다. (2026년 11월 기준)\n\n🗺 영상 속 지도 고화질 (0원)\nhttps://prinsketch.shop/claude-map\n\n━━━━━━━━━━━━━━━━━━━━\n🛒 혼잡스 쇼츠 에디터 (구매) → https://prinsketch.shop/editor\n🎁 무료 자료실 → https://prinsketch.shop\n🔔 구독하기 → https://www.youtube.com/@honjobs?sub_confirmation=1\n✉️ 협업 문의 : honjobs@naver.com\n━━━━━━━━━━━━━━━━━━━━\n\n🖥 영상 끝에 말씀드린 「24시간 켜 둘 책상」\n· 8분만 주세요, 맥미니 사고 싶게 만들어 드림 (모니터·독 세팅까지)\nhttps://youtu.be/IB_qimXBu1k\n\n⏱ 타임라인\n0:00 클로드를 매일 쓰며 만든 지도\n0:37 지도 가운데 — 묻기 → 만들기 → 맡기기 → 일 시키기\n1:04 ① 대화창 하나로 시작 (한 창 · /slides · 메모리)\n2:12 ② 만들기 — 문서 · 발표 · 디자인 · 시트 · 화이트보드\n3:21 ③ 쓰던 앱 안으로 — 문서 프로그램 · 워드 · 어도비 · 크롬\n4:27 ④ 맡기기 — 예약 작업 · 판단만 폰으로\n5:25 ⑤ 내 컴퓨터에서 일 시키기 — 데스크톱 앱 · 자동 모드\n6:36 ⑥ 여러 클로드를 팀으로\n7:26 ⑦ 곧 올 것 — 듀엣 · 개인 금융 · 미팅\n8:18 이미 다룬 기본기 — 모델 · MCP · 설정\n9:05 왜 클로드? 강점과 아직 약한 점\n10:03 지도 한 줄 요약\n10:23 24시간 켜 둘 에이전트 PC\n\n📚 같이 보면 좋은 영상\n· 8분만 투자하세요, 클로드 쓰고 싶어짐\nhttps://youtu.be/aup0LpevX_0\n· 클로드 모델 6개 지도\nhttps://youtu.be/dmmaZeEwlJ4\n· 클로드 코드 필수 MCP 5가지\nhttps://youtu.be/G4z2L2YANDg\n· 8분 안에 클로드 세팅 9가지\nhttps://youtu.be/nYaiwj6w9vM\n\n📌 혼잡스 주요 영상\n· 바이브코딩 지도 1부 https://youtu.be/HNtS6WGGhNU\n· AI 용어 12개 한 장 정리 https://youtu.be/N3st1ZrB_zc\n· 클로드로 수익 만드는 방법 5가지 https://youtu.be/qEVZ7AgB7zI\n\n🎁 딱 3일 AI 면허 코스(무료) https://prinsketch.shop/ai3days\n📺 구독 https://www.youtube.com/@honjobs?sub_confirmation=1\n✉️ 협업 문의 : honjobs@naver.com",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "클로드를 매일 쓰며 만든 지도",
+        "end_time": 37
+      },
+      {
+        "start_time": 37,
+        "title": "지도 가운데 — 묻기 → 만들기 → 맡기기 → 일 시키기",
+        "end_time": 64
+      },
+      {
+        "start_time": 64,
+        "title": "① 대화창 하나로 시작 (한 창 · /slides · 메모리)",
+        "end_time": 132
+      },
+      {
+        "start_time": 132,
+        "title": "② 만들기 — 문서 · 발표 · 디자인 · 시트 · 화이트보드",
+        "end_time": 201
+      },
+      {
+        "start_time": 201,
+        "title": "③ 쓰던 앱 안으로 — 문서 프로그램 · 워드 · 어도비 · 크롬",
+        "end_time": 267
+      },
+      {
+        "start_time": 267,
+        "title": "④ 맡기기 — 예약 작업 · 판단만 폰으로",
+        "end_time": 325
+      },
+      {
+        "start_time": 325,
+        "title": "⑤ 내 컴퓨터에서 일 시키기 — 데스크톱 앱 · 자동 모드",
+        "end_time": 396
+      },
+      {
+        "start_time": 396,
+        "title": "⑥ 여러 클로드를 팀으로",
+        "end_time": 446
+      },
+      {
+        "start_time": 446,
+        "title": "⑦ 곧 올 것 — 듀엣 · 개인 금융 · 미팅",
+        "end_time": 498
+      },
+      {
+        "start_time": 498,
+        "title": "이미 다룬 기본기 — 모델 · MCP · 설정",
+        "end_time": 545
+      },
+      {
+        "start_time": 545,
+        "title": "왜 클로드? 강점과 아직 약한 점",
+        "end_time": 603
+      },
+      {
+        "start_time": 603,
+        "title": "지도 한 줄 요약",
+        "end_time": 623
+      },
+      {
+        "start_time": 623,
+        "title": "24시간 켜 둘 에이전트 PC",
+        "end_time": 658
+      }
+    ]
+  },
+  {
+    "ch": "문외인 Layperson",
+    "country": "국내",
+    "id": "U8paQYAp5y4",
+    "title": "오늘 핫한 인기의 깃허브 오픈소스 TOP8 (11/23)",
+    "upload_date": "20261123",
+    "view_count": 7550,
+    "description": "💬 AI 바이브코딩 정보 공유방\nhttps://open.kakao.com/o/g6L647Ki\n\n마우스 클릭 하나 없이 글자 명령만으로 복잡한 3D 프로그램까지 자유자재로 움직일 수 있을까요? 매일 쏟아지는 새로운 AI 도구들 속에서 진짜 내 작업에 도움 될 알짜배기만 골라내기란 참 막막하셨을 겁니다. 겉만 번지르르한 홍보 글에 휘둘리지 않아도, 지금 전 세계 개발자들이 가장 뜨겁게 주목하며 검증한 핵심 도구들만 챙겨보면 길은 바로 보이죠. 코딩 전에 계획부터 꼼꼼히 세워주는 도우미부터 명령어로 프로그램을 조종하는 비결까지, 지금 가장 뜨거운 깃허브 트렌딩 TOP8을 알차게 모았습니다.\n\n📌 이 영상에서 다루는 내용\n- 1위 슈퍼파워즈: 별 약 32만 개를 받으며 코드 작성 전에 질문과 계획부터 차근차근 세우게 돕는 기술 묶음\n- 2위 라스트 서티 데이즈: 별 약 7만 개 규모로 지난 30일 동안 커뮤니티에 올라온 실제 사용자 반응을 한 장으로 요약하는 도구\n- 3위 CLI 애니씽: 별 약 6만 개를 기록하며 복잡한 블렌더 작업도 마우스 없이 AI 명령어로 다루게 해 주는 도구\n- 4위 파이어크롤: 웹페이지의 복잡한 정보를 AI가 읽고 이해하기 좋은 마크다운 형태로 깔끔하게 바꿔 주는 도구\n- 5위 고스트 다운로더: 긴 영상 전체를 다 받지 않고 내가 딱 원하는 구간만 골라 내려받는 방법\n- 6위 앱스토어 컴플라이언스: 앱을 실제로 등록하기 전에 까다로운 심사에서 거절당할 원인을 미리 짚어내는 검사 도구\n- 7위 미니마인드: 거대한 언어 모델이 실제로 어떻게 글을 배우고 작동하는지 그 원리를 직접 익히는 프로젝트\n- 8위 ECC: AI 에이전트가 우왕좌왕 헤매지 않고 정해진 순서대로 개발을 완성해 나가도록 이끄는 방법\n\n▼ 이런 분께\n- AI가 묻지도 않고 엉뚱한 코딩부터 시작해서 매번 계획 바로잡느라 진땀 빼셨던 분\n- 사람들이 인터넷에서 실제로 어떤 반응을 보이는지 일일이 찾아 헤매기 지치셨던 분\n- 마우스로 일일이 화면 누르는 대신 AI한테 말 한마디로 복잡한 프로그램을 다루게 맡겨 보고 싶으신 분\n\n▼ 오늘의 핵심 한 문장\n\"AI가 마음대로 코딩하기 전에 먼저 물어보게 만들고, 말 한마디로 복잡한 프로그램까지 직접 다루게 하는 알짜 도구들이 다 모였습니다.\"\n\n📊 정량 요약\n슈퍼파워즈 별 약 32만 4천 개 / 라스트 서티 데이즈 별 약 7만 3천 개 / 라스트 서티 데이즈 플러그인 명령 2줄로 설치 / CLI 애니씽 별 약 6만 3천 개 / CLI 애니씽 허브 도구 103개 / 전용 CLI 만드는 7단계 목록\n\nQ. 마우스 클릭 없이 말로 블렌더 같은 프로그램을 진짜 다룰 수 있나요?\n→ 네, CLI 애니씽을 쓰면 화면을 직접 누르지 않아도 AI가 뒤에서 프로그램을 불러내 3D 물건을 만들고 그림으로 저장해 줍니다.\nQ. 커뮤니티 반응을 모아준다는 도구는 어떤 걸 찾아주나요?\n→ 라스트 서티 데이즈는 레딧이나 해커뉴스 같은 곳에서 지난 30일 동안 나온 실제 반응을 모아주고, 특허 출원이나 채용 페이지의 단서까지 찾아 한 장으로 깔끔하게 정리해 줍니다.\n\n🔔 구독과 좋아요, 알림 설정으로 화제의 깃허브 오픈소스와 실전 AI 활용법을 놓치지 말고 가장 먼저 챙겨가세요.\n\n💡 출처\n- 1위 obra/superpowers: https://github.com/obra/superpowers\n- 2위 mvanhorn/last30days-skill: https://github.com/mvanhorn/last30days-skill\n- 3위 HKUDS/CLI-Anything: https://github.com/HKUDS/CLI-Anything\n- 4위 firecrawl/firecrawl: https://github.com/firecrawl/firecrawl\n- 5위 XiaoYouChR/Ghost-Downloader-3: https://github.com/XiaoYouChR/Ghost-Downloader-3\n- 6위 mjmirza/app-store-compliance: https://github.com/mjmirza/app-store-compliance\n- 7위 jingyaogong/minimind: https://github.com/jingyaogong/minimind\n- 8위 affaan-m/ECC: https://github.com/affaan-m/ECC\n\n[타임스탬프]\n00:00 개발자들이 눈여겨보는 깃허브 트렌딩 TOP8\n00:24 1위 슈퍼파워즈 – 에이전트가 먼저 묻고 계획하게 돕기\n01:28 2위 라스트 서티 데이즈 – 커뮤니티 반응 모아 한 장으로 정리\n02:25 3위 CLI 애니씽 – 프로그램을 AI 명령어로 다루기\n04:01 4위 파이어크롤 – 웹페이지를 AI용 마크다운으로 변환\n05:01 5위 고스트 다운로더 – 원하는 영상 구간만 골라 내려받기\n05:55 6위 앱스토어 컴플라이언스 – 앱 심사 거절 원인을 미리 잡아내기\n06:56 7위 미니마인드 – 언어 모델 학습 원리를 직접 배우기\n08:00 8위 ECC – AI가 순서대로 개발하게 이끌기\n08:55 마무리와 고정 댓글 자료 안내\n\n#깃허브트렌딩 #오픈소스 #AI에이전트",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "Top 8 GitHub Trending Repos Developers Are Watching",
+        "end_time": 24
+      },
+      {
+        "start_time": 24,
+        "title": "1 Superpowers - Helping Agents Ask First and Plan",
+        "end_time": 88
+      },
+      {
+        "start_time": 88,
+        "title": "2 last30days-skill - Community Reactions on One Page",
+        "end_time": 145
+      },
+      {
+        "start_time": 145,
+        "title": "3 CLI-Anything - Controlling Programs with AI Commands",
+        "end_time": 241
+      },
+      {
+        "start_time": 241,
+        "title": "4 Firecrawl - Converting Web Pages to Markdown for AI",
+        "end_time": 301
+      },
+      {
+        "start_time": 301,
+        "title": "5 Ghost-Downloader-3 - Download Desired Video Clips",
+        "end_time": 355
+      },
+      {
+        "start_time": 355,
+        "title": "6 App Store Compliance - Catch Rejection Causes Early",
+        "end_time": 416
+      },
+      {
+        "start_time": 416,
+        "title": "7 MiniMind - Learn Language Model Training Principles",
+        "end_time": 480
+      },
+      {
+        "start_time": 480,
+        "title": "8 ECC - Guiding AI to Develop Step by Step",
+        "end_time": 535
+      },
+      {
+        "start_time": 535,
+        "title": "Wrap-up and Resources in Pinned Comment",
+        "end_time": 560
+      }
+    ]
+  },
+  {
+    "ch": "문외인 Layperson",
+    "country": "국내",
+    "id": "TaKY7_aTeyg",
+    "title": "클로드를 괴물 해커로 만들어주는 오픈소스 TOP8 (11/20)",
+    "upload_date": "20261120",
+    "view_count": 10958,
+    "description": "💬 AI 바이브코딩 정보 공유방\nhttps://open.kakao.com/o/g6L647Ki\n\n클로드가 버그 신고 패턴 681개를 품고 진짜 해커처럼 일하면 어떤 일이 생길까요? 매일 쏟아지는 AI 도구는 많은데, 정작 내 서비스나 개발에 바로 쓸 만한 오픈소스는 찾기 쉽지 않으셨을 겁니다. 단순한 코드 생성을 넘어 이제는 에이전트가 화면을 직접 고치고 보안 구멍까지 스스로 찾아내는 시대가 됐죠. 깃허브 트렌딩을 뜨겁게 달군 화제의 오픈소스 TOP8을 알차게 모았습니다.\n\n📌 이 영상에서 다루는 내용\n- 1위 유니버: 설치 2줄로 내 웹 서비스에 엑셀 같은 표와 문서 편집 화면 넣기\n- 2위 에이지 유아이: 31가지 이벤트 규약으로 에이전트와 앱 화면 실시간 연동하기\n- 3위 플래노테이터: 별 약 1만 3천 개를 받은 브라우저 기반 에이전트 계획 검토 화면\n- 4위 클로드 버그헌터: 83개 기술 중 골라 클로드 코드로 보안 취약점 점검하기\n- 5위 페이퍼 오케스트라: 복잡한 실험 기록을 바탕으로 학회 논문 원고 작성하기\n- 6위 스티치 스킬즈: 요청 한 줄로 디자인 화면을 리액트 코드로 구현하기\n- 7위 스킬 이밸류에이터: 에이전트 기술 파일의 문제를 미리 짚어내는 사전 보안 검사\n- 8위 루프포지: 실패하면 알아서 앞 단계로 돌아가 다시 도전하는 에이전트 협업\n\n▼ 이런 분께\n- 클로드가 직접 버그를 찾아내고 고치는 해커급 기술이 궁금하신 분\n- 내 웹 서비스에 엑셀 같은 표 편집기를 코드 몇 줄로 띄우고 싶은 분\n- 깃허브 트렌딩에서 지금 가장 뜨거운 에이전트 도구들을 한눈에 훑어보고 싶은 분\n\n▼ 오늘의 핵심 한 문장\n\"클로드가 83개 기술로 보안 점검을 끝내는 시대, 지금 깃허브를 달군 오픈소스 TOP8\"\n\n📊 정량 요약\n버그 신고 패턴 681개 / 보안 점검 기술 83개 / 유니버 별 약 2만 9천 개 / 에이지 유아이 별 약 2만 개 / 플래노테이터 별 약 1만 3천 개 / 유니버 상용판 월 99달러부터\n\nQ. 유니버는 정말 무료로 웹에 엑셀 화면을 넣을 수 있나요?\n→ 오픈소스로 열린 표와 문서 편집기는 무료로 바로 넣을 수 있어요. 차트나 피벗, 실시간 협업 같은 기능만 유료 상용판으로 나뉩니다.\nQ. 클로드 버그헌터는 어떻게 쓰는 건가요?\n→ 명령 한 줄만 치면 681개 버그 패턴과 83개 기술 중에서 클로드가 상황에 맞게 골라 알아서 점검해 줍니다.\n\n🔔 구독과 좋아요, 알림 설정으로 화제의 AI 도구와 개발 소식을 놓치지 말고 가장 먼저 챙겨가세요.\n\n💡 출처\n- 1위 dream-num/univer: https://github.com/dream-num/univer\n- 2위 ag-ui-protocol/ag-ui: https://github.com/ag-ui-protocol/ag-ui\n- 3위 backnotprop/plannotator: https://github.com/backnotprop/plannotator\n- 4위 elementalsouls/Claude-BugHunter: https://github.com/elementalsouls/Claude-BugHunter\n- 5위 google-research/paper-orchestra: https://github.com/google-research/paper-orchestra\n- 6위 google-labs-code/stitch-skills: https://github.com/google-labs-code/stitch-skills\n- 7위 NVIDIA/SkillEvaluator: https://github.com/NVIDIA/SkillEvaluator\n- 8위 Tencent/LoopForge: https://github.com/Tencent/LoopForge\n\n[타임스탬프]\n00:00 깃허브 트렌딩 화제의 오픈소스 모음\n00:29 1위 유니버 – 웹에 엑셀 같은 표 편집기 넣기\n01:36 2위 에이지 유아이 – 에이전트와 앱 화면 실시간 연동\n02:37 3위 플래노테이터 – 브라우저에서 에이전트 계획 검토\n03:40 4위 클로드 버그헌터 – 클로드 코드로 보안 취약점 찾기\n05:03 5위 페이퍼 오케스트라 – 실험 기록으로 학회 논문 원고 작성\n05:56 6위 스티치 스킬즈 – 화면 디자인을 리액트 코드로 구현\n06:54 7위 스킬 이밸류에이터 – 에이전트 기술 파일 사전 보안 검사\n07:55 8위 루프포지 – 역할별 에이전트 협업과 자동 재시도\n08:56 마무리 요약 및 고정 댓글 자료 안내\n\n#클로드 #깃허브 #오픈소스",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "Featured Open-Source Projects on GitHub Trending",
+        "end_time": 29
+      },
+      {
+        "start_time": 29,
+        "title": "1 Univer - Embed an Excel-Like Spreadsheet on the Web",
+        "end_time": 96
+      },
+      {
+        "start_time": 96,
+        "title": "2 AG-UI - Connect Agents and App UI in Real Time",
+        "end_time": 157
+      },
+      {
+        "start_time": 157,
+        "title": "3 Plannotator - Review Agent Plans in the Browser",
+        "end_time": 220
+      },
+      {
+        "start_time": 220,
+        "title": "4 Claude-BugHunter - Find Vulnerabilities with Claude Code",
+        "end_time": 303
+      },
+      {
+        "start_time": 303,
+        "title": "5 Paper Orchestra - Draft Papers from Experiment Logs",
+        "end_time": 356
+      },
+      {
+        "start_time": 356,
+        "title": "6 Stitch Skills - Implement UI Designs in React Code",
+        "end_time": 414
+      },
+      {
+        "start_time": 414,
+        "title": "7 SkillEvaluator - Pre-Scan Agent Skill Files for Security",
+        "end_time": 475
+      },
+      {
+        "start_time": 475,
+        "title": "8 LoopForge - Role-Based Agent Collaboration & Auto-Retry",
+        "end_time": 536
+      },
+      {
+        "start_time": 536,
+        "title": "Wrap-Up Summary and Pinned Comment Resources",
+        "end_time": 558
+      }
+    ]
+  },
+  {
+    "ch": "문외인 Layperson",
+    "country": "국내",
+    "id": "jvHCrI8P-w4",
+    "title": "깃허브에서 난리난 오픈소스 트렌딩 TOP8 (11/16)",
+    "upload_date": "20261116",
+    "view_count": 30272,
+    "description": "💬 AI 바이브코딩 정보 공유방\nhttps://open.kakao.com/o/g6L647Ki\n\n취약점 찾고 패치까지 AI가 다 알아서 고쳐주면, 이제 개발자는 무엇을 해야 할까요? 하루가 다르게 쏟아지는 최신 기술 소식에 어디서부터 따라가야 할지 막막하셨을 겁니다. 남들보다 한 발 앞서가는 개발자들은 매일 깃허브에서 직접 검증된 도구를 골라 씁니다. 구글, OpenAI, 알리바바가 공개한 핵심 저장소를 포함해 지금 가장 뜨거운 깃허브 트렌딩 TOP8을 알차게 담았습니다.\n\n📌 이 영상에서 다루는 내용\n- 1위 모던 웹 가이던스: 구글 크롬 팀이 코딩 에이전트에 최신 웹 표준을 넣어 주는 별 약 6천 개 저장소\n- 2위 슈어: 약 100만 달러를 들였던 코드를 이어받아 내 서버에서 직접 쓰는 별 약 1만 5천 개 가계부\n- 3위 코덱스 시큐리티: 서비스가 CVE 14건을 찾은 보안 검사를 내 터미널에서 불러 패치까지 확인하는 별 약 1만 3천 개 도구\n- 4위 오픈 코드 리뷰: 코드 변경점을 줄 단위로 짚어 자동 검토해 주는 리뷰 도구\n- 5위 크롬 데브툴즈 MCP: 에이전트가 크롬 창을 직접 열어 성능과 오류를 점검하는 방법\n- 6위 에이전트 스킬즈: 코딩 에이전트가 시니어처럼 꼼꼼하게 일하도록 돕는 체계\n- 7위 베이라: 흐릿하던 게임 화면을 실시간으로 또렷한 4K로 바꾸는 업스케일 기술\n- 8위 클로드 트레이딩 스킬즈: 매매 계획 수립부터 위험 관리까지 순서대로 정리하는 실전 구성\n\n▼ 이런 분께\n- AI 코딩 에이전트가 자꾸 옛날 방식 코드를 짜서 답답했던 분\n- 내 서버에서 지출 내역을 깔끔하고 안전하게 관리하고 싶은 분\n- 코드 취약점 찾는 것부터 고치는 패치까지 자동으로 끝내고 싶은 분\n\n▼ 오늘의 핵심 한 문장\n\"취약점 찾고 패치까지 뚝딱 만들어 주는 오픈소스가 쏟아져 나왔습니다\"\n\n📊 정량 요약\n구글·OpenAI·알리바바 공개 4개 / 모던 웹 가이던스 별 약 6천 개 / 슈어 별 약 1만 5천 개 / 슈어 개발비 약 100만 달러 / 코덱스 시큐리티 별 약 1만 3천 개 / 치명적 취약점 발견 CVE 14건\n\nQ. 코덱스 시큐리티는 정말 명령어 하나로 다 되나요?\n→ 네, 명령어 하나만 입력하면 취약점을 찾아 검증하고 직접 패치까지 만들어 확인해 줍니다.\nQ. 슈어는 회사가 코드를 공개한 건데 업데이트는 계속되나요?\n→ 커뮤니티가 프로젝트를 이어받아 1년 넘게 매달 빠짐없이 정식 버전을 내놓으며 관리하고 있습니다.\nQ. 모던 웹 가이던스는 어떤 문제를 해결해 주나요?\n→ 코딩 에이전트가 옛날 방식으로 코드를 짜지 않도록 구글 크롬 팀이 최신 웹 표준 사용법을 채워 줍니다.\n\n🔔 구독과 알림 설정 눌러두시고, 화제가 되는 오픈소스 핵심 소식과 유용한 도구들을 남들보다 먼저 챙겨가 보세요.\n\n💡 출처\n- 1위 GoogleChrome/modern-web-guidance-src: https://github.com/GoogleChrome/modern-web-guidance-src\n- 2위 we-promise/sure: https://github.com/we-promise/sure\n- 3위 openai/codex-security: https://github.com/openai/codex-security\n- 4위 alibaba/open-code-review: https://github.com/alibaba/open-code-review\n- 5위 ChromeDevTools/chrome-devtools-mcp: https://github.com/ChromeDevTools/chrome-devtools-mcp\n- 6위 addyosmani/agent-skills: https://github.com/addyosmani/agent-skills\n- 7위 Likely7/Veyra-NRVideo: https://github.com/Likely7/Veyra-NRVideo\n- 8위 tradermonty/claude-trading-skills: https://github.com/tradermonty/claude-trading-skills\n\n[타임스탬프]\n00:00 깃허브 트렌딩 TOP8 미리보기\n00:30 1위 모던 웹 가이던스 – 에이전트 코딩에 최신 웹 표준 적용\n01:35 2위 슈어 – 내 서버에서 안전하게 지출 관리하기\n02:34 3위 코덱스 시큐리티 – 코드 취약점 발견부터 패치까지 해결\n03:58 4위 오픈 코드 리뷰 – 코드 변경점을 줄 단위로 자동 리뷰\n04:59 5위 크롬 데브툴즈 MCP – 에이전트의 크롬 성능 및 오류 점검\n05:59 6위 에이전트 스킬즈 – 에이전트가 시니어처럼 일하게 돕기\n06:55 7위 베이라 – 실시간 화질 개선과 부드러운 프레임\n07:54 8위 클로드 트레이딩 스킬즈 – 매매 계획과 위험 관리 순서 정리\n08:51 마무리 · 주소와 활용법 자료는 고정 댓글\n\n#오픈소스 #개발자 #깃허브",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "GitHub Trending Top 8 Preview",
+        "end_time": 30
+      },
+      {
+        "start_time": 30,
+        "title": "1 Modern Web Guidance - Web Standards for Agent Coding",
+        "end_time": 95
+      },
+      {
+        "start_time": 95,
+        "title": "2 Sure - Managing Expenses Safely on Your Own Server",
+        "end_time": 154
+      },
+      {
+        "start_time": 154,
+        "title": "3 Codex Security - Finding and Patching Vulnerabilities",
+        "end_time": 238
+      },
+      {
+        "start_time": 238,
+        "title": "4 Open Code Review - Automated Line-by-Line Code Review",
+        "end_time": 299
+      },
+      {
+        "start_time": 299,
+        "title": "5 Chrome DevTools MCP - Agent Performance & Error Checks",
+        "end_time": 359
+      },
+      {
+        "start_time": 359,
+        "title": "6 Agent Skills - Helping Agents Work Like Seniors",
+        "end_time": 415
+      },
+      {
+        "start_time": 415,
+        "title": "7 Veyra - Real-Time Quality Enhancement & Smooth Frames",
+        "end_time": 474
+      },
+      {
+        "start_time": 474,
+        "title": "8 Claude Trading Skills - Trading Plans & Risk Workflow",
+        "end_time": 531
+      },
+      {
+        "start_time": 531,
+        "title": "Outro: Links and Resources in the Pinned Comment",
+        "end_time": 557
+      }
+    ]
+  },
+  {
+    "ch": "문외인 Layperson",
+    "country": "국내",
+    "id": "ITfjfCHb4tE",
+    "title": "역대급 무료 로컬 AI 에이전트 등장 깃허브 TOP8 (11/10)",
+    "upload_date": "20261110",
+    "view_count": 14043,
+    "description": "💬 AI 바이브코딩 정보 공유방\nhttps://open.kakao.com/o/g6L647Ki\n\n새로운 AI 소식이 쏟아지는데, 정작 내 컴퓨터에 깔아 바로 쓸 만한 도구는 찾기 어려우셨나요? 남들 다 쓰는 유명한 도구만 따라 쓰다 보면 정작 내 일에 꼭 맞는 알짜배기 프로그램을 놓치기 쉽습니다. 깃허브에서 개발자들의 큰 관심을 받으며 순위에 오른 화제의 오픈소스 프로젝트 8가지를 알기 쉽게 정리해 담았습니다.\n\n📌 이 영상에서 다루는 내용\n- 구글 딥마인드가 만든 물리 시뮬레이터 무조코와 웹에서 움직임을 바로 보는 4.0 새 뷰어\n- 긴 대화를 스스로 요약해 에이전트의 맥락을 잃지 않게 돕는 빌리언 컨텍스트\n- 러스트 기반으로 반응 속도를 높인 고성능 코드 에디터 제드\n- 번호표를 붙여 웹페이지를 정리하고 크롬 브라우저를 직접 조종하는 에이전트 브라우저\n- 워드·PDF·파워포인트·엑셀 문서를 자동으로 만드는 앤트로픽 스킬즈\n- 메타 사내에서 1만 3천 개 넘는 앱에 적용해 검증한 아스트릭스 디자인 시스템\n- 메신저 모양 앱에서 내 AI 에이전트 봇을 직접 만드는 무료 오픈소스 오픈마우스봇\n- 아이디 하나로 400개 넘는 사이트에서 같은 이름 계정을 한 번에 찾는 셜록\n\n▼ 이런 분께\n- 새 계정 만들 필요 없이 내가 쓰던 클로드 코드나 코덱스로 데스크톱 앱에서 바로 봇을 띄워보고 싶은 분\n- 에이전트가 웹 브라우저를 직접 움직이거나 긴 대화를 요약해 주는 핫한 오픈소스 소식이 궁금한 분\n- 아이디 하나로 수백 개 사이트 계정을 찾거나 오피스 문서를 뚝딱 만드는 최신 도구를 챙겨보고 싶은 분\n\n▼ 오늘의 핵심 한 문장\n\"메신저 모양 전용 데스크톱 앱에서 내 에이전트 봇을 직접 띄우고, 깃허브 트렌딩을 달군 핵심 오픈소스들을 한눈에 살펴봅니다.\"\n\n📊 정량 요약\n아이디 하나로 400개 넘는 사이트 계정 탐색 / 월 360만 회 다운로드 무조코 물리 시뮬레이터 / 클로드 코드·코덱스 등 20여 개 도구 지원 빌리언 컨텍스트 / 문서 제작 오픈소스 스킬 4종 / 1만 3천 개 넘는 사내 앱에 적용된 아스트릭스\n\nQ. 오픈마우스봇을 쓰려면 새 계정을 파거나 따로 결제해야 하나요?\n→ 앱 자체는 무료 오픈소스이고요, 봇은 내 컴퓨터에 깔린 클로드 코드나 코덱스의 기존 로그인과 구독 그대로 돕니다.\nQ. 오픈마우스봇에 일을 맡기면 컴퓨터 안에서 제멋대로 위험한 명령을 실행하진 않나요?\n→ 봇이 자기 컴퓨터 창을 열고 그 안에서 작업하며, 위험한 동작을 하기 전에는 먼저 허락을 묻습니다.\nQ. 7위 빌리언 컨텍스트는 어떻게 불러와서 쓰나요?\n→ bili claude처럼 평소 터미널에서 쓰던 명령 앞에 bili만 붙여서 실행하면 중간에서 대화를 깔끔하게 정리해 줍니다.\n\n🔔 구독과 좋아요, 알림 설정으로 화제의 AI 도구와 개발 소식을 놓치지 말고 가장 먼저 챙겨가세요.\n\n💡 출처\n- 1위 sherlock-project/sherlock: https://github.com/sherlock-project/sherlock\n- 2위 milind-soni/OpenMausBot: https://github.com/milind-soni/OpenMausBot\n- 3위 meta/astryx: https://github.com/meta/astryx\n- 4위 anthropics/skills: https://github.com/anthropics/skills\n- 5위 vercel-labs/agent-browser: https://github.com/vercel-labs/agent-browser\n- 6위 zed-industries/zed: https://github.com/zed-industries/zed\n- 7위 ranxianglei/billion-context: https://github.com/ranxianglei/billion-context\n- 8위 google-deepmind/mujoco: https://github.com/google-deepmind/mujoco\n\n[타임스탬프]\n00:00 깃허브 트렌딩 화제의 오픈소스 8선\n00:50 8위 무조코 – 웹에서 물체 충돌과 움직임 바로 계산\n01:39 7위 빌리언 컨텍스트 – 긴 대화를 요약해 에이전트 맥락 유지\n02:28 6위 제드 – 빠른 반응 속도로 코드 편집과 협업\n03:15 5위 에이전트 브라우저 – 에이전트가 웹 브라우저를 직접 조종\n04:13 4위 앤트로픽 스킬즈 – 클로드로 오피스 문서를 만드는 스킬\n04:46 3위 아스트릭스 – 화면 전체를 통째로 갈아입히는 테마\n05:44 2위 오픈마우스봇 – 내 컴퓨터로 돌리는 AI 봇 메신저\n06:47 1위 셜록 – 아이디 하나로 같은 이름 계정 찾기\n07:38 여덟 저장소 다시 보기와 고정 댓글 안내\n\n#AI에이전트 #오픈소스 #깃허브트렌딩",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "8 Trending Open-Source Projects on GitHub Trending",
+        "end_time": 50
+      },
+      {
+        "start_time": 50,
+        "title": "8 MuJoCo – Calculate Collisions and Motion on the Web",
+        "end_time": 99
+      },
+      {
+        "start_time": 99,
+        "title": "7 billion-context – Summarize Long Chats for Agent Context",
+        "end_time": 148
+      },
+      {
+        "start_time": 148,
+        "title": "6 Zed – Fast, Responsive Code Editing and Collaboration",
+        "end_time": 195
+      },
+      {
+        "start_time": 195,
+        "title": "5 agent-browser – Agents Directly Control Web Browsers",
+        "end_time": 253
+      },
+      {
+        "start_time": 253,
+        "title": "4 anthropics/skills – Create Office Documents with Claude",
+        "end_time": 286
+      },
+      {
+        "start_time": 286,
+        "title": "3 Astryx – Themes That Completely Overhaul Your Screen",
+        "end_time": 344
+      },
+      {
+        "start_time": 344,
+        "title": "2 OpenMausBot – Run Your Own AI Bot Messenger Locally",
+        "end_time": 407
+      },
+      {
+        "start_time": 407,
+        "title": "1 Sherlock – Find Matching Accounts with One Username",
+        "end_time": 458
+      },
+      {
+        "start_time": 458,
+        "title": "Recap of the 8 Repositories and Pinned Comment",
+        "end_time": 498
+      }
+    ]
+  },
+  {
+    "ch": "문외인 Layperson",
+    "country": "국내",
+    "id": "LCTvboTNvYQ",
+    "title": "이틀 연속 1위 괴물이 휩쓴 깃허브 트렌딩 TOP8 (11/08)",
+    "upload_date": "20261108",
+    "view_count": 32877,
+    "description": "💬 AI 바이브코딩 정보 공유방\nhttps://open.kakao.com/o/g6L647Ki\n\n평소 쓰는 말로 회사 데이터를 묻기만 했는데 곧바로 SQL 답을 뽑아내는 도구가 있다면 어떨까요? 매번 복잡한 쿼리를 직접 짜거나 코딩 에이전트에게 지난 작업을 처음부터 다시 설명하느라 진땀 뺀 적 있으실 겁니다. 하지만 오픈소스 생태계는 이미 AI가 내 컴퓨터 앱을 직접 조작하고 보안 감사까지 대신해 주는 단계로 훌쩍 넘어섰습니다. 트렌딩에 오르자마자 이틀 연속 1위를 차지한 화제의 도구부터 실제 화면으로 확인하는 TOP8 오픈소스를 알차게 모았습니다.\n\n📌 이 영상에서 다루는 내용\n- 8위 클로드 멤: 에이전트의 지난 작업 기억을 압축 보관해 다음 세션에 바로 이어 주는 방법\n- 7위 플로키: 외부 클라우드 연결 없이 내 컴퓨터에서 AWS 환경을 그대로 띄워 S3 버킷을 만드는 과정\n- 6위 시큐리티 오딧 스킬: 정찰부터 재검증 보고까지 6단계를 거쳐 코딩 에이전트를 보안 감사자로 바꾸는 기술\n- 5위 디스크 이미지 스튜디오: AI 도구들 사이에서 그림을 CD와 DVD 기록면에 직접 새겨 주는 소프트웨어\n- 4위 스크래플링: 웹페이지 구석구석에서 원하는 정보를 깔끔하게 뽑아내는 활용법\n- 3위 에이전트 데스크톱: AI가 맥의 파인더를 스스로 읽고 데스크톱 앱을 직접 다루는 실제 모습\n- 2위 맷 포콕 스킬: 실전에 바로 투입할 수 있도록 코딩 에이전트의 역량을 끌어올리는 스킬셋\n- 1위 오토 온톨로지: 평소 말로 질문하면 사내 데이터를 바탕으로 SQL 정답을 찾아 주는 1위 저장소\n\n▼ 이런 분께\n- 요즘 깃허브에서 어떤 오픈소스가 가장 뜨거운지 흐름을 챙겨보고 싶은 분\n- 새 세션만 열면 앞선 작업 내용을 잊어버리는 코딩 에이전트 때문에 답답했던 분\n- 외부 클라우드 연결 없이 내 컴퓨터 안에서 편하게 AWS 환경을 시험해 보고 싶은 분\n\n▼ 오늘의 핵심 한 문장\n\"평소 말로 회사 데이터에 물어보는 도구부터 에이전트의 기억과 보안을 돕는 도구까지, 깃허브 트렌딩을 뒤흔든 화제의 오픈소스 8개를 모았습니다.\"\n\n📊 정량 요약\n최근 3일 깃허브 트렌딩 TOP8 / 1위 도구 트렌딩 진입 즉시 이틀 연속 1위 / 클로드 멤 누적 별 11만 개 이상 / 최근 3일간 클로드 멤 새 버전 4회 출시 / 플로키 누적 별 3만 개 돌파 / 시큐리티 오딧 스킬 6단계 보안 점검 절차\n\nQ. 에이전트가 앞서 작업한 내용을 자꾸 잊어버리는데 어떻게 해결하나요?\n→ 클로드 멤을 쓰면 작업 내용을 압축해 저장해 두었다가, 다음 세션이 열릴 때 필요한 맥락을 다시 챙겨 넣어 줍니다.\nQ. 클라우드 비용 걱정 없이 내 컴퓨터에서 AWS 기능을 테스트해 볼 수 있나요?\n→ 플로키를 띄우면 외부 클라우드에 연결하지 않고도 평소 쓰던 AWS 명령 그대로 S3 버킷 생성 등을 직접 시험해 볼 수 있습니다.\nQ. 시큐리티 오딧 스킬은 보안 점검을 어떤 순서로 진행하나요?\n→ 정찰부터 탐색, 후보 검증, 결과 정리, 독립 재검증, 최종 보고까지 탄탄하게 6단계를 거쳐 진행합니다.\n\n🔔 구독과 좋아요, 알림 설정으로 화제의 오픈소스 소식과 알짜 개발 도구를 가장 먼저 챙겨 가세요.\n\n💡 출처\n- 1위 NVIDIA/auto-ontology: https://github.com/NVIDIA/auto-ontology\n- 2위 mattpocock/skills: https://github.com/mattpocock/skills\n- 3위 vercel-labs/agent-desktop: https://github.com/vercel-labs/agent-desktop\n- 4위 D4Vinci/Scrapling: https://github.com/D4Vinci/Scrapling\n- 5위 JiaFeiMiao-K-Cat/DiscImageStudio: https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio\n- 6위 cloudflare/security-audit-skill: https://github.com/cloudflare/security-audit-skill\n- 7위 floci-io/floci: https://github.com/floci-io/floci\n- 8위 thedotmack/claude-mem: https://github.com/thedotmack/claude-mem\n\n[타임스탬프]\n00:00 깃허브 트렌딩 화제의 오픈소스 8개\n00:45 8위 클로드 멤 – 에이전트가 작업 내용을 기억하게 돕기\n01:23 7위 플로키 – 내 컴퓨터에서 AWS 환경 실행하기\n02:20 6위 시큐리티 오딧 스킬 – 에이전트를 보안 감사자로 바꿔 주기\n02:55 5위 디스크 이미지 스튜디오 – CD와 DVD 기록면에 그림 새기기\n03:49 4위 스크래플링 – 웹페이지에서 원하는 정보 뽑아내기\n04:45 3위 에이전트 데스크톱 – AI가 데스크톱 앱을 직접 조작하기\n05:44 2위 맷 포콕 스킬 – 코딩 에이전트에 실전 스킬 더하기\n06:25 1위 오토 온톨로지 – 평소 말로 묻고 SQL로 답 찾기\n08:07 8개 저장소 한눈에 다시 보기와 고정 댓글 안내\n\n#깃허브트렌딩 #오픈소스 #AI에이전트",
+    "chapters": [
+      {
+        "start_time": 0,
+        "title": "8 Trending Open-Source Projects on GitHub Trending",
+        "end_time": 45
+      },
+      {
+        "start_time": 45,
+        "title": "8 claude-mem – Helping agents remember their work",
+        "end_time": 83
+      },
+      {
+        "start_time": 83,
+        "title": "7 Floci – Running an AWS environment on your computer",
+        "end_time": 140
+      },
+      {
+        "start_time": 140,
+        "title": "6 security-audit skill – Making agents security auditors",
+        "end_time": 175
+      },
+      {
+        "start_time": 175,
+        "title": "5 DiscImageStudio – Etching images on CD and DVD surfaces",
+        "end_time": 229
+      },
+      {
+        "start_time": 229,
+        "title": "4 Scrapling – Extracting the info you want from web pages",
+        "end_time": 285
+      },
+      {
+        "start_time": 285,
+        "title": "3 agent-desktop – AI directly controlling desktop apps",
+        "end_time": 344
+      },
+      {
+        "start_time": 344,
+        "title": "2 Matt Pocock's skills – Practical skills for coding agents",
+        "end_time": 385
+      },
+      {
+        "start_time": 385,
+        "title": "1 Auto-Ontology – Ask in plain words, find answers with SQL",
+        "end_time": 487
+      },
+      {
+        "start_time": 487,
+        "title": "Recap of 8 repos at a glance and pinned comment info",
+        "end_time": 529
+      }
+    ]
+  }
+]

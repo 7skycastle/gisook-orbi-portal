@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hypit AI 비디오 스튜디오 & 100선 마스터 쇼케이스 | K-Study</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pretendard Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F5FF',
+              100: '#E0EBFF',
+              200: '#BFD7FE',
+              500: '#3267FF',
+              600: '#2554DB',
+              700: '#1D44B8',
+              800: '#173693',
+              900: '#11286C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #0B0F19;
+      color: #F8FAFC;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(55, 65, 81, 0.7);
+    }
+    .glass-card:hover {
+      border-color: #3267FF;
+      box-shadow: 0 12px 28px -6px rgba(50, 103, 255, 0.25);
+    }
+    .screen-tab.active {
+      background-color: #3267FF;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(50, 103, 255, 0.35);
+    }
+    .main-mode-btn.active {
+      background-color: #3267FF;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4B5563;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0B0F19]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 via-indigo-600 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/25">
+          <i data-lucide="clapperboard" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-white">Hypit AI 비디오 스튜디오 & 100선 아카이브</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30">Project 16</span>
+          </div>
+          <p class="text-xs text-slate-400">8대 핵심 스튜디오 시뮬레이터 & 100선 AI 시네마틱 프롬프트 라이브러리</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Back Link -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center p-1 bg-slate-900 rounded-xl border border-slate-800 text-xs">
+          <button onclick="switchMainMode('gallery')" id="btn-mode-gallery" class="main-mode-btn active px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+            <i data-lucide="film" class="w-3.5 h-3.5"></i>
+            <span>영상 100선 갤러리</span>
+          </button>
+          <button onclick="switchMainMode('studio')" id="btn-mode-studio" class="main-mode-btn px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-slate-400 transition">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+            <span>8대 스튜디오 시뮬레이터</span>
+          </button>
+        </div>
+
+        <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-xs font-bold text-slate-300 transition shadow-xs">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-slate-400"></i>
+          <span class="hidden sm:inline">마스터 허브</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- MODE 1: 100선 AI 비디오 시네마틱 프롬프트 갤러리 -->
+    <div id="mode-gallery-view" class="space-y-6">
+      
+      <!-- Top KPIs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400 font-bold mb-1">총 시네마틱 프롬프트</div>
+          <div class="text-2xl font-black text-white">100<span class="text-sm font-semibold text-slate-400 ml-1">선</span></div>
+          <div class="text-[11px] text-brand-400 mt-1">7대 카테고리 전수 큐레이션</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400 font-bold mb-1">카메라 무빙 기법</div>
+          <div class="text-2xl font-black text-white">20<span class="text-sm font-semibold text-slate-400 ml-1">종</span></div>
+          <div class="text-[11px] text-emerald-400 mt-1">FPV 드론, 돌리 줌, 360 궤도</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400 font-bold mb-1">호환 AI 엔진</div>
+          <div class="text-2xl font-black text-white">Top 5</div>
+          <div class="text-[11px] text-indigo-400 mt-1">Sora · Runway · Kling · Luma</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400 font-bold mb-1">원클릭 복사 지원</div>
+          <div class="text-2xl font-black text-white">100%</div>
+          <div class="text-[11px] text-amber-400 mt-1">즉시 비디오 AI 입력 가능</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="text" 
+              id="prompt-search" 
+              oninput="filterPrompts()" 
+              placeholder="제목, 프롬프트, 카메라 기법 검색..." 
+              class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
+            >
+          </div>
+          <div class="text-xs text-slate-400">
+            표시 중: <strong id="prompts-count" class="text-brand-400 font-bold">100</strong>개
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800" id="cat-pills-box"></div>
+      </div>
+
+      <!-- Prompts Grid -->
+      <div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- MODE 2: 8대 핵심 스튜디오 화면 시뮬레이터 -->
+    <div id="mode-studio-view" class="hidden space-y-6">
+      
+      <!-- Studio Sub-Nav Screen Tabs -->
+      <div class="glass-card rounded-2xl p-2 flex flex-wrap items-center gap-2">
+        <button onclick="switchScreen('daily')" id="tab-daily" class="screen-tab active px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+          <span>1. 일일 학습 & 비디오 생성</span>
+        </button>
+        <button onclick="switchScreen('status')" id="tab-status" class="screen-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 transition flex items-center gap-1.5">
+          <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+          <span>2. 내 현황 & 잔디 히트맵</span>
+        </button>
+        <button onclick="switchScreen('ranking')" id="tab-ranking" class="screen-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 transition flex items-center gap-1.5">
+          <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+          <span>3. 랭킹 & 리더보드</span>
+        </button>
+        <button onclick="switchScreen('rolemodel')" id="tab-rolemodel" class="screen-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 transition flex items-center gap-1.5">
+          <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+          <span>4. 롤모델 포트폴리오</span>
+        </button>
+        <button onclick="switchScreen('stats')" id="tab-stats" class="screen-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 transition flex items-center gap-1.5">
+          <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i>
+          <span>5. 통계 비교 대시보드</span>
+        </button>
+        <button onclick="switchScreen('admin')" id="tab-admin" class="screen-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 transition flex items-center gap-1.5">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+          <span>6. 관리자 승인 큐</span>
+        </button>
+        <button onclick="switchScreen('auth')" id="tab-auth" class="screen-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 transition flex items-center gap-1.5">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span>7. 인증 및 로그인</span>
+        </button>
+      </div>
+
+      <!-- Screen Container -->
+      <div id="screen-container" class="glass-card rounded-2xl p-6 min-h-[500px]">
+        
+        <!-- Screen 1: Daily Study & Video Studio -->
+        <div id="screen-daily" class="space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <h2 class="text-lg font-black text-white">🎬 DailyStudy | AI 영상 생성 & 일일 학습 스튜디오</h2>
+              <p class="text-xs text-slate-400">목표 달성 비디오 렌더링 파이프라인 및 시네마틱 프롬프트 실시간 제어</p>
+            </div>
+            <span class="px-3 py-1 bg-brand-500/20 text-brand-400 border border-brand-500/30 rounded-xl text-xs font-bold">Studio Active</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-4">
+              <!-- Video Preview Mock -->
+              <div class="aspect-video w-full rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-tr from-brand-600/20 to-pink-600/20 opacity-50"></div>
+                <div class="w-16 h-16 rounded-full bg-brand-500/80 text-white flex items-center justify-center cursor-pointer group-hover:scale-110 transition shadow-lg">
+                  <i data-lucide="play" class="w-7 h-7 ml-1"></i>
+                </div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-300 bg-black/60 px-4 py-2 rounded-xl backdrop-blur-md">
+                  <span>FPV Drone Tracking Shot · 4K 60fps</span>
+                  <span class="font-mono">00:15 / 01:00</span>
+                </div>
+              </div>
+
+              <!-- Prompt Input -->
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-300">시네마틱 프롬프트 디렉티브</label>
+                <div class="relative">
+                  <textarea rows="3" class="w-full p-3.5 bg-slate-900 border border-slate-700 rounded-xl text-xs font-mono text-emerald-400 focus:outline-none focus:border-brand-500">A cinematic slow-motion drone flythrough of a futuristic Seoul library, golden hour sunset rays passing through glass dome, floating holographic books, 8k raw resolution.</textarea>
+                  <button class="absolute right-3 bottom-3 px-3 py-1.5 bg-brand-500 hover:bg-brand-600 text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-md">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>영상 렌더링 생성</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Side Controls -->
+            <div class="space-y-4">
+              <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
+                <h4 class="text-xs font-bold text-slate-300 uppercase">영상 스펙 파라미터</h4>
+                <div>
+                  <label class="text-[11px] text-slate-400 block mb-1">렌더링 AI 엔진</label>
+                  <select class="w-full p-2 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-white">
+                    <option>OpenAI Sora v2 (Physics Master)</option>
+                    <option>Runway Gen-3 Alpha Turbo</option>
+                    <option>Kling AI 1.5 HD High-Fidelity</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400 block mb-1">화면비 (Aspect Ratio)</label>
+                  <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                    <button class="py-1.5 bg-brand-500 text-white rounded-lg font-bold">16:9</button>
+                    <button class="py-1.5 bg-slate-800 text-slate-300 rounded-lg hover:bg-slate-700">9:16</button>
+                    <button class="py-1.5 bg-slate-800 text-slate-300 rounded-lg hover:bg-slate-700">2.39:1</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400 block mb-1">모션 강도 (Motion Strength: 7.5)</label>
+                  <input type="range" min="1" max="10" value="8" class="w-full accent-brand-500">
+                </div>
+              </div>
+
+              <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2">
+                <div class="text-xs font-bold text-slate-300">오늘의 생성 크레딧</div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-400">잔여 렌더링</span>
+                  <span class="font-bold text-brand-400">18 / 20 회</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2">
+                  <div class="bg-brand-500 h-2 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 2: MyStatus -->
+        <div id="screen-status" class="hidden space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <h2 class="text-lg font-black text-white">📊 MyStatus | 학습 현황 & 인터랙티브 잔디 히트맵</h2>
+              <p class="text-xs text-slate-400">연속 42일 AI 비디오 제작 및 목표 달성 학습 스트릭</p>
+            </div>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-bold">Streak 42 Days 🔥</span>
+          </div>
+
+          <!-- Heatmap Mock -->
+          <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 space-y-3">
+            <div class="text-xs font-bold text-slate-300">2026 연간 비디오 학습 잔디 (Annual Heatmap)</div>
+            <div class="grid grid-cols-12 gap-1.5 text-center text-[10px] text-slate-500">
+              <span>1월</span><span>2월</span><span>3월</span><span>4월</span><span>5월</span><span>6월</span>
+              <span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span>12월</span>
+            </div>
+            <div class="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto py-2" id="status-heatmap"></div>
+            <div class="flex items-center justify-end gap-2 text-[10px] text-slate-500 pt-2">
+              <span>Less</span>
+              <span class="w-3 h-3 rounded-sm bg-slate-800"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-950"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-700"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-500"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-400"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 3: Ranking -->
+        <div id="screen-ranking" class="hidden space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <h2 class="text-lg font-black text-white">🏆 Ranking | 크리에이터 & 학습 리더보드</h2>
+              <p class="text-xs text-slate-400">전국 주간 비디오 생성 및 학습 달성률 실시간 순위</p>
+            </div>
+            <span class="px-3 py-1 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-xl text-xs font-bold">전국 상위 1.2%</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-4 bg-gradient-to-r from-amber-500/20 to-slate-900 rounded-2xl border border-amber-500/40">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl font-black text-amber-400">1</span>
+                <div>
+                  <div class="font-bold text-white text-sm">김시우 (서울대 의예과 목표)</div>
+                  <div class="text-xs text-slate-400">누적 비디오 480편 · 스트릭 128일</div>
+                </div>
+              </div>
+              <span class="text-sm font-black text-amber-400">9,840 XP</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 bg-slate-900 rounded-2xl border border-slate-800">
+              <div class="flex items-center gap-3">
+                <span class="text-xl font-black text-slate-400">2</span>
+                <div>
+                  <div class="font-bold text-white text-sm">박민준 (연세대 치의예과 목표)</div>
+                  <div class="text-xs text-slate-400">누적 비디오 420편 · 스트릭 96일</div>
+                </div>
+              </div>
+              <span class="text-sm font-black text-slate-300">8,920 XP</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 bg-slate-900 rounded-2xl border border-slate-800">
+              <div class="flex items-center gap-3">
+                <span class="text-xl font-black text-amber-700">3</span>
+                <div>
+                  <div class="font-bold text-white text-sm">이서현 (카이스트 전산학부 목표)</div>
+                  <div class="text-xs text-slate-400">누적 비디오 395편 · 스트릭 88일</div>
+                </div>
+              </div>
+              <span class="text-sm font-black text-amber-600">8,450 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 4: RoleModel -->
+        <div id="screen-rolemodel" class="hidden space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <h2 class="text-lg font-black text-white">⭐ RoleModel | 명문대 합격생 롤모델 아카이브</h2>
+              <p class="text-xs text-slate-400">검증된 합격자들의 일일 루틴 및 비디오 포트폴리오 벤치마크</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-brand-600 flex items-center justify-center font-bold text-white">SNU</div>
+                <div>
+                  <h4 class="font-bold text-white text-sm">정민서 멘토 (서울대 의대 24학번)</h4>
+                  <p class="text-xs text-slate-400">수능 전과목 올1등급 · 매일 14시간 집중 비디오 루틴</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed bg-slate-950 p-3 rounded-xl border border-slate-800">
+                "매일 취침 전 10분, 내가 공부한 수학 킬러 문항의 개념을 비디오 애니메이션 프롬프트로 생성해 시각적으로 복습한 것이 1등급 비결이었습니다."
+              </p>
+            </div>
+
+            <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white">KAIST</div>
+                <div>
+                  <h4 class="font-bold text-white text-sm">최도현 멘토 (카이스트 AI대학원)</h4>
+                  <p class="text-xs text-slate-400">글로벌 해커톤 대상 · 주간 15개 AI 모션 프로젝트 구축</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed bg-slate-950 p-3 rounded-xl border border-slate-800">
+                "추상적인 알고리즘 논리를 Hypit 비디오 스튜디오를 통해 3D 모션 그래픽으로 시각화하며 공부 속도를 3배 이상 단축했습니다."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 5: StatsComparison -->
+        <div id="screen-stats" class="hidden space-y-6">
+          <div class="border-b border-slate-800 pb-4">
+            <h2 class="text-lg font-black text-white">📈 StatsComparison | 통계 및 성취도 비교</h2>
+            <p class="text-xs text-slate-400">나의 학습 지표 vs 전국 상위 10% 벤치마크</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+              <div class="text-xs text-slate-400 font-bold mb-1">집중 학습 시간</div>
+              <div class="text-xl font-black text-brand-400">11.4 시간 / 일</div>
+              <div class="text-[11px] text-emerald-400 mt-1">상위 5% 대비 +1.2시간</div>
+            </div>
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+              <div class="text-xs text-slate-400 font-bold mb-1">비디오 생성 완성도</div>
+              <div class="text-xl font-black text-emerald-400">94.8%</div>
+              <div class="text-[11px] text-slate-400 mt-1">월간 32편 렌더링 완료</div>
+            </div>
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+              <div class="text-xs text-slate-400 font-bold mb-1">개념 회독 효율성</div>
+              <div class="text-xl font-black text-pink-400">3.4 회독 / 월</div>
+              <div class="text-[11px] text-pink-400 mt-1">일반 수험생 대비 2.8배</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 6: AdminApproval -->
+        <div id="screen-admin" class="hidden space-y-6">
+          <div class="border-b border-slate-800 pb-4 flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-black text-white">🛡️ AdminApproval | 렌더링 승인 및 큐 관리</h2>
+              <p class="text-xs text-slate-400">대기 중인 비디오 렌더링 작업 및 콘텐츠 검수 콘솔</p>
+            </div>
+            <span class="px-2.5 py-1 bg-brand-500/20 text-brand-400 rounded-lg text-xs font-bold font-mono">Queue: 4 Pending</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+              <div>
+                <div class="font-bold text-white">TASK #9824 - FPV 드론 시네마틱 렌더링 (4K)</div>
+                <div class="text-slate-400">요청자: student_ksw · Sora v2 GPU Cluster 4</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold">승인</button>
+                <button class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg">보류</button>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+              <div>
+                <div class="font-bold text-white">TASK #9825 - 화학 평형 분자 모션 시각화 (60fps)</div>
+                <div class="text-slate-400">요청자: mentor_lee · Runway Gen-3 Alpha</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold">승인</button>
+                <button class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg">보류</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 7: Auth -->
+        <div id="screen-auth" class="hidden space-y-6 max-w-md mx-auto py-6">
+          <div class="text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-brand-500 mx-auto flex items-center justify-center text-white shadow-lg">
+              <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <h2 class="text-xl font-black text-white">Hypit 스튜디오 로그인</h2>
+            <p class="text-xs text-slate-400">K-Study AI 비디오 제작 계정으로 로그인하세요</p>
+          </div>
+
+          <div class="space-y-4 bg-slate-900 p-6 rounded-2xl border border-slate-800">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">이메일 계정</label>
+              <input type="email" value="creator@hypit.studio" class="w-full p-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">비밀번호</label>
+              <input type="password" value="••••••••••••" class="w-full p-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white">
+            </div>
+            <button class="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition shadow-md shadow-brand-500/25">
+              스튜디오 로그인
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-slate-950 border-t border-slate-800/80 mt-12 py-6 text-center text-xs text-slate-500">
+    © 2026 Hypit AI Video Studio · 100 Cinematic Video Archive · Program-Crawling Master Intelligence
+  </footer>
+
+  <script>
+    const promptsData = [{"id": "vid_001", "num": 1, "category": "카메라 무빙 & 트래킹", "title": "FPV 드론 초고속 다이브", "prompt": "Fast FPV drone diving through canyon at sunset, dynamic motion blur, extreme speed, cinematic 8k", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_002", "num": 2, "category": "카메라 무빙 & 트래킹", "title": "360도 오빗 회전 샷", "prompt": "Smooth 360-degree orbital camera rotation around standing protagonist, steady gimbal, shallow depth of field", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_003", "num": 3, "category": "카메라 무빙 & 트래킹", "title": "버티고 돌리 줌 (Dolly Zoom)", "prompt": "Hitchcock vertigo dolly zoom effect, background expanding while subject remains static, psychological drama", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_004", "num": 4, "category": "카메라 무빙 & 트래킹", "title": "슬로우 푸시인 클로즈업", "prompt": "Slow deliberate push-in dolly toward emotional character eyes, dramatic lighting, 35mm anamorphic", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_005", "num": 5, "category": "카메라 무빙 & 트래킹", "title": "로우 앵글 웜스아이 뷰", "prompt": "Extreme low-angle worm's-eye view looking up at towering skyscrapers, rain falling onto camera lens", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_006", "num": 6, "category": "카메라 무빙 & 트래킹", "title": "하이 앵글 크레인 하강", "prompt": "High-angle crane shot descending smoothly from clouds to a crowded cyberpunk crosswalk", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_007", "num": 7, "category": "카메라 무빙 & 트래킹", "title": "핸드헬드 셰이키 액션", "prompt": "Intense gritty handheld camera tracking soldier running through battlefield, hyper-realistic dust and debris", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_008", "num": 8, "category": "카메라 무빙 & 트래킹", "title": "스냅 줌 (Snap Zoom)", "prompt": "Rapid Quentin Tarantino style snap zoom into character expression, retro 70s film grain, dramatic pause", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_009", "num": 9, "category": "카메라 무빙 & 트래킹", "title": "패닝 휩 트랜지션 (Whip Pan)", "prompt": "Dynamic whip pan transition sweeping from day street scene into nocturnal neon club interior", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_010", "num": 10, "category": "카메라 무빙 & 트래킹", "title": "롤링 더치 앵글 (Dutch Tilt)", "prompt": "Canted dutch angle tilted 30 degrees, rotating slowly to convey disorientation in zero-gravity space station", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_011", "num": 11, "category": "카메라 무빙 & 트래킹", "title": "슬로우 틸트업 리빌 (Tilt-up)", "prompt": "Slow tilt-up reveal starting from wet boots stepping on neon puddle up to hooded figure facing camera", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_012", "num": 12, "category": "카메라 무빙 & 트래킹", "title": "트래킹 사이드 팔로우 (Side Tracking)", "prompt": "Side profile tracking shot moving parallel to vintage sports car speeding along coastal cliff road", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_013", "num": 13, "category": "카메라 무빙 & 트래킹", "title": "탑다운 버즈아이 뷰 (Bird's Eye)", "prompt": "Direct 90-degree top-down bird's-eye view of spiral staircase with lone figure walking down", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_014", "num": 14, "category": "카메라 무빙 & 트래킹", "title": "매크로 아이리스 트래킹", "prompt": "Macro lens diving directly into human eye iris revealing an expanding galaxy of glowing stars", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_015", "num": 15, "category": "카메라 무빙 & 트래킹", "title": "FPV 파쿠르 체이서", "prompt": "First-person POV parkour sprint jumping across rooftops, dynamic roll landing, motion blur", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_016", "num": 16, "category": "카메라 무빙 & 트래킹", "title": "3D 불릿 타임 (Bullet Time)", "prompt": "Matrix-style frozen time bullet time rotation around water droplets splashing in mid-air", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_017", "num": 17, "category": "카메라 무빙 & 트래킹", "title": "슬로우 슬라이더 래터럴", "prompt": "Gentle horizontal slider shot gliding past foreground autumn leaves revealing misty mountain temple", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_018", "num": 18, "category": "카메라 무빙 & 트래킹", "title": "보텍스 스핀 다이브 (Vortex Spin)", "prompt": "Vortex spinning camera falling through clouds of pink nebula into futuristic neon metropolis", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_019", "num": 19, "category": "카메라 무빙 & 트래킹", "title": "인버티드 언더워터 샷", "prompt": "Underwater camera tracking swimmer from below, sunlight caustic patterns dancing on water surface", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_020", "num": 20, "category": "카메라 무빙 & 트래킹", "title": "크레인 지브 360 리빌", "prompt": "High crane jib sweeping over ancient fortress wall revealing massive armies assembled in valley", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_021", "num": 21, "category": "시네마틱 라이팅 & 조명", "title": "골든아워 볼류메트릭 썬빔", "prompt": "Cinematic golden hour sunlight streaming through foggy pine forest, volumetric god rays, particles drifting", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_022", "num": 22, "category": "시네마틱 라이팅 & 조명", "title": "사이버펑크 네온 림라이트", "prompt": "Dual-tone cyan and magenta neon rim lighting carving character silhouette against dark rainy alley", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_023", "num": 23, "category": "시네마틱 라이팅 & 조명", "title": "필름 누아르 키아로스쿠로", "prompt": "Classic film noir chiaroscuro high contrast Venetian blind shadows cast across detective face", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_024", "num": 24, "category": "시네마틱 라이팅 & 조명", "title": "소프트박스 스튜디오 뷰티광", "prompt": "Ultra soft diffused commercial beauty lighting, flawless skin tone, gentle rim light, 8k raw photo", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_025", "num": 25, "category": "시네마틱 라이팅 & 조명", "title": "바이오루미네선스 심해 발광", "prompt": "Bioluminescent glowing jellyfish casting ethereal deep blue and turquoise radiance in midnight abyss", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_026", "num": 26, "category": "시네마틱 라이팅 & 조명", "title": "화염 백라이트 실루엣", "prompt": "Dramatic backlight from raging bonfire casting long dancing shadows and amber ember sparks", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_027", "num": 27, "category": "시네마틱 라이팅 & 조명", "title": "스트로보 플래시 슬로우모션", "prompt": "High-speed strobe flash freezing motion of dancer in abandoned warehouse, atmospheric haze", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_028", "num": 28, "category": "시네마틱 라이팅 & 조명", "title": "달빛 블루아워 미스트", "prompt": "Cool 5600K moonlight illuminating misty lake shore, solitary boat floating quietly, tranquil mood", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_029", "num": 29, "category": "시네마틱 라이팅 & 조명", "title": "네온 언더글로우 리플렉션", "prompt": "Vibrant green and amber neon reflections dancing across wet asphalt road during torrential rain", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_030", "num": 30, "category": "시네마틱 라이팅 & 조명", "title": "스포트라이트 단일 빔 연출", "prompt": "Single dramatic theatrical spotlight piercing pitch-black stage onto lone ballerina in mid-pirouette", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_031", "num": 31, "category": "시네마틱 라이팅 & 조명", "title": "황혼의 매직아워 그라데이션", "prompt": "Magic hour twilight sky shifting from deep indigo to burning orange over tranquil ocean horizon", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_032", "num": 32, "category": "시네마틱 라이팅 & 조명", "title": "캐들라이트 웜 앰비언스", "prompt": "Warm flickering candlelight illuminating Renaissance feast table, golden amber intimate warmth", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_033", "num": 33, "category": "시네마틱 라이팅 & 조명", "title": "헤드라이트 포그 피어싱", "prompt": "Vintage car dual headlights cutting through dense mountain fog, volumetric atmospheric cone", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_034", "num": 34, "category": "시네마틱 라이팅 & 조명", "title": "SF 홀로그램 발광광", "prompt": "Futuristic blue holographic interface projecting ambient flickering light onto cybernetic hacker", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_035", "num": 35, "category": "시네마틱 라이팅 & 조명", "title": "에메랄드 오로라 밤하늘", "prompt": "Vibrant emerald green aurora borealis dancing across starry Arctic night sky over frozen fjord", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_036", "num": 36, "category": "SF & 판타지 크리에이티브", "title": "차원 웜홀 워프 진입", "prompt": "Hyperspace warp drive activation, starfield stretching into infinite chromatic aberration light tunnels", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_037", "num": 37, "category": "SF & 판타지 크리에이티브", "title": "무중력 공간 액체 구체", "prompt": "Zero-gravity water droplet floating inside space station reflecting earth rotating in background", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_038", "num": 38, "category": "SF & 판타지 크리에이티브", "title": "사이버네틱 나노봇 합성", "prompt": "Nanobots swarming and assembling into complex biomechanical armor around human arm, glowing circuits", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_039", "num": 39, "category": "SF & 판타지 크리에이티브", "title": "거대 메카 기동 시퀀스", "prompt": "Massive sci-fi mech cockpit booting up, HUD displays flickering to life, steam releasing from joints", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_040", "num": 40, "category": "SF & 판타지 크리에이티브", "title": "부유하는 판타지 천공섬", "prompt": "Floating paradise islands suspended in sky with waterfalls cascading into misty clouds, soaring dragons", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_041", "num": 41, "category": "SF & 판타지 크리에이티브", "title": "시간 역행 리버스 모션", "prompt": "Shattered porcelain vase fragments flying backward and seamlessly reassembling on wooden table", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_042", "num": 42, "category": "SF & 판타지 크리에이티브", "title": "양자 얽힘 크리스탈 펄스", "prompt": "Quantum crystal pulsing with harmonic resonance, glowing fractal geometric patterns radiating outward", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_043", "num": 43, "category": "SF & 판타지 크리에이티브", "title": "외계 행성 생명체 조우", "prompt": "Astronaut walking on purple crystalline alien planet terrain, discovering bioluminescent flora", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_044", "num": 44, "category": "SF & 판타지 크리에이티브", "title": "사이버펑크 휴머노이드 충전", "prompt": "Android unplugging from high-tech charging dock, optical sensors focusing with mechanical iris clicks", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_045", "num": 45, "category": "SF & 판타지 크리에이티브", "title": "시간 왜곡 블랙홀 중력렌즈", "prompt": "Supermassive black hole with glowing golden accretion disk bending surrounding starlight into Einstein rings", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_046", "num": 46, "category": "SF & 판타지 크리에이티브", "title": "플라즈마 에너지 쉴드 방어", "prompt": "Energy shield deflecting plasma laser barrage with hexagonal shimmering force field ripples", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_047", "num": 47, "category": "SF & 판타지 크리에이티브", "title": "디지털 매트릭스 코드 레인", "prompt": "Cascading emerald digital matrix code transforming into realistic urban city skyline", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_048", "num": 48, "category": "SF & 판타지 크리에이티브", "title": "고대 마법진 발동 이펙트", "prompt": "Ancient runic magic circle igniting with blue arcane flames, mystical energy spiraling upward", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_049", "num": 49, "category": "SF & 판타지 크리에이티브", "title": "공중부양 이동 열차 (Maglev)", "prompt": "Futuristic supersonic maglev train gliding effortlessly through towering megacity glass tunnels", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_050", "num": 50, "category": "SF & 판타지 크리에이티브", "title": "평행우주 거울 포털 진입", "prompt": "Figure reaching out and touching rippling liquid mirror surface, hand passing through into alternate dimension", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_051", "num": 51, "category": "자연 & 어드벤처 다큐멘터리", "title": "초고화질 오로라 타임랩스", "prompt": "Hyperlapse of vivid northern lights swirling over snow-capped jagged peaks of Lofoten Islands", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_052", "num": 52, "category": "자연 & 어드벤처 다큐멘터리", "title": "용암 분출 슬로우모션", "prompt": "Slow motion 120fps lava fountain erupting from volcanic fissure, glowing red magma splashing onto basalt", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_053", "num": 53, "category": "자연 & 어드벤처 다큐멘터리", "title": "심해 거대 고래 유영", "prompt": "Blue whale gliding majestically through sunlit turquoise ocean waters, marine snow drifting gently", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_054", "num": 54, "category": "자연 & 어드벤처 다큐멘터리", "title": "열대우림 안개 걷히는 아침", "prompt": "Aerial drone sweeping through Amazon rainforest canopy as morning mist evaporates in morning sun", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_055", "num": 55, "category": "자연 & 어드벤처 다큐멘터리", "title": "사하라 사막 모래폭풍 전조", "prompt": "Wind rippling through golden sand dunes of Sahara desert under vast azure sky, cinematic solitude", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_056", "num": 56, "category": "자연 & 어드벤처 다큐멘터리", "title": "빙하 붕락 슬로우 캡처", "prompt": "Colossal ice shelf calving and crashing into Arctic ocean, massive wave and mist eruption", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_057", "num": 57, "category": "자연 & 어드벤처 다큐멘터리", "title": "뇌우 폭풍 번개 순간포착", "prompt": "High-speed footage of lightning branching across dark supercell thundercloud at night", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_058", "num": 58, "category": "자연 & 어드벤처 다큐멘터리", "title": "벚꽃 꽃비 슬로우모션", "prompt": "Cherry blossom petals swirling in gentle spring breeze across ancient Kyoto temple courtyard", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_059", "num": 59, "category": "자연 & 어드벤처 다큐멘터리", "title": "초원 치타 전력 질주", "prompt": "Phantom Flex 4k tracking cheetah sprinting at 100km/h across Serengeti savanna, dust kicking up", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_060", "num": 60, "category": "자연 & 어드벤처 다큐멘터리", "title": "협곡 급류 카약 다운힐", "prompt": "Extreme POV kayak navigating roaring turquoise whitewater rapids in Grand Canyon gorge", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_061", "num": 61, "category": "자연 & 어드벤처 다큐멘터리", "title": "가을 단풍 산맥 드론 패닝", "prompt": "Drone pan across vibrant crimson and gold autumn maple forest covering rugged mountain range", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_062", "num": 62, "category": "자연 & 어드벤처 다큐멘터리", "title": "해파리 무리의 군무", "prompt": "Thousands of golden jellyfish pulsing gracefully through sun-dappled emerald lagoon", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_063", "num": 63, "category": "자연 & 어드벤처 다큐멘터리", "title": "토네이도 생성 타임랩스", "prompt": "Timelapse of rotating wall cloud lowering over vast Kansas plains, debris swirling at base", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_064", "num": 64, "category": "자연 & 어드벤처 다큐멘터리", "title": "산호초 열대어 매크로", "prompt": "Macro 8k lens exploring vibrant coral reef teeming with clownfish, sea anemones swaying", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_065", "num": 65, "category": "자연 & 어드벤처 다큐멘터리", "title": "산 정상 일출 운해 풍경", "prompt": "Sunrise breaking over sea of clouds viewed from mountain peak summit, pure serenity", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_066", "num": 66, "category": "패션 & 상업 광고 (Commercial)", "title": "럭셔리 퍼퓸 보틀 워터스플래시", "prompt": "High-speed macro capture of luxury perfume glass bottle submerged in crystal-clear water splash, bubbles rising", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_067", "num": 67, "category": "패션 & 상업 광고 (Commercial)", "title": "오트쿠튀르 패션 런웨이", "prompt": "Haute couture fashion model walking Paris runway in iridescent flowing silk gown, flashing camera lights", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_068", "num": 68, "category": "패션 & 상업 광고 (Commercial)", "title": "기계식 명품 시계 기어 무브먼트", "prompt": "Macro 8k lens gliding through intricate tourbillon escapement and golden gears of luxury wristwatch", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_069", "num": 69, "category": "패션 & 상업 광고 (Commercial)", "title": "스포츠 스니커즈 무중력 분해", "prompt": "Hyper-stylized athletic sneaker floating in air, deconstructing into sole, knit upper, and air cushions", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_070", "num": 70, "category": "패션 & 상업 광고 (Commercial)", "title": "갓 내린 에스프레소 크레마", "prompt": "Macro close-up of rich golden espresso flowing from portafilter into glass cup, velvety crema forming", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_071", "num": 71, "category": "패션 & 상업 광고 (Commercial)", "title": "초콜릿 퐁당 멜팅 리퀴드", "prompt": "Slow motion smooth molten dark chocolate dripping over fresh strawberry, glossy liquid perfection", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_072", "num": 72, "category": "패션 & 상업 광고 (Commercial)", "title": "전기 슈퍼카 공기역학 윈드터널", "prompt": "Concept electric hypercar inside aerodynamic wind tunnel, glowing smoke trails mapping air flow", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_073", "num": 73, "category": "패션 & 상업 광고 (Commercial)", "title": "스마트폰 글래스 리플렉션", "prompt": "Ultra sleek titanium smartphone spinning slowly against minimalist gradient backdrop, prismatic lens flares", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_074", "num": 74, "category": "패션 & 상업 광고 (Commercial)", "title": "다이아몬드 링 프리즘 분광", "prompt": "Diamond engagement ring rotating under pinpoint spotlight casting brilliant spectral rainbow flares", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_075", "num": 75, "category": "패션 & 상업 광고 (Commercial)", "title": "오가닉 스킨케어 텍스처 매크로", "prompt": "Macro slow pan across velvety moisturizing cream droplet landing on delicate white rose petal", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_076", "num": 76, "category": "뮤직비디오 & 비주얼 아트", "title": "네온 바이닐 레코드 스핀", "prompt": "Retro neon translucent vinyl record spinning on turntable in dark moody studio, laser grooves glowing", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_077", "num": 77, "category": "뮤직비디오 & 비주얼 아트", "title": "컬러 파우더 폭발 슬로우모션", "prompt": "High-speed 1000fps collision of vibrant cyan and yellow Holi powder exploding into air against black", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_078", "num": 78, "category": "뮤직비디오 & 비주얼 아트", "title": "사이버펑크 일렉트릭 기타 솔로", "prompt": "Guitarist playing glowing LED electric guitar on rain-soaked rooftop, lightning striking skyline", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_079", "num": 79, "category": "뮤직비디오 & 비주얼 아트", "title": "몽환적 수중 드레스 발레", "prompt": "Ethereal underwater ballet dancer in flowing white tulle dress moving gracefully in deep blue pool", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_080", "num": 80, "category": "뮤직비디오 & 비주얼 아트", "title": "글리치 사이키델릭 카레이도스코프", "prompt": "Kaleidoscopic visual patterns shifting in sync with pulsating bass, hyper-vibrant geometric mandala", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_081", "num": 81, "category": "뮤직비디오 & 비주얼 아트", "title": "아날로그 CRT TV 월 모자이크", "prompt": "Wall of 50 stacked vintage CRT monitors displaying flickering retro anime aesthetics and static noise", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_082", "num": 82, "category": "뮤직비디오 & 비주얼 아트", "title": "골든 리퀴드 머큐리 몰핑", "prompt": "Liquid gold mercury puddle rising and morphing into human anatomical heart beating rhythmically", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_083", "num": 83, "category": "뮤직비디오 & 비주얼 아트", "title": "스모크 링 볼류메트릭 레이저", "prompt": "Green laser beam cutting through dense swirling smoke rings inside underground concert hall", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_084", "num": 84, "category": "뮤직비디오 & 비주얼 아트", "title": "신스웨이브 네온 그리드 드라이브", "prompt": "Retrowave 80s wireframe grid highway driving toward colossal glowing wireframe magenta sun", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_085", "num": 85, "category": "뮤직비디오 & 비주얼 아트", "title": "글래스 프리즘 빛 굴절 댄서", "prompt": "Dancer performing behind rotating crystal glass prisms creating fractured dreamlike reflections", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_086", "num": 86, "category": "캐릭터 & 감정 드라마", "title": "빗속의 고별 눈물 클로즈업", "prompt": "Emotional extreme close-up of woman's face in torrential rain, single teardrop blending with raindrops", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_087", "num": 87, "category": "캐릭터 & 감정 드라마", "title": "체스 마스터 결단의 순간", "prompt": "Close-up of intense chess player's focused eyes reflecting chessboard under low dramatic lamp light", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_088", "num": 88, "category": "캐릭터 & 감정 드라마", "title": "전통 장인의 도자기 빚기", "prompt": "Old potter's wrinkled hands shaping wet spinning clay wheel, dust motes dancing in warm morning sun", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_089", "num": 89, "category": "캐릭터 & 감정 드라마", "title": "무대 위 가수의 마지막 고음", "prompt": "Singer holding microphone with eyes closed on stadium stage, spotlight catching sweat and emotional passion", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_090", "num": 90, "category": "캐릭터 & 감정 드라마", "title": "우주비행사 지구 귀환의 안도", "prompt": "Tired astronaut removing helmet inside spacecraft, gazing out window with profound emotion at blue Earth", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_091", "num": 91, "category": "캐릭터 & 감정 드라마", "title": "권투 선수의 코너 링 브리딩", "prompt": "Sweaty heavyweight boxer breathing heavily in corner stool between rounds, coach giving fierce instructions", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_092", "num": 92, "category": "캐릭터 & 감정 드라마", "title": "서예가의 혼이 담긴 붓질", "prompt": "Zen calligrapher executing powerful ink stroke on giant rice paper with oversized traditional horsehair brush", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_093", "num": 93, "category": "캐릭터 & 감정 드라마", "title": "첫 데이트 설레는 미소", "prompt": "Golden hour candid portrait of young woman laughing spontaneously in Parisian cafe, soft bokeh", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_094", "num": 94, "category": "캐릭터 & 감정 드라마", "title": "노부부의 해변 석양 산책", "prompt": "Elderly couple holding hands walking along wet sand beach toward warm golden sunset, peaceful silhouette", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}, {"id": "vid_095", "num": 95, "category": "캐릭터 & 감정 드라마", "title": "신참 소방관의 구출 현장", "prompt": "Firefighter carrying child through smoky doorway, exhausted relief visible behind sooty breathing mask", "camera": "Dynamic Cinematic Move", "recommended_ai": "OpenAI Sora / Runway Gen-3 / Kling 1.5", "fps": "24 / 60 fps", "resolution": "4K UHD"}];
+    const categories = ["카메라 무빙 & 트래킹", "시네마틱 라이팅 & 조명", "SF & 판타지 크리에이티브", "자연 & 어드벤처 다큐멘터리", "패션 & 상업 광고 (Commercial)", "뮤직비디오 & 비주얼 아트", "캐릭터 & 감정 드라마"];
+
+    let currentMainMode = 'gallery';
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let filteredPrompts = [...promptsData];
+
+    function initCategoryPills() {
+      const box = document.getElementById('cat-pills-box');
+      box.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.id = 'cat-pill-all';
+      allBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-brand-500 text-white transition';
+      allBtn.innerText = '전체 (' + promptsData.length + ')';
+      allBtn.onclick = () => selectCategory('all');
+      box.appendChild(allBtn);
+
+      categories.forEach(c => {
+        const btn = document.createElement('button');
+        btn.id = 'cat-pill-' + c;
+        btn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition';
+        const cnt = promptsData.filter(x => x.category === c).length;
+        btn.innerText = c + ' (' + cnt + ')';
+        btn.onclick = () => selectCategory(c);
+        box.appendChild(btn);
+      });
+
+      renderPrompts();
+      initHeatmap();
+      lucide.createIcons();
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('#cat-pills-box button').forEach(b => {
+        b.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition';
+      });
+      const target = cat === 'all' ? document.getElementById('cat-pill-all') : document.getElementById('cat-pill-' + cat);
+      if (target) {
+        target.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-brand-500 text-white transition';
+      }
+      filterPrompts();
+    }
+
+    function filterPrompts() {
+      currentSearch = document.getElementById('prompt-search').value.toLowerCase().trim();
+      filteredPrompts = promptsData.filter(p => {
+        if (currentCategory !== 'all' && p.category !== currentCategory) return false;
+        if (currentSearch) {
+          const matchTitle = p.title.toLowerCase().includes(currentSearch);
+          const matchPrompt = p.prompt.toLowerCase().includes(currentSearch);
+          const matchCat = p.category.toLowerCase().includes(currentSearch);
+          if (!matchTitle && !matchPrompt && !matchCat) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('prompts-count').innerText = filteredPrompts.length;
+      renderPrompts();
+    }
+
+    function renderPrompts() {
+      const grid = document.getElementById('prompts-grid');
+      grid.innerHTML = '';
+
+      filteredPrompts.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-2xl p-5 flex flex-col justify-between transition-all';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-bold text-brand-400 bg-brand-500/10 border border-brand-500/20 px-2 py-0.5 rounded-full">
+                ${p.category}
+              </span>
+              <span class="font-mono text-[10px] text-slate-500 font-bold">#${String(p.num).padStart(3, '0')}</span>
+            </div>
+
+            <h3 class="text-sm font-bold text-white mb-2 line-clamp-1">${p.title}</h3>
+
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 mb-3 text-[11px] font-mono text-emerald-400 leading-relaxed line-clamp-3 select-all">
+              ${p.prompt}
+            </div>
+
+            <div class="text-[10px] text-slate-400 space-y-1 mb-4 font-mono">
+              <div class="flex justify-between">
+                <span>권장 AI:</span>
+                <span class="text-slate-300 font-bold">${p.recommended_ai}</span>
+              </div>
+              <div class="flex justify-between">
+                <span>해상도 / FPS:</span>
+                <span class="text-slate-300">${p.resolution} · ${p.fps}</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="copyPromptText('${p.prompt.replace(/'/g, "\\\'")}')" class="w-full py-2 bg-slate-900 hover:bg-brand-600 text-slate-300 hover:text-white border border-slate-800 hover:border-brand-500 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>프롬프트 복사</span>
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function copyPromptText(txt) {
+      navigator.clipboard.writeText(txt).then(() => alert('시네마틱 AI 프롬프트가 복사되었습니다!'));
+    }
+
+    function switchMainMode(mode) {
+      currentMainMode = mode;
+      document.querySelectorAll('.main-mode-btn').forEach(b => b.classList.remove('active', 'text-white'));
+      
+      if (mode === 'gallery') {
+        document.getElementById('btn-mode-gallery').classList.add('active');
+        document.getElementById('mode-gallery-view').classList.remove('hidden');
+        document.getElementById('mode-studio-view').classList.add('hidden');
+      } else {
+        document.getElementById('btn-mode-studio').classList.add('active');
+        document.getElementById('mode-gallery-view').classList.add('hidden');
+        document.getElementById('mode-studio-view').classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function switchScreen(screen) {
+      document.querySelectorAll('.screen-tab').forEach(t => t.classList.remove('active', 'text-white'));
+      ['daily', 'status', 'ranking', 'rolemodel', 'stats', 'admin', 'auth'].forEach(s => {
+        const el = document.getElementById('screen-' + s);
+        if (el) el.classList.add('hidden');
+      });
+
+      const btn = document.getElementById('tab-' + screen);
+      const target = document.getElementById('screen-' + screen);
+      if (btn) btn.classList.add('active');
+      if (target) target.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function initHeatmap() {
+      const map = document.getElementById('status-heatmap');
+      if (!map) return;
+      map.innerHTML = '';
+      const colors = ['bg-slate-800', 'bg-emerald-950', 'bg-emerald-700', 'bg-emerald-500', 'bg-emerald-400'];
+      for (let i = 0; i < 52 * 7; i++) {
+        const cell = document.createElement('div');
+        const rand = Math.random();
+        let c = colors[0];
+        if (rand > 0.8) c = colors[4];
+        else if (rand > 0.6) c = colors[3];
+        else if (rand > 0.4) c = colors[2];
+        else if (rand > 0.2) c = colors[1];
+        cell.className = 'w-3 h-3 rounded-xs ' + c;
+        map.appendChild(cell);
+      }
+    }
+
+    // Init
+    initCategoryPills();
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "id": "c818fdf5-06ce-4d39-9476-b6a51396d2bb",
+  "revision": 1,
+  "name": "독학재수학원 잇올스파르타 광주봉선센터",
+  "updatedAt": "2026-10-20T10:25:20.521715Z",
+  "academy": {
+    "name": "독학재수학원 잇올스파르타 광주봉선센터",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "독학재수의 압도적 기준 잇올! 역대 최다 합격, 4년 연속 1만 합격 및 메디컬·명문대 합격 31% 신화를 전국 160개 직영 네트워크와 '잇올티처스'의 밀착 관리를 통해 경험하세요.",
+    "phone": "062-714-3736",
+    "url": "http://www.itall.com",
+    "address": "전남광주통합특별시 남구 봉선동 1095 HR메디월빌딩 8층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#222222",
+      "border": "#f3f3f3"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "64396207-6b1f-445d-8d62-fa6349de1eb7",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "48847b58-b490-44c2-975c-5ec847b6812f",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "독학재수학원 잇올스파르타 광주봉선센터",
+            "body": "",
+            "button": "상담 문의",
+            "link": "062-714-3736",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2c55d85c-210c-42a3-800e-33276bb1f976",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "잇올 스파르타 | 역대 최다 합격 달성, 독학재수의 압도적 기준",
+            "body": "프리미엄 학습 공간에서\n공부가 시작되는 곳\n시작되는 곳",
+            "button": "입학 상담 신청",
+            "link": "062-714-3736",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8dec6ad3-4dda-4b23-995c-75a69ac9f905",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "잇올 스파르타",
+            "body": "몰입공부 시스템\n직영 센터/캠프\n수능D-30\nAPP 다운로드\nAPP 다운로드",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "잇올 스파르타",
+                "body": "잇올 스파르타\nAPP 다운로드\nAPP 다운로드\n잇올 팔레트\n잇올 LCA"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "94772388-5cae-4d86-9647-7f9441232c55",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "합격자들이말하는\n잇올 선택의 이유!\n울산대 의대 포함메디컬 2관왕\n메디컬 2관왕\n울산대 의예과, 이화여대 의예과",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b811325c-68a5-4ebe-ba41-9349c31d6e87",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "증명한 브랜드의 신뢰\n관리형 노하우\n전국 선생님 수\n1,000명\n잇올 출신 메디컬명문대 합격",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b86a9a71-5269-4635-a4a8-20a838be1098",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "2026 잇올역대 최다 합격 달성",
+            "body": "2026 잇올\n역대 최다 합격 달성\n4년 연속 1만 합격!\n2027 잇올 윈터스쿨\n라이브 설명회",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4beaaf3f-76a8-4ff0-a841-7c5dba97986e",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "잇올 스파르타",
+            "body": "전화 상담: 062-714-3736\n위치: 전남광주통합특별시 남구 봉선동 1095 HR메디월빌딩 8층",
+            "button": "전화 상담 연결",
+            "link": "tel:062-714-3736",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "41acc295-ee86-490c-860d-fe61bee43176",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 독학재수학원 잇올스파르타 광주봉선센터. All rights reserved.",
+            "body": "주소: 전남광주통합특별시 남구 봉선동 1095 HR메디월빌딩 8층 | 대표번호: 062-714-3736",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

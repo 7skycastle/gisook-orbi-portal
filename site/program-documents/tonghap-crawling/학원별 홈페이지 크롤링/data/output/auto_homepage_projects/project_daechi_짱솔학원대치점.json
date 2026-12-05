@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "6c11a7b8-5ea9-4c43-b222-8be0e69cf1ac",
+  "revision": 1,
+  "name": "짱솔학원 대치점",
+  "updatedAt": "2026-10-20T10:25:21.653001Z",
+  "academy": {
+    "name": "짱솔학원 대치점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "대치동수학학원, 짱솔학원, 대치동수학, 대치동학원, 대치동소수정예, 일대일수학학원, 강남수학학원, 대치동초등수학, 대치동중등수학, 대치동고등수학",
+    "phone": "02-556-2501",
+    "url": "http://www.zzangsol.co.kr",
+    "address": "서울 강남구 대치동 605 대치프라자 4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "fed8b6a4-ff24-4a70-b94d-80f462cb341e",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "35a86200-74a6-4691-8526-e50cfd29d78d",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "짱솔학원 대치점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-556-2501",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2cd00fc2-3027-4a2d-ab83-fc558498a229",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "대치동 수학학원 짱솔학원 - 개별 맞춤형 교과 수학의 대명사",
+            "body": "교습비가맹 안내\n대표자 : 권혜민\n대표자 : 박완기\n분당점 2관\n대표자 : 박완기",
+            "button": "입학 상담 신청",
+            "link": "02-556-2501",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "daed2fcf-c0e2-407a-a60e-4f23536a7587",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "짱솔학원 대치점 교육 철학 및 시스템",
+            "body": "학원 소개인사말분원 안내채용 안내\n교육 과정정규 과정입학 안내\n올케어 프로그램수업 프로그램평가 프로그램학습 보고서\n수업 프로그램\n평가 프로그램",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "676e0f66-87e3-4927-85fe-415449128c41",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "The Best Solution,\nZzangSoL Program\nZzangSoL Program\n학생 수준과성향에 맞춘학생 수준과 성향에 맞춘개별 커리큘럼\n학생 수준과성향에 맞춘",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0dc4256f-ac3a-4b3f-9199-f385db71ef3b",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cec53420-1057-4819-9b42-c408a7fe7979",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c92e1a38-8afb-4f38-9604-a032e91d75f5",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-556-2501\n위치: 서울 강남구 대치동 605 대치프라자 4층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-556-2501",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0677f8a0-3bab-459f-be85-c7eea2701c0a",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 짱솔학원 대치점. All rights reserved.",
+            "body": "주소: 서울 강남구 대치동 605 대치프라자 4층 | 대표번호: 02-556-2501",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

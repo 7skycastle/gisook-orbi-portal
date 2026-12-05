@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "4a8c78dd-b50b-4024-bc5d-dc7a248c1ce5",
+  "revision": 1,
+  "name": "분당파인만학원 고등대입관",
+  "updatedAt": "2026-10-20T09:52:18.108668Z",
+  "academy": {
+    "name": "분당파인만학원 고등대입관",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "분당파인만학원 고등대입관 공식 홈페이지입니다.",
+    "phone": "031-719-0980",
+    "url": "https://blog.naver.com/finemanbd",
+    "address": "경기 성남시 분당구 정자동 15-2 폴라리스 2층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "59c94e91-d0e9-43fe-85c2-78a45733da25",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "36c785db-c1be-4f21-a566-3fe56f23691c",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "분당파인만학원 고등대입관",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-719-0980",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3040c39e-3f79-439b-b548-10eb0bef70b3",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "분당파인만교육 : 네이버 블로그",
+            "body": "분당파인만학원 고등대입관에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "031-719-0980",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8959de62-0a0d-4612-a86c-3ba62dd2a19f",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "분당파인만학원 고등대입관 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7e894316-ad9e-4a0c-a9b5-cfbb1d45491f",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8110c071-c4a3-40ea-babd-c2d74b5bfd5d",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a1dd4371-5d0e-461f-b303-7fd3edd71adb",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a0fc9e64-365d-47f6-a0d7-39c4f84e52d3",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-719-0980\n위치: 경기 성남시 분당구 정자동 15-2 폴라리스 2층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-719-0980",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4a39073a-4841-4ac0-ac90-75a95298b110",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 분당파인만학원 고등대입관. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 정자동 15-2 폴라리스 2층 | 대표번호: 031-719-0980",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

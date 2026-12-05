@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "ee839368-2811-41c1-82e5-0d40cba760fb",
+  "revision": 1,
+  "name": "제이에스에듀학원 분당점",
+  "updatedAt": "2026-10-20T09:52:18.671500Z",
+  "academy": {
+    "name": "제이에스에듀학원 분당점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "제이에스에듀학원 분당점 공식 홈페이지입니다.",
+    "phone": "031-697-0424",
+    "url": "https://blog.naver.com/jsedu7060",
+    "address": "경기 성남시 분당구 정자동 8-4 태남프라자 6층 608호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "f67fea32-8512-42bd-bf97-b6d88632d749",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "71600dfc-ac44-4d1e-a3e4-837561a3d5df",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "제이에스에듀학원 분당점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-697-0424",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "72024c9f-3073-45f3-b442-31f7e65f0ca5",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "제이에스에듀 | 평촌•분당 : 네이버 블로그",
+            "body": "제이에스에듀학원 분당점에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "031-697-0424",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a9b34132-9688-4e2b-bed9-b59050975c52",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "제이에스에듀학원 분당점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ae33c008-0a56-4d45-b2c4-c965a2a98b48",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b8a6b081-f021-4ee7-bd8e-f976192efaec",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e44c2166-7829-43dd-9b2b-2937d8c1e49f",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "de94f1fb-a111-4a80-b824-3d6ad50d94c3",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-697-0424\n위치: 경기 성남시 분당구 정자동 8-4 태남프라자 6층 608호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-697-0424",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "92f5975e-d13f-4220-aea8-090567dfb39d",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 제이에스에듀학원 분당점. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 정자동 8-4 태남프라자 6층 608호 | 대표번호: 031-697-0424",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

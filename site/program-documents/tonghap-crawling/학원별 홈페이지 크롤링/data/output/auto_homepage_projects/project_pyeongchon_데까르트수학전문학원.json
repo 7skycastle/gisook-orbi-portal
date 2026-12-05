@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "1bf3390a-074e-4af2-89bc-ef943ce9a750",
+  "revision": 1,
+  "name": "데까르트수학전문학원",
+  "updatedAt": "2026-10-20T10:25:21.894377Z",
+  "academy": {
+    "name": "데까르트수학전문학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "2002년 설립. 평촌 학원가에서 24년. 실력별 소수정예 반편성, 자체 내신교재, 수리논술·약술형 논술 전담반. 안양·과천·군포 44개교 기출 분석.",
+    "phone": "031-388-9002",
+    "url": "https://www.descartesmath.co.kr",
+    "address": "경기 안양시 동안구 호계동 1065-8 2층 201호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#2563eb",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "54274386-4c5b-4a64-8ee5-0e7c765cb8bb",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "758b3cbc-097a-4b19-9153-02c34018fc06",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "데까르트수학전문학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-388-9002",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3386c9bb-f988-4e55-82ae-08ac94912b65",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "학부모·학생이 가장 많이 묻는 질문",
+            "body": "자주 묻는 질문\n반 편성은 어떻게 이루어지나요?\n레벨 테스트 후 학년 및 목표에 맞춰 실력별로 분반됩니다.\n반당 6~14명 소수정예로 운영됩니다.\n결석하면 진도가 밀리지 않나요?\n수리논술·약술형 논술 전담반도 운영되나요?",
+            "button": "입학 상담 신청",
+            "link": "031-388-9002",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a670b3e1-71e8-4a93-bcc0-e7c865b3bb62",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "데까르트의 교육 5원칙",
+            "body": "교육에는 철학이 우선입니다.매 수업에 그대로 적용됩니다.\n교육에는 철학이 우선입니다.매 수업에 그대로 적용됩니다.\n교감을 통해 필요에 의한 학습이 되도록, 학생 스스로 준비시킵니다.\n시스템 위에 공감대를 쌓아, 방향을 잃지 않도록 안내합니다.\n모든 수업의 귀결이 계획되어 있습니다. 불필요한 수업은 없습니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e49bbc7a-355d-4b1d-b575-7dbfa20fa86a",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "평촌에서24년,수학만 가르쳤습니다.",
+            "body": "2002년문을 연 이래,\n안양 · 과천 · 군포의 중 · 고등 입시 수학을 책임져 왔습니다.\n안양 · 과천 · 군포\n실력별 소수정예 반편성\n실력별 소수정예 반편성",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "대충 넘어가는 것은 없습니다.당일에 완료하고 하원합니다.",
+                "body": "등원 프로세스\n당일에 완료하고 하원합니다.\n매 등원 8단계 프로세스 — 일일TEST · 첨삭 · 재시험 · 셀프 피드백까지 당일에 마칩니다.당일에 끝내지 못한 숙제보충·클리닉은 추가 등원으로 반드시 마감합니다.\n학부모님께 등원 문자 발송\n비행기모드 ON, 이름표와 교환"
+              },
+              {
+                "title": "안양 · 과천 · 군포44개 학교의내신 기출을 매년 분석해 자체 내신교재로 대비합니다.",
+                "body": "데까르트가 다른 이유\n44개 학교\n반당 6~14명 소수정예.\n실력별로 질의응답을 진행합니다.\n대충 넘어가는 것이 없습니다.\n당일 안에 모두 고치고 하원합니다.\n모든 수업을 녹화합니다.\n결석 시 녹강으로 진도를 이어갈 수 있습니다."
+              },
+              {
+                "title": "중등부터 대입 논술까지",
+                "body": "주 2~3회 수업\n주 2~3회 수업\n토요 클리닉 운영\n토요 클리닉 운영\n매 등원 일일TEST"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e5f96ac3-9f42-4bb1-a608-9b613a7a515e",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "실력별로 분반된 전담 강사진",
+            "body": "각 강사 페이지에서 커리큘럼 · 교재 · 수업 철학을 확인할 수 있습니다.\n최상위권은 나에게 오라.\n고1·고2 내신\n고3 정시·수능\n강사 소개 보기",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1317c115-8466-48a9-abf8-8e3e1b161434",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "데까르트는대입까지 책임집니다.",
+            "body": "대입까지 책임집니다.\n철저한 관리를 통한 실력 향상.\n최종 합격 배출\n신성고 · 우성고 기숙사반\n약술형 논술",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "실적은 블로그에서 공개",
+                "body": "합격 실적 · 성적 공시\n합격생 명단과 성적 향상 데이터는 블로그 카테고리에서 매년 업데이트됩니다.\n합격생 대학 · 학과 전체 공개\n매월 학생별 등급 변화 공개"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "067e0a5e-f299-478f-b707-4807818da0b1",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "상담 신청 · 레벨 테스트",
+            "body": "전화 상담: 031-388-9002\n위치: 경기 안양시 동안구 호계동 1065-8 2층 201호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-388-9002",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5fc08708-d896-4d00-9de8-489c62f3b6a7",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 데까르트수학전문학원. All rights reserved.",
+            "body": "주소: 경기 안양시 동안구 호계동 1065-8 2층 201호 | 대표번호: 031-388-9002",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "url": "https://blog.naver.com/emc_stellaha",
+  "status": "success_full",
+  "academy_info": {
+    "name": "이엠씨영어학원",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 수내동 8-4 영성라벤더 302호",
+    "phone": "031-717-0306",
+    "brand": "이엠씨영어학원"
+  },
+  "meta": {
+    "title": "Notice, 강남·대치·분당에서 영어 강사 10년의 EMC영어 : 네이버 블로그",
+    "description": "◇분당·대치·강남에서 10년 경력\n◇다수 중학교 내신 100점 배출\n◇고등 전환기, 독해 기반의 서술형 실력 완성 목표 수업\n\n이엠씨영어학원은 문법만 반복하는 수업이 아닙니다.\n중등 내신을 위한 준비를 하되,\n고등에서 버티는 실력까지 함께 설계합니다.\n\n정확한 읽기, 서술형 요약, 고난도 지문을\n스스로 설명할 수 있도록 교육하고,\n학생이 더 갈 수 있는 방향을 던져주는 수업을 합니다.\n\n○제 6460호",
+    "og_image": "https://blogpfthumb-phinf.pstatic.net/MjAyNTA2MTNfMzIg/MDAxNzQ5Nzg2MzU2NDY4.gfcNHqad85Gx3LIZW3U3KLxOT1Ev_WU6cTY2mbB-bDEg.3F0Js8BdfXd1p0eCMEX_m6wO2kv9W4WRn8SpIxaHyRQg.PNG/%ED%94%84%EB%A1%9C%ED%95%84.png/%ED%94%84%EB%A1%9C%ED%95%84.png?type=f204_204",
+    "keywords": []
+  },
+  "gnb_menus": [],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#003344",
+      "border": "#333333"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "블로그 마켓 가입 완료",
+      "body": "내 상품 관리에서 배송비 설정 후상품 판매를 시작해보세요!\n블로그 마켓 가입 완료 레이어 닫기",
+      "items": []
+    },
+    "about": {
+      "title": "",
+      "body": "2009년 6월 30일 네이버 여행 서비스가 종료되었습니다.네이버 여행 서비스를 이용해 주신 여러분께 감사드리며,더 좋은 서비스로 보답할 수 있도록 노력하겠습니다.",
+      "items": []
+    },
+    "programs": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "네이버는 블로그를 통해 저작물이 무단으로 공유되는 것을 막기 위해,\n\t\t\t\t\t\t저작권을 침해하는 컨텐츠가 포함되어 있는 게시물의 경우 글보내기 기능을 제한하고 있습니다.\n상세한 안내를 받고 싶으신 경우 네이버 고객센터로 문의주시면 도움드리도록 하겠습니다.\n\t\t\t\t\t\t건강한 인터넷 환경을 만들어 나갈 수 있도록 고객님의 많은 관심과 협조를 부탁드립니다.",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "2009년 6월 30일 네이버 여행 서비스가 종료되었습니다.네이버 여행 서비스를 이용해 주신 여러분께 감사드리며,더 좋은 서비스로 보답할 수 있도록 노력하겠습니다.",
+      "class_id": " content3"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "네이버는 블로그를 통해 저작물이 무단으로 공유되는 것을 막기 위해,\n\t\t\t\t\t\t저작권을 침해하는 컨텐츠가 포함되어 있는 게시물의 경우 글보내기 기능을 제한하고 있습니다.\n상세한 안내를 받고 싶으신 경우 네이버 고객센터로 문의주시면 도움드리도록 하겠습니다.\n\t\t\t\t\t\t건강한 인터넷 환경을 만들어 나갈 수 있도록 고객님의 많은 관심과 협조를 부탁드립니다.",
+      "class_id": " content"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "네이버는 블로그를 통해 저작물이 무단으로 공유되는 것을 막기 위해,\n\t\t\t\t\t\t저작권을 침해하는 컨텐츠가 포함되어 있는 게시물의 경우 주제 분류 기능을 제한하고 있습니다.\n상세한 안내를 받고 싶으신 경우 네이버 고객센터로 문의주시면 도움드리도록 하겠습니다.\n\t\t\t\t\t\t건강한 인터넷 환경을 만들어 나갈 수 있도록 고객님의 많은 관심과 협조를 부탁드립니다.",
+      "class_id": " content"
+    },
+    {
+      "classified_type": "contact",
+      "title": "",
+      "body": "이용자 분들이 홍보성 도배, 스팸 게시물로 불편을 겪지 않도록다음과 같은 경우 해당 게시물 등록이 일시적으로 제한됩니다.\n특정 게시물 대량으로 등록되거나 해당 게시물에서 자주 사용하는문구가 포함된 경우\n특정 게시물이 과도하게 반복 작성되거나 해당 게시물에서 자주 사용하는문구가 포함된 경우\n스팸 게시물이 확대 생성되는 것을 방지하기 위하여 문구 및 사용 제한기간을상세하게 안내해 드리지 못하는 점 양해 부탁 드립니다. 모두가 행복한 인터넷문화를 만들기 위한 네이버의 노력이오니 회원님의 양해와 협조 부탁드립니다.\n더 궁금하신 사항은고객센터로 문의하시면 자세히 알려드리겠습니다.",
+      "class_id": " c_contents"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "이 글의 공감수도 함께 차감됩니다.",
+      "class_id": " content1"
+    },
+    {
+      "classified_type": "hero",
+      "title": "블로그 마켓 가입 완료",
+      "body": "내 상품 관리에서 배송비 설정 후상품 판매를 시작해보세요!\n블로그 마켓 가입 완료 레이어 닫기",
+      "class_id": " blog_market_bridge_set_delivery_content"
+    }
+  ]
+}

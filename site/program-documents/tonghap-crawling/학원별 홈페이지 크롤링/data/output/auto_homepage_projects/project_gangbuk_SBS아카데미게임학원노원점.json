@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "e2bf3a8b-2b49-4181-8a54-eb4dc2085eef",
+  "revision": 1,
+  "name": "SBS아카데미게임학원 노원점",
+  "updatedAt": "2026-10-20T10:25:21.836850Z",
+  "academy": {
+    "name": "SBS아카데미게임학원 노원점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "노원원화학원,유니티학원,스파인,노원게임학원,노원원화학원,웹툰학원,국비게임학원,UI학원,게임학원,원화,일러스트학원,게임원화,3d맥스,지브러쉬,z-brush,게임기획,게임기획학원,프로그래밍학원,게임프로그램학원,UNITY,게임학과,게임회사취업,원화학원,노원게임프로그램,유니티국비,C언어학원, C++학원, 코딩학원,프로그래밍언어, 디지털드로잉학원, 타블렛드로잉학원, 타블렛그림그리기, 프로그램개발, 귀여운캐릭터그리기, 온라인디지털드로잉강의, 컴퓨터프로그래밍, 게임아트, 인체그리기",
+    "phone": "02-937-5530",
+    "url": "http://nowon.sbsgameacademy.com",
+    "address": "서울 노원구 상계동 709-2 메가스터디빌딩 6층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#08cee8",
+      "border": "#222222"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "28d1868e-8c54-4a72-98c5-d3f140501328",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "9a44cc00-f513-4771-bead-a972c67b1404",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미게임학원 노원점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-937-5530",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "32c55598-81ce-4c5e-a86c-e926be04af0c",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미게임학원",
+            "body": "노원원화학원,유니티학원,스파인,노원게임학원,노원원화학원,웹툰학원,국비게임학원,UI학원,게임학원,원화,일러스트학원,게임원화,3d맥스,지브러쉬,z-brush,게임기획,게임기획학원,프로그래밍학원,게임프로그램학원,UNITY,게임학과,게임회사취업,원화학원,노원게임프로그램,유니티국비,C언어학원, C++학원, 코딩학원,프로그래밍언어, 디지털드로잉학원, 타블렛드로잉학원, 타블렛그림그리기, 프로그램개발, 귀여운캐릭터그리기, 온라인디지털드로잉강의, 컴퓨터프로그래밍, 게임아트, 인체그리기",
+            "button": "입학 상담 신청",
+            "link": "02-937-5530",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "deb626e3-04c7-4321-b7e8-e2175faab098",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "프로젝트",
+            "body": "Team Project\n게임개발 및 각종 이력에 필요한 필수 요소로 구성된SBS아카데미게임학원의 시그니처\nGAME JAM48시간 동안 기획부터 개발까지 2박 3일 직접 게임을 만드는 창작 축제!\nGAME JAM48시간 동안 기획부터 개발까지 2박 3일 직접 게임을 만드는 창작 축제!\nGAME JAM",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "729e7607-ad86-4002-8767-b9c969db70bd",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "02-937-5530",
+            "body": "수강료조회최대 40% 할인\n국비지원조회\n맞춤과정찾기\n방학특강조회\n국비지원조회",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f6e07fb3-42f1-4f3d-b25e-adcc71af8772",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c98dd35c-4b23-42e9-8bf4-8e98eb45c5f8",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e4f3c59c-222e-4046-9479-1530db694c7b",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-937-5530\n위치: 서울 노원구 상계동 709-2 메가스터디빌딩 6층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-937-5530",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8022bf39-ce6c-438e-9cd6-2a39f973da4d",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 SBS아카데미게임학원 노원점. All rights reserved.",
+            "body": "주소: 서울 노원구 상계동 709-2 메가스터디빌딩 6층 | 대표번호: 02-937-5530",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

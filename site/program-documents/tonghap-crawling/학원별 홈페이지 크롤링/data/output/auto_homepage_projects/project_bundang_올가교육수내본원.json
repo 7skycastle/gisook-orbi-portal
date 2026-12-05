@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "d5a8e1d6-895b-4b32-a215-bc0b6a4950b8",
+  "revision": 1,
+  "name": "올가교육 수내본원",
+  "updatedAt": "2026-10-20T09:52:15.507824Z",
+  "academy": {
+    "name": "올가교육 수내본원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "올가교육 수내본원 공식 홈페이지입니다.",
+    "phone": "031-713-7898",
+    "url": "http://blog.naver.com/allgaedu",
+    "address": "경기 성남시 분당구 수내동 63-2 동신코아 2층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "e61836bd-fe36-4cf6-832e-fd1f40f1198b",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "04b1f09c-7eb1-488a-ba18-a912eab66840",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "올가교육 수내본원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-713-7898",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5a67b537-405c-4dc1-8d08-2eba264df51a",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "올가교육 공식 블로그 : 네이버 블로그",
+            "body": "올가교육 수내본원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "031-713-7898",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "20c545e8-44bc-454d-a955-b7d210ed47da",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "올가교육 수내본원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cd576338-1d73-4e4c-a4d7-d23faee9eead",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "89f9cd35-bdb1-40a7-a7b5-432dd419e32e",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f3382020-df86-494e-8ed9-095aaddd51cb",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "556196d8-e422-47b0-b73a-fa3e45eb4c52",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-713-7898\n위치: 경기 성남시 분당구 수내동 63-2 동신코아 2층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-713-7898",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "07d03225-40bd-46a0-8097-2085f46ddfb8",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 올가교육 수내본원. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 수내동 63-2 동신코아 2층 | 대표번호: 031-713-7898",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

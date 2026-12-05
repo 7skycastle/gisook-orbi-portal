@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "b9084c2b-6fb1-4faa-9e8a-dc255f8db5cd",
+  "revision": 1,
+  "name": "에듀플렉스 잠실점",
+  "updatedAt": "2026-10-20T10:25:21.948394Z",
+  "academy": {
+    "name": "에듀플렉스 잠실점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "성적을 바꾸는 자기주도학습, 매니저의 1:1 코칭으로 지금 시작하세요",
+    "phone": "02-3414-0701",
+    "url": "http://www.eduplex.net/",
+    "address": "서울 송파구 잠실동 44-3 레이크팰리스 상가 A동 5층 502~503호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "c9bd57ed-3666-4f98-b227-84e9744f76a4",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "986c9c5f-a551-412d-8ae7-c82301536093",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스 잠실점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-3414-0701",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b89d5896-914d-40c4-a101-aa218fcd6f48",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스",
+            "body": "성적을 바꾸는 자기주도학습, 매니저의 1:1 코칭으로 지금 시작하세요",
+            "button": "입학 상담 신청",
+            "link": "02-3414-0701",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b5333106-8efe-486b-a97a-8dedceed9763",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스 잠실점 교육 철학 및 시스템",
+            "body": "스스로 이겨낼 수 있는멘틸리티, GRIT\n문제해결력,Problem Sloving Skill\n이용할 수 있는 질문력,X-Meta Cognition\n그 문제를 해결해낼 수 있는\nProblem Sloving Skill",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c2b5e229-5bf0-41c4-83cd-2ce2dfdc280a",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학원의 설립・운영 및 과외교습에 관한 법률\n에듀플렉스 에듀코치 개별지도 대치학원(제9339호), 보습 주 1회 수업기준(초등 96,000원 / 중등 108,000원 / 고등 120,000원)\n※ 대치본원 기준으로 지점에 따라 약간의 차이가 있을 수 있습니다.",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "77fdb87a-fb29-475e-adb6-aa1425450159",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "080f52aa-3506-4eda-859f-e4cb8e653492",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3fec9ccb-d3ab-475d-977d-eedbb2b78c1c",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-3414-0701\n위치: 서울 송파구 잠실동 44-3 레이크팰리스 상가 A동 5층 502~503호",
+            "button": "전화 상담 연결",
+            "link": "tel:02-3414-0701",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8686e426-1578-4fdb-b954-ec4122586114",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 에듀플렉스 잠실점. All rights reserved.",
+            "body": "주소: 서울 송파구 잠실동 44-3 레이크팰리스 상가 A동 5층 502~503호 | 대표번호: 02-3414-0701",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+[
+ {
+  "branch": "두각",
+  "target": "두각 본관",
+  "date": "2026-11-06",
+  "url": "https://www.dugak.net/info/teacher.do?tch_grade=A",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "name": "임정환",
+    "subject": "사회문화/ 생활과 윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "최여름",
+    "subject": "정치와 법"
+   },
+   {
+    "group": "사회탐구",
+    "name": "안현준",
+    "subject": "한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강하다",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김도현",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김소정",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김준창",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김혜나",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "남현민",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "오민석",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "정윤지",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "진민",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "최민석",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "혁명",
+    "subject": "통합사회/한국사"
+   },
+   {
+    "group": "과학탐구",
+    "name": "곽윤협",
+    "subject": "통합과학/생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "구본경",
+    "subject": "통합과학/물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김경준",
+    "subject": "통합과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김지훈",
+    "subject": "통합과학/지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "남궁원",
+    "subject": "통합과학/화학/ 생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "방인혁",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "신민",
+    "subject": "통합과학/화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이소정",
+    "subject": "통합과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "장해든누리",
+    "subject": "통합과학/생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "주윤겸",
+    "subject": "통합과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "천동진",
+    "subject": "통합과학/물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김고원",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김훈",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "우승석",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "장성문",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김태영",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김한울",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "신수아",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정석준",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정수민",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "채수원",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김진영",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박철",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박헌진",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "양길봉",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이훈식",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "임환",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "전규원",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이도현",
+    "subject": "지구과학"
+   }
+  ]
+ },
+ {
+  "branch": "분당두각",
+  "target": "두각 분당",
+  "date": "2026-11-06",
+  "url": "https://bundangdugak.dshw.co.kr/teacher/teacher.htm?subject=5",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "name": "박정식",
+    "subject": "사회탐구"
+   },
+   {
+    "group": "사회탐구",
+    "name": "최성주",
+    "subject": "통합사회"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김진영",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정석준",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "주윤겸",
+    "subject": "통합과학"
+   }
+  ]
+ },
+ {
+  "branch": "강남대성",
+  "target": "강남대성학원",
+  "date": "2026-11-06",
+  "url": "https://kangnam.dshw.co.kr/study/teacher.do?subject=5",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "name": "이형수",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "정지만",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "홍재영",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이가흠",
+    "subject": "생활과윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "정수환",
+    "subject": "생활과윤리 / 윤리와사상"
+   },
+   {
+    "group": "사회탐구",
+    "name": "조정호",
+    "subject": "생활과 윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "최여름",
+    "subject": "정치와 법"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김효진",
+    "subject": "동아시아사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박건호",
+    "subject": "세계사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전성오",
+    "subject": "한국지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "위성희",
+    "subject": "세계지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이예섭",
+    "subject": "경제"
+   },
+   {
+    "group": "사회탐구",
+    "name": "조인",
+    "subject": "한국사"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김훈",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박남진",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김태인",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김한울",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "우승석",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이준권",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박의선",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "손윤희",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정석준",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정윤제",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김진영",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박태훈",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "양길봉",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이훈섭",
+    "subject": "지구과학"
+   }
+  ]
+ },
+ {
+  "branch": "강남대성 SII(대치)",
+  "target": "",
+  "date": "2026-11-06",
+  "url": "https://kangnams2.dshw.co.kr/study/teacher.do?subject=5",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "name": "이가흠",
+    "subject": "생활과윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "정수환",
+    "subject": "윤리와사상"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이형수",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "홍재영",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "위성희",
+    "subject": "세계지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전성오",
+    "subject": "한국지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김효진",
+    "subject": "동아시아사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전병훈",
+    "subject": "세계사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이예섭",
+    "subject": "경제"
+   },
+   {
+    "group": "사회탐구",
+    "name": "최여름",
+    "subject": "정치와 법"
+   },
+   {
+    "group": "사회탐구",
+    "name": "조인",
+    "subject": "한국사"
+   },
+   {
+    "group": "과학탐구",
+    "name": "고재근",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김훈",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "방인혁",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "우승석",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최홍석",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정석준",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정수민",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정윤제",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김진영",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "양길봉",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이남철",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박남진",
+    "subject": "과학탐구"
+   }
+  ]
+ },
+ {
+  "branch": "강남대성기숙 QUETTA",
+  "target": "",
+  "date": "2026-11-06",
+  "url": "https://campusk.dshw.co.kr/study/teacher.do?subject=5",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "name": "이예섭",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이형수",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "홍재영",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이가흠",
+    "subject": "생활과윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "임현철",
+    "subject": "생활과윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "정수환",
+    "subject": "윤리와사상"
+   },
+   {
+    "group": "사회탐구",
+    "name": "최여름",
+    "subject": "정치와법"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전성오",
+    "subject": "한국지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박동수",
+    "subject": "세계지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "고진범",
+    "subject": "동아시아사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전병훈",
+    "subject": "한국사/세계사"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김훈",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박남진",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김한울",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "우승석",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "임환",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정석준",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최한근",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "양길봉",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이훈섭",
+    "subject": "지구과학"
+   }
+  ]
+ },
+ {
+  "branch": "강남대성기숙 의대관",
+  "target": "",
+  "date": "2026-11-06",
+  "url": "https://campusm.dshw.co.kr/study/teacher.do?subject=5",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "name": "이형수",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "홍재영",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "정수환",
+    "subject": "생활과윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "임현철",
+    "subject": "윤리와사상"
+   },
+   {
+    "group": "사회탐구",
+    "name": "고진범",
+    "subject": "동아시아사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박동수",
+    "subject": "세계지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전병훈",
+    "subject": "세계사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전성오",
+    "subject": "한국지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이예섭",
+    "subject": "경제"
+   },
+   {
+    "group": "사회탐구",
+    "name": "최여름",
+    "subject": "정치와법"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박건호",
+    "subject": "한국사"
+   },
+   {
+    "group": "과학탐구",
+    "name": "고재근",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김훈",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박남진",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "방인혁",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "우승석",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최홍석",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "손윤희",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정석준",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정윤제",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최한근",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김진영",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "양길봉",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이남철",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이정준",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이훈섭",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이훈식",
+    "subject": "지구과학"
+   }
+  ]
+ }
+]

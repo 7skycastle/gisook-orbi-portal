@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "b1e2125a-12a9-4e90-9cfe-ca4f8200ecef",
+  "revision": 1,
+  "name": "청어람국어학원",
+  "updatedAt": "2026-10-20T10:25:17.473651Z",
+  "academy": {
+    "name": "청어람국어학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "청어람국어학원 공식 홈페이지입니다.",
+    "phone": "062-652-8239",
+    "url": "https://blog.naver.com/chung-aram8239",
+    "address": "전남광주통합특별시 남구 봉선동 560-4 3층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "7e29a416-bc01-4019-935b-850174e3056f",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "f984f43b-45a5-44e4-ad1c-3232c4a6f9f2",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "청어람국어학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "062-652-8239",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fb8eeda2-0198-476c-bd16-e3926e43d48a",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "봉선 청어람국어 : 네이버 블로그",
+            "body": "청어람국어학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "062-652-8239",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1289b5e7-4099-48a7-a891-8188d0e201b4",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "청어람국어학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "03196844-b334-4270-9b2c-84d7cc2ec074",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ad793a2b-5f20-4c0d-b711-883b4a2498e3",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0cd23857-5152-4675-b143-4729315d8a95",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a11a6286-eabd-480d-bca4-c3e1ac86bf72",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 062-652-8239\n위치: 전남광주통합특별시 남구 봉선동 560-4 3층",
+            "button": "전화 상담 연결",
+            "link": "tel:062-652-8239",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8beda182-f4d2-4e51-a6ea-e075aeb7248d",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 청어람국어학원. All rights reserved.",
+            "body": "주소: 전남광주통합특별시 남구 봉선동 560-4 3층 | 대표번호: 062-652-8239",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

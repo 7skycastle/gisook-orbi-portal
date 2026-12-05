@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "faf35e18-ae6c-4bec-9650-e77868107a5c",
+  "revision": 1,
+  "name": "지성학원",
+  "updatedAt": "2026-10-20T10:25:21.773778Z",
+  "academy": {
+    "name": "지성학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "대구 수성구 지성학원. 재수 정규반, 중·고등부 썸머스쿨, 윈터스쿨, 프리윈터스쿨, 내신·수능 단과를 안내합니다. 수준별 수업과 1:1 질의응답, 담임 중심 학습관리로 학생별 목표에 맞는 학습을 지원합니다.",
+    "phone": "053-743-5425",
+    "url": "https://www.jisungedu.co.kr",
+    "address": "대구 수성구 범어동 212-1"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#007dc2",
+      "border": "#212121"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "2b236cd2-f80c-4a01-853d-4a9e4d5fc64a",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "0c892540-d427-44f1-a6c5-157737b54b84",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "지성학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "053-743-5425",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "df331ade-ace8-4c58-9390-037626571788",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "지성학원",
+            "body": "선생님 소개\n선생님 소개\n중·고등 도약반\n중·고등 도약반\n학원 시설 안내",
+            "button": "입학 상담 신청",
+            "link": "053-743-5425",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "36242d7e-ea0a-40e0-b4d6-1dee7bb3f3ac",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "지성학원 교육 철학 및 시스템",
+            "body": "학원 시설 안내\n학원 시설 안내\n셔틀버스 안내\n셔틀버스 안내\n선생님 소개",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a76b9491-2263-47ad-b8a2-9ba137ace9e6",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "General class\nGeneral class\n커리큘럼 안내\n커리큘럼 안내",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "673481ba-f1ab-4fcd-8c7b-66df3c098cd0",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "296f53ed-4750-47e6-8aad-0a7a1d4ad456",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "65ddae6c-21b7-4651-8f91-7f09885c6340",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 053-743-5425\n위치: 대구 수성구 범어동 212-1",
+            "button": "전화 상담 연결",
+            "link": "tel:053-743-5425",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "085db3e4-4c89-47c7-a23c-9548a8dd7ad3",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 지성학원. All rights reserved.",
+            "body": "주소: 대구 수성구 범어동 212-1 | 대표번호: 053-743-5425",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

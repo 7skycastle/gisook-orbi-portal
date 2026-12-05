@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "3b168aab-3c30-45a4-a2e5-4c53b6fda4c9",
+  "revision": 1,
+  "name": "MLS외국어학원",
+  "updatedAt": "2026-10-20T10:25:21.154691Z",
+  "academy": {
+    "name": "MLS외국어학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "부산 제 1, 2 외국어학원 MLS입니다!",
+    "phone": "051-610-1500",
+    "url": "http://www.mls.co.kr",
+    "address": "부산 남구 대연동 55-1 센츄리오피스텔 12층 1212호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#dd4035",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "dc7a8fef-2e4f-4352-80e1-83ade0655339",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "798cc917-be17-44fb-b49e-5535412cd62e",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "MLS외국어학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "051-610-1500",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ccdf0fc9-5263-42c2-90bc-58689706240d",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "MLS외국어학원",
+            "body": "부산 제 1, 2 외국어학원 MLS입니다!",
+            "button": "입학 상담 신청",
+            "link": "051-610-1500",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a22fc240-8ee1-449b-828b-f91f1b3c98bb",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "MLS외국어학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "de7c1d1a-8c3a-4b6e-b8d1-ce3850100573",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "MLS외국어학원\nLOG IN\n강좌소개영어회화토익일본어중국어독일어러시아어프랑스어스페인어\n수강료 안내\nMLS외국어학원",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "169a018d-94df-4d6f-b55f-393dee84ea3a",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "254d9228-66b8-42f5-b622-836bb8d074c3",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dfb32c7f-e26b-4b83-bde9-c5ac85af03c6",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 051-610-1500\n위치: 부산 남구 대연동 55-1 센츄리오피스텔 12층 1212호",
+            "button": "전화 상담 연결",
+            "link": "tel:051-610-1500",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5e362f13-7d86-4187-94e7-e617cc22f33b",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 MLS외국어학원. All rights reserved.",
+            "body": "주소: 부산 남구 대연동 55-1 센츄리오피스텔 12층 1212호 | 대표번호: 051-610-1500",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

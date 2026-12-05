@@ -1,0 +1,74 @@
+{
+  "url": "https://suneungsunbae.com/",
+  "status": "partial_meta_only",
+  "academy_info": {
+    "name": "수능선배 분당점",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 정자동 15-3 9층",
+    "phone": "1668-5786",
+    "brand": "수능선배"
+  },
+  "meta": {
+    "title": "수능선배",
+    "description": "초호화 멘토진 독학 재수 전문 학원 수능선배입니다. 수능선배는 성공 노하우를 전수하기 위해 존재합니다.",
+    "og_image": "https://suneungsunbae.com/img/02BL7589_1-min.jpg",
+    "keywords": []
+  },
+  "gnb_menus": [],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "수능선배",
+      "body": "초호화 멘토진 독학 재수 전문 학원 수능선배입니다. 수능선배는 성공 노하우를 전수하기 위해 존재합니다.",
+      "items": []
+    },
+    "about": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "programs": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": []
+}

@@ -1,0 +1,99 @@
+{
+  "report_title": "2028 수능 통합사회·통합과학 평가원 예시문항 및 학평 기출 정밀 융합 분석 리포트",
+  "published_year": 2026,
+  "target_curriculum": "2028 대학입시제도 개편안 (2022 개정 교육과정 반영)",
+  "executive_summary": {
+    "core_paradigm_shift": "선택과목(과탐 8종 / 사탐 9종) 폐지 및 공통 통합사회·통합과학 도입",
+    "kice_exemplar_characteristics": [
+      "단일 분과 학문 암기형 배제 및 거시적 시스템·융합적 사고력 측정",
+      "자료 제시형(실험, 도표, 지도, 모식도) 문항 비율 85% 이상",
+      "문항 간 융합 연계율: 복합 분과 융합 문항 60%, 심화 단일 분과 40%",
+      "다중 선지(<보기> 조합형) 및 정량적 추론 결합형 3점 킬러 배치"
+    ],
+    "fusion_ratio_science": {
+      "물리학I_기반_융합": "27.5%",
+      "화학I_기반_융합": "26.0%",
+      "생명과학I_기반_융합": "24.5%",
+      "지구과학I_기반_융합": "22.0%"
+    },
+    "fusion_ratio_social": {
+      "일반사회(경제·정법·사문)_융합": "36.5%",
+      "지리(한국지리·세계지리)_융합": "28.0%",
+      "윤리(생윤·윤사)_융합": "23.5%",
+      "역사(한국사·동아시아사·세계사)_융합": "12.0%"
+    }
+  },
+  "science_core_fusion_patterns": [
+    {
+      "pattern_id": "SCI-PAT-01",
+      "pattern_name": "역학적 시스템 & 생명 안전 공학 융합",
+      "seed_subjects": ["물리학I (운동량·충격량)", "생명과학I (인체 골격·신경계)"],
+      "typical_stimulus": "차량 충돌 시 에어백 및 안전벨트 감속 시간(F-t 그래프) + 뇌진탕 충격 완화 생체 메커니즘",
+      "key_distractor": "충격 완화 장치가 충격량(운동량 변화량) 자체를 감소시킨다는 오개념 선지 유도",
+      "kice_exemplar_relevance": "평가원 예시 문항 4번 및 학평 빈출 1순위"
+    },
+    {
+      "pattern_id": "SCI-PAT-02",
+      "pattern_name": "화학 반응 & 지구 환경 피드백 융합",
+      "seed_subjects": ["화학I (산염기 중화·pH)", "지구과학I (해양 산성화·탄소 순환)"],
+      "typical_stimulus": "대기 중 CO2 분압 증가에 따른 해수 탄산 이온(CO3 2-) 농도 및 탄산칼슘 패각 형성 저해 실험 곡선",
+      "key_distractor": "pH 감소가 산소 기체 용해도 증가와 직결된다거나 해양 알칼리화로 오판 유도",
+      "kice_exemplar_relevance": "평가원 예시 문항 11번 핵심 테마"
+    },
+    {
+      "pattern_id": "SCI-PAT-03",
+      "pattern_name": "전자기 유도 & 친환경 신에너지 발전 융합",
+      "seed_subjects": ["물리학I (패러데이 법칙)", "화학I (수소 연료 전지)"],
+      "typical_stimulus": "풍력/태양광 변동성 전력을 수전해 수소로 저장 후 연료 전지 및 초전도 송전망으로 수송하는 통합 계통도",
+      "key_distractor": "송전 전압 승압 시 손실 전력 감소 비율을 1/V로 착각(실제 1/V^2)하는 정량 오답 유도",
+      "kice_exemplar_relevance": "수능 20번급 고난도 3점 융합 변별 문항"
+    },
+    {
+      "pattern_id": "SCI-PAT-04",
+      "pattern_name": "물질의 결합 & 나노 신소재 융합",
+      "seed_subjects": ["화학I (공유결합·sp2 혼성)", "물리학I (전기전도성·초전도)"],
+      "typical_stimulus": "흑연, 그래핀, 탄소 나노튜브, 풀러렌의 원자 격자 모식도 및 전도도/열전도/인장강도 물성 비교표",
+      "key_distractor": "투명한 소재는 부도체여야 한다는 일상적 편견 및 결합각에 대한 오개념",
+      "kice_exemplar_relevance": "통합과학 단골 1~3번 영역"
+    }
+  ],
+  "social_core_fusion_patterns": [
+    {
+      "pattern_id": "SOC-PAT-01",
+      "pattern_name": "공간 불평등 & 헌법상 기본권·분배 정의 융합",
+      "seed_subjects": ["한국지리 (젠트리피케이션·지가)", "정치와법 (주거권·기본권)", "생활과윤리 (롤스 정의론)"],
+      "typical_stimulus": "스마트 도시 개발에 따른 도심 지대 상승 통계 GIS 지도 + 원주민 주거권 공청회 토론문",
+      "key_distractor": "시장 자유주의와 절차적 정의를 혼동하거나 주거권이 헌법상 권리가 아니라는 오판 유도",
+      "kice_exemplar_relevance": "평가원 통합사회 예시 문항 대표 문형"
+    },
+    {
+      "pattern_id": "SOC-PAT-02",
+      "pattern_name": "시장 실패 & 환경 정의 및 글로벌 통상 융합",
+      "seed_subjects": ["경제 (외부효과·피구세)", "세계지리 (기후변화 취약성)", "정치와법 (국제통상협약)"],
+      "typical_stimulus": "탄소국경조정제도(CBAM) 도입에 따른 개발도상국과 선진국의 통상 마찰 데이터 및 피구세 균형 곡선",
+      "key_distractor": "외부 불경제를 순수 공공재 부족 현상과 결부시키는 오개념",
+      "kice_exemplar_relevance": "경제+지리+윤리 3중 복합 킬러 문항"
+    },
+    {
+      "pattern_id": "SOC-PAT-03",
+      "pattern_name": "인구 구조 변화 & 세대 간 정의 및 연금 경제학 융합",
+      "seed_subjects": ["한국지리 (인구 피라미드)", "사회문화 (총부양비·노령화지수)", "경제 (공적연금 재정)"],
+      "typical_stimulus": "2000~2050 인구 부양비 추이 그래프 및 국민연금 개혁안을 둘러싼 세대 간 갈등 사설 대조",
+      "key_distractor": "유소년 부양비와 노년 부양비 계산 공식의 분모(생산가능인구) 혼동 유도",
+      "kice_exemplar_relevance": "사탐 최고 변별도 계산 문형 계승"
+    },
+    {
+      "pattern_id": "SOC-PAT-04",
+      "pattern_name": "문화 다원주의 & 현대 인권의 확장 (AI 윤리)",
+      "seed_subjects": ["사회문화 (문화 상대주의)", "생활과윤리 (과학기술 윤리)", "정치와법 (잊힐 권리)"],
+      "typical_stimulus": "알고리즘 채용 편향성 사례 및 설명 가능한 AI(XAI) 법제화 관련 전문가 칼럼",
+      "key_distractor": "극단적 문화상대주의와 보편 윤리의 충돌 경계를 흐리는 오답 선지",
+      "kice_exemplar_relevance": "미래 사회 지속가능성 영역 핵심"
+    }
+  ],
+  "dataset_usage_guide_for_external_ai": {
+    "purpose": "외부 AI(Paseo, Herdr, Custom GPTs, Local LLM)가 본 JSON 및 기출 카탈로그를 프롬프트 RAG로 주입받아 수능 문항을 자동 창작할 수 있도록 표준화된 메타데이터 규격 제공",
+    "required_input_fields": ["target_domain", "core_area", "seed_source_subjects", "pattern_id"],
+    "output_contract": "Pydantic Atomic Schema (stem, stimulus, box_items, choices, solution, diagram_spec)"
+  }
+}

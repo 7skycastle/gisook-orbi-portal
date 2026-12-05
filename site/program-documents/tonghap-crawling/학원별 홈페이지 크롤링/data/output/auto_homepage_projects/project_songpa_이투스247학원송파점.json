@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "389f4d21-1f0a-4f49-bef0-44ec4e41798a",
+  "revision": 1,
+  "name": "이투스247학원 송파점",
+  "updatedAt": "2026-10-20T10:25:21.931380Z",
+  "academy": {
+    "name": "이투스247학원 송파점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "순공, 그 이상의 성공. 2027 파이널완성반 모집! 소비자만족도 5년 연속 1위",
+    "phone": "02-419-0247",
+    "url": "http://songpa247.etoos.com",
+    "address": "서울 송파구 석촌동 285-4 금진빌딩 4, 5층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#00a98b",
+      "border": "#f4e9d5"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "261befba-834c-4365-871d-8b5f87f516cd",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "8bdd5d2a-4da7-4671-a905-8ec2c3f805d5",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "이투스247학원 송파점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-419-0247",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7ebc40b2-3385-4e96-be84-c92ad194dea5",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "메인 | \n\t\t\t\t\n\t\t\t\t\n\t\t\t\t이투스247학원 서울송파",
+            "body": "1.이투스247학원 재원생만 구매가능하며등원중인 지점으로 배송됩니다.\n2. 수취인명에반드시수강번호/이름 적어주세요.EX)123456 김투스\nEX)123456 김투스\n3. 주문 마감 후환불 불가합니다.(단, 주문 마감일 이전에는 취소 가능합니다.)\n신청 : 매주 수요일 오후 1시 마감배송 : 마감일로부터 7일 이내 배송 시작",
+            "button": "입학 상담 신청",
+            "link": "02-419-0247",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c8ba518f-48d2-486e-9a1b-2be47d92e2c7",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "이투스247학원 송파점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "43ace3ac-245a-4324-bca2-34fedf008aa2",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "공지사항+",
+            "body": "[서울송파]2027 윈터스쿨 10월까지 등록시 최대 15%할인2026.10.05\n[서울송파]2027 윈터스쿨 10월까지 등록시 최대 15%할인\n2026.10.05\n[서울송파]2027학년도 장학규정2026.10.05\n[서울송파]2027학년도 장학규정",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2e11642f-1cbc-4ed0-ae6c-2ebed605d540",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e080bb52-4142-43b3-8a0e-db6531805395",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "677df73e-6656-4cae-91a7-25ebb2ec369a",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-419-0247\n위치: 서울 송파구 석촌동 285-4 금진빌딩 4, 5층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-419-0247",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0f205e58-ceff-422a-b2f4-57a7a3baa45c",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 이투스247학원 송파점. All rights reserved.",
+            "body": "주소: 서울 송파구 석촌동 285-4 금진빌딩 4, 5층 | 대표번호: 02-419-0247",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

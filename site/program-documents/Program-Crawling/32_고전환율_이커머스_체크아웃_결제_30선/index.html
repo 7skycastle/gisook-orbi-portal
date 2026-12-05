@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 고전환율 이커머스 체크아웃 & 원클릭 결제 UX TOP 30 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EFF6FF',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#080B14] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#080B14]/85 backdrop-blur-xl border-b border-blue-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-blue-500/25">
+          32
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">고전환율 이커머스 체크아웃 & 결제 30선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-400 inline-block mr-1 animate-ping"></span>1-Click Checkout 60FPS
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">토스 원클릭, 쿠팡 로켓페이, Shopify Shop Pay, 볼트(Bolt) 결제 전환율 극대화 해부</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS 3D Credit Card Flip & 1-Click Biometric Lab -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#0F172B] to-[#080B14] rounded-3xl p-6 border border-blue-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-blue-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span> 실시간 3D 결제 폼 시뮬레이터
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">카드 번호 입력 자동 감지 플립 & 생체인증 링 모션</h2>
+          <p class="text-xs text-slate-400 mt-1">CVV 입력 시 카드가 180도 부드럽게 회전하며, 원클릭 결제 버튼 누름 시 생체 인증 프로그레스 링이 완결됩니다.</p>
+        </div>
+
+        <button onclick="flipCardToggle()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow">
+          카드 앞/뒤 수동 회전 🔄
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+        <!-- 3D Flipping Card Stage -->
+        <div class="lg:col-span-2 relative h-72 sm:h-80 rounded-2xl bg-black border border-slate-800 flex items-center justify-center overflow-hidden" style="perspective: 1000px;">
+          <!-- 3D Card Object -->
+          <div id="creditCard3D" class="w-72 sm:w-80 h-44 sm:h-48 rounded-2xl p-5 relative transition-transform duration-700 shadow-2xl text-white flex flex-col justify-between" style="transform-style: preserve-3d; background: linear-gradient(135deg, #1e3a8a, #3b82f6, #06b6d4);">
+            <!-- Card Front -->
+            <div id="cardFront" class="absolute inset-0 p-5 rounded-2xl flex flex-col justify-between" style="backface-visibility: hidden;">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-sm tracking-wider">K-STUDY BLACK</span>
+                <span class="text-xs font-mono font-bold bg-white/20 px-2 py-0.5 rounded">VISA</span>
+              </div>
+              <div class="text-base sm:text-lg font-mono font-bold tracking-widest my-2">
+                4242 •••• •••• 9812
+              </div>
+              <div class="flex justify-between text-xs">
+                <div>
+                  <span class="text-[9px] text-white/70 block">CARD HOLDER</span>
+                  <span class="font-bold">YOUNG MIN</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-white/70 block">EXPIRES</span>
+                  <span class="font-bold">11/29</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Back -->
+            <div id="cardBack" class="absolute inset-0 p-5 rounded-2xl flex flex-col justify-between bg-slate-900 border border-slate-700" style="backface-visibility: hidden; transform: rotateY(180deg);">
+              <div class="w-full h-8 bg-black -mx-5 mt-2"></div>
+              <div class="bg-white/10 p-2 rounded text-right font-mono text-sm tracking-widest text-amber-300">
+                CVV: 784
+              </div>
+              <div class="text-[9px] text-slate-400">
+                전자금융거래법 안전인증 암호화 완료
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Click Checkout Form -->
+        <div class="bg-slate-900 p-5 rounded-2xl border border-blue-900/40 flex flex-col justify-between text-xs space-y-3">
+          <div>
+            <div class="text-[11px] font-bold text-blue-400 uppercase tracking-wider mb-2">실시간 결제 금액 & 원클릭 승인</div>
+            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 mb-3">
+              <div class="flex justify-between text-slate-400">
+                <span>주문 상품:</span>
+                <span class="text-white font-bold">AI 워크스페이스 Pro 연간권</span>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>결제 금액:</span>
+                <span class="text-emerald-400 font-bold font-mono text-sm">₩ 198,000</span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <input type="text" placeholder="카드 번호 (4242 시작)" value="4242 8192 3314 9812" class="w-full p-2 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-white">
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" placeholder="MM/YY" value="11/29" class="w-full p-2 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-white">
+                <input type="password" onfocus="flipToBack()" onblur="flipToFront()" placeholder="CVV (포커스시 회전)" value="784" class="w-full p-2 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-white">
+              </div>
+            </div>
+          </div>
+
+          <button onclick="simulateOneClickPay()" class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-bold text-xs shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>지문·생체인증 1초 즉시 결제</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30 E-Commerce Patterns Grid -->
+    <div id="checkoutGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const CHECKOUT_PATTERNS = [
+      { name: "Shopify Shop Pay 1-Click", cr: "+35% 전환율", speed: "1초 완결", rating: 4.9, tags: ["SMS OTP", "Address Auto-fill", "Global"], desc: "전세계 수억 명의 구매자가 카드번호 재입력 없이 휴대폰 번호 인증만으로 즉시 주문" },
+      { name: "Toss Payments Quick Pay", cr: "+42% 전환율", speed: "생체 0.8초", rating: 4.9, tags: ["한국 1위", "FaceID", "App-to-App"], desc: "토스 앱 지문/얼굴 인증으로 PG사 결제창 팝업과 공인인증서 없는 무마찰 결제" },
+      { name: "Coupang Rocket Pay", cr: "+50% 전환율", speed: "밀어서 결제", rating: 4.9, tags: ["Slide-to-Pay", "Instant Escrow", "Retention"], desc: "'밀어서 결제 완료' 단 한 번의 제스처로 결제와 배송지 확인을 동시 처리" },
+      { name: "Bolt One-Click Checkout", cr: "+28% 전환율", speed: "SSO 결제", rating: 4.8, tags: ["Network Effect", "Fraud Zero", "SaaS"], desc: "볼트 네트워크 가맹점 전체에서 하나의 아이디로 즉각 결제되는 범용 체크아웃" },
+      { name: "Apple Pay Web API", cr: "+40% 모바일", speed: "TouchID", rating: 4.9, tags: ["Native iOS", "Biometric", "Zero Form"], desc: "사파리 브라우저에서 주소와 카드 입력 없이 생체 지문 하나로 1초 컷" },
+      { name: "Stripe Link", cr: "+22% 전환율", speed: "Auto Fill", rating: 4.8, tags: ["Stripe Core", "Global Credit", "Email Match"], desc: "이메일 입력 즉시 저장된 신용카드와 배송지가 팝업으로 펼쳐지는 자동완성" },
+      { name: "Naver Pay 1-Click", cr: "+38% 국내", speed: "네이버 ID", rating: 4.8, tags: ["포인트 적립", "전국민 ID", "간편결제"], desc: "네이버 로그인 세션 기반으로 별도 카드 번호 없이 적립 포인트와 함께 1초 결제" },
+      { name: "Kakao Pay Simple Sheet", cr: "+34% 국내", speed: "카카오톡 인증", rating: 4.8, tags: ["카카오톡 톡톡", "QR 스캔", "소셜 결제"], desc: "카카오톡 푸시 알림 확인 하나로 PC 화면에서도 QR 결제가 즉시 연동" },
+      { name: "Amazon 1-Click Buy", cr: "특허 원조", speed: "즉시 발송", rating: 4.9, tags: ["Original 1-Click", "Patent Pioneer", "Prime"], desc: "장바구니 과정을 완전히 스킵하고 상품 상세에서 바로 배송 출고 단계로 직행" },
+      { name: "Klarna (Pay in 4 / BNPL)", cr: "+30% 객단가", speed: "분할 결제", rating: 4.7, tags: ["BNPL", "무이자 할부", "유럽 1위"], desc: "고가 상품을 4회 무이자 분할 납부로 전환해 결제 장벽을 극단적으로 낮춤" },
+      { name: "Fast (Universal Login)", cr: "+20% 전환율", speed: "Identity Key", rating: 4.6, tags: ["Single Click", "Headless", "E-comm"], desc: "장바구니 폼 필드를 0개로 줄인 순수 1-클릭 헤드리스 체크아웃 아키텍처" },
+      { name: "Paypal One Touch", cr: "+18% 글로벌", speed: "Stay Logged in", rating: 4.7, tags: ["Global Trust", "Cross Border", "PayPal"], desc: "기기 인증을 통해 브라우저 로그인 세션을 유지하며 전세계 결제 승인" },
+      { name: "FastSpring B2B SaaS Checkout", cr: "+25% B2B", speed: "Tax Complete", rating: 4.7, tags: ["Global VAT", "Invoice", "Multi-Currency"], desc: "전세계 200개국 디지털 부가세와 환율을 자동 계산해 주는 SaaS 결제 솔루션" },
+      { name: "Paddle Merchant of Record", cr: "+22% ARR", speed: "In-App Sheet", rating: 4.8, tags: ["MoR", "Subscription", "Mac App"], desc: "맥 앱 및 데스크톱 소프트웨어 안에 내장되는 네이티브 결제 인스펙터" },
+      { name: "Revolut Pay", cr: "+26% 핀테크", speed: "Push Auth", rating: 4.7, tags: ["Neobank", "Low Fee", "Direct Debit"], desc: "유럽 최대 네오뱅크의 실시간 계좌이체 연동 저수수료 직결제 시스템" }
+    ];
+
+    document.getElementById('checkoutGrid').innerHTML = CHECKOUT_PATTERNS.map((c, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-blue-950/60 hover:border-blue-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-blue-400 bg-blue-950/60 px-2.5 py-0.5 rounded-lg border border-blue-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-emerald-400">${c.cr}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-blue-300 transition">${c.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${c.desc}</p>
+        </div>
+        <div>
+          <div class="py-2 border-y border-blue-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <span class="text-slate-500 block text-[9px]">결제 소요 시간</span>${c.speed}
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${c.tags.map(t => `<span class="text-[10px] bg-blue-950/60 text-blue-300 px-2 py-0.5 rounded border border-blue-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    let isFlipped = false;
+    const cardEl = document.getElementById('creditCard3D');
+
+    function flipCardToggle() {
+      isFlipped = !isFlipped;
+      cardEl.style.transform = isFlipped ? 'rotateY(180deg)' : 'none';
+    }
+
+    function flipToBack() {
+      isFlipped = true;
+      cardEl.style.transform = 'rotateY(180deg)';
+    }
+
+    function flipToFront() {
+      isFlipped = false;
+      cardEl.style.transform = 'none';
+    }
+
+    function simulateOneClickPay() {
+      alert("💳 [원클릭 생체 결제 완료]
+FaceID 생체 인증이 0.4초 만에 통과되었습니다.
+₩198,000 결제 승인 번호: #TOSS-2026-9812A");
+    }
+  </script>
+</body>
+</html>

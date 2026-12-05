@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "05a31752-0806-489d-85bc-783dc328c0a4",
+  "revision": 1,
+  "name": "에듀플렉스 영통점",
+  "updatedAt": "2026-10-20T10:25:21.971440Z",
+  "academy": {
+    "name": "에듀플렉스 영통점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "성적을 바꾸는 자기주도학습, 매니저의 1:1 코칭으로 지금 시작하세요",
+    "phone": "031-273-6413",
+    "url": "http://www.eduplex.net",
+    "address": "경기 수원시 영통구 영통동 1009-1 아이텐텐빌딩 7층 703호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "6d96d06f-5bc1-4905-8ffa-9ef5c1cf569b",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "86dd8d8c-ef90-49bd-84a3-b3c852b249c8",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스 영통점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-273-6413",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "26cc22f5-2968-46a0-bd63-7d2ca4a1aaf4",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스",
+            "body": "성적을 바꾸는 자기주도학습, 매니저의 1:1 코칭으로 지금 시작하세요",
+            "button": "입학 상담 신청",
+            "link": "031-273-6413",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "03b16c07-dcb3-422f-b702-3d3e2189656d",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스 영통점 교육 철학 및 시스템",
+            "body": "스스로 이겨낼 수 있는멘틸리티, GRIT\n문제해결력,Problem Sloving Skill\n이용할 수 있는 질문력,X-Meta Cognition\n그 문제를 해결해낼 수 있는\nProblem Sloving Skill",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "62bd9c7d-7ab0-4ee7-b2e4-9b31dc211272",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학원의 설립・운영 및 과외교습에 관한 법률\n에듀플렉스 에듀코치 개별지도 대치학원(제9339호), 보습 주 1회 수업기준(초등 96,000원 / 중등 108,000원 / 고등 120,000원)\n※ 대치본원 기준으로 지점에 따라 약간의 차이가 있을 수 있습니다.",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "181a1d29-2539-4894-89a8-6b1fcdd650c4",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3b832020-c9a7-497b-a249-498074100ccd",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "02c36bd7-8352-489e-b6eb-71d36e2a1ed7",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-273-6413\n위치: 경기 수원시 영통구 영통동 1009-1 아이텐텐빌딩 7층 703호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-273-6413",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cd1b6a7d-1e1f-40c9-a220-8ab5781d3211",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 에듀플렉스 영통점. All rights reserved.",
+            "body": "주소: 경기 수원시 영통구 영통동 1009-1 아이텐텐빌딩 7층 703호 | 대표번호: 031-273-6413",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

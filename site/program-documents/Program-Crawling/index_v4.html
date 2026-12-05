@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program-Crawling 42개 폴더 전수검증 통합 마스터 HTML v2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #0f172a; }
+    .font-serif-kr { font-family: 'Gowun Batang', serif; }
+    .tab-active { background: #2563eb; color: #fff; font-weight: 700; }
+    .item-active { background: #eff6ff; border-color: #3b82f6; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-700 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-kr text-base sm:text-lg font-bold truncate">Program-Crawling 42개 폴더 통합 마스터</h1>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">42/42 전수검증 v2.0</span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">크롤링·실측 22종 · 시뮬레이터 데모 20종 · v2·v3 수정보완 11종 (한 화면 즉시 실행)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs shrink-0">
+        <button onclick="setView('workspace')" id="v-workspace" class="px-3 py-1.5 rounded-xl tab-active flex items-center gap-1.5">
+          <i data-lucide="monitor" class="w-3.5 h-3.5"></i><span>통합 실행 뷰어</span>
+        </button>
+        <button onclick="setView('gallery')" id="v-gallery" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i><span>42종 전체 카드</span>
+        </button>
+        <a href="../index_master_v3.html" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-bold text-slate-700">← 전체 마스터 허브</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- View 1: Split Unified Viewer (42 Folders Live Embedded) -->
+  <main id="view-workspace" class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[calc(100vh-110px)]">
+      <div class="p-3.5 border-b border-slate-200 space-y-2.5">
+        <input id="ws-search" oninput="renderSidebar()" type="text" placeholder="01~42 폴더명, 주제 검색..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 outline-none focus:border-blue-500">
+        <div class="flex flex-wrap gap-1 text-[11px]" id="ws-cats"></div>
+      </div>
+      <div id="ws-list" class="flex-1 overflow-y-auto p-2 space-y-1.5"></div>
+    </aside>
+
+    <section class="lg:col-span-8 xl:col-span-9 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[calc(100vh-110px)] overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+        <div class="min-w-0 flex items-center gap-2">
+          <span id="cur-num" class="px-2 py-0.5 rounded bg-blue-600 text-white text-xs font-black">01</span>
+          <h2 id="cur-title" class="text-sm font-bold text-slate-900 truncate"></h2>
+          <span id="cur-badge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"></span>
+        </div>
+        <div class="flex items-center gap-2 text-xs shrink-0">
+          <select id="sub-html-select" onchange="switchSubHtml(this.value)" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs max-w-[220px]"></select>
+          <a id="cur-open" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 flex items-center gap-1">
+            <span>새 창 열기</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+      <iframe id="preview-frame" src="" class="flex-1 w-full h-full border-0 bg-white"></iframe>
+    </section>
+  </main>
+
+  <!-- View 2: All 42 Cards Gallery + Stats -->
+  <main id="view-gallery" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">전체 폴더</div><div class="text-2xl font-black mt-1">42개 (42/42 검증)</div></div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">크롤링·실측 대시보드</div><div class="text-2xl font-black text-blue-600 mt-1">22종</div></div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">인터랙티브 시뮬레이터</div><div class="text-2xl font-black text-indigo-600 mt-1">20종</div></div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">결함 수정(v2 업그레이드)</div><div class="text-2xl font-black text-emerald-600 mt-1">11종 완료</div></div>
+    </section>
+    <section id="gal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+  </main>
+
+  <script>
+    const ITEMS = [{"num": 1, "dir": "01_Camera_Techniques_HTML", "latest": "index.html", "rel_url": "01_Camera_Techniques_HTML/index.html", "sub_htmls": ["01_Camera_Techniques_HTML/camera_techniques_guide.html"], "title": "시네마틱 카메라 기법 44선 인터랙티브 모션 마스터 가이드 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 187895, "is_updated_v2": false, "checks_ok": true}, {"num": 2, "dir": "02_AI_모션그래픽_프로그램", "latest": "index_v2.html", "rel_url": "02_AI_모션그래픽_프로그램/index_v2.html", "sub_htmls": ["02_AI_모션그래픽_프로그램/ai_motion_graphics_top20.html", "02_AI_모션그래픽_프로그램/index.html", "02_AI_모션그래픽_프로그램/motion_graphics_interactive_hub.html", "02_AI_모션그래픽_프로그램/motion_graphics_skills_top20.html"], "title": "2026 글로벌 모션그래픽 핵심 스킬 & 오픈소스 엔진 Top 25 (GitHub Stars 랭킹 & 100% 라이브 모션 프리뷰)", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 222887, "is_updated_v2": true, "checks_ok": true}, {"num": 3, "dir": "03_홈페이지_자동화_앱_크롤링", "latest": "index_v2.html", "rel_url": "03_홈페이지_자동화_앱_크롤링/index_v2.html", "sub_htmls": ["03_홈페이지_자동화_앱_크롤링/index.html", "03_홈페이지_자동화_앱_크롤링/web_creation_skills_benchmark.html", "03_홈페이지_자동화_앱_크롤링/website_builder_benchmark_top20.html"], "title": "2026 글로벌 & 국내 홈페이지 자동 제작 프로그램 Top 20 UI/UX 벤치마크 대시보드", "category": "웹·앱·에이전트·개발", "data_type": "크롤링·수집 데이터 대시보드", "size": 163760, "is_updated_v2": true, "checks_ok": true}, {"num": 4, "dir": "04_AI_Music_Generator_UI_UX", "latest": "index.html", "rel_url": "04_AI_Music_Generator_UI_UX/index.html", "sub_htmls": ["04_AI_Music_Generator_UI_UX/음악_생성_AI_프로그램_10종_인텔리전스_대시보드.html"], "title": "2026 글로벌 음악 생성 AI 10선 UI/UX 벤치마크 & 인텔리전스 대시보드", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 144539, "is_updated_v2": false, "checks_ok": true}, {"num": 5, "dir": "05_ERP_크롤링", "latest": "index.html", "rel_url": "05_ERP_크롤링/index.html", "sub_htmls": ["05_ERP_크롤링/erp_master_ai_benchmark.html", "05_ERP_크롤링/erp_ui_preview.html", "05_ERP_크롤링/global_erp_preview.html"], "title": "K-Study ERP 전세계 16대 솔루션 벤치마크 & AI 지식 베이스 마스터", "category": "기업·ERP·비즈니스", "data_type": "크롤링·수집 데이터 대시보드", "size": 125374, "is_updated_v2": false, "checks_ok": true}, {"num": 6, "dir": "06_전세계_학습앱", "latest": "index_v2.html", "rel_url": "06_전세계_학습앱/index_v2.html", "sub_htmls": ["06_전세계_학습앱/global study app.html", "06_전세계_학습앱/index.html", "06_전세계_학습앱/kstudy_apps_showcase.html", "06_전세계_학습앱/study_apps_interactive_showcase.html"], "title": "K-Study | 글로벌 학습 기록·관리 앱 50종 전수 조사 & UI/UX 쇼케이스", "category": "입시·교육·학습앱", "data_type": "크롤링·수집 데이터 대시보드", "size": 169921, "is_updated_v2": true, "checks_ok": true}, {"num": 7, "dir": "07_작업_기록_및_요청_관리_앱", "latest": "index.html", "rel_url": "07_작업_기록_및_요청_관리_앱/index.html", "sub_htmls": ["07_작업_기록_및_요청_관리_앱/ai_worklog_app_spec.html"], "title": "AI 작업 기록지 & 외부 요청 관리 앱 (AI-DevWorklog) | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "크롤링·수집 데이터 대시보드", "size": 36993, "is_updated_v2": false, "checks_ok": true}, {"num": 8, "dir": "08_모션_그래픽_레퍼런스", "latest": "index_v2.html", "rel_url": "08_모션_그래픽_레퍼런스/index_v2.html", "sub_htmls": ["08_모션_그래픽_레퍼런스/index.html"], "title": "MotionPulse 30 | 글로벌 모션그래픽 & AI 영상 레퍼런스 30선 전수 아카이브", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 101140, "is_updated_v2": true, "checks_ok": true}, {"num": 9, "dir": "09_유튜브_로고_제작_크롤링", "latest": "index.html", "rel_url": "09_유튜브_로고_제작_크롤링/index.html", "sub_htmls": [], "title": "AI 로고 디자인 & 유튜브 크롤링 마스터 인텔리전스 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 115310, "is_updated_v2": false, "checks_ok": true}, {"num": 10, "dir": "10_바이브_코딩_치트시트_시리즈", "latest": "index.html", "rel_url": "10_바이브_코딩_치트시트_시리즈/index.html", "sub_htmls": ["10_바이브_코딩_치트시트_시리즈/vibe_coding_ai_native_cheatsheet.html", "10_바이브_코딩_치트시트_시리즈/vibe_coding_backend_cheatsheet.html", "10_바이브_코딩_치트시트_시리즈/vibe_coding_dashboard_cheatsheet.html", "10_바이브_코딩_치트시트_시리즈/vibe_coding_ecommerce_cheatsheet.html", "10_바이브_코딩_치트시트_시리즈/vibe_coding_form_cheatsheet.html", "10_바이브_코딩_치트시트_시리즈/vibe_coding_mobile_cheatsheet.html", "10_바이브_코딩_치트시트_시리즈/vibe_coding_motion_cheatsheet.html", "10_바이브_코딩_치트시트_시리즈/vibe_coding_visual_cheatsheet.html"], "title": "바이브 코딩 8대 치트시트 마스터 통합 허브 (시즌 2 ~ 시즌 9 전수) | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "크롤링·수집 데이터 대시보드", "size": 16056, "is_updated_v2": false, "checks_ok": true}, {"num": 11, "dir": "11_17개국_한국어학습앱_HTML_벤치마크", "latest": "index_v2.html", "rel_url": "11_17개국_한국어학습앱_HTML_벤치마크/index_v2.html", "sub_htmls": ["11_17개국_한국어학습앱_HTML_벤치마크/competitor-benchmark-17countries.html", "11_17개국_한국어학습앱_HTML_벤치마크/index.html"], "title": "K-Speak | 17개국 글로벌 한국어·어학 학습앱 전수 조사 & UI/UX 쇼케이스", "category": "입시·교육·학습앱", "data_type": "크롤링·수집 데이터 대시보드", "size": 216632, "is_updated_v2": true, "checks_ok": true}, {"num": 12, "dir": "12_전국_통합사회_통합과학_학원_크롤링", "latest": "index_v2.html", "rel_url": "12_전국_통합사회_통합과학_학원_크롤링/index_v2.html", "sub_htmls": ["12_전국_통합사회_통합과학_학원_크롤링/index.html", "12_전국_통합사회_통합과학_학원_크롤링/integrated_social_science_academies.html", "12_전국_통합사회_통합과학_학원_크롤링/integrated_social_science_hierarchical.html", "12_전국_통합사회_통합과학_학원_크롤링/integrated_social_science_v2.html", "12_전국_통합사회_통합과학_학원_크롤링/integrated_social_science_v3.html", "12_전국_통합사회_통합과학_학원_크롤링/integrated_social_science_v4.html", "12_전국_통합사회_통합과학_학원_크롤링/integrated_social_science_v5.html"], "title": "과탐·사탐 학원 탐색기 (고등·N수)", "category": "입시·교육·학습앱", "data_type": "크롤링·수집 데이터 대시보드", "size": 11732621, "is_updated_v2": true, "checks_ok": true}, {"num": 13, "dir": "13_클로너_홈페이지_500", "latest": "index.html", "rel_url": "13_클로너_홈페이지_500/index.html", "sub_htmls": [], "title": "AI 웹사이트 클로너 1,000+ 마스터 쇼케이스 & 레지스트리 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "크롤링·수집 데이터 대시보드", "size": 583868, "is_updated_v2": false, "checks_ok": true}, {"num": 14, "dir": "14_클로너_앱_500", "latest": "index_v3.html", "rel_url": "14_클로너_앱_500/index_v3.html", "sub_htmls": ["14_클로너_앱_500/index_v2.html", "14_클로너_앱_500/index.html"], "title": "모바일 앱 실측 UI/UX 아키텍처 & 실제 화면 쇼케이스 v3.0 (실존 72종)", "category": "웹·앱·에이전트·개발", "data_type": "실측 스토어 캡처 + 도메인 시뮬레이터 (72종)", "size": 137337, "is_updated_v2": true, "checks_ok": true}, {"num": 15, "dir": "15_깃허브_스킬_100", "latest": "index_v2.html", "rel_url": "15_깃허브_스킬_100/index_v2.html", "sub_htmls": ["15_깃허브_스킬_100/index.html"], "title": "글로벌 AI 에이전트 스킬 118선 마스터 허브 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "크롤링·수집 데이터 대시보드", "size": 213909, "is_updated_v2": true, "checks_ok": true}, {"num": 16, "dir": "16_Hypit_영상_100", "latest": "index.html", "rel_url": "16_Hypit_영상_100/index.html", "sub_htmls": ["16_Hypit_영상_100/hypit_video_studio_showcase.html"], "title": "Hypit AI 비디오 스튜디오 & 100선 마스터 쇼케이스 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 70977, "is_updated_v2": false, "checks_ok": true}, {"num": 17, "dir": "17_기숙학원_오르비_크롤링", "latest": "index.html", "rel_url": "17_기숙학원_오르비_크롤링/index.html", "sub_htmls": ["17_기숙학원_오르비_크롤링/2027_2028_의대_메디컬_내신모집요강_anti_v4.html", "17_기숙학원_오르비_크롤링/2028_강남하이퍼의대관_조기선발반_커리큘럼_전략대시보드_v4.html", "17_기숙학원_오르비_크롤링/2028_수능_개편_N수생_대비전략대시보드_안티_v4.html", "17_기숙학원_오르비_크롤링/2028_수능_개편_강하기숙의대관_모집전략대시보드_안티_v2.html", "17_기숙학원_오르비_크롤링/2028_수능_개편_여론전략대시보드_안티_v1.html", "17_기숙학원_오르비_크롤링/youtube_daily_trends_anti_v8.html", "17_기숙학원_오르비_크롤링/강남하이퍼_1프로_비학습변수_케어_모집홈페이지.html", "17_기숙학원_오르비_크롤링/강남하이퍼_2027_모집전략_5대장표_시각화.html", "17_기숙학원_오르비_크롤링/강남하이퍼_3대비학습변수케어_모집홈페이지.html", "17_기숙학원_오르비_크롤링/기숙의대관_11월1일_2월28일_주단위_질문_및_콘텐츠추천_인텔리전스_KStudy_V13.html", "17_기숙학원_오르비_크롤링/기숙의대관_11월20일_2월28일_주단위_질문_및_콘텐츠추천_인텔리전스_KStudy_V10.html", "17_기숙학원_오르비_크롤링/기숙의대관_월별_학생학부모_질문_및_콘텐츠추천_인텔리전스_KStudy.html", "17_기숙학원_오르비_크롤링/기숙학원_2028_빅데이터_인포그래픽_통합대시보드_anti_v5.html", "17_기숙학원_오르비_크롤링/기숙학원_2028_빅데이터_통합_전략_인텔리전스_anti_v3.html", "17_기숙학원_오르비_크롤링/기숙학원_2028_소비자선택_가이드_대시보드.html", "17_기숙학원_오르비_크롤링/기숙학원_2028_전체통합_마스터대시보드.html", "17_기숙학원_오르비_크롤링/기숙학원_2028_전체통합_인포그래픽_대시보드.html", "17_기숙학원_오르비_크롤링/기숙학원_2028통합전략_경영보고_v1.html", "17_기숙학원_오르비_크롤링/기숙학원_2028통합전략_마케팅모객_v3.html", "17_기숙학원_오르비_크롤링/기숙학원_2028통합전략_학사운영_v2.html", "17_기숙학원_오르비_크롤링/기숙학원_대표보고용_전략대시보드_안티_v2.html", "17_기숙학원_오르비_크롤링/기숙학원_시장브리프_원장_클로드.html", "17_기숙학원_오르비_크롤링/기숙학원_통합보고서_원장_클로드.html", "17_기숙학원_오르비_크롤링/기숙학원_통합빅데이터_전략대시보드_대표보고용_안티.html", "17_기숙학원_오르비_크롤링/수능직전_응원_용기_공감명문_대시보드.html", "17_기숙학원_오르비_크롤링/수도권_체대_태권도_입시_대시보드_v7.html", "17_기숙학원_오르비_크롤링/전국_고등학교_대입수능_경쟁력_대시보드_V2.html", "17_기숙학원_오르비_크롤링/전국_학원가_경쟁력_대시보드_V2.html"], "title": "2028 기숙학원 입시 빅데이터 마스터 인텔리전스 총괄 포털 | K-Study", "category": "입시·교육·학습앱", "data_type": "크롤링·수집 데이터 대시보드", "size": 23151, "is_updated_v2": false, "checks_ok": true}, {"num": 18, "dir": "18_AI_비디오_생성기_글로벌_벤치마크", "latest": "index_v2.html", "rel_url": "18_AI_비디오_생성기_글로벌_벤치마크/index_v2.html", "sub_htmls": ["18_AI_비디오_생성기_글로벌_벤치마크/index.html"], "title": "2026 글로벌 AI 비디오 생성 모델 25선 마스터 벤치마크 & 인텔리전스 | K-Study (v2 URL 검증판)", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 67035, "is_updated_v2": true, "checks_ok": true}, {"num": 19, "dir": "19_글로벌_AI_코딩_에이전트_벤치마크", "latest": "index_v2.html", "rel_url": "19_글로벌_AI_코딩_에이전트_벤치마크/index_v2.html", "sub_htmls": ["19_글로벌_AI_코딩_에이전트_벤치마크/index.html"], "title": "2026 글로벌 AI 코딩 에이전트 & 바이브 코딩 25선 마스터 벤치마크 | K-Study (v2 URL 검증판)", "category": "웹·앱·에이전트·개발", "data_type": "크롤링·수집 데이터 대시보드", "size": 70633, "is_updated_v2": true, "checks_ok": true}, {"num": 20, "dir": "20_AI_디자인_이미지_생성기_크롤링", "latest": "index.html", "rel_url": "20_AI_디자인_이미지_생성기_크롤링/index.html", "sub_htmls": [], "title": "2026 글로벌 AI 이미지 & 디자인 툴 20선 마스터 벤치마크 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 59586, "is_updated_v2": false, "checks_ok": true}, {"num": 21, "dir": "21_우디_UX_UI_숏츠_인텔리전스", "latest": "index.html", "rel_url": "21_우디_UX_UI_숏츠_인텔리전스/index.html", "sub_htmls": [], "title": "우디(Woody) UX/UI 9대 핵심 라이브 모션 인텔리전스 | Program-Crawling", "category": "영상·모션·디자인 AI", "data_type": "크롤링·수집 데이터 대시보드", "size": 155990, "is_updated_v2": false, "checks_ok": true}, {"num": 22, "dir": "22_AI_3D_메시_가우시안_스플래팅_20선", "latest": "index.html", "rel_url": "22_AI_3D_메시_가우시안_스플래팅_20선/index.html", "sub_htmls": [], "title": "2026 글로벌 AI 3D 메시 & 가우시안 스플래팅(3DGS) TOP 20 벤치마크 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 22376, "is_updated_v2": false, "checks_ok": true}, {"num": 23, "dir": "23_AI_가상인간_립싱크_아바타_15선", "latest": "index.html", "rel_url": "23_AI_가상인간_립싱크_아바타_15선/index.html", "sub_htmls": [], "title": "2026 글로벌 AI 가상 인간 & 립싱크 아바타 TOP 15 벤치마크 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 16796, "is_updated_v2": false, "checks_ok": true}, {"num": 24, "dir": "24_AI_폴리사운드_효과음_생성기_20선", "latest": "index.html", "rel_url": "24_AI_폴리사운드_효과음_생성기_20선/index.html", "sub_htmls": [], "title": "2026 글로벌 AI 폴리 사운드(Foley) & 음향 효과(SFX) TOP 20 벤치마크 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 17321, "is_updated_v2": false, "checks_ok": true}, {"num": 25, "dir": "25_시네마틱_AI_스토리보드_콘티_15선", "latest": "index.html", "rel_url": "25_시네마틱_AI_스토리보드_콘티_15선/index.html", "sub_htmls": [], "title": "2026 글로벌 시네마틱 AI 스토리보드 & 콘티 제작 플랫폼 TOP 15 벤치마크 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 17451, "is_updated_v2": false, "checks_ok": true}, {"num": 26, "dir": "26_오픈소스_AI_브라우저_웹자동화_15선", "latest": "index.html", "rel_url": "26_오픈소스_AI_브라우저_웹자동화_15선/index.html", "sub_htmls": [], "title": "2026 오픈소스 AI 브라우저 제어 & 웹 자동화 에이전트 TOP 15 벤치마크 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 14902, "is_updated_v2": false, "checks_ok": true}, {"num": 27, "dir": "27_글로벌_MCP_서버_50선_클라이언트_허브", "latest": "index.html", "rel_url": "27_글로벌_MCP_서버_50선_클라이언트_허브/index.html", "sub_htmls": [], "title": "2026 글로벌 MCP(Model Context Protocol) 서버 50선 & 클라이언트 허브 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 12509, "is_updated_v2": false, "checks_ok": true}, {"num": 28, "dir": "28_멀티_AI_에이전트_오케스트레이션_15선", "latest": "index.html", "rel_url": "28_멀티_AI_에이전트_오케스트레이션_15선/index.html", "sub_htmls": [], "title": "2026 멀티 AI 에이전트 오케스트레이션 프레임워크 TOP 15 벤치마크 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 13284, "is_updated_v2": false, "checks_ok": true}, {"num": 29, "dir": "29_로컬_오픈소스_LLM_온디바이스_AI_15선", "latest": "index.html", "rel_url": "29_로컬_오픈소스_LLM_온디바이스_AI_15선/index.html", "sub_htmls": [], "title": "2026 로컬 오픈소스 LLM & 온디바이스 AI 서빙 스택 TOP 15 벤치마크 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 15339, "is_updated_v2": false, "checks_ok": true}, {"num": 30, "dir": "30_애플_iOS18_VisionOS_공간컴퓨팅_30선", "latest": "index.html", "rel_url": "30_애플_iOS18_VisionOS_공간컴퓨팅_30선/index.html", "sub_htmls": [], "title": "2026 애플 iOS 18 & VisionOS 공간 컴퓨팅 UI 마이크로인터랙션 TOP 30 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 13572, "is_updated_v2": false, "checks_ok": true}, {"num": 31, "dir": "31_글로벌_유니콘_SaaS_온보딩_투어_30선", "latest": "index.html", "rel_url": "31_글로벌_유니콘_SaaS_온보딩_투어_30선/index.html", "sub_htmls": [], "title": "2026 글로벌 유니콘 SaaS 온보딩 & 프로덕트 투어 UX TOP 30 벤치마크 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 16446, "is_updated_v2": false, "checks_ok": true}, {"num": 32, "dir": "32_고전환율_이커머스_체크아웃_결제_30선", "latest": "index.html", "rel_url": "32_고전환율_이커머스_체크아웃_결제_30선/index.html", "sub_htmls": [], "title": "2026 고전환율 이커머스 체크아웃 & 원클릭 결제 UX TOP 30 벤치마크 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 14332, "is_updated_v2": false, "checks_ok": true}, {"num": 33, "dir": "33_WebGL_GLSL_셰이더_인터랙티브_30선", "latest": "index.html", "rel_url": "33_WebGL_GLSL_셰이더_인터랙티브_30선/index.html", "sub_htmls": [], "title": "2026 WebGL & GLSL 셰이더 인터랙티브 그래픽스 TOP 30 레퍼런스 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 15780, "is_updated_v2": false, "checks_ok": true}, {"num": 34, "dir": "34_글로벌_AI_수학_수식_그래프엔진_15선", "latest": "index.html", "rel_url": "34_글로벌_AI_수학_수식_그래프엔진_15선/index.html", "sub_htmls": [], "title": "2026 글로벌 AI 수학·수식 & 인터랙티브 함수 그래프 엔진 TOP 15 벤치마크 | K-Study", "category": "입시·교육·학습앱", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 15761, "is_updated_v2": false, "checks_ok": true}, {"num": 35, "dir": "35_망각곡선_분산반복_SRS_플래시카드_15선", "latest": "index.html", "rel_url": "35_망각곡선_분산반복_SRS_플래시카드_15선/index.html", "sub_htmls": [], "title": "2026 망각곡선 분산반복(SRS) 알고리즘 & AI 플래시카드 TOP 15 벤치마크 | K-Study", "category": "입시·교육·학습앱", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 15767, "is_updated_v2": false, "checks_ok": true}, {"num": 36, "dir": "36_글로벌_대입시험_AI_킬러문항분석기_15선", "latest": "index.html", "rel_url": "36_글로벌_대입시험_AI_킬러문항분석기_15선/index.html", "sub_htmls": [], "title": "2026 글로벌 대입 시험(SAT·ACT·IB·수능) AI 킬러문항 분석기 TOP 15 벤치마크 | K-Study", "category": "입시·교육·학습앱", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 14121, "is_updated_v2": false, "checks_ok": true}, {"num": 37, "dir": "37_코딩교육_실시간_알고리즘_시각화_15선", "latest": "index.html", "rel_url": "37_코딩교육_실시간_알고리즘_시각화_15선/index.html", "sub_htmls": [], "title": "2026 코딩 교육 & 실시간 알고리즘 시각화 플랫폼 TOP 15 벤치마크 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 15842, "is_updated_v2": false, "checks_ok": true}, {"num": 38, "dir": "38_로컬우선_실시간동기화_아키텍처_15선", "latest": "index.html", "rel_url": "38_로컬우선_실시간동기화_아키텍처_15선/index.html", "sub_htmls": [], "title": "2026 로컬 우선(Local-First) & 실시간 동기화 풀스택 아키텍처 TOP 15 벤치마크 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 13583, "is_updated_v2": false, "checks_ok": true}, {"num": 39, "dir": "39_글로벌_AI_슬라이드_발표자료_생성기_15선", "latest": "index.html", "rel_url": "39_글로벌_AI_슬라이드_발표자료_생성기_15선/index.html", "sub_htmls": [], "title": "2026 글로벌 AI 슬라이드 & 프레젠테이션 자동 생성기 TOP 15 벤치마크 | K-Study", "category": "영상·모션·디자인 AI", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 15629, "is_updated_v2": false, "checks_ok": true}, {"num": 40, "dir": "40_모던_프론트엔드_모션컴포넌트_30선", "latest": "index.html", "rel_url": "40_모던_프론트엔드_모션컴포넌트_30선/index.html", "sub_htmls": [], "title": "2026 모던 프론트엔드 모션 컴포넌트 TOP 30 (Tailwind v4 & Shadcn / Magic UI) | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 12939, "is_updated_v2": false, "checks_ok": true}, {"num": 41, "dir": "41_AI_프롬프트인젝션_가드레일_보안_20선", "latest": "index.html", "rel_url": "41_AI_프롬프트인젝션_가드레일_보안_20선/index.html", "sub_htmls": [], "title": "2026 AI 프롬프트 인젝션 방어 & 가드레일(Guardrails) 보안 매트릭스 TOP 20 벤치마크 | K-Study", "category": "웹·앱·에이전트·개발", "data_type": "인터랙티브 UI 시뮬레이터 데모", "size": 15851, "is_updated_v2": false, "checks_ok": true}, {"num": 42, "dir": "42_2028_통합사회_통합과학_기출DB_문항창작_파이프라인", "latest": "index_v2.html", "rel_url": "42_2028_통합사회_통합과학_기출DB_문항창작_파이프라인/index_v2.html", "sub_htmls": ["42_2028_통합사회_통합과학_기출DB_문항창작_파이프라인/index.html"], "title": "2028 수능 통합사회·통합과학 기출 DB & 융합 문항 창작 파이프라인", "category": "입시·교육·학습앱", "data_type": "크롤링·수집 데이터 대시보드", "size": 799254, "is_updated_v2": true, "checks_ok": true}];
+    const CATS = ['전체', '영상·모션·디자인 AI', '웹·앱·에이전트·개발', '입시·교육·학습앱', '기업·ERP·비즈니스'];
+    let curCat = '전체';
+    let curNum = ITEMS[0].num;
+
+    function setView(v) {
+      document.getElementById('view-workspace').classList.toggle('hidden', v !== 'workspace');
+      document.getElementById('view-gallery').classList.toggle('hidden', v !== 'gallery');
+      document.getElementById('v-workspace').className = v === 'workspace' ? 'px-3 py-1.5 rounded-xl tab-active flex items-center gap-1.5' : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold flex items-center gap-1.5';
+      document.getElementById('v-gallery').className = v === 'gallery' ? 'px-3 py-1.5 rounded-xl tab-active flex items-center gap-1.5' : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold flex items-center gap-1.5';
+      if (v === 'gallery') renderGallery();
+    }
+
+    function setCat(c) { curCat = c; renderCats(); renderSidebar(); }
+
+    function renderCats() {
+      document.getElementById('ws-cats').innerHTML = CATS.map(c =>
+        `<button onclick="setCat('${c}')" class="px-2 py-1 rounded-md border ${c === curCat ? 'bg-blue-600 text-white border-blue-600 font-bold' : 'bg-slate-50 text-slate-600 border-slate-200'}">${c}</button>`
+      ).join('');
+    }
+
+    function selectItem(num) {
+      const it = ITEMS.find(x => x.num === num);
+      if (!it) return;
+      curNum = num;
+      document.getElementById('cur-num').textContent = String(it.num).padStart(2, '0');
+      document.getElementById('cur-title').textContent = it.title;
+      document.getElementById('cur-badge').textContent = it.data_type + (it.is_updated_v2 ? ' · v2 수정본' : '');
+      document.getElementById('cur-open').href = it.rel_url;
+      document.getElementById('preview-frame').src = it.rel_url;
+
+      const sel = document.getElementById('sub-html-select');
+      if (it.sub_htmls && it.sub_htmls.length > 0) {
+        sel.classList.remove('hidden');
+        sel.innerHTML = `<option value="${it.rel_url}">대표: ${it.latest}</option>` +
+          it.sub_htmls.map(sh => `<option value="${sh}">서브: ${sh.split('/').pop()}</option>`).join('');
+      } else {
+        sel.classList.add('hidden');
+        sel.innerHTML = '';
+      }
+      renderSidebar();
+    }
+
+    function switchSubHtml(url) {
+      document.getElementById('cur-open').href = url;
+      document.getElementById('preview-frame').src = url;
+    }
+
+    function renderSidebar() {
+      const q = document.getElementById('ws-search').value.trim().toLowerCase();
+      const filtered = ITEMS.filter(it => (curCat === '전체' || it.category === curCat) && (!q || (it.dir + ' ' + it.title + ' ' + it.data_type).toLowerCase().includes(q)));
+      document.getElementById('ws-list').innerHTML = filtered.map(it => `
+        <button onclick="selectItem(${it.num})" class="w-full text-left p-2.5 rounded-xl border transition ${it.num === curNum ? 'item-active' : 'border-transparent hover:bg-slate-50'}">
+          <div class="flex items-center justify-between gap-1 text-[11px] mb-0.5">
+            <span class="font-bold text-blue-600">#${String(it.num).padStart(2,'0')} · ${it.category}</span>
+            ${it.is_updated_v2 ? '<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">v2 수정</span>' : ''}
+          </div>
+          <div class="text-xs font-bold text-slate-900 line-clamp-1">${it.dir.replace(/^\d+_/, '').replace(/_/g, ' ')}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">${it.data_type}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderGallery() {
+      document.getElementById('gal-grid').innerHTML = ITEMS.map(it => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="font-bold text-blue-600">#${String(it.num).padStart(2,'0')} · ${it.category}</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">${it.is_updated_v2 ? 'v2 수정완료' : '검증 통과'}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 line-clamp-1">${it.dir}</h3>
+            <p class="text-xs text-slate-600 mt-1 line-clamp-2">${it.title}</p>
+            <p class="text-[11px] text-slate-400 mt-1">${it.data_type} · ${(it.size/1024).toFixed(0)}KB</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+            <button onclick="selectItem(${it.num}); setView('workspace');" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold">통합뷰어 열기</button>
+            <a href="${it.rel_url}" target="_blank" class="text-blue-600 font-bold hover:underline">새 창 열기 →</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCats();
+      selectItem(ITEMS[0].num);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

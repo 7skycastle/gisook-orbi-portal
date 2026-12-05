@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "529b3d0e-60b0-48fe-a831-a6e449bf46dc",
+  "revision": 1,
+  "name": "커넥츠프랩공시관 대구범어점",
+  "updatedAt": "2026-10-20T10:25:21.949896Z",
+  "academy": {
+    "name": "커넥츠프랩공시관 대구범어점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "커넥츠프랩공시관 대구범어점 공식 홈페이지입니다.",
+    "phone": "070-4870-3222",
+    "url": "https://blog.naver.com/dg_conects/",
+    "address": "대구 수성구 범어동 222-9 2,3층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "6409c17b-4e1d-4867-b12e-e012a61e53b7",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "b9c0813a-cf51-41b2-bf43-2b6db6365530",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "커넥츠프랩공시관 대구범어점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "070-4870-3222",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c7c034fb-580b-41a5-bd7f-bb5e0d8494dc",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "커넥츠프랩공시관범어점독서실 : 네이버 블로그",
+            "body": "커넥츠프랩공시관 대구범어점에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "070-4870-3222",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4992795b-9aa0-4016-aa8a-63724e7d1f52",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "커넥츠프랩공시관 대구범어점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "51d35b86-7b8c-414a-8b8f-b1b3f4551ca0",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cc9d9768-166e-4ddd-835b-693559b4487c",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "17e1d92f-a350-4cd6-9eca-2169ae3ee97b",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6a23fdcf-c24f-48a0-a610-2a8067aeeb1e",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 070-4870-3222\n위치: 대구 수성구 범어동 222-9 2,3층",
+            "button": "전화 상담 연결",
+            "link": "tel:070-4870-3222",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "54c427bd-e677-4fbe-b589-d47d33cff448",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 커넥츠프랩공시관 대구범어점. All rights reserved.",
+            "body": "주소: 대구 수성구 범어동 222-9 2,3층 | 대표번호: 070-4870-3222",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

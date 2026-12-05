@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "355310cb-5481-4a36-b7f0-0a0f0a9ec2d0",
+  "revision": 1,
+  "name": "더킹고등수학전문학원",
+  "updatedAt": "2026-10-20T10:25:21.780793Z",
+  "academy": {
+    "name": "더킹고등수학전문학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "더킹고등수학전문학원 공식 홈페이지입니다.",
+    "phone": "02-554-3927",
+    "url": "https://blog.naver.com/theking3927",
+    "address": "서울 강남구 대치동 907-7 성진빌딩 2층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "7101b4a0-036d-460f-97df-a6d49e7fbd99",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "4c417c69-e060-4c17-97ef-276afdda8cf0",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더킹고등수학전문학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-554-3927",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "74463689-816c-4cd6-8182-26d89860d0d4",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더킹고등수학전문학원 : 네이버 블로그",
+            "body": "더킹고등수학전문학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "02-554-3927",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2827b892-2797-4a7f-b25d-0cfa492c3ae8",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더킹고등수학전문학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f037c522-35ae-48b3-a8dc-d8b5b7f1fa8e",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9150a0f0-d948-48b8-afc4-09083616c3d8",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "acabae9a-b428-4347-8a3a-10ed81072f16",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c0b02c8c-c707-498b-a885-d4c6867a2895",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-554-3927\n위치: 서울 강남구 대치동 907-7 성진빌딩 2층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-554-3927",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b8315af7-b8be-4e16-b545-6121907b28e0",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 더킹고등수학전문학원. All rights reserved.",
+            "body": "주소: 서울 강남구 대치동 907-7 성진빌딩 2층 | 대표번호: 02-554-3927",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

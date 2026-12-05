@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "4d7772b9-ca8c-4976-aef2-4d6d5f8436fa",
+  "revision": 1,
+  "name": "두각 본관",
+  "updatedAt": "2026-10-20T09:51:25.227834Z",
+  "academy": {
+    "name": "두각 본관",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "대치동에서 단연 두각! 다름의 차이, 결과로 증명하다.",
+    "phone": "02-556-2700",
+    "url": "https://www.dugak.net",
+    "address": "서울 강남구 대치동 940-1 1,3-4층 101호 일부"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#202a60",
+      "border": "#1a237e"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "2f15dfcb-edaf-4aaf-a310-c6d175f787f4",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "06736d9b-67b3-49e5-8523-779a76e76709",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "두각 본관",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-556-2700",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cd7f2c4f-1560-42fe-ba89-1f7e338f2633",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "두각",
+            "body": "서울 강남구 도곡로 77길 3 1층\n사업자등록번호 296-88-01461 [대표이사 김대연]",
+            "button": "입학 상담 신청",
+            "link": "02-556-2700",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d09680fc-8f5a-4a8e-96f4-65a3f287c2ac",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "두각 본관 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a3459a40-15b9-4db3-9fda-4ccfedfe409a",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "50288963-baca-4dd7-8593-fe1e611a1c9f",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8579926e-adcd-4328-94b3-e645de935629",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a2416787-330c-49ce-a587-fcbb8c6fa6a3",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-556-2700\n위치: 서울 강남구 대치동 940-1 1,3-4층 101호 일부",
+            "button": "전화 상담 연결",
+            "link": "tel:02-556-2700",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "21f7b126-6ebc-4794-91c3-37124c42ade5",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 두각 본관. All rights reserved.",
+            "body": "주소: 서울 강남구 대치동 940-1 1,3-4층 101호 일부 | 대표번호: 02-556-2700",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

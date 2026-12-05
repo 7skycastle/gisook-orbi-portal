@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>국내외 6대 ERP 프로그램 UI/UX 및 기능 종합 비교 대시보드</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #f8fafc;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- 상단 네비게이션 헤더 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-md shadow-blue-500/20">
+          ERP
+        </div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight text-slate-900">ERP 프로그램 벤치마크 & UI/UX 분석 대시보드</h1>
+          <p class="text-xs text-slate-500">이카운트 · 더존 Amaranth 10 · 영림원 K-System · 뉴젠 K-ERP · SAP B1 · Odoo</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <a href="erp_ui_preview.html" target="_blank" class="px-3 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm transition flex items-center gap-1.5">
+          <span>🖥️</span> 실제 앱 화면 시뮬레이터
+        </a>
+        <a href="#matrix-section" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition">
+          비교 매트릭스
+        </a>
+        <a href="#chart-section" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition">
+          역량 분석 차트
+        </a>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+          <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          2026 최신 벤치마크
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- 히어로 개요 카드 -->
+    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-3xl space-y-4 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-medium border border-blue-500/30">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 종합 심층 리서치 및 크롤링 결과
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+          기업의 일하는 방식과 성패를 가르는<br/>
+          <span class="text-blue-400">ERP 프로그램별 인터페이스 & UI/UX 실무 해부</span>
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          국내 보급률 1위 실무형 ERP부터 차세대 올인원 플랫폼, 중견 제조업 특화 프로세스, 글로벌 엔터프라이즈 솔루션까지—<br/>
+          단순 스펙 나열이 아닌 <strong>‘실제 입력 생산성, 학습 곡선, 디자인 시스템, 현업 적응도’</strong>를 철저히 비교 분석했습니다.
+        </p>
+      </div>
+
+      <!-- 핵심 요약 지표 통계 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-700/60">
+        <div>
+          <p class="text-xs text-slate-400">분석 대상 ERP</p>
+          <p class="text-xl font-bold text-white mt-1">6개 핵심 솔루션</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">최고 입력 속도</p>
+          <p class="text-xl font-bold text-emerald-400 mt-1">뉴젠 K-ERP (9.8점)</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">최고 비주얼/UX</p>
+          <p class="text-xl font-bold text-cyan-400 mt-1">Odoo (9.6점) / 더존 (9.3점)</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">최고 글로벌 통제력</p>
+          <p class="text-xl font-bold text-purple-400 mt-1">SAP B1 (10.0점)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 인터랙티브 차트 섹션 -->
+    <section id="chart-section" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 레이더 차트 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="radar" class="w-5 h-5 text-blue-600"></i>
+              ERP 6대 핵심 역량 레이더 분석
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">비주얼, 입력효율, 학습성, 커스텀, 모바일, 확장성</p>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[340px] flex items-center justify-center">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 바 차트: 비주얼 현대성 vs 데이터 입력효율 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600"></i>
+              디자인 감성 vs 실무 입력 속도 상관관계
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">화려한 모던 UI와 고속 키패드 분개 타건 효율의 트레이드오프</p>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[340px] flex items-center justify-center">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ERP 카드 리스트 및 상세 분석 -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">프로그램별 심층 UI/UX 및 기능 프로파일</h2>
+          <p class="text-xs text-slate-500 mt-1">각 카드를 클릭하여 인터페이스 구조, 장단점, 최적 적합 대상을 확인하세요.</p>
+        </div>
+
+        <!-- 필터 탭 -->
+        <div class="inline-flex p-1 bg-slate-200/70 rounded-xl self-start sm:self-auto text-xs font-semibold" id="filterContainer">
+          <button class="filter-btn active px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm" data-filter="all">전체 (6)</button>
+          <button class="filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900" data-filter="smb">국내 소·중소기업</button>
+          <button class="filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900" data-filter="mid">중견·제조기업</button>
+          <button class="filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900" data-filter="global">글로벌 솔루션</button>
+        </div>
+      </div>
+
+      <!-- 카드 그리드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="erpCardsContainer">
+        <!-- Javascript로 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 비교 매트릭스 테이블 섹션 -->
+    <section id="matrix-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="table-2" class="w-5 h-5 text-indigo-600"></i>
+            ERP 프로그램 종합 비교 매트릭스
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">도입 비용, 아키텍처, UI/UX 디자인 시스템, 타겟 규모 한눈에 비교</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+              <th class="py-3 px-4">ERP 프로그램</th>
+              <th class="py-3 px-4">배포 형태</th>
+              <th class="py-3 px-4">과금 모델</th>
+              <th class="py-3 px-4">UI/UX 디자인 시스템</th>
+              <th class="py-3 px-4 text-center">비주얼</th>
+              <th class="py-3 px-4 text-center">입력속도</th>
+              <th class="py-3 px-4 text-center">학습성</th>
+              <th class="py-3 px-4 text-center">확장성</th>
+              <th class="py-3 px-4">가장 적합한 기업군</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100" id="matrixTableBody">
+            <!-- 동적 삽입 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 종합 결론 및 의사결정 추천 가이드 -->
+    <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-800 pb-4">
+        <h2 class="text-xl font-bold flex items-center gap-2">
+          <i data-lucide="compass" class="w-5 h-5 text-blue-400"></i>
+          기업 유형별 맞춤형 ERP 선택 가이드라인
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">조직의 규모와 현업 구성원의 숙련도에 따른 최적의 선택지</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700/60 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-blue-500/20 text-blue-400 text-xs font-semibold">
+            가성비 & 고속 실무 중심
+          </div>
+          <h4 class="font-bold text-white text-base">이카운트 or 뉴젠 K-ERP</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            • <strong>이카운트:</strong> 5~50인 제조업/유통업. 화려함보단 월 4만원 무제한 계정 및 엑셀형 전표 연속 입력이 절실한 실속형 기업.<br/>
+            • <strong>뉴젠:</strong> 세무대리인과의 결산 마찰을 없애고 세무사무소 출신 경리직원의 분개 타건 속도를 극대화할 소기업.
+          </p>
+        </div>
+
+        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700/60 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-xs font-semibold">
+            올인원 플랫폼 & 스마트워크
+          </div>
+          <h4 class="font-bold text-white text-base">더존 Amaranth 10</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            • <strong>더존:</strong> 50~500인 중견기업. ERP, 그룹웨어 전자결재, 문서중앙화(ECM)를 분리하지 않고 단일 TANGO 포털로 융합하여 임직원 커뮤니케이션과 세무 안전성을 동시에 챙기려는 기업.
+          </p>
+        </div>
+
+        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700/60 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-purple-500/20 text-purple-400 text-xs font-semibold">
+            제조 원가 or 글로벌 확장
+          </div>
+          <h4 class="font-bold text-white text-base">영림원 K-System or SAP B1</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            • <strong>영림원:</strong> 제약, 화학, 정밀기계 등 BOM 및 원가 결산과 프로세스 맵이 필수적인 상장/중견 제조기업.<br/>
+            • <strong>SAP:</strong> 해외 지사 연결, 다국어/다통화 회계, 글로벌 표준 내부통제(IFRS)가 요구되는 수출입 강소기업.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-slate-200 text-center text-xs text-slate-500">
+    <p>ERP 프로그램 크롤링 & UI/UX 분석 보고서 대시보드 | Powered by Python Crawler & Tailwind CSS</p>
+  </footer>
+
+  <!-- 인라인 데이터 및 동작 스크립트 -->
+  <script>
+    const erpData = [
+      {
+        id: "ecount",
+        category: "smb",
+        name: "이카운트 ERP (ECOUNT)",
+        vendor: "(주)이카운트",
+        deployment: "100% 클라우드 SaaS",
+        pricing: "월 40,000원 (사용자 수 무제한)",
+        design_system: "Excel-Grid Adaptive UI",
+        ui_style: "엑셀형 고밀도 스프레드시트 뷰",
+        scores: { visual: 5.8, input: 9.5, learn: 6.2, custom: 8.8, mobile: 7.0, scale: 6.5 },
+        color: "#2563eb",
+        pros: [
+          "압도적인 가성비: 사용자 수 제한 없는 월 4만원 정액제",
+          "초고속 연속 입력: Tab/Enter 키보드 기반의 엑셀식 고속 분개",
+          "높은 화면 자율성: 사용자가 원하는 필드를 직접 배치/숨김"
+        ],
+        cons: [
+          "투박한 고전적 비주얼: 현대적인 대시보드 감성 부재",
+          "초보자 진입 장벽: 회계/물류 흐름 모르면 메뉴 탐색 어려움",
+          "모바일 축소형 UX: 스마트폰 터치 환경에서 다소 빽빽함"
+        ],
+        best_for: "5~100인 규모의 실속형 제조/유통 중소기업"
+      },
+      {
+        id: "douzone",
+        category: "mid",
+        name: "더존 Amaranth 10",
+        vendor: "(주)더존비즈온",
+        deployment: "클라우드 SaaS / 하이브리드",
+        pricing: "구독형(User당) & 맞춤 견적",
+        design_system: "TANGO Design System (Tangram, Alive, Grid)",
+        ui_style: "개인화 포털 대시보드 & 모던 위젯",
+        scores: { visual: 9.3, input: 8.4, learn: 8.0, custom: 8.5, mobile: 9.2, scale: 9.0 },
+        color: "#10b981",
+        pros: [
+          "ERP+그룹웨어+문서관리 완벽 융합: 결재와 전표가 끊김없이 연결",
+          "최상위 세련미: 글로벌 SaaS 수준의 미려한 플랫 디자인",
+          "ONE AI 탑재: 자연어 질의로 재무 분석 및 결재문서 요약"
+        ],
+        cons: [
+          "높은 도입/유지 비용: 중소기업에게는 상당한 예산 부담",
+          "초기 설정 복잡성: 포털, 권한, 보안 등 파라미터 방대함",
+          "소기업에는 기능 과부하: 단순 경리 업무에는 과스펙"
+        ],
+        best_for: "50~1,000인 중견기업, 스마트워크 협업 통합을 원하는 기업"
+      },
+      {
+        id: "younglimwon",
+        category: "mid",
+        name: "영림원 K-System Ace",
+        vendor: "(주)영림원소프트랩",
+        deployment: "구축형(On-Premise) / SystemEver(SaaS)",
+        pricing: "턴키 프로젝트 구축형 or 클라우드 구독",
+        design_system: "Process-Centric Flow System",
+        ui_style: "프로세스 맵(Flowchart) 시각화 내비게이션",
+        scores: { visual: 8.0, input: 8.7, learn: 7.5, custom: 9.2, mobile: 7.8, scale: 9.4 },
+        color: "#f59e0b",
+        pros: [
+          "산업별 Best Practice: 제약, 화학, 식품, 정밀부품 표준 패키지",
+          "원가 중심 통합 결산: 제조원가 및 실시간 마진 정밀 산출",
+          "프로세스 맵 가이드: 업무 흐름 다이어그램에서 원클릭 진입"
+        ],
+        cons: [
+          "고액의 초기 구축비: 수천만~수억 원의 라이선스/컨설팅 비용",
+          "구축 기간 장기화: 현업 분석 및 맞춤 개발로 3~6개월 소요",
+          "전담 PI 인력 필요: 시스템 규모가 커서 사내 전담자 필수"
+        ],
+        best_for: "100~3,000인 상장사 및 복합 공정 중견 제조업체"
+      },
+      {
+        id: "newzen",
+        category: "smb",
+        name: "뉴젠 K-ERP / 세무사랑Pro",
+        vendor: "(주)뉴젠솔루션",
+        deployment: "PC 설치형(Client-Server) / 패키지",
+        pricing: "패키지 영구 라이선스 + 선택적 유지보수",
+        design_system: "Classic Windows Accounting UI",
+        ui_style: "윈도우 탐색기 트리 & 키패드 분개 UI",
+        scores: { visual: 5.2, input: 9.8, learn: 8.8, custom: 5.5, mobile: 4.5, scale: 6.0 },
+        color: "#8b5cf6",
+        pros: [
+          "세무사랑 100% 호환: 세무대리인과 데이터 원클릭 전송 및 결산 오류 0%",
+          "자격시험 표준: 전산세무/AT 자격 소지자 교육 없이 즉시 투입",
+          "초고속 제로 레이턴시: 로컬 C++ 네이티브의 즉각적인 타건 반응"
+        ],
+        cons: [
+          "레거시 윈도우 디자인: 2000년대 감성의 투박한 인터페이스",
+          "원격/재택근무 제약: 웹 클라우드가 아니라 외부 접속 번거로움",
+          "모바일 앱 부족: 이동 중 결재나 재고 파악의 한계"
+        ],
+        best_for: "5~50인 소기업, 세무사사무소 기장 중심 실속 기업"
+      },
+      {
+        id: "sap",
+        category: "global",
+        name: "SAP Business One",
+        vendor: "SAP SE (독일)",
+        deployment: "온프레미스 / 클라우드 호스팅",
+        pricing: "Named User 라이선스 + 연간 유지보수비",
+        design_system: "SAP Fiori Design System",
+        ui_style: "Fiori 역할기반 타일 런치패드 & 엄격 트랜잭션",
+        scores: { visual: 8.6, input: 7.8, learn: 5.5, custom: 7.0, mobile: 8.5, scale: 10.0 },
+        color: "#ec4899",
+        pros: [
+          "글로벌 1위의 표준 통제력: 다국적 지사 및 해외 법인 연결 완벽",
+          "데이터 무결성: 부정 방지 승인 워크플로우 및 감사 추적 철저",
+          "HANA DB 실시간 분석: 수백만 건 원장 데이터도 초고속 집계"
+        ],
+        cons: [
+          "고비용 구조: 글로벌 라이선스 및 유지관리비가 매우 높음",
+          "높은 학습 곡선: 엄격한 로직으로 한국 실무자 진입 저항",
+          "로컬 세무 서식: 한국형 전자세금계산서 파트너 애드온 필요"
+        ],
+        best_for: "글로벌 해외법인 운영사, 수출입 무역 및 외국계 한국지사"
+      },
+      {
+        id: "odoo",
+        category: "global",
+        name: "Odoo ERP (오두)",
+        vendor: "Odoo S.A. (벨기에)",
+        deployment: "클라우드 SaaS / Odoo.sh / 온프레미스",
+        pricing: "사용자당 월 약 $7.25~$9.10 (모든 앱 포함)",
+        design_system: "OWL Framework Modern Responsive Web",
+        ui_style: "칸반 보드 & 드래그앤드롭 파이프라인 UX",
+        scores: { visual: 9.6, input: 7.5, learn: 9.4, custom: 9.7, mobile: 9.8, scale: 7.5 },
+        color: "#06b6d4",
+        pros: [
+          "압도적인 모던 SaaS 디자인: 토스/노션처럼 친근하고 미려함",
+          "Odoo Studio: 마우스로 화면 필드와 뷰를 바꾸는 노코드 커스텀",
+          "올인원 앱 생태계: CRM, 쇼핑몰, 웹사이트, POS 일체형 통합"
+        ],
+        cons: [
+          "한국 세무 로컬라이징: 홈택스 전자세금계산서 자체 추가 개발 필요",
+          "대량 타건 속도 한계: 키보드 연속 분개 시 국내 전문툴보다 느림",
+          "국내 파트너 수 한계: 더존 등에 비해 국내 기술지원 인프라 협소"
+        ],
+        best_for: "스타트업, IT/테크 기업, 글로벌 이커머스 혁신 기업"
+      }
+    ];
+
+    // 카드 렌더링 함수
+    function renderCards(filter = "all") {
+      const container = document.getElementById("erpCardsContainer");
+      container.innerHTML = "";
+
+      const filtered = filter === "all" ? erpData : erpData.filter(d => d.category === filter);
+
+      filtered.forEach(erp => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col";
+        card.innerHTML = `
+          <div class="p-5 border-b border-slate-100 flex items-start justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">${erp.vendor}</span>
+              <h3 class="text-base font-bold text-slate-900">${erp.name}</h3>
+              <p class="text-xs text-blue-600 font-medium mt-0.5">${erp.design_system}</p>
+            </div>
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-xs shadow-sm" style="background-color: ${erp.color}">
+              ${erp.name.charAt(0)}
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 space-y-4 text-xs">
+            <!-- 지표 프로그레스 바 -->
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="text-slate-600">비주얼 현대성</span>
+                <span class="font-bold text-slate-900">${erp.scores.visual} / 10</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                <div class="h-1.5 rounded-full" style="width: ${erp.scores.visual * 10}%; background-color: ${erp.color}"></div>
+              </div>
+
+              <div class="flex justify-between items-center text-[11px] pt-1">
+                <span class="text-slate-600">데이터 입력 효율</span>
+                <span class="font-bold text-slate-900">${erp.scores.input} / 10</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                <div class="h-1.5 rounded-full bg-emerald-500" style="width: ${erp.scores.input * 10}%"></div>
+              </div>
+
+              <div class="flex justify-between items-center text-[11px] pt-1">
+                <span class="text-slate-600">초보자 학습 용이성</span>
+                <span class="font-bold text-slate-900">${erp.scores.learn} / 10</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                <div class="h-1.5 rounded-full bg-amber-500" style="width: ${erp.scores.learn * 10}%"></div>
+              </div>
+            </div>
+
+            <!-- UI/UX 스타일 -->
+            <div>
+              <p class="text-slate-500 font-medium mb-1">인터페이스 스타일:</p>
+              <p class="text-slate-800 font-semibold bg-blue-50/70 text-blue-900 px-2.5 py-1.5 rounded-lg border border-blue-100">${erp.ui_style}</p>
+            </div>
+
+            <!-- 장점 -->
+            <div>
+              <p class="text-emerald-700 font-bold mb-1 flex items-center gap-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 핵심 장점
+              </p>
+              <ul class="space-y-1 text-slate-600 list-disc list-inside">
+                ${erp.pros.map(p => `<li>${p}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- 단점 -->
+            <div>
+              <p class="text-rose-700 font-bold mb-1 flex items-center gap-1">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> 주의 / 한계
+              </p>
+              <ul class="space-y-1 text-slate-600 list-disc list-inside">
+                ${erp.cons.map(c => `<li>${c}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <!-- 카드 푸터 -->
+          <div class="p-4 bg-slate-50/80 border-t border-slate-100 text-xs">
+            <span class="text-slate-400 font-medium">추천 대상:</span>
+            <p class="text-slate-800 font-semibold mt-0.5">${erp.best_for}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // 비교 테이블 렌더링
+    function renderMatrix() {
+      const tbody = document.getElementById("matrixTableBody");
+      tbody.innerHTML = "";
+
+      erpData.forEach(erp => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/80 transition";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${erp.color}"></span>
+            ${erp.name}
+          </td>
+          <td class="py-3 px-4 text-slate-600">${erp.deployment}</td>
+          <td class="py-3 px-4 text-slate-600">${erp.pricing}</td>
+          <td class="py-3 px-4 font-medium text-slate-800">${erp.design_system}</td>
+          <td class="py-3 px-4 text-center font-bold ${erp.scores.visual >= 9 ? 'text-blue-600' : 'text-slate-700'}">${erp.scores.visual}</td>
+          <td class="py-3 px-4 text-center font-bold ${erp.scores.input >= 9 ? 'text-emerald-600' : 'text-slate-700'}">${erp.scores.input}</td>
+          <td class="py-3 px-4 text-center font-bold ${erp.scores.learn >= 8 ? 'text-indigo-600' : 'text-slate-700'}">${erp.scores.learn}</td>
+          <td class="py-3 px-4 text-center font-bold ${erp.scores.scale >= 9 ? 'text-purple-600' : 'text-slate-700'}">${erp.scores.scale}</td>
+          <td class="py-3 px-4 text-slate-600 font-medium">${erp.best_for}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // 필터 이벤트 바인딩
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("active", "bg-white", "text-slate-900", "shadow-sm");
+          b.classList.add("text-slate-600");
+        });
+        btn.classList.add("active", "bg-white", "text-slate-900", "shadow-sm");
+        btn.classList.remove("text-slate-600");
+        renderCards(btn.getAttribute("data-filter"));
+      });
+    });
+
+    // Chart.js 초기화
+    function initCharts() {
+      // 1. 레이더 차트
+      const radarCtx = document.getElementById('radarChart').getContext('2d');
+      new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+          labels: ['비주얼 세련미', '입력 효율성', '학습 용이성', '커스터마이징', '모바일 반응형', '확장성'],
+          datasets: erpData.map(d => ({
+            label: d.name.split(' ')[0],
+            data: [
+              d.scores.visual,
+              d.scores.input,
+              d.scores.learn,
+              d.scores.custom,
+              d.scores.mobile,
+              d.scores.scale
+            ],
+            borderColor: d.color,
+            backgroundColor: d.color + '22',
+            borderWidth: 2,
+            pointRadius: 3
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 10,
+              ticks: { stepSize: 2, font: { size: 10 } }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+
+      // 2. 바 차트
+      const barCtx = document.getElementById('barChart').getContext('2d');
+      new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: erpData.map(d => d.name.split(' ')[0]),
+          datasets: [
+            {
+              label: '비주얼 현대성 (UI 디자인)',
+              data: erpData.map(d => d.scores.visual),
+              backgroundColor: '#3b82f6',
+              borderRadius: 6
+            },
+            {
+              label: '데이터 입력 효율 (연속 타건 속도)',
+              data: erpData.map(d => d.scores.input),
+              backgroundColor: '#10b981',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: 0, max: 11, ticks: { stepSize: 2 } }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // 문서 로드 시 실행
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCards();
+      renderMatrix();
+      initCharts();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

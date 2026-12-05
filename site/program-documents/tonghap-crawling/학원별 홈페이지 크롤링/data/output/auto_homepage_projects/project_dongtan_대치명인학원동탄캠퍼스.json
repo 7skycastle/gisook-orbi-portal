@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "fc64d80c-5b44-45aa-b6cb-fd3d22787f0c",
+  "revision": 1,
+  "name": "대치명인학원 동탄캠퍼스",
+  "updatedAt": "2026-10-20T10:25:21.754243Z",
+  "academy": {
+    "name": "대치명인학원 동탄캠퍼스",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "입시의 교육의 명쾌한 해답!",
+    "phone": "031-8015-5335",
+    "url": "https://dt.myunginedu.co.kr",
+    "address": "경기 화성시 동탄구 반송동 218-2 가희프라자 2층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "00577ea8-31b6-42f1-8ae9-804f02608149",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "9c63c169-5423-487b-9286-77e8bc63ca07",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "대치명인학원 동탄캠퍼스",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-8015-5335",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a1446962-4ce3-4e2c-a6ab-3bc3ede00c12",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "명인메인",
+            "body": "입시의 교육의 명쾌한 해답!",
+            "button": "입학 상담 신청",
+            "link": "031-8015-5335",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c33d99af-1b0b-469c-a82c-386c619ab83a",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "명인 전국 직영점",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1bceabf8-82e0-4311-a268-5a16619f1e1e",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c5434e99-12e7-4c99-8508-473389f3e471",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "명인 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e234e6c3-88d4-49b8-b583-7c07d7b89d34",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "154652b1-6ef2-457c-a6e9-d3f829d4e7cf",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-8015-5335\n위치: 경기 화성시 동탄구 반송동 218-2 가희프라자 2층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-8015-5335",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "52e0cbb5-d14a-47e3-ac30-65100d042c9c",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 대치명인학원 동탄캠퍼스. All rights reserved.",
+            "body": "주소: 경기 화성시 동탄구 반송동 218-2 가희프라자 2층 | 대표번호: 031-8015-5335",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

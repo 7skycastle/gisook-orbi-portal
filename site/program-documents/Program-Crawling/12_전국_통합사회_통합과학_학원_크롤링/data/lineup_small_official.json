@@ -1,0 +1,274 @@
+[
+ {
+  "branch": "시리우스아카데미",
+  "target": "시리우스아카데미",
+  "url": "https://www.esirius.net/sub/sub01_02.php",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "박상수",
+    "subject": "물리/영재고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "황승환",
+    "subject": "물리/영재고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이성지",
+    "subject": "영재교합격자반/고등물올(IPhO)"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김태형",
+    "subject": "영재교합격자반/고등물올(IPhO)"
+   },
+   {
+    "group": "과학탐구",
+    "name": "장규인",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "노현주",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정재숙",
+    "subject": "중등/물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김성택",
+    "subject": "영재교합격자반/고등물올(KPhO)"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김호원",
+    "subject": "물리/영재교합격자반"
+   },
+   {
+    "group": "과학탐구",
+    "name": "안원순",
+    "subject": "물리/영재고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "곽승호",
+    "subject": "과학고입시/영재교합격자반"
+   },
+   {
+    "group": "과학탐구",
+    "name": "남철주",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "류재하",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "권민정",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이남희",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김황후",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김민성",
+    "subject": "물리"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이승우",
+    "subject": "화학/영재고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "조지흠",
+    "subject": "화학/영재고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최주미",
+    "subject": "화학/과학고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "유성구",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김영찬",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "오창률",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이정식",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박세인",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이상민",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "하희성",
+    "subject": "생명/영재고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "신문수",
+    "subject": "생명/과학고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "임혁",
+    "subject": "지구과학/영재고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김정래",
+    "subject": "지구과학/과학고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박상훈",
+    "subject": "수학/영과고 입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이지훈",
+    "subject": "수학/영과고 입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "송수연",
+    "subject": "수학/영과고입시"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김현주",
+    "subject": "중등/통합과학/화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "하정용",
+    "subject": "중등/통합과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김세진",
+    "subject": "중등/통합과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김라연",
+    "subject": "중등/통합과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김지인",
+    "subject": "통합과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "권나연",
+    "subject": "중등/화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이동진",
+    "subject": "중등/화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "임성은",
+    "subject": "초중등"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김민정",
+    "subject": "초중등"
+   },
+   {
+    "group": "과학탐구",
+    "name": "우성규",
+    "subject": "초중등"
+   },
+   {
+    "group": "과학탐구",
+    "name": "조은실",
+    "subject": "초중등"
+   },
+   {
+    "group": "과학탐구",
+    "name": "유지유",
+    "subject": "초중등"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이지선",
+    "subject": "초중등"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김성희",
+    "subject": "초중등"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이정현",
+    "subject": "초중등"
+   }
+  ],
+  "date": "2026-11-06"
+ },
+ {
+  "branch": "김태호과학학원(공지 기준 일부)",
+  "target": "김태호과학학원",
+  "url": "http://www.xn--4k0bv97bp8glte35a.kr/",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "변지선",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "안대우",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "황윤수",
+    "subject": "물리"
+   }
+  ],
+  "date": "2026-11-06",
+  "region": "강남구"
+ }
+]

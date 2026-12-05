@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "e301122d-fa89-4b83-bf83-45cadae2cd17",
+  "revision": 1,
+  "name": "시매쓰 세종청사점",
+  "updatedAt": "2026-10-20T10:25:21.885878Z",
+  "academy": {
+    "name": "시매쓰 세종청사점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "시매쓰 세종청사점 공식 홈페이지입니다.",
+    "phone": "044-868-3337",
+    "url": "http://blog.naver.com/cmath_sejong",
+    "address": "세종특별자치시 아름동 1293 해피라움 2동 604호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "6ae4872d-025d-4e84-93d7-01d137d57588",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "e8575ba9-aef8-4453-b89b-67987539410e",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "시매쓰 세종청사점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "044-868-3337",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5f6c8921-bb02-44c2-ac77-685c8d513249",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "사고력수학 시매쓰세종청사 : 네이버 블로그",
+            "body": "시매쓰 세종청사점에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "044-868-3337",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7a4e1bbe-0d53-47a8-a05d-dd3633a33889",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "시매쓰 세종청사점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0b4880bd-88bb-41d4-96f1-9d449f498813",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c337cb7c-9824-48f1-8032-879ed1625768",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "260cf84c-e7f9-4206-909a-c1a0e269d027",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1a648f83-d74f-456d-89ab-01cbaf80e4c5",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 044-868-3337\n위치: 세종특별자치시 아름동 1293 해피라움 2동 604호",
+            "button": "전화 상담 연결",
+            "link": "tel:044-868-3337",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3bfe2f91-e9f5-4e33-aa98-4b8cb5f7bbd3",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 시매쓰 세종청사점. All rights reserved.",
+            "body": "주소: 세종특별자치시 아름동 1293 해피라움 2동 604호 | 대표번호: 044-868-3337",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

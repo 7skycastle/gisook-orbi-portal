@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 AI 폴리 사운드(Foley) & 음향 효과(SFX) TOP 20 벤치마크 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0FDF4',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#09110E] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#09110E]/85 backdrop-blur-xl border-b border-emerald-900/40 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-emerald-500/25">
+          24
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">글로벌 AI 폴리사운드 & 음향 효과 20선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block mr-1 animate-ping"></span>60FPS Audio Waveform
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">ElevenLabs SFX, AudioCraft, Stable Audio 영상 타임코드 맞춤형 사운드 엔지니어링</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Live Foley Waveform & Cueing Lab -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#0C1A14] to-[#09110E] rounded-3xl p-6 border border-emerald-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-emerald-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 실시간 비디오 씬 사운드 매칭
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">AI 폴리 사운드(Foley) 타임라인 스크러버 & 파형 발생기</h2>
+          <p class="text-xs text-slate-400 mt-1">발걸음, 바람소리, 레이저 총성, 유리 파편 등 영상 동작 타이밍에 밀리초 단위로 합성되는 물리 모션 파형입니다.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setSfxPreset('glass')" id="sfx_glass" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow">
+            💥 유리창 산산조각
+          </button>
+          <button onclick="setSfxPreset('footstep')" id="sfx_footstep" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            👞 젖은 아스팔트 발소리
+          </button>
+          <button onclick="setSfxPreset('sci-fi')" id="sfx_scifi" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🛸 SF 우주선 워프
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+        <!-- Canvas Waveform & Spectrogram -->
+        <div class="lg:col-span-2 relative h-72 sm:h-80 rounded-2xl bg-black border border-emerald-900/50 overflow-hidden flex flex-col justify-between p-4">
+          <canvas id="sfxCanvas" class="w-full h-48 block"></canvas>
+
+          <!-- Timeline Scrubber with Markers -->
+          <div class="pt-3 border-t border-slate-800">
+            <div class="flex items-center justify-between text-xs font-mono text-emerald-400 mb-1">
+              <span>CUE: 00:01:240 (Transient Hit)</span>
+              <span>SAMPLE RATE: 48,000Hz (24-bit WAV)</span>
+            </div>
+            <input type="range" min="0" max="100" value="45" id="sfxScrubber" oninput="seekSfx(this.value)" class="w-full accent-emerald-500 h-2 bg-slate-800 rounded-lg cursor-pointer">
+          </div>
+        </div>
+
+        <!-- Prompt & Synthesis Controls -->
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-emerald-900/40 flex flex-col justify-between text-xs space-y-3">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-2">프롬프트 기반 SFX 합성 파라미터</div>
+            <div class="space-y-2.5">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">지속 시간 (Duration: 3.5s)</label>
+                <input type="range" min="0.5" max="10" step="0.5" value="3.5" class="w-full accent-emerald-500 h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">룸 리버브(Reverb) 잔향</label>
+                <input type="range" min="0" max="100" value="65" class="w-full accent-emerald-500 h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div class="flex justify-between py-1 border-t border-slate-800 text-slate-300">
+                <span>공간 음향(Spatial):</span>
+                <span class="text-emerald-400 font-bold">Binaural 3D Stereo</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="playSfxBurst()" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>실시간 오디오 파형 버스트 재생</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20 SFX Tools Grid -->
+    <div id="sfxToolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const SFX_DATA = [
+      { name: "ElevenLabs Sound Effects", lat: "1.2s", qual: "48kHz 24-bit", comm: "상업용 100%", rating: 4.9, tags: ["Natural Language", "Micro-Foley", "API"], desc: "문장 하나로 영상과 정확히 일치하는 디테일한 환경음과 폴리 사운드 생성" },
+      { name: "AudioCraft / AudioGen (Meta)", lat: "OpenSource", qual: "32kHz Mono/Stereo", comm: "MIT/Research", rating: 4.8, tags: ["Local Model", "PyTorch", "Text2Audio"], desc: "메타의 오픈소스 환경음 생성기, 로컬 GPU에서 파인튜닝 가능한 표준 아키텍처" },
+      { name: "Stable Audio SFX (Stability)", lat: "3.5s", qual: "44.1kHz Stereo", comm: "Commercial", rating: 4.8, tags: ["Diffusion", "Cinematic", "Riser/Hit"], desc: "확산 모델 기반 장시간(최대 45초) 시네마틱 앰비언스 및 전환 사운드 합성" },
+      { name: "MyEdit AI Sound Effect Generator", lat: "Web", qual: "Standard WAV", comm: "Free/Paid", rating: 4.6, tags: ["Cyberlink", "UI Easy", "Presets"], desc: "사이버링크 기반 웹 에디터로 유튜브 숏츠/릴스 제작자를 위한 즉시 추출 지원" },
+      { name: "Soundful SFX", lat: "Instant", qual: "Lossless", comm: "Royalty-Free", rating: 4.7, tags: ["Music+SFX", "Game Audio", "DAW Export"], desc: "게임 개발자를 위한 마이크로 루프 및 아이템 획득음 무한 변형 생성" },
+      { name: "Epidemic Sound AI Sound Finder", lat: "Search AI", qual: "Studio Master", comm: "Full License", rating: 4.9, tags: ["10만개 라이브러리", "Semantic Match", "VFX"], desc: "영상 파일을 업로드하면 씬을 분석해 최적의 음향 효과를 자동 타임라인 배치" },
+      { name: "Artlist AI Sound Assistant", lat: "Fast", qual: "Cinema Spec", comm: "Universal", rating: 4.8, tags: ["Filmmakers", "Foley Vault", "Workflow"], desc: "전문 영상 편집자를 위한 자연어 맥락 기반 헐리우드 폴리 라이브러리 추천" },
+      { name: "Boom Library (AI Match)", lat: "Pro DAW", qual: "96kHz 24-bit", comm: "Hollywood Spec", rating: 4.9, tags: ["Foley Pro", "Quad Surround", "Plugins"], desc: "글로벌 사운드 디자이너들의 표준 고음질 폴리 데이터셋과 검색 알고리즘" },
+      { name: "Krotos Studio (AI Foley Engine)", lat: "Realtime MIDI", qual: "High-End", comm: "Royalty Free", rating: 4.8, tags: ["Perform Foley", "Mouse Gestures", "DAW Plugin"], desc: "마우스 드래그 속도에 맞춰 발걸음 속도와 옷깃 스치는 소리를 실시간 연주" },
+      { name: "Audo Studio AI Clean", lat: "Instant", qual: "Noise Zero", comm: "Content Creators", rating: 4.6, tags: ["Denoise", "Echo Remove", "Auto-EQ"], desc: "현장 녹음된 폴리 사운드에서 불필요한 배경 노이즈와 울림을 원클릭 제거" },
+      { name: "Freesound AI Classifier", lat: "Open Data", qual: "Varied", comm: "CC Licenses", rating: 4.5, tags: ["50만 음원", "Community", "Open Source"], desc: "전세계 최대 음향 효과 커뮤니티 데이터의 AI 자동 태깅 및 세그멘테이션" },
+      { name: "Soundminer AI Vector Search", lat: "Enterprise", qual: "Source Spec", comm: "Studio Core", rating: 4.8, tags: ["Vector DB", "Audio Embedding", "Broadcasting"], desc: "넷플릭스/디즈니 제작진이 사용하는 유사 파형 벡터 기반 음향 효과 검색 엔진" },
+      { name: "Descript AI Sound Effects", lat: "In-Editor", qual: "Podcast Spec", comm: "Creator License", rating: 4.7, tags: ["Text Editor", "Auto Room Tone", "Fill"], desc: "대본 편집기 안에서 단어 타이핑만으로 배경 카페 소음이나 효과음 자동 삽입" },
+      { name: "Voicemod Soundboard AI", lat: "Zero Latency", qual: "Voice/SFX", comm: "Gaming/Stream", rating: 4.6, tags: ["Live Trigger", "Discord", "Twitch"], desc: "실시간 인터넷 방송 중 단축키로 발사하는 AI 밈(Meme) 사운드와 효과음" },
+      { name: "Accentize Chameleon (Reverb Match)", lat: "Plugin", qual: "Cinema Spec", comm: "Pro Audio", rating: 4.8, tags: ["Room Reverb", "Neural IR", "Impulse"], desc: "영상 속 방 크기를 AI가 측정해 효과음에 동일한 공간 잔향을 완벽 복제" },
+      { name: "AudioCraft Plus (WebUI)", lat: "Local GPU", qual: "WAV 32k", comm: "Open Source", rating: 4.7, tags: ["Gradio", "Prompt Tuning", "Experimental"], desc: "파라미터 세부 조절이 가능한 로컬 오디오크래프트 웹 인터페이스" },
+      { name: "Splice AI Search", lat: "Cloud", qual: "Industry Pro", comm: "Royalty-Free", rating: 4.9, tags: ["Sample King", "Stem Match", "Producers"], desc: "글로벌 비트 메이커와 사운드 디자이너들의 필수 음향 샘플 아카이브" },
+      { name: "AudioKit Synth & Foley SDK", lat: "iOS Native", qual: "CoreAudio", comm: "MIT", rating: 4.7, tags: ["Mobile Swift", "Game Audio", "Haptic Sync"], desc: "iOS 모바일 앱에서 햅틱 진동과 100% 동기화되는 실시간 효과음 생성기" },
+      { name: "Resemble AI (Fill & SFX)", lat: "API", qual: "44.1kHz", comm: "Enterprise", rating: 4.7, tags: ["Deepfake Foley", "Speech Inpaint", "Security"], desc: "음성 문맥 사이에 자연스러운 숨소리, 기침, 웃음소리 마이크로 폴리 합성" },
+      { name: "Krisp AI Background FX Filter", lat: "Realtime", qual: "HD Voice", comm: "Business", rating: 4.8, tags: ["Noise Gate", "Meeting AI", "Isolation"], desc: "키보드 타건음, 강아지 짖는 소리 등 비정형 음향 효과의 실시간 분리 및 정제" }
+    ];
+
+    document.getElementById('sfxToolsGrid').innerHTML = SFX_DATA.map((s, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-emerald-900/40 hover:border-emerald-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded-lg border border-emerald-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-amber-400">★ ${s.rating}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition">${s.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${s.desc}</p>
+        </div>
+        <div>
+          <div class="grid grid-cols-3 gap-2 py-2 border-y border-emerald-900/40 text-[11px] font-mono text-slate-300 mb-3">
+            <div><span class="text-slate-500 block text-[9px]">지연시간</span>${s.lat}</div>
+            <div><span class="text-slate-500 block text-[9px]">음질</span>${s.qual}</div>
+            <div><span class="text-slate-500 block text-[9px]">라이선스</span>${s.comm}</div>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${s.tags.map(t => `<span class="text-[10px] bg-emerald-950/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // ================= 60FPS SFX Waveform Canvas =================
+    (function initSfxWave() {
+      const canvas = document.getElementById('sfxCanvas');
+      const ctx = canvas.getContext('2d');
+      let preset = 'glass';
+      let burstEnergy = 1.0;
+      let time = 0;
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+        canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.setSfxPreset = function(p) {
+        preset = p;
+        burstEnergy = 1.2;
+        ['glass', 'footstep', 'scifi'].forEach(id => {
+          const b = document.getElementById('sfx_' + id);
+          if (b) b.className = (id === p) ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+        });
+      };
+
+      window.playSfxBurst = function() {
+        burstEnergy = 2.0;
+      };
+
+      window.seekSfx = function(val) {
+        burstEnergy = 1.0;
+      };
+
+      function render() {
+        requestAnimationFrame(render);
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        time += 0.05;
+
+        if (burstEnergy > 0.3) burstEnergy -= 0.02;
+
+        const cy = h / 2;
+
+        // Waveform Visual
+        ctx.beginPath();
+        ctx.lineWidth = 2.5;
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, '#34d399');
+        grad.addColorStop(0.5, '#10b981');
+        grad.addColorStop(1, '#06b6d4');
+        ctx.strokeStyle = grad;
+
+        for (let x = 0; x < w; x += 3) {
+          const nx = x / w;
+          let y = 0;
+          if (preset === 'glass') {
+            // High frequency sharp spikes
+            y = (Math.sin(nx * 120 + time * 8) * Math.cos(nx * 40)) * 35 * burstEnergy * (1 - nx * 0.7);
+          } else if (preset === 'footstep') {
+            // Rhythmic bass thumps
+            const pulse = Math.exp(-Math.pow((nx - 0.45), 2) * 80);
+            y = Math.sin(nx * 30 + time * 3) * 45 * pulse * burstEnergy;
+          } else {
+            // Sci-fi resonant FM sweep
+            y = Math.sin(nx * (20 + nx * 60) + time * 6) * 30 * burstEnergy;
+          }
+
+          if (x === 0) ctx.moveTo(x, cy + y);
+          else ctx.lineTo(x, cy + y);
+        }
+        ctx.stroke();
+
+        // Mirrored Ghost Reflection
+        ctx.beginPath();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.2)';
+        for (let x = 0; x < w; x += 5) {
+          const nx = x / w;
+          const y = Math.sin(nx * 60 - time * 4) * 20 * burstEnergy;
+          if (x === 0) ctx.moveTo(x, cy - y);
+          else ctx.lineTo(x, cy - y);
+        }
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

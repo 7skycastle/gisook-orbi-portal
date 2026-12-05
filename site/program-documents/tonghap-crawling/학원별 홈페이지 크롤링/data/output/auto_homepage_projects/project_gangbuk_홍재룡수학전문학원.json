@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "6d132565-9a00-4b7d-89c5-6adc7d679722",
+  "revision": 1,
+  "name": "홍재룡수학전문학원",
+  "updatedAt": "2026-10-20T10:25:21.827334Z",
+  "academy": {
+    "name": "홍재룡수학전문학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "홍재룡수학전문학원 공식 홈페이지입니다.",
+    "phone": "02-949-9216",
+    "url": "http://aokmath.co.kr",
+    "address": "서울 노원구 중계동 359-4 4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#999999",
+      "border": "#333333"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "ce0042e7-a30d-4a96-9a85-607be4365605",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "67dde175-e7d6-4bca-bc6c-ccd6690d1dd5",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "홍재룡수학전문학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-949-9216",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "43a0cbaf-a2a7-4f7e-9904-74d0a6d0adff",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "홍재룡 수학전문학원",
+            "body": "홍재룡수학전문학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "02-949-9216",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cddb4cda-0413-4196-b173-9d7463494a22",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "홍재룡수학전문학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7fc8d41a-2bb8-42d0-a4e0-ab7574afacf2",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1a3b4a5d-47ba-4816-a603-f65358cceb69",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ab7f0e63-a5a6-4301-933d-e772bc195932",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1b47536e-1277-4dac-8f05-abecdd2d50d2",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-949-9216\n위치: 서울 노원구 중계동 359-4 4층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-949-9216",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0112fc79-ceef-4754-80e3-b5c9e9e58716",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 홍재룡수학전문학원. All rights reserved.",
+            "body": "주소: 서울 노원구 중계동 359-4 4층 | 대표번호: 02-949-9216",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

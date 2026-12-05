@@ -1,0 +1,235 @@
+{
+  "url": "http://dcinstitute.co.kr/",
+  "status": "success_full",
+  "academy_info": {
+    "name": "대치학원 수내점",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 수내동 87-3 3층 302호",
+    "phone": "0507-1448-0635",
+    "brand": "대치학원"
+  },
+  "meta": {
+    "title": "대치학원 - 입시전문",
+    "description": "살아있는 교육! 그 중심에는 항상 대치학원이 있습니다.",
+    "og_image": "",
+    "keywords": []
+  },
+  "gnb_menus": [
+    "중1",
+    "입시연구소",
+    "영어",
+    "자료실",
+    "Level Test",
+    "Blogger",
+    "게시판",
+    "자유게시판",
+    "인사말",
+    "재수생",
+    "제2외국어",
+    "사회탐구",
+    "고2",
+    "학원소개",
+    "중3"
+  ],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#ec2029",
+      "border": "#333333"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "대치학원 - 입시전문",
+      "body": "상호명 : 대치학원  ㅣ  대표자 : 송은경   ㅣ  학원등록번호: 제 13772호  ㅣ  사업자등록번호 : 869-91-01857서울 강남구 삼성로 347 2층(대치동)TEL+02-2135-7135E-maildachi@dachi.co.kr\n서울 강남구 삼성로 347 2층(대치동)\nE-mail\ndachi@dachi.co.kr\nCopyright (c) Dachi Institution All rights reserved.",
+      "items": []
+    },
+    "about": {
+      "title": "",
+      "body": "– 대치학원은 배움의 가치를 소중히 합니다.– 최고보다 최선을 가르치겠습니다.\n– 대치학원은 배움의 가치를 소중히 합니다.– 최고보다 최선을 가르치겠습니다.",
+      "items": []
+    },
+    "programs": {
+      "title": "",
+      "body": "대치, 최고의 결과를 위한 맞춤형 솔루션대치학원은 새로운 배움의 패러다임을 제시합니다.학생 개인 맞춤 입시 전략을 수립하여 원하는 결과를 위한 모든 준비를 함께합니다.자료실국어View More 》자료실수학View More 》자료실영어View More 》자료실사회탐구View More 》자료실과학탐구View More 》자료실제2외국어View More 》\nView More 》\nView More 》\nView More 》\nView More 》",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "대치학원의 교육은 강사와 학생 두 명이 이루어가는 프로젝트가 아닙니다.다양한 인원이 함께 모여 분업을 통한 각자의 소임에집중할 수 있도록 최선의 결과를 위해 노력합니다.\n대치학원의 교육은 강사와 학생 두 명이 이루어가는 프로젝트가 아닙니다.\n다양한 인원이 함께 모여 분업을 통한 각자의 소임에\n집중할 수 있도록 최선의 결과를 위해 노력합니다.",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "대치, 최고의 결과를 위한 맞춤형 솔루션대치학원은 새로운 배움의 패러다임을 제시합니다.학생 개인 맞춤 입시 전략을 수립하여 원하는 결과를 위한 모든 준비를 함께합니다.자료실국어View More 》자료실수학View More 》자료실영어View More 》자료실사회탐구View More 》자료실과학탐구View More 》자료실제2외국어View More 》\nView More 》\nView More 》\nView More 》\nView More 》",
+      "class_id": "content content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "대치, 최고의 결과를 위한 맞춤형 솔루션대치학원은 새로운 배움의 패러다임을 제시합니다.학생 개인 맞춤 입시 전략을 수립하여 원하는 결과를 위한 모든 준비를 함께합니다.자료실국어View More 》자료실수학View More 》자료실영어View More 》자료실사회탐구View More 》자료실과학탐구View More 》자료실제2외국어View More 》\nView More 》\nView More 》\nView More 》\nView More 》",
+      "class_id": "rev_slider_3_1 rev_slider fullscreenbanner"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "대치, 최고의 결과를 위한맞춤형 솔루션대치학원은 새로운 배움의 패러다임을 제시합니다.학생 개인 맞춤 입시 전략을 수립하여원하는 결과를 위한 모든 준비를 함께합니다.자료실국어View More 》자료실수학View More 》자료실영어View More 》자료실사회탐구View More 》자료실과학탐구View More 》자료실제2외국어View More 》\nView More 》\nView More 》\nView More 》\nView More 》",
+      "class_id": "rev_slider_4_2 rev_slider fullscreenbanner"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "대치학원입시의 최종 성공\n대치학원입시의 최종 성공\n입시의 최종 성공",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "– 대치학원은 배움의 가치를 소중히 합니다.– 최고보다 최선을 가르치겠습니다.\n– 대치학원은 배움의 가치를 소중히 합니다.– 최고보다 최선을 가르치겠습니다.",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "최선을 다한 경험을 바탕으로삶의 다양한 문제를 해결할 수 있는 힘을 얻는 것또한 좋은 대학 진학은 당연합니다.",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "대치학원입시의 최종 성공\n대치학원입시의 최종 성공\n입시의 최종 성공",
+      "class_id": " wpb_text_column wpb_content_element vc_custom_1642655598598"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "– 대치학원은 배움의가치를 소중히 합니다.– 최고보다 최선을가르치겠습니다.\n– 대치학원은 배움의가치를 소중히 합니다.– 최고보다 최선을가르치겠습니다.",
+      "class_id": " wpb_text_column wpb_content_element vc_custom_1649983507470"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "최선을 다한 경험을 바탕으로삶의 다양한 문제를 해결할 수 있는 힘을 얻는 것또한 좋은 대학 진학은 당연합니다.",
+      "class_id": " wpb_text_column wpb_content_element vc_custom_1642655611343"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "대치학원은 차별화된 시스템으로\n대치학원은 차별화된 시스템으로\n대치학원은 차별화된 시스템으로\n학생 개개인 별 맞춤 진도를 위해 노력합니다.\n학생 개개인 별 맞춤 진도를 위해 노력합니다.",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "teachers",
+      "title": "",
+      "body": "대치학원의 교육은 강사와 학생 두 명이 이루어가는 프로젝트가 아닙니다.다양한 인원이 함께 모여 분업을 통한 각자의 소임에집중할 수 있도록 최선의 결과를 위해 노력합니다.\n대치학원의 교육은 강사와 학생 두 명이 이루어가는 프로젝트가 아닙니다.\n다양한 인원이 함께 모여 분업을 통한 각자의 소임에\n집중할 수 있도록 최선의 결과를 위해 노력합니다.",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "대치학원은 차별화된\n대치학원은 차별화된\n대치학원은 차별화된\n시스템으로학생 개개인 별맞춤\n시스템으로학생 개개인 별맞춤",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "teachers",
+      "title": "",
+      "body": "대치학원의 교육은 강사와 학생두 명이 이루어가는 프로젝트가 아닙니다.다양한 인원이 함께 모여 분업을 통한각자의 소임에 집중할 수 있도록최선의 결과를 위해 노력합니다.\n대치학원의 교육은 강사와 학생\n두 명이 이루어가는 프로젝트가 아닙니다.\n다양한 인원이 함께 모여 분업을 통한\n각자의 소임에 집중할 수 있도록",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "나의소중한 아이를 가르친다는\n나의소중한 아이를 가르친다는\n소중한 아이\n생각으로공부 고민에 대한확실한\n공부 고민에 대한",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "대치학원은 ‘교육을 넘어서 양육’의 자세로 임하고 있습니다.\n대치학원은 ‘교육을 넘어서 양육’의 자세로 임하고 있습니다.",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "“Education is our passport to the future,for tomorrow belongs to the people who prepare for it today”",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "나의소중한 아이를 가르친다는\n나의소중한 아이를 가르친다는\n소중한 아이\n생각으로공부 고민에대한\n공부 고민에",
+      "class_id": " wpb_text_column wpb_content_element vc_custom_1642655630623"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "대치학원은 ‘교육을 넘어서 양육’의자세로 임하고 있습니다.\n대치학원은 ‘교육을 넘어서 양육’의자세로 임하고 있습니다.",
+      "class_id": " wpb_text_column wpb_content_element vc_custom_1650003710250"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "“Education is our passport to the future,for tomorrow belongs to the people who prepare for it today”",
+      "class_id": " wpb_text_column wpb_content_element vc_custom_1642655642895"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "대치학원은 개인 맞춤 입시 전략을\n대치학원은 개인 맞춤 입시 전략을\n대치학원은 개인 맞춤 입시 전략을\n수립하여 학생 개인에 맞는 학습 플랜을 만듭니다.\n수립하여 학생 개인에 맞는 학습 플랜을 만듭니다.",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "teachers",
+      "title": "",
+      "body": "원장님과 강사진들은 해당 교과 과목을 전공하고, 정교사 자격을 보유하거나,석사 졸업을 하셨습니다. 가르치는 일에 선행되어야 할 것은최신 입시 동향에 맞춘 전략 수립입니다.\n원장님과 강사진들은 해당 교과 과목을 전공하고, 정교사 자격을 보유하거나,\n석사 졸업을 하셨습니다. 가르치는 일에 선행되어야 할 것은\n최신 입시 동향에 맞춘 전략 수립입니다.",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "대치학원은 개인 맞춤입시\n대치학원은 개인 맞춤입시\n대치학원은 개인 맞춤\n전략을수립하여학생개인에\n전략을수립하여학생개인에",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "teachers",
+      "title": "",
+      "body": "원장님과 강사진들은 해당 교과 과목을 전공하고,정교사 자격을 보유하거나,석사 졸업을 하셨습니다. 가르치는 일에선행되어야 할 것은 최신 입시 동향에맞춘 전략 수립입니다.\n원장님과 강사진들은 해당 교과 과목을 전공하고,\n정교사 자격을 보유하거나,\n석사 졸업을 하셨습니다. 가르치는 일에\n선행되어야 할 것은 최신 입시 동향에",
+      "class_id": " wpb_text_column wpb_content_element"
+    },
+    {
+      "classified_type": "hero",
+      "title": "",
+      "body": "상호명 : 대치학원  ㅣ  대표자 : 송은경   ㅣ  학원등록번호: 제 13772호  ㅣ  사업자등록번호 : 869-91-01857서울 강남구 삼성로 347 2층(대치동)TEL+02-2135-7135E-maildachi@dachi.co.kr\n서울 강남구 삼성로 347 2층(대치동)\nE-mail\ndachi@dachi.co.kr\nCopyright (c) Dachi Institution All rights reserved.",
+      "class_id": " bottom-text-block"
+    }
+  ]
+}

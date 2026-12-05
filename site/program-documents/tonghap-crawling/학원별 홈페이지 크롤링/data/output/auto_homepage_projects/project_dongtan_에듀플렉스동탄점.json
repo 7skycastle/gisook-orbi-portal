@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "723d4d62-cb58-45dd-a297-9fcefe43cd11",
+  "revision": 1,
+  "name": "에듀플렉스 동탄점",
+  "updatedAt": "2026-10-20T10:25:21.863857Z",
+  "academy": {
+    "name": "에듀플렉스 동탄점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "성적을 바꾸는 자기주도학습, 매니저의 1:1 코칭으로 지금 시작하세요",
+    "phone": "031-8003-2770",
+    "url": "http://eduplex.net/",
+    "address": "경기 화성시 동탄구 반송동 91-8 삼현빌딩 3층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "eece0adf-e092-463e-8003-02879948b5df",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "2fa443ac-4f34-4d0e-bcf8-339cd51b6163",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스 동탄점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-8003-2770",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "38059dc3-7a36-4737-b1f1-dc8732a8fbbd",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스",
+            "body": "성적을 바꾸는 자기주도학습, 매니저의 1:1 코칭으로 지금 시작하세요",
+            "button": "입학 상담 신청",
+            "link": "031-8003-2770",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "334f73cd-5b26-4cae-a0b1-06b1b6e2a8b3",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀플렉스 동탄점 교육 철학 및 시스템",
+            "body": "스스로 이겨낼 수 있는멘틸리티, GRIT\n문제해결력,Problem Sloving Skill\n이용할 수 있는 질문력,X-Meta Cognition\n그 문제를 해결해낼 수 있는\nProblem Sloving Skill",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3ad49f94-99e8-4ce5-a3ec-5207ad9286af",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학원의 설립・운영 및 과외교습에 관한 법률\n에듀플렉스 에듀코치 개별지도 대치학원(제9339호), 보습 주 1회 수업기준(초등 96,000원 / 중등 108,000원 / 고등 120,000원)\n※ 대치본원 기준으로 지점에 따라 약간의 차이가 있을 수 있습니다.",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a7c35135-eb61-491b-a4f1-9d552578f16f",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "60e75f2a-f98f-451c-84f0-97b5569e6ec7",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4b1f2060-cd2d-4b2e-bbdc-a2e5adc50feb",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-8003-2770\n위치: 경기 화성시 동탄구 반송동 91-8 삼현빌딩 3층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-8003-2770",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a3873402-8c11-4e4e-b86e-53b3c0f3281a",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 에듀플렉스 동탄점. All rights reserved.",
+            "body": "주소: 경기 화성시 동탄구 반송동 91-8 삼현빌딩 3층 | 대표번호: 031-8003-2770",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

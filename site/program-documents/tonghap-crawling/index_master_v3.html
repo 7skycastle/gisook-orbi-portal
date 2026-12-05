@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>통합크롤링 마스터 검증 허브 v3.0 | 진위판단 및 정리 최종본</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #0f172a; }
+    .font-serif-kr { font-family: 'Gowun Batang', serif; }
+    .chip-active { background: #2563eb; color: #ffffff; border-color: #2563eb; font-weight: 700; }
+    #toast { transition: opacity 0.25s ease, transform 0.25s ease; }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    #toast.hide { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+  <div id="toast" class="hide fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">경로가 복사되었습니다.</span>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-kr text-lg sm:text-xl font-bold text-slate-900 truncate">통합크롤링 전체 검증 & 정리 마스터 허브</h1>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">v3.0 최종 검증 완료</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">혼재 파일 11대 프로젝트 구조화 · 중복 제거 · 전수 URL/데이터 진위판단 및 보완 완료 (2026-12-03)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleBookmarkMode()" id="bm-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span>보관함 (<span id="bm-count">0</span>)</span>
+        </button>
+        <a href="전체_크롤링_진위판단_및_정리_점검보고서.md" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 flex items-center gap-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">점검 보고서</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <!-- KPI Grid -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">정리된 크롤링 프로젝트</div>
+        <div class="text-2xl font-black text-slate-900 mt-1">11개 그룹</div>
+        <div class="text-[11px] text-emerald-600 font-semibold mt-1">루트 226개 혼재 파일 구조화</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">적발·수정된 진위 오류</div>
+        <div class="text-2xl font-black text-blue-600 mt-1">47건+ 정정</div>
+        <div class="text-[11px] text-slate-500 mt-1">404·죽은영상·중복뻥튀기·가짜성공</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">중복 폴더/파일 제거</div>
+        <div class="text-2xl font-black text-indigo-600 mt-1">통합 정리</div>
+        <div class="text-[11px] text-slate-500 mt-1">운영시스템 중복제거 · 구버전 아카이빙</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">최종 신규 보완 HTML</div>
+        <div class="text-2xl font-black text-emerald-600 mt-1">11종 최종 검증·빌드</div>
+        <div class="text-[11px] text-slate-500 mt-1">기존 파일 무덮어쓰기 순차 버전 준수</div>
+      </div>
+    </section>
+
+    <!-- Chart Section -->
+    <section class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+      <div class="lg:col-span-1 space-y-2">
+        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
+          프로젝트별 진위 검증 및 보완율
+        </h2>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          모든 크롤링 JSON·Excel·HTML을 실측 API/HTTP/oEmbed/yt-dlp로 직접 점검한 뒤, 허위·오추정·중복·깨진 링크를 수정하거나 상태를 명시하여 재빌드했습니다.
+        </p>
+      </div>
+      <div class="lg:col-span-2 h-52">
+        <canvas id="auditChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="search-input" oninput="render()" type="text" placeholder="프로젝트명, 수정 내역, 파일명 검색..." class="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 focus:border-blue-500 outline-none">
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+            <button onclick="setView('card')" id="v-card" class="px-2.5 py-1.5 bg-white text-blue-600 text-xs font-bold"><i data-lucide="grid" class="w-3.5 h-3.5"></i></button>
+            <button onclick="setView('list')" id="v-list" class="px-2.5 py-1.5 text-slate-500 text-xs"><i data-lucide="list" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="cat-chips"></div>
+    </section>
+
+    <!-- Projects Container -->
+    <section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+  </main>
+
+  <script>
+    const PROJECTS = [{"id": "01_youtube", "code": "01", "title": "유튜브 실시간 트렌드 & AI 인텔리전스", "folder": "01_유튜브_일간트렌드", "html_latest": "01_유튜브_일간트렌드/youtube_daily_trends_anti_v14.html", "html_prev": "01_유튜브_일간트렌드/youtube_daily_trends_anti_v13.html", "data_file": "01_유튜브_일간트렌드/youtube_trends_data_verified.json", "category": "미디어/트렌드", "status": "fixed", "status_label": "수정·보완 완료 (중복·허수 제거)", "verified_count": "257개 고유 실존 영상", "audit_summary": "기존 v13의 가짜 96개 중복 뻥튀기(10~30개 영상을 3~10회 반복), 가짜 7d/30d 배수(*2.7, *6.5), 가짜 업로드일, 죽은 영상 5건을 전수 제거하고 yt-dlp 실측 메타데이터로 재구축했습니다.", "issues_found": 4, "issues_fixed": 4, "verify_rate": 100}, {"id": "02_github", "code": "02", "title": "2026년 11월 깃허브 트렌딩 순위", "folder": "02_깃허브_트렌딩_2026_11월", "html_latest": "02_깃허브_트렌딩_2026_11월/github_trending_ranking_anti_v9.html", "html_prev": "02_깃허브_트렌딩_2026_11월/github_trending_ranking_anti_v8.html", "data_file": "02_깃허브_트렌딩_2026_11월/github_trending_verified_v9.json", "category": "개발/오픈소스", "status": "fixed", "status_label": "수정·보완 완료 (404 7건 교정 + 1건 제외)", "verified_count": "51개 실존 GitHub 저장소 (51/51 OK)", "audit_summary": "v8의 404 오추정 URL 7건(gbrain, arcane, daily_stock_analysis, RuView, OpenBot, HermesEnabler, elephant-goldfish-model)을 실제 저장소로 교정하고, 비깃허브 허위 항목 1건(vibe-coding-map)을 제외했으며, 51개 Stars·설명을 GitHub API로 실시간 동기화했습니다.", "issues_found": 9, "issues_fixed": 9, "verify_rate": 100}, {"id": "03_ida", "code": "03", "title": "대치 IDA 2028학년도·고교학점제 블로그 아카이브", "folder": "03_IDA_2028_교육과정_블로그", "html_latest": "03_IDA_2028_교육과정_블로그/ida_2028_curriculum_dashboard_v2.html", "html_prev": "03_IDA_2028_교육과정_블로그/ida_2028_curriculum_dashboard_v1.html", "data_file": "03_IDA_2028_교육과정_블로그/ida_2028_curriculum_posts_verified.json", "category": "입시/교육", "status": "fixed", "status_label": "검증·보완 완료 (주제 분리 & 필터 보강)", "verified_count": "38편 고유 포스트 (38/38 URL 생존)", "audit_summary": "원본 53편 중 중복 15편 제거 후 남은 38편의 본문·이미지(샘플 60/60) 생존을 확인했고, 2028 대입 핵심(16편)과 2027·공통 입시 전략(22편)을 명확히 구분하고 누락됐던 카테고리 필터 버튼을 복구했습니다.", "issues_found": 2, "issues_fixed": 2, "verify_rate": 100}, {"id": "04_academies", "code": "04", "title": "2028 전국 통합사회·통합과학 학원 & 강사 라인업", "folder": "04_2028_통합사회_통합과학_학원", "html_latest": "04_2028_통합사회_통합과학_학원/integrated_social_science_v6.html", "html_prev": "04_2028_통합사회_통합과학_학원/integrated_social_science_v5.html", "data_file": "04_2028_통합사회_통합과학_학원/verified_real_academies_v6.json", "category": "입시/교육", "status": "fixed", "status_label": "수정·보완 완료 (688 URL 검증 & 템플릿 분리)", "verified_count": "772개 학원 (고유 URL 685/688 생존)", "audit_summary": "688개 고유 URL 전수 점검 결과 불능 3건 표기, 강좌명 내 웹 메뉴 노이즈('수강 후기' 등) 정제, 772개 학원에 일괄 복붙되어 있던 공통 AI 전략/관리체크리스트를 실측 크롤링 정보와 분리 표기했습니다.", "issues_found": 3, "issues_fixed": 3, "verify_rate": 99}, {"id": "05_apps", "code": "05", "title": "K-Study 글로벌 학습 앱 60종 실측 분석", "folder": "05_학습앱_쇼케이스", "html_latest": "05_학습앱_쇼케이스/kstudy_apps_showcase_v5.html", "html_prev": "05_학습앱_쇼케이스/kstudy_apps_showcase_v4.html", "data_file": "05_학습앱_쇼케이스/verified_apps_60.json", "category": "에듀테크/앱", "status": "verified", "status_label": "전수 검증 완료 (60/60 스토어 생존)", "verified_count": "60개 앱 (URL·아이콘 60/60 OK)", "audit_summary": "파일명(62)·초기초안(58, 허위 평점 포함) 혼재를 정리해 실제 Google Play 크롤링 60종(이감 2.66점 등 실측값) 기준 v5로 통일했고, 60개 URL과 아이콘 모두 100% 접속 확인했습니다.", "issues_found": 2, "issues_fixed": 2, "verify_rate": 100}, {"id": "06_quotes", "code": "06", "title": "인생·학습·동기부여 명언 빅데이터 아카이브", "folder": "06_명언_빅데이터", "html_latest": "06_명언_빅데이터/인생_학습_동기부여_명언_빅데이터_통합대시보드_anti_v4.html", "html_prev": "06_명언_빅데이터/인생_학습_동기부여_명언_빅데이터_통합대시보드_anti_v3.html", "data_file": "06_명언_빅데이터/final_authentic_quotes_v3.json", "category": "콘텐츠/명언", "status": "verified", "status_label": "전수 검증 완료 (중복·결측 0건)", "verified_count": "1,184개 명언 (중복 0건)", "audit_summary": "1,184건 전수 정규화 중복 검사 0건, 저자 누락 0건 확인. 혼합되어 있던 temp_manus_wep1 및 중간 JSON·스크립트를 _archive로 정리하고 v4 대시보드를 생성했습니다.", "issues_found": 0, "issues_fixed": 0, "verify_rate": 100}, {"id": "07_erp", "code": "07", "title": "학원 운영 시스템·ERP 29개사 & 실사용자 후기", "folder": "07_학원운영시스템_ERP", "html_latest": "07_학원운영시스템_ERP/academy_systems_dashboard_v3.html", "html_prev": "07_학원운영시스템_ERP/academy_systems_dashboard_v2.html", "data_file": "07_학원운영시스템_ERP/academy_systems_verified_29.json", "category": "에듀테크/앱", "status": "fixed", "status_label": "URL 29개사 교정 · 요금/후기 모달 완성 (v3)", "verified_count": "29개사 (28/29 200 OK · 종료 1건) + 58후기", "audit_summary": "중복 폴더(academy-system-crawler vs 운영 시스템 크롤링)를 통합하고 섞여 있던 바이브코딩 치트시트를 분리했습니다. 공식 URL 7개 불능(출결선생·출결연구소·출결버스·출결킹·학원친구·에듀차트·아이엠클래스)을 표기하고, 하드코딩된 커뮤니티 요약 9건을 실수집 웹후기 58건과 분리했습니다.", "issues_found": 3, "issues_fixed": 3, "verify_rate": 98}, {"id": "08_vibe", "code": "08", "title": "바이브 코딩 UI 필수 용어 24 치트시트", "folder": "08_바이브코딩_치트시트", "html_latest": "08_바이브코딩_치트시트/vibe_coding_cheatsheet_v5.html", "html_prev": "", "data_file": "", "category": "개발/오픈소스", "status": "verified", "status_label": "혼재 폴더에서 독립 분리 완료", "verified_count": "24개 핵심 UI 용어 치트시트", "audit_summary": "기존 '운영 시스템 크롤링' 폴더 안에 잘못 섞여 있던 v1~v5 HTML과 참고 이미지·자막 파일을 독립 폴더(08_바이브코딩_치트시트)로 분리 정리했습니다.", "issues_found": 1, "issues_fixed": 1, "verify_rate": 100}, {"id": "09_homepages", "code": "09", "title": "학원별 홈페이지 디자인 레퍼런스 & 구조 크롤링", "folder": "학원별 홈페이지 크롤링", "html_latest": "학원별 홈페이지 크롤링/academies_reference_v3.html", "html_prev": "학원별 홈페이지 크롤링/academies_reference.html", "data_file": "학원별 홈페이지 크롤링/Auto_Homapage/src/layoutReferences.json", "category": "입시/교육", "status": "fixed", "status_label": "캡처 이미지 499건 경로 수정 완료", "verified_count": "레퍼런스 1,387개(캡처 499/499 정상)", "audit_summary": "심층 크롤링 25건 중 16건이 본문 0블록인데도 'success'로 위장되어 있던 크롤러 버그를 수정하여 네이버 블로그 iframe 추적으로 21건 실추출 성공, SPA 4건은 'partial_meta_only'로 정직하게 정정했습니다.", "issues_found": 16, "issues_fixed": 16, "verify_rate": 100}, {"id": "10_motion", "code": "10", "title": "모션 그래픽 유튜브 레퍼런스 크롤링", "folder": "모션 그래픽 만들기 크롤링", "html_latest": "모션 그래픽 만들기 크롤링/motion_graphics_dashboard_v1.html", "html_prev": "", "data_file": "모션 그래픽 만들기 크롤링/collected_videos_verified.json", "category": "미디어/트렌드", "status": "fixed", "status_label": "HTML 대시보드 신규 제작 (98/98 생존)", "audit_summary": "죽은 영상 2편 제거 후 98편 실존 데이터로 썸네일·모달 재생·검색 필터를 갖춘 HTML 대시보드(v1)를 신규 구축했습니다.", "issues_found": 2, "issues_fixed": 2, "verify_rate": 100, "verified_count": "98개 실존 영상 (국내 49 · 해외 49)"}, {"id": "11_program_crawling", "code": "11", "title": "Program-Crawling 42대 아카이브 통합 허브", "folder": "Program-Crawling", "html_latest": "Program-Crawling/Program_Crawling_All42_Master_v2.html", "html_prev": "Program-Crawling/Program_Crawling_All42_Master_v1.html", "data_file": "Program-Crawling/README.md", "category": "아카이브/허브", "status": "fixed", "status_label": "42종 전수검사 완료 & 통합 뷰어 신규 구축", "verified_count": "42개 폴더 100% 점검 (v2/v3 11종 수정)", "audit_summary": "14번 가짜 더미 488종 제거(실존 72종+실제 스크린샷), 42번 444건 EBSI 이중URL 교정, 02/03/06/08/11/12/15/18/19번 깨진 링크 수정 후 42개 통합 뷰어를 구축했습니다.", "issues_found": 6, "issues_fixed": 6, "verify_rate": 100}];
+    const CATS = ['전체', '미디어/트렌드', '개발/오픈소스', '입시/교육', '에듀테크/앱', '콘텐츠/명언', '아카이브/허브'];
+    let curCat = '전체';
+    let curView = 'card';
+    let bmOnly = false;
+    let bookmarks = JSON.parse(localStorage.getItem('kstudy_master_bm_v1') || '[]');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hide'); t.classList.add('show');
+      setTimeout(() => { t.classList.remove('show'); t.classList.add('hide'); }, 2200);
+    }
+
+    function copyPath(p, e) {
+      e.preventDefault(); e.stopPropagation();
+      navigator.clipboard.writeText(p).then(() => showToast('복사 완료: ' + p));
+    }
+
+    function toggleBm(id, e) {
+      e.preventDefault(); e.stopPropagation();
+      const idx = bookmarks.indexOf(id);
+      if (idx > -1) bookmarks.splice(idx, 1); else bookmarks.push(id);
+      localStorage.setItem('kstudy_master_bm_v1', JSON.stringify(bookmarks));
+      document.getElementById('bm-count').textContent = bookmarks.length;
+      render();
+    }
+
+    function toggleBookmarkMode() {
+      bmOnly = !bmOnly;
+      document.getElementById('bm-btn').classList.toggle('bg-amber-50', bmOnly);
+      document.getElementById('bm-btn').classList.toggle('border-amber-400', bmOnly);
+      render();
+    }
+
+    function setCat(c) { curCat = c; renderChips(); render(); }
+    function setView(v) {
+      curView = v;
+      document.getElementById('v-card').className = v === 'card' ? 'px-2.5 py-1.5 bg-white text-blue-600 text-xs font-bold' : 'px-2.5 py-1.5 text-slate-500 text-xs';
+      document.getElementById('v-list').className = v === 'list' ? 'px-2.5 py-1.5 bg-white text-blue-600 text-xs font-bold' : 'px-2.5 py-1.5 text-slate-500 text-xs';
+      render();
+    }
+
+    function renderChips() {
+      document.getElementById('cat-chips').innerHTML = CATS.map(c => `
+        <button onclick="setCat('${c}')" class="px-3 py-1 rounded-lg text-xs border transition ${c === curCat ? 'chip-active' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${c}</button>
+      `).join('');
+    }
+
+    function render() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const list = PROJECTS.filter(p => {
+        if (bmOnly && !bookmarks.includes(p.id)) return false;
+        if (curCat !== '전체' && p.category !== curCat) return false;
+        if (q && !JSON.stringify(p).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('projects-grid');
+      grid.className = curView === 'card' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5' : 'space-y-3';
+
+      grid.innerHTML = list.map(p => {
+        const isBm = bookmarks.includes(p.id);
+        const badgeCls = p.status === 'fixed' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        if (curView === 'list') {
+          return `
+            <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="space-y-1 flex-1">
+                <div class="flex items-center gap-2 flex-wrap text-xs">
+                  <span class="font-black text-slate-400">#${p.code}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${p.category}</span>
+                  <span class="px-2 py-0.5 rounded border font-bold ${badgeCls}">${p.status_label}</span>
+                  <span class="text-emerald-700 font-bold">${p.verified_count}</span>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">${p.title}</h3>
+                <p class="text-xs text-slate-600">${p.audit_summary}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="copyPath('${p.html_latest}', event)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 hover:bg-slate-50">경로 복사</button>
+                <a href="${p.html_latest}" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">최신 HTML 열기 →</a>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 hover:shadow-md transition flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">#${p.code} · ${p.category}</span>
+                <button onclick="toggleBm('${p.id}', event)" class="text-slate-400 hover:text-amber-500">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isBm ? 'fill-amber-400 text-amber-500' : ''}"></i>
+                </button>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${p.title}</h3>
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <span class="px-2 py-0.5 rounded border font-bold ${badgeCls}">${p.status_label}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">${p.verified_count}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${p.audit_summary}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+              <button onclick="copyPath('${p.html_latest}', event)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i><span>경로 복사</span>
+              </button>
+              <a href="${p.html_latest}" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 flex items-center gap-1">
+                <span>최신본 열기</span><i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('bm-count').textContent = bookmarks.length;
+      renderChips();
+      render();
+      new Chart(document.getElementById('auditChart'), {
+        type: 'bar',
+        data: {
+          labels: PROJECTS.map(p => p.code + '.' + p.title.slice(0, 10)),
+          datasets: [{
+            label: '검증·신뢰도 점수 (%)',
+            data: PROJECTS.map(p => p.verify_rate),
+            backgroundColor: PROJECTS.map(p => p.status === 'fixed' ? '#3b82f6' : '#10b981'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { min: 80, max: 100 } }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "aee3e68c-a4e5-48b8-91c4-b87215fffaf4",
+  "revision": 1,
+  "name": "엠아이큐수학학원",
+  "updatedAt": "2026-10-20T10:25:21.758242Z",
+  "academy": {
+    "name": "엠아이큐수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "MATH IS QUESTION.\n상위권 도약을 위한 단계별 완전학습",
+    "phone": "042-484-9494",
+    "url": "https://litt.ly/miq9494",
+    "address": "대전 서구 둔산동 1460 3층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#ddf2e1",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "75cda82c-3421-468c-a376-c0a4ac93aee6",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "d6f0ae99-df37-43f4-b6cd-a5a75a8ac377",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "엠아이큐수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "042-484-9494",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1fcf8e0b-1817-4e46-b504-04a4314a1e1a",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "리틀리 | 수학은 질문이다. MIQmath",
+            "body": "MATH IS QUESTION.\n상위권 도약을 위한 단계별 완전학습",
+            "button": "입학 상담 신청",
+            "link": "042-484-9494",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cc8a69cf-6847-4d56-bb3d-f1b903b5a297",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "엠아이큐수학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9c096df5-bf0b-4986-894e-06955b7ce9ee",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e3cb93fb-4def-4adf-a424-62273d90172f",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4a17adf4-6e55-4129-923d-a485b8f2756f",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6d9de73a-253b-4287-a035-54c8721a5bef",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 042-484-9494\n위치: 대전 서구 둔산동 1460 3층",
+            "button": "전화 상담 연결",
+            "link": "tel:042-484-9494",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c9076f14-f1e9-4505-881f-3ae0ba09463c",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 엠아이큐수학학원. All rights reserved.",
+            "body": "주소: 대전 서구 둔산동 1460 3층 | 대표번호: 042-484-9494",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

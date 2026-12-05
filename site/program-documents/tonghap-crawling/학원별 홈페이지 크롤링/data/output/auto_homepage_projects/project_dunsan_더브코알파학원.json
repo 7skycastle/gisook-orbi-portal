@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "ec505448-1786-40da-9475-f6a859536aab",
+  "revision": 1,
+  "name": "더브코알파학원",
+  "updatedAt": "2026-10-20T10:25:21.762242Z",
+  "academy": {
+    "name": "더브코알파학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "더브코알파학원 공식 홈페이지입니다.",
+    "phone": "042-486-2004",
+    "url": "https://blog.naver.com/alpha-2004",
+    "address": "대전 서구 둔산동 1496 MB빌딩 8-9층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "72a5936e-a0dc-44dd-a18a-6630bfd8f8bd",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "b40e69e1-fb55-4805-adcd-2732f6cb5fcd",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더브코알파학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "042-486-2004",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e6b33753-a005-4022-ad7d-752c295c4ea8",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더브코알파학원 : 네이버 블로그",
+            "body": "더브코알파학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "042-486-2004",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0146d880-598d-4b81-9bea-78efc5447e30",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "더브코알파학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8b75b024-5f42-4bf0-a1e2-cdece5599645",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "62fcbf39-dc02-42a0-b0f7-aa46c32daea5",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1f8eb8c5-937a-4279-a606-bbd35c00d2cd",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7627170b-58e8-4c92-b412-712cc491d5cb",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 042-486-2004\n위치: 대전 서구 둔산동 1496 MB빌딩 8-9층",
+            "button": "전화 상담 연결",
+            "link": "tel:042-486-2004",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ec925824-3b7b-499d-a366-bc07711cff88",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 더브코알파학원. All rights reserved.",
+            "body": "주소: 대전 서구 둔산동 1496 MB빌딩 8-9층 | 대표번호: 042-486-2004",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

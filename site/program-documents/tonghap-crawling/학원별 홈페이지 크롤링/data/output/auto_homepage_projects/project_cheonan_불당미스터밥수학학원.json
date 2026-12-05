@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "5e0a0c86-359f-4146-b97a-70839a95352f",
+  "revision": 1,
+  "name": "불당미스터밥 수학학원",
+  "updatedAt": "2026-10-20T10:25:20.128875Z",
+  "academy": {
+    "name": "불당미스터밥 수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "불당미스터밥 수학학원 공식 홈페이지입니다.",
+    "phone": "041-555-7824",
+    "url": "https://blog.naver.com/2mrbobmath",
+    "address": "충남 천안시 서북구 불당동 739 엘리시온빌딩 4층 401호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "6c9b8c2f-7d05-43aa-b54f-6e24ec33d215",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "834f5b8f-a3dc-462a-a15a-af7765c18323",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "불당미스터밥 수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "041-555-7824",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5d8749fb-7eb7-4b83-8fff-780ead9cac75",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "천안 내신·약술형·수리논술｜미스터밥 : 네이버 블로그",
+            "body": "불당미스터밥 수학학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "041-555-7824",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ff9d1d78-08d8-461a-95ef-1c9c65552bcb",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "불당미스터밥 수학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "44929fe9-1a37-4989-8096-e3bd74bf8eba",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5766087e-4972-410e-9c4a-ba98865776ea",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1fa627e0-8a24-4ec9-9d93-1ff87c9024c0",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6e35a016-7833-41c3-b5ec-8f5f8f86cf55",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 041-555-7824\n위치: 충남 천안시 서북구 불당동 739 엘리시온빌딩 4층 401호",
+            "button": "전화 상담 연결",
+            "link": "tel:041-555-7824",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fe583d25-7e05-461e-89d5-79308dd8ebb0",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 불당미스터밥 수학학원. All rights reserved.",
+            "body": "주소: 충남 천안시 서북구 불당동 739 엘리시온빌딩 4층 401호 | 대표번호: 041-555-7824",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

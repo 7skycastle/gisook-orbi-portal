@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "a99092a6-e580-42bc-867c-5e8395d79651",
+  "revision": 1,
+  "name": "STC입시영어학원 분당본원",
+  "updatedAt": "2026-10-20T09:52:15.179428Z",
+  "academy": {
+    "name": "STC입시영어학원 분당본원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "분당 입시영어의 역사 구현아원장 RUTC어학원의 새로운 교육브랜드 STC EDU SUCCESS SYSTEMS TRAINING CENTER 아이들의 마음 성장, 태도 성장, 결국 입시성공을 함께 합니다. 안녕하세요 실력은 기본, 사랑은 근본 구현아입니다. 이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.  아이들에게 진짜 필요한 것은 ‘힘’ 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 […]",
+    "phone": "1566-6208",
+    "url": "https://stcenglish.co.kr/",
+    "address": "경기 성남시 분당구 수내동 28-2 양지프라임 404호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#003388",
+      "border": "#1e73be"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "81189da2-ef8d-4a9b-b854-59dae79fc896",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "af089980-265e-4b6d-968d-fefc6f16d845",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "STC입시영어학원 분당본원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "1566-6208",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a3ef5feb-3f7f-4af7-b807-7c6ae9d2e76b",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "이투스 영어 대표 강사",
+            "body": "2016~2017",
+            "button": "입학 상담 신청",
+            "link": "1566-6208",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "75892d7c-4a82-446a-bb26-4cf62074231f",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "공부엄마 구현아 · STC분당본원",
+            "body": "실력은 기본 사랑은 근본 구현아\n실력은 기본 사랑은 근본 구현아",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "분당 입시영어의 역사구현아원장",
+                "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문"
+              },
+              {
+                "title": "분당 입시영어의 역사구현아원장",
+                "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문"
+              },
+              {
+                "title": "분당 입시영어의 역사구현아원장",
+                "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문"
+              },
+              {
+                "title": "분당 입시영어의 역사구현아원장",
+                "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "84d07286-f98f-40f5-a7fc-809cb8c2e9ed",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "아이들의 마음 성장, 태도 성장, 결국 입시성공을 함께 합니다.",
+            "body": "구현아 원장소개\n학년별 전문관 안내메뉴 토글고3 수능 입시관고등영어 내신관프리미엄 중등관\n고3 수능 입시관\n고등영어 내신관\n프리미엄 중등관",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "아이들의 마음 성장, 태도 성장, 결국 입시성공을 함께 합니다.",
+                "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU"
+              },
+              {
+                "title": "중독에서 벗어나게 만드는 과정",
+                "body": "중독에서 벗어나게 만드는 과정\n입시영어 전문\n2005~2021\n오프라인 수강생 2만명 지도경력\n2016~2017"
+              },
+              {
+                "title": "2005년 RUTC 입시영어학원 개원",
+                "body": "2005~2021\n오프라인 수강생 2만명 지도경력"
+              },
+              {
+                "title": "2005년 RUTC 입시영어학원 개원",
+                "body": "오프라인 수강생 2만명 지도경력"
+              },
+              {
+                "title": "구현아 입시연구소",
+                "body": "2005~현재\n입시영어 저서 14권"
+              },
+              {
+                "title": "구현아 입시연구소",
+                "body": "입시영어 저서 14권"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cc80db02-3863-40dd-8022-e2cfb985238a",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cee5de43-8d8b-4b08-bc8e-16587230f089",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2fa2460a-0028-4ddb-9b8f-da5c47b2ca48",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 1566-6208\n위치: 경기 성남시 분당구 수내동 28-2 양지프라임 404호",
+            "button": "전화 상담 연결",
+            "link": "tel:1566-6208",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "929b177d-ecf2-4772-800e-117cc1b2371c",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 STC입시영어학원 분당본원. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 수내동 28-2 양지프라임 404호 | 대표번호: 1566-6208",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바이브 코딩 UI 필수 용어 24 라이브 치트시트 | 코드깎는노인</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Lucide 아이콘 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'sans-serif'],
+          },
+          colors: {
+            darkBg: '#090d16',
+            panelBg: '#0e1526',
+            cardBg: '#131b2e',
+            cardBorder: '#1e293b',
+            accentOrange: '#f59e0b',
+            accentCyan: '#06b6d4',
+            accentPurple: '#8b5cf6',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 스크롤바 커스텀 */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* =================================================== */
+    /* 11분 9초 영상과 동일한 24개 라이브 루프 애니메이션 CSS */
+    /* =================================================== */
+
+    /* 1. Hero Section: 커서가 버튼 위로 이동하여 클릭 */
+    @keyframes heroCursorMove {
+      0%, 15% { transform: translate(38px, 20px); opacity: 0; }
+      25% { opacity: 1; transform: translate(38px, 20px); }
+      55%, 70% { transform: translate(12px, 2px); opacity: 1; }
+      75% { transform: translate(12px, 2px) scale(0.85); opacity: 1; }
+      85%, 100% { transform: translate(12px, 2px); opacity: 0; }
+    }
+    @keyframes heroBtnClick {
+      0%, 70% { transform: scale(1); filter: brightness(1); }
+      75% { transform: scale(0.92); filter: brightness(1.3); }
+      85%, 100% { transform: scale(1); filter: brightness(1); }
+    }
+    .anim-hero-cursor { animation: heroCursorMove 3.6s infinite ease-in-out; }
+    .anim-hero-btn { animation: heroBtnClick 3.6s infinite ease-in-out; }
+
+    /* 2. Responsive Layout: 너비가 줄어들며 3열 -> 2열 -> 1열 자동 반응 */
+    @keyframes respContainerWidth {
+      0%, 15% { width: 100%; }
+      35%, 55% { width: 62%; }
+      70%, 85% { width: 34%; }
+      100% { width: 100%; }
+    }
+    .anim-resp-box { animation: respContainerWidth 6s infinite ease-in-out; }
+
+    /* 3. Card Layout: 카드 3장이 순차적으로 떠오르고 그림자 */
+    @keyframes cardWave {
+      0%, 100% { transform: translateY(0); border-color: rgba(51, 65, 85, 0.6); }
+      50% { transform: translateY(-5px); border-color: #818cf8; box-shadow: 0 6px 14px -2px rgba(99, 102, 241, 0.35); }
+    }
+    .anim-card-1 { animation: cardWave 3s infinite ease-in-out 0s; }
+    .anim-card-2 { animation: cardWave 3s infinite ease-in-out 0.4s; }
+    .anim-card-3 { animation: cardWave 3s infinite ease-in-out 0.8s; }
+
+    /* 4. Bento Grid: 꺾은선 차트 파동 및 바 차트 리듬 */
+    @keyframes chartPulse {
+      0%, 100% { height: 35%; }
+      50% { height: 85%; }
+    }
+    .anim-bento-bar1 { animation: chartPulse 2.4s infinite ease-in-out 0s; }
+    .anim-bento-bar2 { animation: chartPulse 2.4s infinite ease-in-out 0.3s; }
+    .anim-bento-bar3 { animation: chartPulse 2.4s infinite ease-in-out 0.6s; }
+
+    /* 5. Sidebar Layout: 사이드바 메뉴 전환에 따라 메인 차트 솟구침 */
+    @keyframes sidebarActiveMove {
+      0%, 30% { transform: translateY(0); }
+      35%, 65% { transform: translateY(14px); }
+      70%, 100% { transform: translateY(28px); }
+    }
+    @keyframes barChartGrow {
+      0%, 30% { height: 40%; }
+      35%, 65% { height: 85%; }
+      70%, 100% { height: 60%; }
+    }
+    .anim-sidebar-indicator { animation: sidebarActiveMove 5s infinite ease-in-out; }
+    .anim-sidebar-bar { animation: barChartGrow 5s infinite ease-in-out; }
+
+    /* 6. Sticky Header: 배경 콘텐츠는 스크롤되는데 상단 헤더는 고정 */
+    @keyframes scrollContent {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-38px); }
+    }
+    .anim-sticky-scroll { animation: scrollContent 3.2s infinite linear; }
+
+    /* 7. Split Layout: 우측 카드 펄스 및 좌우 50대50 시각적 대비 */
+    @keyframes splitPulse {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.03); filter: brightness(1.2); }
+    }
+    .anim-split-right { animation: splitPulse 3s infinite ease-in-out; }
+
+    /* 8. Tabs: 상단 탭 1, 2, 3 자동 순환 선택 및 본문 교체 */
+    @keyframes tabCycle {
+      0%, 30% { opacity: 1; }
+      33%, 97% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes tabCycle2 {
+      0%, 30% { opacity: 0; }
+      33%, 63% { opacity: 1; }
+      66%, 100% { opacity: 0; }
+    }
+    @keyframes tabCycle3 {
+      0%, 63% { opacity: 0; }
+      66%, 96% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .anim-tab-panel1 { animation: tabCycle 5s infinite; }
+    .anim-tab-panel2 { animation: tabCycle2 5s infinite; }
+    .anim-tab-panel3 { animation: tabCycle3 5s infinite; }
+
+    /* 9. Accordion: 2번째 아코디언 행이 펼쳐졌다 접힘 */
+    @keyframes accExpand {
+      0%, 20% { height: 0px; opacity: 0; }
+      35%, 75% { height: 26px; opacity: 1; }
+      90%, 100% { height: 0px; opacity: 0; }
+    }
+    @keyframes accArrow {
+      0%, 20% { transform: rotate(0deg); }
+      35%, 75% { transform: rotate(180deg); }
+      90%, 100% { transform: rotate(0deg); }
+    }
+    .anim-acc-body { animation: accExpand 4.5s infinite ease-in-out; }
+    .anim-acc-arrow { animation: accArrow 4.5s infinite ease-in-out; }
+
+    /* 10. Modal / Dialog: 배경 어두워지며 모달 팝업 등장 후 퇴장 */
+    @keyframes modalBackdrop {
+      0%, 15% { opacity: 0; pointer-events: none; }
+      25%, 80% { opacity: 1; }
+      90%, 100% { opacity: 0; }
+    }
+    @keyframes modalPop {
+      0%, 15% { transform: scale(0.75); opacity: 0; }
+      25%, 80% { transform: scale(1); opacity: 1; }
+      90%, 100% { transform: scale(0.85); opacity: 0; }
+    }
+    .anim-modal-bg { animation: modalBackdrop 4s infinite ease-in-out; }
+    .anim-modal-box { animation: modalPop 4s infinite cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    /* 11. Drawer: 오른쪽에서 흰색 패널이 슥 나왔다가 들어감 */
+    @keyframes drawerSlide {
+      0%, 20% { transform: translateX(100%); }
+      35%, 75% { transform: translateX(0); }
+      90%, 100% { transform: translateX(100%); }
+    }
+    .anim-drawer-panel { animation: drawerSlide 4.2s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* 12. Dropdown: 드롭다운 메뉴가 아래로 펼쳐지고 닫힘 */
+    @keyframes dropMenuOpen {
+      0%, 20% { opacity: 0; transform: translateY(-6px) scaleY(0.6); }
+      30%, 75% { opacity: 1; transform: translateY(0) scaleY(1); }
+      85%, 100% { opacity: 0; transform: translateY(-6px) scaleY(0.6); }
+    }
+    .anim-dropdown-list { animation: dropMenuOpen 3.8s infinite ease-in-out; transform-origin: top; }
+
+    /* 13. Tooltip: 마우스 커서가 다가가면 말풍선 툴팁 팝업 */
+    @keyframes tooltipPop {
+      0%, 25% { opacity: 0; transform: translateY(4px) scale(0.85); }
+      35%, 80% { opacity: 1; transform: translateY(0) scale(1); }
+      90%, 100% { opacity: 0; transform: translateY(4px) scale(0.85); }
+    }
+    .anim-tooltip-box { animation: tooltipPop 3.5s infinite ease-in-out; }
+
+    /* 14. Toast / Snackbar: 하단에서 캡슐 알림이 쑥 올라왔다가 내려감 */
+    @keyframes toastSlideUp {
+      0%, 15% { transform: translateY(35px); opacity: 0; }
+      28%, 78% { transform: translateY(0); opacity: 1; }
+      90%, 100% { transform: translateY(35px); opacity: 0; }
+    }
+    .anim-toast-capsule { animation: toastSlideUp 3.8s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* 15. Carousel: 카드 덱이 좌우로 슥 슥 무한 슬라이드 */
+    @keyframes carouselSlideDeck {
+      0%, 25% { transform: translateX(0); }
+      33%, 58% { transform: translateX(-48px); }
+      66%, 91% { transform: translateX(48px); }
+      100% { transform: translateX(0); }
+    }
+    .anim-carousel-track { animation: carouselSlideDeck 6s infinite ease-in-out; }
+
+    /* 16. Skeleton Loading: 윤곽 위로 쉬머 빛이 계속 통과 */
+    @keyframes shimmerMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .anim-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      animation: shimmerMove 1.8s infinite;
+    }
+
+    /* 17. Hover Effect: 가상 커서가 카드 위로 올라가면 카드가 쑥 커짐 */
+    @keyframes hoverCursorTravel {
+      0%, 10% { transform: translate(15px, 25px); }
+      30%, 55% { transform: translate(-20px, -5px); }
+      70%, 95% { transform: translate(30px, -5px); }
+      100% { transform: translate(15px, 25px); }
+    }
+    @keyframes hoverCard1 {
+      0%, 25% { transform: scale(1) translateY(0); filter: brightness(1); }
+      30%, 55% { transform: scale(1.08) translateY(-4px); filter: brightness(1.25); box-shadow: 0 10px 18px -3px rgba(139, 92, 246, 0.4); }
+      65%, 100% { transform: scale(1) translateY(0); filter: brightness(1); }
+    }
+    @keyframes hoverCard2 {
+      0%, 65% { transform: scale(1) translateY(0); filter: brightness(1); }
+      70%, 95% { transform: scale(1.08) translateY(-4px); filter: brightness(1.25); box-shadow: 0 10px 18px -3px rgba(16, 185, 129, 0.4); }
+      100% { transform: scale(1) translateY(0); filter: brightness(1); }
+    }
+    .anim-hover-cursor { animation: hoverCursorTravel 4.5s infinite ease-in-out; }
+    .anim-hover-target1 { animation: hoverCard1 4.5s infinite ease-in-out; }
+    .anim-hover-target2 { animation: hoverCard2 4.5s infinite ease-in-out; }
+
+    /* 18. Scroll Reveal: 아래에서 요소들이 시간차로 스르륵 등장 */
+    @keyframes revealItem {
+      0%, 20% { opacity: 0; transform: translateY(12px); }
+      35%, 85% { opacity: 1; transform: translateY(0); }
+      95%, 100% { opacity: 0; transform: translateY(12px); }
+    }
+    .anim-reveal-1 { animation: revealItem 3.6s infinite ease-out 0s; }
+    .anim-reveal-2 { animation: revealItem 3.6s infinite ease-out 0.25s; }
+    .anim-reveal-3 { animation: revealItem 3.6s infinite ease-out 0.5s; }
+
+    /* 19. Stagger Animation: 4개 블록이 0.15초 간격으로 통통 튐 */
+    @keyframes staggerBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-7px) scale(1.1); filter: brightness(1.3); }
+    }
+    .anim-stagger-1 { animation: staggerBounce 2.2s infinite ease-in-out 0s; }
+    .anim-stagger-2 { animation: staggerBounce 2.2s infinite ease-in-out 0.18s; }
+    .anim-stagger-3 { animation: staggerBounce 2.2s infinite ease-in-out 0.36s; }
+    .anim-stagger-4 { animation: staggerBounce 2.2s infinite ease-in-out 0.54s; }
+
+    /* 20. Smooth Transition: 스위치가 켜지고 꺼지며 베지어 곡선 위의 점 이동 */
+    @keyframes toggleSlide {
+      0%, 40% { transform: translateX(0); background-color: #475569; }
+      50%, 90% { transform: translateX(20px); background-color: #6366f1; }
+      100% { transform: translateX(0); background-color: #475569; }
+    }
+    @keyframes bezierDotMove {
+      0%, 40% { transform: translate(0, 0); }
+      50%, 90% { transform: translate(55px, -18px); }
+      100% { transform: translate(0, 0); }
+    }
+    .anim-toggle-knob { animation: toggleSlide 4s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+    .anim-bezier-dot { animation: bezierDotMove 4s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+
+    /* 21. Glassmorphism: 반투명 유리 뒤에서 오색 빛 구슬이 공전 */
+    @keyframes glassOrb1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, 14px) scale(1.2); }
+    }
+    @keyframes glassOrb2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-28px, -12px) scale(0.9); }
+    }
+    .anim-glass-orb1 { animation: glassOrb1 5s infinite ease-in-out; }
+    .anim-glass-orb2 { animation: glassOrb2 5s infinite ease-in-out; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* 22. Parallax Scrolling: 달(배경)은 느리게, 산(전경)은 빠르게 이동 */
+    @keyframes parallaxMoon {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-10px); }
+    }
+    @keyframes parallaxMountain {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(20px); }
+    }
+    .anim-parallax-moon { animation: parallaxMoon 5s infinite ease-in-out; }
+    .anim-parallax-mountain { animation: parallaxMountain 5s infinite ease-in-out; }
+
+    /* 23. Scroll Snap: 섹션 카드가 이동하다가 자석처럼 착! 스냅 */
+    @keyframes snapJump {
+      0%, 35% { transform: translateY(0); }
+      48% { transform: translateY(-24px); }
+      52%, 85% { transform: translateY(-28px); }
+      95%, 100% { transform: translateY(0); }
+    }
+    .anim-snap-track { animation: snapJump 4.2s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+
+    /* 24. Micro-interaction: 하트 콩콩 바운스 & 체크 전환 */
+    @keyframes microHeartBeat {
+      0%, 100% { transform: scale(1); color: #94a3b8; }
+      15% { transform: scale(1.35); color: #ec4899; }
+      30% { transform: scale(0.92); color: #ec4899; }
+      45% { transform: scale(1.15); color: #ec4899; }
+      60%, 85% { transform: scale(1); color: #ec4899; fill: #ec4899; }
+    }
+    .anim-heart-beat { animation: microHeartBeat 2.8s infinite ease-in-out; }
+
+    /* 강조 하이라이트 펄스 (용어 선택 시) */
+    .card-highlight {
+      outline: 2px solid #f59e0b !important;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.45) !important;
+      transform: translateY(-4px) scale(1.02);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-[#090d16] text-slate-100 min-h-screen font-sans antialiased pb-24 selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ============================================== -->
+  <!-- 1. 고정 네비게이션 헤더 & 상단 용어 빠른 탐색기 -->
+  <!-- ============================================== -->
+  <header class="sticky top-0 z-50 bg-[#090d16]/90 backdrop-blur-md border-b border-slate-800/90 transition-all">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-3">
+        
+        <!-- 로고 및 타이틀 -->
+        <div class="flex items-center justify-between w-full lg:w-auto">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-indigo-600 flex items-center justify-center font-black text-sm shadow-lg shadow-amber-500/20 text-slate-950">
+              V24
+            </div>
+            <div>
+              <h1 class="text-base font-bold tracking-tight text-white flex items-center gap-2">
+                바이브 코딩 UI 필수 용어 24 <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-mono font-bold border border-amber-500/30">CHEAT SHEET</span>
+              </h1>
+              <p class="text-[11px] text-slate-400">11분 9초 영상 속 24가지 카드 라이브 애니메이션 100% 동일 재현</p>
+            </div>
+          </div>
+          <a href="https://youtu.be/mlhKEy-2bgI" target="_blank" rel="noopener noreferrer" class="lg:hidden text-xs flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-red-600/20 text-red-400 border border-red-500/30 hover:bg-red-600/30 transition">
+            <i data-lucide="youtube" class="w-3.5 h-3.5"></i> 원본
+          </a>
+        </div>
+
+        <!-- 24가지 용어 드롭다운 & 상세 검색창 -->
+        <div class="flex items-center gap-2 w-full lg:w-auto justify-end">
+          
+          <!-- 상단 드롭다운 형태 용어 셀렉터 -->
+          <div class="relative w-full sm:w-64">
+            <select 
+              id="termSelectDropdown" 
+              onchange="onSelectTermFromDropdown(this.value)" 
+              class="w-full bg-slate-900 border border-amber-500/50 rounded-lg px-3 py-1.5 text-xs text-amber-300 font-semibold focus:outline-none focus:ring-1 focus:ring-amber-400 cursor-pointer shadow-sm">
+              <option value="">⚡ 24가지 용어 상세 설명 선택...</option>
+              <optgroup label="1부: 레이아웃 (7가지)">
+                <option value="1">1. Hero Section (히어로 섹션)</option>
+                <option value="2">2. Responsive Layout (반응형 레이아웃)</option>
+                <option value="3">3. Card Layout (카드 레이아웃)</option>
+                <option value="4">4. Bento Grid (벤토 그리드)</option>
+                <option value="5">5. Sidebar Layout (사이드바 레이아웃)</option>
+                <option value="6">6. Sticky Header (스티키 헤더)</option>
+                <option value="7">7. Split Layout (스플릿 레이아웃)</option>
+              </optgroup>
+              <optgroup label="2부: UI 컴포넌트 (9가지)">
+                <option value="8">8. Tabs (탭)</option>
+                <option value="9">9. Accordion (아코디언)</option>
+                <option value="10">10. Modal / Dialog (모달/다이얼로그)</option>
+                <option value="11">11. Drawer (드로어)</option>
+                <option value="12">12. Dropdown (드롭다운)</option>
+                <option value="13">13. Tooltip (툴팁)</option>
+                <option value="14">14. Toast / Snackbar (토스트/스낵바)</option>
+                <option value="15">15. Carousel (캐러셀)</option>
+                <option value="16">16. Skeleton Loading (스켈레톤 로딩)</option>
+              </optgroup>
+              <optgroup label="3부: 효과 & 인터랙션 (8가지)">
+                <option value="17">17. Hover Effect (호버 이펙트)</option>
+                <option value="18">18. Scroll Reveal (스크롤 리빌)</option>
+                <option value="19">19. Stagger Animation (스태거 애니메이션)</option>
+                <option value="20">20. Smooth Transition (스무스 트랜지션)</option>
+                <option value="21">21. Glassmorphism (글래스모피즘)</option>
+                <option value="22">22. Parallax Scrolling (패럴렉스 스크롤링)</option>
+                <option value="23">23. Scroll Snap (스크롤 스냅)</option>
+                <option value="24">24. Micro-interaction (마이크로 인터랙션)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- 실시간 검색창 -->
+          <div class="relative hidden sm:block w-48">
+            <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input 
+              type="text" 
+              id="searchInput" 
+              oninput="handleSearch(this.value)" 
+              placeholder="빠른 검색..." 
+              class="w-full bg-slate-900/90 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500 transition"
+            />
+          </div>
+
+          <a href="https://youtu.be/mlhKEy-2bgI" target="_blank" rel="noopener noreferrer" class="hidden lg:flex text-xs items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/20 text-red-400 border border-red-500/30 hover:bg-red-600/30 transition shrink-0">
+            <i data-lucide="youtube" class="w-3.5 h-3.5"></i> 원본 영상
+          </a>
+        </div>
+
+      </div>
+
+      <!-- 상단 24가지 용어 퀵 탭 바 (가로 스크롤 가능) -->
+      <div class="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] pb-1">
+        <span class="text-slate-400 shrink-0 font-bold mr-1 flex items-center gap-1">
+          <i data-lucide="list" class="w-3 h-3 text-amber-400"></i> 빠른 탭:
+        </span>
+        <div id="quickTabList" class="flex items-center gap-1.5 shrink-0">
+          <!-- JS로 24개 탭 동적 생성 -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================== -->
+  <!-- 2. 선택된 용어 전용 [상세 설명 브리핑 카드] (열림/닫힘) -->
+  <!-- ============================================== -->
+  <section id="detailBriefingSection" class="max-w-7xl mx-auto px-4 lg:px-8 mt-4 transition-all duration-300">
+    <div id="detailCardInner" class="rounded-2xl bg-gradient-to-r from-slate-900 via-[#10182b] to-slate-900 border border-amber-500/40 p-5 md:p-6 shadow-2xl relative overflow-hidden">
+      <!-- 닫기 버튼 -->
+      <button onclick="closeDetailCard()" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="flex items-center gap-2">
+            <span id="detailBadgeCat" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              레이아웃
+            </span>
+            <span id="detailTimestamp" class="text-[11px] font-mono text-slate-400 flex items-center gap-1">
+              <i data-lucide="clock" class="w-3 h-3 text-red-400"></i> 영상 1:23
+            </span>
+            <a id="detailVideoLink" href="https://youtu.be/mlhKEy-2bgI?t=83" target="_blank" class="text-[10px] text-red-400 hover:underline flex items-center gap-0.5">
+              [해당 구간 재생 <i data-lucide="external-link" class="w-2.5 h-2.5"></i>]
+            </a>
+          </div>
+          <h2 class="text-xl md:text-2xl font-black text-white flex items-center gap-2">
+            <span id="detailTitleKo">히어로 섹션</span>
+            <span id="detailTitleEn" class="text-sm font-semibold text-amber-400 font-mono">(Hero Section)</span>
+          </h2>
+          <p id="detailSummary" class="text-xs md:text-sm text-cyan-300 font-medium">
+            첫 화면의 대표 영역 — 방문자에게 제품/서비스의 첫인상을 각인시키는 공간
+          </p>
+          <p id="detailDescription" class="text-xs text-slate-300 leading-relaxed pt-1">
+            웹사이트에 들어가자마자 보이는 메인 소개 구역입니다. 간결하고 강한 헤드라인, 보조 설명, CTA(무료 시작하기) 버튼, 그리고 제품 프리뷰 이미지가 한 세트로 구성됩니다.
+          </p>
+        </div>
+
+        <!-- 프롬프트 복사 박스 -->
+        <div class="w-full lg:w-96 shrink-0 bg-slate-950/90 border border-slate-700/80 rounded-xl p-3.5 space-y-2 shadow-inner">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-amber-400 flex items-center gap-1">
+              <i data-lucide="sparkles" class="w-3 h-3"></i> AI 실전 추천 프롬프트
+            </span>
+            <button onclick="copyCurrentDetailPrompt()" class="px-2 py-1 text-[10px] font-bold rounded bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-1">
+              <i data-lucide="copy" class="w-2.5 h-2.5"></i> 복사하기
+            </button>
+          </div>
+          <p id="detailPromptText" class="text-[11px] font-mono text-slate-300 leading-relaxed bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+            "첫 화면에 짧고 강한 제목과 설명, CTA 버튼, 제품 이미지를 넣은 히어로 섹션을 만들어 줘."
+          </p>
+          <div class="text-[10px] text-slate-400 flex items-center justify-between">
+            <span>💡 황금 공식: 용어 + 동작 + 조건</span>
+            <button onclick="scrollToCurrentCard()" class="text-amber-400 hover:underline">
+              치트시트 카드로 이동 ↓
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- 3. 메인 치트시트: 24가지 라이브 애니메이션 보드 -->
+  <!-- ============================================== -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 mt-6">
+
+    <!-- 상단 카테고리 필터 버튼 -->
+    <div class="flex items-center justify-between mb-5 flex-wrap gap-2">
+      <div class="flex items-center gap-1.5 text-xs">
+        <button onclick="filterCategory('all')" id="tab-all" class="cat-filter-btn px-3 py-1.5 rounded-lg font-bold transition bg-amber-500 text-slate-950 shadow-sm">
+          전체 24개 라이브 카드
+        </button>
+        <button onclick="filterCategory('layout')" id="tab-layout" class="cat-filter-btn px-3 py-1.5 rounded-lg font-medium transition bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700/60">
+          레이아웃 (7)
+        </button>
+        <button onclick="filterCategory('component')" id="tab-component" class="cat-filter-btn px-3 py-1.5 rounded-lg font-medium transition bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700/60">
+          컴포넌트 (9)
+        </button>
+        <button onclick="filterCategory('effect')" id="tab-effect" class="cat-filter-btn px-3 py-1.5 rounded-lg font-medium transition bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700/60">
+          효과 & 인터랙션 (8)
+        </button>
+      </div>
+      <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>모든 카드가 영상과 동일하게 실시간으로 작동 중입니다.</span>
+      </div>
+    </div>
+
+    <!-- 3열 치트시트 그리드 (11분 9초 영상 속 레이아웃 100% 동일) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <!-- ========================================== -->
+      <!-- 1열: 레이아웃 7가지 (LAYOUT) -->
+      <!-- ========================================== -->
+      <div id="col-layout" class="space-y-4">
+        <!-- 열 헤더 -->
+        <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <h3 class="text-base font-bold text-white tracking-wide">레이아웃</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-bold">7</span>
+          </div>
+          <span class="text-xs font-mono text-slate-500 uppercase tracking-widest">LAYOUT</span>
+        </div>
+
+        <!-- 1. Hero Section -->
+        <div id="card-term-1" onclick="showTermDetail(1)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-amber-500/60 rounded-xl p-3.5 transition-all duration-200 group relative" data-category="layout" data-keywords="히어로 섹션 hero section 메인 대표 첫화면 cta 버튼">
+          <!-- 라이브 모션 그래픽 창 -->
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2.5 mb-2.5 border border-slate-800/90 flex flex-col justify-between overflow-hidden relative">
+            <div class="space-y-1.5">
+              <div class="w-7/12 h-2.5 rounded bg-slate-600"></div>
+              <div class="w-9/12 h-1.5 rounded bg-slate-700"></div>
+            </div>
+            <!-- 가상 마우스 커서와 클릭되는 CTA 버튼 -->
+            <div class="flex items-center gap-2 relative">
+              <div class="anim-hero-btn px-2.5 py-1 rounded bg-indigo-600 text-[10px] font-bold text-white shadow-md flex items-center gap-1">
+                무료 시작하기
+              </div>
+              <!-- 마우스 커서 아이콘 애니메이션 -->
+              <div class="anim-hero-cursor absolute left-8 top-1 z-20 pointer-events-none">
+                <i data-lucide="mouse-pointer-2" class="w-4 h-4 text-white drop-shadow-md fill-white"></i>
+              </div>
+            </div>
+            <!-- 우측 제품 프리뷰 카드 3개 -->
+            <div class="absolute right-2.5 top-2.5 w-20 h-16 rounded bg-slate-800/70 border border-slate-700/60 p-1 flex flex-col justify-around">
+              <div class="w-full h-1.5 rounded bg-cyan-400/80"></div>
+              <div class="w-full h-1.5 rounded bg-amber-400/80"></div>
+              <div class="w-full h-1.5 rounded bg-pink-400/80"></div>
+            </div>
+          </div>
+          <!-- 텍스트 설명 -->
+          <div>
+            <h4 class="font-bold text-amber-400 text-sm group-hover:text-amber-300 flex items-center justify-between">
+              <span>Hero Section</span>
+              <span class="text-[10px] font-mono text-slate-500">1:23</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">첫 화면의 대표 영역</p>
+          </div>
+        </div>
+
+        <!-- 2. Responsive Layout -->
+        <div id="card-term-2" onclick="showTermDetail(2)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-amber-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="layout" data-keywords="반응형 레이아웃 responsive layout 모바일 태블릿 데스크톱 열수">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex items-center justify-center overflow-hidden">
+            <!-- 가변 너비 박스: 너비가 줄었다 늘었다 하며 내부 아이템이 3열 -> 2열 -> 1열로 줄바꿈 -->
+            <div class="anim-resp-box border-r-2 border-amber-400 pr-1 flex flex-wrap gap-1 items-center justify-start h-full py-1">
+              <div class="w-8 h-14 rounded bg-slate-800 border border-slate-700 p-1 flex flex-col justify-between items-center text-[7px] text-slate-400">
+                <div class="w-3 h-3 rounded-full bg-cyan-400"></div>
+                <span>1</span>
+              </div>
+              <div class="w-8 h-14 rounded bg-slate-800 border border-slate-700 p-1 flex flex-col justify-between items-center text-[7px] text-slate-400">
+                <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                <span>2</span>
+              </div>
+              <div class="w-8 h-14 rounded bg-slate-800 border border-slate-700 p-1 flex flex-col justify-between items-center text-[7px] text-slate-400">
+                <div class="w-3 h-3 rounded-full bg-pink-400"></div>
+                <span>3</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-400 text-sm group-hover:text-amber-300 flex items-center justify-between">
+              <span>Responsive Layout</span>
+              <span class="text-[10px] font-mono text-slate-500">1:53</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">화면 폭에 맞춘 배치</p>
+          </div>
+        </div>
+
+        <!-- 3. Card Layout -->
+        <div id="card-term-3" onclick="showTermDetail(3)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-amber-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="layout" data-keywords="카드 레이아웃 card layout 정보 카드로 나누기">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 grid grid-cols-3 gap-1.5 items-center">
+            <!-- 3장의 카드가 차례대로 솟구침 -->
+            <div class="anim-card-1 h-20 rounded bg-slate-800 p-1.5 flex flex-col justify-between border border-slate-700/60">
+              <div class="w-4 h-4 rounded bg-cyan-400/80"></div>
+              <div class="w-full h-1 bg-slate-600 rounded"></div>
+              <div class="w-2/3 h-1 bg-slate-700 rounded"></div>
+            </div>
+            <div class="anim-card-2 h-20 rounded bg-slate-800 p-1.5 flex flex-col justify-between border border-slate-700/60">
+              <div class="w-4 h-4 rounded bg-amber-400/80"></div>
+              <div class="w-full h-1 bg-slate-600 rounded"></div>
+              <div class="w-2/3 h-1 bg-slate-700 rounded"></div>
+            </div>
+            <div class="anim-card-3 h-20 rounded bg-slate-800 p-1.5 flex flex-col justify-between border border-slate-700/60">
+              <div class="w-4 h-4 rounded bg-pink-400/80"></div>
+              <div class="w-full h-1 bg-slate-600 rounded"></div>
+              <div class="w-2/3 h-1 bg-slate-700 rounded"></div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-400 text-sm group-hover:text-amber-300 flex items-center justify-between">
+              <span>Card Layout</span>
+              <span class="text-[10px] font-mono text-slate-500">2:14</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">정보를 카드로 나누기</p>
+          </div>
+        </div>
+
+        <!-- 4. Bento Grid -->
+        <div id="card-term-4" onclick="showTermDetail(4)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-amber-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="layout" data-keywords="벤토 그리드 bento grid 크기 다른 카드 격자 애플 도시락">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 grid grid-cols-3 grid-rows-2 gap-1.5 overflow-hidden">
+            <!-- 큰 타일: 꺾은선 그래프가 율동 -->
+            <div class="col-span-2 row-span-2 rounded bg-slate-800/90 border border-indigo-500/40 p-2 flex flex-col justify-between">
+              <div class="flex justify-between items-center">
+                <span class="text-[9px] font-bold text-indigo-300">트렌드 분석</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              </div>
+              <svg class="w-full h-10 overflow-visible" viewBox="0 0 100 40">
+                <path d="M0,35 Q25,5 50,25 T100,10" fill="none" stroke="#818cf8" stroke-width="2.5" />
+                <circle cx="50" cy="25" r="3" fill="#38bdf8" />
+                <circle cx="100" cy="10" r="3" fill="#f43f5e" />
+              </svg>
+            </div>
+            <!-- 작은 타일 1: 바 차트 펄스 -->
+            <div class="col-span-1 row-span-1 rounded bg-slate-800/60 border border-slate-700 p-1 flex items-end justify-around">
+              <div class="anim-bento-bar1 w-1.5 bg-amber-400 rounded-t"></div>
+              <div class="anim-bento-bar2 w-1.5 bg-cyan-400 rounded-t"></div>
+              <div class="anim-bento-bar3 w-1.5 bg-pink-400 rounded-t"></div>
+            </div>
+            <!-- 작은 타일 2 -->
+            <div class="col-span-1 row-span-1 rounded bg-slate-800/60 border border-slate-700 p-1 flex items-center justify-center text-[8px] text-amber-300 font-bold">
+              +42% 🚀
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-400 text-sm group-hover:text-amber-300 flex items-center justify-between">
+              <span>Bento Grid</span>
+              <span class="text-[10px] font-mono text-slate-500">2:35</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">크기 다른 카드 격자</p>
+          </div>
+        </div>
+
+        <!-- 5. Sidebar Layout -->
+        <div id="card-term-5" onclick="showTermDetail(5)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-amber-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="layout" data-keywords="사이드바 레이아웃 sidebar layout 옆에 고정된 메뉴 대시보드">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex gap-2 overflow-hidden">
+            <!-- 좌측 메뉴: 선택 인디케이터가 위아래로 이동 -->
+            <div class="w-16 h-full bg-slate-800/90 rounded p-1 space-y-2 border-r border-slate-700 relative">
+              <div class="anim-sidebar-indicator absolute left-0 w-1 h-3.5 bg-amber-400 rounded-r"></div>
+              <div class="w-full h-1.5 bg-slate-600 rounded ml-1.5"></div>
+              <div class="w-4/5 h-1.5 bg-slate-600 rounded ml-1.5"></div>
+              <div class="w-3/5 h-1.5 bg-slate-600 rounded ml-1.5"></div>
+            </div>
+            <!-- 우측 본문: 바 차트 솟구침 -->
+            <div class="flex-1 h-full bg-slate-800/40 rounded p-1.5 flex items-end justify-around border border-slate-700/40">
+              <div class="anim-sidebar-bar w-2.5 bg-indigo-500 rounded-t"></div>
+              <div class="anim-sidebar-bar w-2.5 bg-cyan-400 rounded-t" style="animation-delay: 0.2s"></div>
+              <div class="anim-sidebar-bar w-2.5 bg-pink-500 rounded-t" style="animation-delay: 0.4s"></div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-400 text-sm group-hover:text-amber-300 flex items-center justify-between">
+              <span>Sidebar Layout</span>
+              <span class="text-[10px] font-mono text-slate-500">2:57</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">옆에 고정된 메뉴</p>
+          </div>
+        </div>
+
+        <!-- 6. Sticky Header -->
+        <div id="card-term-6" onclick="showTermDetail(6)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-amber-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="layout" data-keywords="스티키 헤더 sticky header 스크롤해도 남는 헤더 상단고정">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex flex-col justify-start overflow-hidden relative">
+            <!-- 상단 고정 헤더 바 -->
+            <div class="z-20 w-full h-5 rounded bg-indigo-600 px-2 flex items-center justify-between text-[9px] text-white font-bold shadow-md shrink-0">
+              <span>Sticky Bar</span>
+              <span class="text-[7px] bg-indigo-800 px-1 rounded">항상 고정</span>
+            </div>
+            <!-- 아래로 무한 스크롤되는 글줄 콘텐츠 -->
+            <div class="anim-sticky-scroll mt-2 space-y-2 opacity-60 z-10">
+              <div class="w-full h-2 bg-slate-700 rounded"></div>
+              <div class="w-5/6 h-2 bg-slate-700 rounded"></div>
+              <div class="w-4/6 h-2 bg-slate-700 rounded"></div>
+              <div class="w-full h-2 bg-slate-700 rounded"></div>
+              <div class="w-3/4 h-2 bg-slate-700 rounded"></div>
+              <div class="w-5/6 h-2 bg-slate-700 rounded"></div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-400 text-sm group-hover:text-amber-300 flex items-center justify-between">
+              <span>Sticky Header</span>
+              <span class="text-[10px] font-mono text-slate-500">3:20</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">스크롤해도 남는 헤더</p>
+          </div>
+        </div>
+
+        <!-- 7. Split Layout -->
+        <div id="card-term-7" onclick="showTermDetail(7)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-amber-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="layout" data-keywords="스플릿 레이아웃 split layout 좌우 분할 배치 50대50">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2.5 mb-2.5 border border-slate-800/90 grid grid-cols-2 gap-2 items-center">
+            <!-- 좌측 50% 설명 라인 -->
+            <div class="space-y-1.5">
+              <div class="w-full h-2 bg-slate-600 rounded"></div>
+              <div class="w-4/5 h-1.5 bg-slate-700 rounded"></div>
+              <div class="w-2/3 h-1.5 bg-slate-700 rounded"></div>
+            </div>
+            <!-- 우측 50% 펄스 그래픽 카드 -->
+            <div class="anim-split-right h-20 rounded-lg bg-gradient-to-tr from-pink-600 to-purple-600 p-2 flex flex-col justify-center items-center shadow-lg">
+              <i data-lucide="sparkle" class="w-5 h-5 text-white mb-0.5"></i>
+              <span class="text-[9px] font-bold text-white">50% 비주얼</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-400 text-sm group-hover:text-amber-300 flex items-center justify-between">
+              <span>Split Layout</span>
+              <span class="text-[10px] font-mono text-slate-500">3:39</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">좌우 분할 배치</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 2열: UI 컴포넌트 9가지 (COMPONENT) -->
+      <!-- ========================================== -->
+      <div id="col-component" class="space-y-4">
+        <!-- 열 헤더 -->
+        <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <h3 class="text-base font-bold text-white tracking-wide">컴포넌트</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 font-bold">9</span>
+          </div>
+          <span class="text-xs font-mono text-slate-500 uppercase tracking-widest">COMPONENT</span>
+        </div>
+
+        <!-- 8. Tabs -->
+        <div id="card-term-8" onclick="showTermDetail(8)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="탭 tabs 같은 자리 내용 전환 컴포넌트">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2.5 mb-2.5 border border-slate-800/90 flex flex-col justify-between relative overflow-hidden">
+            <!-- 탭 상단 헤더 -->
+            <div class="flex items-center gap-1 border-b border-slate-800 pb-1">
+              <span class="px-2 py-0.5 rounded bg-indigo-600 text-[9px] text-white font-bold">Tab 1</span>
+              <span class="px-2 py-0.5 rounded text-[9px] text-slate-400">Tab 2</span>
+              <span class="px-2 py-0.5 rounded text-[9px] text-slate-400">Tab 3</span>
+            </div>
+            <!-- 순환 교체되는 본문 -->
+            <div class="relative h-14 w-full">
+              <div class="anim-tab-panel1 absolute inset-0 flex items-center justify-center text-[10px] text-cyan-300 bg-slate-800/60 rounded p-1">
+                📄 내용 1 (개요 화면)
+              </div>
+              <div class="anim-tab-panel2 absolute inset-0 flex items-center justify-center text-[10px] text-amber-300 bg-slate-800/60 rounded p-1">
+                ⚡ 내용 2 (핵심 기능)
+              </div>
+              <div class="anim-tab-panel3 absolute inset-0 flex items-center justify-center text-[10px] text-pink-300 bg-slate-800/60 rounded p-1">
+                💳 내용 3 (요금제 안내)
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Tabs</span>
+              <span class="text-[10px] font-mono text-slate-500">3:58</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">같은 자리 내용 전환</p>
+          </div>
+        </div>
+
+        <!-- 9. Accordion -->
+        <div id="card-term-9" onclick="showTermDetail(9)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="아코디언 accordion 펼치고 접는 목록 faq">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex flex-col justify-center space-y-1.5 overflow-hidden">
+            <!-- 1번 고정행 -->
+            <div class="p-1 rounded bg-slate-800/60 flex justify-between items-center text-[8px] text-slate-300">
+              <span>질문 항목 1</span><i data-lucide="chevron-down" class="w-2.5 h-2.5 text-slate-500"></i>
+            </div>
+            <!-- 2번 펼쳐졌다 접히는 행 -->
+            <div class="p-1 rounded bg-indigo-950/80 border border-indigo-500/40 text-[8px] text-indigo-300">
+              <div class="flex justify-between items-center">
+                <span class="font-bold">질문 항목 2 (열림)</span>
+                <i data-lucide="chevron-down" class="anim-acc-arrow w-2.5 h-2.5 text-cyan-400"></i>
+              </div>
+              <div class="anim-acc-body overflow-hidden text-[7px] text-slate-300 pt-1">
+                아코디언처럼 아래로 답변 내용이 시원하게 펼쳐집니다.
+              </div>
+            </div>
+            <!-- 3번 고정행 -->
+            <div class="p-1 rounded bg-slate-800/60 flex justify-between items-center text-[8px] text-slate-300">
+              <span>질문 항목 3</span><i data-lucide="chevron-down" class="w-2.5 h-2.5 text-slate-500"></i>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Accordion</span>
+              <span class="text-[10px] font-mono text-slate-500">4:27</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">펼치고 접는 목록</p>
+          </div>
+        </div>
+
+        <!-- 10. Modal / Dialog -->
+        <div id="card-term-10" onclick="showTermDetail(10)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="모달 다이얼로그 modal dialog 화면 위 확인 창 팝업 오버레이">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex items-center justify-center relative overflow-hidden">
+            <!-- 뒤쪽 희미한 본문 라인 -->
+            <div class="space-y-1.5 w-full opacity-30">
+              <div class="w-full h-1.5 bg-slate-600 rounded"></div>
+              <div class="w-3/4 h-1.5 bg-slate-600 rounded"></div>
+              <div class="w-2/3 h-1.5 bg-slate-600 rounded"></div>
+            </div>
+            <!-- 어두운 백드롭 & 튀어나오는 모달 창 -->
+            <div class="anim-modal-bg absolute inset-0 bg-black/75 flex items-center justify-center p-2">
+              <div class="anim-modal-box bg-slate-800 border border-slate-600 rounded-lg p-2 text-center shadow-xl w-36">
+                <span class="text-[9px] font-bold text-white block mb-1">삭제하시겠습니까?</span>
+                <div class="flex justify-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-slate-700 text-[7px] text-slate-300">취소</span>
+                  <span class="px-1.5 py-0.5 rounded bg-red-600 text-[7px] text-white font-bold">확인</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Modal / Dialog</span>
+              <span class="text-[10px] font-mono text-slate-500">4:49</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">화면 위 확인 창</p>
+          </div>
+        </div>
+
+        <!-- 11. Drawer -->
+        <div id="card-term-11" onclick="showTermDetail(11)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="드로어 drawer 옆에서 열리는 패널 서랍 사이드">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex items-center justify-between relative overflow-hidden">
+            <div class="text-[8px] text-slate-500 space-y-1">
+              <div class="w-16 h-1.5 bg-slate-700 rounded"></div>
+              <div class="w-20 h-1.5 bg-slate-700 rounded"></div>
+            </div>
+            <!-- 오른쪽에서 슥 슬라이드되는 흰색 서랍 패널 -->
+            <div class="anim-drawer-panel absolute right-0 top-0 bottom-0 w-24 bg-slate-100 rounded-l p-1.5 flex flex-col justify-between shadow-2xl text-slate-900">
+              <div class="flex items-center justify-between">
+                <span class="text-[8px] font-bold">설정 서랍</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+              </div>
+              <div class="space-y-1">
+                <div class="w-full h-1 bg-slate-300 rounded"></div>
+                <div class="w-3/4 h-1 bg-slate-300 rounded"></div>
+              </div>
+              <span class="text-[7px] text-indigo-600 font-bold">ESC 닫기</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Drawer</span>
+              <span class="text-[10px] font-mono text-slate-500">5:14</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">옆에서 열리는 패널</p>
+          </div>
+        </div>
+
+        <!-- 12. Dropdown -->
+        <div id="card-term-12" onclick="showTermDetail(12)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="드롭다운 dropdown 아래로 펼치는 목록 셀렉트 메뉴">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex flex-col justify-start relative">
+            <div class="w-full py-1 px-2 rounded bg-slate-800 border border-slate-700 flex items-center justify-between text-[9px] text-slate-200">
+              <span>정렬 방식</span>
+              <i data-lucide="chevron-down" class="w-3 h-3 text-cyan-400"></i>
+            </div>
+            <!-- 아래로 주르륵 열리는 드롭다운 리스트 -->
+            <div class="anim-dropdown-list mt-1 w-full rounded bg-slate-950 border border-slate-700 p-1 shadow-2xl text-[8px] space-y-0.5 z-20">
+              <div class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">✓ 최신순</div>
+              <div class="px-1.5 py-0.5 text-slate-300">인기순</div>
+              <div class="px-1.5 py-0.5 text-slate-400">이름순</div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Dropdown</span>
+              <span class="text-[10px] font-mono text-slate-500">5:40</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">아래로 펼치는 목록</p>
+          </div>
+        </div>
+
+        <!-- 13. Tooltip -->
+        <div id="card-term-13" onclick="showTermDetail(13)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="툴팁 tooltip 작은 설명 말풍선 도움말">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2.5 mb-2.5 border border-slate-800/90 flex flex-col items-center justify-center relative">
+            <!-- 뿅 나타나는 말풍선 툴팁 -->
+            <div class="anim-tooltip-box bg-slate-100 text-slate-900 text-[8px] font-bold px-2 py-1 rounded shadow-xl flex items-center gap-1 mb-1 relative">
+              <span>추가 설명 안내입니다</span>
+              <div class="w-1.5 h-1.5 bg-slate-100 rotate-45 absolute -bottom-0.5 left-1/2 -translate-x-1/2"></div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 mt-1">
+              <span>보안 설정</span>
+              <span class="w-4 h-4 rounded-full bg-slate-800 border border-amber-400 flex items-center justify-center text-[9px] text-amber-400 font-bold">?</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Tooltip</span>
+              <span class="text-[10px] font-mono text-slate-500">5:54</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">작은 설명 말풍선</p>
+          </div>
+        </div>
+
+        <!-- 14. Toast / Snackbar -->
+        <div id="card-term-14" onclick="showTermDetail(14)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="토스트 스낵바 toast snackbar 잠깐 나타나는 알림">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex flex-col justify-end items-center overflow-hidden relative pb-2">
+            <div class="text-[8px] text-slate-500 mb-4">본문 작업 화면</div>
+            <!-- 하단에서 쑥 올라오는 토스트 캡슐 -->
+            <div class="anim-toast-capsule w-5/6 py-1 px-2.5 rounded-full bg-slate-100 text-slate-900 flex items-center gap-1.5 shadow-2xl text-[8px] font-bold">
+              <i data-lucide="check" class="w-3 h-3 text-emerald-600"></i>
+              <span>저장되었습니다 (3초)</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Toast / Snackbar</span>
+              <span class="text-[10px] font-mono text-slate-500">6:11</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">잠깐 나타나는 알림</p>
+          </div>
+        </div>
+
+        <!-- 15. Carousel -->
+        <div id="card-term-15" onclick="showTermDetail(15)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="캐러셀 carousel 옆으로 넘기는 카드 슬라이더">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex items-center justify-center overflow-hidden relative">
+            <!-- 좌우 화살표 -->
+            <div class="absolute left-1 z-20 w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center text-white text-[9px]">‹</div>
+            <div class="absolute right-1 z-20 w-4 h-4 rounded-full bg-pink-600 flex items-center justify-center text-white text-[9px]">›</div>
+            <!-- 카드 트랙 슬라이드 -->
+            <div class="anim-carousel-track flex items-center gap-2">
+              <div class="w-20 h-16 rounded bg-indigo-700/80 p-1.5 text-center flex flex-col justify-center shrink-0 border border-indigo-400">
+                <span class="text-[8px] font-bold text-white">카드 A</span>
+              </div>
+              <div class="w-20 h-16 rounded bg-purple-600 p-1.5 text-center flex flex-col justify-center shrink-0 border border-purple-300 shadow-lg">
+                <span class="text-[8px] font-bold text-white">카드 B</span>
+              </div>
+              <div class="w-20 h-16 rounded bg-cyan-700/80 p-1.5 text-center flex flex-col justify-center shrink-0 border border-cyan-400">
+                <span class="text-[8px] font-bold text-white">카드 C</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Carousel</span>
+              <span class="text-[10px] font-mono text-slate-500">6:28</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">옆으로 넘기는 카드</p>
+          </div>
+        </div>
+
+        <!-- 16. Skeleton Loading -->
+        <div id="card-term-16" onclick="showTermDetail(16)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-cyan-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="component" data-keywords="스켈레톤 로딩 skeleton loading 로딩 중 윤곽 먼저 뼈대">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2.5 mb-2.5 border border-slate-800/90 flex items-center gap-2.5">
+            <!-- 쉬머 빛이 통과하는 아바타 & 글줄 -->
+            <div class="anim-shimmer w-10 h-10 rounded-full bg-slate-800 shrink-0 relative overflow-hidden"></div>
+            <div class="flex-1 space-y-2">
+              <div class="anim-shimmer w-5/6 h-2 rounded bg-slate-800 relative overflow-hidden"></div>
+              <div class="anim-shimmer w-3/5 h-2 rounded bg-slate-800 relative overflow-hidden"></div>
+              <div class="anim-shimmer w-4/6 h-1.5 rounded bg-slate-800 relative overflow-hidden"></div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-cyan-400 text-sm group-hover:text-cyan-300 flex items-center justify-between">
+              <span>Skeleton Loading</span>
+              <span class="text-[10px] font-mono text-slate-500">6:45</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">로딩 중 윤곽 먼저</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 3열: 효과 & 인터랙션 8가지 (EFFECT) -->
+      <!-- ========================================== -->
+      <div id="col-effect" class="space-y-4">
+        <!-- 열 헤더 -->
+        <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+            <h3 class="text-base font-bold text-white tracking-wide">효과 & 인터랙션</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-400 font-bold">8</span>
+          </div>
+          <span class="text-xs font-mono text-slate-500 uppercase tracking-widest">EFFECT</span>
+        </div>
+
+        <!-- 17. Hover Effect -->
+        <div id="card-term-17" onclick="showTermDetail(17)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-purple-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="effect" data-keywords="호버 이펙트 hover effect 마우스를 올리면 반응 그림자">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2.5 mb-2.5 border border-slate-800/90 flex items-center justify-around relative overflow-hidden">
+            <!-- 2장의 카드 -->
+            <div class="anim-hover-target1 w-16 h-16 rounded-lg bg-indigo-600 p-2 text-center flex flex-col justify-center text-white text-[8px] font-bold">
+              보라 카드
+            </div>
+            <div class="anim-hover-target2 w-16 h-16 rounded-lg bg-emerald-500 p-2 text-center flex flex-col justify-center text-white text-[8px] font-bold">
+              초록 카드
+            </div>
+            <!-- 가상 마우스 커서가 두 카드 위를 번갈아 오감 -->
+            <div class="anim-hover-cursor absolute z-30 pointer-events-none">
+              <i data-lucide="mouse-pointer-2" class="w-4 h-4 text-white drop-shadow-lg fill-white"></i>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-purple-400 text-sm group-hover:text-purple-300 flex items-center justify-between">
+              <span>Hover Effect</span>
+              <span class="text-[10px] font-mono text-slate-500">7:02</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">마우스를 올리면 반응</p>
+          </div>
+        </div>
+
+        <!-- 18. Scroll Reveal -->
+        <div id="card-term-18" onclick="showTermDetail(18)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-purple-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="effect" data-keywords="스크롤 리빌 scroll reveal 스크롤하며 등장 페이드인">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex flex-col justify-around overflow-hidden">
+            <!-- 시간차를 두고 위로 떠오르는 3개 행 -->
+            <div class="anim-reveal-1 px-2 py-1 rounded bg-slate-800 border-l-2 border-emerald-400 text-[8px] text-slate-200 flex items-center justify-between">
+              <span>첫 번째 섹션 등장</span><i data-lucide="arrow-up" class="w-2.5 h-2.5 text-emerald-400"></i>
+            </div>
+            <div class="anim-reveal-2 px-2 py-1 rounded bg-slate-800 border-l-2 border-cyan-400 text-[8px] text-slate-200 flex items-center justify-between">
+              <span>두 번째 기능 노출</span><i data-lucide="arrow-up" class="w-2.5 h-2.5 text-cyan-400"></i>
+            </div>
+            <div class="anim-reveal-3 px-2 py-1 rounded bg-slate-800 border-l-2 border-pink-400 text-[8px] text-slate-200 flex items-center justify-between">
+              <span>세 번째 리뷰 확인</span><i data-lucide="arrow-up" class="w-2.5 h-2.5 text-pink-400"></i>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-purple-400 text-sm group-hover:text-purple-300 flex items-center justify-between">
+              <span>Scroll Reveal</span>
+              <span class="text-[10px] font-mono text-slate-500">7:26</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">스크롤하며 등장</p>
+          </div>
+        </div>
+
+        <!-- 19. Stagger Animation -->
+        <div id="card-term-19" onclick="showTermDetail(19)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-purple-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="effect" data-keywords="스태거 애니메이션 stagger animation 시간차 순차 등장 리듬">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex items-center justify-around">
+            <!-- 0.18초 시차로 통통 튀는 4개 큐브 -->
+            <div class="anim-stagger-1 w-8 h-12 rounded bg-purple-600 flex items-center justify-center text-[8px] font-bold text-white shadow">1</div>
+            <div class="anim-stagger-2 w-8 h-12 rounded bg-emerald-500 flex items-center justify-center text-[8px] font-bold text-white shadow">2</div>
+            <div class="anim-stagger-3 w-8 h-12 rounded bg-pink-500 flex items-center justify-center text-[8px] font-bold text-white shadow">3</div>
+            <div class="anim-stagger-4 w-8 h-12 rounded bg-blue-500 flex items-center justify-center text-[8px] font-bold text-white shadow">4</div>
+          </div>
+          <div>
+            <h4 class="font-bold text-purple-400 text-sm group-hover:text-purple-300 flex items-center justify-between">
+              <span>Stagger Animation</span>
+              <span class="text-[10px] font-mono text-slate-500">7:45</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">시간차 순차 등장</p>
+          </div>
+        </div>
+
+        <!-- 20. Smooth Transition -->
+        <div id="card-term-20" onclick="showTermDetail(20)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-purple-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="effect" data-keywords="스무스 트랜지션 smooth transition 부드러운 상태 전환 베지어">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex flex-col justify-around">
+            <!-- 토글 스위치 슬라이딩 -->
+            <div class="flex items-center justify-center gap-3">
+              <div class="w-11 h-5 rounded-full bg-slate-700 p-0.5 flex items-center">
+                <div class="anim-toggle-knob w-4 h-4 rounded-full bg-white shadow"></div>
+              </div>
+              <span class="text-[9px] font-mono text-indigo-300">200ms ease</span>
+            </div>
+            <!-- 베지어 곡선 및 움직이는 점 -->
+            <div class="relative w-full h-8 flex items-center justify-center">
+              <svg class="w-36 h-8" viewBox="0 0 100 25">
+                <path d="M10,20 C35,20 65,5 90,5" fill="none" stroke="#64748b" stroke-width="2" />
+                <circle class="anim-bezier-dot" cx="10" cy="20" r="3.5" fill="#38bdf8" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-purple-400 text-sm group-hover:text-purple-300 flex items-center justify-between">
+              <span>Smooth Transition</span>
+              <span class="text-[10px] font-mono text-slate-500">8:02</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">부드러운 상태 전환</p>
+          </div>
+        </div>
+
+        <!-- 21. Glassmorphism -->
+        <div id="card-term-21" onclick="showTermDetail(21)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-purple-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="effect" data-keywords="글래스모피즘 glassmorphism 반투명 유리 스타일 블러">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2.5 mb-2.5 border border-slate-800/90 flex items-center justify-center relative overflow-hidden">
+            <!-- 뒤쪽에서 공전하는 빛 구슬 -->
+            <div class="anim-glass-orb1 absolute -left-2 -top-2 w-14 h-14 rounded-full bg-pink-500/50 blur-md"></div>
+            <div class="anim-glass-orb2 absolute -right-2 -bottom-2 w-14 h-14 rounded-full bg-emerald-400/50 blur-md"></div>
+            <!-- 반투명 유리 카드 -->
+            <div class="glass-card rounded-lg p-2 text-center z-10 w-44 shadow-2xl">
+              <span class="text-[9px] font-bold text-white block">Backdrop Blur Glass</span>
+              <span class="text-[7px] text-slate-300">유리 질감 + 텍스트 대비 유지</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-purple-400 text-sm group-hover:text-purple-300 flex items-center justify-between">
+              <span>Glassmorphism</span>
+              <span class="text-[10px] font-mono text-slate-500">8:21</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">반투명 유리 스타일</p>
+          </div>
+        </div>
+
+        <!-- 22. Parallax Scrolling -->
+        <div id="card-term-22" onclick="showTermDetail(22)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-purple-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="effect" data-keywords="패럴렉스 스크롤링 parallax scrolling 깊이감 있는 시차 속도차">
+          <div class="h-28 bg-gradient-to-b from-indigo-950 to-slate-900 rounded-lg p-2.5 mb-2.5 border border-slate-800/90 relative overflow-hidden flex flex-col justify-between">
+            <!-- 느린 배경: 달 -->
+            <div class="anim-parallax-moon w-6 h-6 rounded-full bg-amber-200/90 shadow-md ml-auto mr-4"></div>
+            <!-- 빠른 전경: 산 능선 -->
+            <div class="anim-parallax-mountain w-full h-8 flex items-end">
+              <svg class="w-full h-8" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path d="M0,30 L25,10 L50,22 L75,8 L100,30 Z" fill="#1e1b4b" opacity="0.8" />
+                <path d="M0,30 L35,16 L70,25 L100,12 L100,30 Z" fill="#0f172a" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-purple-400 text-sm group-hover:text-purple-300 flex items-center justify-between">
+              <span>Parallax Scrolling</span>
+              <span class="text-[10px] font-mono text-slate-500">8:38</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">깊이감 있는 시차</p>
+          </div>
+        </div>
+
+        <!-- 23. Scroll Snap -->
+        <div id="card-term-23" onclick="showTermDetail(23)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-purple-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="effect" data-keywords="스크롤 스냅 scroll snap 섹션 단위로 착 정렬 자석 풀스크린">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2 mb-2.5 border border-slate-800/90 flex flex-col justify-center items-center overflow-hidden relative">
+            <!-- 스냅 타겟 트랙 -->
+            <div class="anim-snap-track space-y-1.5 w-full">
+              <div class="w-full h-8 rounded bg-pink-600/90 border border-pink-400 p-1.5 flex items-center justify-between text-[8px] text-white font-bold shadow">
+                <span>섹션 1: 착! 스냅 정렬</span>
+                <span class="text-[7px] bg-pink-800 px-1 rounded">100vh</span>
+              </div>
+              <div class="w-full h-8 rounded bg-emerald-600/90 border border-emerald-400 p-1.5 flex items-center justify-between text-[8px] text-white font-bold shadow">
+                <span>섹션 2: 착! 스냅 정렬</span>
+                <span class="text-[7px] bg-emerald-800 px-1 rounded">100vh</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-purple-400 text-sm group-hover:text-purple-300 flex items-center justify-between">
+              <span>Scroll Snap</span>
+              <span class="text-[10px] font-mono text-slate-500">9:05</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">섹션 단위로 착 정렬</p>
+          </div>
+        </div>
+
+        <!-- 24. Micro-interaction -->
+        <div id="card-term-24" onclick="showTermDetail(24)" class="term-card cursor-pointer bg-[#121827] border border-slate-800/90 hover:border-purple-500/60 rounded-xl p-3.5 transition-all duration-200 group" data-category="effect" data-keywords="마이크로 인터랙션 micro-interaction 작은 반응 애니메이션 하트 좋아요">
+          <div class="h-28 bg-[#0b101d] rounded-lg p-2.5 mb-2.5 border border-slate-800/90 flex items-center justify-around">
+            <!-- 콩콩 바운스 하트 -->
+            <div class="p-2 rounded-full bg-slate-800/90 border border-slate-700 shadow">
+              <i data-lucide="heart" class="anim-heart-beat w-6 h-6 text-pink-500"></i>
+            </div>
+            <!-- 체크 버튼 마이크로 피드백 -->
+            <div class="px-2.5 py-1.5 rounded-lg bg-indigo-600/90 border border-indigo-400 text-white text-[8px] font-bold flex items-center gap-1 shadow">
+              <i data-lucide="check-circle" class="w-3 h-3 text-emerald-400"></i>
+              <span>저장됨</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-purple-400 text-sm group-hover:text-purple-300 flex items-center justify-between">
+              <span>Micro-interaction</span>
+              <span class="text-[10px] font-mono text-slate-500">9:25</span>
+            </h4>
+            <p class="text-xs text-slate-300 mt-0.5">작은 반응 애니메이션</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- 글로벌 토스트 메시지 -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ============================================== -->
+  <!-- 4. 자바스크립트: 데이터베이스 및 연동 로직 -->
+  <!-- ============================================== -->
+  <script>
+    // 24가지 전체 용어 상세 데이터베이스
+    const TERMS_DATA = [
+      {
+        id: 1,
+        category: 'layout',
+        categoryKo: '레이아웃',
+        nameEn: 'Hero Section',
+        nameKo: '히어로 섹션',
+        timestamp: '1:23',
+        timeSec: 83,
+        summary: '첫 화면의 대표 영역',
+        description: '웹사이트에 들어가자마자 보이는 가장 큰 메인 소개 구역입니다. 제품이나 서비스가 무엇인지 단 3초 만에 알리기 위한 핵심 공간입니다.',
+        whyUse: '방문자의 이탈을 막고, 무료 체험이나 구매 같은 핵심 행동(CTA 버튼 클릭)을 유도할 때 필수적입니다.',
+        prompt: '첫 화면에 짧고 강한 제목과 설명, CTA 버튼, 제품 이미지를 넣은 히어로 섹션을 만들어 줘.',
+        tip: '헤드라인은 2줄 이내로 간결하게, 메인 액션 버튼(CTA)은 배경과 명확히 대비되는 포인트 컬러를 사용하세요.'
+      },
+      {
+        id: 2,
+        category: 'layout',
+        categoryKo: '레이아웃',
+        nameEn: 'Responsive Layout',
+        nameKo: '반응형 레이아웃',
+        timestamp: '1:53',
+        timeSec: 113,
+        summary: '화면 폭에 맞춘 배치',
+        description: '사용자가 보고 있는 디바이스의 화면 너비(PC, 태블릿, 스마트폰)에 맞춰 레이아웃의 열(Column) 개수가 자동으로 유연하게 재배치되는 방식입니다.',
+        whyUse: 'PC에서는 예쁘게 보이는데 모바일에서는 좌우가 잘리거나 글자가 깨지는 문제를 완벽하게 방지합니다.',
+        prompt: '반응형 레이아웃으로 데스크톱은 3열, 태블릿은 2열, 모바일은 1열로 카드가 재배치되게 해 줘.',
+        tip: 'AI에게 요청할 때 "데스크톱 N열, 모바일 N열"처럼 구체적인 열 수를 숫자로 명시하면 훨씬 정확합니다.'
+      },
+      {
+        id: 3,
+        category: 'layout',
+        categoryKo: '레이아웃',
+        nameEn: 'Card Layout',
+        nameKo: '카드 레이아웃',
+        timestamp: '2:14',
+        timeSec: 134,
+        summary: '정보를 카드로 나누기',
+        description: '흩어져 있는 복잡한 정보들을 독립된 사각형 박스(카드) 단위로 깔끔하게 묶어서 정리하는 레이아웃입니다.',
+        whyUse: '상품 목록, 블로그 글 리스트, 서비스 기능 소개처럼 반복되는 데이터 항목을 일관성 있고 읽기 편하게 제공합니다.',
+        prompt: '서비스 기능을 카드 레이아웃으로 정리하고 각 카드에는 아이콘과 제목, 짧은 설명을 넣어 줘.',
+        tip: '카드 내부에 padding 여백을 충분히 주고, 마우스 호버 시 살짝 떠오르는 효과를 주면 클릭율이 올라갑니다.'
+      },
+      {
+        id: 4,
+        category: 'layout',
+        categoryKo: '레이아웃',
+        nameEn: 'Bento Grid',
+        nameKo: '벤토 그리드',
+        timestamp: '2:35',
+        timeSec: 155,
+        summary: '크기 다른 카드 격자',
+        description: '일본식 도시락(Bento)의 반찬 칸처럼, 모든 카드가 같은 크기가 아니라 가장 중요한 핵심 항목은 크게, 보조 항목은 작게 비대칭으로 배치하는 애플 스타일 그리드입니다.',
+        whyUse: '똑같은 크기의 지루한 카드 나열에서 벗어나, 사용자의 시선을 가장 자랑하고 싶은 핵심 기능으로 단숨에 집중시킵니다.',
+        prompt: '핵심 기능은 큰 카드로 나머지는 작은 카드로 구성한 벤토 그리드 섹션을 만들어 줘. 모바일에서는 한 열로 정렬해 줘.',
+        tip: '모바일 좁은 화면에서는 가로 배치가 찌그러지므로 "모바일에서는 세로 1열로 쌓아줘" 조건을 필수 추가하세요.'
+      },
+      {
+        id: 5,
+        category: 'layout',
+        categoryKo: '레이아웃',
+        nameEn: 'Sidebar Layout',
+        nameKo: '사이드바 레이아웃',
+        timestamp: '2:57',
+        timeSec: 177,
+        summary: '옆에 고정된 메뉴',
+        description: '왼쪽 측면에 세로로 길게 메뉴 내비게이션을 고정해 두고, 오른쪽 넓은 영역을 실제 데이터 작업 공간으로 사용하는 구조입니다.',
+        whyUse: '관리자 페이지, ERP, SaaS 대시보드처럼 메뉴 이동이 잦고 넓은 작업 화면이 필요할 때 최고의 사용성을 제공합니다.',
+        prompt: '왼쪽에 고정된 사이드바 내비게이션, 오른쪽에 메인 콘텐츠가 있는 대시보드 레이아웃을 만들어 줘.',
+        tip: '모바일 화면에서는 사이드바가 화면을 가리므로 햄버거 메뉴를 누르면 열리는 드로어(Drawer) 형태로 전환되게 하세요.'
+      },
+      {
+        id: 6,
+        category: 'layout',
+        categoryKo: '레이아웃',
+        nameEn: 'Sticky Header',
+        nameKo: '스티키 헤더',
+        timestamp: '3:20',
+        timeSec: 200,
+        summary: '스크롤해도 남는 헤더',
+        description: '스티키(Sticky, 끈끈한)라는 이름처럼, 사용자가 페이지를 아래로 길게 스크롤해 내려가도 상단 바가 화면 위에 찰싹 달라붙어 있는 헤더입니다.',
+        whyUse: '스크롤을 한참 내린 상태에서도 다시 맨 위로 올라갈 필요 없이 로고, 로그인, 주요 메뉴에 즉시 접근할 수 있습니다.',
+        prompt: '상단 내비게이션을 스티키 헤더로 만들고 스크롤 중에도 항상 보이게 해 줘.',
+        tip: '스크롤 시 본문 내용과 겹쳐 글씨가 섞이지 않도록 반투명 배경(backdrop-blur)과 얇은 하단 보더를 적용하세요.'
+      },
+      {
+        id: 7,
+        category: 'layout',
+        categoryKo: '레이아웃',
+        nameEn: 'Split Layout',
+        nameKo: '스플릿 레이아웃',
+        timestamp: '3:39',
+        timeSec: 219,
+        summary: '좌우 분할 배치',
+        description: '화면을 좌우 정확히 50대 50으로 분할하여, 한쪽에는 설명 글을 두고 다른 한쪽에는 일러스트/사진/동영상을 시각적으로 매칭하는 구조입니다.',
+        whyUse: '제품 소개나 서비스 핵심 기능을 설명할 때 텍스트와 시각 자료를 1:1로 매칭시켜 설득력을 극대화합니다.',
+        prompt: '데스크톱에서는 이미지와 설명을 좌우 50대 50 스플릿 레이아웃으로 배치하고 모바일에서는 세로로 쌓아 줘.',
+        tip: '지그재그 패턴(섹션 1은 글-그림, 섹션 2는 그림-글)으로 교차 배치하면 랜딩페이지의 리듬감이 살아납니다.'
+      },
+      {
+        id: 8,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Tabs',
+        nameKo: '탭',
+        timestamp: '3:58',
+        timeSec: 238,
+        summary: '같은 자리 내용 전환',
+        description: '새로운 페이지로 이동하거나 스크롤할 필요 없이, 같은 사각형 구역 안에서 상단 버튼(개요, 기능, 요금 등)을 눌러 내용만 빠르게 교체하는 부품입니다.',
+        whyUse: '화면 공간은 아끼면서 많은 양의 카테고리별 정보를 한곳에 정돈하여 보여줄 수 있습니다.',
+        prompt: '개요, 기능, 요금 정보를 탭 컴포넌트로 구성하고 선택된 탭을 강조해 줘.',
+        tip: '현재 선택된 탭이 무엇인지 배경색이나 밑줄 하이라이트로 확실하게 강조해야 사용자가 길을 잃지 않습니다.'
+      },
+      {
+        id: 9,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Accordion',
+        nameKo: '아코디언',
+        timestamp: '4:27',
+        timeSec: 267,
+        summary: '펼치고 접는 목록',
+        description: '악기 아코디언 주름처럼, 제목 행을 클릭하면 아래로 숨겨져 있던 세부 내용이 주르륵 펼쳐지고 다시 클릭하면 쏙 접히는 UI입니다.',
+        whyUse: '자주 묻는 질문(FAQ)처럼 전체 텍스트가 매우 길지만, 사용자가 관심 있는 질문만 골라서 보고 싶을 때 이상적입니다.',
+        prompt: 'FAQ를 아코디언으로 만들어 줘. 질문을 누르면 답변이 펼쳐지고 다시 누르면 접히게 해 줘.',
+        tip: '우측에 화살표(Chevron) 아이콘을 넣고, 펼쳐졌을 때 180도 회전 애니메이션을 주면 직관적입니다.'
+      },
+      {
+        id: 10,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Modal / Dialog',
+        nameKo: '모달 / 다이얼로그',
+        timestamp: '4:49',
+        timeSec: 289,
+        summary: '화면 위 확인 창',
+        description: '현재 화면 위에 별도의 창을 띄우고 뒤쪽 화면을 어둡게 덮는 반투명 막(백드롭/오버레이)을 깔아 사용자의 확인이나 입력을 강제하는 대화창입니다.',
+        whyUse: '정말 삭제할 것인지 묻는 확인 창, 중요 알림, 로그인 창처럼 반드시 사용자의 결정을 받아야 할 때 씁니다.',
+        prompt: '삭제 버튼을 누르면 확인 모달을 띄우고 취소 버튼이나 ESC 키로 닫히게 해 줘.',
+        tip: '사용자가 갇히는 답답함을 느끼지 않도록 바깥 어두운 영역 클릭 및 키보드 ESC 키로 닫히는 기능을 꼭 넣으세요.'
+      },
+      {
+        id: 11,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Drawer',
+        nameKo: '드로어',
+        timestamp: '5:14',
+        timeSec: 314,
+        summary: '옆에서 열리는 패널',
+        description: '서랍(Drawer)을 옆으로 열듯, 화면 우측이나 좌측에서 스르륵 미끄러져 나오는 보조 작업 패널입니다.',
+        whyUse: '화면 중앙을 가로막는 모달과 달리, 기존 작업 흐름을 끊지 않으면서 필터 설정, 상세 정보 확인, 장바구니 작업을 지원합니다.',
+        prompt: '설정 버튼을 누르면 오른쪽에서 드로어가 열리게 하고 바깥 영역 클릭과 ESC로 닫히게 해 줘.',
+        tip: '오른쪽에서 부드럽게 나오는 슬라이드 트랜지션(transition-transform)을 적용하면 훨씬 고급스럽습니다.'
+      },
+      {
+        id: 12,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Dropdown',
+        nameKo: '드롭다운',
+        timestamp: '5:40',
+        timeSec: 340,
+        summary: '아래로 펼치는 목록',
+        description: '버튼을 클릭하면 아래쪽으로 선택 가능한 옵션 리스트가 주르륵 펼쳐져 사용자가 원하는 항목을 고를 수 있게 하는 메뉴입니다.',
+        whyUse: '정렬 옵션(최신순, 인기순, 가격순), 필터 선택, 프로필 내비게이션처럼 좁은 공간에서 여러 선택지를 제공할 때 씁니다.',
+        prompt: '정렬 버튼을 누르면 최신순, 인기순, 이름순을 고르는 드롭다운 메뉴가 나오게 해 줘.',
+        tip: '메뉴 바깥의 다른 곳을 클릭하면 드롭다운이 자동으로 닫히는 바깥 클릭(Click Outside) 처리를 꼭 해주어야 합니다.'
+      },
+      {
+        id: 13,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Tooltip',
+        nameKo: '툴팁',
+        timestamp: '5:54',
+        timeSec: 354,
+        summary: '작은 설명 말풍선',
+        description: '아이콘이나 짧은 단어 위에 마우스를 올리거나 포커스했을 때 잠깐 뿅 하고 떠오르는 앙증맞은 보조 안내 말풍선입니다.',
+        whyUse: '화면을 복잡한 텍스트로 어지럽히지 않으면서, 그 기능의 상세한 뜻을 알고 싶어 하는 사용자에게만 친절하게 안내합니다.',
+        prompt: '설정 항목 옆에 도움말 아이콘을 넣고 마우스를 올리거나 키보드로 포커스하면 툴팁이 보이게 해 줘.',
+        tip: '키보드 Tab 키로 이동하는 사용자(접근성)를 위해 focus 상태에서도 툴팁이 보여야 합니다.'
+      },
+      {
+        id: 14,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Toast / Snackbar',
+        nameKo: '토스트 / 스낵바',
+        timestamp: '6:11',
+        timeSec: 371,
+        summary: '잠깐 나타나는 알림',
+        description: '토스터기에서 빵이 툭 튀어나오듯, 화면 아래나 위쪽 모퉁이에 2~3초간 부드럽게 떴다가 저절로 사라지는 가벼운 피드백 캡슐입니다.',
+        whyUse: '화면을 일일이 닫아야 하는 모달 팝업과 달리, 작업 흐름을 방해하지 않고 "저장 완료!", "복사되었습니다"를 알립니다.',
+        prompt: '저장이 성공하면 화면 하단에 저장되었습니다 토스트 알림을 3초간 보여 줘.',
+        tip: '초록색(성공), 빨간색(오류), 노란색(경고)처럼 상태에 맞는 아이콘과 컬러를 매칭하세요.'
+      },
+      {
+        id: 15,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Carousel',
+        nameKo: '캐러셀',
+        timestamp: '6:28',
+        timeSec: 388,
+        summary: '옆으로 넘기는 카드',
+        description: '회전목마(Carousel)처럼 한정된 가로 공간 안에서 여러 개의 카드를 좌우 화살표나 터치 스와이프로 슥슥 넘겨가며 둘러보는 슬라이더입니다.',
+        whyUse: '화면 세로 길이가 무한정 길어지는 것을 방지하면서 고객 후기 모음, 프로모션 배너, 이미지 갤러리를 압축해서 보여줍니다.',
+        prompt: '고객 후기를 캐러셀로 만들어 줘. 좌우 버튼과 모바일 스와이프로 넘길 수 있게 해 줘.',
+        tip: '하단에 인디케이터 점(Dot)을 배치하여 현재 몇 번째 카드를 보고 있는지 시각적 단서를 제공하세요.'
+      },
+      {
+        id: 16,
+        category: 'component',
+        categoryKo: '컴포넌트',
+        nameEn: 'Skeleton Loading',
+        nameKo: '스켈레톤 로딩',
+        timestamp: '6:45',
+        timeSec: 405,
+        summary: '로딩 중 윤곽 먼저',
+        description: '서버에서 데이터를 불러오는 동안 휑한 빈 화면이나 뱅글뱅글 도는 스피너 대신, 실제 UI의 뼈대(회색 윤곽 박스)를 먼저 그려두는 기법입니다.',
+        whyUse: '사용자에게 "지금 콘텐츠를 열심히 불러오는 중이구나"라는 심리적 안정감을 주어 대기 시간을 훨씬 짧게 느끼게 합니다.',
+        prompt: '데이터를 불러오는 동안 실제 카드 구조와 비슷한 스켈레톤 로딩 UI를 보여 줘.',
+        tip: '회색 박스 위로 은은한 하이라이트 빛이 지나가는 쉬머(Shimmer) 애니메이션을 결합하면 로딩 체감이 대폭 개선됩니다.'
+      },
+      {
+        id: 17,
+        category: 'effect',
+        categoryKo: '효과',
+        nameEn: 'Hover Effect',
+        nameKo: '호버 이펙트',
+        timestamp: '7:02',
+        timeSec: 422,
+        summary: '마우스를 올리면 반응',
+        description: '마우스 커서를 버튼이나 카드 위로 가져갔을 때 색상이 바뀌거나, 그림자가 짙어지며 살짝 공중으로 떠오르는 인터랙션 효과입니다.',
+        whyUse: '"여기는 누를 수 있는 클릭 가능한 영역이구나!"를 직관적으로 알려주어 웹사이트에 생동감을 불어넣습니다.',
+        prompt: '카드에 호버 이펙트를 넣고 마우스를 올리면 그림자가 조금 진해지면서 카드가 살짝 위로 올라가게 해 줘.',
+        tip: '뚝뚝 끊기지 않도록 `transition: all 0.2s ease`를 반드시 함께 적용하세요.'
+      },
+      {
+        id: 18,
+        category: 'effect',
+        categoryKo: '효과',
+        nameEn: 'Scroll Reveal',
+        nameKo: '스크롤 리빌',
+        timestamp: '7:26',
+        timeSec: 446,
+        summary: '스크롤하며 등장',
+        description: '처음에는 투명하게 숨겨져 있다가, 사용자가 휠을 굴려 해당 섹션이 화면 시야(뷰포트) 안으로 들어오는 순간 아래에서 위로 스르륵 나타나는 등장 효과입니다.',
+        whyUse: '랜딩페이지를 탐색할 때 지루하지 않고 마치 살아 숨 쉬는 프레젠테이션을 보는 듯한 프로페셔널한 느낌을 줍니다.',
+        prompt: '각 기능 섹션이 화면에 들어오면 아래에서 살짝 올라오면서 나타나는 스크롤 리빌을 적용해 줘.',
+        tip: '너무 과도하게 30px 이상 크게 움직이면 어지러우므로 10~15px 정도 살짝만 밀어 올리는 것이 세련됩니다.'
+      },
+      {
+        id: 19,
+        category: 'effect',
+        categoryKo: '효과',
+        nameEn: 'Stagger Animation',
+        nameKo: '스태거 애니메이션',
+        timestamp: '7:45',
+        timeSec: 465,
+        summary: '시간차 순차 등장',
+        description: '여러 개의 카드가 통째로 한 번에 퍽 나타나지 않고, 1번 카드 등장 0.1초 뒤 2번, 또 0.1초 뒤 3번처럼 도미노처럼 시차를 두고 순차 등장하는 기법입니다.',
+        whyUse: '동일한 카드 목록이라도 등장에 순서와 리듬감이 생겨 시각적인 완성도와 흥미도가 극적으로 높아집니다.',
+        prompt: '카드 목록이 처음 나타날 때 각 카드가 0.1초 간격으로 차례로 등장하는 스태거 애니메이션을 넣어 줘.',
+        tip: '시차 간격은 0.08초~0.15초가 가장 자연스럽습니다. 0.3초 이상 길어지면 오히려 답답하게 느껴집니다.'
+      },
+      {
+        id: 20,
+        category: 'effect',
+        categoryKo: '효과',
+        nameEn: 'Smooth Transition',
+        nameKo: '스무스 트랜지션',
+        timestamp: '8:02',
+        timeSec: 482,
+        summary: '부드러운 상태 전환',
+        description: '버튼을 누르거나 호버할 때 색상이나 크기가 0.001초 만에 뚝 끊기듯 바뀌지 않고, 0.2초(200ms) 동안 부드러운 가감속 곡선을 그리며 서서히 변하는 전환입니다.',
+        whyUse: '화면의 거친 느낌을 지우고, 사용자가 눈의 피로 없이 물 흐르듯 자연스럽게 반응을 인지할 수 있습니다.',
+        prompt: '버튼과 카드의 호버·선택 상태가 200ms의 부드러운 트랜지션으로 바뀌게 해 줘.',
+        tip: '기본 `linear` 대신 `cubic-bezier(0.4, 0, 0.2, 1)`이나 `ease-in-out`을 사용하면 훨씬 고급스럽습니다.'
+      },
+      {
+        id: 21,
+        category: 'effect',
+        categoryKo: '효과',
+        nameEn: 'Glassmorphism',
+        nameKo: '글래스모피즘',
+        timestamp: '8:21',
+        timeSec: 501,
+        summary: '반투명 유리 스타일',
+        description: '흐릿한 서리 낀 반투명 유리창처럼, 카드 뒤쪽에 있는 화려한 배경이나 조명이 은은하게 비쳐 보이는 최신 디자인 트렌드입니다.',
+        whyUse: '단순한 단색 배경 카드보다 훨씬 입체적이고 미래지향적인 세련된 다크 모드 감성을 연출합니다.',
+        prompt: '카드의 반투명 배경과 백드롭 블러를 적용한 글래스모피즘 스타일을 쓰고 텍스트 대비는 유지해 줘.',
+        tip: '뒤쪽 배경이 비치다 보면 글씨가 잘 안 읽힐 수 있으므로, 텍스트와 배경 간의 대비율(명암비)을 반드시 확보해야 합니다.'
+      },
+      {
+        id: 22,
+        category: 'effect',
+        categoryKo: '효과',
+        nameEn: 'Parallax Scrolling',
+        nameKo: '패럴렉스 스크롤링',
+        timestamp: '8:38',
+        timeSec: 518,
+        summary: '깊이감 있는 시차',
+        description: '기차 창밖을 볼 때 가까운 가로수는 빠르게 지나가고 먼 산은 천천히 움직이듯, 전경 요소와 배경 장식이 서로 다른 속도로 스크롤되는 원근감 기법입니다.',
+        whyUse: '평면적인 웹페이지에 깊은 3D 공간감을 부여하여 방문자의 시선을 압도하는 인상적인 랜딩페이지를 완성합니다.',
+        prompt: '히어로 섹션의 배경 장식에 약한 패럴렉스 스크롤링을 넣고 모바일과 모션 감소 설정에서는 효과를 줄여 줘.',
+        tip: '효과가 너무 강하면 멀미를 유발할 수 있으므로 속도 차이를 1.2x~1.4x 정도로 은은하게 주어야 합니다.'
+      },
+      {
+        id: 23,
+        category: 'effect',
+        categoryKo: '효과',
+        nameEn: 'Scroll Snap',
+        nameKo: '스크롤 스냅',
+        timestamp: '9:05',
+        timeSec: 545,
+        summary: '섹션 단위로 착 정렬',
+        description: '스크롤을 살짝만 굴려도 자석에 착 달라붙듯 화면이 다음 섹션의 정확한 시작선에 딱 맞춰 자동으로 정렬되는 기능입니다.',
+        whyUse: '섹션 중간에 어정쩡하게 멈춰 서서 제목이 잘려 보이는 현상을 막고, 전체 화면 프레젠테이션형 사이트를 구현합니다.',
+        prompt: '전체 화면으로 구성한 소개 섹션에 스크롤 스냅을 적용해서 스크롤할 때 각 섹션에 자연스럽게 정렬되게 해 줘.',
+        tip: '내용이 긴 섹션에서는 스크롤이 강제로 튀어 사용성을 해칠 수 있으므로 `100vh` 높이의 슬라이드형 페이지에만 제한적으로 사용하세요.'
+      },
+      {
+        id: 24,
+        category: 'effect',
+        categoryKo: '효과',
+        nameEn: 'Micro-interaction',
+        nameKo: '마이크로 인터랙션',
+        timestamp: '9:25',
+        timeSec: 565,
+        summary: '작은 반응 애니메이션',
+        description: '좋아요를 누르면 하트가 통통 튀어오르거나, 저장 버튼을 누르면 로딩 스피너가 돌다가 초록색 체크로 바뀌는 세밀한 반응 애니메이션입니다.',
+        whyUse: '거창한 전체 페이지 애니메이션보다, 사용자의 작은 행동에 즉각적인 시각적 피드백을 주어 "내 명령이 처리되었구나" 하는 즐거움을 줍니다.',
+        prompt: '저장 버튼을 누르면 로딩 상태를 거쳐 체크 아이콘으로 바뀌는 짧은 마이크로 인터랙션을 만들어 줘.',
+        tip: '반응 시간은 0.3초~0.5초 이내로 짧게 끝나야 작업 흐름을 방해하지 않습니다.'
+      }
+    ];
+
+    let currentSelectedTermId = 1;
+
+    // 아이콘 렌더링
+    lucide.createIcons();
+
+    // 초기 실행: 퀵 탭 생성 및 1번 항목 상세 뷰 바인딩
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuickTabs();
+      showTermDetail(1, false);
+    });
+
+    // 1. 상단 가로 퀵 탭 바 동적 렌더링
+    function renderQuickTabs() {
+      const container = document.getElementById('quickTabList');
+      container.innerHTML = TERMS_DATA.map(t => `
+        <button 
+          id="qtab-${t.id}"
+          onclick="showTermDetail(${t.id})"
+          class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium transition flex items-center gap-1 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/60">
+          <span class="w-1.5 h-1.5 rounded-full ${t.category === 'layout' ? 'bg-amber-400' : t.category === 'component' ? 'bg-cyan-400' : 'bg-purple-400'}"></span>
+          <span>${t.id}. ${t.nameKo}</span>
+        </button>
+      `).join('');
+    }
+
+    // 2. 용어 상세 정보 표시 함수
+    function showTermDetail(termId, shouldScroll = true) {
+      const term = TERMS_DATA.find(t => t.id === termId);
+      if (!term) return;
+
+      currentSelectedTermId = termId;
+
+      // 상단 드롭다운 값 동기화
+      document.getElementById('termSelectDropdown').value = String(termId);
+
+      // 상단 퀵 탭 활성화 스타일 갱신
+      TERMS_DATA.forEach(t => {
+        const btn = document.getElementById(`qtab-${t.id}`);
+        if (!btn) return;
+        if (t.id === termId) {
+          btn.className = 'shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold transition flex items-center gap-1 bg-amber-500 text-slate-950 shadow-md';
+        } else {
+          btn.className = 'shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium transition flex items-center gap-1 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/60';
+        }
+      });
+
+      // 상세 브리핑 카드 내용 업데이트
+      const badge = document.getElementById('detailBadgeCat');
+      badge.innerText = term.categoryKo;
+      badge.className = `text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+        term.category === 'layout' ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' :
+        term.category === 'component' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30' :
+        'bg-purple-500/20 text-purple-300 border-purple-500/30'
+      }`;
+
+      document.getElementById('detailTimestamp').innerHTML = `<i data-lucide="clock" class="w-3 h-3 text-red-400"></i> 영상 ${term.timestamp}`;
+      document.getElementById('detailVideoLink').href = `https://youtu.be/mlhKEy-2bgI?t=${term.timeSec}`;
+      document.getElementById('detailTitleKo').innerText = term.nameKo;
+      document.getElementById('detailTitleEn').innerText = `(${term.nameEn})`;
+      document.getElementById('detailSummary').innerText = `${term.summary} — ${term.whyUse}`;
+      document.getElementById('detailDescription').innerText = term.description;
+      document.getElementById('detailPromptText').innerText = `"${term.prompt}"`;
+
+      // 상세 섹션 노출
+      document.getElementById('detailBriefingSection').classList.remove('hidden');
+
+      // 치트시트 카드 하이라이트 효과
+      highlightCheatsheetCard(termId);
+
+      // 스크롤 이동
+      if (shouldScroll) {
+        scrollToCurrentCard();
+      }
+
+      lucide.createIcons();
+    }
+
+    // 3. 상단 드롭다운 변경 시 호출
+    function onSelectTermFromDropdown(val) {
+      if (!val) return;
+      showTermDetail(parseInt(val, 10), true);
+    }
+
+    // 4. 치트시트 카드 하이라이트 및 포커스
+    function highlightCheatsheetCard(termId) {
+      document.querySelectorAll('.term-card').forEach(c => c.classList.remove('card-highlight'));
+      const targetCard = document.getElementById(`card-term-${termId}`);
+      if (targetCard) {
+        targetCard.classList.add('card-highlight');
+      }
+    }
+
+    // 5. 해당 카드로 부드럽게 스크롤
+    function scrollToCurrentCard() {
+      const targetCard = document.getElementById(`card-term-${currentSelectedTermId}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // 6. 상세 설명 창 닫기
+    function closeDetailCard() {
+      document.getElementById('detailBriefingSection').classList.add('hidden');
+    }
+
+    // 7. 프롬프트 복사 함수
+    function copyCurrentDetailPrompt() {
+      const text = document.getElementById('detailPromptText').innerText.replace(/^"|"$/g, '');
+      navigator.clipboard.writeText(text).then(() => {
+        triggerToast('AI 추천 프롬프트가 클립보드에 복사되었습니다!');
+      }).catch(() => {
+        prompt('Ctrl+C로 복사하세요:', text);
+      });
+    }
+
+    // 8. 글로벌 토스트 알림
+    function triggerToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2 bg-slate-900 border border-slate-700 text-slate-100 px-4 py-2.5 rounded-xl shadow-2xl text-xs transform translate-y-3 opacity-0 transition-all duration-300';
+      toast.innerHTML = `<div class="w-2 h-2 rounded-full bg-emerald-400"></div><span>${msg}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-3', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // 9. 카테고리 필터
+    function filterCategory(cat) {
+      document.querySelectorAll('.cat-filter-btn').forEach(b => {
+        b.className = 'cat-filter-btn px-3 py-1.5 rounded-lg font-medium transition bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700/60';
+      });
+      document.getElementById('tab-' + cat).className = 'cat-filter-btn px-3 py-1.5 rounded-lg font-bold transition bg-amber-500 text-slate-950 shadow-sm';
+
+      const colL = document.getElementById('col-layout');
+      const colC = document.getElementById('col-component');
+      const colE = document.getElementById('col-effect');
+
+      colL.style.display = (cat === 'all' || cat === 'layout') ? '' : 'none';
+      colC.style.display = (cat === 'all' || cat === 'component') ? '' : 'none';
+      colE.style.display = (cat === 'all' || cat === 'effect') ? '' : 'none';
+    }
+
+    // 10. 실시간 검색
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('.term-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+        card.style.display = (text.includes(q) || kw.includes(q)) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

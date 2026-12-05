@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "ff86c109-0f21-4f54-bf2b-0902ee2c2e74",
+  "revision": 1,
+  "name": "SBS아카데미게임학원 분당점",
+  "updatedAt": "2026-10-20T10:25:19.199962Z",
+  "academy": {
+    "name": "SBS아카데미게임학원 분당점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "SBS아카데미게임학원 분당점, SBS메인지점 분당점, 분당게임학원, 분당SBS게임학원,분당게임원화학원,게임그래픽, 분당웹툰학원,분당게임그래픽학원,분당코딩학원,성남게임프로그래밍학원,분당디지털드로잉학원,분당게임배경학원,분당유니티학원, 게임프로그래밍, 게임엔진, 3D맥스, 3D그래픽스, 3D프린터학원, 분당스파인학원",
+    "phone": "031-607-8885",
+    "url": "https://bundang.sbsgameacademy.com",
+    "address": "경기 성남시 분당구 서현동 248-5 코코프라자 5층 501호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#08cee8",
+      "border": "#222222"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "5924b233-e1ef-456c-81b3-718b54cd6eeb",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "4a62a264-3c54-4a9d-a358-c8b41156e694",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미게임학원 분당점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-607-8885",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5597cf24-dbc6-47d4-8df2-dbea143cf54a",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "SBS아카데미게임학원",
+            "body": "SBS아카데미게임학원 분당점, SBS메인지점 분당점, 분당게임학원, 분당SBS게임학원,분당게임원화학원,게임그래픽, 분당웹툰학원,분당게임그래픽학원,분당코딩학원,성남게임프로그래밍학원,분당디지털드로잉학원,분당게임배경학원,분당유니티학원, 게임프로그래밍, 게임엔진, 3D맥스, 3D그래픽스, 3D프린터학원, 분당스파인학원",
+            "button": "입학 상담 신청",
+            "link": "031-607-8885",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1ba54eb1-8d1b-45b8-8a38-1b9bd4610134",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "프로젝트",
+            "body": "Team Project\n게임개발 및 각종 이력에 필요한 필수 요소로 구성된SBS아카데미게임학원의 시그니처\nGAME JAM48시간 동안 기획부터 개발까지 2박 3일 직접 게임을 만드는 창작 축제!\nGAME JAM48시간 동안 기획부터 개발까지 2박 3일 직접 게임을 만드는 창작 축제!\nGAME JAM",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f595519b-751e-4954-8a29-6ad16ad1d96c",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "031-607-8885",
+            "body": "수강료조회최대 40% 할인\n국비지원조회\n맞춤과정찾기\n방학특강조회\n국비지원조회",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b886700a-d419-4ddf-8026-db1fa610137d",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "de544e41-c5a4-4494-8f93-10b5fd9fb1fc",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0a59b679-2eab-4d36-b989-35dcc6cd4674",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-607-8885\n위치: 경기 성남시 분당구 서현동 248-5 코코프라자 5층 501호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-607-8885",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4b6900ea-e21e-4c7d-8b2c-ee2384054328",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 SBS아카데미게임학원 분당점. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 서현동 248-5 코코프라자 5층 501호 | 대표번호: 031-607-8885",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

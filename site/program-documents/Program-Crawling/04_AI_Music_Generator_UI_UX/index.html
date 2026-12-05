@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 음악 생성 AI 10선 UI/UX 벤치마크 & 인텔리전스 대시보드</title>
+  
+  <!-- Pretendard 한글 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js & Lucide 아이콘 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #6366F1, #4F46E5);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+    }
+    /* 모의 UI 프리뷰 전용 스타일 */
+    .mockup-window {
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .wave-bar {
+      transition: height 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- 1. 최상단 헤더 네비게이션 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
+          <i data-lucide="music-4" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900">글로벌 음악 생성 AI Top 10 UI/UX 벤치마크</h1>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">신규 앱 기획자용 레퍼런스</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">인기 순위별 인터페이스 해부, 컴포넌트 구조, 화면 미리보기, 장단점 및 비용 완전 분석</p>
+        </div>
+      </div>
+      
+      <!-- 상단 액션 -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex flex-col text-right">
+          <span class="text-xs text-slate-400">UI/UX 화면 프리뷰</span>
+          <span class="text-sm font-bold text-slate-800 flex items-center justify-end gap-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            10대 앱 고해상도 시뮬레이터 탑재
+          </span>
+        </div>
+        <button onclick="switchTab('guideTab')" class="px-3.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="compass" class="w-4 h-4 text-indigo-600"></i>
+          <span>앱 기획 가이드</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 상단 네비게이션 탭 -->
+  <nav class="sticky top-16 z-30 bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1">
+        <span class="text-[11px] font-bold text-slate-400 bg-slate-100 px-2 py-1.5 rounded-md whitespace-nowrap">분석 관점</span>
+        
+        <button onclick="switchTab('top10Tab')" id="tabBtn_top10Tab" class="tab-btn px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition bg-indigo-600 text-white shadow-xs whitespace-nowrap active">
+          <i data-lucide="trophy" class="w-4 h-4 text-amber-300"></i>
+          <span>Top 10 종합 랭킹 & 미리보기</span>
+        </button>
+
+        <button onclick="switchTab('guideTab')" id="tabBtn_guideTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="component" class="w-4 h-4 text-purple-500"></i>
+          <span>음악 앱 UI 필수 6대 컴포넌트</span>
+        </button>
+        
+        <button onclick="switchTab('uiuxTab')" id="tabBtn_uiuxTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="layout" class="w-4 h-4 text-indigo-500"></i>
+          <span>UI/UX 아키텍처 비교 & 레이더</span>
+        </button>
+        
+        <button onclick="switchTab('pricingTab')" id="tabBtn_pricingTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="coins" class="w-4 h-4 text-emerald-500"></i>
+          <span>요금제 & 라이선스 정책</span>
+        </button>
+        
+        <button onclick="switchTab('specTab')" id="tabBtn_specTab" class="tab-btn px-4 py-1.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+          <i data-lucide="sliders" class="w-4 h-4 text-blue-500"></i>
+          <span>기능 스펙트럼 매트릭스</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. 메인 콘텐츠 컨테이너 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    
+    <!-- ================= 60FPS 실시간 AI 오디오 스펙트럼 & 스템 인터랙티브 스튜디오 ================= -->
+    <section class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-indigo-500/30 relative overflow-hidden my-6">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6 pb-6 border-b border-indigo-900/60">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Live 60FPS Audio Engine
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-3">
+            실시간 AI 오디오 스펙트럼 & 스템(Stem) 분리 랩
+          </h2>
+          <p class="text-sm text-indigo-200/80 mt-1">
+            Suno v4, Udio 1.5, Stable Audio의 타임라인 파형 렌더링 및 4-트랙 스템 분리 인터랙션을 실시간 캔버스 물리 모션으로 체험하세요.
+          </p>
+        </div>
+
+        <!-- 프리셋 선택기 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setAudioTrack('suno')" id="preset_suno" class="track-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-md border border-indigo-400/50 transition-all">
+            🎵 Suno v4 Synthwave
+          </button>
+          <button onclick="setAudioTrack('udio')" id="preset_udio" class="track-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+            🎤 Udio 1.5 K-Pop Vocal
+          </button>
+          <button onclick="setAudioTrack('ambient')" id="preset_ambient" class="track-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+            🌌 Stable Audio Drone
+          </button>
+          <button onclick="setAudioTrack('lofi')" id="preset_lofi" class="track-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+            ☕ Soundraw Lo-Fi Beat
+          </button>
+        </div>
+      </div>
+
+      <!-- 시각화 메인 캔버스 뷰 -->
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+        <!-- 좌측: 주파수 스펙트럼 & 오실로스코프 파형 (2열) -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="bg-slate-950/80 rounded-2xl p-4 border border-indigo-900/50 relative overflow-hidden backdrop-blur-md">
+            <div class="flex items-center justify-between text-xs text-indigo-300 mb-2">
+              <span class="font-mono flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-indigo-400"></span> 32-BAND FFT SPECTRUM & OSCILLOSCOPE
+              </span>
+              <span id="audioTimeDisplay" class="font-mono text-emerald-400 font-bold">01:24 / 03:45 (128 BPM | Key: F# Minor)</span>
+            </div>
+            <div class="relative w-full h-44 bg-black/60 rounded-xl overflow-hidden border border-slate-800">
+              <canvas id="liveAudioSpectrumCanvas" class="w-full h-full block"></canvas>
+              <div id="playheadBar" class="absolute top-0 bottom-0 w-0.5 bg-emerald-400 shadow-[0_0_10px_#34d399] pointer-events-none" style="left: 37%;"></div>
+            </div>
+
+            <!-- 타임라인 스크러버 & 컨트롤 -->
+            <div class="mt-4 flex items-center gap-4">
+              <button id="togglePlayBtn" onclick="toggleAudioPlayback()" class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white flex items-center justify-center shadow-lg transition-transform active:scale-95">
+                <span id="playIcon" class="text-xl">⏸</span>
+              </button>
+
+              <div class="flex-1">
+                <input id="audioScrubber" type="range" min="0" max="100" value="37" oninput="seekAudio(this.value)" class="w-full accent-indigo-500 h-2 bg-slate-800 rounded-lg cursor-pointer">
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-mono">
+                  <span>Intro (0:00)</span>
+                  <span>Verse A (0:45)</span>
+                  <span class="text-indigo-400 font-semibold">Drop / Chorus (1:20)</span>
+                  <span>Bridge (2:10)</span>
+                  <span>Outro (3:15)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 4-트랙 스템 인터랙티브 믹서 -->
+        <div class="bg-slate-950/80 rounded-2xl p-5 border border-indigo-900/50 flex flex-col justify-between backdrop-blur-md">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-3 flex items-center justify-between">
+              <span>AI Stem Separator Live Mixer</span>
+              <span class="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded">Real-time EQ</span>
+            </div>
+            
+            <div class="space-y-3">
+              <!-- Drums Stem -->
+              <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-lg">🥁</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Drums & Percussion</div>
+                    <div class="text-[10px] text-slate-400">Kick, Snare, Hi-hats</div>
+                  </div>
+                </div>
+                <button onclick="toggleStem('drums', this)" class="px-2.5 py-1 text-xs rounded-lg font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30">MUTE</button>
+              </div>
+
+              <!-- Bass Stem -->
+              <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-lg">🎸</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Sub Bass & 808</div>
+                    <div class="text-[10px] text-slate-400">Low-end punch (40-120Hz)</div>
+                  </div>
+                </div>
+                <button onclick="toggleStem('bass', this)" class="px-2.5 py-1 text-xs rounded-lg font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30">MUTE</button>
+              </div>
+
+              <!-- Vocals Stem -->
+              <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-lg">🎙️</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Synthesized Vocals</div>
+                    <div class="text-[10px] text-slate-400">Lead melody & harmony</div>
+                  </div>
+                </div>
+                <button onclick="toggleStem('vocals', this)" class="px-2.5 py-1 text-xs rounded-lg font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30">MUTE</button>
+              </div>
+
+              <!-- Synth Stem -->
+              <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-lg">🎹</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Synth & Arpeggio</div>
+                    <div class="text-[10px] text-slate-400">Pad layers & FX</div>
+                  </div>
+                </div>
+                <button onclick="toggleStem('synth', this)" class="px-2.5 py-1 text-xs rounded-lg font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30">MUTE</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+            <span>Dynamic Inpainting Range</span>
+            <span class="font-mono text-indigo-400 font-semibold">[01:15 ~ 01:45] Auto-Loop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI 요약 인포박스 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">가장 추천하는 UI 패턴</div>
+          <div class="text-sm font-bold text-slate-900">Simple + Custom 탭 듀얼</div>
+          <div class="text-[11px] text-indigo-600 font-semibold">초보자·전문가 동시 만족 (Suno)</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+          <i data-lucide="brush" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">최고의 타임라인 인터랙션</div>
+          <div class="text-sm font-bold text-slate-900">구간 인페인팅 브러시</div>
+          <div class="text-[11px] text-purple-600 font-semibold">마음에 드는 소절만 재합성 (Udio)</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <i data-lucide="blocks" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">직관성 1위 편곡 에디터</div>
+          <div class="text-sm font-bold text-slate-900">마디별 컬러 블록 시퀀서</div>
+          <div class="text-[11px] text-emerald-600 font-semibold">악기 On/Off 마우스 조작 (Soundraw)</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="gauge" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-xs font-medium text-slate-500">생성 대기시간 UX 솔루션</div>
+          <div class="text-sm font-bold text-slate-900">2트랙 병렬 + 실시간 파형</div>
+          <div class="text-[11px] text-amber-600 font-semibold">지루함 방지 및 선택권 제공</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: TOP 10 종합 랭킹 & 탐색기 -->
+    <!-- ========================================== -->
+    <section id="top10Tab" class="space-y-6">
+      <!-- 필터 및 검색 컨트롤 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="searchInput" oninput="filterCards()" placeholder="앱 이름, UI 특징(스포티파이형, 블록형, 인페인팅), 주력 장르 검색..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-slate-50/50">
+          </div>
+          
+          <!-- 카테고리 필터 칩 -->
+          <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 sm:pb-0">
+            <button onclick="setCategoryFilter('all')" class="cat-chip active px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">전체 (10)</button>
+            <button onclick="setCategoryFilter('vocal')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">보컬/대중가요</button>
+            <button onclick="setCategoryFilter('bgm')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">영상 BGM/시퀀서</button>
+            <button onclick="setCategoryFilter('cinematic')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">클래식/DAW</button>
+            <button onclick="setCategoryFilter('free')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">무료 크레딧</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10대 AI 카드 그리드 컨테이너 -->
+      <div id="aiCardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: 신규 앱 기획자용 UI/UX 필수 6대 컴포넌트 가이드 -->
+    <!-- ========================================== -->
+    <section id="guideTab" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-lg relative overflow-hidden">
+        <div class="max-w-3xl space-y-3 relative z-10">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-300"></i>
+            음악 생성 앱 자체 제작 가이드라인
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">당신이 만들 음악 생성 앱에 즉시 적용해야 할 6대 핵심 UI 컴포넌트</h2>
+          <p class="text-xs sm:text-sm text-indigo-200/90 leading-relaxed">
+            전 세계 1위부터 10위까지의 음악 생성 AI들이 검증해 낸 최적의 사용자 경험(UX) 패턴을 분석하여, 신규 프로덕트에 바로 이식할 수 있도록 정리한 표준 설계 지침입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- 컴포넌트 1 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">
+              01
+            </div>
+            <h3 class="text-base font-bold text-slate-900">프롬프트 듀얼 스위처 (Simple vs Custom)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Suno AI</strong><br>
+              초보자는 단 한 줄의 자연어 프롬프트("신나는 여름 팝송")만 원하지만, 뮤지션은 [가사 입력창], [장르 태그], [보컬 성별], [BPM]을 직접 통제하고 싶어 합니다. 상단에 탭 토글을 두어 두 집단을 모두 수용해야 이탈률을 80% 줄일 수 있습니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-indigo-600 block mb-0.5">💡 기획 팁</span>
+            가사 입력창에는 `[Verse]`, `[Chorus]`, `[Guitar Solo]` 같은 구조 힌트 버튼을 칩(Chip) 형태로 제공하세요.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 2 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-sm">
+              02
+            </div>
+            <h3 class="text-base font-bold text-slate-900">생성 지연시간(Latency) 시각화 UX</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Suno & ElevenLabs</strong><br>
+              음악 생성은 텍스트 생성보다 긴 15~30초가 소요됩니다. 단순 스피너는 체감 대기시간을 늘립니다. '실시간 파형 빌드업 애니메이션', '가사 토큰 실시간 렌더링', '버전 A/B 2개 병렬 생성 프로그레스'를 노출해 기대감을 극대화하세요.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-purple-600 block mb-0.5">💡 기획 팁</span>
+            곡이 100% 완료되기 전 15초 분량의 인트로를 먼저 스트리밍 재생시켜 청각적 피드백을 즉시 제공하세요.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 3 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
+              03
+            </div>
+            <h3 class="text-base font-bold text-slate-900">블록형 편곡 시퀀서 (Block Sequencer)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Soundraw & Beatoven</strong><br>
+              완성된 곡 전체를 마음에 들지 않는다고 통째로 버리는 것은 최악의 UX입니다. 곡을 [Intro], [Verse], [Chorus], [Outro] 마디 블록으로 쪼개고, 각 블록에서 드럼을 끄거나 에너지를 낮출 수 있는 On/Off 토글을 제공해야 합니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-emerald-600 block mb-0.5">💡 기획 팁</span>
+            영상 제작자를 위해 영상 파일(MP4)을 업로드하고 오디오 타임라인과 나란히 싱크를 맞추는 뷰를 배치하세요.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 4 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center font-bold text-sm">
+              04
+            </div>
+            <h3 class="text-base font-bold text-slate-900">구간 재합성 (Inpainting Brush)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Udio</strong><br>
+              곡 전체는 환상적인데 특정 10초 구간에서 보컬 발음이 뭉개지거나 솔로 기타가 튀는 경우가 많습니다. 파형을 마우스로 드래그하여 해당 구간만 프롬프트를 다시 적용해 덧칠하듯 생성하는 인페인팅 브러시는 헤비 유저의 필수 기능입니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-pink-600 block mb-0.5">💡 기획 팁</span>
+            이전 생성 버전과의 A/B 토글 비교 듣기 버튼을 파형 바로 위에 플로팅으로 띄워주세요.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 5 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">
+              05
+            </div>
+            <h3 class="text-base font-bold text-slate-900">인터랙티브 단어 가중치 칩 (Prompt Chips)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: Google MusicFX</strong><br>
+              프롬프트 창에 긴 문장을 타이핑하는 대신, 'Cyberpunk', 'Acoustic Guitar', 'BPM 128'과 같은 핵심 키워드가 알약(Chip) 형태로 시각화되고, 각 칩의 슬라이더를 올려 악기 비중을 실시간 조절하는 직관적 인터랙션입니다.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-amber-600 block mb-0.5">💡 기획 팁</span>
+            음악을 잘 모르는 사용자도 클릭 한 번으로 장르와 무드를 조합할 수 있어 진입 장벽을 완전히 허물어줍니다.
+          </div>
+        </div>
+
+        <!-- 컴포넌트 6 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold text-sm">
+              06
+            </div>
+            <h3 class="text-base font-bold text-slate-900">원클릭 스템(Stem) 분리 및 멀티 믹서</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>참고 벤치마크: ElevenLabs & Soundraw</strong><br>
+              곡이 완성된 후 [Stems 분리] 버튼을 누르면 단일 오디오가 즉시 '보컬 / 드럼 / 베이스 / 기타 / 건반'의 5트랙으로 분리됩니다. 사용자가 보컬만 뮤트(MR 트랙)하거나 드럼 볼륨을 낮출 수 있는 미니 믹서 패널을 구축하세요.
+            </p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+            <span class="font-bold text-cyan-600 block mb-0.5">💡 기획 팁</span>
+            유료 요금제(Pro 플랜)의 핵심 결제 유도(Paywall) 트리거 기능으로 스템 다운로드를 배치하는 것이 업계 표준입니다.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: UI/UX 아키텍처 비교 & 레이더 -->
+    <!-- ========================================== -->
+    <section id="uiuxTab" class="hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="layout" class="w-5 h-5 text-indigo-600"></i>
+              음악 생성 AI 인터페이스 패턴 & 레이더 벤치마크
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">10대 툴의 레이아웃 설계 철학, 피드백 속도, 초보자 vs 전문가 타겟팅 분석</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <!-- 레이더 차트 -->
+          <div class="lg:col-span-5 bg-slate-50/80 p-4 rounded-xl border border-slate-200/80 flex flex-col items-center">
+            <h3 class="text-xs font-bold text-slate-700 mb-2">상위 3대 툴 UI/UX 다각도 평가 (Suno vs Udio vs Soundraw)</h3>
+            <div class="w-full max-w-[340px] aspect-square">
+              <canvas id="uiuxRadarChart"></canvas>
+            </div>
+          </div>
+
+          <!-- UI/UX 트렌드 3대 축 -->
+          <div class="lg:col-span-7 space-y-3 text-xs">
+            <div class="p-4 bg-indigo-50/70 border border-indigo-100 rounded-xl">
+              <div class="font-bold text-indigo-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="disc" class="w-4 h-4 text-indigo-600"></i>
+                1. Spotify형 '피드 + 고정 바텀 플레이어' 패턴 (Suno, Boomy)
+              </div>
+              <p class="text-indigo-800 leading-relaxed">
+                좌측 사이드바(메뉴/생성폼) + 중앙 피드(곡 카드 목록) + 하단 고정 오디오 플레이어로 이어지는 가장 검증된 음악 앱 레이아웃입니다. 사용자가 다른 곡을 탐색하면서도 현재 재생 중인 곡을 제어할 수 있어 체류 시간이 가장 깁니다.
+              </p>
+            </div>
+
+            <div class="p-4 bg-purple-50/70 border border-purple-100 rounded-xl">
+              <div class="font-bold text-purple-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="split" class="w-4 h-4 text-purple-600"></i>
+                2. 타임라인 '계층형 트리(Tree) & 인페인팅' 패턴 (Udio)
+              </div>
+              <p class="text-purple-800 leading-relaxed">
+                곡을 일직선으로 듣는 것이 아니라, 32초 모듈에서 파생된 여러 버전(버전 1, 버전 2)을 가지치기하듯 시각화합니다. 특정 구간을 재합성할 때 이전 버전으로 원클릭 롤백할 수 있는 안정감을 제공합니다.
+              </p>
+            </div>
+
+            <div class="p-4 bg-emerald-50/70 border border-emerald-100 rounded-xl">
+              <div class="font-bold text-emerald-900 mb-1 flex items-center gap-1.5">
+                <i data-lucide="layout-grid" class="w-4 h-4 text-emerald-600"></i>
+                3. 마디 기반 '인터랙티브 컬러 블록 시퀀서' 패턴 (Soundraw, Beatoven)
+              </div>
+              <p class="text-emerald-800 leading-relaxed">
+                악보나 복잡한 신호 파형 대신 인트로(하늘색), 후렴(진한 파란색) 등 직관적 컬러 블록을 나열합니다. 사용자가 블록을 클릭하여 길이 조절 및 악기 구성을 커스텀하는 비주얼 편곡의 모범 사례입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10종 개별 UI/UX 심층 카드 -->
+      <div id="uiuxDetailGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: 요금제 & 비용 심층 분석 -->
+    <!-- ========================================== -->
+    <section id="pricingTab" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">플랫폼별 입문 유료 플랜 월 구독료 ($ USD)</h3>
+              <p class="text-xs text-slate-500">기본 유료 티어의 월간 결제 기준 가격 비교</p>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="pricingBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1">상업적 라이선스 & 비즈니스 모델(BM) 분석</h3>
+            <p class="text-xs text-slate-500 mb-4">자체 음악 앱 출시 시 참고할 요금제 설계 팁</p>
+            
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-600"></i>
+                  무료 플랜 = '바이럴 유입 & 개인 청취 전용'
+                </span>
+                무료 사용자에게는 하루 5~10곡 생성 기회를 주되, 음원 다운로드나 유튜브 상업 수익 창출을 제한하여 유료 전환(Conversion)을 유도합니다.
+              </div>
+
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                  $10 내외의 매력적인 입문 티어
+                </span>
+                Suno, Udio, Beatoven 모두 월 $10(연납 시 $8) 구간에 주력하여 개인 크리에이터들의 구독 진입 장벽을 낮추고 있습니다.
+              </div>
+
+              <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900">
+                <span class="font-bold flex items-center gap-1 mb-0.5">
+                  <i data-lucide="shield" class="w-3.5 h-3.5 text-blue-600"></i>
+                  Pro 티어의 차별화 혜택: 스템(Stem) 분리 & WAV
+                </span>
+                무손실 WAV 다운로드와 보컬/반주 개별 스템 추출 권한을 고가 티어($25~$30)에 묶어 고관여 음악 전문가를 락인(Lock-in)합니다.
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>* 크롤링 벤치마크 기준일: 2026</span>
+            <span class="text-indigo-600 font-semibold">10대 플랫폼 전수 분석</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 요금제 비교 테이블 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="table" class="w-4 h-4 text-indigo-600"></i>
+            10대 음악 AI 요금제 & 크레딧 전수 비교표
+          </h3>
+          <span class="text-xs text-slate-400">가로 스크롤을 통해 전체 확인이 가능합니다</span>
+        </div>
+        
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 whitespace-nowrap">순위 / 플랫폼</th>
+                <th class="p-3.5 whitespace-nowrap">무료 플랜 혜택</th>
+                <th class="p-3.5 whitespace-nowrap">입문 유료 플랜 (월 / 연납)</th>
+                <th class="p-3.5 whitespace-nowrap">상위/프로 플랜</th>
+                <th class="p-3.5 whitespace-nowrap">상업적 이용 권한</th>
+                <th class="p-3.5 whitespace-nowrap">다운로드 포맷</th>
+                <th class="p-3.5 whitespace-nowrap text-center">미리보기 & 상세</th>
+              </tr>
+            </thead>
+            <tbody id="pricingTableBody" class="divide-y divide-slate-100">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: 상세 기능 스펙트럼 (매트릭스) -->
+    <!-- ========================================== -->
+    <section id="specTab" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
+              엔진별 핵심 기능 매트릭스 비교
+            </h2>
+            <p class="text-xs text-slate-500">보컬/가사 지원 여부, 스템(Stem) 분리, MIDI 추출, 최대 길이 등 상세 기술 스펙</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">● 지원</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800">▲ 부분/유료</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">✕ 미지원</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 whitespace-nowrap">플랫폼</th>
+                <th class="p-3.5 whitespace-nowrap text-center">보컬/가사 생성</th>
+                <th class="p-3.5 whitespace-nowrap text-center">스템(Stem) 분리</th>
+                <th class="p-3.5 whitespace-nowrap text-center">MIDI 다운로드</th>
+                <th class="p-3.5 whitespace-nowrap text-center">최대 곡 길이</th>
+                <th class="p-3.5 whitespace-nowrap text-center">음질/샘플레이트</th>
+                <th class="p-3.5 whitespace-nowrap text-center">구간편집(Inpaint)</th>
+                <th class="p-3.5 whitespace-nowrap text-center">모바일 앱</th>
+                <th class="p-3.5 whitespace-nowrap">주력 분야</th>
+              </tr>
+            </thead>
+            <tbody id="specTableBody" class="divide-y divide-slate-100">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 심층 분석 & 화면 미리보기 팝업 모달 -->
+  <!-- ========================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-100">
+      
+      <!-- 모달 상단 헤더 -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50 via-indigo-50/20 to-white">
+        <div class="flex items-center gap-3">
+          <div id="modalLogo" class="w-11 h-11 rounded-2xl flex items-center justify-center text-white text-sm font-black shadow-md">
+            <!-- 로고 텍스트 -->
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modalRank" class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">1위</span>
+              <h3 id="modalName" class="text-lg sm:text-xl font-bold text-slate-900">Suno</h3>
+              <span id="modalVersion" class="text-xs text-slate-500 font-medium">v3.5 / v4</span>
+            </div>
+            <p id="modalTagline" class="text-xs text-slate-500 mt-0.5">자연어 프롬프트 하나로 완성도 높은 보컬 및 반주 완곡 생성</p>
+          </div>
+        </div>
+        
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 모달 서브 탭 (미리보기 / UI 스펙 / 장단점 & 요금) -->
+      <div class="px-5 border-b border-slate-200 bg-slate-50/80 flex items-center gap-4 text-xs font-bold">
+        <button onclick="switchModalTab('mockupTab')" id="modalTabBtn_mockupTab" class="py-2.5 border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-1.5 transition">
+          <i data-lucide="monitor" class="w-4 h-4"></i>
+          <span>🎨 화면 인터페이스 미리보기</span>
+        </button>
+        <button onclick="switchModalTab('specDetailTab')" id="modalTabBtn_specDetailTab" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>📐 UI/UX 구조 & 컴포넌트 해부</span>
+        </button>
+        <button onclick="switchModalTab('pricingDetailTab')" id="modalTabBtn_pricingDetailTab" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+          <span>⚖️ 장단점 & 요금제 상세</span>
+        </button>
+      </div>
+
+      <!-- 모달 스크롤 본문 -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 custom-scrollbar text-xs">
+        
+        <!-- SUB-TAB 1: 인터페이스 모의 화면 미리보기 -->
+        <div id="modalSubTab_mockupTab" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-indigo-600"></i>
+              실제 앱 인터페이스 고해상도 시뮬레이션
+            </span>
+            <span class="text-[11px] text-slate-400">앱 기획 시 레이아웃 배치를 참고하세요</span>
+          </div>
+
+          <!-- 실제 앱 목업 시뮬레이터 컨테이너 -->
+          <div id="modalMockupContainer" class="rounded-2xl overflow-hidden mockup-window bg-slate-900 border border-slate-700 text-slate-200">
+            <!-- JS에서 동적 주입 -->
+          </div>
+
+          <!-- 기획 포인트 하이라이트 박스 -->
+          <div class="p-3.5 bg-indigo-50/80 border border-indigo-200/80 rounded-2xl flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h5 class="font-bold text-indigo-950 text-xs mb-0.5">내 앱에 이식할 핵심 UI 인사이트 (Key Takeaway)</h5>
+              <p id="modalKeyTakeaway" class="text-indigo-800 leading-relaxed text-xs">
+                <!-- 벤치마크 팁 -->
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: UI/UX 구조 & 컴포넌트 해부 -->
+        <div id="modalSubTab_specDetailTab" class="hidden space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+            <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
+              <i data-lucide="layout" class="w-4 h-4 text-indigo-600"></i>
+              화면 구성 체계 및 사용성 심층 검토
+            </h4>
+            <div id="modalUiUxReview" class="text-slate-700 leading-relaxed space-y-2">
+              <!-- UI/UX 리뷰 내용 -->
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/60">
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">인터페이스 레이아웃</span>
+                <span id="modalUiLayout" class="font-bold text-slate-800">스포티파이형 피드</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">초보자 입력 편의</span>
+                <span id="modalInputEase" class="font-bold text-emerald-600">최상 (원클릭)</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">타임라인 정밀도</span>
+                <span id="modalTimeline" class="font-bold text-indigo-600">인페인팅 지원</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <span class="text-slate-400 block text-[10px]">모바일 지원</span>
+                <span id="modalMobile" class="font-bold text-slate-800">전용 앱 제공</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 상세 기능 불릿 -->
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
+            <h5 class="font-bold text-slate-900 text-xs">핵심 기능 목록 (Detailed Features)</h5>
+            <ul id="modalDetailedFeatures" class="space-y-1.5 text-slate-700 list-disc list-inside">
+              <!-- 기능 목록 -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: 장단점 & 요금제 상세 -->
+        <div id="modalSubTab_pricingDetailTab" class="hidden space-y-4">
+          <!-- 장점 / 단점 그리드 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-2">
+              <h5 class="font-bold text-emerald-900 flex items-center gap-1 text-xs">
+                <i data-lucide="thumbs-up" class="w-4 h-4 text-emerald-600"></i>
+                핵심 장점 (Pros)
+              </h5>
+              <ul id="modalProsList" class="space-y-1.5 text-emerald-800 list-disc list-inside">
+                <!-- 장점 리스트 -->
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-2">
+              <h5 class="font-bold text-rose-900 flex items-center gap-1 text-xs">
+                <i data-lucide="thumbs-down" class="w-4 h-4 text-rose-600"></i>
+                단점 및 극복 과제 (Cons)
+              </h5>
+              <ul id="modalConsList" class="space-y-1.5 text-rose-800 list-disc list-inside">
+                <!-- 단점 리스트 -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- 요금제 테이블 -->
+          <div class="space-y-2">
+            <h5 class="font-bold text-slate-900 text-xs">비용 및 플랜별 혜택 정책</h5>
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                  <tr>
+                    <th class="p-2.5">플랜명</th>
+                    <th class="p-2.5">월 구독료</th>
+                    <th class="p-2.5">제공 크레딧 및 분량</th>
+                    <th class="p-2.5">상업적 이용</th>
+                  </tr>
+                </thead>
+                <tbody id="modalPricingTbody" class="divide-y divide-slate-100 text-slate-700">
+                  <!-- 요금제 리스트 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 모달 푸터 액션 -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+          닫기
+        </button>
+        <a id="modalOfficialLink" href="#" target="_blank" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1.5 shadow-sm transition">
+          <span>공식 라이브 사이트 열기</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <p class="font-medium text-slate-700">2026 글로벌 음악 생성 AI 10선 UI/UX 벤치마크 리포트</p>
+        <p class="text-[11px] text-slate-400">신규 오디오/음악 생성 웹 및 모바일 앱 기획을 위한 실무 레퍼런스 데이터베이스</p>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <span>프리미엄 K-Intelligence 대시보드</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: 데이터셋 및 모의 UI 렌더러 -->
+  <!-- ========================================== -->
+  <script>
+    // 10대 음악 생성 AI 전수 데이터셋 (UI/UX 벤치마크 및 모의 화면 데이터 포함)
+    const aiTools = [
+      {
+        id: "suno",
+        rank: 1,
+        name: "Suno AI",
+        company: "Suno, Inc. (미국)",
+        version: "v3.5 / v4",
+        category: "vocal",
+        categoryLabel: "보컬/대중가요",
+        tagline: "자연어 프롬프트 하나로 가사·보컬·고품질 반주를 완벽히 합성하는 대중적 1위 엔진",
+        url: "https://suno.com",
+        bgGradient: "from-blue-600 to-indigo-700",
+        logoText: "SUNO",
+        freeTier: "매일 50 크레딧 (약 10곡 생성 / 개인용)",
+        entryPrice: "$10/월 (연간 결제 시 $8/월)",
+        priceNum: 10,
+        uiuxScore: 9.8,
+        uiuxEase: "최상 (스포티파이 스타일)",
+        uiLayout: "소셜 피드 + 좌측 생성기 + 하단 고정 플레이어",
+        keyTakeaway: "초보자를 위한 'Simple 모드'와 작사가를 위한 'Custom(가사/태그 입력) 모드'의 상단 탭 스위칭, 1회 요청 시 항상 2가지 다른 스타일(Version A, B)을 동시 생성해 주어 선택의 재미를 주는 UX를 반드시 벤치마킹하세요.",
+        uiuxReview: "Spotify를 그대로 연상시키는 다크/라이트 테마 레이아웃입니다. 좌측 패널에서 프롬프트 작성과 가사 구조화([Verse], [Chorus] 태그)를 직관적으로 지원합니다. 생성 요청 즉시 2곡의 트랙이 대기열에 쌓이고 15초 만에 재생 가능한 파형이 나타나 대기 피로도를 극적으로 낮춥니다.",
+        features: [
+          "자연스러운 한국어/영어 남녀 보컬 및 화음 합성",
+          "구조화된 가사 태그([Verse], [Chorus], [Guitar Solo] 등) 지원",
+          "최대 4분 길이의 완곡 생성 및 파트 이어붙이기(Extend)",
+          "V4 모델의 초고해상도 오디오 믹싱 및 노이즈 억제",
+          "Suno Studio를 통한 웹 기반 간이 DAW 멀티트랙 및 스템(Stem) 분리 지원"
+        ],
+        pros: [
+          "보컬 자연스러움과 멜로디의 대중성이 현존 AI 중 가장 탁월함",
+          "단 15초 만에 완성곡 2트랙 동시 생성으로 높은 작업 생산성",
+          "모바일 앱이 매우 잘 만들어져 있어 이동 중 작곡 가능",
+          "유료 결제 시 상업적 이용 및 유튜브 수익 창출 허용"
+        ],
+        cons: [
+          "무료 플랜 곡은 상업적 이용 절대 불가 (유튜브 업로드 시 저작권 클레임 가능)",
+          "가끔 발음 뭉개짐이나 금속성 고주파 아티팩트 발생",
+          "월간 다운로드 곡 수 제한 정책(Pro 20곡, Premier 60곡 등 다운로드 캡) 존재"
+        ],
+        pricingList: [
+          { plan: "Basic (Free)", price: "$0 / 월", credits: "매일 50 크레딧 (약 10곡)", commercial: "✕ 불가 (개인용)" },
+          { plan: "Pro Plan", price: "$10 / 월 ($8 연납)", credits: "월 2,500 크레딧 (약 500곡)", commercial: "● 가능 (유튜브/발매)" },
+          { plan: "Premier Plan", price: "$30 / 월 ($24 연납)", credits: "월 10,000 크레딧 (약 2,000곡)", commercial: "● 가능 (최우선 대기열)" }
+        ],
+        specs: {
+          vocal: "● 지원 (가사/음정 자동생성)",
+          stem: "▲ Pro 이상 지원 (보컬/반주 분리)",
+          midi: "▲ Studio 모드에서 지원",
+          maxDuration: "4분+ (Extend 무제한)",
+          quality: "최대 320kbps MP3 / WAV",
+          inpaint: "▲ 파트 교체 및 이어붙이기",
+          mobile: "● iOS / Android 전용 앱 제공"
+        },
+        mockupType: "suno"
+      },
+      {
+        id: "udio",
+        rank: 2,
+        name: "Udio",
+        company: "Uncharted Labs (전 Google DeepMind 팀)",
+        version: "v1.5",
+        category: "vocal",
+        categoryLabel: "하이파이 보컬/재즈/록",
+        tagline: "전례 없는 초고음질과 독보적인 장르 표현력, 타임라인 구간 편집(Inpaint)의 정점",
+        url: "https://www.udio.com",
+        bgGradient: "from-purple-600 to-pink-600",
+        logoText: "UDIO",
+        freeTier: "월 100 크레딧 (하루 10 크레딧 한도 / 개인용)",
+        entryPrice: "$10/월 (연간 결제 시 $8/월)",
+        priceNum: 10,
+        uiuxScore: 9.5,
+        uiuxEase: "중상 (프로급 타임라인)",
+        uiLayout: "파형 타임라인 + 블록형 트리 구조 브랜치",
+        keyTakeaway: "오디오 파형을 마우스로 드래그하여 특정 소절만 재합성하는 'Inpainting 브러시 인터페이스'와 32초 단위로 인트로/아웃트로를 붙여나가는 '계층형 트리 시각화'를 앱의 고급 편집 기능으로 채택하세요.",
+        uiuxReview: "음악 트리(Tree) 구조를 시각화하여, 마음에 드는 32초 섹션에서 분기하여 인트로/아웃트로를 붙여나가는 구조입니다. 파형 드래그를 통한 인페인팅(Inpainting) UI가 탁월하여 프로듀서가 특정 소절의 가사나 드럼 솔로만 정확히 재녹음하듯 수정할 수 있습니다.",
+        features: [
+          "재즈, 블루스, 클래식 록 등 고난도 장르에서 압도적인 음질과 다이내믹스",
+          "오디오 인페인팅(Inpainting): 특정 구간만 선택해 재합성",
+          "32초 단위 모듈러 확장 방식으로 원하는 전개와 클라이맥스 구현",
+          "가사 타이밍 및 음색 모듈레이션의 세밀한 프롬프트 제어",
+          "최신 v1.5 모델의 선명한 스테레오 필드 및 악기 분리도"
+        ],
+        pros: [
+          "사운드 엔지니어링 관점에서 월등히 뛰어난 음장감과 자연스러운 악기 질감",
+          "원하는 구간만 핀포인트로 수정할 수 있는 막강한 인페인팅 기능",
+          "다양한 마이너 장르(프로그레시브 록, 소울, 재즈 앙상블) 재현력 탁월",
+          "유료 플랜 결제 시 상업적 라이선스 제공"
+        ],
+        cons: [
+          "기본 생성 단위가 32초 모듈이라 완성곡을 빌드업하는 데 손이 많이 감",
+          "초보자에게는 Suno에 비해 인터페이스와 프롬프트 가중치 설정이 다소 복잡함",
+          "무료 플랜의 일일 크레딧 캡(10크레딧)이 다소 타이트함"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "월 100 크레딧 (일 10제한)", commercial: "✕ 불가" },
+          { plan: "Standard", price: "$10 / 월 ($8 연납)", credits: "월 1,200 크레딧 (약 120곡 완성)", commercial: "● 가능" },
+          { plan: "Pro", price: "$30 / 월 ($24 연납)", credits: "월 4,800 크레딧 (대용량 작업)", commercial: "● 가능 (고속 생성)" }
+        ],
+        specs: {
+          vocal: "● 지원 (고난도 창법 완벽소화)",
+          stem: "● 오디오 스템 분리 지원",
+          midi: "✕ 미지원 (오디오 전용)",
+          maxDuration: "15분+ (섹션 빌드업)",
+          quality: "최대 48kHz WAV 다운로드",
+          inpaint: "● 업계 최고 수준 파형 브러시",
+          mobile: "▲ 모바일 웹 최적화"
+        },
+        mockupType: "udio"
+      },
+      {
+        id: "soundraw",
+        rank: 3,
+        name: "Soundraw",
+        company: "Soundraw Inc. (일본/글로벌)",
+        version: "v2.0",
+        category: "bgm",
+        categoryLabel: "영상/크리에이터 BGM",
+        tagline: "영상 타임라인에 딱 맞추는 인터랙티브 블록 에디터, 100% 저작권 안전 BGM",
+        url: "https://soundraw.io",
+        bgGradient: "from-emerald-600 to-teal-700",
+        logoText: "SOUND",
+        freeTier: "무제한 생성 및 미리듣기 가능 (다운로드는 유료)",
+        entryPrice: "$16.99/월 (연간 결제 시 $11.04/월)",
+        priceNum: 16.99,
+        uiuxScore: 9.6,
+        uiuxEase: "최상 (블록 클릭 조작)",
+        uiLayout: "마디(Bar) 단위 시각화 + 악기별 On/Off 그리드",
+        keyTakeaway: "음악 지식이 전무한 영상 편집자를 공략하려면 Soundraw의 '컬러 섹션 블록(Intro, Verse, Chorus)'과 '악기별(드럼, 베이스, 코드, 멜로디) On/Off 매트릭스'를 기본 에디터로 구축하는 것이 가장 직관적입니다.",
+        uiuxReview: "AI 음악 툴 중 가장 깔끔하고 직관적인 블록 기반 DAW UI를 자랑합니다. 인트로, 버스, 코러스 등 곡의 섹션이 색상 블록으로 표시되며, 마우스 클릭만으로 멜로디의 강도, 드럼 비트 유무, 템포(BPM)를 즉각 바꿀 수 있습니다. 영상 편집자가 프리미어 프로나 파이널컷을 쓰듯 직관적으로 다룰 수 있습니다.",
+        features: [
+          "무드, 장르, 테마, 템포 선택 후 1초 만에 15개 이상의 곡 바리에이션 추천",
+          "곡 전체를 다시 돌릴 필요 없이 드럼, 베이스, 코드, 멜로디의 켜짐/꺼짐을 마우스로 조작",
+          "원하는 영상 길이에 맞춰 1초 단위로 곡 전체의 전개와 아웃트로 자동 리믹스",
+          "보컬 랩/싱잉 루프 트랙 추가 기능 탑재",
+          "WAV 포맷 및 트랙별 스템(Stems) 다운로드 지원"
+        ],
+        pros: [
+          "유튜브, 팟캐스트, 틱톡 영상에 배경음악으로 넣기에 최적화된 편곡 편의성",
+          "영상 길이에 맞춰 곡이 서서히 잦아들거나 클라이맥스를 맞추는 완벽한 동기화",
+          "저작권 클레임 걱정 없는 100% 로열티 프리 영구 보장",
+          "음악 지식이 전혀 없어도 1분 만에 전문가급 BGM 편집 가능"
+        ],
+        cons: [
+          "무료 플랜에서는 음악 다운로드가 일체 불가(스트리밍 청취만 가능)",
+          "생성되는 음악이 샘플 루프 조합 기반이라 Suno처럼 전위적인 창작은 제한적",
+          "단순 보컬 곡 작곡보다는 배경 음악에 철저히 맞춰져 있음"
+        ],
+        pricingList: [
+          { plan: "Free Demo", price: "$0 / 월", credits: "무제한 생성 & 청취", commercial: "✕ 다운로드 불가" },
+          { plan: "Creator", price: "$16.99 / 월 ($11.04 연납)", credits: "무제한 다운로드 (MP3)", commercial: "● 개인/상업 영상 무제한" },
+          { plan: "Artist", price: "$29.99 / 월 ($19.49 연납)", credits: "무제한 다운로드 + WAV/Stem", commercial: "● 음원 스트리밍 배포 가능" }
+        ],
+        specs: {
+          vocal: "▲ 보컬 루프/피처링 삽입 지원",
+          stem: "● Artist 플랜에서 개별 스템 제공",
+          midi: "● MIDI 코드 트랙 다운로드 지원",
+          maxDuration: "5분 (사용자 맞춤 길이)",
+          quality: "무손실 WAV (44.1kHz / 24bit)",
+          inpaint: "● 섹션별 악기 On/Off 제어",
+          mobile: "▲ 반응형 웹 지원"
+        },
+        mockupType: "soundraw"
+      },
+      {
+        id: "aiva",
+        rank: 4,
+        name: "AIVA",
+        company: "AIVA Technologies (룩셈부르크)",
+        version: "Pro Studio",
+        category: "cinematic",
+        categoryLabel: "클래식/오케스트라/MIDI",
+        tagline: "SACEM 공인 AI 작곡가, 웅장한 영화·게임 오케스트레이션과 완벽한 MIDI 에디터",
+        url: "https://www.aiva.ai",
+        bgGradient: "from-amber-600 to-orange-700",
+        logoText: "AIVA",
+        freeTier: "월 3회 다운로드 (최대 3분 / 비상업적 개인용)",
+        entryPrice: "€11/월 (약 $12 / 연간 결제 시)",
+        priceNum: 12,
+        uiuxScore: 9.2,
+        uiuxEase: "보통 (전문가용 피아노롤)",
+        uiLayout: "웹 기반 정통 피아노롤(Piano Roll) & 악보 뷰",
+        keyTakeaway: "전문 작곡가를 겨냥한다면 웹 기반 'MIDI 피아노롤(Piano Roll) 인터페이스'를 제공하여 사용자가 음표를 직접 찍고, 벨로시티(음량)를 수정할 수 있는 권한을 주는 것이 결정적 차별화 요소가 됩니다.",
+        uiuxReview: "큐베이스나 로직 프로 같은 전문 DAW의 피아노롤과 유사한 고급 인터페이스를 웹 브라우저 안에서 그대로 제공합니다. AI가 작곡한 음표 하나하나(피치, 벨로시티, 듀레이션)를 마우스로 직접 찍고 수정할 수 있어 작곡가와 사운드 디자이너에게 최상의 제어권을 선사합니다.",
+        features: [
+          "심포닉 오케스트라, 시네마틱 사운드트랙, 엠비언트, 록 앙상블 특화",
+          "완벽한 MIDI 파일 다운로드 제공 (자신의 시퀀서 프로그램으로 가져오기 가능)",
+          "사전 설정된 250개 이상의 화성 진행 및 감정 스타일 템플릿",
+          "기존 오디오 파일이나 MIDI를 업로드하여 스타일 트랜스퍼 작곡",
+          "Pro 플랜 이용 시 음원에 대한 완전한 저작권(Copyright) 양도"
+        ],
+        pros: [
+          "영화 음악이나 게임 BGM에 어울리는 웅장하고 깊이 있는 화성학적 작곡 실력",
+          "MIDI 추출이 완벽하여 현역 작곡가들의 영감 스케치 도구로 최고의 가치",
+          "Pro 플랜 구독 시 저작권을 100% 사용자가 소유하여 라이선스 분쟁 원천 차단",
+          "웹 피아노롤을 통해 멜로디 음표를 세부 교정 가능"
+        ],
+        cons: [
+          "보컬 음성 합성은 지원하지 않음 (순수 연주곡/기악곡 전문)",
+          "음악 이론이나 DAW 경험이 없는 완전 초보자에겐 다소 높은 학습 장벽",
+          "저작권 양도를 받으려면 월 €33 이상의 고가 Pro 요금제가 필수"
+        ],
+        pricingList: [
+          { plan: "Free", price: "€0 / 월", credits: "월 3회 다운로드", commercial: "✕ 불가 (AIVA 저작권 귀속)" },
+          { plan: "Standard", price: "€15 / 월 (연납 시 €11)", credits: "월 15회 다운로드", commercial: "▲ 유튜브 등 제한적 허용" },
+          { plan: "Pro", price: "€49 / 월 (연납 시 €33)", credits: "월 300회 다운로드", commercial: "● 100% 저작권 소유 양도" }
+        ],
+        specs: {
+          vocal: "✕ 미지원 (순수 악기 연주곡)",
+          stem: "● 각 악기별 멀티트랙 WAV 지원",
+          midi: "● 완벽한 다채널 MIDI 다운로드",
+          maxDuration: "최대 5분 30초",
+          quality: "비압축 WAV / MIDI",
+          inpaint: "● 피아노롤 단위 음표 수정",
+          mobile: "✕ 데스크톱 웹 환경 권장"
+        },
+        mockupType: "aiva"
+      },
+      {
+        id: "beatoven",
+        rank: 5,
+        name: "Beatoven.ai",
+        company: "Beatoven.ai (인도/글로벌)",
+        version: "Maestro v2",
+        category: "bgm",
+        categoryLabel: "감정 기반 씬 편집 BGM",
+        tagline: "영상 장면에 맞춘 감정(Mood) 전환, 100% 윤리적 라이선스를 획득한 배경음악",
+        url: "https://www.beatoven.ai",
+        bgGradient: "from-rose-600 to-red-700",
+        logoText: "BEAT",
+        freeTier: "월 10곡 생성 체험 (다운로드는 유료)",
+        entryPrice: "$10/월 (약 30분 다운로드 제공)",
+        priceNum: 10,
+        uiuxScore: 9.3,
+        uiuxEase: "상 (영상 씬 자르기)",
+        uiLayout: "영상 타임라인 슬라이서 + 감정(Mood) 컬러 피커",
+        keyTakeaway: "단일 곡 안에서 감정선이 급변하는 영상(드라마, 예능, 리뷰)을 위해, 타임라인을 슬라이스(Cut)하고 각 구간에 [슬픔]→[긴장감]→[기쁨] 같은 무드 태그를 드롭다운으로 지정하는 인터랙션이 핵심입니다.",
+        uiuxReview: "영상 타임라인처럼 가로축을 분할하여, '0:00~0:30은 차분한 슬픔', '0:30~1:15는 긴장감 고조', '1:15 이후는 벅찬 승리'처럼 구간별로 다른 감정과 악기 구성을 지정하는 혁신적인 UX를 제공합니다. 영상 편집자에게 가장 친절한 워크플로우를 갖췄습니다.",
+        features: [
+          "Fairly Trained 인증을 획득한 100% 합법적 라이선스 데이터 기반 학습",
+          "단일 곡 내에서 다채로운 감정(기쁨, 슬픔, 분노, 차분함 등) 복합 변환",
+          "영상 클립을 직접 업로드하여 비디오 타이밍에 맞춘 정밀 싱크 작곡",
+          "드럼, 베이스, 코드, 멜로디의 4개 스템 분리 다운로드",
+          "개발자를 위한 프로그래밍 API 제공"
+        ],
+        pros: [
+          "스토리텔링이 있는 유튜브 영상, 팟캐스트 드라마, 광고에 최적화된 감정선 설계",
+          "저작권 침해 소송 우려가 전혀 없는 엄격히 라이선스된 윤리적 데이터셋 모델",
+          "구간별 BPM과 악기 레이어를 마음대로 교체할 수 있는 유연성",
+          "다운로드 분량 기준의 합리적인 가격 정책"
+        ],
+        cons: [
+          "보컬 곡 미지원 (BGM 중심)",
+          "월간 다운로드 시간이 정해져 있어(30분/60분) 대량 제작 시 추가 결제 필요",
+          "복잡하고 빠른 템포의 EDM 장르에서는 다소 밋밋하게 느껴질 수 있음"
+        ],
+        pricingList: [
+          { plan: "Free Trial", price: "$0 / 월", credits: "월 10회 생성 (다운로드 불가)", commercial: "✕ 불가" },
+          { plan: "Creator", price: "$10 / 월 ($100/년)", credits: "월 30분 분량 다운로드", commercial: "● 개인/상업 유튜브 허용" },
+          { plan: "Pro Visionary", price: "$20 / 월 ($200/년)", credits: "월 60분 다운로드 + API", commercial: "● 기업 상업 프로젝트 허용" }
+        ],
+        specs: {
+          vocal: "✕ 미지원 (SFX 및 배경음악)",
+          stem: "● 4채널 오디오 스템 제공",
+          midi: "✕ 미지원",
+          maxDuration: "15분",
+          quality: "WAV 및 고음질 MP3",
+          inpaint: "● 씬 분할 감정 슬라이서",
+          mobile: "▲ 태블릿/웹 브라우저 최적화"
+        },
+        mockupType: "beatoven"
+      },
+      {
+        id: "stable_audio",
+        rank: 6,
+        name: "Stable Audio",
+        company: "Stability AI (영국)",
+        version: "Stable Audio 2.5 / 3.0",
+        category: "vocal",
+        categoryLabel: "오디오 확산 모델 / 사운드 디자인",
+        tagline: "초단위 정밀 듀레이션 제어와 최첨단 Diffusion 기반 입체 스테레오 사운드",
+        url: "https://stableaudio.com",
+        bgGradient: "from-cyan-600 to-blue-700",
+        logoText: "STABLE",
+        freeTier: "가입 시 100 무료 크레딧 제공",
+        entryPrice: "종량제 팩 $9.90 (10,000 크레딧)",
+        priceNum: 9.9,
+        uiuxScore: 8.9,
+        uiuxEase: "중상 (프롬프트 & 슬라이더)",
+        uiLayout: "미니멀 슬라이더 + 파형 스펙트로그램 뷰",
+        keyTakeaway: "많은 사용자들이 '정확히 1분 30초'짜리 오디오가 필요함에도 기존 AI가 랜덤 길이로 끝나는 것에 불만을 갖습니다. 1초 단위로 곡 길이를 고정할 수 있는 'Duration 슬라이더'는 필수 구현 기능입니다.",
+        uiuxReview: "Stability AI 특유의 군더더기 없는 미니멀리즘 인터페이스입니다. 가장 돋보이는 UX는 '정확한 곡 길이(Seconds)' 슬라이더입니다. 인트로, 전개, 페이드아웃 아웃트로까지 사용자가 요청한 시간에 칼같이 맞추어 마스터링됩니다.",
+        features: [
+          "Audio Sparx와의 정식 라이선스 계약 데이터로 학습된 오디오 잠재 확산(Latent Diffusion)",
+          "텍스트-투-오디오(Text-to-Audio) 및 오디오-투-오디오(Audio-to-Audio) 스타일 변환",
+          "음악뿐만 아니라 폴리(Foley) 사운드, 앰비언스 등 음향 효과음(SFX) 완벽 생성",
+          "오디오 인페인팅 및 스타일 리믹스 지원",
+          "완벽한 44.1kHz 풀 스테레오 사운드 생성"
+        ],
+        pros: [
+          "필요한 오디오 길이를 초 단위로 정확히 설정할 수 있어 영상 싱크에 탁월",
+          "신디사이저, 드럼 텍스처, 공간계 이펙트 사운드 디자인 퀄리티 최상급",
+          "월 구독 강제 없이 필요할 때 충전하는 크레딧 종량제 팩 구매 가능",
+          "오픈 웨이트 모델(Hugging Face) 공개로 개발자 커뮤니티 확장성 우수"
+        ],
+        cons: [
+          "대중적인 보컬 가요를 뽑아내기에는 Suno나 Udio에 비해 가사 완성도가 낮음",
+          "완성도 있는 장편 곡보다는 사운드 트랙과 텍스처 사운드 제작에 더 특화",
+          "초보자를 위한 프리셋 템플릿 수가 상대적으로 적음"
+        ],
+        pricingList: [
+          { plan: "Free Trial", price: "$0", credits: "가입 시 100 크레딧", commercial: "✕ 비상업적 테스트" },
+          { plan: "Credit Pack 1", price: "$9.90 (1회성)", credits: "10,000 크레딧 (수십 곡 생성)", commercial: "● 상업적 이용 가능" },
+          { plan: "Credit Pack 2", price: "$19.90 (1회성)", credits: "22,000 크레딧 대용량", commercial: "● 상업적 이용 가능" }
+        ],
+        specs: {
+          vocal: "▲ 보컬 사운드/텍스처 지원 (가사 지정 제한)",
+          stem: "▲ Audio-to-Audio 변환 지원",
+          midi: "✕ 미지원 (웨이브폼 전용)",
+          maxDuration: "3분 (초단위 정밀 지정)",
+          quality: "44.1kHz / 16bit Stereo WAV",
+          inpaint: "● 오디오 인페인팅 지원",
+          mobile: "▲ 반응형 웹"
+        },
+        mockupType: "stable_audio"
+      },
+      {
+        id: "elevenlabs",
+        rank: 7,
+        name: "ElevenLabs Music",
+        company: "ElevenLabs (미국)",
+        version: "Music v1",
+        category: "vocal",
+        categoryLabel: "보컬 & 사운드 디자인 통합",
+        tagline: "독보적인 AI 음성 명가의 기술력, 장르/템포/보컬을 정밀 지휘하는 차세대 엔진",
+        url: "https://elevenlabs.io",
+        bgGradient: "from-slate-800 to-indigo-900",
+        logoText: "11LABS",
+        freeTier: "월 10,000 통합 크레딧 제공 (비상업용 출처표기)",
+        entryPrice: "$6/월 (Starter 플랜)",
+        priceNum: 6,
+        uiuxScore: 9.4,
+        uiuxEase: "상 (모듈형 스튜디오)",
+        uiLayout: "다크모드 스튜디오 패널 + 통합 크레딧 게이지",
+        keyTakeaway: "프롬프트 입력창 아래에 생성 시 차감될 크레딧을 실시간 계산해 보여주는 '투명한 과금 프리뷰 UX'와 원클릭 '스템(보컬, 드럼, 베이스, 기타, 건반) 분리 믹서'를 벤치마킹하세요.",
+        uiuxReview: "글로벌 1위 음성 AI 플랫폼답게 극도로 세련된 다크 테마 워크스페이스를 제공합니다. 음성 합성, 사운드 FX, 음악 생성이 하나의 크레딧 풀로 통합되어 있어 보이스오버와 배경음악, 효과음을 한 곳에서 단번에 프로덕션할 수 있는 원스톱 UX를 선사합니다.",
+        features: [
+          "보컬 뉘앙스와 발음 정확도에서 극도로 자연스러운 음성 AI 엔진 적용",
+          "장르, BPM, 악기 구성, 시대적 무드(예: 80년대 신스웨이브)의 세부 텍스트 프롬프팅",
+          "멀티트랙 스템 분리(보컬, 드럼, 베이스, 기타, 건반) 내장",
+          "AI 음성 복제(Voice Cloning) 기술과 결합된 커스텀 보컬 생성 잠재력",
+          "크레딧 소모량을 사전에 실시간 프리뷰로 보여주는 투명한 과금 UX"
+        ],
+        pros: [
+          "입문 유료 플랜이 월 $6으로 진입 가격 부담이 가장 낮음",
+          "음악뿐만 아니라 성우 나레이션, 효과음(SFX)까지 한 계정으로 모두 해결",
+          "보컬 톤의 해상도와 클리어한 고음역대 보컬 처리가 일품",
+          "전문 스튜디오 수준의 스템 분리 툴킷 기본 탑재"
+        ],
+        cons: [
+          "음악 생성 전용 플랫폼이 아니라 다른 기능(TTS)과 크레딧을 공유하므로 잔여량 관리 필요",
+          "긴 호흡의 오케스트라나 복합적인 변박 음악에서는 아직 데이터 축적 필요",
+          "초고음질 44.1kHz PCM 다운로드는 상위 프로 요금제에서 주로 지원"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "월 10,000 크레딧", commercial: "✕ 불가 (출처 표기 필수)" },
+          { plan: "Starter", price: "$6 / 월", credits: "월 30,000 크레딧", commercial: "● 상업적 이용 및 라이선스" },
+          { plan: "Creator", price: "$22 / 월", credits: "월 121,000 크레딧", commercial: "● 전문 오디오 프로덕션" }
+        ],
+        specs: {
+          vocal: "● 최고급 음성 합성 기반 보컬",
+          stem: "● 보컬/악기 정밀 스템 분리",
+          midi: "✕ 미지원",
+          maxDuration: "3~5분 확장",
+          quality: "192kbps MP3 / 무손실 PCM",
+          inpaint: "▲ 섹션 교체 및 확장 지원",
+          mobile: "● ElevenLabs Reader/웹 연동"
+        },
+        mockupType: "elevenlabs"
+      },
+      {
+        id: "mubert",
+        rank: 8,
+        name: "Mubert",
+        company: "Mubert Inc. (미국)",
+        version: "Mubert 3.0",
+        category: "bgm",
+        categoryLabel: "실시간 무한 스트림 / API",
+        tagline: "스트리머와 게임 개발자를 위한 끊김 없는 무한 배경음악, 실시간 REST API",
+        url: "https://mubert.com",
+        bgGradient: "from-fuchsia-600 to-purple-800",
+        logoText: "MUBERT",
+        freeTier: "무료 플랜 제공 (개인용, 유튜브 업로드 시 출처 링크 필수)",
+        entryPrice: "$14/월 (Creator 플랜)",
+        priceNum: 14,
+        uiuxScore: 8.8,
+        uiuxEase: "상 (스트리밍 라디오 스타일)",
+        uiLayout: "무한 재생 플레이어 + Mubert Render 스튜디오",
+        keyTakeaway: "스트리밍 방송용 음악 앱이나 집중용 Lo-Fi 앱을 기획한다면 '정지 없는 무한 생성 재생(Infinite Stream)'과 곡 전환 시 음량이 튀지 않는 '스무스 크로스페이드' UX를 채택하세요.",
+        uiuxReview: "트위치나 치지직 스트리머를 위한 무한 스트리밍 플레이어(Mubert Play)와 영상 제작용 생성기(Mubert Render)로 이원화되어 있습니다. 장르와 무드를 선택하고 재생 버튼을 누르면 인공지능이 논스톱으로 몇 시간이고 새로운 트랙을 실시간 믹싱하여 들려줍니다.",
+        features: [
+          "실제 뮤지션들이 녹음한 방대한 샘플 데이터베이스 기반 알고리즘 작곡",
+          "반복되지 않는 무한 연속 재생(최대 25분 단일 트랙 렌더링 지원)",
+          "모바일 앱, 게임, 인터랙티브 웹에 직접 삽입 가능한 실시간 생성 API",
+          "저작권 침해 우려 없는 Clean DMCA 스트리밍 환경",
+          "음원 기여 뮤지션에게 로열티가 분배되는 공정 생태계 모델"
+        ],
+        pros: [
+          "라이브 방송 중 끊김 없이 배경음악을 은은하게 깔아두기에 최고의 안정성",
+          "인간의 목소리 음역대를 침범하지 않도록 주파수가 정돈되어 토크 방송에 제격",
+          "개발자 친화적인 API가 강력하여 게임 및 생성형 앱에 즉시 연동 가능",
+          "무료 플랜으로도 출처만 밝히면 유튜브 배경음으로 사용 가능"
+        ],
+        cons: [
+          "독창적인 멜로디의 팝이나 보컬 가요 제작에는 부적합",
+          "대부분 일렉트로닉, 로파이(Lo-Fi), 앰비언트 성향에 치중",
+          "악기 구성을 사용자가 마디 단위로 정밀 제어하는 자유도는 낮음"
+        ],
+        pricingList: [
+          { plan: "Ambassador", price: "$0 / 월", credits: "월 25트랙 생성 (개인)", commercial: "▲ 유튜브 가능(출처 링크 필수)" },
+          { plan: "Creator", price: "$14 / 월 ($11.6 연납)", credits: "월 500트랙 렌더링", commercial: "● 상업 SNS/유튜브 수익창출" },
+          { plan: "Pro", price: "$39 / 월 ($32.5 연납)", credits: "월 1,000트랙 + 클라이언트 납품", commercial: "● 대행사/상업 광고/게임" }
+        ],
+        specs: {
+          vocal: "✕ 미지원 (앰비언트/연주 루프)",
+          stem: "▲ Pro 플랜에서 루프 샘플 제공",
+          midi: "✕ 미지원",
+          maxDuration: "25분 연속 렌더링",
+          quality: "320kbps MP3 / WAV",
+          inpaint: "✕ 스트림 기반 (재생성)",
+          mobile: "● Mubert Play 모바일 앱 지원"
+        },
+        mockupType: "mubert"
+      },
+      {
+        id: "boomy",
+        rank: 9,
+        name: "Boomy",
+        company: "Boomy Corporation (미국)",
+        version: "Boomy v2",
+        category: "vocal",
+        categoryLabel: "원클릭 음원 유통 / 초심자 작곡",
+        tagline: "음악 지식 0%도 3초 만에 작곡하고, Spotify·Apple Music에 즉시 음원 발매",
+        url: "https://boomy.com",
+        bgGradient: "from-yellow-500 to-amber-600",
+        logoText: "BOOMY",
+        freeTier: "무제한 생성 및 곡 저장 (발매는 유료 플랜)",
+        entryPrice: "$9.99/월 (Creator 플랜)",
+        priceNum: 9.99,
+        uiuxScore: 9.1,
+        uiuxEase: "최상 (스마트폰 최적화 원터치)",
+        uiLayout: "초간단 3단계 위저드 + 앨범 발매 관리자",
+        keyTakeaway: "모바일 사용자에게 최고의 쾌감을 주는 기능은 마이크로 흥얼거린 콧노래를 AI가 오토튠을 걸어 완성도 높은 랩/보컬로 합성해 주는 '원터치 보컬 레코더 UX'와 음원 발매 스텝 프로그레스 바입니다.",
+        uiuxReview: "세상에서 가장 쉬운 음악 작곡 UX를 지향합니다. '장르 선택 → 무드 선택 → Create 버튼 클릭'의 3단계로 끝나며, 복잡한 음악 용어를 완전히 배제했습니다. 완성된 곡을 즉석에서 앨범 아트를 씌워 글로벌 스트리밍 플랫폼에 발매 요청하는 원스톱 배포 대시보드가 핵심입니다.",
+        features: [
+          "단 10초 만에 인트로-절-후렴 구조를 갖춘 완곡 자동 작곡",
+          "자신의 목소리를 마이크로 녹음하면 오토튠 및 AI 보컬 이펙트 자동 적용",
+          "스포티파이, 애플뮤직 등 40여 개 글로벌 스트리밍 플랫폼 원클릭 음원 배포",
+          "스트리밍 청취로 발생하는 스트리밍 로열티 수익 정산 시스템 내장",
+          "믹싱 스타일(Lo-Fi, Heavy Bass, Modern Pop 등) 프리셋 원터치 변경"
+        ],
+        pros: [
+          "진입 장벽이 사실상 전무하여 남녀노소 누구나 '나만의 앨범' 발매 경험 가능",
+          "실제 음원 사이트 발매 및 로열티 정산 파이프라인이 내장되어 있어 흥미 유발",
+          "스마트폰 화면에서도 한 손으로 곡을 만들고 믹싱할 수 있는 최적의 모바일 UX",
+          "직접 부른 음성을 감각적인 힙합/팝 스타일 보컬로 변환해주는 재미요소"
+        ],
+        cons: [
+          "곡의 독창성이나 음악적 완성도는 Suno나 Udio에 비해 가벼운 편",
+          "최근 스트리밍 플랫폼들의 AI 음원 스팸 규제로 발매 심사가 다소 지연될 수 있음",
+          "세부 악기 노트나 편곡 구조를 정밀하게 뜯어고치기는 어려움"
+        ],
+        pricingList: [
+          { plan: "Free", price: "$0 / 월", credits: "무제한 생성 (최대 25곡 저장)", commercial: "✕ 개인 청취 전용" },
+          { plan: "Creator", price: "$9.99 / 월", credits: "월 20회 음원 발매 제출", commercial: "● 스포티파이 음원 수익 창출" },
+          { plan: "Pro", price: "$29.99 / 월", credits: "무제한 저장 및 빠른 발매 심사", commercial: "● 상업적 권한 + WAV 다운로드" }
+        ],
+        specs: {
+          vocal: "● 마이크 녹음 + AI 오토튠 합성",
+          stem: "▲ Pro 플랜에서 기본 스템 지원",
+          midi: "▲ MIDI 코드 추출 제공",
+          maxDuration: "3~4분",
+          quality: "MP3 및 무손실 WAV",
+          inpaint: "▲ 파트 재배열 및 템포 조절",
+          mobile: "● 완벽한 모바일 웹/PWA 지원"
+        },
+        mockupType: "boomy"
+      },
+      {
+        id: "musicfx",
+        rank: 10,
+        name: "Google MusicFX",
+        company: "Google DeepMind (미국)",
+        version: "Lyria Engine",
+        category: "free",
+        categoryLabel: "구글 딥마인드 / 실시간 DJ 모드",
+        tagline: "DeepMind Lyria 모델 탑재, 텍스트 프롬프트를 실시간 연주하는 100% 무료 실험실",
+        url: "https://aitestkitchen.withgoogle.com/tools/music-fx",
+        bgGradient: "from-sky-500 to-indigo-600",
+        logoText: "GOOGLE",
+        freeTier: "100% 완전 무료 (구글 계정 로그인만 필요)",
+        entryPrice: "무료 ($0)",
+        priceNum: 0,
+        uiuxScore: 9.3,
+        uiuxEase: "상 (인터랙티브 슬라이더)",
+        uiLayout: "프롬프트 키워드 알약(Chips) + 실시간 DJ 루프 패널",
+        keyTakeaway: "프롬프트 텍스트를 파싱하여 각각의 악기나 무드를 인터랙티브한 '가중치 알약 칩(Slider Chips)'으로 변환하고, 실시간 키워드 교체 시 박자에 맞춰 음악이 자연스럽게 모핑되는 'DJ Mode UX'를 꼭 참고하세요.",
+        uiuxReview: "구글 AI Test Kitchen의 플래그십 오디오 툴로서, 프롬프트 속 단어들을 인터랙티브한 '칩(Chips)' 형태로 나열하여 슬라이더로 비중을 조절하는 혁신적인 UX를 선보였습니다. 특히 'DJ 모드'에서는 다양한 악기 프롬프트를 라이브 공연하듯 실시간 믹싱할 수 있어 음악적 영감을 얻기에 환상적입니다.",
+        features: [
+          "Google DeepMind가 음악 생성을 위해 독자 개발한 최고 수준의 'Lyria' 모델",
+          "SynthID 기술 내장: 생성된 오디오 신호 내에 귀에 들리지 않는 AI 워터마크 자동 삽입",
+          "프롬프트 DJ 모드: 비트와 멜로디 키워드를 실시간으로 교체하며 끊김 없이 연주",
+          "30초 또는 70초 단위의 고품질 심리스(Seamless) 무한 루프 생성",
+          "상업적 제한 없이 연구/창작 실험 목적으로 누구나 100% 무료 개방"
+        ],
+        pros: [
+          "구글 계정만 있으면 구독료나 크레딧 차감 없이 100% 무료로 무제한 사용",
+          "딥마인드의 최첨단 음향 합성 기술이 적용되어 매우 정제되고 깨끗한 사운드 퀄리티",
+          "인터랙티브 DJ 모드를 통한 실시간 프롬프트 조작의 놀라운 인터페이스 재미",
+          "AI 윤리와 워터마크(SynthID)가 철저히 적용되어 안전한 실험 가능"
+        ],
+        cons: [
+          "보컬 가요 작곡 불가 (루프 사운드 및 인스트루멘털 중심)",
+          "상업 음원 유통용 완곡(3~4분)을 마스터링하기에는 트랙 길이가 짧음 (루프 특화)",
+          "생성된 곡의 공식적인 상업 라이선스 규정이 실험적 도구 성격이라 모호함"
+        ],
+        pricingList: [
+          { plan: "Free Public Test", price: "$0 / 영구 무료", credits: "무제한 생성 (구글 로그인)", commercial: "▲ 개인/비상업적 창작 연구" }
+        ],
+        specs: {
+          vocal: "✕ 미지원 (기악 루프 및 앰비언트)",
+          stem: "✕ 미지원",
+          midi: "✕ 미지원",
+          maxDuration: "30초 ~ 70초 (무한 루프)",
+          quality: "고품질 WAV / MP3 다운로드",
+          inpaint: "● DJ 모드 실시간 키워드 변환",
+          mobile: "● 모바일 친화적 인터랙티브 웹"
+        },
+        mockupType: "musicfx"
+      }
+    ];
+
+    // ==========================================
+    // 앱별 고해상도 시뮬레이터 목업 UI 렌더링 템플릿
+    // ==========================================
+    function getMockupHtml(type) {
+      switch(type) {
+        case 'suno':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">suno.com/create (v4 Studio Interface)</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-400 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-indigo-400 font-bold">50 Credits Remaining</span>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-12 min-h-[300px] text-xs">
+              <!-- 좌측 생성 패널 -->
+              <div class="col-span-12 md:col-span-4 p-4 border-r border-slate-800 bg-slate-900/90 space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-white font-bold">Custom</span>
+                    <span class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white">Simple</span>
+                  </div>
+                  <span class="text-[10px] text-slate-500 font-mono">v4.0 Alpha</span>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-[10px] text-slate-400 font-bold">LYRICS (가사 및 구조 태그)</label>
+                  <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 font-mono text-[11px] h-24 overflow-y-auto custom-scrollbar">
+                    <span class="text-indigo-400">[Verse 1]</span><br>
+                    늦은 밤 도시의 네온사인 불빛 아래<br>
+                    우리의 음악이 시작되는 이 순간<br>
+                    <span class="text-indigo-400">[Chorus]</span><br>
+                    밤하늘을 날아올라 자유롭게 노래해
+                  </div>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-[10px] text-slate-400 font-bold">STYLE OF MUSIC (장르 & 악기)</label>
+                  <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-[11px] truncate">
+                    K-Pop, Future Bass, Synthesizer, Female Vocals, Upbeat
+                  </div>
+                </div>
+
+                <button class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-bold text-white shadow-md shadow-indigo-500/30 flex items-center justify-center gap-2">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Create (10 Credits)</span>
+                </button>
+              </div>
+
+              <!-- 우측 생성 피드 & 플레이어 뷰 -->
+              <div class="col-span-12 md:col-span-8 p-4 bg-slate-950 flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Generated Versions (동시 2트랙 생성)</span>
+                  
+                  <!-- 트랙 A -->
+                  <div class="p-3 rounded-xl bg-slate-900 border border-indigo-500/50 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-purple-500 to-indigo-600 flex items-center justify-center font-bold text-white shrink-0">
+                        A
+                      </div>
+                      <div>
+                        <div class="font-bold text-white text-xs flex items-center gap-2">
+                          Neon Horizon (Part 1)
+                          <span class="px-1.5 py-0.2 rounded text-[9px] bg-indigo-500/20 text-indigo-400 font-mono">03:24</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400">K-Pop • Future Bass • 128 BPM</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center">
+                        <i data-lucide="play" class="w-3.5 h-3.5 ml-0.5"></i>
+                      </button>
+                      <button class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- 트랙 B -->
+                  <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shrink-0">
+                        B
+                      </div>
+                      <div>
+                        <div class="font-bold text-slate-300 text-xs flex items-center gap-2">
+                          Neon Horizon (Alt Groove)
+                          <span class="px-1.5 py-0.2 rounded text-[9px] bg-slate-800 text-slate-400 font-mono">03:15</span>
+                        </div>
+                        <p class="text-[10px] text-slate-500">Acoustic Pop Touch • 124 BPM</p>
+                      </div>
+                    </div>
+                    <button class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-slate-700">
+                      <i data-lucide="play" class="w-3.5 h-3.5 ml-0.5"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 하단 바텀 오디오 플레이어 시뮬레이션 -->
+                <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <button class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center">
+                      <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div>
+                      <div class="text-[11px] font-bold text-white">Neon Horizon (Part 1)</div>
+                      <div class="text-[9px] text-indigo-400 font-mono">01:14 / 03:24</div>
+                    </div>
+                  </div>
+
+                  <!-- 파형 시뮬레이션 -->
+                  <div class="flex-1 max-w-[200px] sm:max-w-xs flex items-center gap-0.5 h-6">
+                    ${Array.from({length: 30}).map((_, i) => `
+                      <span class="w-1 rounded-full ${i < 12 ? 'bg-indigo-500' : 'bg-slate-700'}" style="height: ${Math.sin(i*0.4)*14 + 16}px"></span>
+                    `).join('')}
+                  </div>
+
+                  <div class="flex items-center gap-1.5 text-slate-400">
+                    <button class="px-2 py-1 rounded bg-slate-800 hover:text-white text-[10px] font-bold">Extend 파트추가</button>
+                    <button class="p-1 rounded hover:text-white"><i data-lucide="download" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          `;
+
+        case 'udio':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">udio.com/app (Tree & Inpainting Studio)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-purple-900/50 text-purple-300 text-[10px] font-bold">Inpainting Mode Active</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-4 text-xs min-h-[300px]">
+              <!-- 타임라인 파형 및 브러시 영역 -->
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-white flex items-center gap-1.5">
+                    <i data-lucide="waves" class="w-3.5 h-3.5 text-purple-400"></i>
+                    Track Waveform & Section Tree
+                  </span>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-purple-500 text-white font-bold text-[10px]">Inpaint Section: 0:32 - 0:48</span>
+                    <button class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">+ Add Intro</button>
+                    <button class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">+ Add Outro</button>
+                  </div>
+                </div>
+
+                <!-- 파형 인터랙션 뷰 -->
+                <div class="relative w-full h-16 bg-slate-900/90 rounded-lg overflow-hidden flex items-center px-3 border border-slate-800">
+                  <!-- 인페인팅 선택 브러시 박스 -->
+                  <div class="absolute left-1/3 w-1/4 h-full bg-purple-500/25 border-x-2 border-purple-500 flex items-center justify-center">
+                    <span class="text-[9px] font-bold text-purple-300 bg-purple-950/80 px-1 rounded">Re-generate Vocal</span>
+                  </div>
+                  <div class="w-full flex items-center justify-between gap-1">
+                    ${Array.from({length: 45}).map((_, i) => `
+                      <span class="w-1.5 rounded-full ${i > 14 && i < 26 ? 'bg-purple-400' : 'bg-slate-600'}" style="height: ${(Math.cos(i*0.5)*18 + 24)}px"></span>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- 프롬프트 덮어쓰기 창 -->
+                <div class="p-2.5 rounded-xl bg-slate-900 border border-purple-500/40 flex items-center gap-2">
+                  <i data-lucide="edit-3" class="w-4 h-4 text-purple-400 shrink-0"></i>
+                  <input type="text" value="구간 가사 수정: 빗물 고인 거리를 달리는 두 발걸음 (소울풀 허스키 보컬)" class="w-full bg-transparent text-white text-xs focus:outline-none font-mono">
+                  <button class="px-3 py-1.5 rounded-lg bg-purple-600 font-bold text-white shrink-0 hover:bg-purple-700">Inpaint</button>
+                </div>
+              </div>
+
+              <!-- 트리 분기 뷰 -->
+              <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                  <span class="text-[10px] text-slate-500 block">Intro (0:00-0:32)</span>
+                  <span class="font-bold text-slate-300">Jazz Piano Solo</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-purple-950/40 border border-purple-500">
+                  <span class="text-[10px] text-purple-400 font-bold block">Current Branch (0:32-1:04)</span>
+                  <span class="font-bold text-white">Main Chorus v2 (Selected)</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 opacity-60">
+                  <span class="text-[10px] text-slate-500 block">Branch B (Draft)</span>
+                  <span class="font-bold text-slate-400">Guitar Riff Var</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'soundraw':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">soundraw.io/edit (Block Sequencer Mode)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-300 text-[10px] font-bold">Total Length: 02:40 (Sync to Video)</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-4 text-xs min-h-[300px]">
+              <!-- 상단 섹션 블록 (Intro, Verse, Chorus) -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] text-slate-400">
+                  <span>SONG STRUCTURE BLOCKS (마우스 클릭으로 구성 변경)</span>
+                  <span class="font-mono text-emerald-400">BPM 120 • Key: C Major</span>
+                </div>
+                
+                <div class="grid grid-cols-4 gap-2">
+                  <div class="p-2.5 rounded-xl bg-blue-600/30 border border-blue-500 text-center">
+                    <span class="text-[10px] font-bold text-blue-300 block">Intro</span>
+                    <span class="text-xs font-bold text-white">Low Energy</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-emerald-600/30 border border-emerald-500 text-center">
+                    <span class="text-[10px] font-bold text-emerald-300 block">Verse 1</span>
+                    <span class="text-xs font-bold text-white">Medium</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-purple-600/40 border-2 border-purple-400 text-center shadow-lg">
+                    <span class="text-[10px] font-bold text-purple-300 block">Chorus</span>
+                    <span class="text-xs font-bold text-white">Very High</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-amber-600/30 border border-amber-500 text-center">
+                    <span class="text-[10px] font-bold text-amber-300 block">Outro</span>
+                    <span class="text-xs font-bold text-white">Fade Out</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 악기별 ON/OFF 매트릭스 -->
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Instrument Layers (클릭하여 뮤트/활성화)</span>
+                
+                <div class="grid grid-cols-12 items-center gap-2 text-[11px] border-b border-slate-800 pb-1.5">
+                  <span class="col-span-3 text-slate-300 font-bold">🥁 Drums</span>
+                  <div class="col-span-9 flex gap-2">
+                    <span class="flex-1 py-1 rounded bg-slate-800 text-slate-500 text-center text-[10px]">Mute</span>
+                    <span class="flex-1 py-1 rounded bg-emerald-600 text-white font-bold text-center text-[10px]">Active</span>
+                    <span class="flex-1 py-1 rounded bg-purple-600 text-white font-bold text-center text-[10px]">Hard Beat</span>
+                    <span class="flex-1 py-1 rounded bg-slate-800 text-slate-500 text-center text-[10px]">Mute</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-12 items-center gap-2 text-[11px] border-b border-slate-800 pb-1.5">
+                  <span class="col-span-3 text-slate-300 font-bold">🎸 Bass</span>
+                  <div class="col-span-9 flex gap-2">
+                    <span class="flex-1 py-1 rounded bg-emerald-600 text-white font-bold text-center text-[10px]">Sub Bass</span>
+                    <span class="flex-1 py-1 rounded bg-emerald-600 text-white font-bold text-center text-[10px]">Active</span>
+                    <span class="flex-1 py-1 rounded bg-purple-600 text-white font-bold text-center text-[10px]">Full Slap</span>
+                    <span class="flex-1 py-1 rounded bg-emerald-600 text-white font-bold text-center text-[10px]">Soft</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-12 items-center gap-2 text-[11px]">
+                  <span class="col-span-3 text-slate-300 font-bold">🎹 Melody/Synth</span>
+                  <div class="col-span-9 flex gap-2">
+                    <span class="flex-1 py-1 rounded bg-emerald-600 text-white font-bold text-center text-[10px]">Pad Only</span>
+                    <span class="flex-1 py-1 rounded bg-emerald-600 text-white font-bold text-center text-[10px]">Lead Arp</span>
+                    <span class="flex-1 py-1 rounded bg-purple-600 text-white font-bold text-center text-[10px]">Full Synth</span>
+                    <span class="flex-1 py-1 rounded bg-slate-800 text-slate-500 text-center text-[10px]">Acoustic</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'aiva':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">aiva.ai/studio (Web DAW Piano Roll)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-amber-900/50 text-amber-300 text-[10px] font-bold">Symphonic Orchestra Preset</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-3 text-xs min-h-[300px]">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800 pb-2">
+                <div class="flex items-center gap-3">
+                  <span class="font-bold text-white">Project: Cinematic Dawn.mid</span>
+                  <span class="text-amber-400">4/4 Time • D Minor</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button class="px-2 py-1 rounded bg-amber-600 text-white font-bold text-[10px]">Export MIDI</button>
+                  <button class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-[10px]">Export WAV Stems</button>
+                </div>
+              </div>
+
+              <!-- 피아노롤 그리드 시뮬레이터 -->
+              <div class="grid grid-cols-12 rounded-xl border border-slate-800 overflow-hidden bg-slate-950 h-44">
+                <!-- 피아노 건반 사이드바 -->
+                <div class="col-span-2 border-r border-slate-800 bg-slate-900 flex flex-col justify-between py-1 text-[9px] font-mono text-slate-400">
+                  <div class="px-2 py-0.5 bg-white text-slate-900 font-bold border-b border-slate-300">C5</div>
+                  <div class="px-2 py-0.5 bg-slate-800 text-slate-200">B4</div>
+                  <div class="px-2 py-0.5 bg-slate-950 text-slate-400">A#4</div>
+                  <div class="px-2 py-0.5 bg-white text-slate-900 font-bold border-b border-slate-300">A4</div>
+                  <div class="px-2 py-0.5 bg-slate-950 text-slate-400">G#4</div>
+                  <div class="px-2 py-0.5 bg-white text-slate-900 font-bold border-b border-slate-300">G4</div>
+                  <div class="px-2 py-0.5 bg-white text-slate-900 font-bold border-b border-slate-300">C4</div>
+                </div>
+
+                <!-- 피아노롤 노트 그리드 -->
+                <div class="col-span-10 relative bg-slate-950 p-2 overflow-hidden">
+                  <!-- 마디 가이드선 -->
+                  <div class="absolute inset-0 grid grid-cols-8 divide-x divide-slate-900 pointer-events-none">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <!-- MIDI 노트 블록 -->
+                  <div class="space-y-3 relative z-10 pt-1">
+                    <div class="flex gap-2 ml-4">
+                      <span class="w-16 h-3 rounded bg-amber-500 text-[8px] text-slate-950 font-bold flex items-center px-1">Violin I</span>
+                      <span class="w-12 h-3 rounded bg-amber-500"></span>
+                      <span class="w-24 h-3 rounded bg-amber-400"></span>
+                    </div>
+                    <div class="flex gap-3 ml-12">
+                      <span class="w-28 h-3 rounded bg-indigo-500 text-[8px] text-white flex items-center px-1">Cello Staccato</span>
+                      <span class="w-20 h-3 rounded bg-indigo-500"></span>
+                    </div>
+                    <div class="flex gap-4 ml-2">
+                      <span class="w-32 h-3 rounded bg-rose-500 text-[8px] text-white flex items-center px-1">French Horn</span>
+                      <span class="w-24 h-3 rounded bg-rose-500"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'musicfx':
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">aitestkitchen.withgoogle.com/music-fx (DJ Mode)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-sky-900/50 text-sky-300 text-[10px] font-bold">Google DeepMind Lyria</span>
+            </div>
+            
+            <div class="p-4 bg-slate-900 space-y-4 text-xs min-h-[300px]">
+              <div class="text-center space-y-1">
+                <h4 class="font-bold text-white text-sm">Interactive Prompt DJ Interface</h4>
+                <p class="text-[11px] text-slate-400">단어 알약(Chips)을 클릭하거나 슬라이더를 밀어 실시간으로 음악을 모핑하세요</p>
+              </div>
+
+              <!-- 인터랙티브 프롬프트 알약(Chips) -->
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap gap-2 justify-center">
+                <div class="px-3 py-1.5 rounded-full bg-indigo-600/40 border border-indigo-400 text-white flex items-center gap-2 text-xs">
+                  <span>Lo-Fi Chillhop</span>
+                  <input type="range" min="0" max="100" value="85" class="w-12 h-1 accent-indigo-400">
+                </div>
+
+                <div class="px-3 py-1.5 rounded-full bg-purple-600/40 border border-purple-400 text-white flex items-center gap-2 text-xs">
+                  <span>Warm Rhodes Piano</span>
+                  <input type="range" min="0" max="100" value="90" class="w-12 h-1 accent-purple-400">
+                </div>
+
+                <div class="px-3 py-1.5 rounded-full bg-pink-600/40 border border-pink-400 text-white flex items-center gap-2 text-xs">
+                  <span>Rain Ambient Sound</span>
+                  <input type="range" min="0" max="100" value="50" class="w-12 h-1 accent-pink-400">
+                </div>
+
+                <div class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center gap-1 text-xs cursor-pointer">
+                  <span>+ Add Keyword</span>
+                </div>
+              </div>
+
+              <!-- 실시간 루프 비주얼라이저 -->
+              <div class="p-4 rounded-xl bg-gradient-to-r from-indigo-950 via-slate-950 to-purple-950 border border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center font-bold">
+                    <i data-lucide="disc" class="w-5 h-5 animate-spin"></i>
+                  </div>
+                  <div>
+                    <span class="text-white font-bold block text-xs">Seamless Live Loop</span>
+                    <span class="text-[10px] text-sky-400 font-mono">SynthID Watermarked • 48kHz</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1 h-8">
+                  ${Array.from({length: 20}).map((_, i) => `
+                    <span class="w-1 rounded-full bg-sky-400 animate-pulse" style="height: ${(i % 4 + 1) * 6}px"></span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+
+        default:
+          return `
+            <div class="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">${type} AI Interface Simulation</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">Studio View</span>
+            </div>
+            
+            <div class="p-6 bg-slate-900 text-center space-y-3 min-h-[260px] flex flex-col justify-center items-center">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-600/30 text-indigo-400 flex items-center justify-center">
+                <i data-lucide="sliders-horizontal" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm">전문가급 사운드 엔진 인터페이스</h4>
+                <p class="text-xs text-slate-400 mt-1 max-w-md">
+                  트랙별 스템 분리, 듀레이션 정밀 슬라이더, 프롬프트 실시간 과금 프리뷰 게이지가 탑재된 모던 스튜디오 환경입니다.
+                </p>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    // ==========================================
+    // 대시보드 인터랙션 로직
+    // ==========================================
+
+    function switchTab(tabId) {
+      const tabs = ['top10Tab', 'guideTab', 'uiuxTab', 'pricingTab', 'specTab'];
+      tabs.forEach(t => {
+        const el = document.getElementById(t);
+        const btn = document.getElementById('tabBtn_' + t);
+        if (t === tabId) {
+          el.classList.remove('hidden');
+          btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+      
+      if (tabId === 'uiuxTab') initRadarChart();
+      if (tabId === 'pricingTab') initPricingChart();
+      lucide.createIcons();
+    }
+
+    let currentCategory = 'all';
+
+    function renderCards(list) {
+      const container = document.getElementById('aiCardGrid');
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-400">
+            <i data-lucide="music" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+            <p class="font-bold text-slate-600">검색 조건에 맞는 음악 AI 툴이 없습니다.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden group";
+        
+        card.innerHTML = `
+          <div>
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">
+                    ${item.rank}
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                    ${item.categoryLabel}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1 text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-indigo-500 text-indigo-500"></i>
+                  <span>UI/UX ${item.uiuxScore}</span>
+                </div>
+              </div>
+
+              <!-- 로고 및 서비스 타이틀 -->
+              <div class="flex items-start gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${item.bgGradient} text-white font-black text-sm flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                  ${item.logoText}
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition flex items-center gap-1.5">
+                    ${item.name}
+                    <span class="text-[11px] font-normal text-slate-400 font-mono">(${item.version})</span>
+                  </h3>
+                  <p class="text-xs text-slate-500 font-medium">${item.company}</p>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-600 mt-3 line-clamp-2 leading-relaxed">
+                ${item.tagline}
+              </p>
+            </div>
+
+            <!-- UI 기획 핵심 인사이트 요약 박스 -->
+            <div class="mx-5 mb-3 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[11px] text-indigo-900">
+              <span class="font-bold block mb-0.5 flex items-center gap-1">
+                <i data-lucide="lightbulb" class="w-3 h-3 text-indigo-600"></i>
+                내 앱 추천 벤치마크
+              </span>
+              <p class="line-clamp-2 text-indigo-800 leading-snug">${item.keyTakeaway}</p>
+            </div>
+
+            <!-- 핵심 스펙 하이라이트 박스 -->
+            <div class="px-5 py-3 bg-slate-50/80 border-y border-slate-100 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">무료 크레딧:</span>
+                <span class="font-semibold text-slate-800 text-right truncate max-w-[180px]">${item.freeTier}</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">유료 시작가:</span>
+                <span class="font-bold text-indigo-600">${item.entryPrice}</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="text-slate-400">UI 구조:</span>
+                <span class="font-semibold text-slate-800 truncate max-w-[180px]">${item.uiLayout}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 카드 하단 버튼 액션 -->
+          <div class="p-4 pt-3 flex items-center gap-2">
+            <button onclick="openModalById('${item.id}', 'mockupTab')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition flex items-center justify-center gap-1.5 shadow-sm">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>화면 미리보기 & 분석</span>
+            </button>
+            <a href="${item.url}" target="_blank" class="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition" title="공식 사이트 열기">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function filterCards() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      
+      const filtered = aiTools.filter(tool => {
+        const matchesCategory = 
+          currentCategory === 'all' ? true :
+          currentCategory === 'free' ? tool.category === 'free' || tool.freeTier.includes('매일') || tool.freeTier.includes('100%') :
+          tool.category === currentCategory;
+
+        const matchesQuery = !query || 
+          tool.name.toLowerCase().includes(query) ||
+          tool.company.toLowerCase().includes(query) ||
+          tool.categoryLabel.toLowerCase().includes(query) ||
+          tool.tagline.toLowerCase().includes(query) ||
+          tool.keyTakeaway.toLowerCase().includes(query) ||
+          tool.uiLayout.toLowerCase().includes(query);
+
+        return matchesCategory && matchesQuery;
+      });
+
+      renderCards(filtered);
+    }
+
+    function setCategoryFilter(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.classList.remove('active', 'bg-indigo-600', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      event.target.classList.add('active', 'bg-indigo-600', 'text-white');
+      event.target.classList.remove('bg-slate-100', 'text-slate-700');
+      filterCards();
+    }
+
+    function renderUiUxTable() {
+      const container = document.getElementById('uiuxDetailGrid');
+      container.innerHTML = '';
+
+      aiTools.forEach(tool => {
+        const el = document.createElement('div');
+        el.className = "bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3";
+        el.innerHTML = `
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr ${tool.bgGradient} text-white font-bold text-xs flex items-center justify-center shrink-0">
+                ${tool.logoText}
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                  ${tool.name}
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">UI 평점 ${tool.uiuxScore}/10</span>
+                </h4>
+                <p class="text-xs text-slate-400 font-medium">${tool.uiLayout}</p>
+              </div>
+            </div>
+            <button onclick="openModalById('${tool.id}', 'mockupTab')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              <span>미리보기</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="p-3 bg-slate-50 rounded-xl text-slate-700 leading-relaxed">
+              <span class="font-bold text-slate-900 block mb-1">인터페이스 평가 요약:</span>
+              ${tool.uiuxReview}
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-indigo-900">
+              <span class="font-bold block text-[11px] mb-0.5">💡 신규 앱 기획 벤치마크 포인트</span>
+              <p class="text-[11px] text-indigo-800">${tool.keyTakeaway}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderPricingTable() {
+      const tbody = document.getElementById('pricingTableBody');
+      tbody.innerHTML = '';
+
+      aiTools.forEach(tool => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50/80 transition";
+        
+        tr.innerHTML = `
+          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">${tool.rank}</span>
+            <span>${tool.name}</span>
+          </td>
+          <td class="p-3.5 text-slate-600 max-w-xs truncate">${tool.freeTier}</td>
+          <td class="p-3.5 font-bold text-indigo-600 whitespace-nowrap">${tool.entryPrice}</td>
+          <td class="p-3.5 text-slate-700 whitespace-nowrap">${tool.pricingList[tool.pricingList.length - 1].plan} (${tool.pricingList[tool.pricingList.length - 1].price})</td>
+          <td class="p-3.5 whitespace-nowrap">
+            <span class="px-2 py-1 rounded-md text-[11px] font-semibold ${tool.id === 'aiva' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800'}">
+              ${tool.id === 'aiva' ? 'Pro 100% 저작권 소유' : '유료 플랜 시 상업용 허용'}
+            </span>
+          </td>
+          <td class="p-3.5 text-slate-600 whitespace-nowrap font-mono text-[11px]">${tool.specs.quality}</td>
+          <td class="p-3.5 text-center whitespace-nowrap">
+            <button onclick="openModalById('${tool.id}', 'mockupTab')" class="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-700 font-bold transition inline-flex items-center gap-1">
+              <i data-lucide="eye" class="w-3 h-3"></i>
+              <span>화면 보기</span>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function renderSpecTable() {
+      const tbody = document.getElementById('specTableBody');
+      tbody.innerHTML = '';
+
+      aiTools.forEach(tool => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50/80 transition";
+        
+        tr.innerHTML = `
+          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">${tool.rank}</span>
+            <span>${tool.name}</span>
+          </td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${tool.specs.vocal}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${tool.specs.stem}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-medium">${tool.specs.midi}</td>
+          <td class="p-3.5 text-center whitespace-nowrap font-semibold text-slate-800">${tool.specs.maxDuration}</td>
+          <td class="p-3.5 text-center whitespace-nowrap text-slate-600 font-mono text-[11px]">${tool.specs.quality}</td>
+          <td class="p-3.5 text-center whitespace-nowrap">${tool.specs.inpaint}</td>
+          <td class="p-3.5 text-center whitespace-nowrap text-slate-600">${tool.specs.mobile}</td>
+          <td class="p-3.5 text-slate-600 whitespace-nowrap font-semibold">${tool.categoryLabel}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    // 모달 서브탭 제어
+    function switchModalTab(subTabId) {
+      const subTabs = ['mockupTab', 'specDetailTab', 'pricingDetailTab'];
+      subTabs.forEach(st => {
+        const pane = document.getElementById('modalSubTab_' + st);
+        const btn = document.getElementById('modalTabBtn_' + st);
+        if (st === subTabId) {
+          pane.classList.remove('hidden');
+          btn.classList.add('border-indigo-600', 'text-indigo-600');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+        } else {
+          pane.classList.add('hidden');
+          btn.classList.remove('border-indigo-600', 'text-indigo-600');
+          btn.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // 모달 열기 함수 (기본 서브탭 지정 가능)
+    function openModalById(toolId, initialSubTab = 'mockupTab') {
+      const tool = aiTools.find(t => t.id === toolId);
+      if (!tool) return;
+
+      document.getElementById('modalRank').textContent = `${tool.rank}위`;
+      document.getElementById('modalName').textContent = tool.name;
+      document.getElementById('modalVersion').textContent = tool.version;
+      document.getElementById('modalTagline').textContent = tool.tagline;
+
+      const logo = document.getElementById('modalLogo');
+      logo.className = `w-11 h-11 rounded-2xl flex items-center justify-center text-white text-sm font-black shadow-md bg-gradient-to-tr ${tool.bgGradient}`;
+      logo.textContent = tool.logoText;
+
+      // 모의 화면 미리보기 주입
+      document.getElementById('modalMockupContainer').innerHTML = getMockupHtml(tool.mockupType);
+      document.getElementById('modalKeyTakeaway').textContent = tool.keyTakeaway;
+
+      // UI/UX 리뷰
+      document.getElementById('modalUiUxReview').innerHTML = `
+        <p class="font-medium text-slate-800">${tool.uiuxReview}</p>
+      `;
+
+      document.getElementById('modalUiLayout').textContent = tool.uiLayout;
+      document.getElementById('modalInputEase').textContent = tool.uiuxEase;
+      document.getElementById('modalTimeline').textContent = tool.specs.inpaint;
+      document.getElementById('modalMobile').textContent = tool.specs.mobile;
+
+      // Detailed features
+      const featList = document.getElementById('modalDetailedFeatures');
+      featList.innerHTML = tool.features.map(f => `<li>${f}</li>`).join('');
+
+      // Pros & Cons
+      const prosList = document.getElementById('modalProsList');
+      prosList.innerHTML = tool.pros.map(p => `<li>${p}</li>`).join('');
+
+      const consList = document.getElementById('modalConsList');
+      consList.innerHTML = tool.cons.map(c => `<li>${c}</li>`).join('');
+
+      // Pricing
+      const pTbody = document.getElementById('modalPricingTbody');
+      pTbody.innerHTML = tool.pricingList.map(p => `
+        <tr>
+          <td class="p-2.5 font-bold text-slate-900">${p.plan}</td>
+          <td class="p-2.5 font-semibold text-indigo-600">${p.price}</td>
+          <td class="p-2.5">${p.credits}</td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${p.commercial.includes('가능') ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${p.commercial}</span></td>
+        </tr>
+      `).join('');
+
+      // External link
+      document.getElementById('modalOfficialLink').href = tool.url;
+
+      switchModalTab(initialSubTab);
+      document.getElementById('detailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeModal();
+    });
+
+    let radarChartInstance = null;
+    function initRadarChart() {
+      if (radarChartInstance) return;
+      const ctx = document.getElementById('uiuxRadarChart').getContext('2d');
+      
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: ['초보자 사용성', '타임라인 제어력', '프롬프트 유연성', '모바일 반응성', '생성 반응속도'],
+          datasets: [
+            {
+              label: 'Suno AI',
+              data: [9.8, 8.2, 9.5, 9.7, 9.6],
+              borderColor: '#4F46E5',
+              backgroundColor: 'rgba(79, 70, 229, 0.2)',
+              borderWidth: 2,
+              pointBackgroundColor: '#4F46E5'
+            },
+            {
+              label: 'Udio',
+              data: [8.0, 9.8, 9.7, 7.5, 8.5],
+              borderColor: '#EC4899',
+              backgroundColor: 'rgba(236, 72, 153, 0.2)',
+              borderWidth: 2,
+              pointBackgroundColor: '#EC4899'
+            },
+            {
+              label: 'Soundraw',
+              data: [9.5, 9.6, 8.0, 8.5, 9.8],
+              borderColor: '#10B981',
+              backgroundColor: 'rgba(16, 185, 129, 0.2)',
+              borderWidth: 2,
+              pointBackgroundColor: '#10B981'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          scales: {
+            r: {
+              angleLines: { color: '#E2E8F0' },
+              grid: { color: '#E2E8F0' },
+              suggestedMin: 5,
+              suggestedMax: 10,
+              ticks: { display: false }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, font: { size: 10, family: 'Pretendard' } }
+            }
+          }
+        }
+      });
+    }
+
+    let pricingChartInstance = null;
+    function initPricingChart() {
+      if (pricingChartInstance) return;
+      const ctx = document.getElementById('pricingBarChart').getContext('2d');
+      
+      const labels = aiTools.map(t => t.name);
+      const prices = aiTools.map(t => t.priceNum);
+
+      pricingChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '입문 유료 월 구독료 ($ USD)',
+            data: prices,
+            backgroundColor: [
+              '#6366F1', '#A855F7', '#10B981', '#F59E0B', '#EF4444',
+              '#06B6D4', '#475569', '#D946EF', '#F59E0B', '#3B82F6'
+            ],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `월 $${context.parsed.y} (또는 해당 티어 기준)`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(val) { return '$' + val; },
+                font: { size: 11, family: 'Pretendard' }
+              },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              ticks: {
+                font: { size: 10, family: 'Pretendard' },
+                maxRotation: 45,
+                minRotation: 20
+              },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCards(aiTools);
+      renderUiUxTable();
+      renderPricingTable();
+      renderSpecTable();
+      lucide.createIcons();
+    });
+  </script>
+
+<script>
+// ==================== 60FPS 실시간 오디오 스펙트럼 & 모션 시뮬레이션 ====================
+(function() {
+  const canvas = document.getElementById('liveAudioSpectrumCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  
+  let isPlaying = true;
+  let playProgress = 0.37;
+  let activeTrack = 'suno';
+  const stems = { drums: true, bass: true, vocals: true, synth: true };
+  
+  const tracks = {
+    suno: { bpm: 128, key: "F# Minor", title: "Suno v4 Synthwave", speed: 1.0, bassPow: 1.2 },
+    udio: { bpm: 110, key: "C Major", title: "Udio 1.5 K-Pop Vocal", speed: 0.9, bassPow: 0.8 },
+    ambient: { bpm: 75, key: "D Minor", title: "Stable Audio Drone", speed: 0.5, bassPow: 0.5 },
+    lofi: { bpm: 84, key: "Eb Major", title: "Soundraw Lo-Fi Beat", speed: 0.7, bassPow: 1.0 }
+  };
+
+  const NUM_BARS = 48;
+  const barHeights = new Float32Array(NUM_BARS);
+  const targetHeights = new Float32Array(NUM_BARS);
+  let time = 0;
+
+  function resizeCanvas() {
+    canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+    canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  window.toggleAudioPlayback = function() {
+    isPlaying = !isPlaying;
+    document.getElementById('playIcon').textContent = isPlaying ? '⏸' : '▶';
+  };
+
+  window.seekAudio = function(val) {
+    playProgress = val / 100;
+    const playhead = document.getElementById('playheadBar');
+    if (playhead) playhead.style.left = (playProgress * 100) + '%';
+  };
+
+  window.toggleStem = function(stemName, btn) {
+    stems[stemName] = !stems[stemName];
+    if (stems[stemName]) {
+      btn.textContent = 'MUTE';
+      btn.className = 'px-2.5 py-1 text-xs rounded-lg font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30';
+    } else {
+      btn.textContent = 'MUTED';
+      btn.className = 'px-2.5 py-1 text-xs rounded-lg font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30';
+    }
+  };
+
+  window.setAudioTrack = function(trackId) {
+    activeTrack = trackId;
+    ['suno', 'udio', 'ambient', 'lofi'].forEach(t => {
+      const b = document.getElementById('preset_' + t);
+      if (b) {
+        if (t === trackId) {
+          b.className = 'track-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-md border border-indigo-400/50 transition-all';
+        } else {
+          b.className = 'track-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
+        }
+      }
+    });
+    updateTimeText();
+  };
+
+  function updateTimeText() {
+    const curSec = Math.floor(playProgress * 225);
+    const m = String(Math.floor(curSec / 60)).padStart(2, '0');
+    const s = String(curSec % 60).padStart(2, '0');
+    const tr = tracks[activeTrack];
+    const el = document.getElementById('audioTimeDisplay');
+    if (el) {
+      el.textContent = `${m}:${s} / 03:45 (${tr.bpm} BPM | Key: ${tr.key})`;
+    }
+  }
+
+  function render() {
+    requestAnimationFrame(render);
+    const w = canvas.parentElement.clientWidth;
+    const h = canvas.parentElement.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    if (isPlaying) {
+      time += 0.05 * tracks[activeTrack].speed;
+      playProgress += 0.0003 * tracks[activeTrack].speed;
+      if (playProgress > 1) playProgress = 0;
+      
+      const playhead = document.getElementById('playheadBar');
+      if (playhead) playhead.style.left = (playProgress * 100) + '%';
+      const scrubber = document.getElementById('audioScrubber');
+      if (scrubber) scrubber.value = Math.floor(playProgress * 100);
+      updateTimeText();
+    }
+
+    // Stem multipliers
+    const drumMult = stems.drums ? 1.0 : 0.1;
+    const bassMult = stems.bass ? 1.0 : 0.05;
+    const vocalMult = stems.vocals ? 1.0 : 0.15;
+    const synthMult = stems.synth ? 1.0 : 0.1;
+
+    // 1. Draw Oscilloscope Glowing Waveform in background
+    ctx.beginPath();
+    ctx.lineWidth = 2.5;
+    const waveGrad = ctx.createLinearGradient(0, 0, w, 0);
+    waveGrad.addColorStop(0, 'rgba(236, 72, 153, 0.2)');
+    waveGrad.addColorStop(0.5, 'rgba(99, 102, 241, 0.9)');
+    waveGrad.addColorStop(1, 'rgba(52, 211, 153, 0.4)');
+    ctx.strokeStyle = waveGrad;
+
+    const centerY = h * 0.45;
+    for (let x = 0; x < w; x += 4) {
+      const nx = x / w;
+      let yOffset = Math.sin(nx * 18 + time * 3) * 16 * bassMult * tracks[activeTrack].bassPow;
+      yOffset += Math.sin(nx * 40 - time * 5) * 8 * drumMult;
+      yOffset += Math.cos(nx * 60 + time * 2) * 5 * vocalMult;
+      if (!isPlaying) yOffset *= 0.1;
+      
+      if (x === 0) ctx.moveTo(x, centerY + yOffset);
+      else ctx.lineTo(x, centerY + yOffset);
+    }
+    ctx.stroke();
+
+    // 2. Draw 48-Band Frequency Spectrum Bars
+    const barWidth = (w / NUM_BARS) - 3;
+    for (let i = 0; i < NUM_BARS; i++) {
+      const normI = i / NUM_BARS;
+      let targetH = 0;
+      if (isPlaying) {
+        if (normI < 0.25) {
+          // Low freq (Bass & Kick)
+          targetH = (Math.sin(time * 6 + i) * 0.5 + 0.5) * h * 0.75 * bassMult * drumMult;
+        } else if (normI < 0.65) {
+          // Mid freq (Vocals & Synth)
+          targetH = (Math.cos(time * 4 + i * 1.5) * 0.5 + 0.5) * h * 0.6 * vocalMult * synthMult;
+        } else {
+          // High freq (Hi-hats & Cymbals)
+          targetH = (Math.sin(time * 8 + i * 2) * 0.5 + 0.5) * h * 0.45 * drumMult;
+        }
+      } else {
+        targetH = 4;
+      }
+
+      // Smooth interpolation
+      barHeights[i] += (targetH - barHeights[i]) * 0.2;
+      const curH = Math.max(3, barHeights[i]);
+
+      const barX = i * (barWidth + 3) + 2;
+      const barY = h - curH - 6;
+
+      const grad = ctx.createLinearGradient(0, barY, 0, h);
+      if (normI < 0.3) {
+        grad.addColorStop(0, '#ec4899');
+        grad.addColorStop(1, 'rgba(236, 72, 153, 0.2)');
+      } else if (normI < 0.7) {
+        grad.addColorStop(0, '#6366f1');
+        grad.addColorStop(1, 'rgba(99, 102, 241, 0.2)');
+      } else {
+        grad.addColorStop(0, '#34d399');
+        grad.addColorStop(1, 'rgba(52, 211, 153, 0.2)');
+      }
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barWidth, curH, [3, 3, 0, 0]);
+      ctx.fill();
+    }
+  }
+
+  requestAnimationFrame(render);
+})();
+</script>
+
+</body>
+</html>

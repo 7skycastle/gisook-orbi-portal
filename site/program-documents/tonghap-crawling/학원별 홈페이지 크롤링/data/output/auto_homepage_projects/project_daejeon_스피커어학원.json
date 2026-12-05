@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "c80794d8-0d3a-490b-8ea1-46337555a1ef",
+  "revision": 1,
+  "name": "스피커어학원",
+  "updatedAt": "2026-10-20T10:25:21.794796Z",
+  "academy": {
+    "name": "스피커어학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "대전광역시 서구 둔산동 시청역 6번출구앞 토익, 아이엘츠, 영어회화, 기초영어, 토익스피킹, 오픽 등 공인시험영어 전문 어학원",
+    "phone": "042-476-0990",
+    "url": "https://www.speakeredu.com/",
+    "address": "대전 서구 둔산동 1455 4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#212121",
+      "border": "#7407ff"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "4abaef5a-5e87-4780-9802-33bd011924a4",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "68ee0508-a594-4552-ae56-7d2c43d775aa",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "스피커어학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "042-476-0990",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e112d1bc-313d-40a1-bc4b-16ac3c9255aa",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "스피커어학원",
+            "body": "개인정보 수집 및 이용에 동의합니다.\n정상적으로 접수되었습니다",
+            "button": "입학 상담 신청",
+            "link": "042-476-0990",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "875b0793-574a-4aa2-84d4-ec54482c150b",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "스피커어학원 교육 철학 및 시스템",
+            "body": "스피커어학원\n과목소개토익스피커토익토익550+(입문)토익650+(기초)토익750+(중급)토익850+(실전)토스/오픽오픽토익스피킹영어회화영어회화(그룹)영어회화(1:1)영어 기초올인원영어(기초반)\n토익스피커토익토익550+(입문)토익650+(기초)토익750+(중급)토익850+(실전)\n토익550+(입문)\n토익550+(입문)",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e0a09940-33b2-4009-8252-f5a25d5b1cdd",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d0ab5176-8899-4ffb-9957-b915c210da56",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "31aae22a-04bc-4f00-82d3-8c266d8037e6",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "[토스]대전토익학원 / 스피커어학원 / 키위토스 김*주 학생 성적후기\n2026-10-13\n[토익]대전토익학원 / 스피커어학원 / 키위토익 중급반 750+, 실전반 850+ 이*린 학생 성적후기\n2026-10-07\n[토익]대전토익학원 / 스피커어학원 / 키위토익 입문반 550+ 이*린 학생 성적후기",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "26abc4b9-a3bd-451f-9b07-326dd90a1566",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 042-476-0990\n위치: 대전 서구 둔산동 1455 4층",
+            "button": "전화 상담 연결",
+            "link": "tel:042-476-0990",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "456fdf5b-dd09-410f-a9b9-7e99634c4c2e",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 스피커어학원. All rights reserved.",
+            "body": "주소: 대전 서구 둔산동 1455 4층 | 대표번호: 042-476-0990",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

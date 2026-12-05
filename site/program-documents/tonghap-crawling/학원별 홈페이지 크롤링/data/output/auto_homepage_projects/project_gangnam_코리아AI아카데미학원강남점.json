@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "fa77b911-1d15-466b-9fe8-4ef121f8135d",
+  "revision": 1,
+  "name": "코리아AI 아카데미학원 강남점",
+  "updatedAt": "2026-10-20T10:25:21.847849Z",
+  "academy": {
+    "name": "코리아AI 아카데미학원 강남점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "강남코딩학원 코리아IT아카데미는 기초코딩, AI활용, 빅데이터, 정보보안, 파이썬, 자바, C언어, 프론트엔드, 백엔드 등 다양한 IT 과정을 운영합니다. 강남역 인근에 위치해 역삼·선릉·논현뿐 아니라 수원·성남·분당 등에서도 방문이 편리해 많은 수강생이 선택한 강남 대표 IT학원입니다.",
+    "phone": "02-538-0021",
+    "url": "http://gangnam.koreaisacademy.com",
+    "address": "서울 강남구 역삼동 736-7 현익빌딩 3-4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#fde767",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "93f54b88-8232-4923-b36d-18f6c66866ce",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "ef31523a-912e-4510-946a-8e3e726898e7",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "코리아AI 아카데미학원 강남점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-538-0021",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2d8ebf70-325a-4f09-a74c-7b379b53d076",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "강남코리아AI아카데미 |  웹개발·풀스택 강남역 인근 풀스택·웹개발·AI 실무 교육과 국비지원 및 IT취업 지원",
+            "body": "강남코딩학원 코리아IT아카데미는 기초코딩, AI활용, 빅데이터, 정보보안, 파이썬, 자바, C언어, 프론트엔드, 백엔드 등 다양한 IT 과정을 운영합니다. 강남역 인근에 위치해 역삼·선릉·논현뿐 아니라 수원·성남·분당 등에서도 방문이 편리해 많은 수강생이 선택한 강남 대표 IT학원입니다.",
+            "button": "입학 상담 신청",
+            "link": "02-538-0021",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0c5f90ef-773b-42f0-a86c-cafda334afca",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "코리아AI 아카데미학원 강남점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e56ed6e6-4e12-4136-894c-70c6f1d5af41",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1316e6f2-6d36-479f-90bf-afd40838f595",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "무엇이든 물어보세요\n전문 멘토님들을 통해 정확하고 유익한 정보를 확인 할 수 있습니다.",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9b0807b2-f446-496c-8447-4879dc78bf27",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "509d9935-5ba4-4325-be21-b7751fb650ec",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "02-538-0021",
+            "body": "전화 상담: 02-538-0021\n위치: 서울 강남구 역삼동 736-7 현익빌딩 3-4층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-538-0021",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cd83a802-c047-44b6-97fe-f437b00c39f2",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 코리아AI 아카데미학원 강남점. All rights reserved.",
+            "body": "주소: 서울 강남구 역삼동 736-7 현익빌딩 3-4층 | 대표번호: 02-538-0021",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

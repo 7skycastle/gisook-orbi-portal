@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "297ed7a7-aa05-4b1f-b3c1-a7b253705f4a",
+  "revision": 1,
+  "name": "이엠씨영어학원",
+  "updatedAt": "2026-10-20T09:52:15.627983Z",
+  "academy": {
+    "name": "이엠씨영어학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "이엠씨영어학원 공식 홈페이지입니다.",
+    "phone": "031-717-0306",
+    "url": "https://blog.naver.com/emc_stellaha",
+    "address": "경기 성남시 분당구 수내동 8-4 영성라벤더 302호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "c19a2556-e28e-464e-8266-cae45b37cc7a",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "4fb9d889-67f5-4dac-baef-a741939dbcae",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "이엠씨영어학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-717-0306",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "194fbb4b-b14e-4040-b325-a0fc8f0902c7",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "강남·대치·분당에서 영어 강사 10년의 EMC영어 : 네이버 블로그",
+            "body": "이엠씨영어학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "031-717-0306",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fa7cd4e3-564c-4f6b-b8f1-aedd1f4b4333",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "이엠씨영어학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cb32a037-1fd4-4559-9c78-e758a2a1022c",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4f05b593-3e2d-4ef9-9252-cec867630c68",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3c1acfed-e176-4447-a2d8-27bff270105c",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e358bdd3-4a81-454f-b2e2-d630fa263704",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-717-0306\n위치: 경기 성남시 분당구 수내동 8-4 영성라벤더 302호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-717-0306",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e937ab9f-8a95-41b1-b0cf-ff1369e1c5fa",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 이엠씨영어학원. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 수내동 8-4 영성라벤더 302호 | 대표번호: 031-717-0306",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

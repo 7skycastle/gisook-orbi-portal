@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우디(Woody) UX/UI 9대 핵심 라이브 모션 인텔리전스 | Program-Crawling</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pretendard Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F5FF',
+              100: '#E0EBFF',
+              200: '#BFD7FE',
+              500: '#3267FF',
+              600: '#2554DB',
+              700: '#1D44B8',
+              800: '#173693',
+              900: '#11286C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .board-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 1.25rem;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .board-card:hover {
+      border-color: #3267FF;
+      box-shadow: 0 12px 28px -6px rgba(50, 103, 255, 0.15), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+      transform: translateY(-3px);
+    }
+    .board-card.active-selected {
+      border-color: #3267FF !important;
+      box-shadow: 0 0 0 3px rgba(50, 103, 255, 0.25), 0 14px 30px -6px rgba(50, 103, 255, 0.22) !important;
+    }
+    .tab-item.active {
+      background-color: #3267FF;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-color: #3267FF;
+      box-shadow: 0 4px 14px rgba(50, 103, 255, 0.3);
+    }
+    /* Hide scrollbar for tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ====================================================
+       LIVE CSS KEYFRAME ANIMATIONS (WOODYS REAL SHORTS MOTIONS)
+       ==================================================== */
+    @keyframes fadeUpLoop {
+      0%, 15% { opacity: 0; transform: translateY(18px); }
+      35%, 80% { opacity: 1; transform: translateY(0); }
+      95%, 100% { opacity: 0; transform: translateY(-6px); }
+    }
+    .anim-fadeup-loop { animation: fadeUpLoop 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+    @keyframes parallaxSun {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    .anim-parallax-sun { animation: parallaxSun 3s ease-in-out infinite; }
+
+    @keyframes parallaxCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .anim-parallax-card { animation: parallaxCard 3s ease-in-out infinite; }
+
+    @keyframes scrollContent {
+      0%, 15% { transform: translateY(0); }
+      45%, 65% { transform: translateY(-28px); }
+      85%, 100% { transform: translateY(0); }
+    }
+    .anim-scroll-content { animation: scrollContent 3.5s ease-in-out infinite; }
+
+    @keyframes horizontalSlide {
+      0%, 25% { transform: translateX(0); }
+      40%, 65% { transform: translateX(-68px); }
+      80%, 100% { transform: translateX(0); }
+    }
+    .anim-horizontal-slide { animation: horizontalSlide 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    @keyframes dotPulse1 {
+      0%, 25%, 80%, 100% { width: 12px; background-color: #2563EB; }
+      40%, 65% { width: 6px; background-color: #CBD5E1; }
+    }
+    @keyframes dotPulse2 {
+      0%, 25%, 80%, 100% { width: 6px; background-color: #CBD5E1; }
+      40%, 65% { width: 12px; background-color: #2563EB; }
+    }
+    .anim-dot-1 { animation: dotPulse1 4s infinite; }
+    .anim-dot-2 { animation: dotPulse2 4s infinite; }
+
+    @keyframes scaleInObj {
+      0%, 20% { transform: scale(0.82); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+      45%, 75% { transform: scale(1.18); box-shadow: 0 12px 24px -4px rgba(245,158,11,0.3); }
+      90%, 100% { transform: scale(0.82); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    }
+    .anim-scalein-obj { animation: scaleInObj 3s ease-in-out infinite; }
+
+    @keyframes revealLine1 {
+      0%, 15% { color: #475569; }
+      35%, 85% { color: #F8FAFC; text-shadow: 0 0 12px rgba(255,255,255,0.4); }
+      95%, 100% { color: #475569; }
+    }
+    @keyframes revealLine2 {
+      0%, 40% { color: #475569; }
+      60%, 85% { color: #38BDF8; text-shadow: 0 0 12px rgba(56,189,248,0.4); }
+      95%, 100% { color: #475569; }
+    }
+    .anim-reveal-line1 { animation: revealLine1 3.5s infinite; }
+    .anim-reveal-line2 { animation: revealLine2 3.5s infinite; }
+
+    @keyframes staggerPop {
+      0%, 15% { opacity: 0; transform: translateY(12px) scale(0.9); }
+      35%, 75% { opacity: 1; transform: translateY(0) scale(1); }
+      90%, 100% { opacity: 0; transform: translateY(0) scale(0.95); }
+    }
+    .anim-stagger-1 { animation: staggerPop 3s 0.00s infinite; }
+    .anim-stagger-2 { animation: staggerPop 3s 0.12s infinite; }
+    .anim-stagger-3 { animation: staggerPop 3s 0.24s infinite; }
+    .anim-stagger-4 { animation: staggerPop 3s 0.36s infinite; }
+    .anim-stagger-5 { animation: staggerPop 3s 0.48s infinite; }
+    .anim-stagger-6 { animation: staggerPop 3s 0.60s infinite; }
+
+    @keyframes progressFill {
+      0% { width: 5%; }
+      70%, 85% { width: 100%; }
+      95%, 100% { width: 5%; }
+    }
+    .anim-progressbar-fill { animation: progressFill 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    @keyframes textScroll {
+      0%, 15% { transform: translateY(0); }
+      70%, 85% { transform: translateY(-16px); }
+      95%, 100% { transform: translateY(0); }
+    }
+    .anim-text-scroll { animation: textScroll 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    @keyframes infiniteScrollCards {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-40px); }
+    }
+    .anim-infinite-cards { animation: infiniteScrollCards 2.8s linear infinite; }
+
+    /* Typography animations */
+    @keyframes neonFlicker {
+      0%, 100% { text-shadow: 0 0 6px #ff71ce, 0 0 16px #ff71ce, 0 0 32px #b967ff; opacity: 1; }
+      45% { text-shadow: 0 0 2px #ff71ce; opacity: 0.85; }
+      50% { text-shadow: 0 0 8px #ff71ce, 0 0 28px #ff71ce; opacity: 1; }
+      54% { text-shadow: none; opacity: 0.35; }
+      58% { text-shadow: 0 0 6px #ff71ce, 0 0 16px #ff71ce; opacity: 1; }
+    }
+    .anim-neon-flicker { animation: neonFlicker 2.5s infinite; }
+
+    @keyframes neonLine {
+      0%, 100% { box-shadow: 0 0 8px #01cdfe; opacity: 1; }
+      50% { box-shadow: 0 0 2px #01cdfe; opacity: 0.6; }
+    }
+    .anim-neon-line { animation: neonLine 2.5s infinite; }
+
+    @keyframes graffitiPulse {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(-2deg) scale(1.08); text-shadow: 4px 4px 0 #000, 7px 7px 0 #06b6d4; }
+    }
+    .anim-graffiti-pulse { animation: graffitiPulse 2.2s ease-in-out infinite; }
+
+    @keyframes vintageFloat {
+      0%, 100% { transform: translateY(0); letter-spacing: 0px; }
+      50% { transform: translateY(-3px); letter-spacing: 1.5px; }
+    }
+    .anim-vintage-float { animation: vintageFloat 3s ease-in-out infinite; }
+
+    @keyframes stencilStamp {
+      0%, 80% { transform: scale(1); }
+      85% { transform: scale(1.08) rotate(1deg); filter: brightness(1.2); }
+      90%, 100% { transform: scale(1); }
+    }
+    .anim-stencil-stamp { animation: stencilStamp 3.5s ease infinite; }
+
+    @keyframes comicBounce {
+      0%, 100% { transform: scale(1) skewX(-6deg); }
+      50% { transform: scale(1.15) skewX(-3deg) rotate(2deg); }
+    }
+    .anim-comic-bounce { animation: comicBounce 1.5s ease-in-out infinite; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-spin-slow { animation: spinSlow 20s linear infinite; }
+
+    @keyframes cutoutWiggle1 { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-2deg); } }
+    @keyframes cutoutWiggle2 { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(10deg); } }
+    @keyframes cutoutWiggle3 { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(2deg); } }
+    @keyframes cutoutWiggle4 { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(14deg); } }
+    .anim-cutout-1 { animation: cutoutWiggle1 2s ease-in-out infinite; }
+    .anim-cutout-2 { animation: cutoutWiggle2 2.2s ease-in-out infinite; }
+    .anim-cutout-3 { animation: cutoutWiggle3 1.9s ease-in-out infinite; }
+    .anim-cutout-4 { animation: cutoutWiggle4 2.4s ease-in-out infinite; }
+
+    @keyframes extrude3D {
+      0%, 100% { transform: perspective(400px) rotateY(-8deg) rotateX(4deg); }
+      50% { transform: perspective(400px) rotateY(8deg) rotateX(-4deg); }
+    }
+    .anim-extrude-3d { animation: extrude3D 4s ease-in-out infinite; }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .anim-gradient-shift { background-size: 250% 250%; animation: gradientShift 3s ease infinite; }
+
+    @keyframes embossLight {
+      0%, 100% { text-shadow: -2px -2px 3px #ffffff, 2px 2px 4px rgba(100,116,139,0.5); transform: scale(1); }
+      50% { text-shadow: -3px -3px 5px #ffffff, 3px 3px 6px rgba(100,116,139,0.65); transform: scale(1.03); }
+    }
+    .anim-emboss-light { animation: embossLight 3s ease-in-out infinite; }
+
+    /* UI Component animations */
+    @keyframes toggleBg { 0%, 45% { background-color: #3267FF; } 55%, 100% { background-color: #CBD5E1; } }
+    @keyframes toggleThumb { 0%, 45% { transform: translateX(20px); } 55%, 100% { transform: translateX(0); } }
+    @keyframes checkToggle { 0%, 45% { background-color: #3267FF; border-color: #3267FF; } 55%, 100% { background-color: #FFFFFF; border-color: #CBD5E1; } }
+    .anim-toggle-switch { animation: toggleBg 3s infinite; }
+    .anim-toggle-thumb { animation: toggleThumb 3s infinite; }
+    .anim-checkbox-toggle { animation: checkToggle 3s infinite; }
+
+    @keyframes radioSwitch1 { 0%, 45% { border-color: #3267FF; } 55%, 100% { border-color: #CBD5E1; } }
+    @keyframes radioDot1 { 0%, 45% { background-color: #3267FF; } 55%, 100% { background-color: transparent; } }
+    @keyframes radioSwitch2 { 0%, 45% { border-color: #CBD5E1; } 55%, 100% { border-color: #3267FF; } }
+    @keyframes radioDot2 { 0%, 45% { background-color: transparent; } 55%, 100% { background-color: #3267FF; } }
+    .anim-radio-1 { animation: radioSwitch1 3s infinite; }
+    .anim-radio-dot-1 { animation: radioDot1 3s infinite; }
+    .anim-radio-2 { animation: radioSwitch2 3s infinite; }
+    .anim-radio-dot-2 { animation: radioDot2 3s infinite; }
+
+    @keyframes tabSlide { 0%, 30% { left: 0px; width: 18px; } 35%, 65% { left: 30px; width: 18px; } 70%, 100% { left: 60px; width: 18px; } }
+    @keyframes segmentSlide { 0%, 30% { left: 2px; width: 22px; } 35%, 65% { left: 26px; width: 22px; } 70%, 100% { left: 50px; width: 22px; } }
+    .anim-tab-indicator { animation: tabSlide 3.6s ease-in-out infinite; }
+    .anim-segment-pill { animation: segmentSlide 3.6s ease-in-out infinite; }
+
+    @keyframes modalPop { 0%, 20% { transform: scale(0.6); opacity: 0; } 30%, 75% { transform: scale(1); opacity: 1; } 85%, 100% { transform: scale(0.6); opacity: 0; } }
+    @keyframes sheetSlide { 0%, 20% { transform: translateY(100%); } 30%, 75% { transform: translateY(0); } 85%, 100% { transform: translateY(100%); } }
+    .anim-modal-pop { animation: modalPop 3s ease-in-out infinite; }
+    .anim-sheet-slide { animation: sheetSlide 3s ease-in-out infinite; }
+
+    @keyframes toastFloat { 0%, 15% { opacity: 0; transform: translateY(8px); } 25%, 75% { opacity: 1; transform: translateY(0); } 85%, 100% { opacity: 0; transform: translateY(-4px); } }
+    @keyframes btnPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); color: #60A5FA; } }
+    .anim-toast-float { animation: toastFloat 3.2s infinite; }
+    .anim-btn-pulse { animation: btnPulse 1.6s infinite; }
+
+    @keyframes tooltipBounce { 0%, 15% { opacity: 0; transform: translateY(-4px); } 25%, 75% { opacity: 1; transform: translateY(0); } 85%, 100% { opacity: 0; transform: translateY(-4px); } }
+    @keyframes popoverExpand { 0%, 20% { transform: scale(0.7); opacity: 0; } 30%, 75% { transform: scale(1); opacity: 1; } 85%, 100% { transform: scale(0.7); opacity: 0; } }
+    .anim-tooltip-bounce { animation: tooltipBounce 3s infinite; }
+    .anim-popover-expand { animation: popoverExpand 3s infinite; }
+
+    @keyframes chipClick {
+      0%, 45% { background-color: #3267FF; color: #FFFFFF; transform: scale(1); }
+      50% { transform: scale(0.92); }
+      55%, 100% { background-color: #E2E8F0; color: #475569; transform: scale(1); }
+    }
+    @keyframes badgePing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+    .anim-chip-click { animation: chipClick 3s infinite; }
+    .anim-badge-ping { animation: badgePing 1.5s infinite; }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .anim-shimmer { animation: shimmerSweep 1.5s infinite; }
+
+    @keyframes sliderMove {
+      0%, 15% { width: 25%; }
+      50%, 65% { width: 80%; }
+      85%, 100% { width: 25%; }
+    }
+    @keyframes sliderThumbMove {
+      0%, 15% { left: 20%; }
+      50%, 65% { left: 75%; }
+      85%, 100% { left: 20%; }
+    }
+    .anim-slider-fill { animation: sliderMove 3s ease-in-out infinite; }
+    .anim-slider-thumb { animation: sliderThumbMove 3s ease-in-out infinite; }
+
+    /* Additional Animations */
+    @keyframes pingBeacon { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+    .anim-ping-beacon { animation: pingBeacon 1.8s infinite; }
+
+    @keyframes splashZoom { 0%, 20% { transform: scale(0.6); opacity: 0; } 40%, 80% { transform: scale(1); opacity: 1; } 95%, 100% { transform: scale(1.1); opacity: 0; } }
+    .anim-splash-zoom { animation: splashZoom 2.8s ease-in-out infinite; }
+
+    @keyframes welcomeCheck { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25) rotate(10deg); } }
+    .anim-welcome-check { animation: welcomeCheck 2s ease-in-out infinite; }
+
+    @keyframes doubleTapHeart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.4) rotate(-5deg); } }
+    .anim-doubletap-heart { animation: doubleTapHeart 1.8s infinite; }
+
+    @keyframes pinchZoom { 0%, 100% { transform: scale(0.8); } 50% { transform: scale(1.35); } }
+    .anim-pinch-zoom { animation: pinchZoom 2.8s ease-in-out infinite; }
+
+    @keyframes dragMove {
+      0%, 100% { transform: translateY(0); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+      50% { transform: translateY(-8px) scale(1.04); box-shadow: 0 12px 20px rgba(50,103,255,0.25); }
+    }
+    .anim-drag-move { animation: dragMove 2.6s ease-in-out infinite; }
+
+    @keyframes swipeLeft {
+      0%, 20% { transform: translateX(0); }
+      50%, 75% { transform: translateX(-40px); }
+      90%, 100% { transform: translateX(0); }
+    }
+    .anim-swipe-left { animation: swipeLeft 3s cubic-bezier(0.2, 0, 0, 1) infinite; }
+
+    @keyframes pullRefresh {
+      0%, 20% { transform: translateY(-12px); opacity: 0; }
+      45%, 75% { transform: translateY(8px); opacity: 1; }
+      90%, 100% { transform: translateY(-12px); opacity: 0; }
+    }
+    .anim-pull-refresh { animation: pullRefresh 3s ease-in-out infinite; }
+
+    @keyframes pullContent {
+      0%, 20% { transform: translateY(0); }
+      45%, 75% { transform: translateY(12px); }
+      90%, 100% { transform: translateY(0); }
+    }
+    .anim-pull-content { animation: pullContent 3s ease-in-out infinite; }
+
+    @keyframes rotateCompass {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .anim-rotate-compass { animation: rotateCompass 5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    @keyframes edgePeel {
+      0%, 20% { transform: translateX(0); }
+      55%, 75% { transform: translateX(45px); }
+      90%, 100% { transform: translateX(0); }
+    }
+    .anim-edge-peel { animation: edgePeel 3s cubic-bezier(0.2, 0, 0, 1) infinite; }
+
+    @keyframes pushDropdown {
+      0%, 20% { transform: translateY(-40px); opacity: 0; }
+      35%, 80% { transform: translateY(0); opacity: 1; }
+      95%, 100% { transform: translateY(-40px); opacity: 0; }
+    }
+    .anim-push-dropdown { animation: pushDropdown 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+    @keyframes pillFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(50,103,255,0.4); }
+    }
+    .anim-pill-float { animation: pillFloat 2s ease-in-out infinite; }
+
+    /* Motion Pause Class */
+    .motion-paused * {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 transition" title="마스터 허브로 돌아가기">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900">우디(Woody) UX/UI 라이브 모션 인텔리전스</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+              <span>LIVE MOTION 60FPS</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">숏츠 원본 그대로 움직이는 3×3 인터랙티브 컴포넌트 시각화 허브</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <!-- Live Motion Play/Pause Toggle -->
+        <button id="toggle-motion-btn" onclick="toggleMotion()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 transition shadow-2xs">
+          <i data-lucide="pause" id="motion-icon" class="w-3.5 h-3.5"></i>
+          <span id="motion-btn-text">모션 일시 정지</span>
+        </button>
+
+        <a href="https://www.youtube.com/@uxwoodytips/shorts" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 transition">
+          <i data-lucide="youtube" class="w-4 h-4"></i>
+          <span>유튜브 숏츠</span>
+        </a>
+        <a href="https://lite.tiktok.com/t/ZS9PRWsutxaSy-8jquZ/" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 bg-white hover:bg-slate-50 transition">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>틱톡 라이트</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+    <!-- Tab Selector Navigation Bar -->
+    <div class="bg-white rounded-2xl p-2.5 border border-slate-200/90 shadow-xs">
+      <div class="flex items-center justify-between gap-2 mb-2 px-2 pt-1">
+        <span class="text-xs font-bold text-slate-500 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
+          <span>원하는 화면 주제 탭을 선택하세요 (단축키: 숫자 1~8)</span>
+        </span>
+        <div class="flex items-center gap-1">
+          <button onclick="prevTab()" class="px-2.5 py-1 text-xs font-bold text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-lg flex items-center gap-1 transition">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+            <span>이전 탭</span>
+          </button>
+          <button onclick="nextTab()" class="px-2.5 py-1 text-xs font-bold text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-lg flex items-center gap-1 transition">
+            <span>다음 탭</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Buttons Row -->
+      <div id="tab-buttons" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <!-- Active Board Content Screen -->
+    <div id="board-container" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-8 relative overflow-hidden">
+      
+      <!-- Top Title Area (Exact Requested Hierarchy) -->
+      <div class="space-y-1.5 border-b border-slate-100 pb-5">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold" id="board-badge">
+            모션 & 인터랙션
+          </div>
+          <div class="text-xs text-slate-400 font-medium flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-blue-500"></i>
+            <span>카드에 마우스를 올리면 모션이 가속되며, 클릭 시 프롬프트가 즉시 동기화됩니다.</span>
+          </div>
+        </div>
+
+        <!-- Requested: Big Headline -->
+        <h2 id="board-big-title" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight pt-1">
+          스크롤 움직임 9가지
+        </h2>
+        <!-- Requested: Small Subtitle right below -->
+        <p id="board-sub-title" class="text-lg sm:text-xl font-bold text-slate-700">
+          같은 스크롤인데 <span class="text-blue-600">이름이 다 달라요</span>
+        </p>
+        <p id="board-desc" class="text-xs sm:text-sm text-slate-500 font-medium pt-1 max-w-2xl">
+          스크롤할 때 화면에서 일어나는 9가지 물리적 움직임의 정식 명칭과 실시간 모션 시뮬레이션.
+        </p>
+      </div>
+
+      <!-- 3x3 Card Grid (9 Items Visual Viewport with Live Motion) -->
+      <div id="board-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 9 Cards injected via JS -->
+      </div>
+
+    </div>
+
+    <!-- Bottom Selected Detail & AI Prompt Studio Drawer -->
+    <div id="detail-drawer" class="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-slate-800 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center font-black text-white text-lg shadow-md" id="detail-num">
+            01
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg sm:text-xl font-black text-white" id="detail-title">페이드 업 (Fade up)</h3>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-900/60 text-blue-300 border border-blue-700/60" id="detail-tag">등장 모션</span>
+            </div>
+            <p class="text-xs text-slate-400 font-medium" id="detail-summary">스크롤 위치에 도달하면 투명도와 함께 Y축으로 서서히 올라오며 등장하는 기본 모션.</p>
+          </div>
+        </div>
+
+        <button onclick="copyDetailPrompt()" class="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow-md shadow-blue-600/30">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>바이브 코딩 프롬프트 복사</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left: UX Rule & CSS Code -->
+        <div class="space-y-4">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700/80">
+            <h4 class="text-xs font-bold text-amber-400 mb-1 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>우디의 핵심 UX/UI 설계 원칙</span>
+            </h4>
+            <p class="text-xs text-slate-300 leading-relaxed" id="detail-ux-rule">
+              시차 없이 한 번에 다 뜨면 시선이 분산되므로 주요 카드나 텍스트 블록에 0.4s ease-out으로 적용.
+            </p>
+          </div>
+
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700/80 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <h4 class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="code" class="w-3.5 h-3.5 text-blue-400"></i>
+                <span>실제 구동 중인 CSS / Keyframes 코드</span>
+              </h4>
+              <button onclick="copyCssCode()" class="text-[10px] text-slate-400 hover:text-white flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span>CSS 복사</span>
+              </button>
+            </div>
+            <pre class="text-[11px] font-mono bg-slate-950 p-3 rounded-xl border border-slate-800/80 text-emerald-400 overflow-x-auto" id="detail-css"></pre>
+          </div>
+        </div>
+
+        <!-- Right: AI Vibe-Coding Prompt -->
+        <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700/80 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center">
+              <h4 class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>Claude Code / Cursor / v0 원클릭 바이브 코딩 프롬프트</span>
+              </h4>
+            </div>
+            <p class="text-[11px] text-slate-400">AI에게 그대로 붙여넣으면 위 모션과 컴포넌트가 즉시 완벽한 코드로 생성됩니다.</p>
+          </div>
+          <textarea id="detail-prompt" readonly rows="4" class="w-full text-xs font-mono bg-slate-950 text-blue-300 p-3.5 rounded-xl border border-slate-800 focus:outline-none leading-relaxed"></textarea>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-400">
+    © 2026 Woody UX/UI Live Motion Intelligence · TikTok @uxwoodytips Archive · Program-Crawling Master Portal
+  </footer>
+
+  <!-- App Logic & Dataset -->
+  <script>
+    const BOARDS_DATA = [{"id": "scroll", "tab_name": "📜 스크롤 움직임 9가지", "tab_badge": "모션 & 인터랙션", "big_title": "스크롤 움직임 9가지", "sub_title": "같은 스크롤인데 <span class='text-blue-600'>이름이 다 달라요</span>", "desc": "스크롤할 때 화면에서 일어나는 9가지 물리적 움직임의 정식 명칭과 실시간 모션 시뮬레이션.", "items": [{"num": "01", "ko": "페이드 업", "en": "Fade up", "tag": "등장 모션", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col justify-end p-2 gap-1.5 overflow-hidden relative\">\n                        <div class=\"w-3/4 h-2 bg-slate-200/80 rounded\"></div>\n                        <div class=\"w-full h-12 bg-white rounded-lg border border-slate-200 shadow-sm p-2 flex flex-col justify-center gap-1.5 anim-fadeup-loop\">\n                            <div class=\"w-1/2 h-2.5 bg-blue-600 rounded\"></div>\n                            <div class=\"w-3/4 h-1.5 bg-slate-200 rounded\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "스크롤 위치에 도달하면 투명도(Opacity 0->1)와 함께 Y축(translateY 20px->0)으로 서서히 올라오며 등장하는 기본 모션.", "ux_rule": "시차 없이 한 번에 다 뜨면 시선이 분산되므로 주요 카드나 텍스트 블록에 0.4s ease-out으로 적용.", "css_code": "@keyframes fadeUpLoop {\n  0%, 15% { opacity: 0; transform: translateY(18px); }\n  35%, 80% { opacity: 1; transform: translateY(0); }\n  95%, 100% { opacity: 0; transform: translateY(-6px); }\n}\n.anim-fadeup-loop { animation: fadeUpLoop 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }", "ai_prompt": "뷰포트 진입 시 투명도 0에서 1로 차오르며 Y축 20px 아래에서 스무스하게 올라오는 Tailwind CSS fade-up 트랜지션(IntersectionObserver 연동)을 작성해 줘."}, {"num": "02", "ko": "패럴랙스", "en": "Parallax", "tag": "시차 원근감", "visual_html": "\n                    <div class=\"w-full h-full relative rounded-lg overflow-hidden bg-gradient-to-b from-sky-200 to-sky-100 flex flex-col justify-between p-2\">\n                        <div class=\"absolute top-2 right-4 w-6 h-6 rounded-full bg-amber-400 shadow-md shadow-amber-300 anim-parallax-sun\"></div>\n                        <div class=\"text-[9px] font-bold text-sky-900 z-10\">제주 3박 4일</div>\n                        <div class=\"w-full h-10 bg-white/95 backdrop-blur rounded-lg p-1.5 z-10 border border-sky-300/60 shadow-md anim-parallax-card\">\n                            <div class=\"w-2/3 h-2 bg-slate-600 rounded mb-1\"></div>\n                            <div class=\"w-1/3 h-1.5 bg-blue-500 rounded\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "배경 레이어(태양·구름)와 전경 콘텐츠 카드가 서로 다른 스크롤 속도로 이동하여 입체적인 공간감을 만드는 기법.", "ux_rule": "배경은 스크롤 속도의 0.3~0.5배로 천천히, 전경은 1배로 이동시켜 멀미가 없도록 조절.", "css_code": "@keyframes parallaxSun { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }\n@keyframes parallaxCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }", "ai_prompt": "여행 상세 페이지 히어로 영역에 마우스 스크롤 속도에 따라 배경 이미지와 태양 그래픽이 0.3배 속도로 완만하게 이동하는 Parallax 스크롤 효과를 구현해 줘."}, {"num": "03", "ko": "스티키 헤더", "en": "Sticky header", "tag": "내비게이션 고정", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col rounded-lg overflow-hidden border border-slate-200 bg-white relative\">\n                        <div class=\"bg-blue-600 px-2 py-1 flex items-center justify-between text-[8px] font-bold text-white z-20 shadow-sm\">\n                            <span class=\"flex items-center gap-1\"><i data-lucide=\"pin\" class=\"w-2.5 h-2.5\"></i> 오늘의 특가</span>\n                            <span class=\"font-mono text-amber-300\">12:30:15</span>\n                        </div>\n                        <div class=\"p-1.5 space-y-1.5 overflow-hidden relative z-10 anim-scroll-content\">\n                            <div class=\"h-5 bg-rose-50 border border-rose-200 rounded px-1.5 flex items-center justify-between text-[8px] text-rose-700 font-bold\"><span>가습기 50%</span><span>₩19,900</span></div>\n                            <div class=\"h-5 bg-slate-100 rounded px-1.5 flex items-center justify-between text-[8px] text-slate-600\"><span>패딩 조끼</span><span>₩49,000</span></div>\n                            <div class=\"h-5 bg-emerald-50 border border-emerald-200 rounded px-1.5 flex items-center justify-between text-[8px] text-emerald-700 font-bold\"><span>무선 마우스</span><span>₩12,000</span></div>\n                            <div class=\"h-5 bg-amber-50 rounded px-1.5 flex items-center justify-between text-[8px] text-amber-700\"><span>보조 배터리</span><span>₩15,000</span></div>\n                        </div>\n                    </div>\n                    ", "summary": "콘텐츠는 자연스럽게 위로 올라가지만, 상단 타이머나 탭바는 뷰포트 최상단에 딱 달라붙어 지속 노출되는 고정 UX.", "ux_rule": "고정될 때 배경 블러(Backdrop Filter)와 미세한 그림자(Box Shadow)를 주어야 아래 콘텐츠와 겹쳐 보이지 않음.", "css_code": "@keyframes scrollContent {\n  0%, 15% { transform: translateY(0); }\n  45%, 65% { transform: translateY(-28px); }\n  85%, 100% { transform: translateY(0); }\n}\n.anim-scroll-content { animation: scrollContent 3.5s ease-in-out infinite; }", "ai_prompt": "스크롤을 내려도 상단 타임세일 카운트다운 바가 sticky top-0으로 뷰포트에 밀착되고, 고정되는 순간 은은한 글래스모피즘 블러 효과가 켜지도록 해 줘."}, {"num": "04", "ko": "가로 스크롤", "en": "Horizontal", "tag": "캐러셀 탐색", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col justify-center p-2 gap-1.5 overflow-hidden\">\n                        <div class=\"flex justify-between items-center text-[9px] font-bold text-slate-800\">\n                            <span>추천 숙소</span>\n                            <span class=\"text-[7px] text-blue-600 font-semibold\">스와이프</span>\n                        </div>\n                        <div class=\"w-full overflow-hidden\">\n                            <div class=\"flex gap-2 anim-horizontal-slide\">\n                                <div class=\"w-24 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg shrink-0 p-1.5 flex flex-col justify-between text-white shadow-xs\">\n                                    <span class=\"text-[8px] font-black\">성산 일출봉</span>\n                                    <span class=\"text-[7px] opacity-80\">★ 4.9 (128)</span>\n                                </div>\n                                <div class=\"w-24 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg shrink-0 p-1.5 flex flex-col justify-between text-white shadow-xs\">\n                                    <span class=\"text-[8px] font-black\">중문 비치</span>\n                                    <span class=\"text-[7px] opacity-80\">★ 4.8 (95)</span>\n                                </div>\n                                <div class=\"w-24 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg shrink-0 p-1.5 flex flex-col justify-between text-white shadow-xs\">\n                                    <span class=\"text-[8px] font-black\">애월 카페거리</span>\n                                    <span class=\"text-[7px] opacity-80\">★ 4.9 (310)</span>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"flex justify-center gap-1.5 pt-0.5\">\n                            <div class=\"w-3 h-1 bg-blue-600 rounded-full anim-dot-1\"></div>\n                            <div class=\"w-1.5 h-1 bg-slate-300 rounded-full anim-dot-2\"></div>\n                            <div class=\"w-1.5 h-1 bg-slate-300 rounded-full anim-dot-3\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "세로로 긴 모바일 화면에서 한정된 공간에 많은 추천 아이템을 카드 형태로 좌우 스와이프 탐색하게 하는 패턴.", "ux_rule": "우측 카드가 살짝 잘려 보여야(Peek-a-boo 패턴) 유저가 가로로 넘길 수 있음을 직관적으로 인지함.", "css_code": "@keyframes horizontalSlide {\n  0%, 25% { transform: translateX(0); }\n  40%, 65% { transform: translateX(-68px); }\n  80%, 100% { transform: translateX(0); }\n}\n.anim-horizontal-slide { animation: horizontalSlide 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }", "ai_prompt": "추천 숙소 목록을 가로 스크롤(flex overflow-x-auto snap-x snap-mandatory)로 배치하고, 하단에 현재 페이지 인디케이터 도트 3개를 연동해 줘."}, {"num": "05", "ko": "스케일 인", "en": "Scale in", "tag": "강조 확대", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col justify-between p-2 bg-gradient-to-br from-amber-50 to-orange-50 rounded-lg border border-amber-200/60 overflow-hidden\">\n                        <div class=\"flex justify-between items-center text-[8px] font-bold text-amber-900\">\n                            <span>새 컬렉션</span>\n                            <span class=\"px-1.5 py-0.2 bg-amber-200/80 rounded-full text-[7px]\">NEW</span>\n                        </div>\n                        <div class=\"flex justify-center items-center py-0.5\">\n                            <div class=\"w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-md border border-amber-200 anim-scalein-obj\">\n                                <i data-lucide=\"shirt\" class=\"w-8 h-8 text-amber-600\"></i>\n                            </div>\n                        </div>\n                        <div class=\"text-center text-[7px] font-bold text-amber-800\">오버핏 코튼 티셔츠</div>\n                    </div>\n                    ", "summary": "스크롤을 내릴 때 특정 핵심 제품 이미지가 중앙에서 자연스럽게 확대(Scale 0.85 -> 1.15)되며 시선을 장악하는 기법.", "ux_rule": "텍스트와 함께 확대되면 가독성이 떨어지므로 중앙 오브젝트 이미지만 단독으로 스케일 변환.", "css_code": "@keyframes scaleInObj {\n  0%, 20% { transform: scale(0.82); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }\n  45%, 75% { transform: scale(1.18); box-shadow: 0 12px 24px -4px rgba(245,158,11,0.3); }\n  90%, 100% { transform: scale(0.82); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }\n}\n.anim-scalein-obj { animation: scaleInObj 3s ease-in-out infinite; }", "ai_prompt": "새 컬렉션 의류 이미지가 스크롤 뷰포트 중앙에 도달할 때 scale(0.85)에서 scale(1.15)로 스무스하게 확대되는 스크롤 반응형 모션을 작성해 줘."}, {"num": "06", "ko": "텍스트 리빌", "en": "Text reveal", "tag": "타이포 몰입", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col justify-center p-3 bg-slate-900 rounded-lg border border-slate-800\">\n                        <p class=\"text-[9px] font-bold leading-relaxed anim-reveal-line1\">\n                            좋은 화면은 눈에 띄지 않아요\n                        </p>\n                        <p class=\"text-[9px] font-bold leading-relaxed anim-reveal-line2 mt-1\">\n                            없어졌을 때 비로소 보이죠\n                        </p>\n                    </div>\n                    ", "summary": "문장의 단어 또는 행 단위로 스크롤 진행률에 따라 투명도가 20%에서 100%로 켜지며 메시지를 낭독하듯 전달하는 연출.", "ux_rule": "브랜드 철학이나 한 줄 슬로건에 최적. 긴 본문에 적용하면 유저가 스크롤 피로감을 느끼므로 2~3줄 이내로 한정.", "css_code": "@keyframes revealLine1 {\n  0%, 15% { color: #475569; }\n  35%, 85% { color: #F8FAFC; text-shadow: 0 0 12px rgba(255,255,255,0.4); }\n  95%, 100% { color: #475569; }\n}\n@keyframes revealLine2 {\n  0%, 40% { color: #475569; }\n  60%, 85% { color: #38BDF8; text-shadow: 0 0 12px rgba(56,189,248,0.4); }\n  95%, 100% { color: #475569; }\n}\n.anim-reveal-line1 { animation: revealLine1 3.5s infinite; }\n.anim-reveal-line2 { animation: revealLine2 3.5s infinite; }", "ai_prompt": "애플 제품 소개 페이지처럼 스크롤 내림에 따라 문장의 글자가 순차적으로 선명해지는 Text Reveal 효과를 구현해 줘."}, {"num": "07", "ko": "스태거", "en": "Stagger", "tag": "연속 시차", "visual_html": "\n                    <div class=\"w-full h-full grid grid-cols-2 gap-1.5 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"h-6 bg-orange-100 border border-orange-200 rounded flex items-center px-1.5 anim-stagger-1\"><div class=\"w-8 h-1.5 bg-orange-400 rounded\"></div></div>\n                        <div class=\"h-6 bg-blue-100 border border-blue-200 rounded flex items-center px-1.5 anim-stagger-2\"><div class=\"w-8 h-1.5 bg-blue-400 rounded\"></div></div>\n                        <div class=\"h-6 bg-emerald-100 border border-emerald-200 rounded flex items-center px-1.5 anim-stagger-3\"><div class=\"w-8 h-1.5 bg-emerald-400 rounded\"></div></div>\n                        <div class=\"h-6 bg-amber-100 border border-amber-200 rounded flex items-center px-1.5 anim-stagger-4\"><div class=\"w-8 h-1.5 bg-amber-400 rounded\"></div></div>\n                        <div class=\"h-6 bg-purple-100 border border-purple-200 rounded flex items-center px-1.5 anim-stagger-5\"><div class=\"w-8 h-1.5 bg-purple-400 rounded\"></div></div>\n                        <div class=\"h-6 bg-rose-100 border border-rose-200 rounded flex items-center px-1.5 anim-stagger-6\"><div class=\"w-8 h-1.5 bg-rose-400 rounded\"></div></div>\n                    </div>\n                    ", "summary": "복수의 카드나 리스트 아이템이 각 0.05~0.1초의 시차를 두고 도미노처럼 톡톡톡 순차적으로 튀어나오는 고급 모션.", "ux_rule": "전체 재생 시간이 0.6초를 넘지 않도록 아이템 간 딜레이는 최대 0.08초로 짧게 유지.", "css_code": "@keyframes staggerPop {\n  0%, 15% { opacity: 0; transform: translateY(12px) scale(0.9); }\n  35%, 75% { opacity: 1; transform: translateY(0) scale(1); }\n  90%, 100% { opacity: 0; transform: translateY(0) scale(0.95); }\n}\n.anim-stagger-1 { animation: staggerPop 3s 0.00s infinite; }\n.anim-stagger-2 { animation: staggerPop 3s 0.12s infinite; }\n.anim-stagger-3 { animation: staggerPop 3s 0.24s infinite; }\n.anim-stagger-4 { animation: staggerPop 3s 0.36s infinite; }\n.anim-stagger-5 { animation: staggerPop 3s 0.48s infinite; }\n.anim-stagger-6 { animation: staggerPop 3s 0.60s infinite; }", "ai_prompt": "6개 파스텔 컬러 그리드 카드가 화면에 보일 때 Framer Motion의 staggerChildren: 0.07을 사용하여 자연스러운 도미노 탄성 입장을 연출해 줘."}, {"num": "08", "ko": "진행 바", "en": "Progress bar", "tag": "읽기 게이지", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col justify-start bg-white rounded-lg border border-slate-200 overflow-hidden relative\">\n                        <div class=\"w-full h-1.5 bg-slate-100 relative\">\n                            <div class=\"h-full bg-blue-600 rounded-r anim-progressbar-fill\"></div>\n                        </div>\n                        <div class=\"p-2 space-y-1.5 overflow-hidden anim-text-scroll\">\n                            <div class=\"w-full h-2 bg-slate-700/80 rounded\"></div>\n                            <div class=\"w-4/5 h-1.5 bg-slate-300 rounded\"></div>\n                            <div class=\"w-full h-1.5 bg-slate-200 rounded\"></div>\n                            <div class=\"w-2/3 h-1.5 bg-slate-200 rounded\"></div>\n                            <div class=\"w-5/6 h-1.5 bg-slate-200 rounded\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "문서나 아티클 상단에 얇은 파란색 바를 배치해 전체 글 중 현재 유저가 몇 %를 읽었는지 실시간으로 보여주는 진행률 게이지.", "ux_rule": "두께 2~3px의 얇은 선으로 시야를 가리지 않게 상단 최상위(z-50)에 고정.", "css_code": "@keyframes progressFill {\n  0% { width: 5%; }\n  70%, 85% { width: 100%; }\n  95%, 100% { width: 5%; }\n}\n.anim-progressbar-fill { animation: progressFill 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }", "ai_prompt": "화면 최상단에 스크롤 진행률을 0%~100% 실시간으로 채워주는 3px 두께의 읽기 Progress Bar(브랜드 블루 #3267FF)를 브라우저 스크롤 이벤트에 연동해 줘."}, {"num": "09", "ko": "무한 스크롤", "en": "Infinite scroll", "tag": "연속 탐색", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col p-2 bg-slate-50 rounded-lg justify-start overflow-hidden relative\">\n                        <div class=\"space-y-1.5 anim-infinite-cards\">\n                            <div class=\"h-5 bg-white rounded border border-slate-200 flex items-center px-2 text-[8px] font-bold text-slate-800 shadow-2xs\">🚲 자전거 (신규)</div>\n                            <div class=\"h-5 bg-amber-50 rounded border border-amber-200 flex items-center px-2 text-[8px] font-bold text-amber-900 shadow-2xs\">⚡ 전기 포트</div>\n                            <div class=\"h-5 bg-sky-50 rounded border border-sky-200 flex items-center px-2 text-[8px] font-bold text-sky-900 shadow-2xs\">📷 미러리스 카메라</div>\n                            <div class=\"h-5 bg-emerald-50 rounded border border-emerald-200 flex items-center px-2 text-[8px] font-bold text-emerald-900 shadow-2xs\">🎧 노이즈캔슬링 헤드폰</div>\n                        </div>\n                        <div class=\"absolute bottom-1 inset-x-0 flex justify-center py-0.5 bg-gradient-to-t from-slate-50 via-slate-50/90 to-transparent\">\n                            <i data-lucide=\"loader-2\" class=\"w-3.5 h-3.5 text-blue-600 animate-spin\"></i>\n                        </div>\n                    </div>\n                    ", "summary": "페이지 하단 바닥에 도달하기 직전 다음 목록을 백그라운드에서 자동 fetch하여 유저가 끊김 없이 끝없이 탐색하게 하는 패턴.", "ux_rule": "푸터에 있는 고객센터나 약관을 영영 볼 수 없게 되므로, 중요 정보는 사이드바나 설정 메뉴로 이관해야 함.", "css_code": "@keyframes infiniteScrollCards {\n  0% { transform: translateY(0); }\n  100% { transform: translateY(-40px); }\n}\n.anim-infinite-cards { animation: infiniteScrollCards 2.8s linear infinite; }", "ai_prompt": "IntersectionObserver를 이용해 화면 하단 감지 센티널에 도달하면 추가 피드 아이템 10개를 비동기 로딩하고 하단에 미니 스켈레톤을 띄우는 무한 스크롤을 구현해 줘."}]}, {"id": "typography", "tab_name": "🔤 글자 스타일 9가지", "tab_badge": "타이포그래피", "big_title": "글자 스타일 9가지", "sub_title": "이 글자 느낌, <span class='text-blue-600'>이름이 따로 있어요</span>", "desc": "디자이너와 AI에게 무심코 '느낌 있게' 대신 정확한 양식명으로 지시하는 타이포그래피 스타일 9종.", "items": [{"num": "01", "ko": "네온 사인", "en": "Neon sign", "tag": "글로우 발광", "visual_html": "\n                    <div class=\"w-full h-full bg-[#110d24] rounded-lg flex flex-col items-center justify-center p-2 relative overflow-hidden border border-purple-950\">\n                        <span class=\"text-3xl font-black text-[#ff71ce] tracking-wider anim-neon-flicker\" style=\"font-family: 'Pretendard', sans-serif;\">Type</span>\n                        <div class=\"w-14 h-0.5 bg-[#01cdfe] mt-1 anim-neon-line\"></div>\n                    </div>\n                    ", "summary": "어두운 밤거리의 네온사인처럼 다층 텍스트 섀도우를 겹쳐 핑크·퍼플 빛이 공기 중으로 번지는 발광 스타일.", "ux_rule": "반드시 배경 명도가 매우 낮아야 네온 튜브의 빛 번짐 대비가 극대화됨.", "css_code": "@keyframes neonFlicker {\n  0%, 100% { text-shadow: 0 0 6px #ff71ce, 0 0 16px #ff71ce, 0 0 32px #b967ff; opacity: 1; }\n  45% { text-shadow: 0 0 2px #ff71ce; opacity: 0.85; }\n  50% { text-shadow: 0 0 8px #ff71ce, 0 0 28px #ff71ce; opacity: 1; }\n  54% { text-shadow: none; opacity: 0.35; }\n  58% { text-shadow: 0 0 6px #ff71ce, 0 0 16px #ff71ce; opacity: 1; }\n}\n.anim-neon-flicker { animation: neonFlicker 2.5s infinite; }", "ai_prompt": "다크 테마 랜딩페이지 히어로 타이틀에 80년대 사이버펑크 감성의 핑크/시안 네온사인 텍스트(다중 text-shadow 글로우)를 적용해 줘."}, {"num": "02", "ko": "그래피티", "en": "Graffiti", "tag": "스트리트 팝", "visual_html": "\n                    <div class=\"w-full h-full bg-[#e8e4db] rounded-lg flex items-center justify-center p-2 border border-stone-300 relative overflow-hidden\">\n                        <span class=\"text-3xl font-black text-rose-500 tracking-tight anim-graffiti-pulse\" style=\"text-shadow: 3px 3px 0 #000, 5px 5px 0 #06b6d4; font-family: impact, sans-serif;\">TYPE</span>\n                    </div>\n                    ", "summary": "도시 벽면에 스프레이 래커로 빠르게 분사한 듯한 두터운 아웃라인과 스트리트 아트 텍스트.", "ux_rule": "스트리트웨어, 힙합, 스포츠 브랜드의 타이틀 폰트로 한정. 본문 가독성은 매우 낮음.", "css_code": "@keyframes graffitiPulse {\n  0%, 100% { transform: rotate(-4deg) scale(1); }\n  50% { transform: rotate(-2deg) scale(1.08); text-shadow: 4px 4px 0 #000, 7px 7px 0 #06b6d4; }\n}\n.anim-graffiti-pulse { animation: graffitiPulse 2.2s ease-in-out infinite; }", "ai_prompt": "스트리트 패션 배너에 어울리는 핑크와 시안 듀얼 컬러의 볼드 그래피티 스타일 텍스트를 CSS로 스타일링해 줘."}, {"num": "03", "ko": "블랙레터", "en": "Blackletter", "tag": "고딕 앤틱", "visual_html": "\n                    <div class=\"w-full h-full bg-[#fbf6ec] rounded-lg flex flex-col items-center justify-center p-2 border border-amber-200\">\n                        <span class=\"text-3xl font-serif text-[#78350f] font-black anim-vintage-float\" style=\"font-family: 'Georgia', serif;\">Type</span>\n                        <div class=\"flex items-center gap-1 mt-1\">\n                            <div class=\"w-5 h-px bg-amber-700\"></div>\n                            <div class=\"w-1.5 h-1.5 rotate-45 bg-amber-700\"></div>\n                            <div class=\"w-5 h-px bg-amber-700\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "중세 서사 필사본에서 유래한 굵은 펜촉 각도의 고딕 프락투어 양식. 역사성, 권위, 클래식 헤리티지를 표현.", "ux_rule": "뉴욕타임스 로고나 프리미엄 크래프트 맥주, 타투 브랜드 등 클래식한 헤리티지를 나타낼 때 사용.", "css_code": "@keyframes vintageFloat {\n  0%, 100% { transform: translateY(0); letter-spacing: 0px; }\n  50% { transform: translateY(-3px); letter-spacing: 1.5px; }\n}\n.anim-vintage-float { animation: vintageFloat 3s ease-in-out infinite; }", "ai_prompt": "유서 깊은 아카이브 헤리티지를 풍기는 중세 고딕풍 Blackletter 서체 스타일을 헤드라인에 적용하고 하단에 고전적인 디바이더 장식을 더해 줘."}, {"num": "04", "ko": "스텐실", "en": "Stencil", "tag": "밀리터리 인더스트리얼", "visual_html": "\n                    <div class=\"w-full h-full bg-[#4a5839] rounded-lg flex flex-col items-center justify-center p-2 border-2 border-dashed border-[#71855a] anim-stencil-stamp\">\n                        <span class=\"text-2xl font-mono text-[#c5d6af] font-black tracking-widest\" style=\"letter-spacing: 5px;\">TYPE</span>\n                        <span class=\"text-[7px] font-mono text-[#9cb085] tracking-widest mt-0.5\">NO. 03 FRAGILE</span>\n                    </div>\n                    ", "summary": "금속 틀에 구멍을 뚫고 칠해 글자 획 사이에 의도적인 연결선이 있는 군용·화물 박스 스타일.", "ux_rule": "내구성, 아웃도어, 캠핑, 공학적 신뢰성을 강조하는 테크 기기/패키징에 최적.", "css_code": "@keyframes stencilStamp {\n  0%, 80% { transform: scale(1); }\n  85% { transform: scale(1.08) rotate(1deg); filter: brightness(1.2); }\n  90%, 100% { transform: scale(1); }\n}\n.anim-stencil-stamp { animation: stencilStamp 3.5s ease infinite; }", "ai_prompt": "카키색 밀리터리 카고 박스 표면에 스탬핑된 듯한 인더스트리얼 Stencil 영문 폰트와 일련번호 라벨 UI를 컴포넌트로 만들어 줘."}, {"num": "05", "ko": "코믹 팝아트", "en": "Comic pop art", "tag": "레트로 하프톤", "visual_html": "\n                    <div class=\"w-full h-full bg-amber-400 rounded-lg flex items-center justify-center p-2 border border-amber-500 relative overflow-hidden\">\n                        <div class=\"absolute inset-0 opacity-25 anim-spin-slow\" style=\"background-image: radial-gradient(#000 2px, transparent 2px); background-size: 8px 8px;\"></div>\n                        <span class=\"text-3xl font-black text-rose-600 transform -skew-x-6 z-10 anim-comic-bounce\" style=\"text-shadow: 2px 2px 0 #fff, 4px 4px 0 #000; -webkit-text-stroke: 1.5px #000;\">TYPE!</span>\n                    </div>\n                    ", "summary": "미국 만화책 인쇄 기법인 하프톤 도트 배경과 폭발 말풍선, 강렬한 입체 그림자의 팝아트 스타일.", "ux_rule": "이벤트 쿠폰, 할인 특가, 게이미피케이션 리워드 안내 등 즉각적인 흥분을 유도할 때 채택.", "css_code": "@keyframes comicBounce {\n  0%, 100% { transform: scale(1) skewX(-6deg); }\n  50% { transform: scale(1.15) skewX(-3deg) rotate(2deg); }\n}\n.anim-comic-bounce { animation: comicBounce 1.5s ease-in-out infinite; }", "ai_prompt": "번개 세일 프로모션 카드에 노란색 폭발 방사형 배경과 굵은 블랙 외곽선, 오렌지 입체 드롭 섀도우가 적용된 코믹 팝아트 타이틀을 구성해 줘."}, {"num": "06", "ko": "콜라주", "en": "Cutout collage", "tag": "랜덤 페이퍼", "visual_html": "\n                    <div class=\"w-full h-full bg-[#e8e4db] rounded-lg flex items-center justify-center p-2 gap-1.5 border border-stone-300\">\n                        <span class=\"px-2 py-0.5 bg-slate-950 text-white font-black text-base rounded-xs shadow-md anim-cutout-1\">T</span>\n                        <span class=\"px-2 py-0.5 bg-amber-300 text-amber-950 font-black text-base rounded-xs shadow-md anim-cutout-2\">y</span>\n                        <span class=\"px-2 py-0.5 bg-rose-500 text-white font-black text-base rounded-xs shadow-md anim-cutout-3\">p</span>\n                        <span class=\"px-2 py-0.5 bg-pink-300 text-pink-950 font-black text-base rounded-xs shadow-md anim-cutout-4\">e</span>\n                    </div>\n                    ", "summary": "서로 다른 잡지나 신문에서 글자를 가위로 오려낸 뒤 삐뚤빼뚤하게 붙인 듯한 키치한 콜라주.", "ux_rule": "각 글자 조각마다 미세한 각도(Rotate -6deg~6deg)와 개별 배경색 포스트잇 패치를 주어야 함.", "css_code": "@keyframes cutoutWiggle1 { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-2deg); } }\n@keyframes cutoutWiggle2 { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(10deg); } }\n@keyframes cutoutWiggle3 { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(2deg); } }\n@keyframes cutoutWiggle4 { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(14deg); } }\n.anim-cutout-1 { animation: cutoutWiggle1 2s ease-in-out infinite; }\n.anim-cutout-2 { animation: cutoutWiggle2 2.2s ease-in-out infinite; }\n.anim-cutout-3 { animation: cutoutWiggle3 1.9s ease-in-out infinite; }\n.anim-cutout-4 { animation: cutoutWiggle4 2.4s ease-in-out infinite; }", "ai_prompt": "Z세대 타깃의 개성 넘치는 포스터를 위해 각 글자마다 블랙, 옐로우, 레드, 핑크 배경 종이 조각이 회전되어 붙어 있는 Cutout Collage 타이포를 Tailwind로 작성해 줘."}, {"num": "07", "ko": "3D 입체", "en": "3D extrude", "tag": "아이소메트릭", "visual_html": "\n                    <div class=\"w-full h-full bg-[#1b1b36] rounded-lg flex items-center justify-center p-2 border border-indigo-950\">\n                        <span class=\"text-3xl font-black text-amber-400 tracking-wider anim-extrude-3d\" style=\"text-shadow: 1px 1px 0 #b45309, 2px 2px 0 #b45309, 3px 3px 0 #92400e, 4px 4px 0 #78350f, 5px 6px 12px rgba(0,0,0,0.6);\">TYPE</span>\n                    </div>\n                    ", "summary": "글자 뒷면으로 깊이감 있는 볼륨 축을 빼내어 단단한 블록이 서 있는 듯한 3차원 입체감.", "ux_rule": "그림자 레이어를 1px 단위로 8~12겹 중첩시켜 계단 현상 없이 매끄러운 3D 빗면을 형성.", "css_code": "@keyframes extrude3D {\n  0%, 100% { transform: perspective(400px) rotateY(-8deg) rotateX(4deg); }\n  50% { transform: perspective(400px) rotateY(8deg) rotateX(-4deg); }\n}\n.anim-extrude-3d { animation: extrude3D 4s ease-in-out infinite; }", "ai_prompt": "네이비 배경 위에 황금빛 3D Extrude 효과를 주어 묵직한 아이소메트릭 질감을 풍기는 메인 로고 타이포를 코딩해 줘."}, {"num": "08", "ko": "그라데이션", "en": "Gradient", "tag": "바이올렛 시안", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-900 rounded-lg flex items-center justify-center p-2 border border-slate-800\">\n                        <span class=\"text-3xl font-black anim-gradient-shift bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 via-sky-400 to-indigo-400\">Type</span>\n                    </div>\n                    ", "summary": "단색의 지루함을 벗어나 다채로운 색상이 부드럽게 섞이며 글자 표면을 타고 흐르는 현대적 SaaS 표준.", "ux_rule": "대비가 약한 파스텔끼리 섞으면 흰 배경에서 글자가 사라지므로 명도 60% 이상의 비비드 스펙트럼 권장.", "css_code": "@keyframes gradientShift {\n  0% { background-position: 0% 50%; }\n  50% { background-position: 100% 50%; }\n  100% { background-position: 0% 50%; }\n}\n.anim-gradient-shift { background-size: 250% 250%; animation: gradientShift 3s ease infinite; }", "ai_prompt": "AI 서비스 랜딩페이지의 핵심 슬로건에 퍼플에서 핑크, 블루로 자연스럽게 전환되는 고해상도 Linear Gradient 텍스트를 Tailwind bg-clip-text로 구현해 줘."}, {"num": "09", "ko": "엠보싱", "en": "Emboss", "tag": "뉴모피즘 양각", "visual_html": "\n                    <div class=\"w-full h-full bg-[#eef2f6] rounded-lg flex items-center justify-center p-2 border border-slate-300/60\">\n                        <span class=\"text-3xl font-black text-[#eef2f6] tracking-wider anim-emboss-light\" style=\"text-shadow: -2px -2px 3px #ffffff, 2px 2px 4px rgba(100,116,139,0.5);\">Type</span>\n                    </div>\n                    ", "summary": "배경과 동일한 소재 표면에서 글자가 볼록하게 솟아오른 듯한 부드러운 빛과 그림자의 뉴모피즘 질감.", "ux_rule": "배경색과 텍스트색이 완전히 같아야 하며, 상단 좌측의 흰색 반사와 하단 우측의 어두운 그림자가 음영을 결정.", "css_code": "@keyframes embossLight {\n  0%, 100% { text-shadow: -2px -2px 3px #ffffff, 2px 2px 4px rgba(100,116,139,0.5); }\n  50% { text-shadow: -3px -3px 5px #ffffff, 3px 3px 6px rgba(100,116,139,0.65); transform: scale(1.03); }\n}\n.anim-emboss-light { animation: embossLight 3s ease-in-out infinite; }", "ai_prompt": "미니멀 화이트 배경 위에 뉴모피즘 음각/양각 음영을 정교하게 조합하여 플라스틱 카드에 압각된 듯한 고급스러운 타이포를 구현해 줘."}]}, {"id": "components", "tab_name": "⚖️ UI 컴포넌트 9가지", "tab_badge": "컴포넌트 설계", "big_title": "UI 컴포넌트 비교 9가지", "sub_title": "비슷해 보이지만 <span class='text-blue-600'>쓰임새가 완전히 달라요</span>", "desc": "실무에서 가장 많이 혼동하는 9쌍의 UI 컴포넌트 기준과 상황별 최적의 선택 공식.", "items": [{"num": "01", "ko": "토글 vs 체크박스", "en": "Toggle vs Checkbox", "tag": "즉각 vs 제출", "visual_html": "\n                    <div class=\"w-full h-full flex items-center justify-center gap-3 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"w-11 h-6 rounded-full p-0.5 flex items-center shadow-inner anim-toggle-switch\">\n                            <div class=\"w-5 h-5 bg-white rounded-full shadow-md anim-toggle-thumb\"></div>\n                        </div>\n                        <span class=\"text-[9px] font-bold text-slate-400\">vs</span>\n                        <div class=\"w-6 h-6 border-2 border-slate-300 rounded-md bg-white flex items-center justify-center anim-checkbox-toggle\">\n                            <i data-lucide=\"check\" class=\"w-4 h-4 text-white stroke-[3]\"></i>\n                        </div>\n                    </div>\n                    ", "summary": "토글은 누르는 즉시 시스템에 실시간 반영(ON/OFF), 체크박스는 폼 제출 버튼을 눌러야 반영되는 일괄 선택용.", "ux_rule": "다크모드 켜기, 블루투스 연결은 토글 / 회원가입 약관 동의, 이메일 수신 동의는 체크박스.", "css_code": "@keyframes toggleBg { 0%, 45% { background-color: #3267FF; } 55%, 100% { background-color: #CBD5E1; } }\n@keyframes toggleThumb { 0%, 45% { transform: translateX(20px); } 55%, 100% { transform: translateX(0); } }\n@keyframes checkToggle { 0%, 45% { background-color: #3267FF; border-color: #3267FF; } 55%, 100% { background-color: #FFFFFF; border-color: #CBD5E1; } }\n.anim-toggle-switch { animation: toggleBg 3s infinite; }\n.anim-toggle-thumb { animation: toggleThumb 3s infinite; }\n.anim-checkbox-toggle { animation: checkToggle 3s infinite; }", "ai_prompt": "설정 화면에는 즉시 상태가 반영되는 스위치(Toggle)를, 장바구니 페이지에는 여러 항목을 다중 선택 후 일괄 삭제하는 Checkbox 컴포넌트를 분리 작성해 줘."}, {"num": "02", "ko": "라디오 vs 체크박스", "en": "Radio vs Checkbox", "tag": "택1 vs 다중선택", "visual_html": "\n                    <div class=\"w-full h-full flex items-center justify-center gap-3 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"flex flex-col gap-2 items-center\">\n                            <div class=\"w-4 h-4 rounded-full border-2 flex items-center justify-center anim-radio-1\"><div class=\"w-2 h-2 rounded-full anim-radio-dot-1\"></div></div>\n                            <div class=\"w-4 h-4 rounded-full border-2 flex items-center justify-center anim-radio-2\"><div class=\"w-2 h-2 rounded-full anim-radio-dot-2\"></div></div>\n                        </div>\n                        <span class=\"text-[9px] font-bold text-slate-400\">vs</span>\n                        <div class=\"flex flex-col gap-2 items-center\">\n                            <div class=\"w-4 h-4 rounded border-2 bg-blue-600 border-blue-600 flex items-center justify-center text-white\"><i data-lucide=\"check\" class=\"w-3 h-3 stroke-[3]\"></i></div>\n                            <div class=\"w-4 h-4 rounded border-2 bg-blue-600 border-blue-600 flex items-center justify-center text-white anim-chk-multi\"><i data-lucide=\"check\" class=\"w-3 h-3 stroke-[3]\"></i></div>\n                        </div>\n                    </div>\n                    ", "summary": "라디오는 그룹 중 단 1개만 고르는 상호 배타적 선택, 체크박스는 0개부터 N개까지 다중 선택 가능.", "ux_rule": "결제 수단 선택(신용카드/네이버페이)은 라디오 / 취미 및 관심사 선택은 체크박스.", "css_code": "@keyframes radioSwitch1 { 0%, 45% { border-color: #3267FF; } 55%, 100% { border-color: #CBD5E1; } }\n@keyframes radioDot1 { 0%, 45% { background-color: #3267FF; } 55%, 100% { background-color: transparent; } }\n@keyframes radioSwitch2 { 0%, 45% { border-color: #CBD5E1; } 55%, 100% { border-color: #3267FF; } }\n@keyframes radioDot2 { 0%, 45% { background-color: transparent; } 55%, 100% { background-color: #3267FF; } }", "ai_prompt": "배송 방법 중 단 하나만 선택 가능한 커스텀 Radio 버튼 그룹과 추가 옵션 다중 선택 Checkbox UI를 구현해 줘."}, {"num": "03", "ko": "탭 vs 세그먼트", "en": "Tabs vs Segmented", "tag": "화면 전환 vs 필터링", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col justify-center items-center gap-2.5 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"flex gap-3 text-[9px] font-bold border-b border-slate-200 pb-1 relative\">\n                            <span class=\"text-slate-800\">추천</span>\n                            <span class=\"text-slate-800\">인기</span>\n                            <span class=\"text-slate-800\">신규</span>\n                            <div class=\"h-0.5 bg-blue-600 absolute bottom-0 anim-tab-indicator\"></div>\n                        </div>\n                        <div class=\"bg-slate-200 p-0.5 rounded-lg flex text-[8px] font-bold relative\">\n                            <span class=\"px-2 py-0.5 z-10 text-slate-700\">일</span>\n                            <span class=\"px-2 py-0.5 z-10 text-slate-700\">주</span>\n                            <span class=\"px-2 py-0.5 z-10 text-slate-700\">월</span>\n                            <div class=\"absolute inset-y-0.5 bg-white rounded-md shadow-sm anim-segment-pill\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "탭은 서로 다른 화면 구조나 페이지 뷰를 크게 전환할 때, 세그먼트는 동일 화면 내 보기 방식(일/주/월)을 전환할 때 사용.", "ux_rule": "세그먼트는 옵션이 2~4개 이내로 고정되어야 하며 모바일에서 한 손가락 캡슐 토글에 최적.", "css_code": "@keyframes tabSlide { 0%, 30% { left: 0px; width: 18px; } 35%, 65% { left: 30px; width: 18px; } 70%, 100% { left: 60px; width: 18px; } }\n@keyframes segmentSlide { 0%, 30% { left: 2px; width: 22px; } 35%, 65% { left: 26px; width: 22px; } 70%, 100% { left: 50px; width: 22px; } }\n.anim-tab-indicator { animation: tabSlide 3.6s ease-in-out infinite; }\n.anim-segment-pill { animation: segmentSlide 3.6s ease-in-out infinite; }", "ai_prompt": "상단에는 주요 메뉴 전환용 Underline Tabs를, 차트 카드 내부에는 기간 필터링(일/주/월)을 위한 Capsule Segmented Control을 각각 Tailwind로 만들어 줘."}, {"num": "04", "ko": "모달 vs 바텀시트", "en": "Modal vs Bottom sheet", "tag": "중앙 집중 vs 모바일 한손", "visual_html": "\n                    <div class=\"w-full h-full flex items-center justify-center gap-3 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"w-12 h-16 bg-slate-400 rounded-lg flex items-center justify-center p-1 relative overflow-hidden\">\n                            <div class=\"w-9 h-7 bg-white rounded shadow-md anim-modal-pop flex flex-col items-center justify-center p-1\">\n                                <div class=\"w-full h-1 bg-blue-500 rounded mb-1\"></div>\n                                <div class=\"w-2/3 h-1 bg-slate-200 rounded\"></div>\n                            </div>\n                        </div>\n                        <span class=\"text-[9px] font-bold text-slate-400\">vs</span>\n                        <div class=\"w-12 h-16 bg-slate-400 rounded-lg flex flex-col justify-end p-0.5 relative overflow-hidden\">\n                            <div class=\"w-full h-9 bg-white rounded-t-lg shadow-md anim-sheet-slide flex flex-col items-center p-1\">\n                                <div class=\"w-4 h-0.5 bg-slate-300 rounded mb-1\"></div>\n                                <div class=\"w-full h-1 bg-slate-200 rounded mb-1\"></div>\n                                <div class=\"w-2/3 h-1 bg-slate-200 rounded\"></div>\n                            </div>\n                        </div>\n                    </div>\n                    ", "summary": "모달은 화면 중앙에 팝업되어 유저 결정을 강제할 때, 바텀시트는 모바일 하단에서 올라와 한 손가락으로 옵션을 훑어볼 때 사용.", "ux_rule": "PC 웹은 중앙 모달이 자연스럽지만, 모바일 스마트폰에서는 손가락이 닿기 쉬운 바텀시트가 훨씬 편리함.", "css_code": "@keyframes modalPop { 0%, 20% { transform: scale(0.6); opacity: 0; } 30%, 75% { transform: scale(1); opacity: 1; } 85%, 100% { transform: scale(0.6); opacity: 0; } }\n@keyframes sheetSlide { 0%, 20% { transform: translateY(100%); } 30%, 75% { transform: translateY(0); } 85%, 100% { transform: translateY(100%); } }\n.anim-modal-pop { animation: modalPop 3s ease-in-out infinite; }\n.anim-sheet-slide { animation: sheetSlide 3s ease-in-out infinite; }", "ai_prompt": "반응형 다이얼로그 컴포넌트를 설계해 줘. 데스크톱에서는 화면 중앙 모달(Modal)로, 모바일에서는 하단 슬라이드업 바텀시트(Bottom Sheet)로 전환되게 해."}, {"num": "05", "ko": "토스트 vs 스낵바", "en": "Toast vs Snackbar", "tag": "단순 안내 vs 액션 버튼", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col justify-center items-center gap-2 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"bg-slate-900 text-white text-[8px] font-bold px-2.5 py-1 rounded-full shadow-md anim-toast-float\">\n                            저장했어요\n                        </div>\n                        <div class=\"bg-slate-900 text-white text-[8px] px-2.5 py-1 rounded-lg flex items-center gap-2 shadow-md anim-snackbar-action\">\n                            <span>삭제했어요</span>\n                            <span class=\"text-blue-400 font-bold hover:underline cursor-pointer anim-btn-pulse\">되돌리기</span>\n                        </div>\n                    </div>\n                    ", "summary": "토스트는 '저장되었습니다'처럼 텍스트만 보여주고 사라지는 가벼운 알림, 스낵바는 우측에 '실행 취소(Undo)' 같은 인터랙션 버튼이 포함됨.", "ux_rule": "삭제·아카이브 등 되돌릴 수 있는 파괴적 작업에는 반드시 '실행 취소' 액션이 있는 스낵바를 사용.", "css_code": "@keyframes toastFloat { 0%, 15% { opacity: 0; transform: translateY(8px); } 25%, 75% { opacity: 1; transform: translateY(0); } 85%, 100% { opacity: 0; transform: translateY(-4px); } }\n@keyframes btnPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); color: #60A5FA; } }\n.anim-toast-float { animation: toastFloat 3.2s infinite; }\n.anim-btn-pulse { animation: btnPulse 1.6s infinite; }", "ai_prompt": "파일 삭제 시 화면 하단에 띄우는 Snackbar 컴포넌트를 만들어 줘. '1개 파일 삭제됨' 문구와 함께 우측에 5초 동안 유효한 '실행 취소' 파란색 텍스트 버튼을 넣어."}, {"num": "06", "ko": "툴팁 vs 팝오버", "en": "Tooltip vs Popover", "tag": "호버 설명 vs 클릭 상호작용", "visual_html": "\n                    <div class=\"w-full h-full flex items-center justify-center gap-3 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"flex flex-col items-center anim-tooltip-bounce\">\n                            <div class=\"bg-slate-900 text-white text-[8px] font-bold px-2 py-0.5 rounded shadow-sm relative\">\n                                도움말\n                                <div class=\"absolute -bottom-1 left-1/2 -translate-x-1/2 border-3 border-transparent border-t-slate-900\"></div>\n                            </div>\n                            <div class=\"w-4 h-4 rounded-full bg-slate-300 text-slate-700 text-[8px] flex items-center justify-center mt-1\">?</div>\n                        </div>\n                        <span class=\"text-[9px] font-bold text-slate-400\">vs</span>\n                        <div class=\"w-14 bg-white rounded-lg border border-slate-200 p-1.5 shadow-md space-y-1 anim-popover-expand\">\n                            <div class=\"w-full h-1.5 bg-slate-400 rounded\"></div>\n                            <div class=\"w-3/4 h-1 bg-slate-200 rounded\"></div>\n                            <div class=\"w-full h-3 bg-blue-600 rounded text-[7px] text-white flex items-center justify-center font-bold\">확인</div>\n                        </div>\n                    </div>\n                    ", "summary": "툴팁은 마우스를 올렸을 때 뜨는 한 줄 텍스트 말풍선, 팝오버는 클릭 시 열리며 링크·버튼·입력창 등 유저가 조작할 수 있는 복합 UI.", "ux_rule": "모바일 터치 환경에서는 호버가 없으므로 툴팁 대신 탭해서 열리는 팝오버를 사용해야 함.", "css_code": "@keyframes tooltipBounce { 0%, 15% { opacity: 0; transform: translateY(-4px); } 25%, 75% { opacity: 1; transform: translateY(0); } 85%, 100% { opacity: 0; transform: translateY(-4px); } }\n@keyframes popoverExpand { 0%, 20% { transform: scale(0.7); opacity: 0; } 30%, 75% { transform: scale(1); opacity: 1; } 85%, 100% { transform: scale(0.7); opacity: 0; } }\n.anim-tooltip-bounce { animation: tooltipBounce 3s infinite; }\n.anim-popover-expand { animation: popoverExpand 3s infinite; }", "ai_prompt": "물음표 아이콘 호버 시 짧은 텍스트를 띄우는 Tooltip과, 프로필 아바타 클릭 시 로그아웃/설정 링크가 포함된 Popover 드롭다운 카드를 분리 구현해 줘."}, {"num": "07", "ko": "칩 vs 배지", "en": "Chip vs Badge", "tag": "클릭 가능 vs 상태 표시", "visual_html": "\n                    <div class=\"w-full h-full flex items-center justify-center gap-3 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"text-[8px] font-bold px-2.5 py-1 rounded-full shadow-2xs anim-chip-click cursor-pointer\">\n                            무료배송\n                        </div>\n                        <span class=\"text-[9px] font-bold text-slate-400\">vs</span>\n                        <div class=\"w-9 h-9 rounded-xl bg-white border border-slate-200 relative flex items-center justify-center text-slate-700 shadow-2xs\">\n                            <i data-lucide=\"bell\" class=\"w-4 h-4\"></i>\n                            <div class=\"w-3 h-3 rounded-full bg-rose-500 text-white text-[7px] font-black absolute -top-1 -right-1 flex items-center justify-center anim-badge-ping\">1</div>\n                        </div>\n                    </div>\n                    ", "summary": "칩은 유저가 눌러서 선택하거나 닫을 수 있는 상호작용 알약 태그, 배지는 읽지 않은 알림 수나 'NEW' 상태를 보여주는 순수 시각 지표.", "ux_rule": "칩은 터치 타깃(최소 32px)을 보장해야 하며, 배지는 아이콘 귀퉁이에 작게(8~16px) 부착.", "css_code": "@keyframes chipClick {\n  0%, 45% { background-color: #3267FF; color: #FFFFFF; transform: scale(1); }\n  50% { transform: scale(0.92); }\n  55%, 100% { background-color: #E2E8F0; color: #475569; transform: scale(1); }\n}\n@keyframes badgePing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }\n.anim-chip-click { animation: chipClick 3s infinite; }\n.anim-badge-ping { animation: badgePing 1.5s infinite; }", "ai_prompt": "검색 필터 태그로 쓰이는 클릭 가능한 인터랙티브 Chip 버튼들과, 알림 종 아이콘 우상단에 부착되는 빨간색 숫자 알림 Badge를 컴포넌트로 제작해 줘."}, {"num": "08", "ko": "스피너 vs 스켈레톤", "en": "Spinner vs Skeleton", "tag": "불확실 vs 레이아웃 예측", "visual_html": "\n                    <div class=\"w-full h-full flex items-center justify-center gap-3.5 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"w-7 h-7 border-3 border-slate-200 border-t-blue-600 rounded-full animate-spin\"></div>\n                        <span class=\"text-[9px] font-bold text-slate-400\">vs</span>\n                        <div class=\"w-14 space-y-1.5 overflow-hidden\">\n                            <div class=\"w-full h-2.5 rounded relative overflow-hidden bg-slate-200\">\n                                <div class=\"absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent anim-shimmer\"></div>\n                            </div>\n                            <div class=\"w-2/3 h-2 rounded relative overflow-hidden bg-slate-200\">\n                                <div class=\"absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent anim-shimmer\"></div>\n                            </div>\n                        </div>\n                    </div>\n                    ", "summary": "스피너는 빙글빙글 돌며 대기를 나타내는 전통 인디케이터, 스켈레톤은 화면 뼈대 형태를 미리 보여주어 체감 대기 시간을 대폭 줄여줌.", "ux_rule": "첫 화면 진입이나 리스트 로딩에는 스켈레톤을 쓰고, 저장 버튼 내부 작은 액션에는 스피너를 쓰는 것이 현대 표준.", "css_code": "@keyframes shimmerSweep {\n  0% { transform: translateX(-100%); }\n  100% { transform: translateX(100%); }\n}\n.anim-shimmer { animation: shimmerSweep 1.5s infinite; }", "ai_prompt": "블로그 피드 첫 로딩 시 카드 형태의 Shimmer 애니메이션 Skeleton UI를 노출하고, 폼 전송 버튼 클릭 시에는 버튼 텍스트가 Spinner로 바뀌게 해 줘."}, {"num": "09", "ko": "스테퍼 vs 슬라이더", "en": "Stepper vs Slider", "tag": "정밀 정수 vs 대략적 범위", "visual_html": "\n                    <div class=\"w-full h-full flex flex-col justify-center items-center gap-2.5 p-2 bg-slate-50 rounded-lg\">\n                        <div class=\"border border-slate-300 bg-white rounded-lg px-2.5 py-1 text-[8px] font-black flex items-center gap-3 shadow-xs\">\n                            <span class=\"text-slate-400 cursor-pointer\">-</span>\n                            <span class=\"anim-stepper-num\">1</span>\n                            <span class=\"text-blue-600 cursor-pointer\">+</span>\n                        </div>\n                        <div class=\"w-20 h-1.5 bg-slate-200 rounded-full relative flex items-center\">\n                            <div class=\"h-full bg-blue-600 rounded-full anim-slider-fill\"></div>\n                            <div class=\"w-3.5 h-3.5 bg-white border-2 border-blue-600 rounded-full absolute shadow-md anim-slider-thumb\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "스테퍼는 1, 2, 3처럼 정확한 수량을 - / + 버튼으로 하나씩 조절할 때, 슬라이더는 볼륨이나 가격대처럼 대략적인 범위를 직관적으로 긁을 때 사용.", "ux_rule": "구매 수량은 스테퍼 / 화면 밝기나 예산 범위(0원~100만원)는 슬라이더가 필수.", "css_code": "@keyframes sliderMove {\n  0%, 15% { width: 25%; }\n  50%, 65% { width: 80%; }\n  85%, 100% { width: 25%; }\n}\n@keyframes sliderThumbMove {\n  0%, 15% { left: 20%; }\n  50%, 65% { left: 75%; }\n  85%, 100% { left: 20%; }\n}\n.anim-slider-fill { animation: sliderMove 3s ease-in-out infinite; }\n.anim-slider-thumb { animation: sliderThumbMove 3s ease-in-out infinite; }", "ai_prompt": "쇼핑몰 상품 상세에 들어가는 [- 1 +] 수량 증감 Stepper 컴포넌트와 가격 필터링용 듀얼 핸들 Range Slider를 Tailwind CSS로 작성해 줘."}]}, {"id": "layouts", "tab_name": "📐 화면 배치 9가지", "tab_badge": "레이아웃 구조", "big_title": "화면 배치 레이아웃 9가지", "sub_title": "AI한테 깔끔하게 말고, <span class='text-blue-600'>이름으로 지시하세요</span>", "desc": "Bento Grid부터 FAB까지 현대 UI 화면 구조를 결정짓는 핵심 레이아웃 9종.", "items": [{"num": "01", "ko": "히어로 섹션", "en": "Hero Section", "tag": "첫인상 1면", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-900 rounded-lg p-2 flex flex-col items-center justify-center text-center gap-1.5 relative overflow-hidden\">\n                        <div class=\"absolute inset-0 bg-blue-600/10 anim-aurora-glow\"></div>\n                        <div class=\"w-20 h-2 bg-white rounded shadow-sm z-10\"></div>\n                        <div class=\"w-28 h-1.5 bg-slate-400 rounded z-10\"></div>\n                        <div class=\"w-14 h-4 bg-blue-600 rounded text-[7px] text-white flex items-center justify-center font-bold z-10 anim-btn-pulse-glow\">무료 시작</div>\n                    </div>\n                    ", "summary": "웹페이지 접속 시 스크롤 없이 첫눈에 들어오는 최상단 대형 비주얼 + 헤드라인 + 핵심 CTA 버튼 영역.", "ux_rule": "3초 안에 이 서비스가 유저에게 줄 수 있는 핵심 가치 한 문장과 바로 행동할 수 있는 primary 버튼 배치.", "css_code": "@keyframes btnPulseGlow {\n  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(50, 103, 255, 0.4); }\n  50% { transform: scale(1.06); box-shadow: 0 0 16px 4px rgba(50, 103, 255, 0.6); }\n}\n.anim-btn-pulse-glow { animation: btnPulseGlow 2s infinite; }", "ai_prompt": "SaaS 랜딩페이지 최상단에 볼드한 카피라이팅, 보조 설명 문구, '무료 시작하기' CTA 버튼, 배경 은은한 그라디언트 오브가 포함된 Hero Section을 코딩해 줘."}, {"num": "02", "ko": "벤토 그리드", "en": "Bento Grid", "tag": "애플 스타일 모듈", "visual_html": "\n                    <div class=\"w-full h-full grid grid-cols-3 grid-rows-2 gap-1 p-1 bg-slate-100 rounded-lg\">\n                        <div class=\"col-span-2 row-span-2 bg-blue-100 border border-blue-200 rounded p-1 flex flex-col justify-between anim-bento-hero\">\n                            <span class=\"text-[7px] font-bold text-blue-900\">핵심 기능</span>\n                            <div class=\"w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-600\"><i data-lucide=\"sparkles\" class=\"w-4 h-4\"></i></div>\n                        </div>\n                        <div class=\"bg-amber-100 border border-amber-200 rounded p-0.5 anim-bento-card1\"></div>\n                        <div class=\"bg-emerald-100 border border-emerald-200 rounded p-0.5 anim-bento-card2\"></div>\n                    </div>\n                    ", "summary": "일본 도시락(Bento) 찬합처럼 크기가 서로 다른 사각형 카드들을 조화롭게 격자 결합한 애플의 대표 UI 레이아웃.", "ux_rule": "가장 중요한 핵심 기능 카드는 2열 2행을 차지하게 하고, 부가 정보는 1열 카드로 비대칭 구성.", "css_code": "@keyframes bentoHero { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); filter: drop-shadow(0 4px 10px rgba(50,103,255,0.2)); } }\n.anim-bento-hero { animation: bentoHero 3s ease-in-out infinite; }", "ai_prompt": "제품 스펙 소개 화면을 현대적인 Bento Grid(비대칭 모듈러 카드) 레이아웃으로 작성해 줘."}, {"num": "03", "ko": "카드 그리드", "en": "Card Grid", "tag": "균등 반응형", "visual_html": "\n                    <div class=\"w-full h-full grid grid-cols-2 gap-1.5 p-1.5 bg-slate-100 rounded-lg\">\n                        <div class=\"bg-white border border-slate-200 rounded p-1 space-y-1 shadow-2xs anim-card-hover1\"><div class=\"h-6 bg-slate-200 rounded\"></div><div class=\"h-1.5 w-2/3 bg-blue-500 rounded\"></div></div>\n                        <div class=\"bg-white border border-slate-200 rounded p-1 space-y-1 shadow-2xs anim-card-hover2\"><div class=\"h-6 bg-slate-200 rounded\"></div><div class=\"h-1.5 w-2/3 bg-emerald-500 rounded\"></div></div>\n                    </div>\n                    ", "summary": "동일한 규격과 정보 계층을 가진 아이템들을 3~4열로 균등하게 나열하는 전자상거래 및 대시보드의 정석.", "ux_rule": "반응형 브레이크포인트에 따라 모바일 1열, 태블릿 2열, 데스크톱 3~4열로 유연하게 자동 리플로우.", "css_code": "@keyframes cardHover1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.08); } }\n@keyframes cardHover2 { 0%, 100% { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.08); } 50% { transform: translateY(0); } }\n.anim-card-hover1 { animation: cardHover1 2.8s ease-in-out infinite; }\n.anim-card-hover2 { animation: cardHover2 2.8s ease-in-out infinite; }", "ai_prompt": "상품 목록을 화면 너비에 맞게 1열에서 4열까지 유연하게 확장되는 Tailwind 균등 카드 그리드로 구현해 줘."}, {"num": "04", "ko": "스플릿 뷰", "en": "Split View", "tag": "5:5 분할", "visual_html": "\n                    <div class=\"w-full h-full flex gap-1 p-1 bg-slate-100 rounded-lg relative overflow-hidden\">\n                        <div class=\"flex-1 bg-indigo-600 rounded flex items-center justify-center text-white text-[8px] font-bold shadow-xs\">비주얼</div>\n                        <div class=\"flex-1 bg-white rounded p-1 space-y-1 border border-slate-200 flex flex-col justify-center\">\n                            <div class=\"h-1 bg-slate-300 rounded\"></div>\n                            <div class=\"h-2 bg-blue-500 rounded\"></div>\n                        </div>\n                        <div class=\"w-1 bg-slate-400 absolute top-0 bottom-0 rounded anim-split-divider shadow-md\"></div>\n                    </div>\n                    ", "summary": "화면을 좌우로 나누어 좌측에는 일러스트/사진, 우측에는 로그인 폼이나 상세 정보를 띄우는 이분할 레이아웃.", "ux_rule": "모바일 화면에서는 자동으로 수직 스택으로 접히도록 반응형 미디어쿼리 필수.", "css_code": "@keyframes splitDivider { 0%, 100% { left: 50%; } 50% { left: 40%; } }\n.anim-split-divider { animation: splitDivider 3s ease-in-out infinite; }", "ai_prompt": "로그인 페이지를 좌측 50%는 감성적인 브랜드 비주얼, 우측 50%는 입력 폼이 위치하는 반응형 Split View로 작성해 줘."}, {"num": "05", "ko": "플로팅 버튼", "en": "Floating Action Button", "tag": "공중 부양 FAB", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-100 rounded-lg p-2 relative\">\n                        <div class=\"space-y-1.5 opacity-40\">\n                            <div class=\"h-2 bg-slate-300 rounded w-full\"></div>\n                            <div class=\"h-2 bg-slate-300 rounded w-4/5\"></div>\n                        </div>\n                        <div class=\"absolute bottom-2 right-2 w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg anim-fab-levitate\">\n                            <i data-lucide=\"plus\" class=\"w-5 h-5 stroke-[2.5]\"></i>\n                        </div>\n                    </div>\n                    ", "summary": "스크롤과 관계없이 화면 우하단 공중에 둥둥 떠서 '글쓰기', '채팅' 등 가장 핵심적인 1개 액션을 담당하는 버튼.", "ux_rule": "화면 콘텐츠를 가리지 않도록 바닥 여백(Bottom 24px, Right 24px)과 선명한 드롭 섀도우 부여.", "css_code": "@keyframes fabLevitate {\n  0%, 100% { transform: translateY(0); box-shadow: 0 8px 16px rgba(50,103,255,0.3); }\n  50% { transform: translateY(-6px); box-shadow: 0 14px 24px rgba(50,103,255,0.45); }\n}\n.anim-fab-levitate { animation: fabLevitate 2.4s ease-in-out infinite; }", "ai_prompt": "모바일 앱 화면 우하단에 고정되어 누르면 새 글 작성 모달이 열리는 원형 Floating Action Button(FAB)을 구현해 줘."}, {"num": "06", "ko": "스티키 바텀바", "en": "Sticky Bottom Bar", "tag": "모바일 전환 CTA", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-100 rounded-lg flex flex-col justify-between overflow-hidden relative\">\n                        <div class=\"p-2 space-y-1.5 anim-scroll-content\">\n                            <div class=\"h-2 bg-slate-300 rounded w-3/4\"></div>\n                            <div class=\"h-2 bg-slate-200 rounded w-1/2\"></div>\n                            <div class=\"h-2 bg-slate-200 rounded w-5/6\"></div>\n                        </div>\n                        <div class=\"bg-white border-t border-slate-200 p-1.5 flex justify-between items-center shadow-md z-20\">\n                            <span class=\"text-[8px] font-black text-slate-800\">₩29,000</span>\n                            <div class=\"px-2.5 py-1 bg-blue-600 text-white text-[7px] font-bold rounded shadow-xs anim-btn-pulse\">구매하기</div>\n                        </div>\n                    </div>\n                    ", "summary": "쇼핑몰 상세페이지나 예약 화면에서 상품을 아무리 길게 스크롤해도 하단에 늘 붙어있는 '구매하기' 바.", "ux_rule": "아이폰 하단 홈 인디케이터에 겹치지 않도록 env(safe-area-inset-bottom) 패딩을 반드시 포함.", "css_code": "@keyframes btnPulseCTA { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); background-color: #2563EB; } }\n.anim-btn-pulse { animation: btnPulseCTA 1.8s infinite; }", "ai_prompt": "모바일 커머스 상품 페이지 하단에 실시간 가격 표시와 '바로 구매하기' 풀와이드 버튼이 고정되는 Sticky Bottom Bar를 설계해 줘."}, {"num": "07", "ko": "메이슨리", "en": "Masonry", "tag": "핀터레스트 벽돌", "visual_html": "\n                    <div class=\"w-full h-full flex gap-1 p-1 bg-slate-100 rounded-lg\">\n                        <div class=\"flex-1 space-y-1\">\n                            <div class=\"h-10 bg-amber-200 rounded anim-stagger-1\"></div>\n                            <div class=\"h-6 bg-slate-300 rounded anim-stagger-2\"></div>\n                        </div>\n                        <div class=\"flex-1 space-y-1\">\n                            <div class=\"h-6 bg-rose-200 rounded anim-stagger-3\"></div>\n                            <div class=\"h-10 bg-blue-200 rounded anim-stagger-4\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "각 사진이나 카드의 높이가 제각각일 때 빈 공간 없이 벽돌을 쌓듯 빈틈없이 빽빽하게 채워 넣는 핀터레스트형 레이아웃.", "ux_rule": "이미지 중심 포트폴리오나 소셜 피드에 최적. 텍스트 정보가 많으면 높이 불일치로 눈이 피로해짐.", "css_code": "columns: 3 240px; column-gap: 16px; .item { break-inside: avoid; margin-bottom: 16px; }", "ai_prompt": "핀터레스트처럼 세로 비율이 다양한 사진 카드를 틈새 없이 매끄럽게 배치하는 CSS multi-column 기반 Masonry 레이아웃을 작성해 줘."}, {"num": "08", "ko": "캐러셀 슬라이더", "en": "Carousel Slider", "tag": "가로 회전목마", "visual_html": "\n                    <div class=\"w-full h-full bg-purple-100 rounded-lg p-2 flex flex-col justify-between border border-purple-200 relative overflow-hidden\">\n                        <span class=\"text-[8px] font-bold text-purple-900\">시즌 프로모션</span>\n                        <div class=\"flex justify-between items-center z-10\">\n                            <div class=\"w-5 h-5 rounded-full bg-white shadow-sm flex items-center justify-center text-purple-900 cursor-pointer\"><i data-lucide=\"chevron-left\" class=\"w-3.5 h-3.5\"></i></div>\n                            <div class=\"w-5 h-5 rounded-full bg-white shadow-sm flex items-center justify-center text-purple-900 cursor-pointer\"><i data-lucide=\"chevron-right\" class=\"w-3.5 h-3.5\"></i></div>\n                        </div>\n                        <div class=\"flex justify-center gap-1.5 z-10\">\n                            <div class=\"w-3 h-1 bg-purple-700 rounded-full anim-dot-1\"></div>\n                            <div class=\"w-1.5 h-1 bg-purple-300 rounded-full anim-dot-2\"></div>\n                            <div class=\"w-1.5 h-1 bg-purple-300 rounded-full anim-dot-3\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "한정된 배너 영역에 여러 프로모션 이미지를 슬라이드로 넘겨가며 보여주는 회전목마(Carousel) UI.", "ux_rule": "자동 롤링 시 유저가 읽을 시간을 최소 4초 이상 보장하고, 마우스 오버 시 일시정지 기능 탑재.", "css_code": "display: flex; overflow-x: scroll; scroll-snap-type: x mandatory; scroll-behavior: smooth;", "ai_prompt": "이벤트 프로모션용 풀와이드 배너 캐러셀 컴포넌트를 만들어 줘. 좌우 네비게이션 화살표, 하단 도트 인디케이터, 4초 주기 자동 슬라이딩을 지원해야 해."}, {"num": "09", "ko": "사이드바 내비", "en": "Sidebar Layout", "tag": "LNB 대시보드", "visual_html": "\n                    <div class=\"w-full h-full flex bg-slate-100 rounded-lg overflow-hidden border border-slate-200\">\n                        <div class=\"bg-slate-900 p-1 flex flex-col gap-1 items-center anim-sidebar-toggle\">\n                            <div class=\"w-3.5 h-3.5 bg-blue-500 rounded-xs\"></div>\n                            <div class=\"w-3.5 h-1 bg-slate-600 rounded-xs mt-1\"></div>\n                            <div class=\"w-3.5 h-1 bg-slate-600 rounded-xs\"></div>\n                        </div>\n                        <div class=\"flex-1 bg-white p-1 space-y-1\">\n                            <div class=\"w-full h-2 bg-slate-100 rounded\"></div>\n                            <div class=\"w-2/3 h-2 bg-slate-100 rounded\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "화면 좌측에 고정되어 계층형 메뉴(LNB)를 제공하는 관리자 대시보드와 데스크톱 앱의 표준 구조.", "ux_rule": "아이콘만 남기고 얇게 접히는 토글 기능을 제공해 메인 작업 공간을 확보할 수 있어야 함.", "css_code": "@keyframes sidebarToggle { 0%, 100% { width: 32px; } 50% { width: 18px; } }\n.anim-sidebar-toggle { animation: sidebarToggle 3.5s ease-in-out infinite; }", "ai_prompt": "B2B 대시보드를 위한 좌측 고정 Sidebar 레이아웃을 제작해 줘. 상단 로고, 카테고리별 아코디언 메뉴, 하단 사용자 프로필 미니 카드를 포함해."}]}, {"id": "onboarding", "tab_name": "🚀 앱 진입 9가지", "tab_badge": "온보딩 플로우", "big_title": "앱 진입 온보딩 9가지", "sub_title": "앱 처음 켤 때 보는 화면, <span class='text-blue-600'>다 이름이 있어요</span>", "desc": "설치 후 3초 이탈을 방지하고 유저를 첫 결제와 활성화로 이끄는 온보딩 9가지 화면.", "items": [{"num": "01", "ko": "스플래시 화면", "en": "Splash Screen", "tag": "첫인상 로고", "visual_html": "\n                    <div class=\"w-full h-full bg-blue-600 rounded-lg flex flex-col items-center justify-center p-2 text-white overflow-hidden relative\">\n                        <div class=\"w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center mb-1 anim-splash-zoom shadow-md\">\n                            <i data-lucide=\"zap\" class=\"w-5 h-5 text-white\"></i>\n                        </div>\n                        <span class=\"text-[8px] font-black tracking-widest anim-splash-text\">K-STUDY</span>\n                    </div>\n                    ", "summary": "앱 아이콘을 터치했을 때 로딩 중 잠깐 나타나는 브랜드 로고 중심의 1~2초 정적 화면.", "ux_rule": "2초를 넘기지 않아야 하며, 비동기 리소스 로드가 길어지면 스켈레톤 화면으로 자연스럽게 인계.", "css_code": "@keyframes splashZoom { 0%, 20% { transform: scale(0.6); opacity: 0; } 40%, 80% { transform: scale(1); opacity: 1; } 95%, 100% { transform: scale(1.1); opacity: 0; } }\n.anim-splash-zoom { animation: splashZoom 2.8s ease-in-out infinite; }", "ai_prompt": "앱 시작 시 1.5초간 브랜드 아이콘과 로고가 줌인되며 메인으로 전환되는 모바일 Splash Screen을 구성해 줘."}, {"num": "02", "ko": "온보딩 플로우", "en": "Onboarding Flow", "tag": "가치 안내", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-2 border border-slate-200 flex flex-col justify-between items-center text-center\">\n                        <div class=\"w-9 h-9 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 mt-1 anim-onboard-icon shadow-xs\">\n                            <i data-lucide=\"sparkles\" class=\"w-5 h-5\"></i>\n                        </div>\n                        <span class=\"text-[8px] font-bold text-slate-800\">AI가 자동으로 요약</span>\n                        <div class=\"flex gap-1.5 mb-0.5\">\n                            <div class=\"w-3 h-1 bg-blue-600 rounded-full anim-dot-1\"></div>\n                            <div class=\"w-1.5 h-1 bg-slate-300 rounded-full anim-dot-2\"></div>\n                            <div class=\"w-1.5 h-1 bg-slate-300 rounded-full anim-dot-3\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "첫 설치 유저에게 서비스의 3대 핵심 가치를 카드 슬라이드로 전달하는 단계별 안내선.", "ux_rule": "장황한 설명 대신 3장 이내로 압축하고, 상단에 '건너뛰기(Skip)' 버튼을 무조건 제공.", "css_code": "@keyframes onboardIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px) scale(1.1); } }\n.anim-onboard-icon { animation: onboardIcon 2s ease-in-out infinite; }", "ai_prompt": "가치 제안 일러스트, 2줄 헤드라인, 인디케이터 도트, '다음'/'시작하기' CTA가 포함된 3단계 온보딩 슬라이더를 만들어 줘."}, {"num": "03", "ko": "코치마크", "en": "Coach Mark", "tag": "말풍선 가이드", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-900/85 rounded-lg p-2 relative flex flex-col justify-between overflow-hidden\">\n                        <div class=\"w-7 h-7 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-lg relative z-20\">\n                            <i data-lucide=\"plus\" class=\"w-4 h-4\"></i>\n                            <div class=\"absolute inset-0 rounded-full border-2 border-white anim-ping-beacon\"></div>\n                        </div>\n                        <div class=\"bg-blue-600 text-white text-[7px] font-bold p-1 rounded shadow-md relative z-20 anim-coach-tooltip\">\n                            여기를 눌러 새 글을 써보세요!\n                            <div class=\"absolute -top-1 left-2.5 border-4 border-transparent border-b-blue-600\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "실제 화면 특정 버튼 주변을 어둡게 처리하고 화살표 말풍선으로 조작법을 알려주는 가이드.", "ux_rule": "한 번에 3개 이상의 코치마크를 띄우면 인지 과부하를 초래하므로 화면당 1개만 집중 유도.", "css_code": "@keyframes pingBeacon { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }\n.anim-ping-beacon { animation: pingBeacon 1.8s infinite; }", "ai_prompt": "첫 방문 유저가 들어왔을 때 핵심 CTA 버튼을 스포트라이트하고 화살표 툴팁 말풍선 가이드를 띄우는 Coach Mark UI를 구현해 줘."}, {"num": "04", "ko": "워크스루", "en": "Walkthrough", "tag": "인터랙티브 실습", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 border border-slate-200 flex flex-col justify-between\">\n                        <div class=\"text-[8px] font-bold text-slate-800\">미션 1/3: 폴더 만들기</div>\n                        <div class=\"h-6 bg-white rounded border-2 border-dashed border-blue-500 flex items-center justify-center text-[7px] text-blue-600 font-bold anim-walkthrough-pulse cursor-pointer\">\n                            클릭해서 생성하기\n                        </div>\n                        <div class=\"w-full h-1.5 bg-slate-200 rounded-full overflow-hidden\"><div class=\"h-full bg-blue-600 rounded-full anim-progressbar-fill\"></div></div>\n                    </div>\n                    ", "summary": "단순히 읽는 튜토리얼을 넘어 유저가 직접 버튼을 누르거나 조작해보며 익히는 실습형 튜토리얼.", "ux_rule": "성공 시 작은 보상(체크 아이콘, 게이지 증가)을 주어 유저의 완주율을 극대화.", "css_code": "@keyframes walkthroughPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); border-color: #2563EB; background-color: #EFF6FF; } }\n.anim-walkthrough-pulse { animation: walkthroughPulse 2s infinite; }", "ai_prompt": "새 유저가 3가지 필수 액션을 직접 수행하며 체크리스트를 달성하는 게임화된 Walkthrough 온보딩 모듈을 제작해 줘."}, {"num": "05", "ko": "권한 요청", "en": "Permission Request", "tag": "시스템 승인", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-200/80 rounded-lg p-1.5 flex flex-col justify-center items-center\">\n                        <div class=\"w-full bg-white rounded-lg p-1.5 border border-slate-300 shadow-md space-y-1 text-center anim-modal-pop\">\n                            <span class=\"text-[7px] font-bold text-slate-800\">'K-Study'가 알림을 보냅니다</span>\n                            <div class=\"flex gap-1 pt-0.5 justify-center\">\n                                <div class=\"px-2 py-0.5 bg-slate-100 rounded text-[6px] text-slate-500\">허용 안함</div>\n                                <div class=\"px-2 py-0.5 bg-blue-600 rounded text-[6px] text-white font-bold anim-btn-pulse\">허용</div>\n                            </div>\n                        </div>\n                    </div>\n                    ", "summary": "카메라, 알림, 위치 정보 등 OS 시스템 권한을 받기 전에 사전 이유를 명시하는 팝업.", "ux_rule": "앱 켜자마자 바로 OS 팝업을 띄우지 말고, '왜 이 권한이 필요한지' 앱 화면에서 설명 후 띄울 것.", "css_code": ".permission-modal { backdrop-filter: blur(8px); }", "ai_prompt": "알림 권한을 요청하기 전 '수업 시작 10분 전 리마인더를 받으시겠어요?' 사전 가치 제안 다이얼로그를 먼저 띄우는 UX를 작성해 줘."}, {"num": "06", "ko": "소셜 로그인", "en": "Social Login Bar", "tag": "1초 간편 가입", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex flex-col justify-center gap-1.5\">\n                        <div class=\"h-5 bg-[#FEE500] rounded text-[7px] font-bold text-[#3C1E1E] flex items-center justify-center gap-1 shadow-2xs anim-btn-pulse\">\n                            <span>카카오로 시작</span>\n                        </div>\n                        <div class=\"h-5 bg-slate-900 rounded text-[7px] font-bold text-white flex items-center justify-center gap-1 shadow-2xs\">\n                            <span>Apple로 계속</span>\n                        </div>\n                    </div>\n                    ", "summary": "복잡한 회원가입 양식을 건너뛰고 카카오/애플/구글 계정으로 1초 만에 가입 완료시키는 버튼 바.", "ux_rule": "국내 타깃은 카카오 최상단, 글로벌은 구글/애플 최상단 배치 원칙.", "css_code": ".btn-kakao { background: #FEE500; color: #000; font-weight: 700; }", "ai_prompt": "카카오톡 노란색 버튼과 Apple 블랙 버튼, Google 화이트 버튼이 브랜드 컬러 규격에 맞게 정렬된 1초 소셜 로그인 바를 코딩해 줘."}, {"num": "07", "ko": "웰컴 화면", "en": "Welcome Screen", "tag": "가입 축하", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-2 border border-slate-200 flex flex-col justify-center items-center text-center gap-1 relative overflow-hidden\">\n                        <div class=\"w-7 h-7 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center anim-welcome-check shadow-xs\">\n                            <i data-lucide=\"check\" class=\"w-4 h-4 stroke-[3]\"></i>\n                        </div>\n                        <span class=\"text-[8px] font-black text-slate-800\">가입을 축하해요!</span>\n                        <div class=\"w-14 h-3.5 bg-blue-600 text-white rounded text-[7px] font-bold flex items-center justify-center shadow-xs\">시작하기</div>\n                    </div>\n                    ", "summary": "가입 직후 축하 애니메이션과 함께 유저의 닉네임을 부르며 메인으로의 전환을 유도하는 환영 뷰.", "ux_rule": "폭죽 애니메이션을 0.8초 가볍게 터뜨려 긍정적인 감정 도파민을 자극.", "css_code": "@keyframes welcomeCheck { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25) rotate(10deg); } }\n.anim-welcome-check { animation: welcomeCheck 2s ease-in-out infinite; }", "ai_prompt": "회원가입 완료 시 닉네임을 노출하며 축하 콘페티 폭죽이 터지고 '내 서재로 이동' CTA가 나타나는 Welcome Screen을 구현해 줘."}, {"num": "08", "ko": "스켈레톤 진입", "en": "Skeleton Screen", "tag": "로딩 플리커 방지", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-2 border border-slate-200 space-y-1.5 overflow-hidden\">\n                        <div class=\"flex gap-2 items-center\">\n                            <div class=\"w-6 h-6 rounded-full bg-slate-200 relative overflow-hidden\">\n                                <div class=\"absolute inset-0 bg-gradient-to-r from-transparent via-white/70 to-transparent anim-shimmer\"></div>\n                            </div>\n                            <div class=\"space-y-1 flex-1\">\n                                <div class=\"w-3/4 h-2 bg-slate-200 rounded relative overflow-hidden\"><div class=\"absolute inset-0 bg-gradient-to-r from-transparent via-white/70 to-transparent anim-shimmer\"></div></div>\n                                <div class=\"w-1/2 h-1.5 bg-slate-200 rounded relative overflow-hidden\"><div class=\"absolute inset-0 bg-gradient-to-r from-transparent via-white/70 to-transparent anim-shimmer\"></div></div>\n                            </div>\n                        </div>\n                        <div class=\"w-full h-6 bg-slate-200 rounded relative overflow-hidden\"><div class=\"absolute inset-0 bg-gradient-to-r from-transparent via-white/70 to-transparent anim-shimmer\"></div></div>\n                    </div>\n                    ", "summary": "온보딩 직후 첫 메인 진입 시 빈 흰 화면 대신 레이아웃 와이어프레임을 먼저 보여주는 인지적 대기 UX.", "ux_rule": "회색 박스에 좌에서 우로 흐르는 Shimmer 그라데이션 광원을 주어야 살아있는 느낌을 줌.", "css_code": "background: linear-gradient(90deg, #F1F5F9 0%, #E2E8F0 50%, #F1F5F9 100%); background-size: 200% 100%; animation: shimmer 1.5s infinite;", "ai_prompt": "첫 진입 피드 화면에 깜빡임이 없도록 프로필 원형과 카드 형태의 Shimmer 스켈레톤 레이아웃을 작성해 줘."}, {"num": "09", "ko": "엠프티 스테이트", "en": "Empty State", "tag": "빈 화면 CTA", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex flex-col justify-center items-center text-center gap-1 border border-slate-200\">\n                        <div class=\"anim-float-slow\"><i data-lucide=\"inbox\" class=\"w-6 h-6 text-slate-400\"></i></div>\n                        <span class=\"text-[7px] text-slate-500 font-medium\">아직 저장한 글이 없어요</span>\n                        <div class=\"px-2.5 py-0.5 bg-white border border-slate-300 rounded text-[6px] font-bold text-slate-800 shadow-2xs anim-btn-pulse\">추천 글 둘러보기</div>\n                    </div>\n                    ", "summary": "신규 가입 유저의 보관함이나 피드가 비어 있을 때 당황하지 않도록 친절한 안내와 탐색 버튼을 주는 화면.", "ux_rule": "빈 화면을 절대 방치하지 말고, 무조건 1개 이상의 탐색(Explore) CTA 버튼을 배치.", "css_code": "@keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }\n.anim-float-slow { animation: floatSlow 2.5s ease-in-out infinite; }", "ai_prompt": "즐겨찾기 목록이 비어 있을 때 귀여운 일러스트 아이콘과 '아직 담은 학습 자료가 없어요' 문구 및 '인기 자료 탐색' 버튼을 보여주는 Empty State를 코딩해 줘."}]}, {"id": "inputs", "tab_name": "📝 입력 컨트롤 9가지", "tab_badge": "폼 필드 UI", "big_title": "입력 컨트롤 폼 9가지", "sub_title": "텍스트 필드랑 셀렉트, <span class='text-blue-600'>뭐가 다를까요?</span>", "desc": "오타를 줄이고 입력 전환율을 40% 끌어올리는 입력 컴포넌트 9종의 표준 명세.", "items": [{"num": "01", "ko": "텍스트 필드", "en": "Text Field", "tag": "단일행 입력", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-2 border border-slate-200 flex flex-col justify-center gap-1\">\n                        <span class=\"text-[7px] font-bold text-slate-600\">이름 <span class=\"text-rose-500\">*</span></span>\n                        <div class=\"h-5 border border-blue-500 rounded px-1.5 flex items-center text-[7px] text-slate-800 ring-2 ring-blue-100\">\n                            <span class=\"anim-typing-text\">홍길동</span>\n                            <span class=\"w-0.5 h-3 bg-blue-600 ml-0.5 animate-pulse\"></span>\n                        </div>\n                    </div>\n                    ", "summary": "단일 줄 문자열을 입력받는 가장 표준적인 인풋. 레이블과 포커스 상태 관리가 핵심.", "ux_rule": "포커스 시 브랜드 색상의 2px 외곽선을 주어 현재 커서 위치를 명확히 표시.", "css_code": "@keyframes typingText { 0%, 20% { width: 0; opacity: 0; } 50%, 80% { width: 28px; opacity: 1; } 95%, 100% { width: 0; opacity: 0; } }\n.anim-typing-text { display: inline-block; overflow: hidden; white-space: nowrap; animation: typingText 3s steps(3) infinite; }", "ai_prompt": "라벨, 포커스 링, 에러 상태 시 붉은색 보더와 메시지가 연동되는 반응형 Text Field 컴포넌트를 설계해 줘."}, {"num": "02", "ko": "텍스트에어리어", "en": "Textarea", "tag": "장문 입력", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-2 border border-slate-200 flex flex-col justify-between anim-textarea-expand\">\n                        <span class=\"text-[7px] font-bold text-slate-600\">문의 내용</span>\n                        <div class=\"border border-slate-200 rounded p-1 text-[6px] text-slate-700 bg-slate-50 flex-1 flex flex-col justify-between\">\n                            <span>빠른 답변 부탁드립니다...</span>\n                            <span class=\"text-[6px] text-slate-400 text-right\">15/300</span>\n                        </div>\n                    </div>\n                    ", "summary": "여러 줄의 장문 피드백이나 문의글을 작성할 때 높이가 유동적으로 확장되는 다중행 입력창.", "ux_rule": "내용이 길어질 때 스크롤바가 생기는 대신 높이가 자동으로 늘어나는 Auto-grow 스크립트 권장.", "css_code": "@keyframes textareaExpand { 0%, 100% { height: 100%; } 50% { filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06)); } }\n.anim-textarea-expand { animation: textareaExpand 3s infinite; }", "ai_prompt": "내용 입력에 따라 높이가 자동으로 확장되고 우하단에 0/500 글자 수 카운터가 표시되는 Textarea를 만들어 줘."}, {"num": "03", "ko": "드롭다운 셀렉트", "en": "Dropdown Select", "tag": "옵션 펼침", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-2 border border-slate-200 flex flex-col justify-center gap-1 relative overflow-hidden\">\n                        <div class=\"h-5 border border-blue-500 rounded px-1.5 flex justify-between items-center text-[7px] font-bold text-slate-800 bg-blue-50/50\">\n                            <span>수능 수학 (선택됨)</span>\n                            <i data-lucide=\"chevron-down\" class=\"w-3 h-3 text-blue-600 anim-chevron-spin\"></i>\n                        </div>\n                        <div class=\"bg-white border border-slate-200 rounded shadow-md p-1 space-y-0.5 anim-dropdown-menu\">\n                            <div class=\"text-[6px] text-slate-600 px-1 py-0.5 rounded hover:bg-slate-100\">국어 영역</div>\n                            <div class=\"text-[6px] bg-blue-600 text-white font-bold px-1 py-0.5 rounded\">수학 영역</div>\n                        </div>\n                    </div>\n                    ", "summary": "여러 옵션 중 하나를 고를 때 화면 공간을 절약하기 위해 메뉴를 접어두는 선택 박스.", "ux_rule": "옵션이 5개 미만이면 드롭다운 대신 라디오 버튼이나 세그먼트가 클릭 수가 적어 훨씬 편리함.", "css_code": "@keyframes dropdownMenu { 0%, 25% { opacity: 0; transform: translateY(-4px); } 35%, 75% { opacity: 1; transform: translateY(0); } 85%, 100% { opacity: 0; transform: translateY(-4px); } }\n@keyframes chevronSpin { 0%, 25% { transform: rotate(0deg); } 35%, 75% { transform: rotate(180deg); } 85%, 100% { transform: rotate(0deg); } }\n.anim-dropdown-menu { animation: dropdownMenu 3s infinite; }\n.anim-chevron-spin { animation: chevronSpin 3s infinite; }", "ai_prompt": "클릭 시 스무스하게 드롭다운 목록이 펼쳐지고 키보드 상하 방향키로 탐색 가능한 커스텀 Select 컴포넌트를 작성해 줘."}, {"num": "04", "ko": "자동완성 콤보박스", "en": "Autocomplete Combobox", "tag": "검색 결합 선택", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-1.5 border border-slate-200 space-y-0.5\">\n                        <div class=\"h-4 border border-blue-500 rounded px-1 flex items-center text-[7px] text-slate-800\">\n                            <span>서울</span><span class=\"w-px h-2.5 bg-blue-600 ml-0.5 animate-pulse\"></span>\n                        </div>\n                        <div class=\"bg-slate-50 border border-slate-200 rounded p-0.5 text-[6px] space-y-0.5\">\n                            <div class=\"bg-blue-100 text-blue-900 rounded px-1 font-bold anim-item-highlight\">서울특별시 (수도)</div>\n                            <div class=\"text-slate-600 px-1\">서울대입구역</div>\n                        </div>\n                    </div>\n                    ", "summary": "옵션이 수십 개 이상일 때 타이핑으로 필터링하며 선택할 수 있는 검색+선택 결합 인풋.", "ux_rule": "키워드와 매칭된 글자 부분을 볼드 하이라이트 처리하여 유저 선택을 가속화.", "css_code": "@keyframes itemHighlight { 0%, 100% { background-color: #DBEAFE; } 50% { background-color: #93C5FD; } }\n.anim-item-highlight { animation: itemHighlight 2s infinite; }", "ai_prompt": "도시 이름 100개 중 글자 입력 시 실시간으로 필터링되어 목록을 보여주는 Headless UI 기반 Combobox를 구현해 줘."}, {"num": "05", "ko": "검색 인풋", "en": "Search Input", "tag": "원클릭 클리어", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-2 border border-slate-200 flex flex-col justify-center\">\n                        <div class=\"h-5 bg-slate-100 rounded-full px-2 flex items-center justify-between text-[7px] text-slate-700\">\n                            <div class=\"flex items-center gap-1\">\n                                <i data-lucide=\"search\" class=\"w-3 h-3 text-slate-400\"></i>\n                                <span>기숙학원</span>\n                            </div>\n                            <div class=\"anim-btn-pulse cursor-pointer\"><i data-lucide=\"x-circle\" class=\"w-3.5 h-3.5 text-slate-400 hover:text-slate-600\"></i></div>\n                        </div>\n                    </div>\n                    ", "summary": "좌측에 돋보기 아이콘, 텍스트 입력 시 우측에 원클릭 지우기(Clear) 버튼이 생기는 검색 필드.", "ux_rule": "지우기 버튼을 터치했을 때 키보드가 닫히지 않고 포커스가 유지되어야 함.", "css_code": "input[type='search']::-webkit-search-cancel-button { display: none; }", "ai_prompt": "돋보기 아이콘, 입력 시 활성화되는 원형 클리어(X) 버튼, 최근 검색어 드롭다운이 연동된 Search Bar를 작성해 줘."}, {"num": "06", "ko": "스테퍼 인풋", "en": "Stepper Input", "tag": "수량 증감", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex items-center justify-center\">\n                        <div class=\"border border-slate-300 bg-white rounded-lg p-1 flex items-center gap-2.5 shadow-2xs\">\n                            <span class=\"w-4 h-4 bg-slate-100 rounded flex items-center justify-center text-[8px] font-bold text-slate-500 cursor-pointer\">-</span>\n                            <span class=\"text-[9px] font-black text-slate-800 anim-stepper-num\">1</span>\n                            <span class=\"w-4 h-4 bg-blue-600 rounded flex items-center justify-center text-[8px] font-bold text-white cursor-pointer anim-btn-pulse\">+</span>\n                        </div>\n                    </div>\n                    ", "summary": "1단위로 정밀하게 숫자를 올려야 하는 인원 수, 주문 수량 조절에 특화된 컴포넌트.", "ux_rule": "최솟값에 도달하면 마이너스 버튼을 비활성화 처리.", "css_code": ".stepper-btn:disabled { opacity: 0.4; cursor: not-allowed; }", "ai_prompt": "최소 1개에서 최대 10개까지 설정 가능하며 한계 도달 시 버튼이 비활성화되는 Stepper 수량 컨트롤러를 코딩해 줘."}, {"num": "07", "ko": "세그먼트 컨트롤", "en": "Segmented Control", "tag": "캡슐 옵션", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex items-center justify-center\">\n                        <div class=\"bg-slate-200/80 p-0.5 rounded-lg flex text-[8px] font-bold text-slate-600 relative\">\n                            <div class=\"px-2 py-0.5 z-10 text-slate-800\">기본</div>\n                            <div class=\"px-2 py-0.5 z-10 text-slate-800\">상세</div>\n                            <div class=\"px-2 py-0.5 z-10 text-slate-800\">통계</div>\n                            <div class=\"absolute inset-y-0.5 bg-white rounded-md shadow-sm anim-segment-pill\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "상호 배타적인 옵션이 2~4개일 때 즉시 눌러 전환할 수 있는 애플 iOS 표준 캡슐 스위처.", "ux_rule": "선택된 하얀색 배경 캡슐이 부드럽게 좌우로 미끄러지는 전환 효과 적용.", "css_code": ".indicator { transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1); }", "ai_prompt": "Framer Motion의 layoutId를 사용해 활성 알약 배경이 스무스하게 슬라이딩되는 Segmented Control을 작성해 줘."}, {"num": "08", "ko": "데이트 피커", "en": "Date Picker", "tag": "달력 기간 선택", "visual_html": "\n                    <div class=\"w-full h-full bg-white rounded-lg p-1.5 border border-slate-200 flex flex-col justify-between\">\n                        <div class=\"flex justify-between items-center text-[7px] font-bold text-slate-700\">\n                            <span>2026년 11월</span>\n                            <i data-lucide=\"calendar\" class=\"w-3 h-3 text-blue-500\"></i>\n                        </div>\n                        <div class=\"grid grid-cols-5 gap-0.5 text-center text-[6px] text-slate-500\">\n                            <span class=\"text-slate-300\">17</span><span>18</span><span class=\"bg-blue-600 text-white rounded font-bold anim-date-selected\">19</span><span>20</span><span>21</span>\n                        </div>\n                    </div>\n                    ", "summary": "예약일, 생년월일, 결제 기간을 직관적으로 고를 수 있는 캘린더 그리드 팝업 UI.", "ux_rule": "과거 날짜는 선택 불가능하게 회색 딤 처리하고 시작일과 종료일 범위 하이라이트 제공.", "css_code": "@keyframes dateSelected { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); box-shadow: 0 0 8px rgba(50,103,255,0.5); } }\n.anim-date-selected { animation: dateSelected 2s ease-in-out infinite; }", "ai_prompt": "시작일과 종료일을 지정할 수 있는 범위 선택 지원 모던 캘린더 Date Picker를 제작해 줘."}, {"num": "09", "ko": "범위 슬라이더", "en": "Range Slider", "tag": "연속 트랙", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex flex-col justify-center gap-1.5\">\n                        <div class=\"flex justify-between text-[7px] font-bold text-slate-700\">\n                            <span>가격대</span>\n                            <span class=\"text-blue-600 font-mono anim-price-text\">₩150,000</span>\n                        </div>\n                        <div class=\"w-full h-1 bg-slate-200 rounded-full relative flex items-center\">\n                            <div class=\"h-full bg-blue-600 rounded-full anim-slider-fill\"></div>\n                            <div class=\"w-3 h-3 bg-white border-2 border-blue-600 rounded-full absolute shadow-xs anim-slider-thumb\"></div>\n                        </div>\n                    </div>\n                    ", "summary": "금액이나 거리를 대략적인 손맛으로 직관적으로 훑으며 필터링할 때 사용하는 트랙 핸들.", "ux_rule": "슬라이더를 움직이는 동안 상단에 현재 금액 숫자가 실시간으로 함께 갱신되어야 함.", "css_code": "input[type=range]::-webkit-slider-thumb { width: 16px; height: 16px; border-radius: 50%; }", "ai_prompt": "최소금액과 최대금액을 듀얼 핸들로 조작하는 가격 필터용 Tailwind Range Slider 컴포넌트를 설계해 줘."}]}, {"id": "notifications", "tab_name": "🔔 시스템 알림 9가지", "tab_badge": "피드백 & 얼럿", "big_title": "피드백 & 시스템 알림 9가지", "sub_title": "알림에도 종류가 많아요, <span class='text-blue-600'>침습도별 9가지</span>", "desc": "유저의 작업을 방해하지 않는 저침습 토스트부터 긴급 모달 얼럿까지 9대 알림 체계.", "items": [{"num": "01", "ko": "토스트 메시지", "en": "Toast Message", "tag": "최저 침습", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-100 rounded-lg p-2 flex items-center justify-center\">\n                        <div class=\"bg-slate-900/90 text-white text-[7px] px-2.5 py-1 rounded-full shadow-md flex items-center gap-1.5 anim-toast-float\">\n                            <i data-lucide=\"check\" class=\"w-3 h-3 text-emerald-400\"></i>\n                            <span>클립보드에 복사됨</span>\n                        </div>\n                    </div>\n                    ", "summary": "화면 하단이나 상단에 잠깐 떴다가 사라지는 작업 방해 없는 휘발성 피드백.", "ux_rule": "중요한 에러나 결제 실패 같은 중대 사안에는 토스트를 쓰면 놓치기 쉬우므로 사용 금지.", "css_code": ".toast { animation: toastIn 0.3s ease-out, toastOut 0.3s 2.7s ease-in forwards; }", "ai_prompt": "화면 하단 중앙에 3초 동안 노출된 후 부드럽게 사라지는 자동 소멸 Auto-dismiss Toast를 작성해 줘."}, {"num": "02", "ko": "액션형 스낵바", "en": "Snackbar with Action", "tag": "실행 취소 제공", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-100 rounded-lg p-2 flex items-center justify-center\">\n                        <div class=\"w-full bg-slate-900 text-white text-[7px] px-2 py-1.5 rounded-lg shadow-md flex justify-between items-center anim-snackbar-action\">\n                            <span>보관함으로 이동</span>\n                            <span class=\"text-blue-400 font-bold hover:underline cursor-pointer anim-btn-pulse\">실행 취소</span>\n                        </div>\n                    </div>\n                    ", "summary": "토스트와 유사하지만 우측에 '실행 취소' 버튼을 제공해 실수 복구를 지원하는 바.", "ux_rule": "유효 시간은 최소 5초를 주어야 유저가 손을 뻗어 취소 버튼을 누를 수 있음.", "css_code": "display: flex; justify-content: space-between; align-items: center; z-index: 50;", "ai_prompt": "삭제 액션 직후 하단에 나타나며 5초 타이머와 '되돌리기' 버튼이 작동하는 Snackbar를 코딩해 줘."}, {"num": "03", "ko": "인라인 배너", "en": "Inline Alert Banner", "tag": "맥락 내 경고", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex items-center justify-center\">\n                        <div class=\"w-full bg-amber-50 border border-amber-200 rounded p-1.5 flex gap-1.5 items-start text-amber-900 text-[6px] anim-banner-pulse\">\n                            <i data-lucide=\"alert-triangle\" class=\"w-3.5 h-3.5 text-amber-600 shrink-0\"></i>\n                            <span class=\"font-medium\">비밀번호 만료 3일 전입니다</span>\n                        </div>\n                    </div>\n                    ", "summary": "화면을 가리지 않고 콘텐츠 흐름 내부에 고정되어 주의를 환기하는 정보 상자.", "ux_rule": "서버 점검, 결제 수단 갱신 등 특정 영역에 종속된 맥락 정보 전달에 최적.", "css_code": "@keyframes bannerPulse { 0%, 100% { border-color: #FDE68A; } 50% { border-color: #F59E0B; box-shadow: 0 0 10px rgba(245,158,11,0.25); } }\n.anim-banner-pulse { animation: bannerPulse 2.5s infinite; }", "ai_prompt": "경고, 성공, 에러 3종 상태에 맞춰 색상과 아이콘이 변경되는 인라인 배너 컴포넌트를 설계해 줘."}, {"num": "04", "ko": "모달 얼럿", "en": "Modal Alert Dialog", "tag": "최고 침습 팝업", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-900/60 rounded-lg p-2 flex items-center justify-center\">\n                        <div class=\"w-full bg-white rounded-lg p-2 border border-slate-200 shadow-xl text-center space-y-1.5 anim-modal-pop\">\n                            <span class=\"text-[7px] font-bold text-slate-800\">정말 삭제하시겠습니까?</span>\n                            <div class=\"flex gap-1.5 justify-center\">\n                                <div class=\"px-2 py-0.5 bg-slate-100 rounded text-[6px] text-slate-600\">취소</div>\n                                <div class=\"px-2 py-0.5 bg-rose-600 rounded text-[6px] text-white font-bold anim-btn-pulse\">삭제</div>\n                            </div>\n                        </div>\n                    </div>\n                    ", "summary": "배경 전체를 어둡게 가리고 유저가 확인 또는 취소를 누르기 전엔 어떤 조작도 막는 강제 다이얼로그.", "ux_rule": "데이터 영구 삭제 등 되돌릴 수 없는 치명적인 파괴 행동에만 신중히 제한 사용.", "css_code": "backdrop-filter: blur(4px); background-color: rgba(0,0,0,0.5);", "ai_prompt": "위험한 삭제 명령 전 사용자의 최종 확인을 요구하는 접근성 포커스 트랩 지원 모달 다이얼로그를 작성해 줘."}, {"num": "05", "ko": "바텀 액션시트", "en": "Bottom Action Sheet", "tag": "모바일 선택지", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-900/40 rounded-lg flex flex-col justify-end p-1 overflow-hidden\">\n                        <div class=\"bg-white rounded-t-xl p-2 space-y-1.5 border-t border-slate-200 shadow-xl anim-sheet-slide\">\n                            <div class=\"w-5 h-0.5 bg-slate-300 rounded mx-auto\"></div>\n                            <div class=\"text-[7px] font-bold text-slate-800 flex items-center gap-1\"><i data-lucide=\"share-2\" class=\"w-2.5 h-2.5\"></i> 링크 복사</div>\n                            <div class=\"text-[7px] font-bold text-rose-600 flex items-center gap-1\"><i data-lucide=\"flag\" class=\"w-2.5 h-2.5\"></i> 신고하기</div>\n                        </div>\n                    </div>\n                    ", "summary": "화면 하단에서 부드럽게 올라와 여러 개의 추가 행동을 고르게 하는 시트.", "ux_rule": "상단에 잡고 내릴 수 있는 드래그 핸들 바를 두고 아래로 스와이프 시 닫히게 구현.", "css_code": "transform: translateY(0); transition: transform 0.3s ease-out;", "ai_prompt": "모바일 하단에서 슬라이드 업되며 손가락 제스처로 쓸어내려 닫을 수 있는 Action Sheet를 코딩해 줘."}, {"num": "06", "ko": "배지 인디케이터", "en": "Badge Indicator", "tag": "알림 카운트", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg flex items-center justify-center gap-3\">\n                        <div class=\"relative p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs\">\n                            <i data-lucide=\"bell\" class=\"w-5 h-5 text-slate-700\"></i>\n                            <div class=\"w-2.5 h-2.5 rounded-full bg-rose-500 absolute -top-1 -right-1 anim-badge-ping\"></div>\n                        </div>\n                        <div class=\"relative p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs\">\n                            <i data-lucide=\"mail\" class=\"w-5 h-5 text-slate-700\"></i>\n                            <span class=\"px-1.5 bg-rose-500 text-white rounded-full text-[6px] font-bold absolute -top-1 -right-1.5 anim-badge-ping\">9+</span>\n                        </div>\n                    </div>\n                    ", "summary": "아이콘 귀퉁이에 빨간색 점이나 숫자를 작게 달아 읽지 않은 소식이 있음을 조용히 알리는 장치.", "ux_rule": "숫자가 99개를 넘어가면 '99+'로 표기하여 레이아웃이 깨지지 않도록 방지.", "css_code": ".badge { font-size: 10px; min-width: 16px; height: 16px; border-radius: 9999px; }", "ai_prompt": "새 알림 여부에 따라 빨간색 도트 또는 카운트 숫자를 우상단에 부착하는 Badge 래퍼 컴포넌트를 설계해 줘."}, {"num": "07", "ko": "풀스크린 축하", "en": "Full-screen Celebration", "tag": "도파민 보상", "visual_html": "\n                    <div class=\"w-full h-full bg-gradient-to-br from-indigo-600 to-purple-700 rounded-lg p-2 text-white flex flex-col justify-center items-center text-center gap-1.5 relative overflow-hidden\">\n                        <div class=\"w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-amber-300 anim-welcome-check shadow-md\">\n                            <i data-lucide=\"award\" class=\"w-5 h-5\"></i>\n                        </div>\n                        <span class=\"text-[8px] font-black\">목표 달성 완료!</span>\n                        <div class=\"w-14 h-3 bg-white text-indigo-900 rounded text-[6px] font-bold flex items-center justify-center shadow-xs anim-btn-pulse\">보상 받기</div>\n                    </div>\n                    ", "summary": "결제 성공, 시험 합격, 미션 완수 시 화면 전체를 축하 분위기로 전환하는 성취감 극대화 UI.", "ux_rule": "작업의 무게가 클 때만 사용. 가벼운 버튼 클릭마다 쓰면 유저가 피로감을 느낌.", "css_code": ".confetti-layer { position: fixed; inset: 0; pointer-events: none; }", "ai_prompt": "완료 이벤트 발생 시 캔버스 콘페티 파티클이 화면에 쏟아지고 리워드 확인 버튼을 제공하는 풀스크린 축하 화면을 구현해 줘."}, {"num": "08", "ko": "푸시 알림 카드", "en": "Push Notification", "tag": "헤드업 시스템", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-900/50 rounded-lg p-1.5 flex flex-col justify-start overflow-hidden\">\n                        <div class=\"bg-white/95 backdrop-blur rounded-lg p-1.5 shadow-lg border border-slate-200 space-y-0.5 anim-push-dropdown\">\n                            <div class=\"flex justify-between items-center text-[6px] text-slate-500\">\n                                <span class=\"font-bold text-slate-900\">K-STUDY</span>\n                                <span class=\"text-blue-600 font-bold\">지금</span>\n                            </div>\n                            <div class=\"text-[7px] font-bold text-slate-800\">오늘의 복습 퀴즈가 도착했어요!</div>\n                        </div>\n                    </div>\n                    ", "summary": "앱 외부에서 유저를 다시 불러들이는 스마트폰 OS 최상단 슬라이드 다운 헤드업 알림 카드.", "ux_rule": "첫 줄 헤드라인 20자 이내에 핵심 가치를 담아야 락스크린에서 잘리지 않음.", "css_code": "@keyframes pushDropdown { 0%, 20% { transform: translateY(-40px); opacity: 0; } 35%, 80% { transform: translateY(0); opacity: 1; } 95%, 100% { transform: translateY(-40px); opacity: 0; } }\n.anim-push-dropdown { animation: pushDropdown 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }", "ai_prompt": "iOS 스타일의 블러 배경과 라운드 코너를 적용한 인앱 푸시 알림 시뮬레이터 카드를 작성해 줘."}, {"num": "09", "ko": "플로팅 필", "en": "Floating Pill", "tag": "새 소식 토스트", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-100 rounded-lg p-2 flex flex-col justify-start items-center\">\n                        <div class=\"bg-blue-600 text-white text-[7px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 anim-pill-float cursor-pointer\">\n                            <i data-lucide=\"arrow-up\" class=\"w-3 h-3\"></i>\n                            <span>새 글 3개 ↑</span>\n                        </div>\n                    </div>\n                    ", "summary": "SNS나 트위터 피드 최상단에 둥둥 떠서 클릭하면 즉시 최신 글로 스크롤해주는 알약 버튼.", "ux_rule": "화면을 가리지 않게 상단 중앙에 작게 띄우고, 누르면 scroll-to-top과 동시에 사라짐.", "css_code": "@keyframes pillFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(50,103,255,0.4); } }\n.anim-pill-float { animation: pillFloat 2s ease-in-out infinite; }", "ai_prompt": "새 피드가 들어왔을 때 상단 중앙에 나타나 누르면 부드럽게 최상단으로 스크롤 이동시켜주는 Floating Pill 버튼을 만들어 줘."}]}, {"id": "gestures", "tab_name": "👆 터치 제스처 9가지", "tab_badge": "인터랙션 물리", "big_title": "터치 인터랙션 제스처 9가지", "sub_title": "무심코 하는 손짓에도 <span class='text-blue-600'>다 이름이 있어요</span>", "desc": "손가락 끝으로 앱을 직관적으로 지배하는 모바일 터치 인터랙션 9대 제스처.", "items": [{"num": "01", "ko": "탭 & 더블 탭", "en": "Tap / Double Tap", "tag": "기본 클릭", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex items-center justify-center gap-3\">\n                        <div class=\"w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-[8px] font-bold anim-tap-click\">1x</div>\n                        <div class=\"w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 anim-doubletap-heart\">\n                            <i data-lucide=\"heart\" class=\"w-5 h-5 fill-rose-500\"></i>\n                        </div>\n                    </div>\n                    ", "summary": "가장 기본이 되는 터치. 1회 탭은 버튼 선택, 2회 빠른 더블 탭은 인스타그램 하트 좋아요나 사진 확대.", "ux_rule": "더블 탭 판정 간격은 250~300ms 이내로 두어야 두 번의 단일 탭과 오작동하지 않음.", "css_code": "@keyframes doubleTapHeart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.4) rotate(-5deg); } }\n.anim-doubletap-heart { animation: doubleTapHeart 1.8s infinite; }", "ai_prompt": "이미지를 더블 탭했을 때 중앙에 붉은색 하트가 팝업되며 좋아요 상태가 토글되는 터치 제스처를 작성해 줘."}, {"num": "02", "ko": "롱 프레스", "en": "Long Press", "tag": "1초 꾹 누르기", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex flex-col items-center justify-center gap-1 relative overflow-hidden\">\n                        <div class=\"w-9 h-9 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md anim-longpress-scale relative\">\n                            <i data-lucide=\"folder\" class=\"w-5 h-5\"></i>\n                            <div class=\"absolute inset-0 rounded-2xl border-2 border-white anim-ping-beacon\"></div>\n                        </div>\n                        <div class=\"px-2 py-0.5 bg-slate-900 text-white rounded text-[6px] font-bold shadow-md anim-menu-pop\">복사 · 공유 · 삭제</div>\n                    </div>\n                    ", "summary": "손가락을 0.5~1초 이상 떼지 않고 꾹 눌러 숨겨진 콘텍스트 메뉴나 편집 모드를 호출하는 동작.", "ux_rule": "롱프레스가 발동되는 순간 기기 햅틱 진동 피드백을 주어 인지성을 부여.", "css_code": "@keyframes menuPop { 0%, 40% { opacity: 0; transform: translateY(4px); } 50%, 90% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; } }\n.anim-menu-pop { animation: menuPop 3s infinite; }", "ai_prompt": "카드를 1초 이상 길게 눌렀을 때 미세 진동과 함께 '공유, 복사, 삭제' 퀵 메뉴 팝업이 뜨는 Long Press 이벤트를 구현해 줘."}, {"num": "03", "ko": "핀치 투 줌", "en": "Pinch to Zoom", "tag": "두 손가락 확대", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-900 rounded-lg p-2 flex items-center justify-center relative overflow-hidden\">\n                        <div class=\"w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-[7px] font-bold shadow-lg anim-pinch-zoom\">\n                            <i data-lucide=\"maximize-2\" class=\"w-5 h-5\"></i>\n                        </div>\n                    </div>\n                    ", "summary": "두 손가락을 모으거나 벌려서 지도나 고해상도 사진을 원하는 크기로 자유롭게 확대·축소.", "ux_rule": "최대 확대 배율에 도달하면 고무줄처럼 튕기는 탄성 바운스를 주어 경계를 알림.", "css_code": "@keyframes pinchZoom { 0%, 100% { transform: scale(0.8); } 50% { transform: scale(1.35); } }\n.anim-pinch-zoom { animation: pinchZoom 2.8s ease-in-out infinite; }", "ai_prompt": "모바일 웹 뷰에서 두 손가락 터치 거리를 측정해 이미지를 부드럽게 확대/축소하는 Pinch to Zoom을 제작해 줘."}, {"num": "04", "ko": "팬 & 드래그", "en": "Pan & Drag", "tag": "위치 이동", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-100 rounded-lg p-2 relative flex flex-col justify-center\">\n                        <div class=\"w-full h-7 bg-white border border-blue-500 rounded-lg p-1.5 shadow-md flex items-center gap-1.5 anim-drag-move\">\n                            <i data-lucide=\"grip-vertical\" class=\"w-3.5 h-3.5 text-blue-500\"></i>\n                            <span class=\"text-[7px] font-bold text-slate-800\">1순위로 순서 이동</span>\n                        </div>\n                    </div>\n                    ", "summary": "화면 위의 카드나 리스트 아이템을 누른 채로 원하는 위치나 순서로 끌어다 놓는 드래그 앤 드롭.", "ux_rule": "잡고 있는 동안 카드를 살짝 띄우고 불투명도를 주어 이동 중임을 명시.", "css_code": "@keyframes dragMove {\n  0%, 100% { transform: translateY(0); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }\n  50% { transform: translateY(-8px) scale(1.04); box-shadow: 0 12px 20px rgba(50,103,255,0.25); }\n}\n.anim-drag-move { animation: dragMove 2.6s ease-in-out infinite; }", "ai_prompt": "할 일 목록(To-do)의 순서를 손가락으로 드래그하여 위아래로 재배치하는 Drag & Drop 리스트를 코딩해 줘."}, {"num": "05", "ko": "스와이프 액션", "en": "Swipe to Action", "tag": "좌우 밀어서 삭제", "visual_html": "\n                    <div class=\"w-full h-full bg-rose-500 rounded-lg p-1 flex items-center justify-end pr-2 overflow-hidden relative shadow-inner\">\n                        <i data-lucide=\"trash-2\" class=\"w-4 h-4 text-white\"></i>\n                        <div class=\"absolute inset-y-0 left-0 w-full bg-white border border-slate-200 rounded-l p-1.5 flex items-center text-[7px] font-bold text-slate-800 shadow-md anim-swipe-left\">\n                            <span>← 왼쪽으로 스와이프</span>\n                        </div>\n                    </div>\n                    ", "summary": "아이폰 메일이나 카카오톡처럼 목록을 좌측으로 쓱 밀었을 때 숨겨진 빨간색 '삭제' 버튼이 드러나는 제스처.", "ux_rule": "좌측으로 50% 이상 밀면 손을 떼도 자동으로 끝까지 날아가며 삭제되는 스냅 완료 지원.", "css_code": "@keyframes swipeLeft {\n  0%, 20% { transform: translateX(0); }\n  50%, 75% { transform: translateX(-40px); }\n  90%, 100% { transform: translateX(0); }\n}\n.anim-swipe-left { animation: swipeLeft 3s cubic-bezier(0.2, 0, 0, 1) infinite; }", "ai_prompt": "목록 행을 왼쪽으로 밀면 빨간 쓰레기통 배경이 드러나며 70% 이상 스와이프 시 항목이 제거되는 Swipe to Action 컴포넌트를 설계해 줘."}, {"num": "06", "ko": "당겨서 새로고침", "en": "Pull to Refresh", "tag": "슬롯머신 레버", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-50 rounded-lg p-2 flex flex-col items-center justify-start gap-1 overflow-hidden relative\">\n                        <div class=\"w-6 h-6 rounded-full bg-white shadow-md border border-slate-200 flex items-center justify-center anim-pull-refresh\">\n                            <i data-lucide=\"rotate-cw\" class=\"w-3.5 h-3.5 text-blue-600 animate-spin\"></i>\n                        </div>\n                        <div class=\"w-full h-10 bg-white rounded-lg border border-slate-200 shadow-2xs anim-pull-content\"></div>\n                    </div>\n                    ", "summary": "화면 최상단을 아래로 주욱 당겨 릴리즈하면 회전 스피너가 돌며 최신 피드를 갱신하는 패턴.", "ux_rule": "당기는 거리에 비례해 아이콘이 회전하고, 임계점 도달 시 손을 떼라는 화살표 전환 필요.", "css_code": "@keyframes pullRefresh {\n  0%, 20% { transform: translateY(-12px); opacity: 0; }\n  45%, 75% { transform: translateY(8px); opacity: 1; }\n  90%, 100% { transform: translateY(-12px); opacity: 0; }\n}\n@keyframes pullContent {\n  0%, 20% { transform: translateY(0); }\n  45%, 75% { transform: translateY(12px); }\n  90%, 100% { transform: translateY(0); }\n}\n.anim-pull-refresh { animation: pullRefresh 3s ease-in-out infinite; }\n.anim-pull-content { animation: pullContent 3s ease-in-out infinite; }", "ai_prompt": "모바일 웹 피드 상단을 아래로 당겼을 때 탄성 저항감과 함께 회전 인디케이터가 차오르고 데이터를 fetch하는 Pull to Refresh를 작성해 줘."}, {"num": "07", "ko": "플릭 제스처", "en": "Flick Gesture", "tag": "손가락 튕기기", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-100 rounded-lg p-2 flex flex-col justify-center items-center gap-1\">\n                        <div class=\"anim-flick-chevrons text-blue-600\">\n                            <i data-lucide=\"chevrons-up\" class=\"w-6 h-6\"></i>\n                        </div>\n                        <span class=\"text-[7px] font-bold text-slate-700\">빠른 관성 스크롤</span>\n                    </div>\n                    ", "summary": "손가락으로 화면을 빠르게 튕기듯 밀어서 긴 목록을 한 번에 수십 페이지씩 관성 스크롤시키는 동작.", "ux_rule": "손가락을 뗄 때의 순간 속도를 계산하여 물리적 마찰력으로 감속.", "css_code": "@keyframes flickChevrons {\n  0% { transform: translateY(8px); opacity: 0; }\n  50% { transform: translateY(-4px); opacity: 1; }\n  100% { transform: translateY(-16px); opacity: 0; }\n}\n.anim-flick-chevrons { animation: flickChevrons 1.5s cubic-bezier(0.1, 1, 0.2, 1) infinite; }", "ai_prompt": "터치 해제 시점의 속도에 비례하여 자연스러운 관성 감속 운동을 제공하는 모바일 스크롤 컨테이너를 코딩해 줘."}, {"num": "08", "ko": "두 손가락 회전", "en": "Two-Finger Rotate", "tag": "각도 회전", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-900 rounded-lg p-2 flex items-center justify-center\">\n                        <div class=\"w-11 h-11 border-2 border-dashed border-amber-400 rounded-full flex items-center justify-center text-amber-400 anim-rotate-compass\">\n                            <i data-lucide=\"compass\" class=\"w-6 h-6\"></i>\n                        </div>\n                    </div>\n                    ", "summary": "지도 앱이나 3D 뷰어에서 두 손가락을 컴퍼스처럼 비틀어 나침반 방향이나 오브젝트 각도를 회전.", "ux_rule": "90도나 정북(0도) 방향에 도달했을 때 미세한 자석 스냅을 주어 수평 맞추기를 지원.", "css_code": "@keyframes rotateCompass {\n  0% { transform: rotate(0deg); }\n  50% { transform: rotate(180deg); }\n  100% { transform: rotate(360deg); }\n}\n.anim-rotate-compass { animation: rotateCompass 5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }", "ai_prompt": "지도 뷰포트에서 두 손가락 터치 벡터 각도를 계산해 지도를 360도 자유 회전시키는 터치 회전 인터랙션을 작성해 줘."}, {"num": "09", "ko": "에지 스와이프", "en": "Edge Swipe", "tag": "가장자리 뒤로가기", "visual_html": "\n                    <div class=\"w-full h-full bg-slate-300 rounded-lg overflow-hidden flex relative shadow-inner\">\n                        <div class=\"w-2.5 bg-blue-600 h-full\"></div>\n                        <div class=\"flex-1 bg-white p-2 shadow-xl flex items-center gap-1.5 text-[7px] font-bold text-slate-800 anim-edge-peel\">\n                            <i data-lucide=\"chevron-left\" class=\"w-3.5 h-3.5 text-blue-600\"></i>\n                            <span>이전 화면으로</span>\n                        </div>\n                    </div>\n                    ", "summary": "화면 좌측 가장자리에서 안쪽으로 밀었을 때 직전 페이지가 스무스하게 드러나며 뒤로 가는 제스처.", "ux_rule": "아이폰의 기본 뒤로가기 제스처와 동일한 물리감을 제공하여 앱의 완성도를 비약적으로 상승시킴.", "css_code": "@keyframes edgePeel {\n  0%, 20% { transform: translateX(0); }\n  55%, 75% { transform: translateX(45px); }\n  90%, 100% { transform: translateX(0); }\n}\n.anim-edge-peel { animation: edgePeel 3s cubic-bezier(0.2, 0, 0, 1) infinite; }", "ai_prompt": "화면 왼쪽 20px 안쪽 가장자리에서 오른쪽으로 스와이프 시 현재 화면이 밀려나며 이전 페이지로 복귀하는 Edge Swipe를 구현해 줘."}]}];
+    let currentBoardIndex = 0;
+    let selectedItemIndex = 0;
+    let isMotionPlaying = true;
+
+    function initTabs() {
+      const container = document.getElementById('tab-buttons');
+      container.innerHTML = '';
+
+      BOARDS_DATA.forEach((b, idx) => {
+        const btn = document.createElement('button');
+        btn.id = 'tab-btn-' + idx;
+        btn.className = `tab-item px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold whitespace-nowrap transition flex items-center gap-2 ${idx === 0 ? 'active' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'}`;
+        btn.innerHTML = `<span>${b.tab_name}</span>`;
+        btn.onclick = () => selectTab(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectTab(idx) {
+      currentBoardIndex = idx;
+      selectedItemIndex = 0;
+
+      // Update Tab Buttons
+      BOARDS_DATA.forEach((_, i) => {
+        const btn = document.getElementById('tab-btn-' + i);
+        if (btn) {
+          if (i === idx) {
+            btn.className = 'tab-item px-4 py-2 rounded-xl border text-xs font-bold whitespace-nowrap transition flex items-center gap-2 active';
+          } else {
+            btn.className = 'tab-item px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold whitespace-nowrap transition flex items-center gap-2 bg-slate-50 text-slate-700 hover:bg-slate-100';
+          }
+        }
+      });
+
+      renderBoard();
+      lucide.createIcons();
+    }
+
+    function prevTab() {
+      const nextIdx = (currentBoardIndex - 1 + BOARDS_DATA.length) % BOARDS_DATA.length;
+      selectTab(nextIdx);
+    }
+
+    function nextTab() {
+      const nextIdx = (currentBoardIndex + 1) % BOARDS_DATA.length;
+      selectTab(nextIdx);
+    }
+
+    function renderBoard() {
+      const board = BOARDS_DATA[currentBoardIndex];
+
+      // Update Header Text (Exact Requested Format)
+      document.getElementById('board-badge').innerText = board.tab_badge;
+      document.getElementById('board-big-title').innerText = board.big_title;
+      document.getElementById('board-sub-title').innerHTML = board.sub_title;
+      document.getElementById('board-desc').innerText = board.desc;
+
+      // Render 9 Cards
+      const grid = document.getElementById('board-grid');
+      grid.innerHTML = '';
+
+      board.items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        const isSelected = idx === selectedItemIndex;
+        card.className = `board-card p-4 flex flex-col justify-between ${isSelected ? 'active-selected' : ''}`;
+        card.onclick = () => selectItem(idx);
+
+        card.innerHTML = `
+          <!-- Visual Viewport Area with Live CSS Motion -->
+          <div class="h-32 bg-slate-50/80 rounded-xl flex items-center justify-center p-3 relative overflow-hidden border border-slate-100 mb-3 select-none">
+            ${item.visual_html}
+          </div>
+
+          <!-- Bottom Text Area -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="text-blue-600 font-bold text-sm">${item.num}</span>
+                <span class="font-bold text-slate-900 text-sm tracking-tight">${item.ko}</span>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">${item.tag}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 font-medium tracking-tight">
+              ${item.en}
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      updateDetailDrawer();
+      lucide.createIcons();
+    }
+
+    function selectItem(idx) {
+      selectedItemIndex = idx;
+      const cards = document.querySelectorAll('.board-card');
+      cards.forEach((c, i) => {
+        if (i === idx) c.classList.add('active-selected');
+        else c.classList.remove('active-selected');
+      });
+      updateDetailDrawer();
+    }
+
+    function updateDetailDrawer() {
+      const board = BOARDS_DATA[currentBoardIndex];
+      const item = board.items[selectedItemIndex];
+      if (!item) return;
+
+      document.getElementById('detail-num').innerText = item.num;
+      document.getElementById('detail-title').innerText = `${item.ko} (${item.en})`;
+      document.getElementById('detail-tag').innerText = item.tag;
+      document.getElementById('detail-summary').innerText = item.summary;
+      document.getElementById('detail-ux-rule').innerText = item.ux_rule;
+      document.getElementById('detail-css').innerText = item.css_code;
+      document.getElementById('detail-prompt').value = item.ai_prompt;
+    }
+
+    function copyDetailPrompt() {
+      const text = document.getElementById('detail-prompt').value;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('바이브 코딩 지시 프롬프트가 클립보드에 복사되었습니다! Cursor나 Claude에 바로 붙여넣으세요.');
+      });
+    }
+
+    function copyCssCode() {
+      const text = document.getElementById('detail-css').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('CSS 코드가 복사되었습니다!');
+      });
+    }
+
+    function toggleMotion() {
+      isMotionPlaying = !isMotionPlaying;
+      const body = document.body;
+      const icon = document.getElementById('motion-icon');
+      const text = document.getElementById('motion-btn-text');
+
+      if (isMotionPlaying) {
+        body.classList.remove('motion-paused');
+        text.innerText = '모션 일시 정지';
+        icon.setAttribute('data-lucide', 'pause');
+      } else {
+        body.classList.add('motion-paused');
+        text.innerText = '모션 다시 재생';
+        icon.setAttribute('data-lucide', 'play');
+      }
+      lucide.createIcons();
+    }
+
+    // Keyboard Shortcuts (1~8 for tabs, arrows for prev/next, Space for pause/play)
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const num = parseInt(e.key);
+      if (num >= 1 && num <= BOARDS_DATA.length) {
+        selectTab(num - 1);
+      } else if (e.key === 'ArrowLeft') {
+        prevTab();
+      } else if (e.key === 'ArrowRight') {
+        nextTab();
+      } else if (e.key === ' ' || e.code === 'Space') {
+        e.preventDefault();
+        toggleMotion();
+      }
+    });
+
+    // Init
+    initTabs();
+    selectTab(0);
+  </script>
+</body>
+</html>

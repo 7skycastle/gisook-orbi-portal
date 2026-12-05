@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "1a6256f7-3d52-408d-a1aa-4ec61ce1fe5c",
+  "revision": 1,
+  "name": "파고다어학원 강남점",
+  "updatedAt": "2026-10-20T10:25:21.914876Z",
+  "academy": {
+    "name": "파고다어학원 강남점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "500만 수강생의 선택 파고다어학원, 토익｜토플｜토스｜오픽｜텝스｜HSKㅣ기초영어｜GRE｜IELTS｜중국어ㅣ일본어",
+    "phone": "02-2051-4000",
+    "url": "https://www.pagoda21.com/pagoda21",
+    "address": "서울 서초구 서초동 1306-6 파고다타워 5층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "6692ddac-c095-41e8-b874-9a05cb96b7f0",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "97ade6d9-4bbb-4c4f-9cff-829df087fdb3",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "파고다어학원 강남점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-2051-4000",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "490e00df-dc0b-4e6d-b6bb-c7125a42b63d",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "PAGODA21 홈페이지",
+            "body": "500만 수강생의 선택 파고다어학원, 토익｜토플｜토스｜오픽｜텝스｜HSKㅣ기초영어｜GRE｜IELTS｜중국어ㅣ일본어",
+            "button": "입학 상담 신청",
+            "link": "02-2051-4000",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "16e0888b-166f-4b8b-ab68-834fca838b76",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "파고다어학원 강남점 교육 철학 및 시스템",
+            "body": "CHAILANGPROMOT10",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5e5a02cc-9bbd-49c6-b8ff-cf4c1755d149",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "bc105a05-64ba-4b28-a63b-f10d87d7bdb0",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7910cce4-e1a3-4f8e-9b7b-5f7625f600b5",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7c6fcf74-67b2-4075-9c4c-671d62b5487d",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-2051-4000\n위치: 서울 서초구 서초동 1306-6 파고다타워 5층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-2051-4000",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1ede0ac9-24ec-4cfa-91e9-d0426a331209",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 파고다어학원 강남점. All rights reserved.",
+            "body": "주소: 서울 서초구 서초동 1306-6 파고다타워 5층 | 대표번호: 02-2051-4000",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

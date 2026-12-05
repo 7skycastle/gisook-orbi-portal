@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "19ab1ef9-24e0-4e91-b8c3-7ac711d4fa75",
+  "revision": 1,
+  "name": "대치명인학원 센텀캠퍼스",
+  "updatedAt": "2026-10-20T10:25:20.428179Z",
+  "academy": {
+    "name": "대치명인학원 센텀캠퍼스",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "대치명인학원 센텀캠퍼스 공식 홈페이지입니다.",
+    "phone": "051-947-1004",
+    "url": "https://blog.naver.com/myunginbusan",
+    "address": "부산 해운대구 우동 1503 센텀브라이빌딩 3층 302~303호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "1b545ff2-46a3-4de3-8563-c38b7fceebfb",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "e70d87f7-5806-4365-a0e0-18c5030268fe",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "대치명인학원 센텀캠퍼스",
+            "body": "",
+            "button": "상담 문의",
+            "link": "051-947-1004",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "eeb72a91-6053-493c-827f-85844770fb1f",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "대치명인학원 센텀캠퍼스 : 네이버 블로그",
+            "body": "대치명인학원 센텀캠퍼스에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "051-947-1004",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "71e74218-b5f5-4c32-83e7-573ce8b8f9d7",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "대치명인학원 센텀캠퍼스 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9a5540d3-fb89-4340-b48d-5ed60cb52ebc",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3109e842-0958-4f49-afb3-a533a573fdaf",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f511abf5-13fd-44de-893f-8510ad0fed7e",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2a593513-4fea-4917-b6c2-41fd47ea4d96",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 051-947-1004\n위치: 부산 해운대구 우동 1503 센텀브라이빌딩 3층 302~303호",
+            "button": "전화 상담 연결",
+            "link": "tel:051-947-1004",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f3e76774-99c0-4f6d-8340-4332ba750993",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 대치명인학원 센텀캠퍼스. All rights reserved.",
+            "body": "주소: 부산 해운대구 우동 1503 센텀브라이빌딩 3층 302~303호 | 대표번호: 051-947-1004",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

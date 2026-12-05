@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "1fd30f67-f7b8-4e5b-9845-98b94ed4b0a4",
+  "revision": 1,
+  "name": "알티스수리논술전문학원",
+  "updatedAt": "2026-10-20T09:52:18.545720Z",
+  "academy": {
+    "name": "알티스수리논술전문학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "알티스수리논술전문학원 공식 홈페이지입니다.",
+    "phone": "031-712-1224",
+    "url": "https://blog.naver.com/altisbd",
+    "address": "경기 성남시 분당구 정자동 17-1 젤존타워1 9층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "05ef9896-c1da-4a20-9e35-eb2c0f8f5177",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "51c2ebc5-8df0-455e-8c1e-b0998e14539c",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "알티스수리논술전문학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-712-1224",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "74fb2299-c9a9-4676-a024-6016e52dadb0",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "알티스 수능&수리논술 전문학원 : 네이버 블로그",
+            "body": "알티스수리논술전문학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "031-712-1224",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dff77c25-c1e3-4c09-8ddc-bae427e203cb",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "알티스수리논술전문학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e4c708b2-aa99-43b9-819c-e682e05a67b4",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "61580ba6-5251-4657-8eba-d615a69b38e8",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6ea12678-05b5-4e39-b7af-e593e21efb76",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b570c11d-4d6f-4a4f-be74-2916eb77de77",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-712-1224\n위치: 경기 성남시 분당구 정자동 17-1 젤존타워1 9층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-712-1224",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2d5c6051-a3c2-4019-a7c8-c39694d656b6",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 알티스수리논술전문학원. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 정자동 17-1 젤존타워1 9층 | 대표번호: 031-712-1224",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

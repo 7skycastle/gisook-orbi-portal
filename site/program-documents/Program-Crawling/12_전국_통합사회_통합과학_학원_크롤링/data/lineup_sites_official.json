@@ -1,0 +1,348 @@
+[
+ {
+  "branch": "강남대성기숙",
+  "target": "강남대성기숙학원",
+  "url": "https://campusk.dshw.co.kr/study/teacher.do",
+  "date": "2026-11-07",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김훈",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박남진",
+    "subject": "물리학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김한울",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "우승석",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "임환",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "정석준",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "최한근",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "양길봉",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이훈섭",
+    "subject": "지구과학"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이예섭",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이형수",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "홍재영",
+    "subject": "사회문화"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이가흠",
+    "subject": "생활과윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "임현철",
+    "subject": "생활과윤리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "정수환",
+    "subject": "윤리와사상"
+   },
+   {
+    "group": "사회탐구",
+    "name": "최여름",
+    "subject": "정치와법"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전성오",
+    "subject": "한국지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박동수",
+    "subject": "세계지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "고진범",
+    "subject": "동아시아사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전병훈",
+    "subject": "한국사·세계사"
+   }
+  ]
+ },
+ {
+  "branch": "코나투스",
+  "target": "코나투스평촌재수종합학원",
+  "url": "http://www.conatus.co.kr/myboard/teacher",
+  "date": "2026-11-07",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김진수",
+    "subject": "지구과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이홍준",
+    "subject": "화학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "강병수",
+    "subject": "생명과학"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김은성",
+    "subject": "물리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이웅재",
+    "subject": "생활과윤리·윤리와사상"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김현중",
+    "subject": "사회문화·정치와법"
+   },
+   {
+    "group": "사회탐구",
+    "name": "전경식",
+    "subject": "한국지리·세계지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김태훈",
+    "subject": "한국사·세계사"
+   }
+  ]
+ },
+ {
+  "branch": "원인학원",
+  "target": "원인학원",
+  "url": "https://www.wonin.kr/",
+  "date": "2026-11-07",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "name": "하동주",
+    "subject": "사회탐구"
+   },
+   {
+    "group": "사회탐구",
+    "name": "권소연",
+    "subject": "사회탐구"
+   },
+   {
+    "group": "사회탐구",
+    "name": "유종현",
+    "subject": "사회탐구"
+   },
+   {
+    "group": "사회탐구",
+    "name": "이혜준",
+    "subject": "사회탐구"
+   }
+  ]
+ },
+ {
+  "branch": "메가세종",
+  "target": "메가세종학원",
+  "url": "https://www.aisejong.net/about-3-3",
+  "date": "2026-11-07",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "김수정",
+    "subject": "생명과학Ⅰ"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박진곤",
+    "subject": "물리1"
+   },
+   {
+    "group": "과학탐구",
+    "name": "서준성",
+    "subject": "지구과학1·화학1"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강은정",
+    "subject": "사회문화"
+   }
+  ]
+ },
+ {
+  "branch": "호연지기학원",
+  "target": "호연지기학원",
+  "region": "의정부시",
+  "url": "http://hoyeonjigi.co.kr/default/1004web/bb/b01.php",
+  "date": "2026-11-07",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "신수철",
+    "subject": "화학·생명과학"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김원경",
+    "subject": "한국지리"
+   },
+   {
+    "group": "사회탐구",
+    "name": "장경화",
+    "subject": "사회문화·생활과윤리·한국사"
+   },
+   {
+    "group": "사회탐구",
+    "name": "심병찬",
+    "subject": "사회문화·생활과윤리·한국사"
+   }
+  ]
+ },
+ {
+  "branch": "이투스네오일산학원 수능관",
+  "target": "이투스네오일산학원 수능관",
+  "region": "고양시 일산동구",
+  "url": "https://n2-neoneo.etoos.com/ipsizone/main.do",
+  "date": "2026-11-07",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "name": "강태홍",
+    "subject": "사회탐구"
+   },
+   {
+    "group": "과학탐구",
+    "name": "박정준",
+    "subject": "과학탐구"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김희국",
+    "subject": "과학탐구"
+   }
+  ]
+ },
+ {
+  "branch": "다원교육 고등 목동관",
+  "target": "다원교육 초중고 목동관",
+  "region": "양천구",
+  "url": "http://dawonedu.com/md_high/teacher/high/sci/",
+  "date": "2026-11-07",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "name": "남정호"
+   },
+   {
+    "group": "과학탐구",
+    "name": "문유"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이재은"
+   },
+   {
+    "group": "과학탐구",
+    "name": "허승우"
+   },
+   {
+    "group": "과학탐구",
+    "name": "김태훈"
+   },
+   {
+    "group": "과학탐구",
+    "name": "손은정"
+   },
+   {
+    "group": "과학탐구",
+    "name": "신법규"
+   },
+   {
+    "group": "과학탐구",
+    "name": "유시훈"
+   },
+   {
+    "group": "과학탐구",
+    "name": "강나연"
+   },
+   {
+    "group": "과학탐구",
+    "name": "허정아"
+   },
+   {
+    "group": "과학탐구",
+    "name": "이규철"
+   },
+   {
+    "group": "사회탐구",
+    "name": "강민"
+   },
+   {
+    "group": "사회탐구",
+    "name": "고소연"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김경민"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김민서"
+   },
+   {
+    "group": "사회탐구",
+    "name": "김영진"
+   },
+   {
+    "group": "사회탐구",
+    "name": "박지은"
+   },
+   {
+    "group": "사회탐구",
+    "name": "여재인"
+   }
+  ]
+ }
+]

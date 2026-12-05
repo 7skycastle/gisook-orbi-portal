@@ -1,0 +1,507 @@
+[
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "developer": "Anysphere",
+    "type": "AI 네이티브 IDE",
+    "env": "VS Code Fork IDE",
+    "swe_bench": "38.2%",
+    "supported_models": "Claude 3.5 Sonnet, GPT-4o, Cursor-small",
+    "autonomous_level": "Level 4 (Agent 모드, 터미널 실행, 버그 자동수정)",
+    "pricing": "무료 / 월 $20 (Pro) / $40 (Business)",
+    "url": "https://cursor.com",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "Composer (다중 파일 동시 수정 및 에이전트 모드)",
+      "@Docs, @Web, @Codebase 전체 인덱싱 심층 검색",
+      "Cursor Tab (초고속 멀티라인 예측 완성)"
+    ],
+    "install_command": "공식 설치 인스톨러 (Windows/Mac/Linux)",
+    "prompt_template": "@Codebase Next.js App Router 구조에서 인증 세션 만료 시 리프레시 토큰을 자동으로 재발급받는 미들웨어와 인터셉터를 구현해줘."
+  },
+  {
+    "id": "claude_code",
+    "name": "Claude Code",
+    "developer": "Anthropic",
+    "type": "자율 터미널 에이전트 CLI",
+    "env": "Terminal / CLI",
+    "swe_bench": "49.0% (Verified)",
+    "supported_models": "Claude 3.5 Sonnet, Claude 3 Opus",
+    "autonomous_level": "Level 5 (완전 자율 터미널 명령, Git 자동 커밋/PR)",
+    "pricing": "Anthropic API 종량제 (Token Pay-as-you-go)",
+    "url": "https://docs.anthropic.com/en/docs/claude-code",
+    "category": "CLI 터미널 에이전트",
+    "features": [
+      "터미널 환경에서 전체 프로젝트 코드베이스 자동 탐색 및 리팩토링",
+      "테스트 실행 후 오류 자동 디버깅 및 패치",
+      "깃허브 브랜치 생성 및 PR 자동 작성"
+    ],
+    "install_command": "npm install -g @anthropic-ai/claude-code",
+    "prompt_template": "프로젝트의 모든 미사용 종속성을 제거하고, TypeScript 빌드 에러를 모두 수정한 뒤 테스트를 통과시켜줘."
+  },
+  {
+    "id": "windsurf",
+    "name": "Windsurf Editor (Cascade)",
+    "developer": "Codeium",
+    "country": "미국",
+    "type": "AI 네이티브 IDE",
+    "env": "VS Code Fork IDE",
+    "swe_bench": "41.5%",
+    "supported_models": "Cascade Base, Claude 3.5 Sonnet, GPT-4o",
+    "autonomous_level": "Level 4 (Flow 패러다임, 파일 수정 및 터미널 동기화)",
+    "pricing": "무료 플랜 / 월 $15 (Pro)",
+    "url": "https://codeium.com/windsurf",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "Cascade Flow (인간의 개발 흐름을 방해하지 않는 인라인 에이전트)",
+      "딥 코드 컨텍스트 인식 및 실시간 터미널 명령 제안",
+      "Supercomplete 멀티 파일 변경 스트리밍"
+    ],
+    "install_command": "공식 Windsurf 웹사이트에서 다운로드",
+    "prompt_template": "현재 프로젝트에 Tailwind CSS 기반의 반응형 다크모드 토글 스위치와 테마 프로바이더를 추가해줘."
+  },
+  {
+    "id": "devin",
+    "name": "Devin",
+    "developer": "Cognition AI",
+    "type": "완전 자율 AI 소프트웨어 엔지니어",
+    "env": "Cloud Sandbox (Browser + Shell + Code Editor)",
+    "swe_bench": "13.86% (SWE-bench Full 최초 돌파)",
+    "supported_models": "Devin Proprietary Engine",
+    "autonomous_level": "Level 5 (단독 엔드투엔드 개발, 문서 학습, 배포)",
+    "pricing": "엔터프라이즈 / ACU 크레딧 기반",
+    "url": "https://cognition.ai",
+    "category": "완전자율 클라우드 엔지니어",
+    "features": [
+      "자체 샌드박스 가상머신에서 패키지 설치부터 디버깅까지 독립 수행",
+      "오픈소스 라이브러리 공식 문서를 웹 브라우저로 직접 읽고 적용",
+      "실제 GitHub 이슈를 할당받아 PR 자동 해결"
+    ],
+    "install_command": "웹 기반 SaaS 대시보드",
+    "prompt_template": "이 레포지토리의 이슈 #42를 분석하고, 버그를 재현하는 유닛 테스트를 작성한 뒤 패치 코드를 PR로 올려줘."
+  },
+  {
+    "id": "v0_vercel",
+    "name": "v0 by Vercel",
+    "developer": "Vercel",
+    "type": "생성형 UI & 풀스택 웹 빌더",
+    "env": "Web Studio / Next.js CLI",
+    "swe_bench": "UI/UX 최적화",
+    "supported_models": "v0 Optimized Models",
+    "autonomous_level": "Level 4 (실시간 프리뷰, React/Shadcn UI 생성)",
+    "pricing": "무료 / 월 $20 (Premium)",
+    "url": "https://v0.dev",
+    "category": "바이브 코딩 & 생성형 UI",
+    "features": [
+      "프롬프트 한 줄로 즉시 동작하는 프로덕션급 React 컴포넌트 렌더링",
+      "Shadcn UI 및 Tailwind CSS 완벽 준수",
+      "npx v0 add 명령어로 로컬 프로젝트 즉시 병합"
+    ],
+    "install_command": "npx v0@latest",
+    "prompt_template": "SaaS 대시보드용 모던한 통계 차트 카드 컴포넌트를 만들어줘. 월별 매출 추이와 증감률 뱃지가 포함되어야 해."
+  },
+  {
+    "id": "bolt_new",
+    "name": "Bolt.new",
+    "developer": "StackBlitz",
+    "type": "브라우저 기반 풀스택 AI 앱 빌더",
+    "env": "Web Browser (WebContainers)",
+    "swe_bench": "풀스택 프로토타이핑",
+    "supported_models": "Claude 3.5 Sonnet",
+    "autonomous_level": "Level 5 (브라우저 내 Node.js 서버 실행 및 DB 구축)",
+    "pricing": "무료 / 월 $20 (Pro)",
+    "url": "https://bolt.new",
+    "category": "바이브 코딩 & 생성형 UI",
+    "features": [
+      "WebContainers 기술로 브라우저 안에서 실제 Node.js 환경 완벽 구동",
+      "프론트엔드 + 백엔드 + SQLite/Supabase 연동 원스톱 제작",
+      "원클릭 Netlify/Vercel 배포"
+    ],
+    "install_command": "웹 브라우저 접속 (설치 불필요)",
+    "prompt_template": "할 일 관리(Todo) 및 칸반 보드 풀스택 앱을 만들어줘. 드래그 앤 드롭과 로컬 스토리지 저장이 지원되어야 해."
+  },
+  {
+    "id": "lovable_dev",
+    "name": "Lovable.dev (GPT Engineer)",
+    "developer": "Lovable",
+    "type": "자율 소프트웨어 빌더",
+    "env": "Web / GitHub 연동",
+    "swe_bench": "프로덕션 레디 웹앱",
+    "supported_models": "Anthropic Claude & Custom Agent",
+    "autonomous_level": "Level 5 (기획부터 풀스택 배포까지 자동화)",
+    "pricing": "무료 크레딧 / 월 $20~",
+    "url": "https://lovable.dev",
+    "category": "바이브 코딩 & 생성형 UI",
+    "features": [
+      "아이디어 구상 단계부터 프로덕션 수준의 SaaS 웹앱 자율 구축",
+      "Supabase DB 및 Stripe 결제 플로우 자동 연동",
+      "실시간 피드백 루프로 UI 요소 클릭 수정"
+    ],
+    "install_command": "웹 플랫폼",
+    "prompt_template": "사용자가 프롬프트를 입력하면 AI 일러스트를 생성해주는 구독형 SaaS 랜딩페이지와 결제 연동 페이지를 구축해줘."
+  },
+  {
+    "id": "replit_agent",
+    "name": "Replit Agent",
+    "developer": "Replit",
+    "type": "클라우드 네이티브 자율 개발 에이전트",
+    "env": "Replit Cloud IDE",
+    "swe_bench": "엔드투엔드 앱 구축",
+    "supported_models": "Replit Fine-tuned Models",
+    "autonomous_level": "Level 5 (설계, 패키지 설치, DB 마이그레이션, 배포)",
+    "pricing": "Replit Core ($25/월)",
+    "url": "https://replit.com/agent",
+    "category": "완전자율 클라우드 엔지니어",
+    "features": [
+      "자연어 요구사항을 바탕으로 기술 스택 선정 및 아키텍처 자동 수립",
+      "PostgreSQL 데이터베이스 생성 및 스키마 자동 마이그레이션",
+      "클라우드 호스팅 도메인 자동 발급 및 즉시 배포"
+    ],
+    "install_command": "Replit 가입 후 Agent 탭 실행",
+    "prompt_template": "사용자 간에 암호화폐 시세를 실시간으로 확인하고 모의 투자를 진행할 수 있는 웹앱을 만들어줘."
+  },
+  {
+    "id": "github_copilot_workspace",
+    "name": "GitHub Copilot Workspace",
+    "developer": "GitHub / Microsoft",
+    "type": "태스크 중심 AI 개발 환경",
+    "env": "GitHub Cloud Workspace",
+    "swe_bench": "이슈 해결 최적화",
+    "supported_models": "GPT-4o, Claude 3.5 Sonnet",
+    "autonomous_level": "Level 4 (스펙 작성, 계획 수립, 코드 수정, PR)",
+    "pricing": "Copilot Enterprise ($39/월)",
+    "url": "https://github.com/features/copilot",
+    "category": "이슈 해결 & 협업 에이전트",
+    "features": [
+      "GitHub Issue에서 원클릭으로 작업 계획(Plan) 자동 수립",
+      "수정 대상 파일들을 단계별로 검토하고 차이점(Diff) 비교",
+      "코드 리뷰어 관점의 자동 PR 설명 작성"
+    ],
+    "install_command": "GitHub Repository Issue 연동",
+    "prompt_template": "이슈에 명시된 로그인 API 응답 속도 저하 문제를 해결하기 위해 Redis 캐싱 레이어를 적용하는 계획을 세우고 코드를 작성해줘.",
+    "old_url": "https://github.com/features/copilot/workspace"
+  },
+  {
+    "id": "aider",
+    "name": "Aider",
+    "developer": "Paul Gauthier",
+    "type": "터미널 AI 페어 프로그래밍 CLI",
+    "env": "Terminal / Git",
+    "swe_bench": "45.0% (Polyglot Benchmark)",
+    "supported_models": "Claude 3.5 Sonnet, DeepSeek V3/R1, GPT-4o",
+    "autonomous_level": "Level 4 (Git 자동 커밋, 멀티파일 편집)",
+    "pricing": "오픈소스 무료 (개인 API 키 사용)",
+    "url": "https://aider.chat",
+    "category": "CLI 터미널 에이전트",
+    "features": [
+      "Git 레포지토리 그래프 맵 자동 빌드로 코드베이스 정밀 이해",
+      "수정 사항마다 의미 있는 Git 커밋 메시지 자동 생성 및 커밋",
+      "로컬 LLM (Ollama) 및 클라우드 모델 자유자재 전환"
+    ],
+    "install_command": "pip install aider-chat",
+    "prompt_template": "/add src/auth.py src/user.py\n두 파일 간의 세션 검증 로직을 단일 유틸 함수로 추출하고 단위 테스트를 추가해줘."
+  },
+  {
+    "id": "cline",
+    "name": "Cline (구 Claude Dev)",
+    "developer": "Cline Community",
+    "type": "자율 코딩 확장도구 (VS Code Extension)",
+    "env": "VS Code Extension",
+    "swe_bench": "커뮤니티 검증 40%+",
+    "supported_models": "Claude 3.5 Sonnet, OpenRouter, DeepSeek",
+    "autonomous_level": "Level 5 (파일 생성/수정, 터미널 실행, 웹 브라우저 조작)",
+    "pricing": "오픈소스 무료",
+    "url": "https://github.com/cline/cline",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "개발자의 승인 하에 터미널 명령 직접 실행 및 패키지 설치",
+      "브라우저를 직접 띄워 로컬 웹 서버 UI 확인 및 콘솔 에러 캡처",
+      "단계별 컨텍스트 토큰 사용량 실시간 모니터링"
+    ],
+    "install_command": "VS Code 마켓플레이스에서 'Cline' 검색 설치",
+    "prompt_template": "로컬 개발 서버를 실행하고, 로그인 화면에서 콘솔 에러가 발생하는 원인을 찾아 수정해줘."
+  },
+  {
+    "id": "roo_code",
+    "name": "Roo Code (Roo Clinic)",
+    "developer": "Roo Vet",
+    "type": "멀티 모드 자율 코딩 확장도구",
+    "env": "VS Code Extension",
+    "swe_bench": "42.0%+",
+    "supported_models": "Claude 3.5 Sonnet, Gemini 1.5 Pro, DeepSeek",
+    "autonomous_level": "Level 5 (Code, Architect, Ask 등 역할 모드 전환)",
+    "pricing": "오픈소스 무료",
+    "url": "https://github.com/RooVetGit/Roo-Code",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "역할별 커스텀 모드 (코딩, 아키텍처 설계, 질의응답) 분리",
+      "동적 컨텍스트 윈도우 관리 및 세션 복원",
+      "터미널 실행 및 diff 적용의 엄격한 보안 승인 가드레일"
+    ],
+    "install_command": "VS Code 마켓플레이스에서 'Roo Code' 설치",
+    "prompt_template": "[Architect 모드] 우리 프로젝트의 마이크로서비스 아키텍처 전환 로드맵을 작성하고 필요한 모듈 구조를 제안해줘."
+  },
+  {
+    "id": "goose",
+    "name": "Goose by Block",
+    "developer": "Block (Square)",
+    "type": "오픈소스 자율 AI 에이전트 CLI",
+    "env": "CLI / Desktop App",
+    "swe_bench": "엔지니어링 자동화",
+    "supported_models": "Claude, GPT-4o, Databricks, Ollama",
+    "autonomous_level": "Level 5 (MCP - Model Context Protocol 완벽 지원)",
+    "pricing": "완전 무료 오픈소스 (Apache 2.0)",
+    "url": "https://block.github.io/goose",
+    "category": "CLI 터미널 에이전트",
+    "features": [
+      "Anthropic의 MCP(모델 컨텍스트 프로토콜) 표준 기본 탑재",
+      "외부 툴 및 API를 자유롭게 확장하여 로컬 머신 제어",
+      "기업 환경에 최적화된 오픈소스 거버넌스"
+    ],
+    "install_command": "curl -fsSL https://github.com/block/goose/releases/download/stable/download_cli.sh | bash",
+    "prompt_template": "goose run --instruction '모든 Dockerfile의 베이스 이미지를 최신 보안 패치 버전으로 업데이트하고 빌드 검증해줘'"
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "developer": "OpenCode Project",
+    "type": "터미널 기반 바이브 코딩 엔진",
+    "env": "Terminal / Shell",
+    "swe_bench": "37.5%",
+    "supported_models": "OpenAI, Anthropic, DeepSeek, Local Ollama",
+    "autonomous_level": "Level 4 (대화형 코드베이스 탐색)",
+    "pricing": "오픈소스 무료",
+    "url": "https://github.com/opencode",
+    "category": "CLI 터미널 에이전트",
+    "features": [
+      "가볍고 빠른 터미널 TUI 인터페이스",
+      "키보드 단축키 중심의 초고속 코드 생성 및 리팩토링",
+      "오프라인 로컬 LLM 완벽 지원"
+    ],
+    "install_command": "cargo install opencode",
+    "prompt_template": "현재 디렉터리의 Rust 프로젝트에서 메모리 누수 가능성이 있는 코드를 프로파일링하고 안전한 코드로 개선해줘."
+  },
+  {
+    "id": "antigravity",
+    "name": "Google Antigravity (AGY)",
+    "developer": "Google DeepMind",
+    "type": "차세대 엔터프라이즈 멀티 에이전트 오케스트레이터",
+    "env": "Antigravity IDE / CLI",
+    "swe_bench": "글로벌 탑티어",
+    "supported_models": "Gemini 2.5 / 3.0 Pro, Gemini Flash",
+    "autonomous_level": "Level 5+ (스웜 멀티에이전트 협업, 백그라운드 태스크)",
+    "pricing": "Google Cloud / Workspace 연동",
+    "url": "https://antigravity.google",
+    "category": "멀티에이전트 오케스트레이터",
+    "features": [
+      "네이티브 스웜(Swarm) 멀티 에이전트 병렬 협업 시스템",
+      "메시지 보드 기반 코디네이터-워커 작업 분할",
+      "브라우저, 이미지생성기, 리서처 전용 서브에이전트 내장"
+    ],
+    "install_command": "Antigravity IDE 통합 런타임",
+    "prompt_template": "/swarm add n=3 tasks=['프론트엔드 모션 구현', '백엔드 API 작성', '단위 테스트 작성'] brief='통합 벤치마크 시스템을 구축하라'",
+    "old_url": "https://deepmind.google/technologies/antigravity"
+  },
+  {
+    "id": "tabnine",
+    "name": "Tabnine Enterprise",
+    "developer": "Tabnine",
+    "type": "보안 특화 온프레미스 AI 코딩 어시스턴트",
+    "env": "IDE Extension (VS Code, IntelliJ)",
+    "swe_bench": "엔터프라이즈 보안 최적화",
+    "supported_models": "Tabnine Protected Models",
+    "autonomous_level": "Level 3 (프라이빗 코드베이스 학습)",
+    "pricing": "월  ~ ",
+    "url": "https://www.tabnine.com",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "절대 코드 유출 없는 에어갭(Air-gapped) 환경 지원",
+      "기업 전용 레포지토리 로컬 파인튜닝",
+      "엄격한 오픈소스 라이선스 검증"
+    ],
+    "install_command": "IDE 마켓플레이스 검색 설치",
+    "prompt_template": "사내 규정에 따라 개인정보(PII) 마스킹 유틸리티 클래스를 작성해줘."
+  },
+  {
+    "id": "continue_dev",
+    "name": "Continue.dev",
+    "developer": "Continue Community",
+    "type": "오픈소스 AI 코드 어시스턴트",
+    "env": "VS Code / JetBrains",
+    "swe_bench": "36.8%",
+    "supported_models": "Ollama, LM Studio, Claude, GPT-4o",
+    "autonomous_level": "Level 4 (커스텀 슬래시 커맨드, 문서 컨텍스트)",
+    "pricing": "완전 무료 오픈소스",
+    "url": "https://continue.dev",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "100% 로컬 모델 연동으로 오프라인 코딩 가능",
+      "@docs로 사내 기술문서 즉시 참조",
+      "자체 커스텀 슬래시 커맨드 스크립팅"
+    ],
+    "install_command": "VS Code Extension 설치",
+    "prompt_template": "/test src/services/order.ts의 모든 엣지 케이스를 커버하는 Jest 테스트 코드를 작성해줘."
+  },
+  {
+    "id": "supermaven",
+    "name": "Supermaven (Babble)",
+    "developer": "Supermaven (Jacob Jackson)",
+    "type": "초저지연 100만 토큰 인라인 자동완성",
+    "env": "VS Code, Neovim, JetBrains",
+    "swe_bench": "인라인 코드 완성 업계 1위",
+    "supported_models": "Babble 1M Context Engine",
+    "autonomous_level": "Level 3 (100만 토큰 전체 레포 인라인 이해)",
+    "pricing": "무료 / 월  (Pro)",
+    "url": "https://supermaven.com",
+    "category": "초고속 인라인 자동완성",
+    "features": [
+      "1,000,000 토큰 초대형 컨텍스트 윈도우",
+      "레이턴시 20ms 미만의 압도적 타이핑 반응 속도",
+      "코드베이스 전역 변수 및 함수 시그니처 즉시 반영"
+    ],
+    "install_command": "IDE Extension 설치 후 로그인",
+    "prompt_template": "// 함수 시그니처 작성 시 100만 토큰 컨텍스트 기반으로 바디 자동 스트리밍 완성"
+  },
+  {
+    "id": "amazon_q_developer",
+    "name": "Amazon Q Developer",
+    "developer": "Amazon Web Services (AWS)",
+    "type": "클라우드 인프라 특화 개발 에이전트",
+    "env": "VS Code / AWS Console / CLI",
+    "swe_bench": "AWS 아키텍처 최적화",
+    "supported_models": "Amazon Bedrock Models",
+    "autonomous_level": "Level 4 (Java 마이그레이션, 보안 취약점 패치)",
+    "pricing": "무료 티어 / 월  (Pro)",
+    "url": "https://aws.amazon.com/q/developer",
+    "category": "클라우드 & 인프라 에이전트",
+    "features": [
+      "Java 8/11 코드를 Java 17/21로 전 자동 마이그레이션",
+      "AWS CDK 및 CloudFormation 템플릿 즉시 합성",
+      "실시간 보안 취약점 원클릭 자동 픽스"
+    ],
+    "install_command": "AWS Toolkit 확장도구 설치",
+    "prompt_template": "이 Lambda 함수의 콜드 스타트를 줄이기 위해 코드를 최적화하고 CDK 인프라 코드를 생성해줘."
+  },
+  {
+    "id": "cody_sourcegraph",
+    "name": "Cody by Sourcegraph",
+    "developer": "Sourcegraph",
+    "type": "엔터프라이즈 코드 그래프 AI",
+    "env": "VS Code / JetBrains / Web",
+    "swe_bench": "35.4%",
+    "supported_models": "Claude 3.5 Sonnet, GPT-4o, Mixtral",
+    "autonomous_level": "Level 4 (대규모 모노레포 코드 검색)",
+    "pricing": "무료 / 월  (Pro) /  (Enterprise)",
+    "url": "https://sourcegraph.com/cody",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "Sourcegraph Code Graph를 통한 수십만 줄 모노레포 완벽 색인",
+      "멀티 레포지토리 컨텍스트 질의응답",
+      "엔터프라이즈 코드 표준 정책 준수 가이드"
+    ],
+    "install_command": "VS Code 마켓플레이스 설치",
+    "prompt_template": "우리 회사의 결제 모듈이 다른 마이크로서비스에서 어떻게 호출되고 있는지 의존성 흐름을 설명해줘."
+  },
+  {
+    "id": "zed_ai",
+    "name": "Zed AI",
+    "developer": "Zed Industries",
+    "type": "Rust 기반 초고속 네이티브 에디터 AI",
+    "env": "Zed Editor (macOS, Linux)",
+    "swe_bench": "초고속 네이티브 코딩",
+    "supported_models": "Anthropic, OpenAI, Ollama",
+    "autonomous_level": "Level 4 (인라인 어시스턴트 패널)",
+    "pricing": "오픈소스 무료 (개인 API 키)",
+    "url": "https://zed.dev",
+    "category": "초고속 인라인 자동완성",
+    "features": [
+      "Rust 기반 120fps GPU 가속 네이티브 에디터",
+      "초경량 메모리 사용량과 지연 없는 AI 인터랙션",
+      "실시간 원격 협업 페어 프로그래밍 결합"
+    ],
+    "install_command": "공식 zed.dev 웹사이트 다운로드",
+    "prompt_template": "선택한 C++ 코드의 병목 구간을 SIMD 명령어를 활용하여 최적화해줘."
+  },
+  {
+    "id": "trae_ai",
+    "name": "Trae by ByteDance",
+    "developer": "ByteDance",
+    "type": "적응형 AI 코딩 IDE",
+    "env": "Native IDE",
+    "swe_bench": "39.0%",
+    "supported_models": "Claude 3.5 Sonnet, GPT-4o",
+    "autonomous_level": "Level 4 (빌더 모드 & 대화형 채팅)",
+    "pricing": "현재 완전 무료 공개",
+    "url": "https://www.trae.ai",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "바이트댄스의 차세대 무료 적응형 AI IDE",
+      "Builder Mode를 통한 다중 파일 동시 생성",
+      "웹 뷰어 실시간 동기화 지원"
+    ],
+    "install_command": "trae.ai에서 다운로드",
+    "prompt_template": "React 19와 Tailwind를 사용하여 실시간 주식 포트폴리오 트래커를 한 번에 빌드해줘."
+  },
+  {
+    "id": "sweep_ai",
+    "name": "Sweep AI",
+    "developer": "Sweep",
+    "type": "GitHub 이슈 전담 주니어 개발자 에이전트",
+    "env": "GitHub App",
+    "swe_bench": "GitHub 버그픽스 특화",
+    "supported_models": "Claude 3.5 Sonnet",
+    "autonomous_level": "Level 5 (이슈 생성 시 백그라운드 PR 자동 제출)",
+    "pricing": "무료 티어 / 월  (Team)",
+    "url": "https://github.com/sweepai/sweep",
+    "category": "이슈 해결 & 협업 에이전트",
+    "features": [
+      "깃허브 이슈가 등록되면 5분 이내에 코드 수정 PR 자동 오픈",
+      "CI/CD 실패 로그를 읽고 스스로 추가 커밋 푸시",
+      "유닛 테스트 작성 자동화"
+    ],
+    "install_command": "GitHub Marketplace에서 Sweep 앱 설치",
+    "prompt_template": "Sweep: Fix the broken regex in email validation and add test cases for unicode domains.",
+    "old_url": "https://sweep.dev"
+  },
+  {
+    "id": "melty",
+    "name": "Melty",
+    "developer": "Melty Team",
+    "type": "개발자의 사고방식을 학습하는 AI 에디터",
+    "env": "VS Code Fork",
+    "swe_bench": "작업 흐름 추적",
+    "supported_models": "Claude 3.5 Sonnet",
+    "autonomous_level": "Level 4 (컴파일러 및 터미널 피드백 루프)",
+    "pricing": "오픈소스 / 얼리액세스",
+    "url": "https://github.com/meltylabs/melty",
+    "category": "IDE 통합형 에이전트",
+    "features": [
+      "개발자가 작성한 최근 30분간의 코드 수정 패턴 추적",
+      "오류 발생 시 왜 발생했는지 맥락 추론",
+      "Git 브랜치 작업 자동 요약"
+    ],
+    "install_command": "melty.eco 다운로드",
+    "prompt_template": "내가 방금 수정한 인증 로직과 관련하여 놓친 에러 핸들링 코드가 있는지 확인해줘.",
+    "old_url": "https://melty.eco"
+  },
+  {
+    "id": "codecrafters_agent",
+    "name": "Codecrafters Agent",
+    "developer": "Codecrafters",
+    "type": "소프트웨어 엔지니어링 딥 다이브 튜터",
+    "env": "CLI / Web",
+    "swe_bench": "시스템 프로그래밍 교육",
+    "supported_models": "Claude, GPT-4o",
+    "autonomous_level": "Level 4 (테스트 주도 빌드 피드백)",
+    "pricing": "월  (Pro)",
+    "url": "https://codecrafters.io",
+    "category": "CLI 터미널 에이전트",
+    "features": [
+      "Redis, Git, Docker, SQLite를 밑바닥부터 직접 구현",
+      "실패한 테스트 케이스를 통과하도록 가이드 제공",
+      "저수준 시스템 프로그래밍 튜터링"
+    ],
+    "install_command": "codecrafters cli",
+    "prompt_template": "Redis RESP 프로토콜 파서 구현 중 발생한 버퍼 오버플로우를 안전한 Rust 코드로 고쳐줘."
+  }
+]

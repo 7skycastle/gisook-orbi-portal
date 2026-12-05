@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "8b9686ac-4a14-455a-8702-af0afca852b5",
+  "revision": 1,
+  "name": "포엠학원 센텀러닝센터",
+  "updatedAt": "2026-10-20T10:25:19.685781Z",
+  "academy": {
+    "name": "포엠학원 센텀러닝센터",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "포엠학원 센텀러닝센터 공식 홈페이지입니다.",
+    "phone": "",
+    "url": "https://blog.naver.com/pombusan",
+    "address": "부산 해운대구 우동 1511 센텀다이아몬드 5층 502호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "a6b7a7ed-a904-4360-9b3e-df6e7c512c26",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "8f6faa63-bc4b-4f3b-813c-e35dbc695b2f",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "포엠학원 센텀러닝센터",
+            "body": "",
+            "button": "상담 문의",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "188559a3-4d14-4e8a-907b-c97c6028ff6c",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "포엠학원 부산센텀캠퍼스 : 네이버 블로그",
+            "body": "포엠학원 센텀러닝센터에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ea5570cd-0a15-4eca-b0cb-80ccf6ce71ee",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "포엠학원 센텀러닝센터 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "84edb548-86cc-49eb-8f0c-5173f6d908c2",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "beacd7ef-1e5a-4f1a-a7c0-931cd28920b1",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "76f5b159-5bd3-4e39-84d9-2ed57e74ef59",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fe71c54d-f046-46ba-932c-1099c7af0877",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: \n위치: 부산 해운대구 우동 1511 센텀다이아몬드 5층 502호",
+            "button": "전화 상담 연결",
+            "link": "tel:",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "a4210445-cf1b-45de-acf5-b13571f85ee3",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 포엠학원 센텀러닝센터. All rights reserved.",
+            "body": "주소: 부산 해운대구 우동 1511 센텀다이아몬드 5층 502호 | 대표번호: ",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

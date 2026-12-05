@@ -12,13 +12,13 @@
   const historyList = archive.querySelector(".ask-history-list");
   const historyEmpty = archive.querySelector(".ask-history-empty");
   const storageStatus = archive.querySelector(".ask-history-storage");
-  const prefix = "gisook-portal-chat-v1:";
+  const settings = JSON.parse(document.getElementById("portal-chat-settings").textContent);
+  const prefix = settings.storagePrefix || "gisook-portal-chat-v1:";
   const activeKey = prefix + "active";
   const dateFormat = new Intl.DateTimeFormat("ko-KR", {
     month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
   });
 
-  const settings = JSON.parse(document.getElementById("portal-chat-settings").textContent);
   const portalUrl = new URL(settings.portal);
   const live = location.origin === portalUrl.origin;
   const conversations = new Map();
@@ -121,7 +121,7 @@
 
   function currentIndex() {
     if (!indexPromise) {
-      const indexUrl = live ? settings.index : new URL(settings.index, portalUrl).href;
+      const indexUrl = (live || location.hostname === "localhost" || location.hostname === "127.0.0.1") ? settings.index : new URL(settings.index, portalUrl).href;
       indexPromise = fetch(indexUrl, { credentials: "omit" }).then(res => {
         if (!res.ok) throw new Error("index");
         return res.json();
@@ -333,7 +333,7 @@
       const docs = await currentIndex();
       passages = findPassages(docs, question, history.at(-1)?.q);
       if (!passages.length) {
-        turn.reply = "공개 자료에서 관련 근거를 찾지 못했습니다. 대학명, 입시 학년도나 전형명을 함께 적어 주세요.";
+        turn.reply = settings.emptyMessage || "공개 자료에서 관련 근거를 찾지 못했습니다. 대학명, 입시 학년도나 전형명을 함께 적어 주세요.";
         return;
       }
       if (!live) {

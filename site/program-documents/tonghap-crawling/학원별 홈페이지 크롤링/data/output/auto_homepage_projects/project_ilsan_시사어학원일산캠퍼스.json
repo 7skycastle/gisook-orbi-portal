@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "dd10ac44-2dfb-4dc7-a755-aa98b80d5b14",
+  "revision": 1,
+  "name": "시사어학원 일산캠퍼스",
+  "updatedAt": "2026-10-20T10:25:22.467836Z",
+  "academy": {
+    "name": "시사어학원 일산캠퍼스",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "대한민국 대표 외국어 브랜드 수강생 만족도 1위!목표점수 달성률 97% 누적 수강후기 1000+시사어학원 일산캠퍼스입니다.",
+    "phone": "031-902-1579",
+    "url": "http://www.my-sisa.com",
+    "address": "경기 고양시 일산서구 주엽동 109 화성프라자 6층 608호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#003399",
+      "border": "#003388"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "29febf0e-c458-45e4-9379-e1f47d297f17",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "e56db7e5-cb0f-46fa-8e9e-5e5e39f65f1a",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "시사어학원 일산캠퍼스",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-902-1579",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8982c59e-86d5-43b1-92ac-5c9fb29d2e22",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "쾌적하고 깔끔한 시설",
+            "body": "▶쾌적한 산소발생 이온 시스템 상시작동▶효율과 집중에 최적화된 시설.▶자습 및 휴게실.",
+            "button": "입학 상담 신청",
+            "link": "031-902-1579",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "54d594a0-a9b2-4ec8-8a46-50da74c63d75",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "시사어학원",
+            "body": "▶교차수강과 인강 무료지원 프로그램.▶온라인 강의 지원과 과제제출/첨삭.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "소통하고교감하여 살피는 Interactive방식으로 진행됩니다.",
+                "body": "각 과목별 홈페이지를 둘러보세요."
+              },
+              {
+                "title": "다양한 전문과목별 홈페이지를 둘러보세요!",
+                "body": "모든 과목 살펴보기 Click\n모든 과목 살펴보기 Click\n초급 (잇뽀잇뽀 4단계)\n초급 (팅하오 I-4단계)"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4299c840-448f-4470-a765-75bac6a5608e",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "시사어학원",
+            "body": "외국어 브랜드 대상, 일산 외국어 종합 1위!수강생 만족도 1위!, 목표점수 달성률 1위!베테랑 스타강사들의 명품강의와 체계적인 프로그램으로외국어를 정복할 분은 바로 지금 여러분입니다.\nYears of experience\nSuccess of the year\nSave time&money\n▶뛰어난 경력과 철저한 수업 준비▶지루할 틈 없는, 완전한 수업▶학생 관리 프로그램과 1:1 맞춤 지도▶1:1 실시간 질문 채널",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "시사어학원 일산캠퍼스를 찾아주신 여러분 감사합니다.",
+                "body": "외국어 브랜드 대상, 일산 외국어 종합 1위!수강생 만족도 1위!, 목표점수 달성률 1위!베테랑 스타강사들의 명품강의와 체계적인 프로그램으로외국어를 정복할 분은 바로 지금 여러분입니다.\nYears of experience\nSuccess of the year\nSave time&money"
+              },
+              {
+                "title": "합리적인 수강료",
+                "body": "▶장기,동시 수강 파격적인 할인!(12개월 기준 월 9만원)▶과목변경/연기/양도 가능.▶수강생 전원 온라인 강의 무료지원.▶교재 무료지급."
+              },
+              {
+                "title": "다양한 선택과 집중",
+                "body": "▶영어, 일본어, 중국어, 스페인어▶문법/회화과정▶공인어학시험 대비반▶중,고등학교 내신/수능/유학▶성인반"
+              },
+              {
+                "title": "프리미엄 외국어 학습에 앞장섭니다.",
+                "body": "저희 시사어학원 일산캠퍼스는 외국어 학습은 비용이 많이 들거나 별반 다르지 않다는 생각의 틀을 완전히 깹니다. 실제 다양한 검증된 프로그램과 니즈에 맞춘 외국어 학습으로 성취와 재미를 모두 잡을 수 있습니다."
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0be67463-df0c-425d-aac6-110276f5d239",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최고의 강사진",
+            "body": "▶뛰어난 경력과 철저한 수업 준비▶지루할 틈 없는, 완전한 수업▶학생 관리 프로그램과 1:1 맞춤 지도▶1:1 실시간 질문 채널\n▶교차수강과 인강 무료지원 프로그램.▶온라인 강의 지원과 과제제출/첨삭.\n▶장기,동시 수강 파격적인 할인!(12개월 기준 월 9만원)▶과목변경/연기/양도 가능.▶수강생 전원 온라인 강의 무료지원.▶교재 무료지급.\n▶(지하철) 주엽역 4번 출구, 10M 이내▶(버스) 주엽 중앙로 하자 후 10M이내▶(승용차) 건물 자체 주차장, 무료주차\n▶영어, 일본어, 중국어, 스페인어▶문법/회화과정▶공인어학시험 대비반▶중,고등학교 내신/수능/유학▶성인반",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "최고의 강사진",
+                "body": "▶뛰어난 경력과 철저한 수업 준비▶지루할 틈 없는, 완전한 수업▶학생 관리 프로그램과 1:1 맞춤 지도▶1:1 실시간 질문 채널"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "eccae984-0957-4615-80b1-5e08c6ea0374",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "ca09886d-d9b6-4915-b638-bb23677afe11",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "편리한 위치",
+            "body": "전화 상담: 031-902-1579\n위치: 경기 고양시 일산서구 주엽동 109 화성프라자 6층 608호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-902-1579",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9b6fb752-63aa-4f21-8aa1-6c585a4c2d21",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 시사어학원 일산캠퍼스. All rights reserved.",
+            "body": "주소: 경기 고양시 일산서구 주엽동 109 화성프라자 6층 608호 | 대표번호: 031-902-1579",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

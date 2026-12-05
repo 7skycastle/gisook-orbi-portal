@@ -1,0 +1,140 @@
+{
+  "url": "http://www.itall.com",
+  "status": "success_full",
+  "academy_info": {
+    "name": "독학재수학원 잇올 스파르타 분당 수내센터",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 수내동 13-1 수내빌딩 2층",
+    "phone": "031-718-6209",
+    "brand": "독학재수학원"
+  },
+  "meta": {
+    "title": "잇올 스파르타 | 역대 최다 합격 달성, 독학재수의 압도적 기준",
+    "description": "독학재수의 압도적 기준 잇올! 역대 최다 합격, 4년 연속 1만 합격 및 메디컬·명문대 합격 31% 신화를 전국 160개 직영 네트워크와 '티처스리그'의 밀착 관리를 통해 경험하세요.",
+    "og_image": "https://cdn.itall.com/SPARTA/public/og/sparta-og-image.webp",
+    "keywords": []
+  },
+  "gnb_menus": [],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#222222",
+      "border": "#f3f3f3"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "잇올 스파르타 | 역대 최다 합격 달성, 독학재수의 압도적 기준",
+      "body": "프리미엄 학습 공간에서\n공부가 시작되는 곳\n시작되는 곳",
+      "items": []
+    },
+    "about": {
+      "title": "잇올 스파르타",
+      "body": "몰입공부 시스템\n직영 센터/캠프\nAPP 다운로드\nAPP 다운로드\n잇올 팔레트",
+      "items": [
+        {
+          "title": "잇올 스파르타",
+          "body": "잇올 스파르타\nAPP 다운로드\nAPP 다운로드\n잇올 팔레트\n잇올 LCA"
+        }
+      ]
+    },
+    "programs": {
+      "title": "",
+      "body": "합격자들이말하는\n잇올 선택의 이유!\n울산대 의대 포함메디컬 2관왕\n메디컬 2관왕\n울산대 의예과, 이화여대 의예과",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "증명한 브랜드의 신뢰\n관리형 노하우\n전국 선생님 수\n1,000명\n잇올 출신 메디컬명문대 합격",
+      "items": []
+    },
+    "results": {
+      "title": "2026 잇올역대 최다 합격 달성",
+      "body": "2026 잇올\n역대 최다 합격 달성\n4년 연속 1만 합격!\n잇올은 해봐야 아는거야!\n2028 재수 합격 전략",
+      "items": []
+    },
+    "contact": {
+      "title": "잇올 스파르타",
+      "body": "1599-6289\n전화상담: 월~금 09:00~21:00 / 토~일 09:00~18:00\n카톡상담: 월~금 09:00~21:00 / 토~일 09:00~18:00\n온라인 상담\n카카오톡 상담",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "몰입공부 시스템\n직영 센터/캠프\nAPP 다운로드\nAPP 다운로드\n잇올 팔레트",
+      "class_id": " hidden w-full lg:block"
+    },
+    {
+      "classified_type": "about",
+      "title": "잇올 스파르타",
+      "body": "잇올 스파르타\nAPP 다운로드\nAPP 다운로드\n잇올 팔레트\n잇올 LCA",
+      "class_id": " block w-full lg:hidden"
+    },
+    {
+      "classified_type": "results",
+      "title": "2026 잇올역대 최다 합격 달성",
+      "body": "2026 잇올\n역대 최다 합격 달성\n4년 연속 1만 합격!\n잇올은 해봐야 아는거야!\n2028 재수 합격 전략",
+      "class_id": "main section h-auto w-full"
+    },
+    {
+      "classified_type": "teachers",
+      "title": "",
+      "body": "증명한 브랜드의 신뢰\n관리형 노하우\n전국 선생님 수\n1,000명\n잇올 출신 메디컬명문대 합격",
+      "class_id": "sparta section h-auto w-full"
+    },
+    {
+      "classified_type": "hero",
+      "title": "",
+      "body": "프리미엄 학습 공간에서\n공부가 시작되는 곳\n시작되는 곳",
+      "class_id": "immersion section h-auto w-full"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "하루를 완벽하게\n몰입 루틴 시스템\n강력한생활관리로방해요소를완벽히 차단합니다.\n완벽히 차단합니다.\n스파르타 생활관리,디테일한 오감관리",
+      "class_id": "routine section h-auto w-full"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "더 정교해진 몰입 시스템\n문제 풀이부터 공부 방향까지, 막히는 건 언제든 질문하세요.5단계 티어로 나뉜 명문대 출신 티처들이 순위를 겨루고, 학생의 평가가 그 순위에 반영됩니다.먼저 막혔던 수험생들의 질문과 답은 라이브러리에 차곡차곡 쌓입니다.\n문제 풀이부터 공부 방향까지, 막히는 건 언제든 질문하세요.5단계 티어로 나뉜 명문대 출신 티처들이 순위를 겨루고, 학생의 평가가 그 순위에 반영됩니다.먼저 막혔던 수험생들의 질문과 답은 라이브러리에 차곡차곡 쌓입니다.\n문제 풀이부터 공부 방향까지, 막히는 건 언제든 질문하세요.\n5단계 티어로 나뉜 명문대 출신 티처들이 순위를 겨루고, 학생의 평가가 그 순위에 반영됩니다.",
+      "class_id": "ai section h-auto w-full"
+    },
+    {
+      "classified_type": "hero",
+      "title": "",
+      "body": "몰입을 지속시키는\n꿈과 목표를 응원하는 잇올 장학\n드림 서포트 잇올 장학 학생들의 꿈이 더 높이 날아오르도록 동기와 희망이 양 날개가 되고 있습니다.\n잇올 장학 누적 수혜 인원\n*2018년 01월 ~ 2026년 08월 기준",
+      "class_id": "scholarship section h-auto w-full"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "합격자들이말하는\n잇올 선택의 이유!\n울산대 의대 포함메디컬 2관왕\n메디컬 2관왕\n울산대 의예과, 이화여대 의예과",
+      "class_id": "passing-story section h-auto w-full"
+    },
+    {
+      "classified_type": "contact",
+      "title": "잇올 스파르타",
+      "body": "1599-6289\n전화상담: 월~금 09:00~21:00 / 토~일 09:00~18:00\n카톡상담: 월~금 09:00~21:00 / 토~일 09:00~18:00\n온라인 상담\n카카오톡 상담",
+      "class_id": " mx-auto flex w-full max-w-[80rem] flex-col xl:box-content"
+    }
+  ]
+}

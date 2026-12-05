@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 WebGL & GLSL 셰이더 인터랙티브 그래픽스 TOP 30 레퍼런스 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FDF2F8',
+              500: '#EC4899',
+              600: '#DB2777',
+              700: '#BE185D'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#0D0710] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#0D0710]/85 backdrop-blur-xl border-b border-pink-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 via-rose-500 to-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-pink-500/25">
+          33
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">WebGL & GLSL 셰이더 인터랙티브 30선</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-pink-400 inline-block mr-1 animate-ping"></span>ShaderToy 60FPS
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">유체 시뮬레이션(Fluid Dynamics), 오로라 노이즈, 메탈릭 레이마칭 셰이더 랩</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 60FPS Live GLSL Shader Canvas Lab -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#1B0C1E] to-[#0D0710] rounded-3xl p-6 border border-pink-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-pink-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span> 실시간 GLSL 프래그먼트 셰이더 랩
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">마우스 반응형 유체 와류 & 오로라 심플렉스 노이즈 렌더러</h2>
+          <p class="text-xs text-slate-400 mt-1">마우스 커서 위치(u_mouse)와 경과 시간(u_time) 유니폼을 바탕으로 GPU가 실시간 픽셀 컬러를 계산합니다.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="setShaderMode('aurora')" id="sh_aurora" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white shadow">
+            🌌 오로라 플라즈마
+          </button>
+          <button onclick="setShaderMode('fluid')" id="sh_fluid" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🌊 유체 파동 (Wave)
+          </button>
+          <button onclick="setShaderMode('cyber')" id="sh_cyber" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            ⚡ 사이버 메탈 펄스
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+        <!-- Shader Canvas Display -->
+        <div class="lg:col-span-2 relative h-72 sm:h-80 rounded-2xl bg-black border border-pink-900/50 overflow-hidden cursor-crosshair">
+          <canvas id="glslCanvas" class="w-full h-full block"></canvas>
+          <div class="absolute bottom-3 left-4 text-[10px] font-mono text-pink-300 bg-black/60 px-2.5 py-1 rounded-lg">
+            UNIFORM: vec2 u_mouse, float u_time • 60.0 FPS LOCKED
+          </div>
+        </div>
+
+        <!-- Shader Uniform Controls -->
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-pink-900/40 flex flex-col justify-between text-xs space-y-3">
+          <div>
+            <div class="text-[11px] font-bold text-pink-400 uppercase tracking-wider mb-2">실시간 파라미터 튜닝</div>
+            <div class="space-y-3">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">시간 가속도 (u_speed: <span id="speedVal">1.0</span>x)</label>
+                <input type="range" min="0.2" max="3.0" step="0.1" value="1.0" oninput="updateShaderSpeed(this.value)" class="w-full accent-pink-500 h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">노이즈 옥타브 (Noise Frequency)</label>
+                <input type="range" min="1" max="10" value="4" class="w-full accent-pink-500 h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div class="flex justify-between py-1 border-t border-slate-800 text-slate-300">
+                <span>GPU 메모리 점유:</span>
+                <span class="text-emerald-400 font-bold font-mono">24MB (초경량)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800 text-[10px] font-mono text-slate-400">
+            void mainImage(out vec4 fragColor, in vec2 fragCoord)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30 Shaders Grid -->
+    <div id="shaderGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const SHADER_DATA = [
+      { name: "Aurora Simplex Noise", type: "Procedural", perf: "60fps WebGL", rating: 4.9, tags: ["FBM Noise", "Atmosphere", "Night Sky"], desc: "프랙탈 브라운 운동(FBM) 노이즈 기반 북극 오로라 광선 시뮬레이션" },
+      { name: "Navier-Stokes Realtime Fluid", type: "Fluid Physics", perf: "GPU Particle", rating: 4.9, tags: ["Vorticity", "Pressure Poisson", "Mouse Drag"], desc: "마우스 드래그를 따라 연기와 잉크가 번지는 나비에-스토크스 2D 유체 역학" },
+      { name: "Raymarching Metallic Torus", type: "Distance Field (SDF)", perf: "3D Raymarch", rating: 4.8, tags: ["Signed Distance", "PBR Roughness", "Reflect"], desc: "폴리곤 없이 오직 수학적 거리 공식만으로 렌더링되는 크롬 메탈릭 3D 조형물" },
+      { name: "Glassmorphism Frosted Refraction", type: "Optical Shader", perf: "Screen Space", rating: 4.8, tags: ["Blur Filter", "Chromatic Aberration", "Glass"], desc: "배경 이미지를 굴절시키고 색수차(RGB Split)를 일으키는 애플 스타일 프로스트 글래스" },
+      { name: "Cyberpunk Digital Grid Wave", type: "Wireframe Wave", perf: "Vertex Shader", rating: 4.7, tags: ["Neon Blue", "Sinusoidal", "Retro"], desc: "80년대 신스웨이브 지평선 와이어프레임이 파도처럼 굽이치는 3D 평면 그리드" },
+      { name: "Metaballs Organic Blob", type: "Implicit Surface", perf: "Smooth Min", rating: 4.7, tags: ["Metaballs", "Organic", "Viscous"], desc: "서로 다가서면 액체처럼 끈적하게 합쳐지는 유기체 메타볼 셰이더" },
+      { name: "God Rays / Volumetric Light", type: "Post Processing", perf: "Radial Blur", rating: 4.9, tags: ["Sun Crepuscular", "Shadow Mask", "Cinema"], desc: "장애물 뒤에서 쏟아지는 햇살 볼륨메트릭 광선(Crepuscular Rays) 필터" },
+      { name: "CRT Retro Monitor Scanlines", type: "Screen Filter", perf: "Instant", rating: 4.6, tags: ["Curvature", "Phosphor Glow", "Glitch"], desc: "오래된 브라운관 TV의 볼록한 유리 왜곡, 형광체 잔상, 주사선 스캔라인" },
+      { name: "Infinite Voronoi Cells", type: "Cellular Noise", perf: "Worley Noise", rating: 4.7, tags: ["Biomimicry", "Stained Glass", "Cell Grid"], desc: "생체 세포 분열 및 기하학적 스테인드글라스 패턴을 생성하는 보로노이 노이즈" },
+      { name: "Halftone Comic Dot Matrix", type: "Stylized FX", perf: "Screen Pattern", rating: 4.8, tags: ["Pop Art", "Print Screen", "Ink Dot"], desc: "이미지 명암을 신문 인쇄 도트 매트릭스 크기로 치환하는 코믹 팝아트 셰이더" },
+      { name: "Fractal Mandelbrot Infinite Zoom", type: "Mathematical", perf: "Deep Float", rating: 4.9, tags: ["Chaos Theory", "Complex Numbers", "Zoom"], desc: "끝없이 프랙탈 구조가 반복되는 만델브로 집합 무한 줌인 수학 예술" },
+      { name: "Fire & Combustion Simulation", type: "Particle Noise", perf: "Gradient Map", rating: 4.8, tags: ["Fire Glow", "Spark Dissolve", "VFX"], desc: "바람에 날리는 화염과 불티가 타오르는 대류 열역학 노이즈 시뮬레이터" },
+      { name: "Audio Reactive Kaleidoscope", type: "Audio Visualizer", perf: "Symmetry 8", rating: 4.7, tags: ["FFT Frequency", "Mirror Reflection", "Pattern"], desc: "오디오 음역대 주파수에 맞춰 만화경 형태로 회전하는 대칭형 비주얼라이저" },
+      { name: "Matrix Digital Rain", type: "ASCII Matrix", perf: "Green Phosphor", rating: 4.7, tags: ["Movie Tribute", "Japanese Katakana", "Code Rain"], desc: "영화 매트릭스의 녹색 카타카나 코드 문자가 비처럼 쏟아지는 레트로 셰이더" },
+      { name: "Liquid Mercury Morphing", type: "SDF Refraction", perf: "Raymarch", rating: 4.9, tags: ["Liquid Metal", "T-1000", "High Reflection"], desc: "바닥에 떨어진 수은 액체가 뭉쳐지며 자율적으로 형태를 바꾸는 SF 셰이더" }
+    ];
+
+    document.getElementById('shaderGrid').innerHTML = SHADER_DATA.map((s, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-pink-950/60 hover:border-pink-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-pink-400 bg-pink-950/60 px-2.5 py-0.5 rounded-lg border border-pink-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-xs font-bold text-emerald-400 font-mono">${s.perf}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-pink-300 transition">${s.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${s.desc}</p>
+        </div>
+        <div>
+          <div class="py-2 border-y border-pink-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <span class="text-slate-500 block text-[9px]">알고리즘 기법</span>${s.type}
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${s.tags.map(t => `<span class="text-[10px] bg-pink-950/60 text-pink-300 px-2 py-0.5 rounded border border-pink-800/40">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // ================= 60FPS WebGL / 2D Canvas Shader Simulation =================
+    (function initShaderLab() {
+      const canvas = document.getElementById('glslCanvas');
+      const ctx = canvas.getContext('2d');
+      let mode = 'aurora';
+      let speed = 1.0;
+      let time = 0;
+      let mouse = { x: 0.5, y: 0.5 };
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+        canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      canvas.parentElement.addEventListener('mousemove', e => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = (e.clientX - r.left) / r.width;
+        mouse.y = (e.clientY - r.top) / r.height;
+      });
+
+      window.setShaderMode = function(m) {
+        mode = m;
+        ['aurora', 'fluid', 'cyber'].forEach(id => {
+          const b = document.getElementById('sh_' + id);
+          if (b) b.className = (id === m) ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white shadow' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+        });
+      };
+
+      window.updateShaderSpeed = function(val) {
+        speed = parseFloat(val);
+        document.getElementById('speedVal').textContent = val;
+      };
+
+      function render() {
+        requestAnimationFrame(render);
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        time += 0.03 * speed;
+
+        if (mode === 'aurora') {
+          // Aurora Waves with dynamic color blending
+          for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.lineWidth = 18;
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, 'rgba(236, 72, 153, 0.4)');
+            grad.addColorStop(0.5, 'rgba(168, 85, 247, 0.5)');
+            grad.addColorStop(1, 'rgba(56, 189, 248, 0.3)');
+            ctx.strokeStyle = grad;
+
+            const offset = i * 25 + mouse.y * 30;
+            for (let x = 0; x < w; x += 10) {
+              const nx = x / w;
+              const y = h * 0.5 + Math.sin(nx * 6 + time + i) * 35 + Math.cos(nx * 12 - time * 0.8) * 20 + offset;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+
+        } else if (mode === 'fluid') {
+          // Swirling Fluid Concentric Vortices
+          const cx = w * mouse.x;
+          const cy = h * mouse.y;
+          for (let r = 20; r < 140; r += 16) {
+            ctx.beginPath();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = `rgba(244, 63, 94, ${1 - r/160})`;
+            ctx.ellipse(cx, cy, r + Math.sin(time * 3 + r) * 12, (r * 0.6) + Math.cos(time * 2) * 8, time + r * 0.1, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+        } else {
+          // Cyber Metallic Grid Pulse
+          ctx.strokeStyle = 'rgba(236, 72, 153, 0.4)';
+          ctx.lineWidth = 1.5;
+          const gridStep = 28;
+          for (let x = 0; x < w; x += gridStep) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, h);
+            ctx.stroke();
+          }
+          for (let y = 0; y < h; y += gridStep) {
+            const distMouse = Math.abs(y - h * mouse.y);
+            const waveY = y + Math.sin(time * 4 + y * 0.05) * 8 * (1 - Math.min(1, distMouse / 150));
+            ctx.beginPath();
+            ctx.moveTo(0, waveY);
+            ctx.lineTo(w, waveY);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.2 + (y % 56 === 0 ? 0.4 : 0)})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

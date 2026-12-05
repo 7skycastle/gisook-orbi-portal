@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube 일간 인기 영상 & 쇼츠 랭킹 대시보드 | Anti v1</title>
+  
+  <!-- CDN 로드: Tailwind CSS, Chart.js, Lucide Icons, Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- 한글 폰트: 고운바탕(Gowun Batang) & 프리텐다드/Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            serif: ['"Gowun Batang"', 'serif'],
+          },
+          colors: {
+            brand: {
+              red: '#FF0033',
+              darkRed: '#CC0029',
+              gold: '#F59E0B',
+              dark: '#0F172A',
+              cardDark: '#1E293B',
+              borderDark: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .font-serif-title {
+      font-family: 'Gowun Batang', serif;
+    }
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* 카드 반짝임 효과 */
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-panel:hover {
+      border-color: rgba(255, 0, 51, 0.3);
+    }
+    /* 쇼츠 전용 스마트폰 프레임 비율 */
+    .shorts-container {
+      width: 380px;
+      height: 675px;
+      max-width: 90vw;
+      max-height: 85vh;
+    }
+    @media (max-width: 640px) {
+      .shorts-container {
+        width: 320px;
+        height: 568px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-red selection:text-white">
+
+  <!-- ================= 최상단 네비게이션 헤더 ================= -->
+  <header class="sticky top-0 z-40 bg-[#0f172a]/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- 좌측: 브랜드 로고 & 타이틀 -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-red to-red-500 flex items-center justify-center shadow-lg shadow-red-500/20">
+          <i data-lucide="youtube" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-lg font-bold tracking-tight text-white flex items-center">
+              YouTube 일간 인기 랭킹
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-semibold bg-red-500/10 text-red-400 border border-red-500/30 rounded-full">
+              Anti v1.0
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">매일 오전 09:00 KST 자동 갱신 • 국내 & 해외 트렌드</p>
+        </div>
+      </div>
+
+      <!-- 우측: 액션 툴바 -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <!-- 뷰 모드 토글 (카드 갤러리 vs 리스트 테이블) -->
+        <div class="flex items-center bg-slate-800/80 p-1 rounded-lg border border-slate-700">
+          <button id="viewGalleryBtn" onclick="setViewMode('gallery')" class="p-1.5 rounded-md text-white bg-red-600 transition" title="갤러리 카드 뷰">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          </button>
+          <button id="viewListBtn" onclick="setViewMode('list')" class="p-1.5 rounded-md text-slate-400 hover:text-white transition" title="리스트 테이블 뷰">
+            <i data-lucide="list" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- 보관함(북마크) 필터 토글 -->
+        <button id="bookmarkToggleBtn" onclick="toggleBookmarkOnly()" class="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-300 transition">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span class="hidden sm:inline">보관함</span>
+          <span id="bookmarkCountBadge" class="bg-amber-400/20 text-amber-300 px-1.5 py-0.2 rounded-full text-[10px]">0</span>
+        </button>
+
+        <!-- 지금 수동 새로고침 -->
+        <button onclick="refreshData()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition" title="데이터 새로고침">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="refreshIcon"></i>
+          <span class="hidden sm:inline">새로고침</span>
+        </button>
+
+        <!-- 자동 업데이트 안내 모달 열기 -->
+        <button onclick="openScheduleGuideModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition" title="오전 9시 자동 업데이트 설정 가이드">
+          <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 메인 컨테이너 ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. 제어 바 (지역 선택: 국내/해외 & 형식 선택: 영상/쇼츠) -->
+    <div class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- 지역 선택 (국내 vs 해외) -->
+      <div class="flex items-center space-x-2">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">지역 선택:</span>
+        <div class="flex bg-slate-900/80 p-1 rounded-xl border border-slate-700/60">
+          <button id="regionKRBtn" onclick="setRegion('KR')" class="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-bold bg-brand-red text-white shadow-md transition">
+            <span>🇰🇷</span>
+            <span>국내 (대한민국)</span>
+          </button>
+          <button id="regionGLBtn" onclick="setRegion('GLOBAL')" class="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition">
+            <span>🌐</span>
+            <span>해외 (글로벌/미국)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 형식 선택 (일반 영상 vs 쇼츠) -->
+      <div class="flex items-center space-x-2">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">미디어 형식:</span>
+        <div class="flex bg-slate-900/80 p-1 rounded-xl border border-slate-700/60">
+          <button id="typeVideoBtn" onclick="setMediaType('videos')" class="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-bold bg-slate-700 text-white shadow-md transition">
+            <i data-lucide="play-square" class="w-4 h-4 text-red-400"></i>
+            <span>인기 동영상 (롱폼)</span>
+          </button>
+          <button id="typeShortsBtn" onclick="setMediaType('shorts')" class="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition">
+            <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+            <span>인기 쇼츠 (Shorts)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 업데이트 기준 시간 표시 -->
+      <div class="text-right text-xs text-slate-400 flex items-center justify-end space-x-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>기준: <strong id="lastUpdatedText" class="text-slate-200">2026-11-13 09:00 KST</strong></span>
+      </div>
+    </div>
+
+    <!-- 2. KPI 요약 통계 카드 그리드 -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <!-- KPI 1: 1위 영상 -->
+      <div class="glass-panel p-4 rounded-xl relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">현재 1위 타이틀</span>
+          <span class="p-1.5 rounded-lg bg-red-500/10 text-red-400">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <p id="kpiTopTitle" class="mt-2 text-sm font-bold text-white truncate" title="1위 영상 제목">-</p>
+        <span id="kpiTopChannel" class="text-xs text-red-400 truncate block mt-0.5">-</span>
+      </div>
+
+      <!-- KPI 2: 평균 조회수 -->
+      <div class="glass-panel p-4 rounded-xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">상위 랭킹 평균 조회수</span>
+          <span class="p-1.5 rounded-lg bg-blue-500/10 text-blue-400">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <p id="kpiAvgViews" class="mt-2 text-xl font-extrabold text-white">0회</p>
+        <span class="text-[11px] text-slate-400 block mt-0.5">상위 목록 누적 집계</span>
+      </div>
+
+      <!-- KPI 3: 최다 등장 카테고리 -->
+      <div class="glass-panel p-4 rounded-xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">최다 트렌드 카테고리</span>
+          <span class="p-1.5 rounded-lg bg-purple-500/10 text-purple-400">
+            <i data-lucide="tag" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <p id="kpiTopCategory" class="mt-2 text-xl font-extrabold text-white">-</p>
+        <span id="kpiTopCategoryRatio" class="text-[11px] text-slate-400 block mt-0.5">전체의 0% 점유</span>
+      </div>
+
+      <!-- KPI 4: 자동 갱신 스케줄 -->
+      <div class="glass-panel p-4 rounded-xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">자동 업데이트 스케줄</span>
+          <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <p class="mt-2 text-lg font-extrabold text-emerald-400">매일 09:00 KST</p>
+        <span class="text-[11px] text-slate-400 block mt-0.5">한국 표준시 오전 9시 기준</span>
+      </div>
+    </section>
+
+    <!-- 3. 차트 분석 섹션 (Top 10 조회수 바차트 & 카테고리 도넛 차트) -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 좌측 2열: 조회수 랭킹 차트 -->
+      <div class="glass-panel p-5 rounded-2xl lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center space-x-2">
+            <i data-lucide="bar-chart-2" class="w-5 h-5 text-red-400"></i>
+            <h2 class="text-base font-bold text-white">Top 10 조회수 랭킹 비교</h2>
+          </div>
+          <span class="text-xs text-slate-400">단위: 만 회</span>
+        </div>
+        <div class="h-64">
+          <canvas id="rankingChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 우측 1열: 카테고리 점유율 차트 -->
+      <div class="glass-panel p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center space-x-2">
+            <i data-lucide="pie-chart" class="w-5 h-5 text-purple-400"></i>
+            <h2 class="text-base font-bold text-white">카테고리별 분포</h2>
+          </div>
+          <span class="text-xs text-slate-400">비중 (%)</span>
+        </div>
+        <div class="h-64 flex items-center justify-center">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 실시간 검색 및 필터 칩 바 -->
+    <section class="glass-panel p-4 rounded-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <!-- 검색창 -->
+      <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input 
+          type="text" 
+          id="searchInput" 
+          oninput="handleSearch(this.value)" 
+          placeholder="영상 제목 또는 채널명을 검색하세요..." 
+          class="w-full pl-10 pr-4 py-2 bg-slate-900/90 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-red-500 transition"
+        >
+      </div>
+
+      <!-- 카테고리 칩 목록 -->
+      <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 md:pb-0" id="categoryChips">
+        <button onclick="filterCategory('전체')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white whitespace-nowrap transition">
+          전체
+        </button>
+      </div>
+
+      <!-- 정렬 선택 -->
+      <div class="flex items-center space-x-2">
+        <span class="text-xs text-slate-400 whitespace-nowrap">정렬:</span>
+        <select id="sortSelect" onchange="handleSort(this.value)" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-red-500">
+          <option value="rank">순위순 (1위~)</option>
+          <option value="views">조회수 높은순</option>
+          <option value="likes">좋아요 높은순</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 5. 랭킹 아이템 출력 영역 (갤러리 카드 뷰 ↔ 리스트 뷰) -->
+    <section>
+      <div class="flex items-center justify-between mb-3 px-1">
+        <p class="text-xs font-medium text-slate-400">
+          총 <strong id="itemCount" class="text-white font-bold">0</strong>개의 콘텐츠가 표시 중입니다.
+        </p>
+        <span class="text-[11px] text-slate-500">💡 썸네일을 클릭하면 화면에서 즉시 미리보기가 가능합니다.</span>
+      </div>
+
+      <!-- A. 갤러리 카드 뷰 -->
+      <div id="galleryContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+
+      <!-- B. 리스트 테이블 뷰 -->
+      <div id="listContainer" class="hidden glass-panel rounded-2xl overflow-hidden border border-slate-800">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-300">
+            <thead class="bg-slate-900/80 text-xs uppercase text-slate-400 border-b border-slate-800">
+              <tr>
+                <th scope="col" class="px-4 py-3.5 text-center w-16">순위</th>
+                <th scope="col" class="px-4 py-3.5">콘텐츠 정보</th>
+                <th scope="col" class="px-4 py-3.5">카테고리</th>
+                <th scope="col" class="px-4 py-3.5 text-right">조회수</th>
+                <th scope="col" class="px-4 py-3.5 text-right">좋아요</th>
+                <th scope="col" class="px-4 py-3.5 text-center w-28">미리보기</th>
+              </tr>
+            </thead>
+            <tbody id="listTableBody" class="divide-y divide-slate-800/60">
+              <!-- JS 동적 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 검색 결과 없음 상태 -->
+      <div id="emptyState" class="hidden py-16 text-center glass-panel rounded-2xl">
+        <i data-lucide="alert-circle" class="w-12 h-12 mx-auto text-slate-600 mb-3"></i>
+        <p class="text-base font-semibold text-slate-300">검색 조건에 맞는 영상이 없습니다.</p>
+        <p class="text-xs text-slate-500 mt-1">검색어를 변경하거나 필터를 초기화해 보세요.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 영상 및 쇼츠 미리보기 모달 ================= -->
+  <!-- 1. 롱폼 영상 모달 (16:9 와이드) -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl flex flex-col animate-in fade-in zoom-in-95 duration-200">
+      <!-- 모달 헤더 -->
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+        <div class="flex items-center space-x-2 truncate pr-4">
+          <span id="modalRankBadge" class="px-2 py-0.5 text-xs font-bold bg-red-600 text-white rounded">#1</span>
+          <h3 id="modalVideoTitle" class="text-sm sm:text-base font-bold text-white truncate">-</h3>
+        </div>
+        <button onclick="closeModal('videoModal')" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <!-- 16:9 반응형 비디오 임베드 프레임 -->
+      <div class="relative w-full aspect-video bg-black">
+        <iframe id="videoIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <!-- 모달 푸터: 상세 메타데이터 -->
+      <div class="p-4 bg-slate-900 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+        <div class="flex items-center space-x-4">
+          <span class="flex items-center text-slate-400"><i data-lucide="user" class="w-3.5 h-3.5 mr-1 text-slate-500"></i><strong id="modalChannelName" class="text-white">-</strong></span>
+          <span class="flex items-center text-slate-400"><i data-lucide="eye" class="w-3.5 h-3.5 mr-1 text-blue-400"></i><span id="modalViews">-</span></span>
+          <span class="flex items-center text-slate-400"><i data-lucide="thumbs-up" class="w-3.5 h-3.5 mr-1 text-emerald-400"></i><span id="modalLikes">-</span></span>
+          <span class="flex items-center text-slate-400"><i data-lucide="clock" class="w-3.5 h-3.5 mr-1 text-amber-400"></i><span id="modalDuration">-</span></span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button id="modalCopyBtn" onclick="copyCurrentVideoLink()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center space-x-1">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>링크 복사</span>
+          </button>
+          <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-medium flex items-center space-x-1">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>YouTube에서 보기</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 쇼츠 전용 모달 (9:16 세로형 스마트폰 프레임) -->
+  <div id="shortsModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
+    <div class="relative flex flex-col items-center">
+      
+      <!-- 상단 컨트롤 바 -->
+      <div class="w-full flex items-center justify-between pb-2 text-white px-2">
+        <div class="flex items-center space-x-2">
+          <span class="px-2 py-0.5 text-xs font-bold bg-amber-500 text-black rounded-full flex items-center">
+            <i data-lucide="zap" class="w-3 h-3 mr-0.5"></i> 쇼츠
+          </span>
+          <span id="shortsRankBadge" class="text-xs font-bold text-slate-300">#1</span>
+        </div>
+        <button onclick="closeModal('shortsModal')" class="p-1.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 세로형 9:16 쇼츠 플레이어 컨테이너 -->
+      <div class="shorts-container bg-black rounded-3xl overflow-hidden border-2 border-slate-700 shadow-2xl relative">
+        <iframe id="shortsIframe" class="w-full h-full" src="" title="YouTube Shorts player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        
+        <!-- 좌우 넘기기 내비게이션 버튼 -->
+        <button onclick="navigateShorts(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-red-600 text-white flex items-center justify-center transition border border-white/20" title="이전 쇼츠">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button onclick="navigateShorts(1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-red-600 text-white flex items-center justify-center transition border border-white/20" title="다음 쇼츠">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 하단 제목 & 외부 링크 -->
+      <div class="w-full max-w-[380px] mt-2.5 px-2 flex items-center justify-between text-xs">
+        <p id="shortsTitleText" class="text-slate-300 font-medium truncate flex-1 mr-3">-</p>
+        <a id="shortsYoutubeLink" href="#" target="_blank" class="text-red-400 hover:text-red-300 font-semibold whitespace-nowrap flex items-center">
+          <span>열기</span>
+          <i data-lucide="external-link" class="w-3 h-3 ml-0.5"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. 매일 오전 9시 자동 업데이트 안내 모달 -->
+  <div id="scheduleModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="clock" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="text-base font-bold text-white">매일 오전 9시 자동 업데이트 안내</h3>
+        </div>
+        <button onclick="closeModal('scheduleModal')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="text-xs text-slate-300 space-y-3 leading-relaxed">
+        <div class="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl">
+          <p class="font-bold text-emerald-300 mb-1">✔ 한국시간(KST) 매일 오전 09:00 자동 실행</p>
+          <p class="text-slate-400">Windows 작업 스케줄러를 통해 매일 아침 9시에 최신 인기 영상과 쇼츠를 자동 수집하고 본 웹페이지를 새로고침합니다.</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-200 mb-1">1. 원클릭 자동 스케줄 등록</h4>
+          <p class="text-slate-400">폴더 내 <code class="bg-slate-800 px-1 py-0.5 rounded text-amber-300">register_daily_scheduler.bat</code> 파일을 마우스 우클릭 후 <strong>'관리자 권한으로 실행'</strong>하면 윈도우 스케줄러에 09:00 자동 실행 작업이 즉시 등록됩니다.</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-200 mb-1">2. 수동 즉시 업데이트</h4>
+          <p class="text-slate-400">지금 즉시 데이터를 새로 수집하고 싶다면 <code class="bg-slate-800 px-1 py-0.5 rounded text-amber-300">run_update_now.bat</code> 파일을 더블클릭하세요.</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-200 mb-1">3. YouTube Data API v3 연동 (선택사항)</h4>
+          <p class="text-slate-400"><code class="bg-slate-800 px-1 py-0.5 rounded text-slate-300">config.json</code> 파일에 본인의 YouTube API 키를 입력하시면 공식 데이터 기준 50위까지 고속 수집됩니다. (미입력 시에도 yt-dlp 엔진으로 정상 동작)</p>
+        </div>
+      </div>
+
+      <div class="pt-2 text-right">
+        <button onclick="closeModal('scheduleModal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-medium transition">
+          확인 완료
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림창 -->
+  <div id="toastMessage" class="fixed bottom-6 right-6 z-50 hidden bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2 text-xs">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">링크가 클립보드에 복사되었습니다!</span>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-12 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 YouTube Daily Trends Dashboard (Anti v1.0). All Rights Reserved.</p>
+      <p class="text-[11px] text-slate-600">업데이트 기준: 한국시간 매일 09:00 KST • 데이터: YouTube Trending & InnerTube Engine</p>
+    </div>
+  </footer>
+
+  <!-- ================= 데이터 저장소 및 클라이언트 스크립트 ================= -->
+  <script>
+    /*__DATA_START__*/window.YOUTUBE_DATA = {"last_updated": "2026-11-13 13:03:15 KST", "date_badge": "2026년 11월 13일", "schedule_info": "매일 오전 09:00 KST 자동 갱신", "data_source": "yt-dlp Engine & Curated Seed", "KR": {"videos": [{"rank": 1, "rank_change": "NEW", "id": "KQsLlWMU-4s", "title": "인기 급상승 동영상의 비밀...", "channel": "스토리", "channel_id": "UCm2PiWccs-otbzhjiNXHu5g", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "01:17", "view_count": 1165353, "view_count_str": "116.5만회", "like_count": 58267, "like_count_str": "5.8만회", "thumbnail": "https://i.ytimg.com/vi/KQsLlWMU-4s/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAMirTyyaGbFwdEmaDK45yDzrGlUA", "embed_url": "https://www.youtube.com/embed/KQsLlWMU-4s", "type": "video"}, {"rank": 2, "rank_change": "NEW", "id": "TWTvr9yZHj8", "title": "\"연수익 1700억\"…전 세계 유튜브 조회수 1위는 한국인 [포크뉴스]", "channel": "MBN News", "channel_id": "UCG9aFJTZ-lMCHAiO1KJsirg", "category": "뉴스/시사", "published_at": "2026-11-13", "duration": "01:35", "view_count": 1326080, "view_count_str": "132.6만회", "like_count": 66304, "like_count_str": "6.6만회", "thumbnail": "https://i.ytimg.com/vi/TWTvr9yZHj8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLChm_uCt6z9t9dWCzlH_4kD30vI9A", "embed_url": "https://www.youtube.com/embed/TWTvr9yZHj8", "type": "video"}, {"rank": 3, "rank_change": "NEW", "id": "zuueDkpO8-w", "title": "인기 급상승 동영상 #1최순실 박근혜가 열어버린 대한민국 판도라 상자 끔찍하다", "channel": "lukemit lukemitchell", "channel_id": "UC-5YhInSKohF5kRV-lGt1Mg", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "10:50", "view_count": 6, "view_count_str": "6회", "like_count": 0, "like_count_str": "0회", "thumbnail": "https://i.ytimg.com/vi/zuueDkpO8-w/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBd4bTwEd33zHuDt7x5AYA9vRZaVQ", "embed_url": "https://www.youtube.com/embed/zuueDkpO8-w", "type": "video"}, {"rank": 4, "rank_change": "SAME", "id": "2m-XARiHT1g", "title": "인기 급상승 동영상 1)조윤선이 봐야할 대한민국 최초 여성장관의 클라스", "channel": "Supple Pulley", "channel_id": "UCwQP0-tYMlXyfoTLQgubGNg", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "12:36", "view_count": 63, "view_count_str": "63회", "like_count": 3, "like_count_str": "3회", "thumbnail": "https://i.ytimg.com/vi/2m-XARiHT1g/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAiZ3W1gmSifRx5zbD9QIiSSfeCSg", "embed_url": "https://www.youtube.com/embed/2m-XARiHT1g", "type": "video"}, {"rank": 5, "rank_change": "SAME", "id": "fKXv9Ok9dGQ", "title": "midam2meow - \"Killer Popularity\" (Feat. Jung Sangsoo) Official MV", "channel": "미담 MIDAM", "channel_id": "UCHs2h9Q41q5KVBBWZMPHuAw", "category": "음악", "published_at": "2026-11-13", "duration": "04:20", "view_count": 45078, "view_count_str": "4.5만회", "like_count": 2253, "like_count_str": "2,253회", "thumbnail": "https://i.ytimg.com/vi/fKXv9Ok9dGQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA4wyiv2w2_m2KBKiYkvjjBqnVxjQ", "embed_url": "https://www.youtube.com/embed/fKXv9Ok9dGQ", "type": "video"}, {"rank": 6, "rank_change": "SAME", "id": "v6xLD7HRn84", "title": "인기 급상승 동영상 #1병신 국개 병신 질문에 이재명 비웃음 깡다구 장난 없네", "channel": "lukemit lukemitchell", "channel_id": "UC-5YhInSKohF5kRV-lGt1Mg", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "22:55", "view_count": 240, "view_count_str": "240회", "like_count": 12, "like_count_str": "12회", "thumbnail": "https://i.ytimg.com/vi/v6xLD7HRn84/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBPdXqiRR9uvfbOwHKvqfrBYaRsZw", "embed_url": "https://www.youtube.com/embed/v6xLD7HRn84", "type": "video"}, {"rank": 7, "rank_change": "SAME", "id": "vT4HOs9Zn1U", "title": "What Were the First Videos of Massive Channels Like?", "channel": "어로리", "channel_id": "UCTeCTGqFocV6bwL20dySwig", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "03:17", "view_count": 2715850, "view_count_str": "271.6만회", "like_count": 135792, "like_count_str": "13.6만회", "thumbnail": "https://i.ytimg.com/vi/vT4HOs9Zn1U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDwAULvtqaaD6HFh-8UCmk7l_NMsg", "embed_url": "https://www.youtube.com/embed/vT4HOs9Zn1U", "type": "video"}, {"rank": 8, "rank_change": "SAME", "id": "-dcnVXHXF9k", "title": "인기 급상승 동영상 #1최순실은 대한민국 세금을 어디가지 노렸던 것일까", "channel": "lukemit lukemitchell", "channel_id": "UC-5YhInSKohF5kRV-lGt1Mg", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "12:10", "view_count": 18, "view_count_str": "18회", "like_count": 0, "like_count_str": "0회", "thumbnail": "https://i.ytimg.com/vi/-dcnVXHXF9k/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBuwx3bM__lVf_8pafle8rfdxhKyQ", "embed_url": "https://www.youtube.com/embed/-dcnVXHXF9k", "type": "video"}, {"rank": 9, "rank_change": "SAME", "id": "o7FnNV4KQGo", "title": "인기 급상승 동영상 1최순실은 대한민국 세금을 어디가지 노렸던 것일까", "channel": "Burlison Schrack", "channel_id": "UCyPZIYW8txYavwLUxVi5MUg", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "12:10", "view_count": 6, "view_count_str": "6회", "like_count": 0, "like_count_str": "0회", "thumbnail": "https://i.ytimg.com/vi/o7FnNV4KQGo/hqdefault.jpg?sqp=-oaymwE2COADEI4CSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB3gOAAugCigIMCAAQARhyIE8oQTAP&rs=AOn4CLCzubw_DHiDI6qmr-6s-la9YiU-0g", "embed_url": "https://www.youtube.com/embed/o7FnNV4KQGo", "type": "video"}, {"rank": 10, "rank_change": "SAME", "id": "Is0aXv6JEe8", "title": "[한국 TOP 10] 2026년 07월 03일 유튜브 급상승 인기 동영상 순위 차트", "channel": "PlayBBS", "channel_id": "UC_XoGw_8orRvz4oOo7NHLWQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "02:24", "view_count": 53, "view_count_str": "53회", "like_count": 2, "like_count_str": "2회", "thumbnail": "https://i.ytimg.com/vi/Is0aXv6JEe8/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg3IFAofzAP&rs=AOn4CLAWR3e_c8aCHTSz_-8YjsfF47jBBA", "embed_url": "https://www.youtube.com/embed/Is0aXv6JEe8", "type": "video"}, {"rank": 11, "rank_change": "SAME", "id": "8RPiJjVPnQU", "title": "에이비, 실시간급상승동영상, (AB) BANG BANG, 뱅뱅, 라이브, JessieJ Ariana Grande", "channel": "AB MUSIC", "channel_id": "UC_dkD-2iIWksI7rYW15Ji_A", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "03:49", "view_count": 1619, "view_count_str": "1,619회", "like_count": 80, "like_count_str": "80회", "thumbnail": "https://i.ytimg.com/vi/8RPiJjVPnQU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLARmlrOicleztddw1QTrfms53SZpg", "embed_url": "https://www.youtube.com/embed/8RPiJjVPnQU", "type": "video"}, {"rank": 12, "rank_change": "SAME", "id": "Erk3q0Iz4Yg", "title": "[한국 TOP 10] 2026년 06월 16일 유튜브 급상승 인기 동영상 순위 차트", "channel": "PlayBBS", "channel_id": "UC_XoGw_8orRvz4oOo7NHLWQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "02:43", "view_count": 6, "view_count_str": "6회", "like_count": 0, "like_count_str": "0회", "thumbnail": "https://i.ytimg.com/vi/Erk3q0Iz4Yg/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg9IFwocjAP&rs=AOn4CLD0fblXo4K3BM_nyEwgeijSZ47Ifw", "embed_url": "https://www.youtube.com/embed/Erk3q0Iz4Yg", "type": "video"}, {"rank": 13, "rank_change": "SAME", "id": "4kiPWJF4Rvc", "title": "[한국 TOP 10] 2026년 06월 08일 유튜브 급상승 인기 동영상 순위 차트", "channel": "PlayBBS", "channel_id": "UC_XoGw_8orRvz4oOo7NHLWQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "02:38", "view_count": 46, "view_count_str": "46회", "like_count": 2, "like_count_str": "2회", "thumbnail": "https://i.ytimg.com/vi/4kiPWJF4Rvc/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgxIEUofzAP&rs=AOn4CLBgnnvoo9Ut2Xe0c2cPOuYK1PMX9A", "embed_url": "https://www.youtube.com/embed/4kiPWJF4Rvc", "type": "video"}, {"rank": 14, "rank_change": "SAME", "id": "RAOG7Idi0bI", "title": "[한국 TOP 10] 2026년 06월 25일 유튜브 급상승 인기 동영상 순위 차트", "channel": "PlayBBS", "channel_id": "UC_XoGw_8orRvz4oOo7NHLWQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "02:19", "view_count": 29, "view_count_str": "29회", "like_count": 1, "like_count_str": "1회", "thumbnail": "https://i.ytimg.com/vi/RAOG7Idi0bI/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhOIEYocjAP&rs=AOn4CLCQ5G_C2fb93ZfXqDcZ0JoPVLGkyg", "embed_url": "https://www.youtube.com/embed/RAOG7Idi0bI", "type": "video"}, {"rank": 15, "rank_change": "SAME", "id": "HWFhqINGQ5Y", "title": "[한국 TOP 10] 2026년 06월 07일 유튜브 급상승 인기 동영상 순위 차트", "channel": "PlayBBS", "channel_id": "UC_XoGw_8orRvz4oOo7NHLWQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "02:36", "view_count": 30, "view_count_str": "30회", "like_count": 1, "like_count_str": "1회", "thumbnail": "https://i.ytimg.com/vi/HWFhqINGQ5Y/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgxIEUofzAP&rs=AOn4CLCoFQ2IDPvXFY6D37i61JxOsCdu_g", "embed_url": "https://www.youtube.com/embed/HWFhqINGQ5Y", "type": "video"}, {"rank": 16, "rank_change": "NEW", "id": "Rufc3BIEf6w", "title": "[#인기급상승] (1시간) 바다를 지켜라🌊 이빨에 김 붙이고 베개에 문어 숨기는 신서유기 레전드 해산물 게임", "channel": "디글 :Diggle", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "53:54", "view_count": 13480000, "view_count_str": "1348만회", "like_count": 240000, "like_count_str": "24.0만회", "thumbnail": "https://i.ytimg.com/vi/Rufc3BIEf6w/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/Rufc3BIEf6w", "type": "video"}, {"rank": 17, "rank_change": "UP", "id": "XRZE9xvve_M", "title": "유퀴즈 온 더 블럭 - 빠른 토크력과 스튜디오 초토화 시킨 게스트 스페셜 무대", "channel": "유 퀴즈 온 더 튜브", "category": "예능/토크", "published_at": "2026-11-13", "duration": "15:05", "view_count": 5340000, "view_count_str": "534만회", "like_count": 185000, "like_count_str": "18.5만회", "thumbnail": "https://i.ytimg.com/vi/XRZE9xvve_M/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/XRZE9xvve_M", "type": "video"}, {"rank": 18, "rank_change": "DOWN", "id": "nW03L-M8iiE", "title": "[텐트 밖은 유럽] 노르웨이 설원에서 펼쳐지는 낭만 캠핑과 북유럽 대자연 힐링", "channel": "tvN D ENT", "category": "여행/힐링", "published_at": "2026-11-13", "duration": "16:40", "view_count": 1154000, "view_count_str": "115만회", "like_count": 64000, "like_count_str": "6.4만회", "thumbnail": "https://i.ytimg.com/vi/nW03L-M8iiE/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/nW03L-M8iiE", "type": "video"}, {"rank": 19, "rank_change": "SAME", "id": "FYZS-3VW9f8", "title": "전국 맛집 기행 - 현지인들만 아는 숨겨진 50년 전통 노포의 비밀 육수 레시피", "channel": "맛상무", "category": "음식/맛집", "published_at": "2026-11-13", "duration": "14:22", "view_count": 945000, "view_count_str": "94.5만회", "like_count": 42000, "like_count_str": "4.2만회", "thumbnail": "https://i.ytimg.com/vi/FYZS-3VW9f8/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/FYZS-3VW9f8", "type": "video"}, {"rank": 20, "rank_change": "UP", "id": "fJ9rUzIMcZQ", "title": "Queen - Bohemian Rhapsody (Official Music Video Remastered 4K)", "channel": "Queen Official", "category": "음악", "published_at": "2026-11-13", "duration": "05:59", "view_count": 1680000000, "view_count_str": "16.8억회", "like_count": 12000000, "like_count_str": "1200만회", "thumbnail": "https://i.ytimg.com/vi/fJ9rUzIMcZQ/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/fJ9rUzIMcZQ", "type": "video"}, {"rank": 21, "rank_change": "NEW", "id": "kJQP7kiw5Fk", "title": "Luis Fonsi - Despacito ft. Daddy Yankee (Global Record Breaking Hit)", "channel": "Luis Fonsi", "category": "음악", "published_at": "2026-11-13", "duration": "04:41", "view_count": 8420000000, "view_count_str": "84.2억회", "like_count": 53000000, "like_count_str": "5300만회", "thumbnail": "https://i.ytimg.com/vi/kJQP7kiw5Fk/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/kJQP7kiw5Fk", "type": "video"}, {"rank": 22, "rank_change": "UP", "id": "9bZkp7q19f0", "title": "PSY - GANGNAM STYLE(강남스타일) M/V 12주년 기념 리마스터", "channel": "officialpsy", "category": "음악", "published_at": "2026-11-13", "duration": "04:12", "view_count": 5120000000, "view_count_str": "51.2억회", "like_count": 29000000, "like_count_str": "2900만회", "thumbnail": "https://i.ytimg.com/vi/9bZkp7q19f0/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/9bZkp7q19f0", "type": "video"}], "shorts": [{"rank": 1, "rank_change": "NEW", "id": "1t71zmUF7JA", "title": "외국인들에게 인기있는 한국길거리 음식 BEST5 #shorts", "channel": "새로움", "channel_id": "UCYLNV55nvMp-7MJ0Iu5l5ig", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "01:01", "view_count": 5, "view_count_str": "5회", "like_count": 0, "like_count_str": "0회", "thumbnail": "https://i.ytimg.com/vi/1t71zmUF7JA/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARhlIFcoUjAPuAL3GA==&rs=AOn4CLCrd1ZGbSvjmfOtW_JBljdOFjFV-w", "embed_url": "https://www.youtube.com/embed/1t71zmUF7JA", "type": "shorts"}, {"rank": 2, "rank_change": "SAME", "id": "fOSt1HqQ-Lc", "title": "한국인기 ㄷㄷ.. 이정도였어..? 국뽕주의 #shorts", "channel": "방구석 여행가 JIN", "channel_id": "UCNk2ZxvOtGL1ypurqdtNcpg", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "01:01", "view_count": 872, "view_count_str": "872회", "like_count": 43, "like_count_str": "43회", "thumbnail": "https://i.ytimg.com/vi/fOSt1HqQ-Lc/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARhiIGUoUTAPuAL3GA==&rs=AOn4CLAUV0zb4uo8B5FqZXNlu77y5ugpHQ", "embed_url": "https://www.youtube.com/embed/fOSt1HqQ-Lc", "type": "shorts"}, {"rank": 3, "rank_change": "SAME", "id": "ql1s0pdMrwo", "title": "이국적인 음식중 한국 음식의 매운맛이 인기인 이유  #잡지식 #shorts", "channel": "잡.간.단 (잡지식을 쉽고 간단하게)", "channel_id": "UC0cjMX_Ea6q2SBOY3cADIsA", "category": "지식/교양", "published_at": "2026-11-13", "duration": "01:01", "view_count": 3, "view_count_str": "3회", "like_count": 0, "like_count_str": "0회", "thumbnail": "https://i.ytimg.com/vi/ql1s0pdMrwo/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARh_IBooEzAPuAL3GA==&rs=AOn4CLBIUHWduHuSa9vaZ-EwNjwfixiZVw", "embed_url": "https://www.youtube.com/embed/ql1s0pdMrwo", "type": "shorts"}, {"rank": 4, "rank_change": "SAME", "id": "3JAYbC1vMCY", "title": "일본의 인기 유튜버, 한국의 좋은 점을 말하다 #shorts #れてんジャダム", "channel": "Reviews from the world", "channel_id": "UCus8ZAuCkMD1YhNFsugmUFg", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "01:01", "view_count": 1557, "view_count_str": "1,557회", "like_count": 77, "like_count_str": "77회", "thumbnail": "https://i.ytimg.com/vi/3JAYbC1vMCY/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARhlIGUoZTAPuAL3GA==&rs=AOn4CLBkOpEMIGUdFejQAYHF7ftCn2Ij3Q", "embed_url": "https://www.youtube.com/embed/3JAYbC1vMCY", "type": "shorts"}, {"rank": 5, "rank_change": "SAME", "id": "KrZRsRcamW8", "title": "한국 궁궐 찾는 외국인 4명 중 1명  압도적 인기!", "channel": "jamestv - 뉴스, 정보성 쇼츠, 잼통령소식", "channel_id": "UCU-yhOIFoejXgTXNXEZs4vw", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "00:36", "view_count": 2264, "view_count_str": "2,264회", "like_count": 113, "like_count_str": "113회", "thumbnail": "https://i.ytimg.com/vi/KrZRsRcamW8/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLDLFc03XUCwhfip7HT05MEy3TIp8Q", "embed_url": "https://www.youtube.com/embed/KrZRsRcamW8", "type": "shorts"}, {"rank": 6, "rank_change": "SAME", "id": "ck2ohtpFDmo", "title": "한국 남자가 전 세계적으로 인기있는 이유는 ?", "channel": "야무지게쇼핑", "channel_id": "UCVu6JajyOt8WdAoQ3SVeV0Q", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "00:55", "view_count": 219, "view_count_str": "219회", "like_count": 10, "like_count_str": "10회", "thumbnail": "https://i.ytimg.com/vi/ck2ohtpFDmo/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgBtgmAAtAFigIMCAAQARhlIFkoVDAPuAL3GA==&rs=AOn4CLBLYUvHEyaTQEMqe983qtejq5GegA", "embed_url": "https://www.youtube.com/embed/ck2ohtpFDmo", "type": "shorts"}, {"rank": 7, "rank_change": "SAME", "id": "bWrGbJ6swLE", "title": "\"한국 '검은 반도체' 세계적 인기\"…BBC가 주목한 이것?｜지금 이 쇼츠", "channel": "JTBC News", "channel_id": "UCsU-I-vHLiaMfV_ceaYz5rQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "01:03", "view_count": 2228, "view_count_str": "2,228회", "like_count": 111, "like_count_str": "111회", "thumbnail": "https://i.ytimg.com/vi/bWrGbJ6swLE/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLDeOeJvqSTWuDm13riF-WDS7YNizg", "embed_url": "https://www.youtube.com/embed/bWrGbJ6swLE", "type": "shorts"}, {"rank": 8, "rank_change": "SAME", "id": "Jv3KT7BSdIg", "title": "한국에서 가장 인기 있는 직업과 그에 대한 전망 (Korea's Most Popular Jobs and Their Prospects)#shorts", "channel": "ALIT(Artience Life & Informaion Transfer)", "channel_id": "UCm3PsR3tQjZdVzsg3I7HEww", "category": "음악", "published_at": "2026-11-13", "duration": "01:01", "view_count": 10, "view_count_str": "10회", "like_count": 0, "like_count_str": "0회", "thumbnail": "https://i.ytimg.com/vi/Jv3KT7BSdIg/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARhyIFIoPTAPuAL3GA==&rs=AOn4CLAOk3f-JdpM2Y2ZEePFGLOrrkKA_g", "embed_url": "https://www.youtube.com/embed/Jv3KT7BSdIg", "type": "shorts"}, {"rank": 9, "rank_change": "NEW", "id": "3nOa6C84xcs", "title": "한국 남자는 진짜 해외에서 인기가 많을까? 솔직 인터뷰 #shorts", "channel": "브이마니아", "category": "일상/이슈", "published_at": "2026-11-13", "duration": "00:58", "view_count": 4280000, "view_count_str": "428만회", "like_count": 230000, "like_count_str": "23.0만회", "thumbnail": "https://i.ytimg.com/vi/3nOa6C84xcs/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/3nOa6C84xcs", "type": "shorts"}, {"rank": 10, "rank_change": "UP", "id": "KjVY_IXLbBk", "title": "해외에서 난리 난 의외의 K-아이템 TOP 3! #쇼츠", "channel": "간다효", "category": "지식/정보", "published_at": "2026-11-13", "duration": "00:45", "view_count": 2470000, "view_count_str": "247만회", "like_count": 150000, "like_count_str": "15.0만회", "thumbnail": "https://i.ytimg.com/vi/KjVY_IXLbBk/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/KjVY_IXLbBk", "type": "shorts"}, {"rank": 11, "rank_change": "UP", "id": "Wj6wV2gzvmg", "title": "외국인들이 한국 지하철 타고 경악한 진짜 이유 ㄷㄷ #shorts", "channel": "AtoZ", "category": "문화/여행", "published_at": "2026-11-13", "duration": "00:39", "view_count": 1890000, "view_count_str": "189만회", "like_count": 98000, "like_count_str": "9.8만회", "thumbnail": "https://i.ytimg.com/vi/Wj6wV2gzvmg/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/Wj6wV2gzvmg", "type": "shorts"}, {"rank": 12, "rank_change": "DOWN", "id": "7wtfhZwyrcc", "title": "고양이에게 거울을 보여줬을 때 반응 ㅋㅋㅋ 심쿵 주의 #shorts", "channel": "냥냥펀치", "category": "반려동물", "published_at": "2026-11-13", "duration": "00:24", "view_count": 3420000, "view_count_str": "342만회", "like_count": 320000, "like_count_str": "32.0만회", "thumbnail": "https://i.ytimg.com/vi/7wtfhZwyrcc/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/7wtfhZwyrcc", "type": "shorts"}, {"rank": 13, "rank_change": "SAME", "id": "L_LUpnjgPso", "title": "마술사가 길거리에서 사람들을 멘붕에 빠뜨리는 법 #shorts", "channel": "매직트릭스", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "00:52", "view_count": 1650000, "view_count_str": "165만회", "like_count": 84000, "like_count_str": "8.4만회", "thumbnail": "https://i.ytimg.com/vi/L_LUpnjgPso/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/L_LUpnjgPso", "type": "shorts"}]}, "GLOBAL": {"videos": [{"rank": 1, "rank_change": "NEW", "id": "xiZUf98A1Ts", "title": "Tyla - CHANEL (Official Music Video)", "channel": "Tyla", "channel_id": "UC8HOgNWipVorrlBH8oN2R-A", "category": "음악", "published_at": "2026-11-13", "duration": "03:10", "view_count": 163198972, "view_count_str": "1.6억회", "like_count": 8159948, "like_count_str": "816.0만회", "thumbnail": "https://i.ytimg.com/vi/xiZUf98A1Ts/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCZQlaZ7KGHGNEA1HoUTWE1e0567w", "embed_url": "https://www.youtube.com/embed/xiZUf98A1Ts", "type": "video"}, {"rank": 2, "rank_change": "NEW", "id": "SZpiiixlHWY", "title": "Tyla - IS IT (Official Music Video)", "channel": "Tyla", "channel_id": "UC8HOgNWipVorrlBH8oN2R-A", "category": "음악", "published_at": "2026-11-13", "duration": "02:41", "view_count": 60122188, "view_count_str": "6012.2만회", "like_count": 3006109, "like_count_str": "300.6만회", "thumbnail": "https://i.ytimg.com/vi/SZpiiixlHWY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAQBp4jqxJqDpK288KHhCuc-GF__g", "embed_url": "https://www.youtube.com/embed/SZpiiixlHWY", "type": "video"}, {"rank": 3, "rank_change": "NEW", "id": "efN5IyTfFoc", "title": "My Silver Night (Habibi) [Arabic Version] - Kate-Margret, Tender May [Official Video]", "channel": "Tender May", "channel_id": "UC3qZXWU3TVRV508HyEklv5A", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "04:39", "view_count": 775297, "view_count_str": "77.5만회", "like_count": 38764, "like_count_str": "3.9만회", "thumbnail": "https://i.ytimg.com/vi/efN5IyTfFoc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBvFDDMhs5bNIPhaa7kO1RpXfDY8w", "embed_url": "https://www.youtube.com/embed/efN5IyTfFoc", "type": "video"}, {"rank": 4, "rank_change": "SAME", "id": "6OzP09nC79o", "title": "Rema - TEA", "channel": "Rema", "channel_id": "UCHGF6zfD2gwLuke95X3CKFQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "04:01", "view_count": 9813316, "view_count_str": "981.3만회", "like_count": 490665, "like_count_str": "49.1만회", "thumbnail": "https://i.ytimg.com/vi/6OzP09nC79o/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAh6LxoSNE4MvMPf2ovrsyBK1n87g", "embed_url": "https://www.youtube.com/embed/6OzP09nC79o", "type": "video"}, {"rank": 5, "rank_change": "SAME", "id": "k2qgadSvNyU", "title": "Dua Lipa - New Rules (Official Music Video)", "channel": "Dua Lipa", "channel_id": "UC-J-KZfRV8c13fOCkhXdLiQ", "category": "음악", "published_at": "2026-11-13", "duration": "03:45", "view_count": 3349357641, "view_count_str": "33.5억회", "like_count": 167467882, "like_count_str": "1.7억회", "thumbnail": "https://i.ytimg.com/vi/k2qgadSvNyU/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAmBREItHdgjGfABZCf67FrbvIdfQ", "embed_url": "https://www.youtube.com/embed/k2qgadSvNyU", "type": "video"}, {"rank": 6, "rank_change": "SAME", "id": "2vyR1riQNR4", "title": "TOP 10 Future Stadiums WorldWide (3d animations)", "channel": "Bondibot", "channel_id": "UCxcoj4EtEjOwWCxJbw4Qvrw", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "10:41", "view_count": 25642, "view_count_str": "2.6만회", "like_count": 1282, "like_count_str": "1,282회", "thumbnail": "https://i.ytimg.com/vi/2vyR1riQNR4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD6xytT76zrV3mW8OcvIByLYJKbaw", "embed_url": "https://www.youtube.com/embed/2vyR1riQNR4", "type": "video"}, {"rank": 7, "rank_change": "SAME", "id": "2EDCpDXMowc", "title": "Big Time Rush - Worldwide (Official Video)", "channel": "Big Time Rush", "channel_id": "UCrX2OMYTBcodUKQMBLfMrJQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "03:03", "view_count": 183209331, "view_count_str": "1.8억회", "like_count": 9160466, "like_count_str": "916.0만회", "thumbnail": "https://i.ytimg.com/vi/2EDCpDXMowc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCDt4q8QxOM9wBCiNyY8d5f6SUu5g", "embed_url": "https://www.youtube.com/embed/2EDCpDXMowc", "type": "video"}, {"rank": 8, "rank_change": "SAME", "id": "ey41u8CC2l4", "title": "Top 5 Worldwide Hits Of Each Year (1956 - 2019)", "channel": "Hot Music Charts", "channel_id": "UCG_Zg8auRCa9o3HURyM5u5A", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "32:43", "view_count": 3261313, "view_count_str": "326.1만회", "like_count": 163065, "like_count_str": "16.3만회", "thumbnail": "https://i.ytimg.com/vi/ey41u8CC2l4/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBx3FEDgoQTV24LzONvOkWr72-MqA", "embed_url": "https://www.youtube.com/embed/ey41u8CC2l4", "type": "video"}, {"rank": 9, "rank_change": "SAME", "id": "1e5oKp-tCY4", "title": "Pete & Bas - Mr Worldwide [Music Video] | GRM Daily", "channel": "GRM Daily", "channel_id": "UCqTwKvjbTENZDGbz2si47ag", "category": "음악", "published_at": "2026-11-13", "duration": "03:01", "view_count": 10366124, "view_count_str": "1036.6만회", "like_count": 518306, "like_count_str": "51.8만회", "thumbnail": "https://i.ytimg.com/vi/1e5oKp-tCY4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCCK3Xy-1HBO_h7fWI60RIfpsyKMw", "embed_url": "https://www.youtube.com/embed/1e5oKp-tCY4", "type": "video"}, {"rank": 10, "rank_change": "SAME", "id": "_mUpBqTW5rM", "title": "100 Hilarious Videos That Went Viral Worldwide!!", "channel": "sushi ninja /すし忍者", "channel_id": "UCVgbGBuLIkDS5AgD-RoEu2w", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "20:03", "view_count": 3122, "view_count_str": "3,122회", "like_count": 156, "like_count_str": "156회", "thumbnail": "https://i.ytimg.com/vi/_mUpBqTW5rM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBzgHHwmytGFpbMczYy-XO2QAvOFw", "embed_url": "https://www.youtube.com/embed/_mUpBqTW5rM", "type": "video"}, {"rank": 11, "rank_change": "SAME", "id": "HMqgVXSvwGo", "title": "Pitbull - Fireball (Official Video) ft. John Ryan", "channel": "Pitbull", "channel_id": "UCv8nzwVPQDRjkPCkEsOdEwA", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "04:02", "view_count": 435188821, "view_count_str": "4.4억회", "like_count": 21759441, "like_count_str": "2175.9만회", "thumbnail": "https://i.ytimg.com/vi/HMqgVXSvwGo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDsJT4372OT3SKCegN--kJerrnd5w", "embed_url": "https://www.youtube.com/embed/HMqgVXSvwGo", "type": "video"}, {"rank": 12, "rank_change": "SAME", "id": "Ai8qot4BkGg", "title": "Top 20 Highest-Grossing Movies in the World 2026 So Far | Worldwide Box Office", "channel": "Data Vanta", "channel_id": "UCOIBcdSCweqPagDWjqytEzQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "02:22", "view_count": 8, "view_count_str": "8회", "like_count": 0, "like_count_str": "0회", "thumbnail": "https://i.ytimg.com/vi/Ai8qot4BkGg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBSfO7wf3IA9CGpV1dVKyG8xTxVww", "embed_url": "https://www.youtube.com/embed/Ai8qot4BkGg", "type": "video"}, {"rank": 13, "rank_change": "SAME", "id": "gCLUIzOsgGg", "title": "Fireboy DML, Asake - Bandana (Official Video)", "channel": "Fireboy DML", "channel_id": "UCvrQdOvBRW-ycBQ32o1BCQw", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "03:02", "view_count": 222987893, "view_count_str": "2.2억회", "like_count": 11149394, "like_count_str": "1114.9만회", "thumbnail": "https://i.ytimg.com/vi/gCLUIzOsgGg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBoxYx9IBhaP_oKnXL7oyqbcQrdrA", "embed_url": "https://www.youtube.com/embed/gCLUIzOsgGg", "type": "video"}, {"rank": 14, "rank_change": "SAME", "id": "CdXesX6mYUE", "title": "Pitbull - International Love (Official Video) ft. Chris Brown", "channel": "Pitbull", "channel_id": "UCv8nzwVPQDRjkPCkEsOdEwA", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "04:09", "view_count": 1083154339, "view_count_str": "10.8억회", "like_count": 54157716, "like_count_str": "5415.8만회", "thumbnail": "https://i.ytimg.com/vi/CdXesX6mYUE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB-lTDoAtDpBJDBFOnFrolL2KkqGA", "embed_url": "https://www.youtube.com/embed/CdXesX6mYUE", "type": "video"}, {"rank": 15, "rank_change": "SAME", "id": "t4H_Zoh7G5A", "title": "Jennifer Lopez, Pitbull - On The Floor (Official Music Video)", "channel": "Jennifer Lopez", "channel_id": "UCr8RjWUQ_9KYcIPmWiqBroQ", "category": "음악", "published_at": "2026-11-13", "duration": "04:27", "view_count": 2973320740, "view_count_str": "29.7억회", "like_count": 148666037, "like_count_str": "1.5억회", "thumbnail": "https://i.ytimg.com/vi/t4H_Zoh7G5A/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCtdtzLP8B3oYeHYocSrrIGX5OhIA", "embed_url": "https://www.youtube.com/embed/t4H_Zoh7G5A", "type": "video"}, {"rank": 16, "rank_change": "NEW", "id": "0e3GPea1Tyg", "title": "$456,000 Squid Game In Real Life! - MrBeast", "channel": "MrBeast", "category": "Entertainment", "published_at": "2026-11-13", "duration": "25:41", "view_count": 642000000, "view_count_str": "6.4억회", "like_count": 17000000, "like_count_str": "1700만회", "thumbnail": "https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/0e3GPea1Tyg", "type": "video"}, {"rank": 17, "rank_change": "UP", "id": "k85mRPqvMbE", "title": "I Spent 7 Days In Solitary Confinement - Extreme Challenge", "channel": "MrBeast", "category": "Entertainment", "published_at": "2026-11-13", "duration": "20:18", "view_count": 185000000, "view_count_str": "1.8억회", "like_count": 8900000, "like_count_str": "890만회", "thumbnail": "https://i.ytimg.com/vi/k85mRPqvMbE/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/k85mRPqvMbE", "type": "video"}, {"rank": 18, "rank_change": "UP", "id": "JGwWNGJdvx8", "title": "Ed Sheeran - Shape of You (Official Music Video)", "channel": "Ed Sheeran", "category": "Music", "published_at": "2026-11-13", "duration": "04:23", "view_count": 6200000000, "view_count_str": "62.0억회", "like_count": 33000000, "like_count_str": "3300만회", "thumbnail": "https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/JGwWNGJdvx8", "type": "video"}, {"rank": 19, "rank_change": "DOWN", "id": "YQHsXMglC9A", "title": "Adele - Hello (Official Music Video 4K)", "channel": "Adele", "category": "Music", "published_at": "2026-11-13", "duration": "06:06", "view_count": 3100000000, "view_count_str": "31.0억회", "like_count": 19000000, "like_count_str": "1900만회", "thumbnail": "https://i.ytimg.com/vi/YQHsXMglC9A/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/YQHsXMglC9A", "type": "video"}, {"rank": 20, "rank_change": "SAME", "id": "OPf0YbXqDm0", "title": "Mark Ronson - Uptown Funk ft. Bruno Mars", "channel": "MarkRonsonVEVO", "category": "Music", "published_at": "2026-11-13", "duration": "04:30", "view_count": 5100000000, "view_count_str": "51.0억회", "like_count": 22000000, "like_count_str": "2200만회", "thumbnail": "https://i.ytimg.com/vi/OPf0YbXqDm0/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/OPf0YbXqDm0", "type": "video"}], "shorts": [{"rank": 1, "rank_change": "NEW", "id": "OlpOe7HZy1E", "title": "#Viral #Trending #Worldwide #International #GlobalAudience #YouTubeShorts #Shorts #ViralVideo", "channel": "music pop", "channel_id": "UCFtyA8VemTuasDpwTxPiKyQ", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "01:03", "view_count": 37, "view_count_str": "37회", "like_count": 1, "like_count_str": "1회", "thumbnail": "https://i.ytimg.com/vi/OlpOe7HZy1E/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGEoVTAP&rs=AOn4CLBNBRhBR-M2JfPzOZE2TbtWFpVrUA", "embed_url": "https://www.youtube.com/embed/OlpOe7HZy1E", "type": "shorts"}, {"rank": 2, "rank_change": "NEW", "id": "RPYjWXfnriU", "title": "Solo single na 'The Astronaut' ni Jin ng BTS, trending worldwide | SONA", "channel": "GMA News", "channel_id": "UCqYw-CTd1dU2yGI71sEyqNw", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "00:40", "view_count": 2975, "view_count_str": "2,975회", "like_count": 148, "like_count_str": "148회", "thumbnail": "https://i.ytimg.com/vi/RPYjWXfnriU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBr900O143uDr7NAECghNbv2Ja4kQ", "embed_url": "https://www.youtube.com/embed/RPYjWXfnriU", "type": "shorts"}, {"rank": 3, "rank_change": "SAME", "id": "hxl9Y1a_8C4", "title": "Natural video #vairalvideo #edit #everyone #shorts #viral ", "channel": " Next Viral Studio", "channel_id": "UCW2EZrxGsmMyxDUCGWb_6Qw", "category": "엔터테인먼트", "published_at": "2026-11-13", "duration": "00:20", "view_count": 26, "view_count_str": "26회", "like_count": 1, "like_count_str": "1회", "thumbnail": "https://i.ytimg.com/vi/hxl9Y1a_8C4/hqdefault.jpg?sqp=-oaymwE2COADEI4CSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB1AaAAuADigIMCAAQARgkIGUoJTAP&rs=AOn4CLBSgsjyEuzSaIkoupIeLIPZdcYeOw", "embed_url": "https://www.youtube.com/embed/hxl9Y1a_8C4", "type": "shorts"}, {"rank": 4, "rank_change": "NEW", "id": "jNQXAC9IVRw", "title": "Me at the zoo - The very first video ever uploaded to YouTube #shorts", "channel": "jawed", "category": "History/Memes", "published_at": "2026-11-13", "duration": "00:19", "view_count": 320000000, "view_count_str": "3.2억회", "like_count": 16000000, "like_count_str": "1600만회", "thumbnail": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/jNQXAC9IVRw", "type": "shorts"}, {"rank": 5, "rank_change": "UP", "id": "kxpcVDA0UfQ", "title": "Surviving 100 Days in Hardcore Minecraft in 60 Seconds #shorts", "channel": "Luke TheNotable", "category": "Gaming", "published_at": "2026-11-13", "duration": "00:59", "view_count": 45000000, "view_count_str": "4500만회", "like_count": 3200000, "like_count_str": "320만회", "thumbnail": "https://i.ytimg.com/vi/kxpcVDA0UfQ/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/kxpcVDA0UfQ", "type": "shorts"}, {"rank": 6, "rank_change": "UP", "id": "sO4ePquZ_hI", "title": "Mind-blowing Science Experiment: Liquid Nitrogen vs Hot Water #shorts", "channel": "Action Lab", "category": "Science", "published_at": "2026-11-13", "duration": "00:48", "view_count": 89000000, "view_count_str": "8900만회", "like_count": 6400000, "like_count_str": "640만회", "thumbnail": "https://i.ytimg.com/vi/sO4ePquZ_hI/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/sO4ePquZ_hI", "type": "shorts"}, {"rank": 7, "rank_change": "DOWN", "id": "C0DPdy98e4c", "title": "Insane Basketball Trick Shot From 100 Feet High! #shorts", "channel": "Dude Perfect", "category": "Sports", "published_at": "2026-11-13", "duration": "00:35", "view_count": 72000000, "view_count_str": "7200만회", "like_count": 5100000, "like_count_str": "510만회", "thumbnail": "https://i.ytimg.com/vi/C0DPdy98e4c/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/C0DPdy98e4c", "type": "shorts"}, {"rank": 8, "rank_change": "SAME", "id": "rZ43d4R_a40", "title": "Can You Spot The Difference In 10 Seconds? #shorts", "channel": "Bright Side", "category": "Puzzles", "published_at": "2026-11-13", "duration": "00:40", "view_count": 38000000, "view_count_str": "3800만회", "like_count": 2100000, "like_count_str": "210만회", "thumbnail": "https://i.ytimg.com/vi/rZ43d4R_a40/hqdefault.jpg", "embed_url": "https://www.youtube.com/embed/rZ43d4R_a40", "type": "shorts"}]}};/*__DATA_END__*/
+  </script>
+
+  <script>
+    // 상태 관리
+    let currentRegion = 'KR';        // 'KR' or 'GLOBAL'
+    let currentType = 'videos';       // 'videos' or 'shorts'
+    let currentCategory = '전체';
+    let currentSearchQuery = '';
+    let currentSort = 'rank';
+    let currentViewMode = 'gallery';  // 'gallery' or 'list'
+    let isBookmarkOnly = false;
+    let bookmarkedIds = JSON.parse(localStorage.getItem('yt_anti_bookmarks') || '[]');
+    let currentModalVideoId = null;
+    let currentShortsIndex = 0;
+    let displayedItems = [];
+
+    // 차트 인스턴스
+    let rankingChartInstance = null;
+    let categoryChartInstance = null;
+
+    // 초기화
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      updateBookmarkBadge();
+      
+      // 데이터 로드: 1) window.YOUTUBE_DATA 인라인 검사 -> 2) youtube_trends_data.json fetch 시도
+      if (!window.YOUTUBE_DATA) {
+        try {
+          const resp = await fetch('youtube_trends_data.json');
+          if (resp.ok) {
+            window.YOUTUBE_DATA = await resp.json();
+          }
+        } catch (e) {
+          console.log('Local JSON fetch restricted, waiting for inline data...');
+        }
+      }
+
+      if (window.YOUTUBE_DATA) {
+        applyDataToUI();
+      } else {
+        // 데이터가 아직 없을 때 기본 더미 안내
+        console.warn('No YouTube data loaded yet.');
+      }
+
+      // 키보드 ESC로 모달 닫기
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal('videoModal');
+          closeModal('shortsModal');
+          closeModal('scheduleModal');
+        }
+      });
+    });
+
+    // 메인 UI 렌더링
+    function applyDataToUI() {
+      if (!window.YOUTUBE_DATA) return;
+
+      // 갱신 일시
+      if (window.YOUTUBE_DATA.last_updated) {
+        document.getElementById('lastUpdatedText').innerText = window.YOUTUBE_DATA.last_updated;
+      }
+
+      // 필터링된 데이터 셋 추출
+      const rawList = (window.YOUTUBE_DATA[currentRegion] && window.YOUTUBE_DATA[currentRegion][currentType]) || [];
+      
+      // 카테고리 목록 동적 생성
+      renderCategoryChips(rawList);
+
+      // 필터 및 정렬 적용
+      filterAndRender();
+    }
+
+    // 지역 변경 (국내 vs 해외)
+    function setRegion(region) {
+      currentRegion = region;
+      
+      const krBtn = document.getElementById('regionKRBtn');
+      const glBtn = document.getElementById('regionGLBtn');
+      
+      if (region === 'KR') {
+        krBtn.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-bold bg-brand-red text-white shadow-md transition";
+        glBtn.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition";
+      } else {
+        glBtn.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-bold bg-brand-red text-white shadow-md transition";
+        krBtn.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition";
+      }
+
+      currentCategory = '전체';
+      applyDataToUI();
+    }
+
+    // 미디어 타입 변경 (롱폼 영상 vs 쇼츠)
+    function setMediaType(type) {
+      currentType = type;
+
+      const vBtn = document.getElementById('typeVideoBtn');
+      const sBtn = document.getElementById('typeShortsBtn');
+
+      if (type === 'videos') {
+        vBtn.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-bold bg-slate-700 text-white shadow-md transition";
+        sBtn.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition";
+      } else {
+        sBtn.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-950 shadow-md transition";
+        vBtn.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition";
+      }
+
+      currentCategory = '전체';
+      applyDataToUI();
+    }
+
+    // 카테고리 칩 렌더링
+    function renderCategoryChips(items) {
+      const catCount = {};
+      items.forEach(it => {
+        const c = it.category || '기타';
+        catCount[c] = (catCount[c] || 0) + 1;
+      });
+
+      const container = document.getElementById('categoryChips');
+      let html = `
+        <button onclick="filterCategory('전체')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold ${currentCategory === '전체' ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} whitespace-nowrap transition">
+          전체 (${items.length})
+        </button>
+      `;
+
+      Object.keys(catCount).forEach(cat => {
+        const isActive = currentCategory === cat;
+        html += `
+          <button onclick="filterCategory('${cat}')" class="cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold ${isActive ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} whitespace-nowrap transition">
+            ${cat} (${catCount[cat]})
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // 카테고리 필터 선택
+    function filterCategory(cat) {
+      currentCategory = cat;
+      const chips = document.querySelectorAll('.cat-chip');
+      chips.forEach(c => {
+        if (c.innerText.startsWith(cat)) {
+          c.className = "cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white whitespace-nowrap transition";
+        } else {
+          c.className = "cat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition";
+        }
+      });
+      filterAndRender();
+    }
+
+    // 검색 핸들러
+    function handleSearch(val) {
+      currentSearchQuery = val.trim().toLowerCase();
+      filterAndRender();
+    }
+
+    // 정렬 핸들러
+    function handleSort(val) {
+      currentSort = val;
+      filterAndRender();
+    }
+
+    // 필터링 및 렌더링 총괄
+    function filterAndRender() {
+      const rawList = (window.YOUTUBE_DATA[currentRegion] && window.YOUTUBE_DATA[currentRegion][currentType]) || [];
+
+      let filtered = rawList.filter(item => {
+        // 1. 카테고리 필터
+        if (currentCategory !== '전체' && item.category !== currentCategory) {
+          return false;
+        }
+        // 2. 검색어 필터
+        if (currentSearchQuery) {
+          const matchTitle = item.title && item.title.toLowerCase().includes(currentSearchQuery);
+          const matchChannel = item.channel && item.channel.toLowerCase().includes(currentSearchQuery);
+          if (!matchTitle && !matchChannel) return false;
+        }
+        // 3. 북마크 전용 필터
+        if (isBookmarkOnly) {
+          if (!bookmarkedIds.includes(item.id)) return false;
+        }
+        return true;
+      });
+
+      // 정렬
+      if (currentSort === 'views') {
+        filtered.sort((a, b) => (b.view_count || 0) - (a.view_count || 0));
+      } else if (currentSort === 'likes') {
+        filtered.sort((a, b) => (b.like_count || 0) - (a.like_count || 0));
+      } else {
+        filtered.sort((a, b) => (a.rank || 0) - (b.rank || 0));
+      }
+
+      displayedItems = filtered;
+      document.getElementById('itemCount').innerText = filtered.length;
+
+      // KPI 업데이트
+      updateKPIs(rawList, filtered);
+
+      // 차트 업데이트
+      updateCharts(filtered);
+
+      // 뷰 렌더링
+      if (filtered.length === 0) {
+        document.getElementById('emptyState').classList.remove('hidden');
+        document.getElementById('galleryContainer').innerHTML = '';
+        document.getElementById('listTableBody').innerHTML = '';
+      } else {
+        document.getElementById('emptyState').classList.add('hidden');
+        renderGallery(filtered);
+        renderList(filtered);
+      }
+
+      lucide.createIcons();
+    }
+
+    // KPI 카드 업데이트
+    function updateKPIs(rawList, filtered) {
+      if (rawList.length > 0) {
+        const top1 = rawList[0];
+        document.getElementById('kpiTopTitle').innerText = top1.title || '-';
+        document.getElementById('kpiTopTitle').title = top1.title || '';
+        document.getElementById('kpiTopChannel').innerText = (top1.channel || '') + ` • ${top1.view_count_str || ''}`;
+      }
+
+      if (filtered.length > 0) {
+        const totalViews = filtered.reduce((acc, cur) => acc + (cur.view_count || 0), 0);
+        const avg = Math.round(totalViews / filtered.length);
+        document.getElementById('kpiAvgViews').innerText = formatKoreanNumber(avg);
+
+        // 최다 카테고리 계산
+        const cats = {};
+        filtered.forEach(it => cats[it.category] = (cats[it.category] || 0) + 1);
+        let maxCat = '-';
+        let maxVal = 0;
+        Object.entries(cats).forEach(([k, v]) => {
+          if (v > maxVal) { maxVal = v; maxCat = k; }
+        });
+        document.getElementById('kpiTopCategory').innerText = maxCat;
+        const ratio = Math.round((maxVal / filtered.length) * 100);
+        document.getElementById('kpiTopCategoryRatio').innerText = `전체의 ${ratio}% (${maxVal}건)`;
+      } else {
+        document.getElementById('kpiAvgViews').innerText = '0회';
+        document.getElementById('kpiTopCategory').innerText = '-';
+        document.getElementById('kpiTopCategoryRatio').innerText = '0%';
+      }
+    }
+
+    // 갤러리 카드 뷰 렌더링
+    function renderGallery(items) {
+      const container = document.getElementById('galleryContainer');
+      let html = '';
+
+      items.forEach((item, idx) => {
+        const isShorts = item.type === 'shorts' || currentType === 'shorts';
+        const isBookmarked = bookmarkedIds.includes(item.id);
+        const rankColor = item.rank === 1 ? 'bg-amber-500 text-black' : (item.rank === 2 ? 'bg-slate-300 text-black' : (item.rank === 3 ? 'bg-amber-700 text-white' : 'bg-slate-900/90 text-white'));
+
+        html += `
+          <div class="glass-panel rounded-2xl overflow-hidden flex flex-col group hover:-translate-y-1 transition duration-200 shadow-lg">
+            <!-- 썸네일 영역 (클릭 시 미리보기) -->
+            <div class="relative ${isShorts ? 'aspect-[9/14]' : 'aspect-video'} bg-black overflow-hidden cursor-pointer" onclick="openPreviewModal('${item.id}', ${idx})">
+              <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+              
+              <!-- 순위 뱃지 -->
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg text-xs font-black shadow-md ${rankColor}">
+                #${item.rank}
+              </span>
+
+              <!-- 쇼츠 또는 재생시간 뱃지 -->
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-black/80 text-white backdrop-blur-sm">
+                ${isShorts ? '⚡ 쇼츠' : item.duration}
+              </span>
+
+              <!-- 호버 재생 오버레이 -->
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition">
+                  <i data-lucide="play" class="w-6 h-6 fill-white ml-0.5"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- 카드 본문 정보 -->
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">${item.category}</span>
+                  <span>${item.published_at}</span>
+                </div>
+                <h3 class="text-sm font-bold text-white line-clamp-2 leading-snug group-hover:text-red-400 transition" title="${item.title}">
+                  ${item.title}
+                </h3>
+              </div>
+
+              <!-- 채널 및 통계 -->
+              <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                <div class="truncate mr-2">
+                  <span class="font-medium text-slate-300 truncate block">${item.channel}</span>
+                  <div class="flex items-center space-x-2 text-[11px] text-slate-400 mt-0.5">
+                    <span>조회 ${item.view_count_str}</span>
+                    <span>•</span>
+                    <span>좋아요 ${item.like_count_str}</span>
+                  </div>
+                </div>
+
+                <!-- 북마크 버튼 -->
+                <button onclick="toggleBookmark('${item.id}', event)" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-amber-400 transition" title="보관함에 저장">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400 text-amber-400' : ''}"></i>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // 리스트 테이블 뷰 렌더링
+    function renderList(items) {
+      const tbody = document.getElementById('listTableBody');
+      let html = '';
+
+      items.forEach((item, idx) => {
+        const isShorts = item.type === 'shorts' || currentType === 'shorts';
+        const isBookmarked = bookmarkedIds.includes(item.id);
+
+        html += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <!-- 순위 -->
+            <td class="px-4 py-3.5 text-center font-bold text-base ${item.rank <= 3 ? 'text-amber-400' : 'text-slate-300'}">
+              #${item.rank}
+            </td>
+            <!-- 콘텐츠 정보 -->
+            <td class="px-4 py-3.5">
+              <div class="flex items-center space-x-3">
+                <div class="relative w-20 h-12 bg-black rounded-lg overflow-hidden flex-shrink-0 cursor-pointer" onclick="openPreviewModal('${item.id}', ${idx})">
+                  <img src="${item.thumbnail}" alt="" class="w-full h-full object-cover">
+                  <span class="absolute bottom-1 right-1 text-[9px] bg-black/80 px-1 rounded text-white">${isShorts ? '쇼츠' : item.duration}</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-bold text-white text-sm truncate hover:text-red-400 cursor-pointer" onclick="openPreviewModal('${item.id}', ${idx})">${item.title}</p>
+                  <p class="text-xs text-slate-400 truncate">${item.channel} • ${item.published_at}</p>
+                </div>
+              </div>
+            </td>
+            <!-- 카테고리 -->
+            <td class="px-4 py-3.5 whitespace-nowrap">
+              <span class="px-2 py-1 rounded bg-slate-800 text-xs text-slate-300 font-medium">${item.category}</span>
+            </td>
+            <!-- 조회수 -->
+            <td class="px-4 py-3.5 text-right font-semibold text-slate-200 whitespace-nowrap">
+              ${item.view_count_str}
+            </td>
+            <!-- 좋아요 -->
+            <td class="px-4 py-3.5 text-right font-medium text-emerald-400 whitespace-nowrap">
+              ${item.like_count_str}
+            </td>
+            <!-- 액션/미리보기 -->
+            <td class="px-4 py-3.5 text-center whitespace-nowrap">
+              <div class="flex items-center justify-center space-x-2">
+                <button onclick="openPreviewModal('${item.id}', ${idx})" class="p-1.5 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white transition" title="화면 미리보기">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleBookmark('${item.id}', event)" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-amber-400 transition" title="보관">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400 text-amber-400' : ''}"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    // 뷰 모드 전환 (갤러리 ↔ 리스트)
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const gContainer = document.getElementById('galleryContainer');
+      const lContainer = document.getElementById('listContainer');
+      const gBtn = document.getElementById('viewGalleryBtn');
+      const lBtn = document.getElementById('viewListBtn');
+
+      if (mode === 'gallery') {
+        gContainer.classList.remove('hidden');
+        lContainer.classList.add('hidden');
+        gBtn.className = "p-1.5 rounded-md text-white bg-red-600 transition";
+        lBtn.className = "p-1.5 rounded-md text-slate-400 hover:text-white transition";
+      } else {
+        lContainer.classList.remove('hidden');
+        gContainer.classList.add('hidden');
+        lBtn.className = "p-1.5 rounded-md text-white bg-red-600 transition";
+        gBtn.className = "p-1.5 rounded-md text-slate-400 hover:text-white transition";
+      }
+    }
+
+    // 미리보기 모달 열기 (영상 vs 쇼츠 자동 판별)
+    function openPreviewModal(vid, index) {
+      currentModalVideoId = vid;
+      currentShortsIndex = index;
+      const item = displayedItems[index] || displayedItems.find(it => it.id === vid);
+      if (!item) return;
+
+      const isShorts = item.type === 'shorts' || currentType === 'shorts';
+
+      if (isShorts) {
+        // 쇼츠 전용 모달 열기
+        const modal = document.getElementById('shortsModal');
+        const iframe = document.getElementById('shortsIframe');
+        document.getElementById('shortsRankBadge').innerText = `#${item.rank || (index + 1)}`;
+        document.getElementById('shortsTitleText').innerText = item.title;
+        document.getElementById('shortsYoutubeLink').href = `https://www.youtube.com/shorts/${vid}`;
+        
+        iframe.src = `https://www.youtube.com/embed/${vid}?autoplay=1&loop=1&playlist=${vid}&rel=0`;
+        modal.classList.remove('hidden');
+      } else {
+        // 일반 롱폼 영상 모달 열기
+        const modal = document.getElementById('videoModal');
+        const iframe = document.getElementById('videoIframe');
+        document.getElementById('modalRankBadge').innerText = `#${item.rank || (index + 1)}`;
+        document.getElementById('modalVideoTitle').innerText = item.title;
+        document.getElementById('modalChannelName').innerText = item.channel;
+        document.getElementById('modalViews').innerText = `조회수 ${item.view_count_str}`;
+        document.getElementById('modalLikes').innerText = `좋아요 ${item.like_count_str}`;
+        document.getElementById('modalDuration').innerText = item.duration;
+        document.getElementById('modalYoutubeLink').href = `https://www.youtube.com/watch?v=${vid}`;
+
+        iframe.src = `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0`;
+        modal.classList.remove('hidden');
+      }
+    }
+
+    // 쇼츠 이전/다음 이동
+    function navigateShorts(dir) {
+      let nextIdx = currentShortsIndex + dir;
+      if (nextIdx < 0) nextIdx = displayedItems.length - 1;
+      if (nextIdx >= displayedItems.length) nextIdx = 0;
+      
+      const nextItem = displayedItems[nextIdx];
+      if (nextItem) {
+        openPreviewModal(nextItem.id, nextIdx);
+      }
+    }
+
+    // 모달 닫기
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      
+      // Iframe 정지
+      if (modalId === 'videoModal') {
+        document.getElementById('videoIframe').src = '';
+      } else if (modalId === 'shortsModal') {
+        document.getElementById('shortsIframe').src = '';
+      }
+    }
+
+    // 스케줄 가이드 모달 열기
+    function openScheduleGuideModal() {
+      document.getElementById('scheduleModal').classList.remove('hidden');
+    }
+
+    // 차트 업데이트 (Chart.js)
+    function updateCharts(items) {
+      const top10 = items.slice(0, 10);
+      const labels = top10.map(it => `#${it.rank} ` + (it.title.length > 12 ? it.title.substring(0, 12) + '...' : it.title));
+      const views = top10.map(it => Math.round((it.view_count || 0) / 10000)); // 만 단위
+
+      // 1. 조회수 바 차트
+      const ctxBar = document.getElementById('rankingChart').getContext('2d');
+      if (rankingChartInstance) rankingChartInstance.destroy();
+
+      rankingChartInstance = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '조회수 (만 회)',
+            data: views,
+            backgroundColor: 'rgba(255, 0, 51, 0.8)',
+            borderColor: '#FF0033',
+            borderWidth: 1,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: { color: '#94a3b8' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#cbd5e1', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // 2. 카테고리 도넛 차트
+      const catCount = {};
+      items.forEach(it => catCount[it.category] = (catCount[it.category] || 0) + 1);
+      const catLabels = Object.keys(catCount);
+      const catData = Object.values(catCount);
+
+      const ctxDoughnut = document.getElementById('categoryChart').getContext('2d');
+      if (categoryChartInstance) categoryChartInstance.destroy();
+
+      categoryChartInstance = new Chart(ctxDoughnut, {
+        type: 'doughnut',
+        data: {
+          labels: catLabels,
+          datasets: [{
+            data: catData,
+            backgroundColor: [
+              '#FF0033', '#3B82F6', '#10B981', '#F59E0B', 
+              '#8B5CF6', '#EC4899', '#6366F1', '#14B8A6'
+            ],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 10 }
+            }
+          },
+          cutout: '70%'
+        }
+      });
+    }
+
+    // 북마크 토글
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      const idx = bookmarkedIds.indexOf(id);
+      if (idx > -1) {
+        bookmarkedIds.splice(idx, 1);
+        showToast('보관함에서 삭제되었습니다.');
+      } else {
+        bookmarkedIds.push(id);
+        showToast('보관함에 저장되었습니다.');
+      }
+      localStorage.setItem('yt_anti_bookmarks', JSON.stringify(bookmarkedIds));
+      updateBookmarkBadge();
+      filterAndRender();
+    }
+
+    function toggleBookmarkOnly() {
+      isBookmarkOnly = !isBookmarkOnly;
+      const btn = document.getElementById('bookmarkToggleBtn');
+      if (isBookmarkOnly) {
+        btn.classList.add('bg-amber-500/20', 'border-amber-500/50', 'text-amber-300');
+        showToast('보관함 콘텐츠만 표시합니다.');
+      } else {
+        btn.classList.remove('bg-amber-500/20', 'border-amber-500/50', 'text-amber-300');
+        showToast('전체 콘텐츠를 표시합니다.');
+      }
+      filterAndRender();
+    }
+
+    function updateBookmarkBadge() {
+      document.getElementById('bookmarkCountBadge').innerText = bookmarkedIds.length;
+    }
+
+    // 링크 복사
+    function copyCurrentVideoLink() {
+      if (!currentModalVideoId) return;
+      const isShorts = currentType === 'shorts';
+      const url = isShorts 
+        ? `https://www.youtube.com/shorts/${currentModalVideoId}`
+        : `https://www.youtube.com/watch?v=${currentModalVideoId}`;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('YouTube 링크가 클립보드에 복사되었습니다!');
+      });
+    }
+
+    // 토스트 알림
+    function showToast(msg) {
+      const toast = document.getElementById('toastMessage');
+      document.getElementById('toastText').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    }
+
+    // 데이터 새로고침
+    async function refreshData() {
+      const icon = document.getElementById('refreshIcon');
+      icon.classList.add('animate-spin');
+      showToast('최신 데이터를 불러오는 중입니다...');
+      
+      try {
+        const resp = await fetch('youtube_trends_data.json?t=' + Date.now());
+        if (resp.ok) {
+          window.YOUTUBE_DATA = await resp.json();
+          applyDataToUI();
+          showToast('데이터가 최신으로 갱신되었습니다!');
+        }
+      } catch (e) {
+        console.error('Refresh error:', e);
+      } finally {
+        setTimeout(() => icon.classList.remove('animate-spin'), 600);
+      }
+    }
+
+    // 유틸: 한국어 숫자 포맷
+    function formatKoreanNumber(n) {
+      if (n >= 100000000) return (n / 100000000).toFixed(1) + '억회';
+      if (n >= 10000) return (n / 10000).toFixed(1) + '만회';
+      return n.toLocaleString() + '회';
+    }
+  </script>
+</body>
+</html>

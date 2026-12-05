@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "c2f80bed-bbbc-4cea-82d2-fcaae0fc7239",
+  "revision": 1,
+  "name": "오늘부터수학학원",
+  "updatedAt": "2026-10-20T10:25:21.926881Z",
+  "academy": {
+    "name": "오늘부터수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "오늘부터수학학원 공식 홈페이지입니다.",
+    "phone": "010-6233-4317",
+    "url": "http://blog.naver.com/qing4317",
+    "address": "경기 용인시 수지구 신봉동 240-5 4층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "037054bf-94ec-454c-bcae-95286f1a972e",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "c267fcca-852d-47e7-bdab-4f91892b0fbb",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "오늘부터수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "010-6233-4317",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "442bdb2e-1d07-46f7-be1a-bc28080cf340",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "신봉동 수학학원 오늘부터수학 : 네이버 블로그",
+            "body": "오늘부터수학학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "010-6233-4317",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "062e2c97-418e-43ee-97ff-bef99500ee49",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "오늘부터수학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2fe189a1-8fdf-4aa4-a736-548f9d5ed4e2",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "f48ec385-7ef7-46a6-9da1-d02257e79267",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "58e07fae-b0a1-477a-8da5-a63376a43b49",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "644239ce-d28b-4cc8-8969-9f1ce86d58ee",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 010-6233-4317\n위치: 경기 용인시 수지구 신봉동 240-5 4층",
+            "button": "전화 상담 연결",
+            "link": "tel:010-6233-4317",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4b88daeb-66f7-40cd-859a-04f938bf021f",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 오늘부터수학학원. All rights reserved.",
+            "body": "주소: 경기 용인시 수지구 신봉동 240-5 4층 | 대표번호: 010-6233-4317",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

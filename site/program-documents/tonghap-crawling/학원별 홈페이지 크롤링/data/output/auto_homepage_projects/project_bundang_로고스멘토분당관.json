@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "cfce4d5b-8803-4a1b-9431-935b0d79aa38",
+  "revision": 1,
+  "name": "로고스멘토 분당관",
+  "updatedAt": "2026-10-20T09:52:18.619393Z",
+  "academy": {
+    "name": "로고스멘토 분당관",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "로고스멘토 분당관 공식 홈페이지입니다.",
+    "phone": "031-718-2283",
+    "url": "http://blog.naver.com/peacell",
+    "address": "경기 성남시 분당구 정자동 17-1 젤존타워1 4층 404호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "869a4f5c-f1b9-4459-8458-f7a8f2797174",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "180f950b-a33f-4ecc-ab98-57526fd6b7d3",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "로고스멘토 분당관",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-718-2283",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "acad94f5-f43b-4dc0-90cd-cea83ec80470",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "로고스멘토 약술논술전문 : 네이버 블로그",
+            "body": "로고스멘토 분당관에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "031-718-2283",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "136cf75a-f808-4f9a-9122-514271854306",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "로고스멘토 분당관 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "60d8ae95-eca8-46d4-b829-11e9ccfaf380",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "00f3b37f-003e-4b4a-ac55-5979edc4f7e9",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4891a06e-514f-4a1c-b4ab-9a40e268677e",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b0b7f900-ea1b-47c8-9539-1b209f048964",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-718-2283\n위치: 경기 성남시 분당구 정자동 17-1 젤존타워1 4층 404호",
+            "button": "전화 상담 연결",
+            "link": "tel:031-718-2283",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "c1b86153-d51b-41e3-a64c-3e5adcbdfd7b",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 로고스멘토 분당관. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 정자동 17-1 젤존타워1 4층 404호 | 대표번호: 031-718-2283",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

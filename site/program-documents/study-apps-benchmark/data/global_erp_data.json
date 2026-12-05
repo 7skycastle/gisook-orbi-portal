@@ -1,0 +1,468 @@
+[
+  {
+    "id": "us_netsuite",
+    "country_code": "US",
+    "country_name": "미국",
+    "flag": "🇺🇸",
+    "name": "Oracle NetSuite",
+    "vendor": "Oracle Corporation (미국)",
+    "official_url": "https://www.netsuite.com",
+    "market_share": "글로벌 클라우드 ERP 시장 점유율 1위 (중견·성장기업)",
+    "deployment_type": "100% 멀티테넌트 클라우드 SaaS",
+    "pricing_model": "기본 모듈 라이선스 + 사용자당 월 $99~$150 (연간 계약)",
+    "target_tier": "고성장 테크기업, 중견기업, 글로벌 다국적 지사 (50~2,000인)",
+    "ui_ux_style": "실시간 KPI 롤(Role) 기반 계기판 대시보드 & SuiteCloud",
+    "design_system": "Oracle Redwood / SuiteCloud Adaptive UI",
+    "scores": {
+      "visual_modernity": 9.1,
+      "input_efficiency": 8.3,
+      "learnability": 7.8,
+      "customization": 9.6,
+      "mobile_responsiveness": 9.2,
+      "global_scalability": 9.8
+    },
+    "core_features": [
+      "SuiteSuccess: 산업군별(IT, 유통, 제조) 사전 구성된 Best Practice 프로세스 즉시 배포",
+      "OneWorld: 200개국 이상의 통화, 27개 언어, 100개국 세법 및 통합 연결 결산",
+      "SuiteAnalytics: 실시간 KPI 포틀릿을 마우스 드래그앤드롭으로 구성하는 대시보드",
+      "SuiteScript / SuiteBuilder: 노코드 및 자바스크립트 기반 필드/워크플로우 무제한 확장"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "상단 글로벌 검색 바 + 탭 내비게이션 + 3열 반응형 포틀릿 대시보드",
+      "interaction_pattern": "대시보드 KPI 카드 클릭 시 전표 원장으로 다이렉트 드릴다운(Drill-down)",
+      "information_density": "높음 (다차원 차트, 알림, 리스트를 조화롭게 융합)",
+      "component_characteristics": "세련된 오라클 레드우드(Redwood) 감성의 오렌지/차콜 테마"
+    },
+    "pros": [
+      "클라우드 확장성: 스타트업부터 나스닥 상장까지 단일 시스템으로 스케일업 가능",
+      "독보적 글로벌 연결: 다국가 자회사의 재무제표를 실시간으로 환산 및 연결 결산",
+      "강력한 SuiteApp 생태계: 수천 개의 서드파티 앱과 API가 네이티브 수준으로 결합"
+    ],
+    "cons": [
+      "높은 갱신 비용: 계약 갱신 시 라이선스 인상 폭이 커서 장기 비용 부담",
+      "한국 로컬 전자세금계산서: 한국 지사 설립 시 국내 세무 인터페이스 커스텀 필요",
+      "전문 관리자(NetSuite Admin) 필요: SuiteScript 유지보수를 위한 전문 인력 요구"
+    ],
+    "best_fit": "글로벌 진출 및 IPO(상장)를 준비하는 고성장 IT·유통 중견기업",
+    "live_page_title": "Oracle NetSuite Official Enterprise Portal"
+  },
+  {
+    "id": "jp_obic7",
+    "country_code": "JP",
+    "country_name": "일본",
+    "flag": "🇯🇵",
+    "name": "OBIC7 (오빅7)",
+    "vendor": "주식회사 오빅 (株式会社オービック, 일본)",
+    "official_url": "https://www.obic.co.jp",
+    "market_share": "일본 ERP 시장 매출액 기준 수년간 부동의 1위 (회계 16.9%, 판매 25.1%)",
+    "deployment_type": "클라우드(OBIC7 Cloud) / 온프레미스 하이브리드",
+    "pricing_model": "기업 규모별 맞춤 패키지 견적 + 연간 보수료 (SI 통합 프로젝트)",
+    "target_tier": "일본 중견·대기업 및 전통 상장사 (100~5,000인)",
+    "ui_ux_style": "일본 상관습(결재인 도장, 수형/어음, 마감일) 최적화 윈도우/웹 포털",
+    "design_system": "OBIC Enterprise Standard UI (고신뢰형 비즈니스 UI)",
+    "scores": {
+      "visual_modernity": 7.4,
+      "input_efficiency": 9.4,
+      "learnability": 7.6,
+      "customization": 9.0,
+      "mobile_responsiveness": 7.5,
+      "global_scalability": 8.0
+    },
+    "core_features": [
+      "일본 고유의 상거래 관행(마감일 청구, 어음 관리, 수기 전표 대조) 완전 내재화",
+      "회계·인사·급여·판매·생산 5대 기간계 시스템의 완벽한 데이터 정합성",
+      "오빅 직접 영업 및 자체 엔지니어링: 외주 하청 없이 자사 인력이 100% 책임 구축",
+      "전자장부보존법(電子帳簿保存法) 및 인보이스(적격청구서) 제도 완벽 대응"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "좌측 직무별 트리 메뉴 + 상단 상태 인디케이터 + 중앙 고정폭 데이터 그리드",
+      "interaction_pattern": "일본식 링기(稟議, 다단계 결재) 및 수표/인보이스 번호 검증 위주의 엄격한 타건",
+      "information_density": "매우 높음 (일본 특유의 빈틈없는 전표 확인란과 세부 규격 표출)",
+      "component_characteristics": "블루/그레이 중심의 고전적이면서도 매우 안정적인 엔터프라이즈 룩"
+    },
+    "pros": [
+      "일본 현지화 100%: 일본 세법, 상관습, 상장사 결산 관행에 이보다 완벽한 솔루션 없음",
+      "실무 타건 정확도: 일본 경리 실무자의 실수(Human Error)를 방지하는 철저한 검증 UI",
+      "오빅의 일관된 지원 체계: 외주 없이 본사 직원이 구축부터 유지보수까지 전담"
+    ],
+    "cons": [
+      "보수적인 UI 디자인: 서구권 모던 SaaS(토스, 노션 등)에 비해 시각적 연식이 느껴짐",
+      "일본 외 지역 확장 한계: 다국어/다통화 글로벌 해외 법인 통합에는 SAP 대비 불리",
+      "구축 비용 고가: 맞춤형 SI 방식이라 초기 도입 비용이 상당히 큼"
+    ],
+    "best_fit": "일본 지사/법인을 운영하거나 일본 본토에서 비즈니스를 전개하는 중견 제조·유통기업",
+    "live_page_title": "オービック"
+  },
+  {
+    "id": "cn_yonyou",
+    "country_code": "CN",
+    "country_name": "중국",
+    "flag": "🇨🇳",
+    "name": "Yonyou YonBIP (용우 / 用友)",
+    "vendor": "용우네트워크테크놀로지 (用友网络科技, 중국)",
+    "official_url": "https://www.yonyou.com",
+    "market_share": "중국 엔터프라이즈 ERP 시장 1위 (점유율 약 35%~40%, 국산화 대체 선도)",
+    "deployment_type": "클라우드 네이티브 BIP 플랫폼 / 프라이빗 클라우드",
+    "pricing_model": "엔터프라이즈 규모별 구독 및 플랫폼 라이선스",
+    "target_tier": "중국 대형 국유기업(SOE), 대기업, 공공기관, 글로벌 진출 중국 기업",
+    "ui_ux_style": "클라우드 네이티브 디지털 워크플레이스 & 초대형 다법인 공유서비스(SSC)",
+    "design_system": "YonBIP Cloud Native UI (대기업 맞춤 대시보드)",
+    "scores": {
+      "visual_modernity": 8.8,
+      "input_efficiency": 8.6,
+      "learnability": 7.2,
+      "customization": 9.5,
+      "mobile_responsiveness": 9.0,
+      "global_scalability": 9.2
+    },
+    "core_features": [
+      "중국 IT 국산화(信创, 신창) 정책 표준 준수: 정부·국유기업의 외산(SAP/Oracle) 전면 교체",
+      "재무공유센터(FSSC): 수백 개 계열사의 전표 검토 및 자금 관리를 단일 허브에서 자동 처리",
+      "중국 세무 골든택스(金税四期, 진수이 4기) 시스템과 100% 직접 실시간 전자 송장 연동",
+      "위챗(WeChat Work / 企微) 및 딩톡(DingTalk) 연계 모바일 승인 워크플로우 완비"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "초대형 포털 허브 + 좌측 모듈 서랍 + 중앙 거시 경영 지표(Cockpit) 카드",
+      "interaction_pattern": "위챗 모바일 앱 푸시 알림 및 초대형 결재 트랜잭션의 원클릭 배치 처리",
+      "information_density": "높음 (다법인 조직도와 대규모 회계 데이터를 계층별로 드릴다운)",
+      "component_characteristics": "중국 특유의 레드/골드 포인트가 가미된 모던 블루 대기업 톤"
+    },
+    "pros": [
+      "중국 세무·규제 완벽 방어: 까다로운 중국 진수이(金税) 세무 정책과 국유기업 감사 완벽 통과",
+      "초대형 트래픽 처리: 수만 명의 직원이 동시 접속하는 대기업 환경에서도 안정적",
+      "위챗 모바일 생태계 결합: 중국 현지 직원들의 접근성과 모바일 결재 편의성 최상"
+    ],
+    "cons": [
+      "중국 외 지역 사용의 생소함: 글로벌 표준(IFRS/GAAP)보다는 중국 기업 회계기준(CAS)에 편중",
+      "복잡한 시스템 아키텍처: 시스템 규모가 방대하여 일반 중소기업이 쓰기엔 과도함",
+      "언어 및 매뉴얼 장벽: 중국어 외 언어 지원 문서의 완성도가 상대적으로 낮음"
+    ],
+    "best_fit": "중국 현지 대규모 공장/법인을 운영하거나 중국 시장에서 국유기업과 거래하는 대·중견기업",
+    "live_page_title": "企业数智化 用友BIP—用友集团官网"
+  },
+  {
+    "id": "de_proalpha",
+    "country_code": "DE",
+    "country_name": "독일",
+    "flag": "🇩🇪",
+    "name": "proALPHA ERP",
+    "vendor": "proALPHA Business Solutions GmbH (독일)",
+    "official_url": "https://www.proalpha.com",
+    "market_share": "독일 '미텔슈탄트(Mittelstand, 히든챔피언)' 중견 제조업 시장 1위권",
+    "deployment_type": "클라우드 SaaS / 프라이빗 클라우드 / 온프레미스",
+    "pricing_model": "명명된 사용자 라이선스 + 제조 모듈별 구독",
+    "target_tier": "정밀 기계, 자동차 부품, 금속가공, 의료기기 히든챔피언 제조업 (50~2,000인)",
+    "ui_ux_style": "인더스트리 4.0 스마트 팩토리 연동 & 정밀 엔지니어링 프로세스 뷰",
+    "design_system": "Industrial Cockpit Design (공정·BOM 중심 설계)",
+    "scores": {
+      "visual_modernity": 8.5,
+      "input_efficiency": 8.8,
+      "learnability": 6.8,
+      "customization": 9.4,
+      "mobile_responsiveness": 8.2,
+      "global_scalability": 9.5
+    },
+    "core_features": [
+      "독일 인더스트리 4.0(Industrie 4.0) 완벽 지원: 생산 설비(IoT/PLC) 실시간 데이터 수집",
+      "고급 제조 계획(APS, Advanced Planning and Scheduling): 병목 공정 자동 우회 스케줄링",
+      "BOM 버전 관리와 도면(CAD) 일체형 PLM/ERP 통합 아키텍처",
+      "다품종 소량 생산(ETO/MTO, 수주설계생산)을 위한 정밀 원가 추적"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "공정 갠트차트(Gantt) + 부품 계층 트리 + 장비 부하율 실시간 게이지 뷰",
+      "interaction_pattern": "작업 지시와 공정 변경을 갠트 차트에서 마우스로 직접 늘리고 줄이는 인터랙션",
+      "information_density": "극도로 높음 (엔지니어링 수치, 공차, 기계 가동률 정밀 표기)",
+      "component_characteristics": "독일 특유의 실용주의적 정밀 디자인, 고대비 산업용 UI 톤"
+    },
+    "pros": [
+      "엔지니어링 제조업의 끝판왕: 정밀기계 및 주문제작 제조업체에게 SAP보다 정교한 특화 기능",
+      "실시간 공정 스케줄링: 자재 지연이나 설비 고장 시 전 공정 일정을 AI 기반으로 재조정",
+      "독일식 무결성 품질 통제: DIN 및 ISO 규격 준수 감사 이력 완벽 보존"
+    ],
+    "cons": [
+      "높은 학습 곡선: 엔지니어링 및 생산 관리 지식이 없으면 조작이 매우 어려움",
+      "서비스업/유통업 부적합: 순수 유통이나 서비스 업종에는 불필요한 기능이 너무 많음",
+      "한국어 기술지원 인프라 부족: 국내 도입 시 독일 본사 및 글로벌 파트너 의존"
+    ],
+    "best_fit": "정밀 가공, 금형, 로봇, 방산, 의료기기 등 하이엔드 수주제조 중견기업",
+    "live_page_title": "Proalpha: ERP-Software für den Mittelstand | Proalpha"
+  },
+  {
+    "id": "uk_sage",
+    "country_code": "GB",
+    "country_name": "영국",
+    "flag": "🇬🇧",
+    "name": "Sage Intacct (with Sage X3)",
+    "vendor": "The Sage Group plc (영국 FTSE 100 대표 소프트웨어 기업)",
+    "official_url": "https://www.sage.com",
+    "market_share": "영국 및 영연방 회계·재무 ERP 시장 1위 (AICPA 공식 권장 솔루션)",
+    "deployment_type": "100% 클라우드 SaaS (Sage Intacct) / 하이브리드 (Sage X3)",
+    "pricing_model": "사용자 및 엔티티(Entity) 단위 연간 구독제",
+    "target_tier": "금융, 서비스, 다법인 프랜차이즈, 바이오/헬스케어 (20~1,000인)",
+    "ui_ux_style": "다차원(Multi-dimensional) 회계 장부 & 직관적 드롭다운 보고서 UI",
+    "design_system": "Sage Clarity Design System (영국식 깔끔한 모던 회계 UI)",
+    "scores": {
+      "visual_modernity": 9.0,
+      "input_efficiency": 8.7,
+      "learnability": 8.2,
+      "customization": 8.9,
+      "mobile_responsiveness": 8.8,
+      "global_scalability": 9.3
+    },
+    "core_features": [
+      "차원 회계(Dimensional General Ledger): 복잡한 계정코드 없이 부서, 프로젝트, 고객별 즉시 필터링",
+      "영국 및 영연방 MTD(Making Tax Digital) 디지털 세무 규정 100% 자동 준수",
+      "원클릭 다법인 통합 결산: 버튼 하나로 수십 개 지사의 장부를 결산하고 환차손익 자동 계산",
+      "세일즈포스(Salesforce) CRM과의 가장 깊은 양방향 실시간 표준 연동 지원"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "상단 간결한 글로벌 바 + 좌측 아코디언 메뉴 + 중앙 반응형 재무 대시보드",
+      "interaction_pattern": "손익계산서 숫자를 클릭하면 해당 전표 원본으로 즉각 파고드는 원클릭 추적",
+      "information_density": "균형적 (시각적 카드와 정밀한 테이블이 조화를 이룸)",
+      "component_characteristics": "세이지 특유의 에메랄드 그린/블랙 포인트와 신뢰감 있는 폰트"
+    },
+    "pros": [
+      "최고의 회계 투명성: 미국 공인회계사회(AICPA)가 공식 추천하는 유일한 재무 플랫폼",
+      "차원 기반 유연한 보고서: 계정과목 코드를 복잡하게 쪼갤 필요 없이 차원 태그로 다차원 분석",
+      "영연방 및 유럽 시장 적합성: 영국, 호주, 남아공 등 영연방 국가 진출 시 최적"
+    ],
+    "cons": [
+      "제조업 복잡 공정의 한계: 순수 생산 라인 관리보다는 재무 및 유통에 집중되어 있음",
+      "비용 부담: 일반 중소기업용 SaaS에 비해 라이선스 가격이 다소 높게 책정됨"
+    ],
+    "best_fit": "다수 계열사를 보유한 전문 서비스업, 금융, 핀테크, 다국적 무역 기업",
+    "live_page_title": "Software & Solutions for Every Business | Sage Singapore"
+  },
+  {
+    "id": "fr_cegid",
+    "country_code": "FR",
+    "country_name": "프랑스",
+    "flag": "🇫🇷",
+    "name": "Cegid XRP Flex",
+    "vendor": "Cegid Group (프랑스 대표 비즈니스 관리 SW 기업)",
+    "official_url": "https://www.cegid.com",
+    "market_share": "프랑스 중소·중견기업 회계 및 리테일 ERP 시장 점유율 1위",
+    "deployment_type": "클라우드 SaaS (Acumatica 기반 클라우드 아키텍처)",
+    "pricing_model": "트랜잭션 볼륨 기반 및 사용자 무제한 요금제 옵션",
+    "target_tier": "프랑스 및 유럽 리테일, 럭셔리 패션, 도소매, 전문 서비스 (30~500인)",
+    "ui_ux_style": "프렌치 감성의 세련된 카드 그리드 & 유럽 전자송장(Factur-X) 일체형",
+    "design_system": "Cegid Modern Workspace UI",
+    "scores": {
+      "visual_modernity": 8.9,
+      "input_efficiency": 8.2,
+      "learnability": 8.4,
+      "customization": 9.1,
+      "mobile_responsiveness": 9.3,
+      "global_scalability": 8.5
+    },
+    "core_features": [
+      "프랑스 정부 의무화 전자송장(Factur-X / Chorus Pro) 자동 생성 및 송수신",
+      "리테일(오프라인 매장 POS)과 이커머스, 본사 ERP 재고가 100% 실시간 동기화",
+      "유럽 개인정보보호법(GDPR) 및 세무 규제 감사 추적 내장",
+      "워크플로우 자동화 엔진: 결재 및 발주 조건에 따른 자동 알림 및 문서 릴레이"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "좌측 핀 메뉴 + 상단 퀵 필터 바 + 카드형 작업 큐(Work Queue) 위젯",
+      "interaction_pattern": "영수증이나 청구서를 화면에 드래그하면 AI OCR이 자동으로 전표를 작성",
+      "information_density": "쾌적하고 여유로움 (시각적 리테일 대시보드와 가독성 높은 표)",
+      "component_characteristics": "우아한 퍼플/라벤더 톤의 프랑스 특유의 감각적인 컬러 매칭"
+    },
+    "pros": [
+      "유럽 및 프랑스 세법 특화: 프랑스 내 사업 영위 시 골치 아픈 세무 서식을 원클릭 해결",
+      "옴니채널 리테일 강점: 패션, 럭셔리, 소비재 유통 시 온·오프라인 재고 통합 탁월",
+      "사용자 수 무제한 과금 옵션: 트랜잭션 기반 요금제를 선택하면 전 직원이 계정 사용 가능"
+    ],
+    "cons": [
+      "아시아/미주 지역 로컬라이징 한계: 유럽권 밖에서의 세무신고는 추가 개발 필요",
+      "국내 인지도 낮음: 한국 내 구축 파트너가 드물어 현지 기술지원 필요"
+    ],
+    "best_fit": "프랑스 및 서유럽에 진출한 패션, 뷰티, 리테일 브랜드 및 도소매 유통사",
+    "live_page_title": "Management solutions provider - Cegid"
+  },
+  {
+    "id": "se_ifs",
+    "country_code": "SE",
+    "country_name": "스웨덴",
+    "flag": "🇸🇪",
+    "name": "IFS Cloud",
+    "vendor": "IFS AB (스웨덴 린셰핑 본사, 글로벌 엔터프라이즈 SW 기업)",
+    "official_url": "https://www.ifs.com",
+    "market_share": "글로벌 자산 집약적 산업(항공우주, 방산, 에너지, 건설) ERP/EAM 1위",
+    "deployment_type": "단일 코드베이스 클라우드 SaaS / 프라이빗 클라우드",
+    "pricing_model": "Named User 기반 엔터프라이즈 라이선스",
+    "target_tier": "항공, 방위산업, 해양플랜트, 대형 건설, 에너지 인프라 (200~10,000인 이상)",
+    "ui_ux_style": "IFS Aurena UI (반응형 단일 UX 프레임워크 & 디지털 트윈 뷰)",
+    "design_system": "IFS Aurena Responsive Framework",
+    "scores": {
+      "visual_modernity": 9.2,
+      "input_efficiency": 8.0,
+      "learnability": 7.0,
+      "customization": 9.3,
+      "mobile_responsiveness": 9.5,
+      "global_scalability": 9.8
+    },
+    "core_features": [
+      "단일 플랫폼(Single Architecture): ERP + 공급망(SCM) + 설비자산관리(EAM) + 현장서비스(FSM)",
+      "항공기/군용장비 MRO(유지보수운영) 및 부품 수명 주기(Life-cycle) 정밀 추적",
+      "모든 기기(PC, 태블릿, 방폭 단말기)에서 동일하게 동작하는 IFS Aurena 반응형 웹",
+      "디지털 트윈(Digital Twin): 실제 플랜트 장비의 가동 상태와 정비 이력을 3D 뷰로 연동"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "북유럽 미니멀리즘 + 로비(Lobby) 맞춤형 대시보드 + 시각적 프로세스 네비게이션",
+      "interaction_pattern": "설비 결함 클릭 시 정비 부품 발주와 현장 엔지니어 배치가 원클릭으로 이어짐",
+      "information_density": "정밀함 (복잡한 자산 계층 구조를 직관적인 카드와 트리로 풀어냄)",
+      "component_characteristics": "스웨디시 틸(Teal)/슬레이트 컬러의 맑고 정돈된 하이엔드 인더스트리얼 UX"
+    },
+    "pros": [
+      "자산 집약형 산업 독보적 1위: 방산, 항공, 발전소 등 고가 설비를 운용하는 기업에 세계 최고",
+      "단일 아키텍처: ERP와 현장 정비 솔루션을 따로 연동할 필요 없이 한 프로그램에서 완결",
+      "Aurena 반응형 UX: 현장 엔지니어가 모바일로 작업 보고를 올리는 경험이 매우 우수"
+    ],
+    "cons": [
+      "매우 높은 도입 및 구축비: 수억~수십억 원 단위의 대형 프로젝트 예산 필요",
+      "일반 단순 소비재/소프트웨어 기업에는 지나치게 방대하고 비효율적"
+    ],
+    "best_fit": "방산 부품, 항공 MRO, 중공업, 발전소, 플랜트 건설 엔지니어링 대기업",
+    "live_page_title": "IFS. AI-Powered Software Built for Your Industry"
+  },
+  {
+    "id": "in_tally",
+    "country_code": "IN",
+    "country_name": "인도",
+    "flag": "🇮🇳",
+    "name": "TallyPrime",
+    "vendor": "Tally Solutions Pvt. Ltd. (인도 방갈로르 본사)",
+    "official_url": "https://tallysolutions.com",
+    "market_share": "인도 비즈니스 관리 및 회계 시장 점유율 80% 이상 독점",
+    "deployment_type": "데스크톱 네이티브 설치형 (Tally on Cloud 지원)",
+    "pricing_model": "영구 라이선스 (Silver 싱글유저 $630 / Gold 멀티유저 $1,890) + 연간 TSS",
+    "target_tier": "인도 진출 기업, 도소매, 제조, 서비스 소·중소기업 (2~100인)",
+    "ui_ux_style": "Gateway of Tally 기반 극단적 키보드 내비게이션 & 제로 레이턴시 타건",
+    "design_system": "Tally Keyboard-Centric Rapid UI",
+    "scores": {
+      "visual_modernity": 6.2,
+      "input_efficiency": 10.0,
+      "learnability": 8.5,
+      "customization": 8.0,
+      "mobile_responsiveness": 6.0,
+      "global_scalability": 6.8
+    },
+    "core_features": [
+      "인도 복합 세제 GST(Goods and Services Tax) 및 e-Way Bill, e-Invoice 100% 자동 생성",
+      "마우스가 필요 없는 '핫키(Hotkey)' 중심의 경이로운 전표 입력 속도",
+      "Go To / Switch To 검색 기능: 어떤 복잡한 장부 화면에서도 단축키 하나로 즉각 점프",
+      "네트워크가 끊겨도 로컬에서 100% 작동 후 온라인 연결 시 자동 동기화"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "Gateway of Tally(우측 계층 트리) + 상단 기능 키 바 + 중앙 분개 전표",
+      "interaction_pattern": "알파벳 첫 글자 핫키 타건만으로 메뉴를 빛의 속도로 이동하는 고유의 키보드 UX",
+      "information_density": "매우 높음 (텍스트와 표 위주의 압축 뷰로 시스템 메모리 점유율 극소)",
+      "component_characteristics": "노란색/파란색 전통 인터페이스에서 최신 TallyPrime으로 오며 깔끔한 옐로우/그레이로 정돈"
+    },
+    "pros": [
+      "인도 사업 진출의 절대 필수품: 인도 현지 회계사 및 경리 전원이 Tally에 완벽히 훈련되어 있음",
+      "압도적인 타건 생산성: 키보드만으로 하루 수천 건의 세금 인보이스를 오류 없이 입력",
+      "낮은 시스템 사양 요구: 오래된 PC나 불안정한 네트워크 환경에서도 멈춤 없이 작동"
+    ],
+    "cons": [
+      "구시대적인 시각 디자인: 서구권 모던 SaaS에 비해 그래픽 요소가 없고 투박함",
+      "모바일 인터페이스 제약: 웹/모바일 대시보드는 뷰어 수준에 머무르며 전표 수정 제약",
+      "인도 외 지역 사용 한계: 인도 GST 세법에 최적화되어 타국가 전용 ERP로는 부적합"
+    ],
+    "best_fit": "인도 현지 공장/법인을 설립하거나 인도 로컬 유통망을 관리해야 하는 모든 기업",
+    "live_page_title": "Tally Solutions - Best Business Software for SMBs in India"
+  },
+  {
+    "id": "au_myob",
+    "country_code": "AU",
+    "country_name": "호주",
+    "flag": "🇦🇺",
+    "name": "MYOB Advanced Business",
+    "vendor": "MYOB Group (호주 멜버른 본사, 오세아니아 최대 비즈니스 SW 기업)",
+    "official_url": "https://www.myob.com/au",
+    "market_share": "호주 및 뉴질랜드 중견기업 클라우드 ERP 시장 점유율 1위",
+    "deployment_type": "100% 클라우드 SaaS (Acumatica 기반 오세아니아 특화)",
+    "pricing_model": "사용자 수 및 기능 모듈별 월 구독 요금제",
+    "target_tier": "호주·뉴질랜드 중소·중견기업, 건설, 농업, 수출입 유통 (20~500인)",
+    "ui_ux_style": "오세아니아 STP(Single Touch Payroll) 세법 일체형 & 모던 웹 대시보드",
+    "design_system": "MYOB Horizon UI Framework",
+    "scores": {
+      "visual_modernity": 9.0,
+      "input_efficiency": 8.4,
+      "learnability": 8.3,
+      "customization": 9.2,
+      "mobile_responsiveness": 9.1,
+      "global_scalability": 8.6
+    },
+    "core_features": [
+      "호주 국세청(ATO) STP Phase 2(급여 원클릭 보고) 및 BAS 세무 신고 완벽 내장",
+      "Acumatica 클라우드 플랫폼 기반의 뛰어난 노코드 화면/필드 커스터마이징",
+      "호주-뉴질랜드 간 다통화 거래 및 호주 달러(AUD)/뉴질랜드 달러(NZD) 실시간 평가",
+      "프로젝트 회계(Project Accounting): 건설, 엔지니어링 프로젝트별 투입 원가 및 수익성 실시간 추적"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "좌측 슬라이드 메뉴 + 상단 범용 검색 + 중앙 카드/그리드 복합 대시보드",
+      "interaction_pattern": "프로젝트 단계별 비용과 마일리지를 인라인 테이블에서 유연하게 편집",
+      "information_density": "균형적 (호주 특유의 시원시원한 폰트와 넉넉한 버튼 패딩)",
+      "component_characteristics": "MYOB 고유의 퍼플(Purple) 브랜드 컬러와 화이트 서피스의 조화"
+    },
+    "pros": [
+      "호주·뉴질랜드 세제 완벽 부합: 복잡한 호주 연금(Superannuation) 및 급여 규정 자동화",
+      "뛰어난 클라우드 확장성: 오세아니아 전역에 분산된 지점의 재고와 프로젝트를 일원화",
+      "현지 회계사 네트워크: 호주 현지 CPA 및 공인 회계사들이 가장 신뢰하고 추천하는 툴"
+    ],
+    "cons": [
+      "오세아니아 외 국가 확장 시 한계: 미국이나 아시아 독자 세법 적용 시 파트너 애드온 필요",
+      "구독료 상승: 기업 규모 확장에 따른 모듈 추가 시 월 비용 증가"
+    ],
+    "best_fit": "호주 및 뉴질랜드에 법인을 두고 유통, 건설, 와인/농업, 전문 서비스를 영위하는 기업",
+    "live_page_title": "MYOB: Business software you'll never outgrow"
+  },
+  {
+    "id": "sg_deskera",
+    "country_code": "SG",
+    "country_name": "싱가포르",
+    "flag": "🇸🇬",
+    "name": "Deskera All-in-One ERP",
+    "vendor": "Deskera Holdings Ltd. (싱가포르 본사, 동남아 대표 클라우드 SaaS)",
+    "official_url": "https://www.deskera.com",
+    "market_share": "싱가포르 및 동남아시아(아세안) 중소기업 클라우드 ERP 보급률 1위권",
+    "deployment_type": "100% 클라우드 SaaS & 올인원 모바일 앱",
+    "pricing_model": "사용자당 월 약 $20~$40 (Books + CRM + People 통합 플랜)",
+    "target_tier": "싱가포르 및 동남아 중소기업, 크로스보더 무역 스타트업 (5~150인)",
+    "ui_ux_style": "토스·스트라이프 감성의 초현대적 핀테크형 SaaS & 모바일 퍼스트 UX",
+    "design_system": "Deskera Modern Micro-SaaS Design",
+    "scores": {
+      "visual_modernity": 9.5,
+      "input_efficiency": 8.0,
+      "learnability": 9.2,
+      "customization": 8.5,
+      "mobile_responsiveness": 9.7,
+      "global_scalability": 8.4
+    },
+    "core_features": [
+      "싱가포르 국세청(IRAS) GST 신고 및 InvoiceNow(Peppol 전자송장) 원클릭 연동",
+      "동남아 주요 통화(SGD, MYR, IDR, THB, VND) 다통화 환율 자동 평가 및 크로스보더 무역 최적화",
+      "스마트폰 하나로 수주, 송장 발행, 바코드 재고 실사, 경비 청구를 끝내는 풀 모바일 앱 지원",
+      "ERP(회계/재고) + CRM(영업 파이프라인) + HR(급여/휴가)이 완전 결합된 단일 패키지"
+    ],
+    "ui_ux_analysis": {
+      "layout_structure": "미니멀한 좌측 아이콘 독(Dock) + 상단 퀵 서치 + 카드형 비즈니스 인사이트",
+      "interaction_pattern": "모바일 스마트폰에서 메신저를 쓰듯 영수증을 찍어 올리면 자동 전표화",
+      "information_density": "산뜻하고 깔끔함 (핀테크 앱처럼 시각적 그래프와 여백이 돋보임)",
+      "component_characteristics": "비비드한 블루/퍼플 그라데이션과 둥근 모서리(24px)의 모던 감성"
+    },
+    "pros": [
+      "아름답고 현대적인 UI/UX: 동남아 ERP 중 가장 직관적이고 세련되어 교육 비용 제로",
+      "모바일 완결성: 대표이사나 영업사원이 PC 없이 스마트폰 앱만으로 모든 업무 승인",
+      "싱가포르 정부(PSG) 인증 솔루션: 싱가포르 법인 설립 시 국가 보조금 지원 혜택",
+      "뛰어난 가성비: 회계, CRM, 인사관리가 한 패키지에 묶여 있어 중복 툴 비용 절감"
+    ],
+    "cons": [
+      "대규모 복합 제조업 한계: 다단계 BOM이나 공정 관리 등 중공업급 기능은 미흡",
+      "한국 세무 지원 부재: 한국 본사와 직접 연동하려면 별도 데이터 추출 필요"
+    ],
+    "best_fit": "싱가포르 아시아 헤드쿼터를 중심으로 동남아 크로스보더 무역을 전개하는 스타트업 및 중소기업",
+    "live_page_title": "All In One Business Software with Accounting, Inventory, CRM, Payroll and HRMS."
+  }
+]

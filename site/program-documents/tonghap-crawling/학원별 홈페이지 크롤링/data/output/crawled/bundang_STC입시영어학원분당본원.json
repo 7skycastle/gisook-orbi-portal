@@ -1,0 +1,482 @@
+{
+  "url": "https://stcenglish.co.kr/",
+  "status": "success_full",
+  "academy_info": {
+    "name": "STC입시영어학원 분당본원",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 수내동 28-2 양지프라임 404호",
+    "phone": "1566-6208",
+    "brand": "STC입시영어학원"
+  },
+  "meta": {
+    "title": "STC영어 분당본원 | 수내동 입시영어 전문학원 구현아 원장",
+    "description": "입시영어 20년, 구현아 원장이 직접 가르치고 관리하는 분당 수내동 STC영어. 프리미엄 중등관·고등 내신관·고3 수능 입시관에서 내신과 수능영어 1등급을 훈련합니다.",
+    "og_image": "https://stcenglish.co.kr/wp-content/uploads/2024/03/e1708354123597.png",
+    "keywords": []
+  },
+  "gnb_menus": [
+    "레벨테스트 신청안내",
+    "수강후기",
+    "파워실강",
+    "수강료 안내",
+    "고3 수능 입시관",
+    "개인정보 처리방침",
+    "고등영어 내신관",
+    "네이버카페",
+    "회원가입",
+    "분당본원 입학안내",
+    " 회원가입",
+    "학년별 전문관 안내",
+    "세듀 천일문 시리즈",
+    "이용약관",
+    "탑시리즈"
+  ],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#003388",
+      "border": "#1e73be"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "이투스 영어 대표 강사",
+      "body": "2016~2017",
+      "items": [
+        {
+          "title": "STC 개원",
+          "body": "2024년 5월\n오랜 경력은 당연한 결과를 만듭니다.\n전국 STC 제휴학원 28개와 함께 다시 학원의 문을 연 구현아원장\n2025년 고등 내신 압도적 1등급 배출중.  분당권 14개 학교 (분당 외 서울,  경기 다수학교들도 전교권,  1등급 배출)"
+        },
+        {
+          "title": "STC 개원",
+          "body": "오랜 경력은 당연한 결과를 만듭니다.\n전국 STC 제휴학원 28개와 함께 다시 학원의 문을 연 구현아원장\n2025년 고등 내신 압도적 1등급 배출중.  분당권 14개 학교 (분당 외 서울,  경기 다수학교들도 전교권,  1등급 배출)"
+        },
+        {
+          "title": "영어를 끝낼 1등급 성공훈련센터STC ENGLISH",
+          "body": "STC ENGLISH"
+        },
+        {
+          "title": "STC  D-365수능성장일력",
+          "body": "아이들의 하루하루 성장을 위해 구현아원장의 365개 메시지를 담은 수능 디데이 일력을 제작하였습니다. 오직 아이들의 성장에만 집중합니다. 생각을 바꾸고 공부에 집중할 수 있는 힘을 키워줍니다. STC는 아이들의 미래를 진심으로 응원합니다."
+        },
+        {
+          "title": "STC  D-365수능성장일력",
+          "body": "아이들의 하루하루 성장을 위해 구현아원장의 365개 메시지를 담은 수능 디데이 일력을 제작하였습니다. 오직 아이들의 성장에만 집중합니다. 생각을 바꾸고 공부에 집중할 수 있는 힘을 키워줍니다. STC는 아이들의 미래를 진심으로 응원합니다."
+        },
+        {
+          "title": "STC  스카이로켓  프로젝트",
+          "body": "지금 나의 성적이 고민된다면,지금 내 공부가 걱정이라면,STC 스카이로켓에 탑승하세요.\n불가능한 우주탐사를 가능하게 한 일론 머스크처럼,불가능해 보이는 영어 1등급을 향해 함께 합니다."
+        },
+        {
+          "title": "STC  스카이로켓  프로젝트",
+          "body": "지금 나의 성적이 고민된다면,지금 내 공부가 걱정이라면,STC 스카이로켓에 탑승하세요.\n불가능한 우주탐사를 가능하게 한 일론 머스크처럼,불가능해 보이는 영어 1등급을 향해 함께 합니다."
+        },
+        {
+          "title": "아이들이 변화되어야 성적이 오릅니다.",
+          "body": "마음, 생각, 태도를 바꾸는 교육 아이들과 나누는 모든 대화속에 '성장'을 위한 메세지와 사랑을 담습니다. 성숙한 생각, 현명한 선택, 지혜로운 삶을 살아내도록 돕습니다.\n인터넷, AI 시대 가장 필요한 것은 스스로 사고하고 집중할 수 있는 힘입니다. STC 학생들의 집중력을 키우는 훈련시스템이 모든 수업과 교육방식에 녹아있습니다. 시간이 걸리더라도 공부하는 학생이 변화되는 것에 집중합니다.\n강의만 듣고, 채점만 받고, 오답만 고치면 끝이 아닙니다. 학원숙제만 한다고 답이 아닙니다.스스로 고민하고 부족한 부분을 선생님과 함께 대화하며 채워나갑니다. 결국 자신의 목표가 높아지는 성적향상을 경험하며 힘들지만 행복한 공부를 하게 합니다.\n강의만 듣고, 채점만 받고, 오답만 고치면 끝이 아닙니다. 학원숙제만 한다고 답이 아닙니다.\n스스로 고민하고 부족한 부분을 선생님과 함께 대화하며 채워나갑니다. 결국 자신의 목표가 높아지는 성적향상을 경험하며 힘들지만 행복한 공부를 하게 합니다."
+        },
+        {
+          "title": "마음 성장",
+          "body": "마음, 생각, 태도를 바꾸는 교육 아이들과 나누는 모든 대화속에 '성장'을 위한 메세지와 사랑을 담습니다. 성숙한 생각, 현명한 선택, 지혜로운 삶을 살아내도록 돕습니다.\n인터넷, AI 시대 가장 필요한 것은 스스로 사고하고 집중할 수 있는 힘입니다. STC 학생들의 집중력을 키우는 훈련시스템이 모든 수업과 교육방식에 녹아있습니다. 시간이 걸리더라도 공부하는 학생이 변화되는 것에 집중합니다.\n강의만 듣고, 채점만 받고, 오답만 고치면 끝이 아닙니다. 학원숙제만 한다고 답이 아닙니다.스스로 고민하고 부족한 부분을 선생님과 함께 대화하며 채워나갑니다. 결국 자신의 목표가 높아지는 성적향상을 경험하며 힘들지만 행복한 공부를 하게 합니다.\n강의만 듣고, 채점만 받고, 오답만 고치면 끝이 아닙니다. 학원숙제만 한다고 답이 아닙니다.\n스스로 고민하고 부족한 부분을 선생님과 함께 대화하며 채워나갑니다. 결국 자신의 목표가 높아지는 성적향상을 경험하며 힘들지만 행복한 공부를 하게 합니다."
+        }
+      ]
+    },
+    "about": {
+      "title": "공부엄마 구현아 · STC분당본원",
+      "body": "실력은 기본 사랑은 근본 구현아\n실력은 기본 사랑은 근본 구현아",
+      "items": [
+        {
+          "title": "분당 입시영어의 역사구현아원장",
+          "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문"
+        },
+        {
+          "title": "분당 입시영어의 역사구현아원장",
+          "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문"
+        },
+        {
+          "title": "분당 입시영어의 역사구현아원장",
+          "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문"
+        },
+        {
+          "title": "분당 입시영어의 역사구현아원장",
+          "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU"
+        },
+        {
+          "title": "SUCCESS SYSTEMS",
+          "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU"
+        },
+        {
+          "title": "중독에서 벗어나게 만드는 과정",
+          "body": "중독에서 벗어나게 만드는 과정"
+        },
+        {
+          "title": "실력은 기본, 사랑은 근본",
+          "body": "구현아의 인생학원 STC"
+        },
+        {
+          "title": "실력은 기본, 사랑은 근본",
+          "body": "구현아의 인생학원 STC"
+        },
+        {
+          "title": "강의가 아닌 훈련, 점수가 아닌 학습구조",
+          "body": "Life is learning. Success is a system.학생에겐 결과를 만드는 공부 시스템원장에겐 무너지지 않는 학원 시스템어른에겐 다시 성장하는 삶의 시스템성공을 만드는 시스템을 연구하고 강의합니다.@oksangirl.penthouse\n10월부터 인생 최초 초등6을 맡았다 그때부터 전혀 예상치 못한 행복이 시작되었다   #s\n조용히 무너지고 있는 아이들의 뇌를 깨우고, 성장시킬 수 있는 시스템을 연구합니다.  어떻\n일년중 어쩌면 가장 특별한 시즌입니다. 아이들이 기말대비에 집중하고 또 이후 겨울방학을 제\n강의와 자료는 이제 의미없다 아이들이 넘치는 자료를 수습하기 어렵고 강사조차 정신없으니 말"
+        },
+        {
+          "title": "구현아 원장 교육칼럼",
+          "body": "STC 출결카드 세개 그룹별 카드디자인 및 고리구입처 공유 [STC 가맹소식]\n학원운영의 기둥시스템 [STC 학훈센 구현아]\n100점은 쉽다고만 받는건 아니다. [STC영어 구현아]\n본원 소식은 네이버 카페를 통해 가장 먼저 업데이트 됩니다. (24년 11월 현재기준)재원생은 회원가입 후 로그인 클릭시 카카오톡으로 자동로그인 됩니다. 강좌누락, 만료, 기타 오류발생시 지체없이 데스크 및 개별톡방, 바로 전화주시기 바랍니다.\n개인정보 처리방침"
+        }
+      ]
+    },
+    "programs": {
+      "title": "아이들의 마음 성장, 태도 성장, 결국 입시성공을 함께 합니다.",
+      "body": "구현아 원장소개\n학년별 전문관 안내메뉴 토글고3 수능 입시관고등영어 내신관프리미엄 중등관\n고3 수능 입시관\n고등영어 내신관\n프리미엄 중등관",
+      "items": [
+        {
+          "title": "아이들의 마음 성장, 태도 성장, 결국 입시성공을 함께 합니다.",
+          "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU"
+        },
+        {
+          "title": "중독에서 벗어나게 만드는 과정",
+          "body": "중독에서 벗어나게 만드는 과정\n입시영어 전문\n2005~2021\n오프라인 수강생 2만명 지도경력\n2016~2017"
+        },
+        {
+          "title": "2005년 RUTC 입시영어학원 개원",
+          "body": "2005~2021\n오프라인 수강생 2만명 지도경력"
+        },
+        {
+          "title": "2005년 RUTC 입시영어학원 개원",
+          "body": "오프라인 수강생 2만명 지도경력"
+        },
+        {
+          "title": "구현아 입시연구소",
+          "body": "2005~현재\n입시영어 저서 14권"
+        },
+        {
+          "title": "구현아 입시연구소",
+          "body": "입시영어 저서 14권"
+        },
+        {
+          "title": "무학년제 영어교육, 전국 100여개 중고등학교 전교권 배출의 비밀! EP05",
+          "body": "무학년제 영어교육, 전국 100여개 중고등학교 전교권 배출의 비밀! EP05\n이젠 모든 것이 바뀌었습니다. 교육만 바뀌고 있지 않는 현실이 답답합니다.화려한 경력을 가진 구현아원장은 이제, 학생의 생각을 바꿔주는 교육을 고집합니다. 강의가 필요한 시대가 아닙니다. 훈련이 필요합니다. 사고력, 추론력, 문제해결능력을 근본적으로 키워주는 성공시스템 훈련센터 STC"
+        },
+        {
+          "title": "실력은 기본, 사랑은 근본",
+          "body": "구현아의 인생학원 STC\n레벨테스트 예약신청\n레벨테스트 예약신청\n초등학생 대기신청\n초등학생 대기신청"
+        },
+        {
+          "title": "STC 분당 본원 입시영어 전문학원 ▪ 고3입시관학원",
+          "body": "고3 대학합격 마지막 순간까지 함께 합니다.\n고3 대학합격 마지막 순간까지 함께 합니다.\n내정로 167 (수내동) 양지프라임빌딩 4층\n▪ 031 711 9924  ▪ 1566 6208\n사업자번호 144 81 26425      대표 구현아"
+        }
+      ]
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "실력은 기본 사랑은 근본 구현아\n실력은 기본 사랑은 근본 구현아",
+      "class_id": " site-header-above-section-center site-header-section ast-flex ast-grid-section-center"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "로그인|필연성장 회원가입\n필연성장 회원가입",
+      "class_id": " site-header-above-section-right site-header-section ast-flex ast-grid-right-section"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "구현아 원장소개\n학년별 전문관 안내메뉴 토글고3 수능 입시관고등영어 내신관프리미엄 중등관\n고3 수능 입시관\n고등영어 내신관\n프리미엄 중등관",
+      "class_id": " site-header-primary-section-center site-header-section ast-flex ast-grid-section-center"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "Real Story분당고 졸업생 - 처음부터 다 읽어 늘 부족하던 시험 시간\nReal Story분당고 졸업생 - 처음부터 다 읽어 늘 부족하던 시험 시간",
+      "class_id": " site-header-below-section-center site-header-section ast-flex ast-grid-section-center"
+    },
+    {
+      "classified_type": "about",
+      "title": "공부엄마 구현아 · STC분당본원",
+      "body": "",
+      "class_id": " site-header-above-section-left site-header-section ast-flex site-header-section-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "로그인|필연성장 회원가입\n필연성장 회원가입",
+      "class_id": " site-header-primary-section-left site-header-section ast-flex site-header-section-left"
+    },
+    {
+      "classified_type": "about",
+      "title": "",
+      "body": "Real Story보평고2 - 내신과 수능, 두 마리 토끼를 한번에 잡는 STC\nReal Story보평고2 - 내신과 수능, 두 마리 토끼를 한번에 잡는 STC",
+      "class_id": " site-header-below-section-left site-header-section ast-flex site-header-section-left"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "구현아 원장소개\n학년별 전문관 안내메뉴 토글고3 수능 입시관고등영어 내신관프리미엄 중등관\n고3 수능 입시관\n고등영어 내신관\n프리미엄 중등관",
+      "class_id": " ast-mobile-header-content content-align-flex-start"
+    },
+    {
+      "classified_type": "about",
+      "title": "분당 입시영어의 역사구현아원장",
+      "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문",
+      "class_id": "content site-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "분당 입시영어의 역사구현아원장",
+      "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문",
+      "class_id": "primary content-area primary"
+    },
+    {
+      "classified_type": "about",
+      "title": "분당 입시영어의 역사구현아원장",
+      "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU\n중독에서 벗어나게 만드는 과정\n입시영어 전문",
+      "class_id": " entry-content clear"
+    },
+    {
+      "classified_type": "about",
+      "title": "분당 입시영어의 역사구현아원장",
+      "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU",
+      "class_id": " elementor-section elementor-top-section elementor-element elementor-element-eb8af44 elementor-section-boxed elementor-section-height-default elementor-section-height-default jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "about",
+      "title": "분당 입시영어의 역사구현아원장",
+      "body": "",
+      "class_id": " ekit-heading elementskit-section-title-wraper text_left ekit_heading_tablet- ekit_heading_mobile-"
+    },
+    {
+      "classified_type": "about",
+      "title": "SUCCESS SYSTEMS",
+      "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU",
+      "class_id": " elementor-section elementor-inner-section elementor-element elementor-element-d97a5a6 elementor-section-boxed elementor-section-height-default elementor-section-height-default jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "about",
+      "title": "SUCCESS SYSTEMS",
+      "body": "",
+      "class_id": " ekit-heading elementskit-section-title-wraper text_left ekit_heading_tablet- ekit_heading_mobile-"
+    },
+    {
+      "classified_type": "about",
+      "title": "TRAINING CENTER",
+      "body": "",
+      "class_id": " ekit-heading elementskit-section-title-wraper text_left ekit_heading_tablet- ekit_heading_mobile-"
+    },
+    {
+      "classified_type": "programs",
+      "title": "아이들의 마음 성장, 태도 성장, 결국 입시성공을 함께 합니다.",
+      "body": "이젠 좋은 강의를 찾아 학원을 가는 시대가 아닙니다. 강의는 기본입니다.\n아이들에게 진짜 필요한 것은 '힘' 입니다. 생각할 수 있는 힘, 공부할 수 있는 힘, 자제할 수 있는 힘, 집중할 수 있는 힘을 키워주는 교육이 절실히 필요합니다.\n그래서 세워진 청소년성공훈련센터가 바로 STC입니다.STC EDU",
+      "class_id": " ekit-heading elementskit-section-title-wraper text_left ekit_heading_tablet- ekit_heading_mobile-"
+    },
+    {
+      "classified_type": "programs",
+      "title": "중독에서 벗어나게 만드는 과정",
+      "body": "중독에서 벗어나게 만드는 과정\n입시영어 전문\n2005~2021\n오프라인 수강생 2만명 지도경력\n2016~2017",
+      "class_id": " elementor-section elementor-top-section elementor-element elementor-element-a9eb1d9 elementor-section-height-min-height elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-items-middle jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "about",
+      "title": "중독에서 벗어나게 만드는 과정",
+      "body": "중독에서 벗어나게 만드는 과정",
+      "class_id": " elementor-icon-box-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "2005년 RUTC 입시영어학원 개원",
+      "body": "2005~2021\n오프라인 수강생 2만명 지도경력",
+      "class_id": " ha-horizontal-timeline-block elementor-repeater-item-dbacf64"
+    },
+    {
+      "classified_type": "programs",
+      "title": "2005년 RUTC 입시영어학원 개원",
+      "body": "오프라인 수강생 2만명 지도경력",
+      "class_id": " ha-horizontal-timeline-content"
+    },
+    {
+      "classified_type": "hero",
+      "title": "이투스 영어 대표 강사",
+      "body": "2016~2017",
+      "class_id": " ha-horizontal-timeline-block elementor-repeater-item-47ef557"
+    },
+    {
+      "classified_type": "hero",
+      "title": "이투스 영어 대표 강사",
+      "body": "",
+      "class_id": " ha-horizontal-timeline-content"
+    },
+    {
+      "classified_type": "hero",
+      "title": "STC 개원",
+      "body": "2024년 5월\n오랜 경력은 당연한 결과를 만듭니다.\n전국 STC 제휴학원 28개와 함께 다시 학원의 문을 연 구현아원장\n2025년 고등 내신 압도적 1등급 배출중.  분당권 14개 학교 (분당 외 서울,  경기 다수학교들도 전교권,  1등급 배출)",
+      "class_id": " ha-horizontal-timeline-block elementor-repeater-item-3b88b14"
+    },
+    {
+      "classified_type": "hero",
+      "title": "STC 개원",
+      "body": "오랜 경력은 당연한 결과를 만듭니다.\n전국 STC 제휴학원 28개와 함께 다시 학원의 문을 연 구현아원장\n2025년 고등 내신 압도적 1등급 배출중.  분당권 14개 학교 (분당 외 서울,  경기 다수학교들도 전교권,  1등급 배출)",
+      "class_id": " ha-horizontal-timeline-content"
+    },
+    {
+      "classified_type": "programs",
+      "title": "구현아 입시연구소",
+      "body": "2005~현재\n입시영어 저서 14권",
+      "class_id": " ha-horizontal-timeline-block elementor-repeater-item-1f51f8c"
+    },
+    {
+      "classified_type": "programs",
+      "title": "구현아 입시연구소",
+      "body": "입시영어 저서 14권",
+      "class_id": " ha-horizontal-timeline-content"
+    },
+    {
+      "classified_type": "about",
+      "title": "실력은 기본, 사랑은 근본",
+      "body": "구현아의 인생학원 STC",
+      "class_id": " ekit-heading elementskit-section-title-wraper center ekit_heading_tablet-text_left ekit_heading_mobile-text_left"
+    },
+    {
+      "classified_type": "programs",
+      "title": "무학년제 영어교육, 전국 100여개 중고등학교 전교권 배출의 비밀! EP05",
+      "body": "무학년제 영어교육, 전국 100여개 중고등학교 전교권 배출의 비밀! EP05\n이젠 모든 것이 바뀌었습니다. 교육만 바뀌고 있지 않는 현실이 답답합니다.화려한 경력을 가진 구현아원장은 이제, 학생의 생각을 바꿔주는 교육을 고집합니다. 강의가 필요한 시대가 아닙니다. 훈련이 필요합니다. 사고력, 추론력, 문제해결능력을 근본적으로 키워주는 성공시스템 훈련센터 STC",
+      "class_id": " elementor-icon-box-content"
+    },
+    {
+      "classified_type": "hero",
+      "title": "영어를 끝낼 1등급 성공훈련센터STC ENGLISH",
+      "body": "STC ENGLISH",
+      "class_id": " ekit-heading elementskit-section-title-wraper text_left ekit_heading_tablet- ekit_heading_mobile-"
+    },
+    {
+      "classified_type": "programs",
+      "title": "실력은 기본, 사랑은 근본",
+      "body": "구현아의 인생학원 STC\n레벨테스트 예약신청\n레벨테스트 예약신청\n초등학생 대기신청\n초등학생 대기신청",
+      "class_id": " elementor-section elementor-top-section elementor-element elementor-element-b69f024 elementor-section-boxed elementor-section-height-default elementor-section-height-default jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "about",
+      "title": "실력은 기본, 사랑은 근본",
+      "body": "구현아의 인생학원 STC",
+      "class_id": " ekit-heading elementskit-section-title-wraper center ekit_heading_tablet-text_left ekit_heading_mobile-text_left"
+    },
+    {
+      "classified_type": "hero",
+      "title": "STC  D-365수능성장일력",
+      "body": "아이들의 하루하루 성장을 위해 구현아원장의 365개 메시지를 담은 수능 디데이 일력을 제작하였습니다. 오직 아이들의 성장에만 집중합니다. 생각을 바꾸고 공부에 집중할 수 있는 힘을 키워줍니다. STC는 아이들의 미래를 진심으로 응원합니다.",
+      "class_id": " elementor-section elementor-top-section elementor-element elementor-element-b7c28ea elementor-section-height-min-height elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-items-middle jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "hero",
+      "title": "STC  D-365수능성장일력",
+      "body": "아이들의 하루하루 성장을 위해 구현아원장의 365개 메시지를 담은 수능 디데이 일력을 제작하였습니다. 오직 아이들의 성장에만 집중합니다. 생각을 바꾸고 공부에 집중할 수 있는 힘을 키워줍니다. STC는 아이들의 미래를 진심으로 응원합니다.",
+      "class_id": " ekit-heading elementskit-section-title-wraper text_left ekit_heading_tablet- ekit_heading_mobile-"
+    },
+    {
+      "classified_type": "hero",
+      "title": "STC  스카이로켓  프로젝트",
+      "body": "지금 나의 성적이 고민된다면,지금 내 공부가 걱정이라면,STC 스카이로켓에 탑승하세요.\n불가능한 우주탐사를 가능하게 한 일론 머스크처럼,불가능해 보이는 영어 1등급을 향해 함께 합니다.",
+      "class_id": " elementor-section elementor-top-section elementor-element elementor-element-ac91449 elementor-section-height-min-height elementor-section-content-bottom jltma-particle-yes elementor-section-boxed elementor-section-height-default elementor-section-items-middle jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "hero",
+      "title": "STC  스카이로켓  프로젝트",
+      "body": "지금 나의 성적이 고민된다면,지금 내 공부가 걱정이라면,STC 스카이로켓에 탑승하세요.\n불가능한 우주탐사를 가능하게 한 일론 머스크처럼,불가능해 보이는 영어 1등급을 향해 함께 합니다.",
+      "class_id": " ekit-heading elementskit-section-title-wraper text_left ekit_heading_tablet- ekit_heading_mobile-"
+    },
+    {
+      "classified_type": "hero",
+      "title": "아이들이 변화되어야 성적이 오릅니다.",
+      "body": "마음, 생각, 태도를 바꾸는 교육 아이들과 나누는 모든 대화속에 '성장'을 위한 메세지와 사랑을 담습니다. 성숙한 생각, 현명한 선택, 지혜로운 삶을 살아내도록 돕습니다.\n인터넷, AI 시대 가장 필요한 것은 스스로 사고하고 집중할 수 있는 힘입니다. STC 학생들의 집중력을 키우는 훈련시스템이 모든 수업과 교육방식에 녹아있습니다. 시간이 걸리더라도 공부하는 학생이 변화되는 것에 집중합니다.\n강의만 듣고, 채점만 받고, 오답만 고치면 끝이 아닙니다. 학원숙제만 한다고 답이 아닙니다.스스로 고민하고 부족한 부분을 선생님과 함께 대화하며 채워나갑니다. 결국 자신의 목표가 높아지는 성적향상을 경험하며 힘들지만 행복한 공부를 하게 합니다.\n강의만 듣고, 채점만 받고, 오답만 고치면 끝이 아닙니다. 학원숙제만 한다고 답이 아닙니다.\n스스로 고민하고 부족한 부분을 선생님과 함께 대화하며 채워나갑니다. 결국 자신의 목표가 높아지는 성적향상을 경험하며 힘들지만 행복한 공부를 하게 합니다.",
+      "class_id": " elementor-section elementor-top-section elementor-element elementor-element-5ddec91 elementor-section-boxed elementor-section-height-default elementor-section-height-default jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "about",
+      "title": "아이들이 변화되어야 성적이 오릅니다.",
+      "body": "",
+      "class_id": " ekit-heading elementskit-section-title-wraper center ekit_heading_tablet- ekit_heading_mobile-text_left"
+    },
+    {
+      "classified_type": "hero",
+      "title": "마음 성장",
+      "body": "마음, 생각, 태도를 바꾸는 교육 아이들과 나누는 모든 대화속에 '성장'을 위한 메세지와 사랑을 담습니다. 성숙한 생각, 현명한 선택, 지혜로운 삶을 살아내도록 돕습니다.\n인터넷, AI 시대 가장 필요한 것은 스스로 사고하고 집중할 수 있는 힘입니다. STC 학생들의 집중력을 키우는 훈련시스템이 모든 수업과 교육방식에 녹아있습니다. 시간이 걸리더라도 공부하는 학생이 변화되는 것에 집중합니다.\n강의만 듣고, 채점만 받고, 오답만 고치면 끝이 아닙니다. 학원숙제만 한다고 답이 아닙니다.스스로 고민하고 부족한 부분을 선생님과 함께 대화하며 채워나갑니다. 결국 자신의 목표가 높아지는 성적향상을 경험하며 힘들지만 행복한 공부를 하게 합니다.\n강의만 듣고, 채점만 받고, 오답만 고치면 끝이 아닙니다. 학원숙제만 한다고 답이 아닙니다.\n스스로 고민하고 부족한 부분을 선생님과 함께 대화하며 채워나갑니다. 결국 자신의 목표가 높아지는 성적향상을 경험하며 힘들지만 행복한 공부를 하게 합니다.",
+      "class_id": " elementor-section elementor-top-section elementor-element elementor-element-c624c51 elementor-section-boxed elementor-section-height-default elementor-section-height-default jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "about",
+      "title": "아이들에게 진정으로 필요한 교육시스템",
+      "body": "",
+      "class_id": " ekit-heading elementskit-section-title-wraper center ekit_heading_tablet- ekit_heading_mobile-text_left"
+    },
+    {
+      "classified_type": "programs",
+      "title": "한번의 수업으로도 성장을 만드는 철저히 준비된 강의, 공부방법을 깨우치게 만드는 일대일 훈련",
+      "body": "",
+      "class_id": " ekit-heading elementskit-section-title-wraper center ekit_heading_tablet- ekit_heading_mobile-text_left"
+    },
+    {
+      "classified_type": "about",
+      "title": "강의가 아닌 훈련, 점수가 아닌 학습구조",
+      "body": "Life is learning. Success is a system.학생에겐 결과를 만드는 공부 시스템원장에겐 무너지지 않는 학원 시스템어른에겐 다시 성장하는 삶의 시스템성공을 만드는 시스템을 연구하고 강의합니다.@oksangirl.penthouse\n10월부터 인생 최초 초등6을 맡았다 그때부터 전혀 예상치 못한 행복이 시작되었다   #s\n조용히 무너지고 있는 아이들의 뇌를 깨우고, 성장시킬 수 있는 시스템을 연구합니다.  어떻\n일년중 어쩌면 가장 특별한 시즌입니다. 아이들이 기말대비에 집중하고 또 이후 겨울방학을 제\n강의와 자료는 이제 의미없다 아이들이 넘치는 자료를 수습하기 어렵고 강사조차 정신없으니 말",
+      "class_id": " elementor-section elementor-top-section elementor-element elementor-element-a34f0be elementor-section-boxed elementor-section-height-default elementor-section-height-default jltma-glass-effect-no"
+    },
+    {
+      "classified_type": "about",
+      "title": "강의가 아닌 훈련, 점수가 아닌 학습구조",
+      "body": "",
+      "class_id": " ekit-heading elementskit-section-title-wraper center ekit_heading_tablet- ekit_heading_mobile-text_left"
+    },
+    {
+      "classified_type": "about",
+      "title": "구현아 원장 교육칼럼",
+      "body": "STC 출결카드 세개 그룹별 카드디자인 및 고리구입처 공유 [STC 가맹소식]\n학원운영의 기둥시스템 [STC 학훈센 구현아]\n100점은 쉽다고만 받는건 아니다. [STC영어 구현아]\n본원 소식은 네이버 카페를 통해 가장 먼저 업데이트 됩니다. (24년 11월 현재기준)재원생은 회원가입 후 로그인 클릭시 카카오톡으로 자동로그인 됩니다. 강좌누락, 만료, 기타 오류발생시 지체없이 데스크 및 개별톡방, 바로 전화주시기 바랍니다.\n개인정보 처리방침",
+      "class_id": " site-footer-above-section-1 site-footer-section site-footer-section-1"
+    },
+    {
+      "classified_type": "programs",
+      "title": "STC 분당 본원 입시영어 전문학원 ▪ 고3입시관학원",
+      "body": "고3 대학합격 마지막 순간까지 함께 합니다.\n고3 대학합격 마지막 순간까지 함께 합니다.\n내정로 167 (수내동) 양지프라임빌딩 4층\n▪ 031 711 9924  ▪ 1566 6208\n사업자번호 144 81 26425      대표 구현아",
+      "class_id": " site-footer-primary-section-1 site-footer-section site-footer-section-1"
+    },
+    {
+      "classified_type": "programs",
+      "title": "",
+      "body": "STC 제휴학원 안내\n·분당 야탑동 마커스학원·용인 동천동 원더STC 영어학원·용인 수지 STC 하이클래스영어· 동탄 목동 개원준비중 · 동탄 신동 개원준비중 ·동탄 오산동 STC 그레이스아카데미·광주 용산동 온에어 영어·광주 봉선동 STC영어학원·대구 북구 동천동 STC칠곡영어학원·대구 수성구 신매동 STC영어학원·대구복현동 STC에스더영어학원·부산 사직동 이습영어학원· 부산 남천동 STC입시영어 Kimberly ·서울 중계동 STC영어학원·경기 시흥 은계동 제임스에듀·안산 단원구 고잔동 STC 입시영어·양주 옥정동 STC탑·인천 삼산동 STC영어클리닉 1관 2관·전주 완산구 효자동 리딩맥 영어학원· 강원 발한동 베스트 영어클럽 ·김해 삼계동 인서울영어학원·김해 삼계동 올리브영어학원·부산 연제구 컴퍼스잉글리쉬학원·김포시 풍무동 JR 어학원·김해 주촌 STC 제니스영어·충남 내포신도시 STC 쎄임학원·여수시 여서동 김광복 영어학원·여수시 웅천동 머스트 영어학원",
+      "class_id": " site-footer-below-section-1 site-footer-section site-footer-section-1"
+    }
+  ]
+}

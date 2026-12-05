@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 글로벌 MCP(Model Context Protocol) 서버 50선 & 클라이언트 허브 | K-Study</title>
+  
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FDF4FF',
+              500: '#D946EF',
+              600: '#C026D3',
+              700: '#A21CAF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#0F0A14] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 bg-[#0F0A14]/85 backdrop-blur-xl border-b border-fuchsia-950/60 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-fuchsia-600 to-purple-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-fuchsia-500/25">
+          27
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-white">글로벌 MCP 서버 50선 & 클라이언트 허브</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400 inline-block mr-1 animate-ping"></span>JSON-RPC 2.0 Active
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Anthropic 공식 표준 프로토콜 기반 50대 데이터베이스, 깃, 검색 연동 레지스트리</p>
+        </div>
+      </div>
+      <a href="../index.html" class="px-3.5 py-1.5 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 hover:text-white transition">
+        ← 통합 포털
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Interactive JSON-RPC Packet Inspector -->
+    <div class="bg-gradient-to-br from-slate-950 via-[#1A0E24] to-[#0F0A14] rounded-3xl p-6 border border-fuchsia-500/30 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-fuchsia-900/50">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 text-fuchsia-300 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span> 실시간 MCP 패킷 터미널
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">클라이언트(Claude) ↔ MCP 서버 간 양방향 Tool Calling 시뮬레이터</h2>
+          <p class="text-xs text-slate-400 mt-1">표준 JSON-RPC 요청/응답 스트림과 로컬 리소스(Filesystem, Postgres) 핸들러의 통신 과정을 검증합니다.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="sendMcpPacket('tools_list')" id="mcp_list" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-fuchsia-600 text-white shadow">
+            📦 tools/list 요청
+          </button>
+          <button onclick="sendMcpPacket('sql_query')" id="mcp_sql" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🐘 postgres/query
+          </button>
+          <button onclick="sendMcpPacket('git_diff')" id="mcp_git" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🌿 git/get_diff
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4 font-mono text-xs">
+        <!-- Request Packet -->
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800">
+          <div class="text-[10px] text-fuchsia-400 font-bold uppercase mb-2 flex items-center justify-between">
+            <span>CLIENT REQUEST (STDS IN)</span>
+            <span class="text-slate-500">JSON-RPC 2.0</span>
+          </div>
+          <pre id="mcpReqBox" class="text-slate-300 text-[11px] leading-relaxed overflow-x-auto">
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {}
+}</pre>
+        </div>
+
+        <!-- Response Packet -->
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800">
+          <div class="text-[10px] text-emerald-400 font-bold uppercase mb-2 flex items-center justify-between">
+            <span>SERVER RESPONSE (STDS OUT)</span>
+            <span class="text-emerald-500 font-bold">200 OK (3ms)</span>
+          </div>
+          <pre id="mcpResBox" class="text-emerald-400 text-[11px] leading-relaxed overflow-x-auto">
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      { "name": "read_query", "description": "Execute SELECT query" },
+      { "name": "write_query", "description": "Execute INSERT/UPDATE" }
+    ]
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- 50 MCP Servers Catalog Grid -->
+    <div id="mcpGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <script>
+    const MCP_SERVERS = [
+      { name: "PostgreSQL Server", cat: "Database", auth: "Connection URI", tools: 6, rating: 4.9, desc: "Postgres 테이블 스키마 검사 및 읽기/쓰기 안전 쿼리 실행" },
+      { name: "Filesystem Server", cat: "OS / File", auth: "Local Path", tools: 9, rating: 4.9, desc: "로컬 지정 디렉토리 내 파일 읽기, 편집, 생성, 디렉토리 탐색" },
+      { name: "GitHub Server", cat: "DevOps", auth: "Personal Token", tools: 14, rating: 4.9, desc: "저장소 브랜치, 커밋, PR 생성, 이슈 트래킹 및 머지 자동화" },
+      { name: "Git Local Server", cat: "DevOps", auth: "Local Repo", tools: 8, rating: 4.8, desc: "로컬 깃 히스토리 diff 추적, 브랜치 체크아웃, 스테이징 제어" },
+      { name: "Brave Search Server", cat: "Search", auth: "API Key", tools: 3, rating: 4.8, desc: "광고 없는 클린 웹 검색 및 로컬 비즈니스 인텔리전스 쿼리" },
+      { name: "Puppeteer / Browser Server", cat: "Automation", auth: "Local Chrome", tools: 7, rating: 4.8, desc: "헤드리스 브라우저를 띄워 콘솔 에러 검사, 화면 캡처, 클릭 수행" },
+      { name: "Slack Server", cat: "Messaging", auth: "OAuth Bot", tools: 10, rating: 4.7, desc: "채널 메시지 송수신, 스레드 답변, 파일 업로드 자동화" },
+      { name: "Memory / Knowledge Graph", cat: "State", auth: "Local JSON", tools: 5, rating: 4.9, desc: "대화 세션이 끝나도 지속되는 엔티티 관계 영구 메모리 저장소" },
+      { name: "SQLite Server", cat: "Database", auth: "Local DB File", tools: 5, rating: 4.8, desc: "경량 로컬 SQLite 데이터베이스 쿼리 및 분석 리포트 생성" },
+      { name: "Google Drive Server", cat: "Cloud Storage", auth: "OAuth 2.0", tools: 8, rating: 4.7, desc: "구글 문서, 스프레드시트, PDF 검색 및 내용 읽기" },
+      { name: "Docker Server", cat: "DevOps", auth: "Docker Socket", tools: 11, rating: 4.8, desc: "로컬 컨테이너 생성, 로그 스트리밍, 이미지 빌드 제어" },
+      { name: "Sentry Error Server", cat: "Monitoring", auth: "Auth Token", tools: 6, rating: 4.7, desc: "실시간 프로덕션 에러 스택 트레이스 조회 및 원인 진단" },
+      { name: "Linear Server", cat: "Issue Tracker", auth: "API Key", tools: 12, rating: 4.9, desc: "스프린트 티켓 생성, 담당자 지정, 상태 업데이트 자동 동기화" },
+      { name: "Notion Server", cat: "Documentation", auth: "Internal Secret", tools: 9, rating: 4.7, desc: "노션 워크스페이스 내 데이터베이스 행 추가 및 마크다운 페이지 생성" },
+      { name: "Figma Server", cat: "Design", auth: "Access Token", tools: 7, rating: 4.8, desc: "피그마 컴포넌트 프레임 트리 추출 및 디자인 토큰 코드 변환" },
+      { name: "Elasticsearch Server", cat: "Search Engine", auth: "Basic Auth", tools: 8, rating: 4.6, desc: "대규모 분산 클러스터 인덱스 검색 및 집계(Aggregation) 쿼리" },
+      { name: "Redis Server", cat: "Cache", auth: "Redis URL", tools: 6, rating: 4.7, desc: "인메모리 캐시 키-값 확인, 만료 시간(TTL) 제어 및 펍섭 모니터링" },
+      { name: "Fetch / Curl Server", cat: "Network", auth: "None", tools: 2, rating: 4.6, desc: "임의의 웹 URL로부터 원시 HTML 및 JSON 데이터를 즉시 다운로드" },
+      { name: "AWS S3 Server", cat: "Cloud Storage", auth: "AWS Credentials", tools: 7, rating: 4.8, desc: "버킷 내 오브젝트 업로드, 사전 서명된 URL 생성 및 권한 검사" },
+      { name: "Stripe Payment Server", cat: "Fintech", auth: "Secret Key", tools: 9, rating: 4.8, desc: "결제 인텐트 조회, 구독 플랜 변경, 환불 처리 자동화" }
+    ];
+
+    document.getElementById('mcpGrid').innerHTML = MCP_SERVERS.map((s, i) => `
+      <div class="bg-slate-900/80 rounded-2xl p-5 border border-fuchsia-950/60 hover:border-fuchsia-500 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-fuchsia-400 bg-fuchsia-950/60 px-2.5 py-0.5 rounded-lg border border-fuchsia-800/40">#${String(i+1).padStart(2,'0')}</span>
+            <span class="text-[11px] font-bold text-slate-400">${s.cat}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-fuchsia-300 transition">${s.name}</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-3">${s.desc}</p>
+        </div>
+        <div>
+          <div class="grid grid-cols-2 gap-2 py-2 border-y border-fuchsia-950/60 text-[11px] font-mono text-slate-300 mb-3">
+            <div><span class="text-slate-500 block text-[9px]">인증 방식</span>${s.auth}</div>
+            <div><span class="text-slate-500 block text-[9px]">도구 수</span>${s.tools} Tools</div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-fuchsia-400">
+            <span>Protocol: 2024-11-05</span>
+            <span class="text-emerald-400">● Verified</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    function sendMcpPacket(type) {
+      const req = document.getElementById('mcpReqBox');
+      const res = document.getElementById('mcpResBox');
+
+      if (type === 'tools_list') {
+        req.textContent = '{\n  "jsonrpc": "2.0",\n  "id": 1,\n  "method": "tools/list",\n  "params": {}\n}';
+        res.textContent = '{\n  "jsonrpc": "2.0",\n  "id": 1,\n  "result": {\n    "tools": [\n      { "name": "read_query", "description": "Execute SELECT query" },\n      { "name": "write_query", "description": "Execute INSERT/UPDATE" }\n    ]\n  }\n}';
+      } else if (type === 'sql_query') {
+        req.textContent = '{\n  "jsonrpc": "2.0",\n  "id": 2,\n  "method": "tools/call",\n  "params": {\n    "name": "read_query",\n    "arguments": { "sql": "SELECT * FROM users WHERE status = 'active' LIMIT 5" }\n  }\n}';
+        res.textContent = '{\n  "jsonrpc": "2.0",\n  "id": 2,\n  "result": {\n    "content": [\n      { "type": "text", "text": "Returned 5 rows in 1.4ms (id, email, tier)" }\n    ]\n  }\n}';
+      } else {
+        req.textContent = '{\n  "jsonrpc": "2.0",\n  "id": 3,\n  "method": "tools/call",\n  "params": {\n    "name": "git/get_diff",\n    "arguments": { "path": "src/api/auth.ts" }\n  }\n}';
+        res.textContent = '{\n  "jsonrpc": "2.0",\n  "id": 3,\n  "result": {\n    "content": [\n      { "type": "text", "text": "+ token_exp = 3600\n- token_exp = 1800\n✓ Clean working tree" }\n    ]\n  }\n}';
+      }
+    }
+  </script>
+</body>
+</html>

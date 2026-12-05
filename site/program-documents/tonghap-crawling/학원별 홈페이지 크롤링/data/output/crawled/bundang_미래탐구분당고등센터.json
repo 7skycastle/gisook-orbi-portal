@@ -1,0 +1,105 @@
+{
+  "url": "https://bdh.mirae-academy.co.kr/",
+  "status": "success_full",
+  "academy_info": {
+    "name": "미래탐구 분당고등센터",
+    "region": "bundang",
+    "address": "경기 성남시 분당구 수내동 22-3 다운타운빌딩 3층",
+    "phone": "031-711-1222",
+    "brand": "미래탐구"
+  },
+  "meta": {
+    "title": "미래탐구 분당 고등센터",
+    "description": "",
+    "og_image": "https://www.mswitch.co.kr/ariimg/2021/10/01/73e1fce7-a223-4c0f-8b0c-0d69c3daa6ba.png",
+    "keywords": []
+  },
+  "gnb_menus": [],
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#38af71",
+      "border": "#ff9800"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "sections": {
+    "hero": {
+      "title": "분당센터서울대치성북중계목동마포동작광진서대문용산경기/인천분당동탄미사송도의왕수원영통김포양평부경부산·경남달서전북전주미래탐구 브랜드 사이트",
+      "body": "",
+      "items": []
+    },
+    "about": {
+      "title": "초중센터",
+      "body": "이용 제한 시간이 만료되었습니다.",
+      "items": []
+    },
+    "programs": {
+      "title": "고등센터",
+      "body": "",
+      "items": []
+    },
+    "teachers": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "results": {
+      "title": "",
+      "body": "",
+      "items": []
+    },
+    "contact": {
+      "title": "",
+      "body": "",
+      "items": []
+    }
+  },
+  "raw_blocks": [
+    {
+      "classified_type": "hero",
+      "title": "분당센터서울대치성북중계목동마포동작광진서대문용산경기/인천분당동탄미사송도의왕수원영통김포양평부경부산·경남달서전북전주미래탐구 브랜드 사이트",
+      "body": "",
+      "class_id": " d-flex a-center"
+    },
+    {
+      "classified_type": "programs",
+      "title": "고등센터",
+      "body": "",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "초중센터",
+      "body": "",
+      "class_id": " "
+    },
+    {
+      "classified_type": "hero",
+      "title": "미래탐구",
+      "body": "",
+      "class_id": " "
+    },
+    {
+      "classified_type": "about",
+      "title": "이용 제한 시간 만료",
+      "body": "이용 제한 시간이 만료되었습니다.",
+      "class_id": " "
+    }
+  ]
+}

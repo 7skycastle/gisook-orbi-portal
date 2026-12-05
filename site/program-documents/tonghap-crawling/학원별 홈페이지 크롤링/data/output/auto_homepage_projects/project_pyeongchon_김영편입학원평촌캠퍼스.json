@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "1bf204a7-9013-4a79-ad60-97f4868c6d33",
+  "revision": 1,
+  "name": "김영편입학원 평촌캠퍼스",
+  "updatedAt": "2026-10-20T10:25:21.890378Z",
+  "academy": {
+    "name": "김영편입학원 평촌캠퍼스",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "김영편입에서 편입 합격에 필요한 모든 것을 경험해보세요. 나의 한계, 대학편입으로 뛰어넘어 상승하다!",
+    "phone": "0502-5550-7591",
+    "url": "https://m.kimyoung.co.kr/acad_jong/jong_notice_lst.asp?camp_cd=23",
+    "address": "경기 안양시 동안구 호계동 1043-1 다운타운빌딩 7층 703~704호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#118833",
+      "border": "#aaaaaa"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "cbf95f0e-7ba1-416f-8fab-ce8f08bea56b",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "ffaa6ede-2597-4724-86a7-5bfcdd009b35",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "김영편입학원 평촌캠퍼스",
+            "body": "",
+            "button": "상담 문의",
+            "link": "0502-5550-7591",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fa6bfd21-d032-4904-ab81-76312888e559",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "김영편입",
+            "body": "김영편입에서 편입 합격에 필요한 모든 것을 경험해보세요. 나의 한계, 대학편입으로 뛰어넘어 상승하다!",
+            "button": "입학 상담 신청",
+            "link": "0502-5550-7591",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4180d068-aee9-4a97-a42a-1a3d7028a821",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "인강",
+            "body": "영어수학연고대/전공의약대서류/면접학습가이드무료체험 ZONE",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "학점은행제",
+                "body": "김영평생교육원"
+              },
+              {
+                "title": "교수소개",
+                "body": "영어수학연고대/전공의약대서류/면접"
+              },
+              {
+                "title": "캠퍼스 소식",
+                "body": "김플강남 인문관김플강남 자연관김플신촌노량진노원부평분당수원일산잠실종로평촌대구대전부산광주광운대|캠퍼스 공지 안내"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "018fddf6-1f06-40e4-96a7-836728e09a91",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "학원",
+            "body": "종합반캠퍼스단과캠퍼스연고대전문관의약대전문관독학센터학원 교재캠퍼스 수강 좌석 신청캠퍼스 수강증수강생 학습관리",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "교재",
+                "body": "수강중인 학원 교재학원 판매 교재온라인 서점"
+              },
+              {
+                "title": "마이페이지",
+                "body": "수강중인 인강수강대기 인강어휘 Daily TEST(스스클)Q마켓 학습별별문제"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d686b2e2-54e1-4b6f-8972-1e0608b00e73",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "373ddb4d-56cf-409c-8ae8-dc210ceed105",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "편입정보",
+            "body": "편입기초 가이드신입학VS편입학공학·자연과학 가이드1학년 가이드연고대 편입가이드경찰대학 편입가이드의치대 편입가이드약대 편입가이드한의대 편입가이드수의대 편입가이드모집요강편입뉴스경쟁률합격수기편입분석 리포트AI 모집요강 검색",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "faed26ca-9044-4442-9213-f92cc91b4c5e",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "방문/전화상담 예약하기",
+            "body": "전화 상담: 0502-5550-7591\n위치: 경기 안양시 동안구 호계동 1043-1 다운타운빌딩 7층 703~704호",
+            "button": "전화 상담 연결",
+            "link": "tel:0502-5550-7591",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "590406b1-943a-444c-8ba4-be3f8d6e3e5a",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 김영편입학원 평촌캠퍼스. All rights reserved.",
+            "body": "주소: 경기 안양시 동안구 호계동 1043-1 다운타운빌딩 7층 703~704호 | 대표번호: 0502-5550-7591",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

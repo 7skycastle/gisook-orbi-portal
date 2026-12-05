@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>바이브 코딩 비주얼 그래픽 & 최신 아트 스타일 필수 용어 24 치트시트 | 시즌 6 완결판</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#EC4899',           // 핑크/네온 비주얼
+            'primary-hover': '#DB2777',
+            'primary-soft': '#FDF2F8',
+            accent: '#8B5CF6',            // 바이올렛 퍼플
+            'accent-soft': '#F5F3FF',
+            'app-bg': '#FAF5FF',
+            surface: '#FFFFFF',
+            'surface-soft': '#FDF4FF',
+            line: '#F0ABFC',
+            'text-main': '#0F172A',
+            'text-body': '#334155',
+            'text-sub': '#64748B',
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -4px rgba(236, 72, 153, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'card-hover': '0 20px 35px -4px rgba(236, 72, 153, 0.18), 0 6px 14px -2px rgba(15, 23, 42, 0.08)',
+            sticky: '0 12px 28px rgba(236, 72, 153, 0.1)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 40%, #FDF2F8 100%);
+      background-attachment: fixed;
+      font-family: 'Pretendard', sans-serif;
+      color: #0F172A;
+      min-height: 100vh;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* 오로라 애니메이션 */
+    @keyframes animAurora {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(15px, -10px) scale(1.15); }
+    }
+    .anim-aurora { animation: animAurora 5s infinite ease-in-out; }
+
+    /* 글리치 애니메이션 */
+    @keyframes animGlitch {
+      0%, 90% { transform: translate(0); filter: drop-shadow(0 0 0 transparent); }
+      92% { transform: translate(-2px, 1px); filter: drop-shadow(2px 0 #EC4899); }
+      94% { transform: translate(2px, -1px); filter: drop-shadow(-2px 0 #3B82F6); }
+      96%, 100% { transform: translate(0); filter: drop-shadow(0 0 0 transparent); }
+    }
+    .anim-glitch { animation: animGlitch 3.5s infinite; }
+
+    /* 회전 보더 애니메이션 */
+    @keyframes spinBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .anim-spin-border { animation: spinBorder 4s linear infinite; }
+
+    .card-highlight-active {
+      outline: 3px solid #EC4899 !important;
+      box-shadow: 0 0 30px rgba(236, 72, 153, 0.35) !important;
+      transform: translateY(-6px) scale(1.02);
+      transition: all 0.3s ease;
+    }
+    .term-card {
+      scroll-margin-top: 280px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (max-width: 1024px) {
+      .term-card { scroll-margin-top: 340px; }
+    }
+  </style>
+</head>
+<body class="selection:bg-primary-soft selection:text-primary">
+
+  <!-- 헤더 -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-line/30 shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center justify-between w-full sm:w-auto">
+          <div class="flex items-center gap-3"><a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition mr-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>시즌 허브</a>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-black text-white text-base shadow-md shadow-primary/25">
+              🎨
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg font-black tracking-tight text-text-main">
+                  바이브 코딩 비주얼 그래픽 & 최신 아트 스타일 필수 용어 24
+                </h1>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-soft text-primary font-bold border border-primary/20">
+                  시즌 6 완결판
+                </span>
+              </div>
+              <p class="text-xs text-text-sub hidden sm:block">AI에게 Awwwards/애플급 감성 그래픽과 최신 비주얼 스타일을 요구하는 치트시트</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <div class="relative w-full sm:w-72">
+            <select class="w-full bg-surface-soft border border-line/40 rounded-xl px-3.5 py-2 text-xs font-bold text-primary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer shadow-sm transition" id="termSelectDropdown" onchange="onSelectTermFromDropdown(this.value)">
+              <option value="">⚡ 24가지 비주얼 용어 선택 바로가기...</option>
+              <optgroup label="1부: 현대적 빛 & 표면 질감 (8가지)">
+                <option value="1">1. Aurora Mesh Gradient (오로라 그라디언트)</option>
+                <option value="2">2. Film Grain / Noise Texture (필름 노이즈 질감)</option>
+                <option value="3">3. Neumorphism / Soft UI (뉴모피즘 소프트 양각)</option>
+                <option value="4">4. Ambient Glow Reflection (앰비언트 글로우 반사)</option>
+                <option value="5">5. Frosted Glassmorphism (프로스티드 사탕유리)</option>
+                <option value="6">6. Holographic Foil Reflection (홀로그램 반사 포일)</option>
+                <option value="7">7. Vignette Edge Shadow (비네팅 모서리 섀도우)</option>
+                <option value="8">8. Liquid Blob Morphing (리퀴드 블롭 모핑)</option>
+              </optgroup>
+              <optgroup label="2부: 인터랙티브 마우스 & 배경 아트 (8가지)">
+                <option value="9">9. Spotlight Card Hover (스포트라이트 카드 호버)</option>
+                <option value="10">10. Interactive Particle Network (마우스 반응 파티클)</option>
+                <option value="11">11. Material Ripple Effect (잉크 리플 물결 파동)</option>
+                <option value="12">12. Spline / 3D Canvas Embed (인터랙티브 3D 캔버스)</option>
+                <option value="13">13. Dot Matrix / Cyber Grid (도트 매트릭스 격자)</option>
+                <option value="14">14. Masked Video Background (글자 마스크 비디오)</option>
+                <option value="15">15. Wave / SVG Curve Divider (파도 곡선 디바이더)</option>
+                <option value="16">16. Parallax Depth Layers (3단 원근감 레이어)</option>
+              </optgroup>
+              <optgroup label="3부: 미래지향적 타이포 & 보더 연출 (8가지)">
+                <option value="17">17. Animated Gradient Border (회전 무지개 테두리)</option>
+                <option value="18">18. Cyberpunk Glitch Text (사이버펑크 글리치 텍스트)</option>
+                <option value="19">19. Kinetic Rolling Typography (무한 롤링 키네틱)</option>
+                <option value="20">20. Gradient Clip Text Fill (텍스트 클립 그라디언트)</option>
+                <option value="21">21. Neon Pulse Stroke (숨 쉬는 네온 발광 선)</option>
+                <option value="22">22. Duotone Image Shift (듀오톤 컬러 전환)</option>
+                <option value="23">23. Metallic Chrome Reflection (실버 메탈릭 크롬 질감)</option>
+                <option value="24">24. Text Stroke Outline Only (속 빈 아웃라인 텍스트)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="relative hidden md:block w-48">
+            <i class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-sub" data-lucide="search"></i>
+            <input class="w-full bg-surface-soft border border-line/40 rounded-xl pl-9 pr-3 py-2 text-xs text-text-main placeholder-text-sub focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" id="searchInput" oninput="handleSearch(this.value)" placeholder="비주얼 스타일 검색..." type="text"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 상세 브리핑 카드 -->
+  <aside class="sticky top-[65px] z-40 px-3 lg:px-8 py-2 transition-all duration-300" id="stickyDetailBar">
+    <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md border border-primary/25 rounded-2xl p-3.5 md:p-4 shadow-sticky relative overflow-hidden transition-all duration-200">
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-3 lg:gap-5">
+        <div class="space-y-1.5 flex-1 min-w-0 w-full">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-primary-soft text-primary border border-primary/20" id="detailBadgeCat">
+                1부: 현대적 빛 & 표면 질감
+              </span>
+              <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1" id="detailIdBadge">
+                <i class="w-3.5 h-3.5 text-primary" data-lucide="sparkles"></i> 항목 #1
+              </span>
+            </div>
+            <button class="text-xs text-text-sub hover:text-primary font-bold flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-surface-soft border border-line transition" onclick="toggleBriefingHeight()">
+              <span id="toggleBriefingText">간략히 보기</span>
+              <i class="w-3.5 h-3.5 transition-transform duration-200" data-lucide="chevron-up" id="toggleBriefingIcon"></i>
+            </button>
+          </div>
+
+          <div class="flex items-baseline gap-2 flex-wrap pt-0.5">
+            <h2 class="text-lg md:text-xl font-black text-text-main" id="detailTitleKo">오로라 그라디언트</h2>
+            <span class="text-xs md:text-sm font-bold text-primary font-mono" id="detailTitleEn">(Aurora Mesh Gradient)</span>
+          </div>
+
+          <p class="text-xs md:text-sm font-bold text-text-main leading-snug" id="detailSummary">
+            스트라이프(Stripe)나 Vercel처럼 여러 파스텔 색상이 몽환적인 밤하늘 오로라처럼 천천히 섞여 흐르는 배경 아트
+          </p>
+
+          <div class="space-y-1.5 transition-all duration-200" id="briefingExpandableArea">
+            <p class="text-xs text-text-body leading-relaxed line-clamp-2 md:line-clamp-none" id="detailDescription">
+              단순한 2색 직선 그라디언트와 격이 다릅니다. 보라, 핑크, 에메랄드, 인디고 원형 빛망울들이 큰 blur(80px 이상) 필터를 거쳐 살아 움직이듯 천천히 위치를 바꾸며 감각적이고 고급스러운 테크 브랜드 분위기를 연출합니다.
+            </p>
+            <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+              <span class="text-[11px] font-black text-text-sub flex items-center gap-1 shrink-0">
+                <i class="w-3 h-3 text-primary" data-lucide="layers"></i> 필수 요소:
+              </span>
+              <div class="flex flex-wrap gap-1" id="detailElementsContainer"></div>
+            </div>
+            <div class="bg-amber-50/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5 flex items-start gap-1.5">
+              <i class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" data-lucide="lightbulb"></i>
+              <div class="text-[11px] md:text-xs text-amber-900 leading-snug">
+                <span class="font-bold text-amber-950">바이브 코딩 팁: </span>
+                <span id="detailTipText">Tailwind에서 filter blur-3xl과 animate-pulse를 여러 원형 div에 각각 다른 딜레이로 주면 순수 CSS로 초경량 구현됩니다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-[380px] shrink-0 bg-surface-soft border border-line/40 rounded-xl p-3 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-primary flex items-center gap-1">
+              <i class="w-3.5 h-3.5 text-accent" data-lucide="sparkles"></i> AI 실전 추천 프롬프트
+            </span>
+            <button class="text-[11px] font-bold text-primary hover:text-primary-hover flex items-center gap-1 px-2 py-0.5 rounded bg-primary-soft border border-primary/20 active:scale-95 transition" id="btnCopyPrompt" onclick="copyCurrentPrompt()">
+              <i class="w-3 h-3" data-lucide="copy"></i> 복사하기
+            </button>
+          </div>
+          <p class="text-xs font-mono text-text-body bg-white p-2.5 rounded-lg border border-line/80 leading-relaxed select-all" id="detailPromptBox">
+            "히어로 섹션 배경에 핑크, 보라, 하늘색 빛망울들이 몽환적으로 섞여 흐르는 오로라 메시 그라디언트(Aurora Mesh Gradient)를 넣어줘."
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 메인 배너 및 그리드 -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 space-y-8">
+    <section class="bg-white border border-line/40 rounded-3xl p-6 sm:p-8 shadow-card relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-gradient-to-br from-primary/15 to-accent/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-4xl space-y-3 relative z-10">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-primary-soft text-primary">
+            <i class="w-3.5 h-3.5 mr-1" data-lucide="sparkles"></i> 바이브 코딩 시즌 6 특별판
+          </span>
+          <span class="text-xs text-text-sub">"와, 이거 외국 힙한 스타트업 같다!" 감탄 나오는 비주얼 아트</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-text-main leading-tight">
+          AI에게 압도적 비주얼을 주문하는 황금 공식: <br class="hidden sm:block"/>
+          <span class="text-primary">[최신 아트 스타일]</span> + <span class="text-accent">[빛과 질감 효과]</span> + <span class="text-indigo-600">[마우스 인터랙션]</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-text-body leading-relaxed">
+          밋밋하고 평범한 부트스트랩 스타일 웹에서 벗어나세요. <strong>오로라 메시 그라디언트, 필름 노이즈 그레인, 스포트라이트 카드 호버, 회전하는 그라디언트 보더, 사이버펑크 글리치</strong>를 한 줄로 지시하여 감각적인 웹사이트를 완성하세요.
+        </p>
+      </div>
+    </section>
+
+    <div class="space-y-10" id="cardSectionsContainer"></div>
+  </main>
+
+  <footer class="border-t border-line/30 bg-white py-8 px-6 text-center text-xs text-text-sub mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>바이브 코딩 비주얼 그래픽 & 아트 스타일 24 치트시트 &copy; 2026</span>
+      <span class="text-primary font-bold">K-Study Design System</span>
+    </div>
+  </footer>
+
+  <script>
+    const visualTerms = [
+      // 1부: 현대적 빛 & 표면 질감
+      {
+        id: 1,
+        part: "1부: 현대적 빛 & 표면 질감",
+        ko: "오로라 그라디언트",
+        en: "Aurora Mesh Gradient",
+        summary: "스트라이프(Stripe)처럼 몽환적인 밤하늘 오로라처럼 파스텔 빛들이 천천히 섞여 흐르는 배경 아트",
+        desc: "보라, 핑크, 에메랄드, 인디고 원형 빛망울들이 큰 blur(80px 이상) 필터를 거쳐 살아 움직이듯 천천히 위치를 바꾸며 감각적이고 고급스러운 테크 브랜드 분위기를 연출합니다.",
+        elements: ["다채색 블러 빛망울", "CSS animate 펄스 위치 이동", "오버레이 블렌드 모드", "몽환적 앰비언스"],
+        tip: "Tailwind에서 filter blur-3xl과 animate-pulse를 여러 원형 div에 각각 다른 딜레이로 주면 순수 CSS로 초경량 구현됩니다.",
+        prompt: '"히어로 섹션 배경에 핑크, 보라, 하늘색 빛망울들이 몽환적으로 섞여 흐르는 오로라 메시 그라디언트(Aurora Mesh Gradient)를 넣어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl relative overflow-hidden flex items-center justify-center">
+            <div class="anim-aurora absolute w-20 h-20 bg-pink-500/60 rounded-full blur-xl left-4"></div>
+            <div class="anim-aurora absolute w-20 h-20 bg-purple-500/60 rounded-full blur-xl right-4" style="animation-delay: -2s"></div>
+            <span class="relative z-10 text-white font-black text-xs drop-shadow">Aurora Mesh</span>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        part: "1부: 현대적 빛 & 표면 질감",
+        ko: "필름 노이즈 질감",
+        en: "Film Grain / Noise Texture",
+        summary: "고급 패션 잡지나 필름 카메라처럼 화면 전체에 미세하고 자글자글한 아날로그 모래 질감을 얹는 오버레이",
+        desc: "컴퓨터로 만든 지나치게 인공적이고 밋밋한 단색 배경에 아날로그 필름 노이즈(SVG FeTurbulence)를 반투명(opacity 0.05)하게 얹어, 따뜻하고 만져질 듯한 깊이감 있는 프리미엄 질감을 완성합니다.",
+        elements: ["SVG FeTurbulence 노이즈 필터", "반투명 오버레이(0.04~0.08)", "아날로그 필름 감성", "포인터 이벤트 통과(pointer-events-none)"],
+        tip: "반드시 pointer-events-none 속성을 주어야 노이즈 레이어 밑에 있는 버튼 클릭이 막히지 않습니다.",
+        prompt: '"페이지 전체 배경 위에 고급 잡지 느낌이 나는 미세한 아날로그 필름 노이즈(Film Grain Texture)를 4% 투명도로 얹어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-gradient-to-tr from-slate-800 to-indigo-950 rounded-xl relative overflow-hidden flex items-center justify-center">
+            <div class="absolute inset-0 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:6px_6px] opacity-25"></div>
+            <span class="text-white text-xs font-mono font-bold">Film Grain Filter</span>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        part: "1부: 현대적 빛 & 표면 질감",
+        ko: "뉴모피즘 소프트 양각",
+        en: "Neumorphism / Soft UI",
+        summary: "배경과 같은 색상의 플라스틱 판을 부드럽게 눌러 만든 듯, 밝은 빛과 어두운 그림자로 입체감을 내는 UI",
+        desc: "테두리선 없이, 좌측 상단에는 밝은 하얀색 그림자(Light reflection), 우측 하단에는 어두운 그림자(Dark shadow)를 동시에 주어 배경에서 쏙 튀어나온 듯한(Extruded) 말랑말랑한 조약돌 감성을 줍니다.",
+        elements: ["배경과 동일한 서피스 색", "대각선 양방향 그림자(Light & Shadow)", "Inset 음각(눌림)", "조약돌 질감"],
+        tip: "배경색이 완전히 흰색(#FFF)이면 밝은 그림자가 안 보입니다. 연회색(#E2E8F0 또는 #F1F5F9) 배경에서 써야 빛을 발합니다.",
+        prompt: '"카드를 배경과 같은 톤으로 두고 밝은 그림자와 어두운 그림자를 양방향으로 주어 솟아오른 듯한 뉴모피즘(Neumorphism) 버튼을 만들어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-200 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-32 py-2 rounded-xl bg-slate-200 shadow-[-4px_-4px_10px_rgba(255,255,255,0.8),4px_4px_10px_rgba(0,0,0,0.15)] flex items-center justify-center text-xs font-black text-slate-700">
+              Soft Button
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        part: "1부: 현대적 빛 & 표면 질감",
+        ko: "앰비언트 글로우 반사",
+        en: "Ambient Glow Reflection",
+        summary: "버튼이나 카드 밑바닥에 요소 자체의 색상과 동일한 네온 빛이 안개처럼 은은하게 바닥으로 번지는 효과",
+        desc: "필립스 휴 조명이나 게이밍 키보드처럼, 파란색 버튼 밑에는 파란 빛 그림자가, 보라색 카드 밑에는 보라색 빛 그림자가 바닥에 넓게 번져 마치 공중에 떠 있는 듯한 고급스러운 플로팅 감성을 만듭니다.",
+        elements: ["요소 색상과 일치하는 Shadow", "넓은 스프레드(Blur 20px+)", "호버 시 발광 확장", "네온 앰비언트"],
+        tip: "Tailwind에서는 shadow-[0_10px_25px_-5px_rgba(236,72,153,0.4)] 형태로 요소 고유 색상의 알파값을 넣어 그림자를 만드세요.",
+        prompt: '"CTA 버튼에 마우스를 올리면 버튼의 보라색과 동일한 네온 빛이 바닥에 은은하게 번지는 앰비언트 글로우(Ambient Glow)를 넣어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <button class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-xs shadow-[0_0_25px_rgba(236,72,153,0.6)]">
+              Glow Button
+            </button>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        part: "1부: 현대적 빛 & 표면 질감",
+        ko: "프로스티드 사탕유리",
+        en: "Frosted Glassmorphism",
+        summary: "얼음장이나 사탕유리처럼 뒤쪽 콘텐츠가 뽀얗고 촉촉하게 뭉개지며 반사되는 하이엔드 글래스 UI",
+        desc: "애플 macOS 빅서와 iOS 제어센터의 상징입니다. 흰색 투명도 60% 배경에 backdrop-filter: blur(20px)와 함께 얇은 1px의 순백색 하이라이트 테두리를 둘러 보석처럼 맑고 투명한 유리 질감을 완성합니다.",
+        elements: ["Backdrop-filter blur", "반투명 흰색 서피스", "1px 순백색 테두리 하이라이트", "뒤쪽 오브젝트 굴절"],
+        tip: "테두리에 1px solid rgba(255, 255, 255, 0.4)를 꼭 넣어주어야 유리의 날카롭고 세련된 모서리 반사가 살아납니다.",
+        prompt: '"카드를 사탕유리처럼 뒤쪽 배경이 뽀얗게 블러 처리되고 1px 흰색 테두리가 반짝이는 프로스티드 글래스(Frosted Glass)로 만들어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-gradient-to-tr from-purple-500 to-pink-500 rounded-xl p-3 flex items-center justify-center relative overflow-hidden">
+            <div class="w-36 py-2 px-3 rounded-xl bg-white/30 backdrop-blur-md border border-white/60 shadow-lg text-white font-black text-xs text-center">
+              Frosted Glass
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        part: "1부: 현대적 빛 & 표면 질감",
+        ko: "홀로그램 반사 포일",
+        en: "Holographic Foil Reflection",
+        summary: "포켓몬 희귀 카드처럼 마우스 각도에 따라 표면에서 무지개색 빛이 반짝반짝 굴절되는 홀로그래픽 카드",
+        desc: "마우스 커서의 위치(X, Y)에 반응하여 카드 표면의 그라디언트 앵글이 회전하며, 빛을 받는 부분이 영롱한 무지개빛 스펙트럼으로 반사됩니다. 한정판 멤버십 카드나 NFT 티켓에 최고의 몰입감을 줍니다.",
+        elements: ["무지개 스펙트럼 그라디언트", "마우스 위치 연동 회전", "믹스 블렌드 모드(Color-dodge)", "반사 하이라이트"],
+        tip: "CSS mix-blend-mode: color-dodge를 카드 오버레이에 얹어주면 실물 메탈릭 스티커와 똑같이 번쩍입니다.",
+        prompt: '"멤버십 카드 위에서 마우스를 움직이면 포켓몬 카드처럼 무지개빛으로 반사되는 홀로그래픽 포일(Holographic Foil) 효과를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-36 h-14 rounded-xl bg-gradient-to-r from-pink-500 via-amber-300 to-cyan-400 p-[1.5px] shadow-lg">
+              <div class="w-full h-full bg-slate-900/90 rounded-[10px] flex items-center justify-center text-xs font-mono font-bold text-cyan-200">
+                ★ HOLO VIP
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        part: "1부: 현대적 빛 & 표면 질감",
+        ko: "비네팅 모서리 섀도우",
+        en: "Vignette Edge Shadow",
+        summary: "영화나 사진 렌즈처럼 화면의 네 모서리 외곽을 어둡게 눌러 시선을 중앙 콘텐츠로 자연스럽게 모으는 기법",
+        desc: "스마트폰 카메라로 찍은 필름 사진처럼, 바깥 둘레에 방사형 어두운 그림자(Radial Vignette)를 깔아줍니다. 배경이 들뜨지 않고 묵직하게 가라앉아 중앙의 타이틀과 제품 사진이 극장 스크린처럼 부각됩니다.",
+        elements: ["방사형 그라디언트(Radial)", "외곽 블랙 섀도우", "중앙 포커스 유도", "영화적 분위기"],
+        tip: "Tailwind에서는 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]로 작성하면 됩니다.",
+        prompt: '"화면 전체에 극장 스크린처럼 4개 모서리가 어둡게 가라앉아 중앙으로 시선이 집중되는 비네팅(Vignette) 효과를 오버레이해줘."',
+        animHtml: `
+          <div class="w-full h-24 rounded-xl relative overflow-hidden flex items-center justify-center bg-indigo-900">
+            <div class="absolute inset-0 bg-[radial-gradient(circle,transparent_30%,rgba(0,0,0,0.7)_100%)]"></div>
+            <span class="relative z-10 text-white font-black text-xs">Vignette Focus</span>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        part: "1부: 현대적 빛 & 표면 질감",
+        ko: "리퀴드 블롭 모핑",
+        en: "Liquid Blob Morphing",
+        summary: "용암 램프 속 기름 방울이나 물방울처럼 경계가 정형화되지 않고 유기적으로 꿀렁꿀렁 변형되는 배경 도형",
+        desc: "직사각형이나 원 같은 딱딱한 기하학 도형 대신, 테두리가 부드러운 유선형 곡선으로 쉬지 않고 꿈틀거리며 변하는 액체 형태(Blob)입니다. 테크 서비스의 히어로 배경이나 프로필 사진 마스크로 인기 폭발입니다.",
+        elements: ["유기적 곡선 보더(Border-radius 8개 축)", "무한 모핑 애니메이션", "액체 물방울 질감", "부드러운 변형"],
+        tip: "CSS의 border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%처럼 비대칭 곡선 값을 키프레임으로 순환시키세요.",
+        prompt: '"히어로 섹션 일러스트 뒤에 액체처럼 모양이 꿀렁꿀렁 유기적으로 변신하는 리퀴드 블롭(Liquid Blob) 애니메이션을 넣어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-16 h-16 bg-gradient-to-tr from-pink-500 to-purple-500 rounded-[60%_40%_30%_70%/60%_30%_70%_40%] animate-pulse shadow-md flex items-center justify-center text-white text-[9px] font-bold">
+              Blob
+            </div>
+          </div>
+        `
+      },
+
+      // 2부: 인터랙티브 마우스 & 배경 아트
+      {
+        id: 9,
+        part: "2부: 인터랙티브 마우스 & 배경 아트",
+        ko: "스포트라이트 카드 호버",
+        en: "Spotlight Card Hover",
+        summary: "마우스가 카드 위를 지나갈 때 손전등을 비추듯 마우스 주변만 원형으로 은은하게 빛나는 테두리와 배경",
+        desc: "Aceternity UI와 Vercel 웹사이트의 시그니처입니다. 평소에는 어두운 카드이지만 마우스를 올리면 마우스 포인터 중심 반경 150px 영역에만 밝은 원형 빛(Radial Gradient)이 켜지며 숨겨진 테두리가 드러납니다.",
+        elements: ["마우스 좌표 실시간 추적(X, Y)", "방사형 마스크(Radial mask)", "카드 테두리 하이라이트", "Vercel 스타일"],
+        tip: "CSS 변수(--mouse-x, --mouse-y)에 마우스 좌표를 심어주고 background: radial-gradient(circle at var(--mouse-x)...)로 처리합니다.",
+        prompt: '"카드 위에 마우스를 올리고 움직이면 마우스 위치를 따라 손전등처럼 원형 빛이 비추는 스포트라이트 카드(Spotlight Card)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-950 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-40 h-14 rounded-xl border border-slate-800 bg-slate-900 relative flex items-center justify-center text-slate-300 text-xs font-mono font-bold shadow-sm">
+              <div class="absolute w-12 h-12 rounded-full bg-pink-500/30 blur-md pointer-events-none"></div>
+              Spotlight Hover
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 10,
+        part: "2부: 인터랙티브 마우스 & 배경 아트",
+        ko: "마우스 반응 파티클 웹",
+        en: "Interactive Particle Network",
+        summary: "수백 개의 작은 점들이 마우스를 피해 도망치거나, 마우스 근처에서 거미줄처럼 선으로 이어지는 캔버스 아트",
+        desc: "AI, 신경망(Neural Network), 블록체인 웹사이트에서 가장 압도적인 기술력을 뽐내는 배경입니다. 마우스를 휙 움직이면 파티클들이 파도를 타듯 흩어지고 마우스 주변으로 거미줄 연결선이 생성됩니다.",
+        elements: ["HTML5 Canvas 렌더링", "점과 점 사이 거리 기반 선 잇기", "마우스 척력/인력 물리", "경량 파티클 엔진"],
+        tip: "tsParticles나 Canvas 라이브러리를 가볍게 쓰되, 모바일에서는 CPU를 아끼기 위해 파티클 개수를 30개 이하로 줄이세요.",
+        prompt: '"배경에 마우스를 따라 거미줄처럼 선이 연결되고 흩어지는 인터랙티브 파티클 네트워크(Particle Network) 캔버스를 깔아줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl relative overflow-hidden flex items-center justify-center">
+            <div class="w-2 h-2 rounded-full bg-cyan-400 absolute left-8 top-6"></div>
+            <div class="w-2 h-2 rounded-full bg-pink-400 absolute right-10 top-5"></div>
+            <div class="w-2 h-2 rounded-full bg-purple-400 absolute left-14 bottom-6"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-white absolute right-16 bottom-5 animate-ping"></div>
+            <span class="text-white text-[10px] font-mono">Particle Canvas</span>
+          </div>
+        `
+      },
+      {
+        id: 11,
+        part: "2부: 인터랙티브 마우스 & 배경 아트",
+        ko: "잉크 리플 물결 파동",
+        en: "Material Ripple Effect",
+        summary: "버튼을 클릭한 그 지점에서 동심원 물방울 파문이 촥 퍼져나가며 사라지는 구글 머티리얼 파동 인터랙션",
+        desc: "버튼 중앙에서 기계적으로 커지는 것이 아니라, 내가 마우스로 누른 바로 '그 좌표'에서 물방울을 떨어뜨린 것처럼 원형 파동이 번져나가 시각적인 터치 피드백을 극대화합니다.",
+        elements: ["클릭 좌표(clientX - target.left)", "동심원 스케일 0 ➔ 2", "부드러운 페이드아웃", "버튼 overflow: hidden"],
+        tip: "버튼에 반드시 overflow: hidden을 주어야 물결이 버튼 바깥으로 삐져나가지 않고 예쁘게 퍼집니다.",
+        prompt: '"모든 주요 버튼 클릭 시 클릭한 지점에서 물결이 동심원으로 퍼져나가는 머티리얼 리플(Material Ripple) 효과를 넣어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <button class="relative overflow-hidden px-4 py-2 rounded-xl bg-primary text-white font-bold text-xs shadow-md">
+              <span class="absolute w-8 h-8 bg-white/40 rounded-full animate-ping left-4 top-1"></span>
+              Click Ripple
+            </button>
+          </div>
+        `
+      },
+      {
+        id: 12,
+        part: "2부: 인터랙티브 마우스 & 배경 아트",
+        ko: "인터랙티브 3D 캔버스",
+        en: "Spline / 3D Canvas Embed",
+        summary: "웹 브라우저 안에서 마우스로 이리저리 돌려보고 클릭할 수 있는 실시간 3D 입체 모델 오브젝트",
+        desc: "스플라인(Spline)이나 Three.js로 제작된 3D 로봇, 글래스 큐브, 스마트폰 목업을 웹에 삽입합니다. 마우스 커서의 움직임에 따라 3D 물체가 고개를 돌리고 시선이 따라오며 사이트의 급을 단숨에 높여줍니다.",
+        elements: ["WebGL / Three.js 캔버스", "마우스 회전 각도 연동", "실시간 조명 쉐이더", "Spline Web Component"],
+        tip: "3D 모델 파일 용량이 크면 로딩이 길어집니다. Spline의 드래프트 압축 포맷을 쓰거나 뷰포트에 보일 때만 렌더링하세요.",
+        prompt: '"스플라인(Spline)으로 만든 3D 인터랙티브 오브젝트를 웹페이지 배경에 삽입하고 마우스 커서를 따라 회전하게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-10 h-10 border-2 border-cyan-400 rounded-lg transform rotate-45 animate-spin shadow-[0_0_15px_rgba(6,182,212,0.8)] flex items-center justify-center text-white text-[8px] font-bold">
+              3D
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 13,
+        part: "2부: 인터랙티브 마우스 & 배경 아트",
+        ko: "도트 매트릭스 격자",
+        en: "Dot Matrix / Cyber Grid",
+        summary: "테크 스타트업이나 엔지니어링 툴 배경에 은은하게 깔리는 점(Dot)이나 모안 격자 모눈종이 패턴",
+        desc: "Vercel, Supabase, 깃허브 등 최고 수준의 개발자 플랫폼에서 즐겨 쓰는 배경입니다. 15px 간격의 작은 회색 점들이 정갈하게 정렬되어 있어 텍스트와 코드의 정렬미를 돋보이게 합니다.",
+        elements: ["CSS radial-gradient 점 패턴", "정밀한 픽셀 격자", "은은한 불투명도(0.15)", "마스크 페이드 결합"],
+        tip: "가장자리로 갈수록 점들이 페이드아웃되는 mask-image: radial-gradient를 씌워주면 훨씬 자연스럽습니다.",
+        prompt: '"배경에 수파베이스(Supabase) 스타일의 정갈하고 은은한 도트 매트릭스(Dot Matrix Grid) 격자 패턴을 깔아줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl relative overflow-hidden flex items-center justify-center">
+            <div class="absolute inset-0 bg-[radial-gradient(#a855f7_1.5px,transparent_1.5px)] [background-size:12px_12px] opacity-40"></div>
+            <span class="relative z-10 text-white font-mono text-xs font-bold">Cyber Dot Grid</span>
+          </div>
+        `
+      },
+      {
+        id: 14,
+        part: "2부: 인터랙티브 마우스 & 배경 아트",
+        ko: "글자 마스크 비디오",
+        en: "Masked Video Background",
+        summary: "대형 타이포그래피 글자의 속 안에서만 화려한 동영상이 일렁이며 재생되는 마스크 비주얼 아트",
+        desc: "애플의 신제품 키노트 영상에 자주 등장합니다. 'CREATIVE'라는 굵은 알파벳 글자 모양 그대로 마스크가 뚫려 있고, 그 글자 속 안에서만 잉크가 번지거나 불꽃이 튀는 고화질 비디오가 역동적으로 재생됩니다.",
+        elements: ["CSS background-clip: text", "동영상 텍스처 마스킹", "대형 볼드 타이포", "시선 강탈 히어로"],
+        tip: "반드시 모바일에서는 자동재생(autoplay muted playsinline) 속성을 주어야 동영상이 멈추지 않고 돕니다.",
+        prompt: '"메인 헤드라인 큰 글자 속 안에서만 파도 동영상이 재생되는 텍스트 비디오 마스크(Masked Video Background)를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-950 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <span class="text-2xl font-black tracking-widest bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent animate-pulse">
+              FUTURE
+            </span>
+          </div>
+        `
+      },
+      {
+        id: 15,
+        part: "2부: 인터랙티브 마우스 & 배경 아트",
+        ko: "파도 곡선 디바이더",
+        en: "Wave / SVG Curve Divider",
+        summary: "칼로 자른 듯한 딱딱한 가로선 대신, 부드러운 물결 파도나 곡선으로 섹션을 우아하게 분리하는 디바이더",
+        desc: "하얀 섹션에서 파란 섹션으로 넘어갈 때 직선 경계 대신 일렁이는 SVG 파도 모양 곡선을 배치합니다. 웹사이트의 스크롤 흐름이 유기적이고 부드러워져 딱딱함을 단숨에 없앱니다.",
+        elements: ["SVG Path 베지어 곡선", "반응형 가로 100% 뷰박스", "다음 섹션과 색상 일치", "다층 파도 겹침"],
+        tip: "파도를 2~3겹 겹치고 서로 다른 투명도를 주면 바닷가 파도처럼 깊이감이 훨씬 풍부해집니다.",
+        prompt: '"섹션과 섹션 사이의 경계선을 자른 듯한 직선 대신 부드러운 물결 곡선(SVG Wave Divider)으로 이어지게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl flex flex-col justify-end relative overflow-hidden">
+            <svg class="w-full h-12" viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path fill="#EC4899" d="M 0,20 Q 25,5 50,20 T 100,20 L 100,30 L 0,30 Z" />
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 16,
+        part: "2부: 인터랙티브 마우스 & 배경 아트",
+        ko: "3단 원근감 레이어",
+        en: "Parallax Depth Layers",
+        summary: "마우스를 움직이거나 스크롤할 때 배경, 중간 글자, 전면 카드가 서로 다른 속도로 움직이는 3D 원근감",
+        desc: "아이폰 잠금화면의 공간 사진처럼 깊이감을 줍니다. 마우스를 왼쪽으로 10px 움직이면 배경은 2px, 글자는 5px, 맨 앞의 인물 사진은 12px 이동하여 손에 잡힐 듯한 입체 공간을 연출합니다.",
+        elements: ["레이어별 이동 계수(Depth multiplier)", "Transform translate3d", "가속도 부드러움(Lerp)", "시각적 입체감"],
+        tip: "마우스 이벤트에 requestAnimationFrame을 걸어 렌더링해야 프레임 드랍 없이 60FPS로 꿀처럼 부드럽게 움직입니다.",
+        prompt: '"마우스 움직임에 따라 배경과 텍스트, 카드가 서로 다른 속도로 반응하여 공간감을 주는 3D 패럴렉스 레이어를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl relative overflow-hidden flex items-center justify-center p-3">
+            <div class="absolute w-28 h-10 bg-purple-900/40 rounded-lg -translate-x-3"></div>
+            <div class="absolute w-24 h-10 bg-pink-600/60 rounded-lg translate-x-1"></div>
+            <div class="relative z-10 text-white font-black text-xs">Depth Layer 3D</div>
+          </div>
+        `
+      },
+
+      // 3부: 미래지향적 타이포 & 보더 연출
+      {
+        id: 17,
+        part: "3부: 미래지향적 타이포 & 보더 연출",
+        ko: "회전 무지개 테두리",
+        en: "Animated Gradient Border",
+        summary: "카드 테두리를 따라 빛나는 무지개 광선이 끊임없이 360도 빙글빙글 돌며 시선을 강탈하는 모던 보더",
+        desc: "Linear나 Vercel의 추천 요금제 카드에 빠짐없이 들어가는 기법입니다. 카드 테두리에 conic-gradient 회전 광선을 넣고 안쪽 본문 카드로 덮어주면 테두리 외곽선만 영롱하게 회전합니다.",
+        elements: ["Conic-gradient 광선", "360도 무한 회전 키프레임", "안쪽 마스크 레이어", "주목도 300% 상승"],
+        tip: "모든 카드에 넣으면 눈이 아픕니다! 가장 비싼 요금제나 '가장 인기 있는 옵션' 딱 1개 카드에만 포인트로 두세요.",
+        prompt: '"추천 요금제 카드 테두리를 따라 빛나는 그라디언트 광선이 360도 계속 회전하는 애니메이티드 보더를 만들어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-950 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="relative w-36 h-12 rounded-xl p-[2px] overflow-hidden flex items-center justify-center">
+              <div class="anim-spin-border absolute w-48 h-48 bg-[conic-gradient(from_0deg,#ec4899,#8b5cf6,#06b6d4,#ec4899)]"></div>
+              <div class="relative z-10 w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center text-white text-xs font-bold font-mono">
+                Spin Border
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 18,
+        part: "3부: 미래지향적 타이포 & 보더 연출",
+        ko: "사이버펑크 글리치 텍스트",
+        en: "Cyberpunk Glitch Text",
+        summary: "오래된 브라운관 TV나 SF 영화처럼 글자가 순간적으로 지지직거리며 RGB 색상이 분리되는 해킹 이펙트",
+        desc: "주기적으로 글자가 좌우로 1~2px 튀면서 빨간색(Red)과 청록색(Cyan) 잔상이 순간적으로 쪼개집니다. 게이밍 웹사이트, 테크 행사, 사이버펑크 감성의 브랜드 타이틀에 강렬한 전율을 줍니다.",
+        elements: ["RGB 채널 분리(Shadow)", "불규칙 틱(Tick) 키프레임", "클립 패스 슬라이스", "SF 해킹 감성"],
+        tip: "너무 자주 깜빡이면 눈이 피로합니다. 3~4초 동안 얌전하다가 0.2초 동안만 파바박 튀게 타이밍을 잡으세요.",
+        prompt: '"메인 로고 글자에 4초 주기로 순간적으로 지지직거리며 RGB 잔상이 튀는 사이버펑크 글리치(Glitch) 효과를 줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-950 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <span class="anim-glitch text-lg font-black tracking-widest text-white font-mono">
+              GLITCH_SYS
+            </span>
+          </div>
+        `
+      },
+      {
+        id: 19,
+        part: "3부: 미래지향적 타이포 & 보더 연출",
+        ko: "무한 롤링 키네틱 텍스트",
+        en: "Kinetic Rolling Typography",
+        summary: "화면을 가로지르는 거대한 영문 단어들이 마치 런웨이처럼 대각선으로 끝없이 흘러가는 타이포그래피 아트",
+        desc: "나이키나 아디다스 캠페인 사이트처럼, 'INNOVATION • CREATIVITY • FUTURE' 같은 대형 단어 띠가 대각선 15도 각도로 기울어진 채 배경을 무한히 가로지르며 압도적인 브랜드 에너지를 전달합니다.",
+        elements: ["대형 볼드 폰트", "무한 횡스크롤 트랙", "대각선 회전(Rotate -5deg)", "반투명 배경 조화"],
+        tip: "텍스트 색상을 반투명(text-white/10)으로 주어야 본문 글자를 가리지 않고 멋진 배경 벽지 역할을 합니다.",
+        prompt: '"섹션 배경 뒤로 거대한 영문 단어들이 대각선으로 기울어져 무한히 흘러가는 키네틱 타이포그래피를 구현해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl relative overflow-hidden flex items-center justify-center">
+            <div class="whitespace-nowrap font-black text-sm text-pink-500/40 tracking-tighter transform -rotate-6">
+              INNOVATION • VIBE CODING • FUTURE • DESIGN •
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 20,
+        part: "3부: 미래지향적 타이포 & 보더 연출",
+        ko: "텍스트 클립 그라디언트",
+        en: "Gradient Clip Text Fill",
+        summary: "단색 글씨 대신 글자 형태 그대로 화려한 그라디언트가 채워져 색상이 살아 움직이는 타이포그래피",
+        desc: "애플의 모든 메인 카피라이팅에 쓰이는 기법입니다. background-clip: text 속성을 이용해 글자 내부에만 그라디언트가 칠해지며, 배경 위치를 좌우로 애니메이션시키면 글자 안에서 무지개가 흐릅니다.",
+        elements: ["Background-clip: text", "Text-fill-color: transparent", "그라디언트 좌우 이동", "화려한 헤드라인"],
+        tip: "Tailwind에서는 bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent 세 단어로 즉시 완성됩니다.",
+        prompt: '"헤드라인 제목 글자 색상을 핑크에서 보라색으로 이어지는 움직이는 그라디언트 클립 텍스트로 채워줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <h3 class="text-lg font-black bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent">
+              VIBE CODING
+            </h3>
+          </div>
+        `
+      },
+      {
+        id: 21,
+        part: "3부: 미래지향적 타이포 & 보더 연출",
+        ko: "숨 쉬는 네온 발광 선",
+        en: "Neon Pulse Stroke",
+        summary: "어두운 밤거리의 네온사인처럼 찌릿찌릿 밝아졌다 은은해지는 네온 튜브 라인 일러스트",
+        desc: "SVG 선(Stroke)에 drop-shadow(0 0 8px #EC4899) 필터를 걸고, 불투명도와 밝기(Brightness)를 숨 쉬듯 주기적으로 오르내리게 만들어 살아 숨 쉬는 네온사인 간판 느낌을 만듭니다.",
+        elements: ["SVG Path stroke", "Drop-shadow 다층 네온 글로우", "숨 쉬는 호흡(Pulse) 타이밍", "사이버 밤거리 감성"],
+        tip: "가장 중심 선은 얇은 흰색(1px)으로 그리고, 그 바깥을 두꺼운 네온 핑크로 감싸야 진짜 전구 튜브처럼 보입니다.",
+        prompt: '"로고 외곽선이 어두운 배경에서 숨 쉬듯 밝아졌다 어두워지는 네온사인 펄스(Neon Pulse) 효과를 넣어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-950 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="px-4 py-1.5 rounded-full border-2 border-pink-500 shadow-[0_0_15px_#ec4899] text-pink-400 font-mono font-bold text-xs animate-pulse">
+              NEON OPEN
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 22,
+        part: "3부: 미래지향적 타이포 & 보더 연출",
+        ko: "듀오톤 컬러 전환",
+        en: "Duotone Image Shift",
+        summary: "스포티파이(Spotify)처럼 흑백 사진이 마우스를 올리면 2가지 대비되는 컬러(핫핑크 & 딥블루)로 감각적으로 물드는 효과",
+        desc: "평범한 사진을 단숨에 트렌디한 앨범 커버처럼 탈바꿈시킵니다. 사진의 어두운 부분은 네이비 블루로, 밝은 부분은 형광 핑크로 맵핑(Duotone)하여 마우스를 올리면 컬러가 생생하게 깨어납니다.",
+        elements: ["SVG FeColorMatrix / CSS Filter", "2색 톤 맵핑", "스포티파이 스타일", "호버 시 부드러운 전환"],
+        tip: "팀원 프로필 사진들의 톤앤매너가 제각각일 때 듀오톤 필터를 일괄 적용하면 완벽한 통일감을 얻을 수 있습니다.",
+        prompt: '"팀원 프로필 사진들을 흑백에서 마우스 호버 시 스포티파이 스타일의 감각적인 듀오톤(Duotone) 컬러로 바뀌게 해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-surface-soft rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-28 h-14 rounded-lg bg-gradient-to-r from-pink-600 to-indigo-900 flex items-center justify-center text-white text-[10px] font-black shadow-md">
+              Duotone Mood
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 23,
+        part: "3부: 미래지향적 타이포 & 보더 연출",
+        ko: "실버 메탈릭 크롬 질감",
+        en: "Metallic Chrome Reflection",
+        summary: "고급 알루미늄이나 크롬 금속판처럼 날카로운 빛의 사선 반사가 매끄럽게 흐르는 프리미엄 메탈 표면",
+        desc: "애플 맥북의 스페이스 그레이 메탈 바디 감성입니다. 메탈릭 선형 그라디언트와 미세한 브러시드 질감을 조합하여, 뱃지나 텍스트가 묵직하고 단단한 금속으로 조각된 듯한 럭셔리함을 풍깁니다.",
+        elements: ["사선 메탈 그라디언트(#E2E8F0 ➔ #94A3B8)", "빛 반사 샤인", "크롬 금속 질감", "애플 감성"],
+        tip: "글자 테두리에 얇은 하얀색 음각 그림자를 주면 금속에 각인된 듯한(Engraved) 효과가 배가됩니다.",
+        prompt: '"VIP 뱃지와 로고를 애플 스타일의 세련되고 묵직한 실버 메탈릭 크롬(Chrome Metal) 질감으로 렌더링해줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-900 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="px-4 py-1.5 rounded-xl bg-gradient-to-b from-slate-200 via-slate-400 to-slate-200 border border-slate-300 text-slate-900 font-black text-xs shadow-md">
+              CHROME METAL
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 24,
+        part: "3부: 미래지향적 타이포 & 보더 연출",
+        ko: "속 빈 아웃라인 텍스트",
+        en: "Text Stroke Outline Only",
+        summary: "글자 속은 완전히 투명하게 비워두고 날카로운 1px 외곽 테두리선만 깔끔하게 따서 시원함을 주는 타이포",
+        desc: "대형 헤드라인에서 본문을 답답하게 가리지 않으면서도 거대한 존재감을 남깁니다. 뒷배경의 영상이나 오로라가 글자 속으로 훤히 비쳐 보이며 모던 스트리트 패션 브랜드의 감각을 완성합니다.",
+        elements: ["-webkit-text-stroke: 1px", "Color: transparent", "대형 디스플레이 폰트", "배경과의 투명 레이어링"],
+        tip: "일반 굵은 글씨와 아웃라인 글씨를 한 줄씩 번갈아 배치하면 잡지 표지 같은 리듬감이 폭발합니다.",
+        prompt: '"대형 배경 타이틀을 속은 투명하게 비우고 1px 흰색 외곽선만 살린 아웃라인 텍스트(Text Stroke Outline)로 만들어줘."',
+        animHtml: `
+          <div class="w-full h-24 bg-slate-950 rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+            <span class="text-2xl font-black text-transparent tracking-widest" style="-webkit-text-stroke: 1.5px #EC4899">
+              OUTLINE
+            </span>
+          </div>
+        `
+      }
+    ];
+
+    function renderCards() {
+      const container = document.getElementById('cardSectionsContainer');
+      const parts = [
+        { name: "1부: 현대적 빛 & 표면 질감 (8가지)", range: [1, 8], color: "text-primary", bg: "bg-primary-soft", border: "border-primary/20", icon: "sparkles" },
+        { name: "2부: 인터랙티브 마우스 & 배경 아트 (8가지)", range: [9, 16], color: "text-accent", bg: "bg-accent-soft", border: "border-accent/20", icon: "wand-2" },
+        { name: "3부: 미래지향적 타이포 & 보더 연출 (8가지)", range: [17, 24], color: "text-pink-600", bg: "bg-pink-50", border: "border-pink-200", icon: "palette" }
+      ];
+
+      let html = "";
+      parts.forEach(part => {
+        const termsInPart = visualTerms.filter(t => t.id >= part.range[0] && t.id <= part.range[1]);
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="p-1.5 rounded-xl ${part.bg} ${part.color} border ${part.border}">
+                <i data-lucide="${part.icon}" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-lg font-black text-text-main">${part.name}</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${termsInPart.map(term => `
+                <div class="term-card bg-white border border-line/40 rounded-2xl p-4 shadow-card hover:shadow-card-hover hover:border-primary/40 cursor-pointer space-y-3 relative group" id="term-card-${term.id}" onclick="selectTerm(${term.id})">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-bold text-text-sub flex items-center gap-1">
+                      <span class="w-5 h-5 rounded-md bg-surface-soft border border-line/50 flex items-center justify-center text-[10px] font-black text-text-main">${term.id}</span>
+                      #${term.id}
+                    </span>
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${part.bg} ${part.color}">
+                      상세보기
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-black text-text-main group-hover:text-primary transition-colors flex items-center justify-between">
+                      ${term.ko}
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-text-sub opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </h4>
+                    <p class="text-[11px] font-mono text-text-sub truncate">${term.en}</p>
+                  </div>
+                  ${term.animHtml}
+                  <p class="text-xs text-text-body line-clamp-2 leading-relaxed">
+                    ${term.summary}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      });
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    let currentSelectedId = 1;
+    function selectTerm(id, shouldScroll = false) {
+      const term = visualTerms.find(t => t.id === id);
+      if (!term) return;
+
+      currentSelectedId = id;
+      document.getElementById('detailBadgeCat').textContent = term.part;
+      document.getElementById('detailIdBadge').innerHTML = `<i class="w-3.5 h-3.5 text-primary" data-lucide="sparkles"></i> 항목 #${term.id}`;
+      document.getElementById('detailTitleKo').textContent = term.ko;
+      document.getElementById('detailTitleEn').textContent = `(${term.en})`;
+      document.getElementById('detailSummary').textContent = term.summary;
+      document.getElementById('detailDescription').textContent = term.desc;
+      document.getElementById('detailTipText').textContent = term.tip;
+      document.getElementById('detailPromptBox').textContent = term.prompt;
+
+      const chipsContainer = document.getElementById('detailElementsContainer');
+      chipsContainer.innerHTML = term.elements.map(el => `
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-surface-soft border border-line text-text-main">
+          ${el}
+        </span>
+      `).join('');
+
+      document.getElementById('termSelectDropdown').value = id.toString();
+      document.querySelectorAll('.term-card').forEach(c => c.classList.remove('card-highlight-active'));
+      const activeCard = document.getElementById(`term-card-${id}`);
+      if (activeCard) {
+        activeCard.classList.add('card-highlight-active');
+        if (shouldScroll) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function onSelectTermFromDropdown(val) {
+      if (!val) return;
+      selectTerm(parseInt(val), true);
+    }
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      visualTerms.forEach(term => {
+        const card = document.getElementById(`term-card-${term.id}`);
+        if (!card) return;
+        const match = term.ko.toLowerCase().includes(q) || 
+                      term.en.toLowerCase().includes(q) || 
+                      term.summary.toLowerCase().includes(q) ||
+                      term.desc.toLowerCase().includes(q);
+        if (match || !q) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    let isBriefingExpanded = true;
+    function toggleBriefingHeight() {
+      const area = document.getElementById('briefingExpandableArea');
+      const text = document.getElementById('toggleBriefingText');
+      const icon = document.getElementById('toggleBriefingIcon');
+
+      isBriefingExpanded = !isBriefingExpanded;
+      if (isBriefingExpanded) {
+        area.classList.remove('hidden');
+        text.textContent = '간략히 보기';
+        icon.classList.remove('rotate-180');
+      } else {
+        area.classList.add('hidden');
+        text.textContent = '자세히 보기';
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    function copyCurrentPrompt() {
+      const promptText = document.getElementById('detailPromptBox').textContent.trim();
+      navigator.clipboard.writeText(promptText).then(() => {
+        const btn = document.getElementById('btnCopyPrompt');
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i class="w-3 h-3 text-emerald-600" data-lucide="check"></i> 복사 완료!`;
+        btn.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+          lucide.createIcons();
+        }, 2000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      selectTerm(1);
+    });
+  </script>
+</body>
+</html>

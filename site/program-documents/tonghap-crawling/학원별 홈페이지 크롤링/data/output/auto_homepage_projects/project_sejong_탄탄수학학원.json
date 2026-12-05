@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "828e5060-40f0-4819-977c-886cb7c1e2bc",
+  "revision": 1,
+  "name": "탄탄수학학원",
+  "updatedAt": "2026-10-20T10:25:21.906876Z",
+  "academy": {
+    "name": "탄탄수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "탄탄수학학원 공식 홈페이지입니다.",
+    "phone": "044-903-8655",
+    "url": "https://cafe.naver.com/sjapplemath",
+    "address": "세종특별자치시 보람동 760 보람빌딩 7층 702호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#969696",
+      "border": "#333333"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "49586bc3-903a-41af-818d-6e2757486d6e",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "227219ba-2f7d-4c7d-8ef2-5ff5fea7a4ad",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "탄탄수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "044-903-8655",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6408f5f9-f334-49c3-8fd9-873c181c2a5a",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "초중등수학전문 탄탄수학 : 네이버 카페",
+            "body": "탄탄수학학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "044-903-8655",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1f3da4b3-1d28-40a1-b4a1-3644a6c22fd3",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "탄탄수학학원 교육 철학 및 시스템",
+            "body": "가입한 카페의 활동 알림과 댓글알림을이곳에서 모아볼 수 있어요.\n최근 30일 이내의 최신순 소식입니다.\n알림의버튼을 클릭하면, 알림을 설정할 수 있어요.공지 닫기\n알림의버튼을 클릭하면, 알림을 설정할 수 있어요.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3e159b9f-a91b-4c37-89e9-58ff7dd6a196",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e7f355f2-ef0c-4b2e-8cc0-192eca201735",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d4ed6203-4951-45e6-8ead-25b07980eb5c",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e8b2c465-6600-42b2-adf9-0a5d440c8754",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 044-903-8655\n위치: 세종특별자치시 보람동 760 보람빌딩 7층 702호",
+            "button": "전화 상담 연결",
+            "link": "tel:044-903-8655",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "25f0f7bf-648d-4d7d-8998-ad0e2c20f11e",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 탄탄수학학원. All rights reserved.",
+            "body": "주소: 세종특별자치시 보람동 760 보람빌딩 7층 702호 | 대표번호: 044-903-8655",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

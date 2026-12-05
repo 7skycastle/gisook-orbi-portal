@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "f34c79cc-2da2-4190-b368-e4b5220ba836",
+  "revision": 1,
+  "name": "에듀스포츠",
+  "updatedAt": "2026-10-20T10:25:18.254896Z",
+  "academy": {
+    "name": "에듀스포츠",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "2002년 수원에서 개원한 에듀스포츠는 체대입시, 공무원체력, 사관학교, 선수트레이닝을 정성으로 지도합니다.",
+    "phone": "0507-1460-7679",
+    "url": "https://www.edusports.co.kr",
+    "address": "경기 수원시 장안구 정자동 48-8 태범빌딩 지하1층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#dddddd",
+      "border": "#424242"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "192170b5-6288-453f-a29d-92293e88764e",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "fa4c6608-b2e8-4c42-8717-16c0bc99c6f1",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀스포츠",
+            "body": "",
+            "button": "상담 문의",
+            "link": "0507-1460-7679",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2e011b17-7ea2-4ae8-9465-d84fb0f6fd5d",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "경찰공무원",
+            "body": "합격자들의 생생한 증언1.8배수 합격의 비밀!경찰체력 : 솔루션",
+            "button": "입학 상담 신청",
+            "link": "0507-1460-7679",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1af5e2aa-16d7-4bb6-8030-c31ebced7f9c",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "팝업레이어 알림",
+            "body": "에듀스포츠의 모든 강의는담임제, 정원제로 운영됩니다",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "9d2f2ab8-93e5-4b38-b27b-a34ba70fe6c2",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "체대입시",
+            "body": "실기 올만점의 시작!체대입시 시작부터 끝까지All Care Sytem",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "0753beff-83fa-474e-ad21-a820c64da659",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "소방공무원",
+            "body": "소방학 일타강사가 인정한50점 향상의 비밀!소방체력 : 솔루션",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b984165f-3e1d-44ad-ac06-2782954b5869",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "에듀스포츠:합격솔루션",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "41e7f216-45f9-4ac5-b94d-d5caa9ca1215",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 0507-1460-7679\n위치: 경기 수원시 장안구 정자동 48-8 태범빌딩 지하1층",
+            "button": "전화 상담 연결",
+            "link": "tel:0507-1460-7679",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "52932f07-72b7-40cf-bb69-778d56b1f0ee",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 에듀스포츠. All rights reserved.",
+            "body": "주소: 경기 수원시 장안구 정자동 48-8 태범빌딩 지하1층 | 대표번호: 0507-1460-7679",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

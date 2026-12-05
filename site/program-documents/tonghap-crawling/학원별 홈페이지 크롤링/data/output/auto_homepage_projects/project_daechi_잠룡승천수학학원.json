@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "e4754e41-58c6-45b8-bd32-a819123d0ea4",
+  "revision": 1,
+  "name": "잠룡승천수학학원",
+  "updatedAt": "2026-10-20T10:25:21.641992Z",
+  "academy": {
+    "name": "잠룡승천수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "잠룡승천은 수학전문 학원 입니다. 수학성적의 잠재력을 깨고 SKY로 날아오르십시오.",
+    "phone": "02-565-9562",
+    "url": "http://www.dragonsoar.co.kr",
+    "address": "서울 강남구 대치동 606-1 대치탑프라자 605, 606호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "518f9fce-6ba4-484f-b279-c53d34fbeb9a",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "43b64251-c8a4-43dc-80a9-4fd859803151",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "잠룡승천수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-565-9562",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "37bde274-72fa-4059-9478-51a52edd6cd4",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "대치동 수학학원 잠룡승천",
+            "body": "잠룡승천은 수학전문 학원 입니다. 수학성적의 잠재력을 깨고 SKY로 날아오르십시오.",
+            "button": "입학 상담 신청",
+            "link": "02-565-9562",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "94236a74-451c-4331-9583-0d9e54ededb8",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "잠룡승천수학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d5b3dc73-40c0-4017-931d-396f66a7e5c3",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dd06398f-29f0-4ee9-86f3-3bd7b5077bfd",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3e4af14c-bc92-47bd-aa23-370344f8e982",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5c80b267-f2ad-42a1-9d95-e9db7508579d",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-565-9562\n위치: 서울 강남구 대치동 606-1 대치탑프라자 605, 606호",
+            "button": "전화 상담 연결",
+            "link": "tel:02-565-9562",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8b59f7b5-3eab-4938-b536-bc53ab14e4ad",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 잠룡승천수학학원. All rights reserved.",
+            "body": "주소: 서울 강남구 대치동 606-1 대치탑프라자 605, 606호 | 대표번호: 02-565-9562",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

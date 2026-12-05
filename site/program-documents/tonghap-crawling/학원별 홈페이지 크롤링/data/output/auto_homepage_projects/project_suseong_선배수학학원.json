@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "d95a087e-3f64-4840-848d-224823983a20",
+  "revision": 1,
+  "name": "선배수학학원",
+  "updatedAt": "2026-10-20T10:25:22.042500Z",
+  "academy": {
+    "name": "선배수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "선배수학학원 공식 홈페이지입니다.",
+    "phone": "053-269-7779",
+    "url": "https://www.instagram.com/sunbae_math",
+    "address": "대구 수성구 범어동 167-11 수성M타워 6층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#242526",
+      "border": "#0866ff"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "e183a9db-0e1d-48d1-9a74-32593553d425",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "329ab522-26fd-4d88-abdb-4f803f3d8fd2",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "선배수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "053-269-7779",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b534443a-364a-49fc-b7af-032c757491bc",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "Instagram",
+            "body": "선배수학학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "053-269-7779",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b00b58c0-daf1-4be4-8960-c6f24a544b0c",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "선배수학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "fbdb4661-8cb9-4b80-964e-c691d1eb616f",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "576484fe-2405-45d1-b24a-8edfd2ca1150",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e52e0848-260e-431c-b791-9ddfefc9723a",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "1fea0aa6-ce1e-4c6c-8266-e5e04f4193a9",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 053-269-7779\n위치: 대구 수성구 범어동 167-11 수성M타워 6층",
+            "button": "전화 상담 연결",
+            "link": "tel:053-269-7779",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d0508317-47d6-4eca-9445-3223f67e286e",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 선배수학학원. All rights reserved.",
+            "body": "주소: 대구 수성구 범어동 167-11 수성M타워 6층 | 대표번호: 053-269-7779",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

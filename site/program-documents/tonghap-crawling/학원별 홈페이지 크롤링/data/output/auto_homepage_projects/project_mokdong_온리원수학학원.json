@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "2aeecda1-1455-4655-93cb-7941bd373e07",
+  "revision": 1,
+  "name": "온리원수학학원",
+  "updatedAt": "2026-10-20T10:25:21.849349Z",
+  "academy": {
+    "name": "온리원수학학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "온리원수학학원 공식 홈페이지입니다.",
+    "phone": "02-2650-8090",
+    "url": "https://blog.naver.com/onlyonemathacademy",
+    "address": "서울 양천구 신정동 321-6 센트럴프라자 3층 305~306호"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1e40af",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "7a37e1f6-7b80-44a2-83e7-4ee8527271c7",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "73d4b11f-31fb-4a61-a629-b142e21c5e98",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "온리원수학학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-2650-8090",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b6c6224d-3821-4c82-bad7-e502fddfc5bb",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "온리원 수학학원 : 네이버 블로그",
+            "body": "온리원수학학원에 오신 것을 환영합니다.",
+            "button": "입학 상담 신청",
+            "link": "02-2650-8090",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8534acc8-83c5-4c5d-bb8f-5e55ce63cd3c",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "온리원수학학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "7a273490-d726-421e-b348-3e058db85653",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b0f3cfa2-559e-4680-bd2a-2ae64aa796ba",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b94e3410-c30e-49a1-a3e4-f55dd92a04f5",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "cc72fffe-1e09-4bcd-b70f-5de2ed259723",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 02-2650-8090\n위치: 서울 양천구 신정동 321-6 센트럴프라자 3층 305~306호",
+            "button": "전화 상담 연결",
+            "link": "tel:02-2650-8090",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "6099d4f4-351a-447b-bae7-0310164c63eb",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 온리원수학학원. All rights reserved.",
+            "body": "주소: 서울 양천구 신정동 321-6 센트럴프라자 3층 305~306호 | 대표번호: 02-2650-8090",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

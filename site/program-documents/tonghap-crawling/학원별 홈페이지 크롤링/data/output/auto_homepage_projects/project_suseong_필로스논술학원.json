@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "087af929-c680-4885-8aaf-583193830e4e",
+  "revision": 1,
+  "name": "필로스논술학원",
+  "updatedAt": "2026-10-20T10:25:21.960427Z",
+  "academy": {
+    "name": "필로스논술학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "since2008, 대치동 강사진, 경북대AAT, 의대수리논술, 대구논술",
+    "phone": "053-745-1055",
+    "url": "http://www.gotosky.co.kr",
+    "address": "대구 수성구 만촌동 1040-9 수성S큐브 13층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#1b69b1",
+      "border": "#cfcfcf"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "40a0a357-0406-44ed-b04a-598226fdebbf",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "3ccbd3ff-946b-4cce-ad51-21b9e0296599",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "필로스논술학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "053-745-1055",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "90604bd6-b7d2-4a7e-b73a-9192cb9e59ff",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "필로스 논술학원",
+            "body": "since2008, 대치동 강사진, 경북대AAT, 의대수리논술, 대구논술",
+            "button": "입학 상담 신청",
+            "link": "053-745-1055",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "5771b5b4-29d3-4e10-b0e1-9a8133944e35",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "필로스논술학원 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "e1a9ff1e-e1d8-4dcc-998c-8c2c4bb897bb",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "b9ddbf90-ba61-4213-b900-7cba68bda7a3",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "입시 전문성과 열정으로 무장한 검증된 교수진",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "4cd33400-1bc7-4779-b8a8-b137c748eaf2",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "8c2b1bc0-44d7-41b5-9ebd-66dbca2d97c3",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 053-745-1055\n위치: 대구 수성구 만촌동 1040-9 수성S큐브 13층",
+            "button": "전화 상담 연결",
+            "link": "tel:053-745-1055",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "dc5ff933-acef-4d66-b00a-415b3cbf943f",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 필로스논술학원. All rights reserved.",
+            "body": "주소: 대구 수성구 만촌동 1040-9 수성S큐브 13층 | 대표번호: 053-745-1055",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

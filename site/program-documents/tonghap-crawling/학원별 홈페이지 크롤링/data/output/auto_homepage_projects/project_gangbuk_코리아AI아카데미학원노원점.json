@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "88a8e128-b258-4853-aafd-82b486027aab",
+  "revision": 1,
+  "name": "코리아AI 아카데미학원 노원점",
+  "updatedAt": "2026-10-20T10:25:21.830846Z",
+  "academy": {
+    "name": "코리아AI 아카데미학원 노원점",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "노원코딩학원 코리아IT아카데미는 기초코딩, AI활용, 빅데이터, 정보보안, 파이썬, 자바, C언어, 프론트엔드, 백엔드 등 다양한 IT 과정을 운영합니다. 노원역 인근에 위치해 상계·중계·의정부 등 주변 지역에서도 편하게 방문할 수 있어 많은 수강생이 선택한 노원 대표 IT학원입니다.",
+    "phone": "02-933-5890",
+    "url": "https://nowon.koreaisacademy.com/",
+    "address": "서울 노원구 상계동 591-7 5층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#fde767",
+      "border": "#e2e8f0"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "17fe4670-64e9-452d-8165-458783c9a073",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "af7ec587-b719-4024-8af0-899b9d118f6a",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "코리아AI 아카데미학원 노원점",
+            "body": "",
+            "button": "상담 문의",
+            "link": "02-933-5890",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "af76f68a-accc-4cb7-82cf-9a3cf1fd4143",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "노원코리아AI아카데미 |  AI바이오 실무교육 노원역 인근 AI바이오·의료데이터·헬스케어 기반 실무교육 및 취업 지원 AI활용·생성형AI 중심 실무형 교육과 취업 연계 과정 운영",
+            "body": "노원코딩학원 코리아IT아카데미는 기초코딩, AI활용, 빅데이터, 정보보안, 파이썬, 자바, C언어, 프론트엔드, 백엔드 등 다양한 IT 과정을 운영합니다. 노원역 인근에 위치해 상계·중계·의정부 등 주변 지역에서도 편하게 방문할 수 있어 많은 수강생이 선택한 노원 대표 IT학원입니다.",
+            "button": "입학 상담 신청",
+            "link": "02-933-5890",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2061002f-df0e-45eb-ab98-e7acdf84731d",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "코리아AI 아카데미학원 노원점 교육 철학 및 시스템",
+            "body": "체계적인 맞춤 관리와 몰입형 학습 환경을 제공합니다.",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "2093f8b7-d3ba-4770-990c-c29905d4adee",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "개설 교육 과정",
+            "body": "학년별·수준별 최적화된 맞춤 커리큘럼",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "정규 입시 집중반",
+                "body": "수능 및 내신 완벽 대비를 위한 주차별 맞춤 로드맵"
+              },
+              {
+                "title": "1:1 취약점 클리닉",
+                "body": "개인별 오답 분석 및 취약 유형 집중 피드백"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "314ab9e0-cf8c-43e7-9503-b2e03622f28c",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "최정예 전문 강사진",
+            "body": "무엇이든 물어보세요\n전문 멘토님들을 통해 정확하고 유익한 정보를 확인 할 수 있습니다.",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "43373efd-c5f8-46d5-bd20-b6c36af41ed5",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "압도적인 진학 실적 및 합격 후기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "07196246-6827-436d-a9c0-d4df0b609f21",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "02-933-5890",
+            "body": "전화 상담: 02-933-5890\n위치: 서울 노원구 상계동 591-7 5층",
+            "button": "전화 상담 연결",
+            "link": "tel:02-933-5890",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "68ebc82b-1a88-4250-a6ce-f4ddd9623bd1",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 코리아AI 아카데미학원 노원점. All rights reserved.",
+            "body": "주소: 서울 노원구 상계동 591-7 5층 | 대표번호: 02-933-5890",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

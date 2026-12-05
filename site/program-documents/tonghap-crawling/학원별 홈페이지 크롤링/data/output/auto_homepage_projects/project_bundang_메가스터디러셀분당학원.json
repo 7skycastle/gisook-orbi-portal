@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "84a23c26-2b4d-49fc-afc0-1fa8fc255dc2",
+  "revision": 1,
+  "name": "메가스터디러셀 분당학원",
+  "updatedAt": "2026-10-20T09:52:16.525953Z",
+  "academy": {
+    "name": "메가스터디러셀 분당학원",
+    "audiences": [
+      "고등",
+      "중등",
+      "재수"
+    ],
+    "subjects": [
+      "종합",
+      "수학",
+      "영어",
+      "국어"
+    ],
+    "description": "메가스터디러셀 분당학원 공식 홈페이지입니다.",
+    "phone": "031-629-1010",
+    "url": "https://russelbd.megastudy.net/",
+    "address": "경기 성남시 분당구 정자동 15-3 폴라리스빌딩 3~6,8층"
+  },
+  "design": 0,
+  "theme": {
+    "version": 1,
+    "colors": {
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "accent": "#333333",
+      "border": "#555555"
+    },
+    "typography": {
+      "titleSize": 52,
+      "bodySize": 17,
+      "titleWeight": 700,
+      "lineHeight": 1.65
+    },
+    "spacing": 76,
+    "radius": 8,
+    "shadow": true,
+    "contentWidth": 1120,
+    "button": "solid",
+    "motion": "subtle",
+    "sourceBindings": {}
+  },
+  "pages": [
+    {
+      "id": "0003ea59-bf8f-4acb-90ae-445372ae721c",
+      "title": "홈",
+      "slug": "/",
+      "sections": [
+        {
+          "id": "8951f27c-e1ea-4613-95b0-d7f133412ab0",
+          "type": "header",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "메가스터디러셀 분당학원",
+            "body": "",
+            "button": "상담 문의",
+            "link": "031-629-1010",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "72122ba1-cb57-46a5-b2ac-a59f0f6e2729",
+          "type": "hero",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "러셀 분당",
+            "body": "고3·고2·고1\n변화하는 입시,\r\n시작이 결과를 정합니다\n01. 02(토) 개강\n고3·고2·고1\n한발 빠른 몰입이 만드는\r\n결과의 차이",
+            "button": "입학 상담 신청",
+            "link": "031-629-1010",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "17330649-c344-476a-8c09-cc83b1456917",
+          "type": "about",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "학습콘텐츠",
+            "body": "원장 인사말원장 인사말\n공지사항공지사항\n러셀 시스템러셀 시스템\n학원 시설학원 시설\n위치안내위치안내",
+            "button": "자세히 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "77aff4a9-327e-4e78-9dda-be8d07d4be2c",
+          "type": "programs",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "공지사항",
+            "body": "2027년 고3·N수\n1월 정규·특강 단과N1월 정규·특강 단과N\n2027년 고2·고3·N수\n11~12월 프리윈터특강N11~12월 프리윈터특강N\n2027년 고2·고1",
+            "button": "수강 신청 안내",
+            "link": "",
+            "imageId": "",
+            "items": [
+              {
+                "title": "공지사항",
+                "body": "【윈터스쿨】 러셀 분당 2027 윈터스쿨 전석 마감 (*대기 접수 중)2026. 10. 16(금)\n【윈터스쿨】 러셀 분당 2027 윈터스쿨 전석 마감 (*대기 접수 중)\n2026. 10. 16(금)\n【모집요강】 러셀 분당 2027 프리윈터스쿨 모집 안내2026. 09. 30(수)\n【모집요강】 러셀 분당 2027 프리윈터스쿨 모집 안내"
+              },
+              {
+                "title": "설명회·공개특강",
+                "body": "현 중3을 위한 고교선택 전략 설명회"
+              }
+            ],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "3380710b-5529-4773-aea8-375ab236486c",
+          "type": "teachers",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "선생님",
+            "body": "슬기로운 러셀인의 시간최현주 선생님\n2026. 10. 15(목)\n슬기로운 러셀인의 시간김희창 선생님\n2026. 10. 01(목)\n슬기로운 러셀인의 시간장미리 선생님",
+            "button": "강사진 약력 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "d84e2a9c-5c57-49b7-8ef5-64853849fdaa",
+          "type": "results",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "성공수기",
+            "body": "결과로 증명하는 선배들의 생생한 성적 향상 스토리",
+            "button": "명예의 전당 보기",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "542cb258-a138-4aca-8162-1231976fea5f",
+          "type": "contact",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "입학 상담 및 문의",
+            "body": "전화 상담: 031-629-1010\n위치: 경기 성남시 분당구 정자동 15-3 폴라리스빌딩 3~6,8층",
+            "button": "전화 상담 연결",
+            "link": "tel:031-629-1010",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        },
+        {
+          "id": "90f80643-cced-4c16-997e-763639ce93e5",
+          "type": "footer",
+          "variant": 0,
+          "visible": true,
+          "content": {
+            "title": "© 2026 메가스터디러셀 분당학원. All rights reserved.",
+            "body": "주소: 경기 성남시 분당구 정자동 15-3 폴라리스빌딩 3~6,8층 | 대표번호: 031-629-1010",
+            "button": "",
+            "link": "",
+            "imageId": "",
+            "items": [],
+            "provenance": "suggested"
+          },
+          "style": {},
+          "responsiveOverrides": {},
+          "sourceReferenceIds": []
+        }
+      ]
+    }
+  ]
+}

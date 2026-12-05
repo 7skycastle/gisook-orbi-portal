@@ -1,0 +1,2201 @@
+[
+ {
+  "host": "corecj.megastudy.net",
+  "branch": "러셀 청주",
+  "date": "2026-11-06",
+  "url": "https://corecj.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "고3 · N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "김종익",
+    "grades": "고3 · N수",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "윤성훈",
+    "grades": "고3 · N수",
+    "teacher_code": "641"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "이기상",
+    "grades": "고3 · N수",
+    "teacher_code": "132"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "김재권",
+    "grades": "고3 · N수",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I·통합과학·역학과에너지",
+    "name": "조민서",
+    "grades": "고1 · 고2",
+    "teacher_code": "1641"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "고3 · N수",
+    "teacher_code": "1504"
+   }
+  ]
+ },
+ {
+  "host": "coredj.megastudy.net",
+  "branch": "러셀 대전",
+  "date": "2026-11-06",
+  "url": "https://coredj.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "이기상",
+    "grades": "고3 · N수",
+    "teacher_code": "132"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "김종익",
+    "grades": "고3 · N수",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "고3 · N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "경제",
+    "name": "우영호",
+    "grades": "고3 · N수",
+    "teacher_code": "1339"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "윤성훈",
+    "grades": "고3 · N수",
+    "teacher_code": "641"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "정정",
+    "grades": "고3 · N수",
+    "teacher_code": "1489"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "과학",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "박민규",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1585"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "김재권",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "황민준",
+    "grades": "고3 · N수",
+    "teacher_code": "1448"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "양이석",
+    "grades": "고3 · N수",
+    "teacher_code": "1486"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "고3 · N수",
+    "teacher_code": "1504"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "차병건",
+    "grades": "고3 · N수",
+    "teacher_code": "1520"
+   }
+  ]
+ },
+ {
+  "host": "coregj.megastudy.net",
+  "branch": "러셀 광주",
+  "date": "2026-11-06",
+  "url": "https://coregj.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "고3 · N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "김종익",
+    "grades": "고3 · N수",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "윤성훈",
+    "grades": "고3 · N수",
+    "teacher_code": "641"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "이기상",
+    "grades": "고3 · N수",
+    "teacher_code": "132"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I·통합과학",
+    "name": "고건",
+    "grades": "고1 · 고2",
+    "teacher_code": "1826"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I·통합과학",
+    "name": "김성연",
+    "grades": "고1 · 고2",
+    "teacher_code": "1836"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "김재권",
+    "grades": "고3 · N수",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "박성원",
+    "grades": "고3 · N수",
+    "teacher_code": "1731"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I·통합과학",
+    "name": "장형조",
+    "grades": "고1 · 고2",
+    "teacher_code": "1835"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "황민준",
+    "grades": "고3 · N수",
+    "teacher_code": "1448"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1504"
+   }
+  ]
+ },
+ {
+  "host": "corejj.megastudy.net",
+  "branch": "러셀 전주",
+  "date": "2026-11-06",
+  "url": "https://corejj.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "김종익",
+    "grades": "고3 · N수",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "윤성훈",
+    "grades": "고3 · N수",
+    "teacher_code": "641"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "이기상",
+    "grades": "고3 · N수",
+    "teacher_code": "132"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "고3 · N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "김재권",
+    "grades": "고3 · N수",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I·통합과학",
+    "name": "박재찬",
+    "grades": "중3 · 고1 · 고2 · 고3",
+    "teacher_code": "1809"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I·화학I",
+    "name": "배준호",
+    "grades": "고1 · 고2 · 고3",
+    "teacher_code": "1818"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "고3 · N수",
+    "teacher_code": "1504"
+   }
+  ]
+ },
+ {
+  "host": "corewj.megastudy.net",
+  "branch": "러셀 원주",
+  "date": "2026-11-06",
+  "url": "https://corewj.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "김종익",
+    "grades": "고3 · N수",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "윤성훈",
+    "grades": "고3 · N수",
+    "teacher_code": "641"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "이기상",
+    "grades": "고3 · N수",
+    "teacher_code": "132"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "고3 · N수",
+    "teacher_code": "1504"
+   }
+  ]
+ },
+ {
+  "host": "russelbc.megastudy.net",
+  "branch": "러셀 부천",
+  "date": "2026-11-06",
+  "url": "https://russelbc.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "사회문화·통합사회",
+    "name": "정직한",
+    "grades": "고3 · N수",
+    "teacher_code": "1610"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·통합사회",
+    "name": "황진섭",
+    "grades": "고3 · N수",
+    "teacher_code": "1537"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "노경민",
+    "grades": "고1",
+    "teacher_code": "1877"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "강신영",
+    "grades": "고3 · N수",
+    "teacher_code": "1265"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "박민규",
+    "grades": "고2",
+    "teacher_code": "1585"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "박건수",
+    "grades": "고3 · N수",
+    "teacher_code": "1519"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "양이석",
+    "grades": "고1 · 고2 · 고3 · N수",
+    "teacher_code": "1486"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I·통합과학",
+    "name": "오준석",
+    "grades": "고1 · 고2",
+    "teacher_code": "1658"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "손혜림",
+    "grades": "중3",
+    "teacher_code": "1868"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "과학",
+    "name": "박소영",
+    "grades": "",
+    "teacher_code": "2144"
+   }
+  ]
+ },
+ {
+  "host": "russelbch.megastudy.net",
+  "branch": "부천 메가스터디학원",
+  "date": "2026-11-06",
+  "url": "https://russelbch.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "정선혜",
+    "grades": "",
+    "teacher_code": "1168"
+   }
+  ]
+ },
+ {
+  "host": "russelbd.megastudy.net",
+  "branch": "러셀 분당",
+  "date": "2026-11-06",
+  "url": "https://russelbd.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "강라현",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1178"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "김종익",
+    "grades": "고3 · N수",
+    "teacher_code": "1197"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·통합사회",
+    "name": "최해나",
+    "grades": "고3 · N수",
+    "teacher_code": "1701"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "민정",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1233"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "김종웅",
+    "grades": "고1 · 고2",
+    "teacher_code": "1316"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화·정치와법",
+    "name": "김용택",
+    "grades": "고3 · N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "손고운",
+    "grades": "고3 · N수",
+    "teacher_code": "1128"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "김성재",
+    "grades": "고2",
+    "teacher_code": "937"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "정우정",
+    "grades": "고3 · N수",
+    "teacher_code": "1018"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "정훈구",
+    "grades": "고3 · N수",
+    "teacher_code": "1483"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I·통합과학",
+    "name": "박지향",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "169"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함석진",
+    "grades": "고3 · N수",
+    "teacher_code": "1253"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·화학",
+    "name": "이동휘",
+    "grades": "고1 · 고2",
+    "teacher_code": "1459"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "과학",
+    "name": "정선혜",
+    "grades": "고1 · 고2 · 고3",
+    "teacher_code": "1168"
+   }
+  ]
+ },
+ {
+  "host": "russelct.megastudy.net",
+  "branch": "러셀 센텀",
+  "date": "2026-11-06",
+  "url": "https://russelct.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "이민기",
+    "grades": "고3 · N수",
+    "teacher_code": "961"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리",
+    "name": "홍민수",
+    "grades": "고3 · N수",
+    "teacher_code": "1035"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "황진섭",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1533"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "신승환",
+    "grades": "고3 · N수",
+    "teacher_code": "1542"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "정우정",
+    "grades": "고3 · N수",
+    "teacher_code": "1018"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "이석준",
+    "grades": "고3 · N수",
+    "teacher_code": "1164"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함석진",
+    "grades": "고3 · N수",
+    "teacher_code": "1253"
+   }
+  ]
+ },
+ {
+  "host": "russeldc.megastudy.net",
+  "branch": "러셀 대치",
+  "date": "2026-11-07",
+  "url": "https://russeldc.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "세계사·통합사회",
+    "name": "김종웅",
+    "grades": "",
+    "teacher_code": "1317"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "김종익",
+    "grades": "",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "윤성훈",
+    "grades": "",
+    "teacher_code": "641"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "어준규",
+    "grades": "",
+    "teacher_code": "2140"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화·정치와법",
+    "name": "최적",
+    "grades": "",
+    "teacher_code": "1561"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "경제",
+    "name": "우영호",
+    "grades": "",
+    "teacher_code": "1339"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "",
+    "name": "정소진",
+    "grades": "",
+    "teacher_code": ""
+   },
+   {
+    "group": "사회탐구",
+    "subject": "윤리와사상·현대사회와윤리",
+    "name": "차현호",
+    "grades": "고2",
+    "teacher_code": "1518"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "세계시민과지리",
+    "name": "민정",
+    "grades": "",
+    "teacher_code": "1233"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회·사회와문화",
+    "name": "김영진",
+    "grades": "고1 · 고2",
+    "teacher_code": "2103"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "김태현",
+    "grades": "고1",
+    "teacher_code": "2122"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "이기상",
+    "grades": "",
+    "teacher_code": "2140"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "박지향",
+    "grades": "",
+    "teacher_code": "169"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학",
+    "name": "장선근",
+    "grades": "고2",
+    "teacher_code": "2130"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I·통합과학·전자기와양자",
+    "name": "정가현",
+    "grades": "",
+    "teacher_code": "1719"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·화학·화학반응의세계",
+    "name": "정우정",
+    "grades": "",
+    "teacher_code": "1018"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "",
+    "teacher_code": "1124"
+   }
+  ]
+ },
+ {
+  "host": "russeldg.megastudy.net",
+  "branch": "러셀 대구",
+  "date": "2026-11-06",
+  "url": "https://russeldg.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "김제니",
+    "grades": "고3 · N수",
+    "teacher_code": "1656"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "윤성훈",
+    "grades": "고3 · N수",
+    "teacher_code": "641"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "김종익",
+    "grades": "고3 · N수",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "현자의 돌",
+    "grades": "고3 · N수",
+    "teacher_code": "1808"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "이기상",
+    "grades": "고3 · N수",
+    "teacher_code": "132"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "고3 · N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "경제",
+    "name": "우영호",
+    "grades": "고3 · N수",
+    "teacher_code": "1339"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "정준수",
+    "grades": "고1",
+    "teacher_code": "1711"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "황진섭",
+    "grades": "고1 · 고2",
+    "teacher_code": "1533"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "김종웅",
+    "grades": "고1",
+    "teacher_code": "1316"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강신영",
+    "grades": "고2 · N수",
+    "teacher_code": "1265"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "신승환",
+    "grades": "고3 · N수",
+    "teacher_code": "1542"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "이동휘",
+    "grades": "고2",
+    "teacher_code": "1459"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "차병건",
+    "grades": "고3 · N수",
+    "teacher_code": "1520"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "이석준",
+    "grades": "고3 · N수",
+    "teacher_code": "1164"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "황민준",
+    "grades": "고3 · N수",
+    "teacher_code": "1448"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함석진",
+    "grades": "고3 · N수",
+    "teacher_code": "1253"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "고3 · N수",
+    "teacher_code": "1504"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I·통합과학",
+    "name": "이지선",
+    "grades": "고1 · 고2",
+    "teacher_code": "1586"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I·통합과학",
+    "name": "정가현",
+    "grades": "고1 · 고2",
+    "teacher_code": "1719"
+   }
+  ]
+ },
+ {
+  "host": "russelgb.megastudy.net",
+  "branch": "강북 메가스터디학원 노원관",
+  "date": "2026-11-06",
+  "url": "https://russelgb.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": []
+ },
+ {
+  "host": "russelgn.megastudy.net",
+  "branch": "러셀 강남",
+  "date": "2026-11-07",
+  "url": "https://russelgn.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "김종익",
+    "grades": "고3 · N수",
+    "teacher_code": "1197"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "김제니",
+    "grades": "고3 · N수",
+    "teacher_code": "1656"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "최해나",
+    "grades": "고3 · N수",
+    "teacher_code": "1680"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "세계지리",
+    "name": "민정",
+    "grades": "고3 · N수",
+    "teacher_code": "1233"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "김종웅",
+    "grades": "고1 · 고2",
+    "teacher_code": "1316"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "윤재준",
+    "grades": "고1",
+    "teacher_code": "1655"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "고3 · N수",
+    "teacher_code": "1504"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I·통합과학",
+    "name": "김재권",
+    "grades": "고3 · N수",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "과학",
+    "name": "박소영",
+    "grades": "",
+    "teacher_code": "2144"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "정훈구",
+    "grades": "고3 · N수",
+    "teacher_code": "1483"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "조민서",
+    "grades": "고2",
+    "teacher_code": "1641"
+   }
+  ]
+ },
+ {
+  "host": "russelhs.megastudy.net",
+  "branch": "최상위권 전문관 러셀 기숙",
+  "date": "2026-11-06",
+  "url": "https://russelhs.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "동아시아사·세계사",
+    "name": "김종웅",
+    "grades": "",
+    "teacher_code": "1316"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "김종익",
+    "grades": "",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "손고운",
+    "grades": "",
+    "teacher_code": "1128"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "경제",
+    "name": "우영호",
+    "grades": "",
+    "teacher_code": "1339"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "세계지리",
+    "name": "이기상",
+    "grades": "",
+    "teacher_code": "132"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리",
+    "name": "전경식",
+    "grades": "",
+    "teacher_code": "1174"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "정직한",
+    "grades": "",
+    "teacher_code": "1610"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "허순용",
+    "grades": "",
+    "teacher_code": "1732"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학II",
+    "name": "강신영",
+    "grades": "",
+    "teacher_code": "1265"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학II",
+    "name": "김연경",
+    "grades": "",
+    "teacher_code": "1729"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학II",
+    "name": "김재권",
+    "grades": "",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "박성원",
+    "grades": "",
+    "teacher_code": "1731"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "신승환",
+    "grades": "",
+    "teacher_code": "1542"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "이석준",
+    "grades": "",
+    "teacher_code": "1164"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학II",
+    "name": "정낙훈",
+    "grades": "",
+    "teacher_code": "1392"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "정우정",
+    "grades": "",
+    "teacher_code": "1018"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함석진",
+    "grades": "",
+    "teacher_code": "1253"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "",
+    "teacher_code": "1504"
+   }
+  ]
+ },
+ {
+  "host": "russelis.megastudy.net",
+  "branch": "일산 메가스터디학원",
+  "date": "2026-11-06",
+  "url": "https://russelis.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": []
+ },
+ {
+  "host": "russeljg.megastudy.net",
+  "branch": "러셀 중계",
+  "date": "2026-11-06",
+  "url": "https://russeljg.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "강라현",
+    "grades": "고3 · N수",
+    "teacher_code": "1178"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "김제니",
+    "grades": "고3 · N수",
+    "teacher_code": "1656"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "강수빈",
+    "grades": "고1",
+    "teacher_code": "1822"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I·통합과학",
+    "name": "조민서",
+    "grades": "고1 · 고2 · 고3 · N수",
+    "teacher_code": "1641"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "김희석",
+    "grades": "고3 · N수",
+    "teacher_code": "905"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "정지은",
+    "grades": "고3 · N수",
+    "teacher_code": "1666"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "박성원",
+    "grades": "고3 · N수",
+    "teacher_code": "1731"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강신영",
+    "grades": "고2",
+    "teacher_code": "1265"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "이동휘",
+    "grades": "고2",
+    "teacher_code": "1459"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I·통합과학",
+    "name": "한세린",
+    "grades": "고1 · 고2",
+    "teacher_code": "1575"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "이지선",
+    "grades": "중3",
+    "teacher_code": "1586"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·생물의유전",
+    "name": "이우빈",
+    "grades": "",
+    "teacher_code": "2141"
+   }
+  ]
+ },
+ {
+  "host": "russelmd.megastudy.net",
+  "branch": "러셀 목동",
+  "date": "2026-11-06",
+  "url": "https://russelmd.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "현자의 돌",
+    "grades": "고3 · N수",
+    "teacher_code": "1808"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "김제니",
+    "grades": "고3 · N수",
+    "teacher_code": "1656"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "문성욱",
+    "grades": "고3 · N수",
+    "teacher_code": "2146"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "정정",
+    "grades": "고3 · N수",
+    "teacher_code": "2146"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회·현대사회와윤리",
+    "name": "김지민",
+    "grades": "고1 · 고2 · 고3 · N수",
+    "teacher_code": "1782"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회·사회와문화·현대사회와윤리",
+    "name": "강수빈",
+    "grades": "고1 · 고2",
+    "teacher_code": "1822"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·물리학·전자기와양자",
+    "name": "강신영",
+    "grades": "고1 · 고2 · 고3",
+    "teacher_code": "1265"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "박건수",
+    "grades": "고1 · 고3 · N수",
+    "teacher_code": "1519"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "양이석",
+    "grades": "고3 · N수",
+    "teacher_code": "1486"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "한종철",
+    "grades": "고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·생명과학·생물의유전",
+    "name": "박소영",
+    "grades": "고1 · 고2 · 고3",
+    "teacher_code": "1672"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학·물질과에너지·화학반응의세계",
+    "name": "오준석",
+    "grades": "고2 · 고3",
+    "teacher_code": "1658"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "손혜림",
+    "grades": "고1",
+    "teacher_code": "1868"
+   }
+  ]
+ },
+ {
+  "host": "russelpc.megastudy.net",
+  "branch": "러셀 평촌",
+  "date": "2026-11-06",
+  "url": "https://russelpc.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "정직한",
+    "grades": "고3 · N수",
+    "teacher_code": "1610"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "최해나",
+    "grades": "고3 · N수",
+    "teacher_code": "1680"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "윤재준",
+    "grades": "고1",
+    "teacher_code": "1655"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "김민서",
+    "grades": "고1 · 고2",
+    "teacher_code": "2136"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "강신영",
+    "grades": "고3 · N수",
+    "teacher_code": "1265"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "김희석",
+    "grades": "고3 · N수",
+    "teacher_code": "905"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·지구과학",
+    "name": "양이석",
+    "grades": "고3 · N수",
+    "teacher_code": "1486"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·생명과학",
+    "name": "한세린",
+    "grades": "고1 · 고2 · 고3 · N수",
+    "teacher_code": "1575"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학",
+    "name": "박민규",
+    "grades": "고1 · 고2",
+    "teacher_code": "1585"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·물리학",
+    "name": "노재선",
+    "grades": "고1 · 고2 · 고3",
+    "teacher_code": "2128"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학",
+    "name": "오준석",
+    "grades": "고1 · 고2",
+    "teacher_code": "1658"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·생명과학",
+    "name": "김보민",
+    "grades": "고1 · 고2",
+    "teacher_code": "2134"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·지구과학",
+    "name": "김병준",
+    "grades": "고1 · 고2",
+    "teacher_code": "1798"
+   }
+  ]
+ },
+ {
+  "host": "russelsc.megastudy.net",
+  "branch": "메가스터디 기숙학원 종합관",
+  "date": "2026-11-06",
+  "url": "https://russelsc.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": []
+ },
+ {
+  "host": "russelsm.megastudy.net",
+  "branch": "남학생 전문관 러셀 기숙",
+  "date": "2026-11-06",
+  "url": "https://russelsm.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리",
+    "name": "민정",
+    "grades": "N수",
+    "teacher_code": "1233"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "경제",
+    "name": "우영호",
+    "grades": "N수",
+    "teacher_code": "1339"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "강라현",
+    "grades": "N수",
+    "teacher_code": "1178"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "윤리와사상",
+    "name": "강상식",
+    "grades": "N수",
+    "teacher_code": "947"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "이민기",
+    "grades": "N수",
+    "teacher_code": "961"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "동아시아사·세계사",
+    "name": "윤민혁",
+    "grades": "N수",
+    "teacher_code": "995"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "세계지리",
+    "name": "전경식",
+    "grades": "N수",
+    "teacher_code": "1174"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "허순용",
+    "grades": "N수",
+    "teacher_code": "1732"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I·물리학II",
+    "name": "강신영",
+    "grades": "N수",
+    "teacher_code": "1265"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I·물리학II",
+    "name": "김성재",
+    "grades": "N수",
+    "teacher_code": "113"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "신승환",
+    "grades": "N수",
+    "teacher_code": "1542"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "과학",
+    "name": "정우정",
+    "grades": "N수",
+    "teacher_code": "1018"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "과학",
+    "name": "김기수",
+    "grades": "N수",
+    "teacher_code": "1634"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "박지향",
+    "grades": "N수",
+    "teacher_code": "169"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학II",
+    "name": "김연경",
+    "grades": "N수",
+    "teacher_code": "1729"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "과학",
+    "name": "김희석",
+    "grades": "N수",
+    "teacher_code": "905"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "박성원",
+    "grades": "N수",
+    "teacher_code": "1731"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학II",
+    "name": "정낙훈",
+    "grades": "N수",
+    "teacher_code": "1392"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "N수",
+    "teacher_code": "1504"
+   }
+  ]
+ },
+ {
+  "host": "russelsp.megastudy.net",
+  "branch": "송파 메가스터디학원",
+  "date": "2026-11-06",
+  "url": "https://russelsp.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "서용준",
+    "grades": "",
+    "teacher_code": "2040"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "김봉환",
+    "grades": "",
+    "teacher_code": "2041"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학",
+    "name": "고낙기",
+    "grades": "",
+    "teacher_code": "2027"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "정선혜",
+    "grades": "",
+    "teacher_code": "1168"
+   }
+  ]
+ },
+ {
+  "host": "russelus.megastudy.net",
+  "branch": "러셀 울산",
+  "date": "2026-11-06",
+  "url": "https://russelus.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "이기상",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "132"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리·윤리와사상",
+    "name": "김종익",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1356"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "경제",
+    "name": "우영호",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1339"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "윤성훈",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "641"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "최해나",
+    "grades": "고1 · 고2 · 고3 · N수",
+    "teacher_code": "1680"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "이민기",
+    "grades": "고3 · N수",
+    "teacher_code": "961"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "과학",
+    "name": "강민웅",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "김재권",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "한종철",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1124"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1504"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I·통합과학",
+    "name": "박소영",
+    "grades": "고1 · 고2",
+    "teacher_code": "1672"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I·통합과학",
+    "name": "이지선",
+    "grades": "고1 · 고2",
+    "teacher_code": "1586"
+   }
+  ]
+ },
+ {
+  "host": "russelw.megastudy.net",
+  "branch": "여학생 전문관 러셀 기숙",
+  "date": "2026-11-06",
+  "url": "https://russelw.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "강라현",
+    "grades": "N수",
+    "teacher_code": "1178"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "윤리와사상",
+    "name": "강상식",
+    "grades": "N수",
+    "teacher_code": "947"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "N수",
+    "teacher_code": "883"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리",
+    "name": "민정",
+    "grades": "N수",
+    "teacher_code": "1233"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "이민기",
+    "grades": "N수",
+    "teacher_code": "961"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "동아시아사·세계사",
+    "name": "윤민혁",
+    "grades": "N수",
+    "teacher_code": "1745"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리·세계지리",
+    "name": "전경식",
+    "grades": "N수",
+    "teacher_code": "1174"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "정직한",
+    "grades": "N수",
+    "teacher_code": "1610"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I·생명과학II",
+    "name": "김연경",
+    "grades": "N수",
+    "teacher_code": "1729"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I·화학II",
+    "name": "김재권",
+    "grades": "N수",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "김희석",
+    "grades": "N수",
+    "teacher_code": "905"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "박성원",
+    "grades": "N수",
+    "teacher_code": "1731"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "신승환",
+    "grades": "N수",
+    "teacher_code": "1542"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "양이석",
+    "grades": "N수",
+    "teacher_code": "1486"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "이석준",
+    "grades": "N수",
+    "teacher_code": "1164"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "N수",
+    "teacher_code": "1504"
+   }
+  ]
+ },
+ {
+  "host": "russelwm.megastudy.net",
+  "branch": "여학생 수학전문관 러셀 기숙",
+  "date": "2026-11-06",
+  "url": "https://russelwm.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "생활과윤리",
+    "name": "강라현",
+    "grades": "N수",
+    "teacher_code": "1178"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "윤리와사상",
+    "name": "강상식",
+    "grades": "N수",
+    "teacher_code": "947"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "김용택",
+    "grades": "N수",
+    "teacher_code": "1744"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "한국지리",
+    "name": "민정",
+    "grades": "N수",
+    "teacher_code": "1233"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "동아시아사·세계사",
+    "name": "윤민혁",
+    "grades": "N수",
+    "teacher_code": "1745"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "이민기",
+    "grades": "N수",
+    "teacher_code": "961"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "정직한",
+    "grades": "N수",
+    "teacher_code": "1610"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I·생명과학II",
+    "name": "김연경",
+    "grades": "N수",
+    "teacher_code": "1729"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학I",
+    "name": "김재권",
+    "grades": "N수",
+    "teacher_code": "1232"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "김희석",
+    "grades": "N수",
+    "teacher_code": "1741"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "박성원",
+    "grades": "N수",
+    "teacher_code": "1731"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "신승환",
+    "grades": "N수",
+    "teacher_code": "1542"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "양이석",
+    "grades": "N수",
+    "teacher_code": "1742"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "이석준",
+    "grades": "N수",
+    "teacher_code": "1164"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "지구과학I",
+    "name": "함지영",
+    "grades": "N수",
+    "teacher_code": "1504"
+   }
+  ]
+ },
+ {
+  "host": "russelyt.megastudy.net",
+  "branch": "러셀 영통",
+  "date": "2026-11-06",
+  "url": "https://russelyt.megastudy.net/russel/teacher/teacher.asp",
+  "teachers": [
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "강라현",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1178"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "정치와법",
+    "name": "박지은",
+    "grades": "고1 · 고3 · N수",
+    "teacher_code": "1574"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화",
+    "name": "손고운",
+    "grades": "고3 · N수",
+    "teacher_code": "1128"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "통합사회",
+    "name": "윤재준",
+    "grades": "고1",
+    "teacher_code": "1655"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "사회문화·통합사회",
+    "name": "정정",
+    "grades": "고1 · 고3 · N수",
+    "teacher_code": "1489"
+   },
+   {
+    "group": "사회탐구",
+    "subject": "윤리와사상·통합사회·현대사회와윤리",
+    "name": "차현호",
+    "grades": "고1 · 고2 · 고3 · N수",
+    "teacher_code": "1518"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학I",
+    "name": "강민웅",
+    "grades": "고3 · N수",
+    "teacher_code": "982"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "강신영",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1265"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "물리학·전자기와양자",
+    "name": "박민규",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1585"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "신승환",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1542"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "박건수",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1519"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "김희석",
+    "grades": "고3 · N수",
+    "teacher_code": "905"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "생명과학I",
+    "name": "황민준",
+    "grades": "고3 · N수",
+    "teacher_code": "1448"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "박소영",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1672"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·지구과학",
+    "name": "양이석",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1486"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "화학·화학반응의세계",
+    "name": "이동휘",
+    "grades": "고2 · 고3 · N수",
+    "teacher_code": "1459"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학",
+    "name": "오준석",
+    "grades": "고1",
+    "teacher_code": "1658"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·생명과학·생물의유전",
+    "name": "장미",
+    "grades": "중3 · 고1 · 고2",
+    "teacher_code": "1447"
+   },
+   {
+    "group": "과학탐구",
+    "subject": "통합과학·화학",
+    "name": "정우정",
+    "grades": "고1 · 고2",
+    "teacher_code": "1018"
+   }
+  ]
+ }
+]
