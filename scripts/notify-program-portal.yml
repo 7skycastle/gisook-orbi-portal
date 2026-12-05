@@ -1,0 +1,42 @@
+name: Notify program integration portal
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the portal with its dedicated deploy key
+        uses: actions/checkout@v4
+        with:
+          repository: 7skycastle/gisook-orbi-portal
+          ref: main
+          ssh-key: ${{ secrets.PROGRAM_PORTAL_DEPLOY_KEY }}
+          sparse-checkout: .github/program-sync
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Request a portal refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard FETCH_HEAD
+            mkdir -p .github/program-sync
+            printf '%s\n' "$GITHUB_SHA" > ".github/program-sync/${GITHUB_REPOSITORY##*/}.txt"
+            git add --sparse .github/program-sync
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh program catalog from $GITHUB_REPOSITORY"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          echo 'Failed to request portal refresh after concurrent updates.' >&2
+          exit 1
