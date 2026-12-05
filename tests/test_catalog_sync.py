@@ -36,6 +36,7 @@ class CatalogSyncTest(unittest.TestCase):
             self.assertFalse((site / 'program-documents' / REPOS[0] / 'one.html').exists())
             self.assertTrue((site / 'program-documents' / REPOS[0] / 'two.html').exists())
             self.assertNotIn('First', [item['title'] for item in catalog if item['repo'] == REPOS[0]])
+            self.assertGreater(next(item['updated'] for item in catalog if item['repo'] == REPOS[0]), 0)
             self.assertIn('Second', [item['title'] for item in index['documents']])
             manifest = json.loads((site / 'program-source-revisions.json').read_text(encoding='utf-8'))
             sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()

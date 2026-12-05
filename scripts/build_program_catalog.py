@@ -23,6 +23,14 @@ for repo in repos:
     root = base / repo
     if not root.exists(): root = base / '사이트 크롤링' / repo
     revisions[repo] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+    history = subprocess.check_output(['git', '-c', 'core.quotepath=false', 'log', '--format=%x1e%ct', '--name-only', '--no-renames'], cwd=root).decode('utf-8')
+    modified = {}
+    timestamp = 0
+    for line in history.split('\n'):
+        if line.startswith('\x1e'):
+            timestamp = int(line[1:])
+        elif line:
+            modified.setdefault(line, timestamp)
     names = subprocess.check_output(['git','ls-files','-z'],cwd=root).decode('utf-8').split('\0')
     files = [Path(n) for n in names if n and Path(n).suffix.lower() in exts and (root/n).is_file()]
     if repo == 'Program-Crawling':
@@ -46,7 +54,7 @@ for repo in repos:
         useful = ' '.join(x for x in strings if len(re.findall(r'[가-힣]',x)) >= 4 and '<' not in x and 'http' not in x)
         text = (visible + ' ' + useful)[:90000]
         url = './program-documents/' + quote(repo + '/' + rel.as_posix(), safe='/')
-        item = {'title':title,'category':category,'repo':repo,'path':rel.as_posix(),'url':url,'size':(root/rel).stat().st_size}
+        item = {'title':title,'category':category,'repo':repo,'path':rel.as_posix(),'url':url,'size':(root/rel).stat().st_size,'updated':modified.get(rel.as_posix(), 0)}
         catalog.append(item)
         chunks = [text[i:i+1800] for i in range(0,len(text),1800)][:50]
         docs.append({'title':title,'category':category+' '+repo,'url':url,'summary':text[:900], 'sections':[[f'자료 발췌 {i+1}','',chunk] for i,chunk in enumerate(chunks)]})

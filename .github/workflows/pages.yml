@@ -32,21 +32,25 @@ jobs:
           repository: 7skycastle/study-apps-benchmark
           path: _sources/study-apps-benchmark
           ssh-key: ${{ secrets.PROGRAM_SOURCE_KEY_1 }}
+          fetch-depth: 0
       - uses: actions/checkout@v4
         with:
           repository: 7skycastle/tonghap-crawling
           path: _sources/tonghap-crawling
           ssh-key: ${{ secrets.PROGRAM_SOURCE_KEY_2 }}
+          fetch-depth: 0
       - uses: actions/checkout@v4
         with:
           repository: 7skycastle/academy-system-crawler
           path: _sources/academy-system-crawler
           ssh-key: ${{ secrets.PROGRAM_SOURCE_KEY_3 }}
+          fetch-depth: 0
       - uses: actions/checkout@v4
         with:
           repository: 7skycastle/Program-Crawling
           path: _sources/Program-Crawling
           ssh-key: ${{ secrets.PROGRAM_SOURCE_KEY_4 }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
