@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2028 개인 맞춤 시간표 시뮬레이터 v7</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS (Excel Library) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Pretendard & Noto Sans KR -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+            word-break: keep-all;
+        }
+        /* 선택 가능 수업 표 (1~4교시 세로 행 × 월~토 가로 열) */
+        .avail-table th, .avail-table td {
+            border: 1px solid #cbd5e1;
+            padding: 3px;
+            vertical-align: top;
+        }
+        .avail-table th {
+            vertical-align: middle;
+        }
+        .avail-period-cell {
+            background-color: #f8fafc;
+            font-weight: 800;
+            font-size: 0.78rem;
+            color: #1e293b;
+            text-align: center;
+            vertical-align: middle !important;
+            line-height: 1.25;
+        }
+        .avail-slot-disabled {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            text-align: center;
+            vertical-align: middle !important;
+        }
+
+        /* 과목 카드 (요일 셀 내부 세로 스택) */
+        .course-item {
+            cursor: pointer;
+            transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+            user-select: none;
+            text-align: center;
+            padding: 3px 3px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            line-height: 1.2;
+            min-height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+        }
+        .course-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(15, 23, 42, 0.14);
+        }
+        .course-item.active-selected {
+            outline: 2px solid #0f172a;
+            outline-offset: -1px;
+            box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.18);
+        }
+
+        /* 과목별 컬러 */
+        .korean  { background-color: #e4effe; color: #354e96; border-left: 3px solid #669ef8; }
+        .math    { background-color: #fef4a7; color: #7f522a; border-left: 3px solid #efc43e; }
+        .english { background-color: #fcdbee; color: #8f2f56; border-left: 3px solid #f070af; }
+        .science { background-color: #ddfbec; color: #1f6f59; border-left: 3px solid #45c89d; }
+        .social  { background-color: #fff2e0; color: #89422a; border-left: 3px solid #fa9249; }
+
+        /* 나의 시간표 셀 */
+        .table-cell {
+            border: 1px solid #cbd5e1;
+            padding: 4px 5px;
+            text-align: center;
+            height: 44px;
+            font-size: 0.76rem;
+            word-break: keep-all;
+            transition: background-color 0.15s;
+            vertical-align: middle;
+            position: relative;
+        }
+        .header-cell {
+            background-color: #f1f5f9;
+            font-weight: 700;
+            color: #1e293b;
+            height: 38px;
+        }
+        .timetable-cell.disabled-slot {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            font-size: 0.7rem;
+        }
+        .remove-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 15px;
+            height: 15px;
+            background-color: rgba(15, 23, 42, 0.45);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 10px;
+            line-height: 15px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+        .timetable-cell:hover .remove-btn { opacity: 1; }
+
+        .overview-row.highlight {
+            background-color: #fefbe0 !important;
+            font-weight: 700;
+        }
+        dialog::backdrop { background: rgba(15, 23, 42, 0.28); }
+        #bulk-edit-modal {
+            width: min(896px, 92vw);
+            height: 80vh;
+            min-width: 400px;
+            min-height: 360px;
+            max-width: 96vw;
+            max-height: 94vh;
+            resize: both;
+            overflow: hidden;
+        }
+        #bulk-modal-header {
+            cursor: move;
+            user-select: none;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 p-3 sm:p-4 lg:p-5">
+    <div class="max-w-[1440px] mx-auto">
+        <!-- 좌우 2열 메인 그리드 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- ================= 왼쪽 열: 선택 가능 수업 표 (1~4교시 행 × 월~토 열) ================= -->
+            <section id="left-col" class="lg:col-span-6 bg-white p-4 rounded-xl shadow-md border border-slate-200">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-2.5 pb-2 border-b border-slate-200">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-800 inline-block"></span>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-800">선택 가능 수업 (월~토 · 교시당 최대 4개)</h2>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-[10px] font-bold flex-wrap">
+                        <span class="px-2 py-0.5 rounded-md bg-[#ddfbec] text-[#1f6f59] border border-[#45c89d]">통과</span>
+                        <span class="px-2 py-0.5 rounded-md bg-[#fff2e0] text-[#89422a] border border-[#fa9249]">통사</span>
+                        <span class="px-2 py-0.5 rounded-md bg-[#fef4a7] text-[#7f522a] border border-[#efc43e]">수학</span>
+                        <span class="px-2 py-0.5 rounded-md bg-[#e4effe] text-[#354e96] border border-[#669ef8]">국어</span>
+                        <span class="px-2 py-0.5 rounded-md bg-[#fcdbee] text-[#8f2f56] border border-[#f070af]">영어</span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full table-fixed border-collapse avail-table min-w-[560px]">
+                        <colgroup>
+                            <col style="width: 68px;">
+                            <col style="width: calc((100% - 68px) / 6);">
+                            <col style="width: calc((100% - 68px) / 6);">
+                            <col style="width: calc((100% - 68px) / 6);">
+                            <col style="width: calc((100% - 68px) / 6);">
+                            <col style="width: calc((100% - 68px) / 6);">
+                            <col style="width: calc((100% - 68px) / 6);">
+                        </colgroup>
+                        <thead>
+                            <tr class="bg-slate-800 text-white text-xs">
+                                <th class="py-2 text-center">교시</th>
+                                <th class="py-2 text-center">월</th>
+                                <th class="py-2 text-center">화</th>
+                                <th class="py-2 text-center">수</th>
+                                <th class="py-2 text-center">목</th>
+                                <th class="py-2 text-center">금</th>
+                                <th class="py-2 text-center">토</th>
+                            </tr>
+                        </thead>
+                        <tbody id="course-selection-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= 오른쪽 열: [나의 시간표] + [선택한 수업 개요] + [데이터 관리 헤더(하단)] ================= -->
+            <section id="right-col" class="lg:col-span-6 flex flex-col gap-4">
+
+                <!-- 나의 시간표 -->
+                <div class="bg-white p-4 rounded-xl shadow-md border border-slate-200">
+                    <div class="flex justify-between items-center mb-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-800">나의 시간표</h2>
+                            <p class="text-[11px] text-slate-400">월~금 1~4교시 · 토 1~2교시 운영</p>
+                        </div>
+                        <button id="clear-timetable-btn" class="bg-slate-500 hover:bg-slate-600 text-white font-bold py-1.5 px-3 rounded-lg transition-colors text-xs">
+                            시간표만 비우기
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full table-fixed border-collapse min-w-[520px]">
+                            <colgroup>
+                                <col style="width: 68px;">
+                                <col style="width: calc((100% - 68px) / 6);">
+                                <col style="width: calc((100% - 68px) / 6);">
+                                <col style="width: calc((100% - 68px) / 6);">
+                                <col style="width: calc((100% - 68px) / 6);">
+                                <col style="width: calc((100% - 68px) / 6);">
+                                <col style="width: calc((100% - 68px) / 6);">
+                            </colgroup>
+                            <thead>
+                                <tr id="timetable-header-row">
+                                    <th class="table-cell header-cell">교시</th>
+                                    <th class="table-cell header-cell">월</th>
+                                    <th class="table-cell header-cell">화</th>
+                                    <th class="table-cell header-cell">수</th>
+                                    <th class="table-cell header-cell">목</th>
+                                    <th class="table-cell header-cell">금</th>
+                                    <th class="table-cell header-cell">토</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetable-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-4 pt-3.5 border-t border-slate-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">주당 수업 시수 (1교시 = 2T)</h3>
+                            <span class="text-xs font-bold text-slate-700">총 <span id="total-hours" class="text-indigo-600">0</span>T</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1.5 text-center">
+                            <div class="bg-[#ddfbec] p-2 rounded-lg border border-[#45c89d]/30">
+                                <p class="text-[10px] font-bold text-[#1f6f59] mb-0.5">통과</p>
+                                <p id="science-hours" class="text-base font-extrabold text-[#1f6f59]">0</p>
+                            </div>
+                            <div class="bg-[#fff2e0] p-2 rounded-lg border border-[#fa9249]/30">
+                                <p class="text-[10px] font-bold text-[#89422a] mb-0.5">통사</p>
+                                <p id="social-hours" class="text-base font-extrabold text-[#89422a]">0</p>
+                            </div>
+                            <div class="bg-[#fef4a7] p-2 rounded-lg border border-[#efc43e]/30">
+                                <p class="text-[10px] font-bold text-[#7f522a] mb-0.5">수학</p>
+                                <p id="math-hours" class="text-base font-extrabold text-[#7f522a]">0</p>
+                            </div>
+                            <div class="bg-[#e4effe] p-2 rounded-lg border border-[#669ef8]/30">
+                                <p class="text-[10px] font-bold text-[#354e96] mb-0.5">국어</p>
+                                <p id="korean-hours" class="text-base font-extrabold text-[#354e96]">0</p>
+                            </div>
+                            <div class="bg-[#fcdbee] p-2 rounded-lg border border-[#f070af]/30">
+                                <p class="text-[10px] font-bold text-[#8f2f56] mb-0.5">영어</p>
+                                <p id="english-hours" class="text-base font-extrabold text-[#8f2f56]">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 선택한 수업 개요 -->
+                <div class="bg-white p-4 rounded-xl shadow-md border border-slate-200 flex-1">
+                    <h2 class="text-base font-extrabold text-slate-800 mb-2 pb-1.5 border-b border-slate-200">선택한 수업 개요</h2>
+                    <div class="overflow-hidden rounded-lg border border-slate-200 min-h-[150px] max-h-[240px] overflow-y-auto">
+                        <table class="w-full text-xs text-left text-slate-600">
+                            <thead class="bg-slate-50 text-slate-700 font-bold sticky top-0">
+                                <tr>
+                                    <th class="px-3 py-2 border-b w-[72px]">시간</th>
+                                    <th class="px-3 py-2 border-b w-[105px]">수업명</th>
+                                    <th class="px-3 py-2 border-b">수업 특징</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overview-body">
+                                <tr class="bg-white">
+                                    <td colspan="3" class="px-3 py-6 text-center text-slate-400">
+                                        수업을 선택하면 상세 내용이 여기에 표시됩니다.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 데이터 관리 컨트롤 패널 (오른쪽 하단 배치) -->
+                <header class="bg-white p-4 rounded-xl shadow-md border border-slate-200 text-center">
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">데이터 기반 개인 시간표 시뮬레이터 v7</h1>
+                    <p class="text-xs text-slate-500 mt-1">내가 원하는 수업을 클릭해 나만의 시간표를 만드세요. (요일·교시별 맞춤 수업 특징 연동)</p>
+
+                    <div class="mt-3 flex justify-center gap-1.5 flex-wrap">
+                        <button id="refresh-page-btn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-1.5 px-3 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm text-xs">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            새로고침
+                        </button>
+
+                        <button id="open-bulk-edit-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-1.5 px-3 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm text-xs">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            데이터 직접 입력/수정
+                        </button>
+
+                        <label for="excel-upload" class="cursor-pointer bg-green-600 hover:bg-green-700 text-white font-bold py-1.5 px-3 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm text-xs">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            엑셀 업로드
+                        </label>
+                        <input id="excel-upload" type="file" accept=".xlsx, .xls, .csv" class="hidden">
+
+                        <button id="factory-reset-btn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-1.5 px-3 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm text-xs">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            완전 초기화
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-2">엑셀 양식: A열(요일) | B열(교시) | C열(수업명) | D열(수업 개요)</p>
+                </header>
+
+            </section>
+        </div>
+    </div>
+
+    <!-- 데이터 직접 입력/수정 모달 (드래그 이동 · 크기 조절 가능) -->
+    <dialog id="bulk-edit-modal" class="rounded-xl shadow-2xl p-0 border border-slate-300">
+        <div class="bg-white flex flex-col w-full h-full">
+            <div id="bulk-modal-header" class="p-4 border-b flex justify-between items-center bg-slate-50 rounded-t-xl">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+                    </svg>
+                    <h3 class="text-lg font-bold text-slate-800">데이터 직접 입력/수정</h3>
+                    <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">· 상단 바를 끌어 이동할 수 있습니다</span>
+                </div>
+                <button id="close-modal-btn" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 flex-1 flex flex-col overflow-hidden">
+                <p class="text-sm text-slate-600 mb-2">
+                    아래 형식으로 입력하세요: <b>요일, 교시, 수업명, 수업개요</b> (콤마로 구분 · 요일: 월~토 · 교시당 최대 4개, 토요일은 1·2교시)
+                </p>
+                <textarea id="bulk-input-area" class="flex-1 w-full p-4 border border-slate-300 rounded-lg font-mono text-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none" spellcheck="false"></textarea>
+            </div>
+            <div class="p-4 border-t bg-slate-50 flex justify-end gap-2 rounded-b-xl">
+                <button id="cancel-modal-btn" class="px-4 py-2 text-slate-600 font-medium hover:bg-slate-200 rounded-lg transition-colors">취소</button>
+                <button id="apply-bulk-btn" class="px-4 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors">적용하기</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 첨부 시간표 이미지 기준 전체 72개 슬롯 세팅 (월~토, 교시별 맞춤 수업 특징 매핑)
+            const DEFAULT_RAW_DATA = `
+월요일, 1교시, 통과 [MED], 통합과학 최상위 핵심 개념·원리 정립 및 고난도 자료해석 1단계 집중
+월요일, 1교시, 통과 [심화], 통합과학 빈출 핵심 원리 정리 및 응용 계산 집중 훈련
+월요일, 1교시, 통과 [기본], 통합과학 전 범위 필수 개념·기본 법칙 1회독 기초 완성
+
+월요일, 2교시, 통과 [MED], 통합과학 물·화·생·지 융합 자료·정량 계산 심화 추론 훈련
+월요일, 2교시, 통과 [심화], 통합과학 그래프·표 변환 해석 및 선지 함정 검증 집중
+월요일, 2교시, 통과 [기본], 통합과학 필수 용어·공식 적용 및 단원별 기본 기출 다지기
+
+월요일, 3교시, 통과 [MED], 2028 통합과학 예시문항형 복합 실험·융합 추론 실전 돌파
+월요일, 3교시, 통과 [심화], 통합과학 계산형·추론형 킬러 문항 접근 및 풀이 속도 향상
+월요일, 3교시, 독해 [심화], 영어 빈칸·대입파악 핵심 논리 전개 및 단서 추출 심화 훈련
+
+월요일, 4교시, 통과 [MED], 통합과학 고난도 복합 25문항 40분 실전 타임어택 및 오답 차단
+월요일, 4교시, 통과 [심화], 통합과학 주간 약점 단원 보완 및 반복 오답 선지 정밀 교정
+월요일, 4교시, 구문 [MED], 영어 최상위 추상·복문 구문 정밀 해체 및 직독직해 구조 완성
+월요일, 4교시, 문학 [심화], 국어 문학 표현상 특징과 <보기> 외적 준거 심화 적용 훈련
+
+화요일, 1교시, 대수 [MED], 대수 지수·로그·삼각·수열 최상위 고난도 4점 추론 집중 풀이
+화요일, 1교시, 대수 [심화], 대수 핵심 유형 구조화 및 4점 준킬러 단계별 집중 훈련
+화요일, 1교시, 대수 [기본], 대수 필수 공식 암기·연산 정확도 및 3점 기본 문항 완성
+
+화요일, 2교시, 문학 [MED], 문학 갈래 복합·낯선 현대시 최상위 고난도 선지 판별 훈련
+화요일, 2교시, 문학 [심화], 문학 주요 작품 핵심 갈등·정서 파악 및 오답 선지 소거법
+화요일, 2교시, 문학 [기본], 문학 필수 개념어와 고전·현대 핵심 작품 1회독 기초 정리
+
+화요일, 3교시, 독서 [MED], 독서 인문·법·경제·과학기술 복합지문 고밀도 구조 분석
+화요일, 3교시, 독서 [심화], 독서 문단 간 논지 연결과 추론·비판 문항 집중 훈련
+화요일, 3교시, 독서 [기본], 독서 지문 정보 구조화 루틴 및 사실 일치 선지 검증 기초
+
+화요일, 4교시, 구문 [MED], 최상위 난도 긴 구문·도치·생략 패턴 정밀 분석 및 해석 완성
+화요일, 4교시, 독해 [심화], 영어 빈칸 추론·글의 순서·문장 삽입 실전 단서 논리 훈련
+화요일, 4교시, 화언 [심화], 화법과 언어 통합 세트 문법 요소 적용 및 담화 판단 심화
+
+수요일, 1교시, 통사 [MED], 통합사회 윤리·정치·경제·지리 고난도 통합 자료분석 1단계
+수요일, 1교시, 통사 [심화], 통합사회 주요 개념 사례 적용 및 고난도 추론 문항 집중
+수요일, 1교시, 통사 [기본], 통합사회 전 범위 핵심 개념·교과 용어 1회독 기초 완성
+
+수요일, 2교시, 통사 [MED], 통합사회 통계·도표·사료 복합 정량 분석 및 쟁점 비교 심화
+수요일, 2교시, 통사 [심화], 통합사회 빈출 도표·사례 선지 검증 및 추론 정확도 훈련
+수요일, 2교시, 통사 [기본], 통합사회 단원별 필수 원리 확인 및 기본 기출 문제 다지기
+
+수요일, 3교시, 통사 [MED], 2028 통합사회 융합형 실전 문항 40분 집중 타임어택 훈련
+수요일, 3교시, 통사 [심화], 통합사회 고난도 함정 선지 판단 및 취약 주제 집중 클리닉
+수요일, 3교시, 문학 [MED], 수요일 최상위 문학 고난도 갈래 복합·심층 감상 집중 돌파
+
+수요일, 4교시, 미적 [MED], 미적분 극한·미분 최상위 고난도 함수 추론 4점 집중 정복
+수요일, 4교시, 미적 [기본], 미적분 극한·도함수 기본 연산 원리 및 3점 필수 유형 완성
+수요일, 4교시, 확통 [MED], 확률과 통계 고난도 경우의 수 케이스 분류·조건부확률 심화
+수요일, 4교시, 확통 [심화], 확률과 통계 중복조합·확률분포 핵심 준킬러 유형 집중 훈련
+
+목요일, 1교시, 확통 [MED], 확률과 통계 최상위 4점 케이스 분할·통계 추론 고난도 풀이
+목요일, 1교시, 확통 [심화], 확률과 통계 빈출 핵심 유형 계산 정확도·실수 차단 집중
+목요일, 1교시, 확통 [기본], 확률과 통계 순열·조합·확률 기초 개념과 공식 1회독 정리
+
+목요일, 2교시, 문학 [MED], 최상위 문학 고전시가·고전산문 고난도 표현·감상 총정리
+목요일, 2교시, 문학 [기본], 문학 갈래별 독해 원리와 고전 어휘·작품 기본기 다지기
+목요일, 2교시, 구문 [심화], 영어 핵심 구문 패턴 적용 및 긴 문장 단숨에 끊어읽기 훈련
+
+목요일, 3교시, 독서 [MED], 최상위 독서 고난도 법·경제·과학 추론·적용 문항 완파
+목요일, 3교시, 확통 [심화], 확률과 통계 단원별 취약 유형 보완 및 응용 문제 풀이 훈련
+목요일, 3교시, 대수 [심화], 대수 수열 귀납적 정의·삼각함수 그래프 준킬러 4점 집중
+
+목요일, 4교시, 화언 [MED], 화법과 언어 고난도 문법 변형·매체 융합 복합 세트 돌파
+목요일, 4교시, 구문 [기본], 영어 기초 문장 성분 파악 및 핵심 5형식 직독직해 완성
+목요일, 4교시, 화언 [기본], 화법과 언어 필수 음운·품사·문장 구조 1회독 기본 정리
+목요일, 4교시, 독해 [MED], 최상위 1등급 목표 빈칸·함축 의미·순서삽입 고난도 세트
+
+금요일, 1교시, 미적 [MED], 미적분 도함수 활용·적분 최상위 4점 킬러 문항 총정리
+금요일, 1교시, 미적 [기본], 미적분 기본 공식 적용 및 계산 실수 방지 기초 유형 완성
+금요일, 1교시, 확통 [MED], 확률과 통계 전 범위 고난도 통합 세트 완성 및 시간 단축
+
+금요일, 2교시, 문학 [MED], 최상위 문학 전 갈래 실전 고난도 세트·선지 정밀 검증
+금요일, 2교시, 독서 [MED], 최상위 독서 고난도 복합 지문 실전 시간 단축 풀이 훈련
+금요일, 2교시, 어법 [심화], 수능 필수 어법 출제 포인트·준동사·관계사 구별 집중 정리
+
+금요일, 3교시, 대수 [MED], 대수 전 범위 4점 킬러·고난도 복합 문항 주간 총정리
+금요일, 3교시, 대수 [심화], 대수 주간 핵심 준킬러 유형 완성 및 조건 해석 훈련
+금요일, 3교시, 미적 [심화], 미적분 미분계수·정적분 핵심 준킬러 유형 심화 점검
+
+금요일, 4교시, 대수 [실전], 대수 주간 실전 모의세트 시간 배분 및 즉각 오답 피드백
+금요일, 4교시, 미적 [실전], 미적분 주간 실전 모의세트 풀이 및 고득점 계산 점검
+금요일, 4교시, 독서 [실전], 독서 실전 세트 타임어택 및 오답 근거 지문 재검증
+금요일, 4교시, 어법 [실전], 영어 어법·어휘 주간 실전 모의 풀이 및 함정 패턴 정리
+
+토요일, 1교시, 통과 [실전], 통합과학 주간 25문항 실전 확인테스트 및 시간 안배 점검
+토요일, 1교시, 통사 [실전], 통합사회 주간 25문항 실전 확인테스트 및 자료 판독 점검
+토요일, 1교시, 대수 [심화], 대수 주간 누적 핵심 4점 유형 복습 및 취약 문항 점검
+토요일, 1교시, 구문 [심화], 고난도 영어 구문·빈칸 주간 테마 집중 특강
+
+토요일, 2교시, 통과 [피드백], 토요 통합과학 확인테스트 오답 원인 분석 및 자료 보강
+토요일, 2교시, 통사 [피드백], 토요 통합사회 확인테스트 오답 선지 교정 및 사료 보강
+토요일, 2교시, 미적 [심화], 미적분 주간 핵심·취약 4점 유형 집중 보완 특강
+토요일, 2교시, 독서 [심화], 복합지문 주간 심화 독해 및 고난도 추론 집중 특강
+`.trim();
+
+            // v7 전용 스토리지 키 (구버전 캐시와 충돌 방지)
+            const STORAGE_KEY = 'timetable_v12_2028_4col_v7';
+
+            const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+            const dayMap = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토' };
+            const PERIOD_TIMES = {
+                1: '8:10-9:50',
+                2: '10:10-11:50',
+                3: '2:00~3:40',
+                4: '4:00-5:40'
+            };
+
+            const dayKeyMap = {
+                '월': 'mon', '화': 'tue', '수': 'wed', '목': 'thu', '금': 'fri', '토': 'sat',
+                '월요일': 'mon', '화요일': 'tue', '수요일': 'wed', '목요일': 'thu', '금요일': 'fri', '토요일': 'sat',
+                'Mon': 'mon', 'MON': 'mon', 'Monday': 'mon',
+                'Tue': 'tue', 'TUE': 'tue', 'Tuesday': 'tue',
+                'Wed': 'wed', 'WED': 'wed', 'Wednesday': 'wed',
+                'Thu': 'thu', 'THU': 'thu', 'Thursday': 'thu',
+                'Fri': 'fri', 'FRI': 'fri', 'Friday': 'fri',
+                'Sat': 'sat', 'SAT': 'sat', 'Saturday': 'sat'
+            };
+
+            function emptyWeekCourses() {
+                return { mon: {}, tue: {}, wed: {}, thu: {}, fri: {}, sat: {} };
+            }
+            function emptyTimetable() {
+                return { mon: [null, null, null, null], tue: [null, null, null, null], wed: [null, null, null, null], thu: [null, null, null, null], fri: [null, null, null, null], sat: [null, null] };
+            }
+
+            let coursesByPeriod = emptyWeekCourses();
+            let courseDescriptions = {};
+            let timetable = emptyTimetable();
+            let lastSelectedKey = null;
+
+            const el = {
+                courseSelectionBody: document.getElementById('course-selection-body'),
+                timetableBody: document.getElementById('timetable-body'),
+                clearTimetableBtn: document.getElementById('clear-timetable-btn'),
+                factoryResetBtn: document.getElementById('factory-reset-btn'),
+                refreshPageBtn: document.getElementById('refresh-page-btn'),
+                overviewBody: document.getElementById('overview-body'),
+                fileInput: document.getElementById('excel-upload'),
+                modal: document.getElementById('bulk-edit-modal'),
+                openModalBtn: document.getElementById('open-bulk-edit-btn'),
+                closeModalBtn: document.getElementById('close-modal-btn'),
+                cancelModalBtn: document.getElementById('cancel-modal-btn'),
+                applyBulkBtn: document.getElementById('apply-bulk-btn'),
+                bulkInputArea: document.getElementById('bulk-input-area')
+            };
+
+            function getMaxSlotsForDay(day) {
+                return day === 'sat' ? 2 : 4;
+            }
+
+            // 동일 수업명이 여러 요일·교시에 배치되어도 각 슬롯별 수업 특징을 정확히 조회하기 위한 키 헬퍼
+            function makeSlotDescKey(dayKey, pKey, colIdx) {
+                return `slot:${dayKey}:${pKey}:${colIdx}`;
+            }
+
+            function makeNameDescKey(dayKey, pKey, name) {
+                return `name:${dayKey}:${pKey}:${name}`;
+            }
+
+            function getCourseDescription(dayKey, periodIdx, colIdx, name) {
+                const pKey = `${periodIdx}교시`;
+                if (colIdx !== undefined && colIdx !== null) {
+                    const bySlot = courseDescriptions[makeSlotDescKey(dayKey, pKey, colIdx)];
+                    if (bySlot) return bySlot;
+                }
+                const byNameAtPeriod = courseDescriptions[makeNameDescKey(dayKey, pKey, name)];
+                if (byNameAtPeriod) return byNameAtPeriod;
+                return courseDescriptions[name] || '';
+            }
+
+            function safeGet(key) {
+                try { const v = localStorage.getItem(key); if (v) return v; } catch (e) {}
+                try { const v = sessionStorage.getItem(key); if (v) return v; } catch (e) {}
+                try { if (window.name && window.name.startsWith(key + "::")) return window.name.slice((key + "::").length); } catch (e) {}
+                return null;
+            }
+
+            function safeSet(key, value) {
+                let ok = false;
+                try { localStorage.setItem(key, value); ok = true; } catch (e) {}
+                if (!ok) { try { sessionStorage.setItem(key, value); ok = true; } catch (e) {} }
+                if (!ok) { try { window.name = key + "::" + value; ok = true; } catch (e) {} }
+                return ok;
+            }
+
+            function ensureTimetableStructure() {
+                DAYS.forEach(d => {
+                    const limit = getMaxSlotsForDay(d);
+                    if (!Array.isArray(timetable[d])) timetable[d] = [];
+                    timetable[d] = timetable[d].slice(0, limit);
+                    while (timetable[d].length < limit) timetable[d].push(null);
+                });
+            }
+
+            function loadData() {
+                const saved = safeGet(STORAGE_KEY);
+                if (saved) {
+                    try {
+                        const parsed = JSON.parse(saved);
+                        coursesByPeriod = parsed.courses || emptyWeekCourses();
+                        courseDescriptions = parsed.descriptions || {};
+                        timetable = parsed.timetable || emptyTimetable();
+                    } catch (e) {
+                        applyDefaultData();
+                    }
+                } else {
+                    applyDefaultData();
+                }
+                ensureTimetableStructure();
+            }
+
+            function applyDefaultData() {
+                const result = parseTextToCourses(DEFAULT_RAW_DATA);
+                if (result.success) {
+                    coursesByPeriod = result.courses;
+                    courseDescriptions = result.descriptions;
+                    saveData();
+                }
+            }
+
+            function saveData() {
+                safeSet(STORAGE_KEY, JSON.stringify({
+                    courses: coursesByPeriod,
+                    descriptions: courseDescriptions,
+                    timetable: timetable
+                }));
+            }
+
+            function applyNewData(newCourses, newDescriptions) {
+                coursesByPeriod = newCourses;
+                courseDescriptions = newDescriptions || {};
+
+                DAYS.forEach(d => {
+                    const limit = getMaxSlotsForDay(d);
+                    if (!timetable[d]) timetable[d] = [];
+                    timetable[d] = timetable[d].slice(0, limit).map((item, idx) => {
+                        if (!item) return null;
+                        const pKey = `${idx + 1}교시`;
+                        const list = (newCourses[d] && newCourses[d][pKey]) ? newCourses[d][pKey] : [];
+                        if (item.colIdx !== undefined && list[item.colIdx] === item.name) {
+                            return item;
+                        }
+                        const foundIdx = list.indexOf(item.name);
+                        if (foundIdx !== -1) {
+                            return { ...item, colIdx: foundIdx };
+                        }
+                        return null;
+                    });
+                });
+
+                ensureTimetableStructure();
+                saveData();
+                renderAll();
+            }
+
+            function parseTextToCourses(text) {
+                const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l);
+                let newCourses = emptyWeekCourses();
+                let newDescriptions = {};
+                let count = 0;
+
+                lines.forEach(line => {
+                    if (line.includes(',')) {
+                        const parts = line.split(',').map(s => s.trim());
+                        if (parts.length >= 3) {
+                            processRowData(parts[0], parts[1], parts[2], parts.slice(3).join(', ').trim(), newCourses, newDescriptions, () => {
+                                count++;
+                            });
+                        }
+                    }
+                });
+
+                return { success: count > 0, courses: newCourses, descriptions: newDescriptions };
+            }
+
+            function processRowData(dayStr, periodStr, nameStr, descStr, coursesObj, descObj, successCallback) {
+                if (dayStr === undefined || dayStr === null) return;
+
+                const dayNorm = dayStr.toString().trim();
+                const periodNorm = (periodStr === undefined || periodStr === null) ? "" : periodStr.toString().trim();
+                const nameNorm = (nameStr === undefined || nameStr === null) ? "" : nameStr.toString().trim();
+                const descNorm = (descStr === undefined || descStr === null) ? "" : descStr.toString().trim();
+
+                if (!dayNorm || !periodNorm || !nameNorm) return;
+
+                let dKey = null;
+                for (const [k, v] of Object.entries(dayKeyMap)) {
+                    if (dayNorm === k || dayNorm.startsWith(k)) { dKey = v; break; }
+                }
+                if (!dKey) return;
+
+                const pMatch = periodNorm.match(/(\d+)/);
+                if (!pMatch) return;
+                const pIdx = parseInt(pMatch[1], 10);
+                if (pIdx < 1 || pIdx > getMaxSlotsForDay(dKey)) return;
+
+                const pKey = `${pIdx}교시`;
+                if (!coursesObj[dKey][pKey]) coursesObj[dKey][pKey] = [];
+                if (coursesObj[dKey][pKey].length >= 4) return; // 교시당 최대 4개
+
+                const colIdx = coursesObj[dKey][pKey].length;
+                coursesObj[dKey][pKey].push(nameNorm);
+                if (successCallback) successCallback(pIdx);
+
+                if (descNorm) {
+                    // 요일·교시·슬롯 순서별 특징을 우선 저장하고, 과목명 기본값은 첫 등장분만 폴백으로 보존
+                    descObj[makeSlotDescKey(dKey, pKey, colIdx)] = descNorm;
+                    descObj[makeNameDescKey(dKey, pKey, nameNorm)] = descNorm;
+                    if (!descObj[nameNorm]) descObj[nameNorm] = descNorm;
+                }
+            }
+
+            function getSubject(name) {
+                if (['통과', '통합과학'].some(s => name.includes(s))) return 'science';
+                if (['통사', '통합사회'].some(s => name.includes(s))) return 'social';
+                if (['문학', '독서', '언매', '화작', '화언'].some(s => name.includes(s))) return 'korean';
+                if (['대수', '미적', '확통', '수1', '수2'].some(s => name.includes(s))) return 'math';
+                if (['구문', '독해', '어법'].some(s => name.includes(s))) return 'english';
+                return 'science';
+            }
+
+            function formatCourseTileLines(name) {
+                const parts = name.split(' ').filter(Boolean);
+                if (parts.length >= 2) {
+                    return `<span class="font-extrabold">${parts[0]}</span><span class="text-[10px] font-bold opacity-85">${parts.slice(1).join(' ')}</span>`;
+                }
+                return `<span class="font-bold">${name}</span>`;
+            }
+
+            function renderAll() {
+                renderCourses();
+                renderTimetable();
+                renderOverview();
+            }
+
+            // 선택 가능 수업 표 렌더링 (1~4교시 세로 행 × 월~토 가로 열)
+            function renderCourses() {
+                const tbody = el.courseSelectionBody;
+                tbody.innerHTML = '';
+
+                for (let p = 1; p <= 4; p++) {
+                    const tr = document.createElement('tr');
+
+                    const periodTd = document.createElement('td');
+                    periodTd.className = 'avail-period-cell';
+                    periodTd.innerHTML = `${p}교시<span class="block text-[9px] font-normal text-slate-500 mt-0.5 tabular-nums">${PERIOD_TIMES[p]}</span>`;
+                    tr.appendChild(periodTd);
+
+                    const pKey = `${p}교시`;
+                    DAYS.forEach(d => {
+                        const maxP = getMaxSlotsForDay(d);
+                        if (p > maxP) {
+                            const disabledTd = document.createElement('td');
+                            disabledTd.className = 'avail-slot-disabled';
+                            disabledTd.textContent = '-';
+                            tr.appendChild(disabledTd);
+                            return;
+                        }
+
+                        const cellTd = document.createElement('td');
+                        cellTd.className = 'bg-white';
+
+                        const stack = document.createElement('div');
+                        stack.className = 'flex flex-col gap-1';
+
+                        const list = (coursesByPeriod[d] && coursesByPeriod[d][pKey]) ? coursesByPeriod[d][pKey].slice(0, 4) : [];
+                        const selectedItem = (timetable[d] && timetable[d][p - 1]) ? timetable[d][p - 1] : null;
+
+                        for (let c = 0; c < 4; c++) {
+                            if (c < list.length) {
+                                const name = list[c];
+                                const subj = getSubject(name);
+                                const btn = document.createElement('div');
+                                const isActive = selectedItem && selectedItem.name === name && (selectedItem.colIdx === undefined || selectedItem.colIdx === c);
+                                btn.className = `course-item ${subj} ${isActive ? 'active-selected' : ''}`;
+                                btn.innerHTML = formatCourseTileLines(name);
+                                btn.title = getCourseDescription(d, p, c, name) || name;
+                                btn.dataset.day = d;
+                                btn.dataset.slot = p - 1;
+                                btn.dataset.colIdx = c;
+                                btn.dataset.name = name;
+                                btn.dataset.subj = subj;
+                                stack.appendChild(btn);
+                            } else {
+                                const emptyCell = document.createElement('div');
+                                emptyCell.className = 'rounded border border-dashed border-slate-200/80 bg-slate-50/40 min-h-[28px]';
+                                stack.appendChild(emptyCell);
+                            }
+                        }
+
+                        cellTd.appendChild(stack);
+                        tr.appendChild(cellTd);
+                    });
+
+                    tbody.appendChild(tr);
+                }
+            }
+
+            // 나의 시간표 렌더링 (1~4교시 + 자습 세로 행 × 월~토 가로 열)
+            function renderTimetable() {
+                const tb = el.timetableBody;
+                tb.innerHTML = '';
+
+                for (let i = 0; i < 4; i++) {
+                    const p = i + 1;
+                    const tr = document.createElement('tr');
+
+                    const periodTd = document.createElement('td');
+                    periodTd.className = 'table-cell header-cell';
+                    periodTd.innerHTML = `${p}교시<span class="block text-[9px] font-normal text-slate-500 tabular-nums">${PERIOD_TIMES[p]}</span>`;
+                    tr.appendChild(periodTd);
+
+                    DAYS.forEach(d => {
+                        const maxP = getMaxSlotsForDay(d);
+                        const td = document.createElement('td');
+
+                        if (i >= maxP) {
+                            td.className = 'table-cell timetable-cell disabled-slot';
+                            td.textContent = '-';
+                        } else {
+                            td.className = 'table-cell timetable-cell';
+                            td.id = `${d}-${i}`;
+                            td.dataset.day = d;
+                            td.dataset.slot = i;
+
+                            const item = timetable[d][i];
+                            if (item) {
+                                td.innerHTML = `<span class="font-bold leading-tight block">${item.name}</span>`;
+                                td.classList.add(item.subj);
+                                const del = document.createElement('button');
+                                del.className = 'remove-btn';
+                                del.textContent = '×';
+                                del.title = '삭제';
+                                del.onclick = (e) => {
+                                    e.stopPropagation();
+                                    timetable[d][i] = null;
+                                    saveData();
+                                    renderAll();
+                                };
+                                td.appendChild(del);
+                            }
+                        }
+                        tr.appendChild(td);
+                    });
+
+                    tb.appendChild(tr);
+                }
+
+                // 하단 자습 시수 행
+                const studyTr = document.createElement('tr');
+                const studyLabelTd = document.createElement('td');
+                studyLabelTd.className = 'table-cell header-cell';
+                studyLabelTd.textContent = '자습';
+                studyTr.appendChild(studyLabelTd);
+
+                DAYS.forEach(d => {
+                    const maxP = getMaxSlotsForDay(d);
+                    const filled = (timetable[d] || []).filter(x => x).length;
+                    const maxDailyT = maxP * 2;
+                    const remainT = Math.max(0, maxDailyT - filled * 2);
+                    const studyTd = document.createElement('td');
+                    studyTd.className = 'table-cell font-bold text-indigo-600 bg-slate-50';
+                    studyTd.textContent = `${remainT}T`;
+                    studyTr.appendChild(studyTd);
+                });
+                tb.appendChild(studyTr);
+
+                updateStats();
+            }
+
+            function updateStats() {
+                let cnt = { science: 0, social: 0, math: 0, korean: 0, english: 0 };
+                let total = 0;
+                DAYS.forEach(d => {
+                    (timetable[d] || []).forEach(x => {
+                        if (x) {
+                            total++;
+                            if (cnt.hasOwnProperty(x.subj)) cnt[x.subj]++;
+                        }
+                    });
+                });
+                document.getElementById('science-hours').textContent = cnt.science * 2;
+                document.getElementById('social-hours').textContent = cnt.social * 2;
+                document.getElementById('math-hours').textContent = cnt.math * 2;
+                document.getElementById('korean-hours').textContent = cnt.korean * 2;
+                document.getElementById('english-hours').textContent = cnt.english * 2;
+                document.getElementById('total-hours').textContent = total * 2;
+            }
+
+            function renderOverview() {
+                const ob = el.overviewBody;
+                ob.innerHTML = '';
+                let has = false;
+
+                DAYS.forEach(d => {
+                    (timetable[d] || []).forEach((item, idx) => {
+                        if (item) {
+                            has = true;
+                            const tr = document.createElement('tr');
+                            tr.className = 'border-b bg-white hover:bg-slate-50 transition-colors overview-row';
+                            if (`${d}-${idx}` === lastSelectedKey) tr.classList.add('highlight');
+                            const desc = getCourseDescription(d, idx + 1, item.colIdx, item.name) || '-';
+                            tr.innerHTML = `
+                                <td class="px-3 py-2 font-bold text-slate-700 whitespace-nowrap">${dayMap[d]} ${idx + 1}교시</td>
+                                <td class="px-3 py-2 font-bold text-slate-800 whitespace-nowrap">${item.name}</td>
+                                <td class="px-3 py-2 text-slate-600">${desc}</td>
+                            `;
+                            ob.appendChild(tr);
+                        }
+                    });
+                });
+
+                if (!has) {
+                    ob.innerHTML = `<tr class="bg-white"><td colspan="3" class="px-3 py-6 text-center text-slate-400">왼쪽 표에서 수업을 클릭해 추가하세요.</td></tr>`;
+                }
+            }
+
+            function setupEvents() {
+                el.courseSelectionBody.addEventListener('click', e => {
+                    const t = e.target.closest('.course-item');
+                    if (!t) return;
+                    const { day, slot, colIdx, name, subj } = t.dataset;
+                    const sIdx = parseInt(slot, 10);
+                    const cIdx = parseInt(colIdx, 10);
+                    if (sIdx >= getMaxSlotsForDay(day)) return;
+
+                    if (!timetable[day]) timetable[day] = [];
+                    while (timetable[day].length <= sIdx) timetable[day].push(null);
+
+                    if (timetable[day][sIdx] && timetable[day][sIdx].name === name && (timetable[day][sIdx].colIdx === undefined || timetable[day][sIdx].colIdx === cIdx)) {
+                        timetable[day][sIdx] = null;
+                        lastSelectedKey = null;
+                    } else {
+                        timetable[day][sIdx] = { name, subj, colIdx: cIdx };
+                        lastSelectedKey = `${day}-${sIdx}`;
+                    }
+                    saveData();
+                    renderAll();
+                });
+
+                el.refreshPageBtn.addEventListener('click', () => {
+                    window.location.reload();
+                });
+
+                el.fileInput.addEventListener('change', e => {
+                    const f = e.target.files[0];
+                    if (!f) return;
+                    const r = new FileReader();
+                    r.onload = (evt) => {
+                        try {
+                            const wb = XLSX.read(evt.target.result, { type: 'array' });
+                            const ws = wb.Sheets[wb.SheetNames[0]];
+                            const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+
+                            let newCourses = emptyWeekCourses();
+                            let newDescriptions = {};
+                            let count = 0;
+                            let ignored = 0;
+
+                            rows.forEach((row, idx) => {
+                                if (!row || row.length === 0) return;
+                                const a0 = (row[0] || "").toString().trim();
+                                const b0 = (row[1] || "").toString().trim();
+                                if (idx === 0 && (a0 === '요일' || b0 === '교시')) return;
+
+                                const beforeCount = count;
+                                processRowData(row[0], row[1], row[2], row[3] || "", newCourses, newDescriptions, () => {
+                                    count++;
+                                });
+                                if (count === beforeCount) ignored++;
+                            });
+
+                            if (count > 0) {
+                                applyNewData(newCourses, newDescriptions);
+                                let msg = `${count}개의 수업 데이터를 불러왔습니다.`;
+                                if (ignored) msg += `\n(제외된 행: ${ignored}개 - 교시당 최대 4개, 토요일 1~2교시 기준)`;
+                                alert(msg);
+                            } else {
+                                alert('유효한 데이터를 찾지 못했습니다.\n[A열:요일(월~토), B열:교시(1~4교시), C열:수업명, D열:수업개요] 형식을 확인해 주세요.');
+                            }
+                        } catch (err) {
+                            console.error(err);
+                            alert('엑셀 파일 처리 중 오류가 발생했습니다.');
+                        }
+                    };
+                    r.readAsArrayBuffer(f);
+                    e.target.value = '';
+                });
+
+                el.openModalBtn.addEventListener('click', () => {
+                    let txt = '';
+                    DAYS.forEach(d => {
+                        if (coursesByPeriod[d]) {
+                            Object.keys(coursesByPeriod[d]).sort((a, b) => parseInt(a, 10) - parseInt(b, 10)).forEach(pKey => {
+                                const pNum = parseInt(pKey, 10);
+                                coursesByPeriod[d][pKey].forEach((n, cIdx) => {
+                                    txt += `${dayMap[d]}요일, ${pKey}, ${n}, ${getCourseDescription(d, pNum, cIdx, n)}\n`;
+                                });
+                            });
+                        }
+                    });
+                    el.bulkInputArea.value = txt.trim() || DEFAULT_RAW_DATA;
+                    el.modal.style.margin = '';
+                    el.modal.style.left = '';
+                    el.modal.style.top = '';
+                    el.modal.showModal();
+                });
+
+                // 모달 상단 바 드래그 이동
+                const modalHeader = document.getElementById('bulk-modal-header');
+                let dragState = null;
+
+                modalHeader.addEventListener('pointerdown', (e) => {
+                    if (e.target.closest('button')) return;
+                    const rect = el.modal.getBoundingClientRect();
+                    el.modal.style.margin = '0';
+                    el.modal.style.right = 'auto';
+                    el.modal.style.bottom = 'auto';
+                    el.modal.style.left = `${rect.left}px`;
+                    el.modal.style.top = `${rect.top}px`;
+                    dragState = {
+                        offsetX: e.clientX - rect.left,
+                        offsetY: e.clientY - rect.top,
+                        width: rect.width,
+                        height: rect.height
+                    };
+                    modalHeader.setPointerCapture(e.pointerId);
+                });
+
+                modalHeader.addEventListener('pointermove', (e) => {
+                    if (!dragState) return;
+                    const maxLeft = Math.max(0, window.innerWidth - dragState.width);
+                    const maxTop = Math.max(0, window.innerHeight - 52);
+                    const nextLeft = Math.min(Math.max(0, e.clientX - dragState.offsetX), maxLeft);
+                    const nextTop = Math.min(Math.max(0, e.clientY - dragState.offsetY), maxTop);
+                    el.modal.style.left = `${nextLeft}px`;
+                    el.modal.style.top = `${nextTop}px`;
+                });
+
+                const endModalDrag = (e) => {
+                    if (!dragState) return;
+                    dragState = null;
+                    try { modalHeader.releasePointerCapture(e.pointerId); } catch (err) {}
+                };
+                modalHeader.addEventListener('pointerup', endModalDrag);
+                modalHeader.addEventListener('pointercancel', endModalDrag);
+
+                el.applyBulkBtn.addEventListener('click', () => {
+                    const result = parseTextToCourses(el.bulkInputArea.value);
+                    if (result.success) {
+                        applyNewData(result.courses, result.descriptions);
+                        el.modal.close();
+                        alert('데이터가 적용되었습니다.');
+                    } else {
+                        alert('인식된 데이터가 없습니다. 형식을 확인해 주세요.');
+                    }
+                });
+
+                el.closeModalBtn.addEventListener('click', () => el.modal.close());
+                el.cancelModalBtn.addEventListener('click', () => el.modal.close());
+
+                el.clearTimetableBtn.addEventListener('click', () => {
+                    if (confirm('나의 시간표만 비우시겠습니까?')) {
+                        timetable = emptyTimetable();
+                        lastSelectedKey = null;
+                        saveData();
+                        renderAll();
+                    }
+                });
+
+                el.factoryResetBtn.addEventListener('click', () => {
+                    if (confirm('저장된 모든 데이터를 지우고 초기 상태로 되돌리시겠습니까?')) {
+                        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                        try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                        location.reload();
+                    }
+                });
+            }
+
+            loadData();
+            renderAll();
+            setupEvents();
+        });
+    </script>
+</body>
+</html>
