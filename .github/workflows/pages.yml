@@ -3,7 +3,9 @@ name: Deploy public HTML portal
 on:
   push:
     branches: [main]
-    paths: ['site/**']
+  schedule:
+    # Fallback for commits made by another GitHub Actions GITHUB_TOKEN.
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,32 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          repository: 7skycastle/study-apps-benchmark
+          path: _sources/study-apps-benchmark
+      - uses: actions/checkout@v4
+        with:
+          repository: 7skycastle/tonghap-crawling
+          path: _sources/tonghap-crawling
+      - uses: actions/checkout@v4
+        with:
+          repository: 7skycastle/academy-system-crawler
+          path: _sources/academy-system-crawler
+      - uses: actions/checkout@v4
+        with:
+          repository: 7skycastle/Program-Crawling
+          path: _sources/Program-Crawling
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build program catalog and chat index
+        run: |
+          python -m pip install 'beautifulsoup4==4.13.5'
+          python -m unittest discover -s tests -v
+          python scripts/build_program_catalog.py _sources
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

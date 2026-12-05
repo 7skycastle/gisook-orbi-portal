@@ -12,9 +12,17 @@ site = Path(__file__).resolve().parents[1] / 'site'
 repos = ['study-apps-benchmark', 'tonghap-crawling', 'academy-system-crawler', 'Program-Crawling']
 exts = {'.html','.htm','.css','.js','.mjs','.json','.png','.jpg','.jpeg','.svg','.webp','.gif','.woff','.woff2','.ttf','.mp3','.mp4','.webm','.csv'}
 catalog, docs = [], []
+revisions = {}
+# This is a generated tree: remove old snapshots so deleted source files do not remain public.
+output = site / 'program-documents'
+if output.exists():
+    if output.is_symlink() or output.resolve().parent != site.resolve():
+        raise RuntimeError('Unexpected program output path')
+    shutil.rmtree(output)
 for repo in repos:
     root = base / repo
     if not root.exists(): root = base / '사이트 크롤링' / repo
+    revisions[repo] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
     names = subprocess.check_output(['git','ls-files','-z'],cwd=root).decode('utf-8').split('\0')
     files = [Path(n) for n in names if n and Path(n).suffix.lower() in exts and (root/n).is_file()]
     if repo == 'Program-Crawling':
@@ -45,3 +53,4 @@ for repo in repos:
     print(repo, sum(x['repo']==repo for x in catalog), 'HTML files')
 (site/'program-catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 (site/'program-chat-index.json').write_text(json.dumps({'documents':docs},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+(site/'program-source-revisions.json').write_text(json.dumps(revisions,ensure_ascii=False,sort_keys=True),encoding='utf-8')
