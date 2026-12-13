@@ -217,6 +217,23 @@
     target.replaceChildren(frag);
   }
 
+  function comparisonView(data) {
+    if (!Array.isArray(data?.columns) || data.columns.length < 2 || data.columns.length > 8 ||
+        !data.columns.every(value => typeof value === 'string') || !Array.isArray(data.rows)) return null;
+    const rows = data.rows.slice(0, 12).filter(row => Array.isArray(row) && row.length === data.columns.length &&
+      row.every(value => typeof value === 'string'));
+    if (!rows.length) return null;
+    const title = typeof data.title === 'string' ? data.title : '전형 비교';
+    const table = el('table', {},
+      el('caption', { text: title }),
+      el('thead', {}, el('tr', {}, ...data.columns.map(column => el('th', { scope: 'col', text: column })))),
+      el('tbody', {}, ...rows.map(row => el('tr', {},
+        ...row.map((value, index) => index ? el('td', { text: value }) : el('th', { scope: 'row', text: value }))))));
+    return el('div', { class: 'ac-comparison' },
+      el('div', { class: 'ac-comparison-scroll', tabindex: '0', role: 'region', 'aria-label': title }, table),
+      typeof data.note === 'string' && data.note ? el('p', { class: 'ac-notice', text: data.note }) : null);
+  }
+
   // ── 근거 칩: 패널을 접고 해당 위치로 부드럽게 이동, 접힌 <details> 는 펼친다 ──
   function anchorOffset() {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--codex-anchor');
@@ -277,14 +294,16 @@
 
   function sourcesView(sources, mode) {
     if (!Array.isArray(sources) || !sources.length) return null;
-    const label = mode === 'web' ? 'Google 검색 출처' : '사이트에서 보기';
+    const hasExternal = sources.some(s => safeHttps(s?.url));
+    const hasInternal = sources.some(s => s?.anchor?.startsWith?.('#'));
+    const label = hasExternal && hasInternal ? '사이트 자료와 공식 문서 보기' : hasExternal || mode === 'web' ? '공식 문서 보기' : '사이트에서 보기';
     const wrap = el('div', { class: 'ac-sources' }, el('span', { class: 'ac-sources-label', text: label }));
     for (const s of sources) {
       if (!s || typeof s.section !== 'string') continue;
       const url = safeHttps(s.url);
-      if (mode === 'web' && url) {
+      if (url) {
         wrap.append(el('a', { class: 'ac-source', href: url, target: '_blank', rel: 'noopener noreferrer', text: s.section }));
-      } else if (mode !== 'web' && typeof s.anchor === 'string' && s.anchor.startsWith('#')) {
+      } else if (typeof s.anchor === 'string' && s.anchor.startsWith('#')) {
         const short = s.section.length > 46 ? s.section.slice(0, 45) + '…' : s.section;
         wrap.append(el('button', { class: 'ac-source', type: 'button', title: s.section, onclick: () => goTo(s) },
           s.kind === 'AI 전망' ? el('span', { class: 'ac-tag ac-tag-forecast', text: 'AI 전망' }) : null,
@@ -293,19 +312,6 @@
       }
     }
     return wrap;
-  }
-
-  function searchSuggestions(markup) {
-    if (typeof markup !== 'string' || !markup.trim()) return null;
-    const frame = el('iframe', {
-      class: 'ac-web-suggestions', title: 'Google 추천 검색어', referrerpolicy: 'no-referrer',
-      sandbox: 'allow-popups allow-popups-to-escape-sandbox',
-    });
-    frame.srcdoc = '<!doctype html><html lang="ko"><head><meta charset="utf-8">' +
-      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-      `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://www.gstatic.com https://www.google.com; form-action 'none'">` +
-      '<base target="_blank"></head><body>' + markup + '</body></html>';
-    return frame;
   }
 
   function renderFindings(query) {
@@ -354,7 +360,7 @@
       saved.append(el('details', { class: 'ac-saved-entry' },
         el('summary', { text: entry.question }),
         entry.mode === 'web' ? el('p', { class: 'ac-notice', text: 'Google 검색 답변' }) : null,
-        body, sourcesView(entry.sources, entry.mode)));
+        body, comparisonView(entry.table), sourcesView(entry.sources, entry.mode)));
     }
   }
 
@@ -463,34 +469,22 @@
       if (!text || !done) throw Object.assign(new Error('답변을 받지 못했습니다. 다시 물어봐 주세요.'), { friendly: true });
       b.classList.remove('is-loading');
       text = text.trim();
-      if (done.mode === 'web') {
-        body.textContent = text;
-        body.classList.add('ac-web-text');
-        b.prepend(el('p', { class: 'ac-notice', text: 'Google 검색 답변' }));
-      } else renderMarkdown(body, text);
+      renderMarkdown(body, text);
+      const comparison = comparisonView(done.table);
+      if (comparison) b.append(comparison);
       const sv = sourcesView(done.sources, done.mode);
       if (sv) b.append(sv);
-      if (done.mode === 'web') {
-        const suggestions = searchSuggestions(done.suggestions);
-        if (suggestions) b.append(suggestions);
-      }
       if (done.status === 'fallback') b.classList.add('is-fallback');
       if (inlineSlot) {
         renderFindings(q);
-        if (done.status === 'not_found') {
-          b.append(el('div', { class: 'ac-sources' }, el('a', {
-            class: 'ac-source', href: 'https://www.google.com/search?q=' + encodeURIComponent(q),
-            target: '_blank', rel: 'noopener noreferrer', text: 'Google에서 찾아보기',
-          })));
-        }
-        const record = { question: q, answer: text, mode: done.mode, savedAt: Date.now(),
-          ...(done.mode === 'web' ? {} : { sources: done.sources }) };
+        const record = { question: q, answer: text, mode: done.mode, sources: done.sources,
+          ...(comparison ? { table: done.table } : {}) };
         const button = el('button', { type: 'button', class: 'ac-save', text: '문답 저장' });
         button.addEventListener('click', () => saveAnswer({ ...record, savedAt: Date.now() }, button));
         b.append(button);
       }
       turns.push({ role: 'user', content: q });
-      if (done.mode !== 'web') turns.push({ role: 'assistant', content: text.slice(0, 600) });
+      if (!inlineSlot) turns.push({ role: 'assistant', content: text.slice(0, 600) });
     } catch (err) {
       b.classList.remove('is-loading');
       b.classList.add('is-error');
