@@ -1,0 +1,153 @@
+[data-unified-ask] .release-v2-header .release-header-inner {
+  display: block;
+  padding-block: .4rem;
+}
+[data-unified-ask][data-resource-site] .release-v2-header nav.dashboard-nav {
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(32px, auto));
+  align-items: stretch;
+  gap: .23rem;
+  padding-bottom: .18rem;
+}
+[data-unified-ask] .release-header nav.dashboard-nav a {
+  min-height: 32px;
+  padding: .2rem .26rem;
+  gap: .23rem;
+  font-size: clamp(.68rem, .86vw, .76rem);
+  line-height: 1.18;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-unified-ask] .dashboard-nav a:is([href="#section-senior-eligibility"], [href="#section-others"], [href="#admissions-calendar"], [href="#medical-regional-compare"], [data-resource="nsu-ppt"]) {
+  --section-tint: #edf5fc;
+  --section-edge: #b9cfe5;
+  --section-accent: #345e87;
+  --section-ink: #173052;
+}
+[data-unified-ask] .dashboard-nav a::before {
+  width: 1rem;
+  height: 1rem;
+  font-family: ResourceNumerals, "BonGothicAscii", sans-serif;
+  font-size: .62rem;
+}
+[data-unified-ask] #unified-ask {
+  width: min(100% - 2rem, 49rem);
+  margin: 1rem auto 0;
+  color: #173052;
+}
+#unified-ask .ac-panel.ac-inline {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  z-index: auto;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: "BonGothicAscii", "Pretendard Variable", Pretendard, sans-serif;
+}
+#unified-ask .ac-form {
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+  padding: .38rem .42rem .38rem .72rem;
+  border: 1px solid #b9cbe0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 12px #14365e10;
+}
+#unified-ask .ac-form:focus-within { border-color: #3671a8; box-shadow: 0 0 0 3px #cde2f8; }
+#unified-ask .ac-field { flex: 1; min-width: 0; }
+#unified-ask .ac-input {
+  display: block;
+  width: 100%;
+  height: 2.1rem;
+  min-height: 2.1rem;
+  padding: .26rem .3rem;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  font: inherit;
+  font-size: .91rem;
+  outline: none;
+}
+#unified-ask .ac-input:focus { box-shadow: none; }
+#unified-ask .ac-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 36px;
+  height: auto;
+  gap: .25rem;
+  padding: .25rem .72rem;
+  border-radius: 999px;
+  background: #173e68;
+  font: inherit;
+  font-weight: 750;
+  white-space: nowrap;
+}
+#unified-ask .ac-send:hover { background: #235889; }
+#unified-ask .ac-send:disabled { opacity: .52; }
+#unified-ask .ac-log {
+  max-height: min(58vh, 34rem);
+  margin-top: .55rem;
+  padding: .75rem;
+  border: 1px solid #d7e3ee;
+  border-radius: .8rem;
+  background: #f0f5fa;
+}
+#unified-ask .ac-log[hidden], #unified-ask [hidden] { display: none; }
+#unified-ask .ac-toolbar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .32rem 0 .45rem; }
+#unified-ask .ac-toolbar button, #unified-ask .ac-save {
+  padding: .3rem .62rem;
+  border: 1px solid #c9d9e8;
+  border-radius: .48rem;
+  background: #fff;
+  color: #23476c;
+  font: inherit;
+  font-size: .79rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+#unified-ask button:focus-visible, #unified-ask summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+#unified-ask .ac-notice { margin: 0; padding: 0; border: 0; background: transparent; font-size: .75rem; color: #4c637b; }
+#unified-ask .ac-findings, #unified-ask .ac-saved {
+  margin: .5rem 0;
+  padding: .65rem .8rem;
+  border: 1px solid #d7e3ee;
+  border-radius: .7rem;
+  background: #fff;
+}
+#unified-ask .ac-findings summary, #unified-ask .ac-saved summary { color: #1e436e; font-weight: 750; cursor: pointer; }
+#unified-ask .ac-findings ul { list-style: none; padding: 0; margin: .35rem 0 0; display: flex; flex-wrap: wrap; gap: .32rem; }
+#unified-ask .ac-findings .ac-source { text-decoration: none; white-space: normal; }
+#unified-ask .ac-save { margin-top: .4rem; }
+#unified-ask .ac-save[disabled] { cursor: default; color: #456354; }
+#unified-ask .ac-saved-entry { padding: .58rem 0; border-top: 1px solid #e3ebf4; }
+#unified-ask .ac-saved-entry:first-of-type { margin-top: .52rem; }
+#unified-ask .ac-saved-entry p { overflow-wrap: anywhere; }
+#unified-ask .ac-saved-entry .ac-body { margin-top: .42rem; }
+#unified-ask .ac-web-suggestions { display: block; width: 100%; height: 7rem; border: 0; margin-top: .45rem; }
+.unified-other-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: .65rem 0; padding: 0; list-style: none; }
+.unified-other-links a { display: inline-block; border: 1px solid #bbcee3; padding: .48rem .78rem; border-radius: .5rem; background: #fff; color: #163c63; font-weight: 750; }
+@media (max-width: 850px) {
+  [data-unified-ask][data-resource-site] .release-v2-header nav.dashboard-nav {
+    grid-template-columns: repeat(15, 5.15rem);
+  }
+}
+@media (max-width: 640px) {
+  #unified-ask { margin-top: .7rem; }
+  #unified-ask .ac-form { gap: .25rem; }
+  #unified-ask .ac-log { max-height: 52vh; }
+}
+@media print { #unified-ask { display: none; } }
+
+#section-others .other-comparison { margin: .75rem; border: 1px solid #d7e3ee; border-radius: .7rem; overflow: hidden; }
+#section-others .other-comparison-title { margin: 0; font-size: 1rem; font-weight: 800; color: #173052; }
+#section-others .other-comparison-summary { display: flex; flex-wrap: wrap; gap: .25rem .55rem; padding: .55rem 1rem; color: #455e75; }
+#section-others .unified-other-links { padding-inline: .75rem; }
+#unified-ask .ac-web-text { white-space: pre-wrap; }

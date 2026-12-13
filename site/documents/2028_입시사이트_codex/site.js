@@ -48,9 +48,10 @@ function findLookup(raw, entries) {
 
 function lookupPageEntries() {
   const kind = node => node?.closest("[data-result-kind]")?.dataset.resultKind;
-  const menus = [...document.querySelectorAll("#dashboard-nav a, .release-shortcuts a")].map(link => {
-    if (link.dataset.resource) {
-      return [link.dataset.resource, link.textContent.trim(), link.dataset.lookup, "자료", link.getAttribute("href")];
+  const menus = [...document.querySelectorAll("#dashboard-nav a, .release-shortcuts a, .unified-other-links a")].map(link => {
+    if (link.dataset.resource || !link.hash) {
+      const href = link.getAttribute("href");
+      return [link.dataset.resource || href, link.textContent.trim(), link.dataset.lookup, "자료", href];
     }
     const id = decodeURIComponent(link.hash.slice(1));
     const section = document.getElementById(id);
@@ -81,6 +82,10 @@ function setupLookup(openLinkedNote) {
   const panel = document.getElementById("lookup-panel");
   const status = document.getElementById("lookup-status");
   const list = document.getElementById("lookup-results");
+  if (!form) {
+    window.admissionsLookup = query => findLookup(query, lookupPageEntries()).slice(0, 8);
+    return;
+  }
   const close = () => { panel.hidden = true; list.replaceChildren(); status.textContent = ""; };
   form.addEventListener("submit", event => {
     event.preventDefault();
@@ -648,7 +653,7 @@ function decodedHash() {
     }
     const section = panel?.closest(".dashboard-section");
     for (const link of navLinks) {
-      if (link.hash === "#" + section?.id || (!location.hash && link.hash === "#section-summary")) {
+      if (link.hash === "#" + panel?.id || link.hash === "#" + section?.id || (!location.hash && link.hash === "#section-summary")) {
         link.setAttribute("aria-current", "location");
       }
       else link.removeAttribute("aria-current");
